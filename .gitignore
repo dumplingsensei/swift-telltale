@@ -1,0 +1,15 @@
+# Experiment checkouts, build products, logs and per-PR records
+.work/
+
+# SwiftPM
+.build/
+.swiftpm/
+*.xcodeproj
+DerivedData/
+
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store

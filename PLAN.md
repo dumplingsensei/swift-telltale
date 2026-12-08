@@ -1,0 +1,324 @@
+# swift-telltale: plan
+
+**Status (2026-12-08):** Phase 0 is done and fail-before passed its decision
+rule. Nothing of the tool itself is built. The next action is the first step
+of Phase 1 below: measure the cheapest rebuild that is sound after a source edit.
+Update this line whenever the state changes, so the file stays the place to start from.
+
+This file is the brief for whoever picks the project up, agent or human, with no
+other context. It records what we are building, why, what is already known, and
+what to do first.
+
+## What this is
+
+A command-line tool, later a GitHub Action, for Swift pull requests. It answers
+one question for the reviewer: **which lines of this change could be wrong
+without any test noticing?**
+
+It does that with two checks and one report:
+
+1. **Changed-line mutation.** Make a small deliberate break on each changed
+   source line, run the tests that could reach it, and list the lines where no
+   test failed.
+2. **Fail-before.** Undo the PR's source change while keeping its tests. If the
+   tests still pass, they do not prove the change did anything.
+3. **Receipt.** One short report of what was checked, what was caught, what was
+   missed, and what could not be checked at all.
+
+The name: a tell-tale is the strip glued across a crack in a wall, which snaps
+if the wall moves. A good test snaps when the code moves. The tool checks
+whether the tests are tell-tales.
+
+## Why this, and why Swift
+
+Agents write code faster than people can review it. Review gets faster only
+when the reviewer reads evidence in place of the diff. The evidence has to be
+stronger than "the tests passed", because agents write tests that pass without
+checking much. One 2026 study of about 86,000 agent-PR test changes reports
+that 80% barely verified results or did not at all (arXiv 2606.18168; we have
+that figure secondhand from the issue linked under prior art).
+
+A survey on 2026-12-08 found where the gaps are:
+
+| Area | State | Closest work |
+|---|---|---|
+| Receipt formats | Crowded | in-toto test-result predicate, attested, showwork, Repro, PDD Kit |
+| Mutation on changed lines, JVM | Done, commercial | Arcmutate |
+| Mutation on changed lines, JS, Rust, PHP | Flags exist, teams wire their own | Stryker, cargo-mutants `--in-diff`, Infection |
+| Mutation on changed lines, Swift | Open | Small forks only |
+| Fail-before as a reusable deterministic check | Open | Repo-local scripts; Apex verify uses a model |
+| Honest reporting of what was not checked | Open, and others have tripped on it | See "lessons" below |
+
+So the product is the Swift evidence, and the receipt is only its output
+format. Do not invent a receipt standard.
+
+## Design principles
+
+Each of these comes from a failure seen in someone else's project.
+
+- **Report observations, leave verdicts to policy.** The tool says "3 new tests
+  fail without the fix, 2 changed lines have surviving mutants". Whether that
+  blocks a merge is a team setting, added later.
+- **Unknown is never pass.** A line with no mutant generated, a mutant that did
+  not compile, a test target that would not build, a timeout: each is reported
+  as unknown with its reason. One project's PR comment said 100% when it had
+  run two mutants and skipped about 46 new logic lines (agaric #3691). Every
+  count needs its denominator: changed lines, lines mutated, killed, survived,
+  unknown.
+- **No model in the verdict path.** Same input, same output. A model may be
+  used later to suggest a test for a survivor, never to decide a result.
+- **The author cannot edit the judge.** Configuration is read from the base
+  branch, and the receipt is produced by CI, not by the agent that wrote the PR.
+- **A receipt proves the tests are sensitive to the change. It does not prove
+  the tests assert the right behaviour.** The reviewer still reads the expected
+  values in the tests. The honest promise is "read 30 lines, not 300".
+
+## One engine for both checks
+
+Both checks are the same operation: start from the PR's head, apply an edit to
+the source, build, run the affected tests, and classify.
+
+```
+evaluate(edit) -> killed | survived | invalid (did not build) | timeout
+```
+
+- A mutant is an edit to one changed line.
+- Fail-before is the edit "revert all of the PR's non-test changes".
+- Reverting one hunk at a time sits between the two, and may help when the
+  whole revert does not compile.
+
+Build this operation once. Line-level results and the receipt follow from it.
+
+## The known hard problem
+
+A Swift test target compiles as one module. If any new test refers to an API
+that the PR introduced, the whole target fails to build once the source change
+is reverted, and no test runs. So fail-before can only work for fixes and
+changes to existing behaviour. For new features only mutation applies.
+
+Phase 0 measured how often this happens: 6 of 44 fix PRs (14%) and 7 of 9
+feature PRs (78%). In every case the compile error was in a test file that
+referred to a declaration the PR added or changed.
+
+## Phase 0: feasibility experiment (done)
+
+The text below is the brief as written before the experiment, kept because it
+holds the decision rule. The result follows it, and the full report is
+`experiments/phase0/REPORT.md`.
+
+**Question.** In real Swift projects, when a fix PR adds or changes tests, do
+those tests fail on the pre-fix code, and how often can we find out at all?
+
+**Sample.** At least 20 merged PRs from at least 2 public SwiftPM packages.
+Pick packages that:
+
+- build and test with plain `swift build` and `swift test`, no Xcode project;
+- run their tests in a few minutes;
+- have fix PRs from the last 12 to 18 months that touch both source and test
+  files, so the installed toolchain still builds the base commit.
+
+Candidates, not yet checked against these criteria: `apple/swift-argument-parser`,
+`apple/swift-collections`, `apple/swift-algorithms`, `swiftlang/swift-markdown`.
+These are carefully tested libraries, so they flatter test quality. That is
+acceptable here, because the question is mechanical: does the reverted build
+compile. Add an application-style package if time allows.
+
+**Method, per PR.**
+
+1. `head` is the merge commit and `base` is the state of the target branch just
+   before it. For squash merges that is the first parent. Rebase merges with
+   several commits need the compare range instead; skip them if that is fiddly.
+2. Controls: `base` builds and passes, `head` builds and passes. If either
+   fails, record category D and move on.
+3. Treatment: `head` with the PR's non-test changes reverted. Build the tests.
+4. If the build fails, record C. Then retry at finer grain (revert one source
+   file at a time, or keep one test file at a time) and record whether any
+   narrower variant builds.
+5. If it builds, run the tests and compare each test's result with `head`. A
+   test that passes on `head` and fails here is a witness. Record whether it
+   failed on an assertion or by crashing.
+6. Record wall time for every build and test run.
+
+**Categories.**
+
+- **A**: at least one witness fails on an assertion.
+- **A2**: tests fail only by crashing.
+- **B**: the build succeeds and every test passes. Nothing proves the fix.
+- **C**: the test target does not build.
+- **D**: a control failed, or the infrastructure did.
+
+**Decision rule, fixed before running so the result cannot bend it.**
+
+- If at least half of the usable PRs build under treatment (A, A2 or B),
+  fail-before is a first-class check in the first version.
+- If C is the majority, fail-before ships as best effort, reported as "not
+  determinable" when the target does not build, and per-hunk revert becomes the
+  first experiment of Phase 1.
+- Report B's share either way. It is the number that says whether tests on
+  merged fixes prove anything.
+
+**Output.** `experiments/phase0/results.jsonl` with one record per PR (repo, PR
+number, base, head, category, witness test ids, failure text, durations,
+notes), and `experiments/phase0/REPORT.md` with the counts, three worked
+examples, and a recommendation.
+
+**Practical notes.**
+
+- The harness is throwaway. A stdlib Python script or shell is fine.
+- `swift test` can write JUnit-style results (`--xunit-output`), which is
+  easier than parsing console text. XCTest and Swift Testing report
+  differently, and flag behaviour varies by toolchain, so check
+  `swift test --help` on the installed version first.
+- Use `gh` for PR metadata and plain `git worktree` for checkouts.
+- If the harness eats more than half the day, cut the sample to 10 and report.
+
+## Phase 0 result (2026-12-08)
+
+60 merged PRs from swift-argument-parser, swift-collections and swift-markdown:
+47 fixes, 9 features, 4 others.
+
+- **Decision: fail-before is a first-class check.** With the fix reverted the
+  test target still built for 38 of 44 usable fix PRs (86%), and 41 of 57
+  usable PRs overall (72%). The rule asked for half.
+- In 35 of those 38 fix PRs a test then failed: 26 on an assertion, 9 only by
+  crashing.
+- In 3 of 44 fix PRs (7%) everything passed without the fix. All three were
+  configuration problems: the fix or the test only bites with a compiler flag
+  or package trait that the run did not use.
+- Features mostly cannot be checked this way (7 of 9 did not build).
+
+Three requirements for the engine came out of it:
+
+1. **Do not trust an incremental build after a source edit.** When only the
+   body of an inlinable function changes, SwiftPM rebuilds that module and
+   does not recompile the test files that inlined it. The tests then pass
+   against code that is gone. This produced a false "all tests pass" in the
+   experiment and would produce false surviving mutants.
+2. **Run in the configurations the project's CI uses**, not only the default.
+   swift-collections compiles 335 of its 1,239 tests only with traits that are
+   off by default. If the PR changed test files and none of the changed tests
+   ran, the result is "not determinable", never "passed".
+3. **Compare every test in scope**, not only tests the PR adds. In 9 of 37 PRs
+   the only tests that failed were ones that already existed.
+
+## After Phase 0
+
+**Phase 1: changed-line mutation.**
+
+First, before anything else, settle the rebuild rule, because every mutant
+pays its cost. On swift-collections, take a handful of edits to inlinable and
+non-inlinable function bodies and compare three ways of rebuilding: plain
+incremental, recompiling the modules downstream of the edit, and recompiling
+everything (20 to 27 seconds on four jobs in Phase 0). Record which give the
+same test results as a clean build, and how long each takes. Check whether a
+mutation tool that compiles all mutants once behind a runtime switch avoids
+the problem or hits it too.
+
+Optional, and cheap now that the harness exists: retry the 16 PRs that did not
+build in Phase 0 with one hunk reverted at a time, and with only the hunks
+inside existing function bodies reverted. Reverting one file at a time already
+recovered 3 of the 16.
+
+Then the mutator. Before writing one, try the existing
+Swift ones on a sample repository: stock Muter, SwiftMutator, swift-mutation-testing
+and Understudy. For each, find out:
+
+- Does it run on a plain SwiftPM package without setup?
+- Does it compile all mutants once behind a runtime switch, or rebuild per
+  mutant? Rebuilding per mutant is too slow to use on a PR.
+- How long do about 30 mutants take?
+- Is there machine-readable output with file and line?
+- What is the licence?
+
+Wrap one if it is adequate. Otherwise write a small mutator with swift-syntax,
+starting with a few operators: negate a condition, swap a comparison, flip a
+boolean, replace a return value, remove a call whose result is unused.
+
+Lines that no test covers survive by definition, so coverage data can skip
+those runs and report them directly.
+
+**Phase 2: the receipt.** One JSON file plus a Markdown summary that fits on
+one screen. Also emit SARIF, so GitHub shows survivors as annotations in the
+diff, and an in-toto test-result statement. Sections: commands run and their
+results, lines proven, lines unnoticed, not determinable (with reasons).
+
+**Phase 3: GitHub Action.** Run on pull requests, read configuration from the
+base branch, post one comment that updates in place.
+
+**Later, not now.**
+
+- Signals for weakened tests: tests deleted, skipped, or assertions removed. A
+  PR that only weakens tests produces zero mutants and would otherwise look
+  clean.
+- Claims declared by the author as "claim, then test name", checked
+  mechanically by the engine.
+- A cheap first-stage rule set that decides which PRs get the expensive checks.
+  This is where the original triage idea fits.
+
+## Not doing
+
+- No product whose only job is reordering the review queue. Reordering does not
+  shorten the queue.
+- No new receipt or attestation format.
+- No JVM, JavaScript, Rust or PHP support. Those are served.
+- No formal proofs. PDD Kit covers that end, for Rust.
+
+## Prior art and lessons
+
+Verified by reading the page unless marked secondhand.
+
+Swift mutation:
+- Muter, the established tool. Its stock build scopes by file, not by changed
+  line (secondhand). One August 2026 evaluation of a Muter 16 source build
+  killed zero mutants: https://github.com/JimWallace/Chickadee/issues/1447
+- SwiftMutator, `--since <ref>` and `--changed-lines`:
+  https://github.com/Joseph-Cursio/SwiftMutator/pull/176
+- swift-mutation-testing: https://github.com/jwp23/swift-mutation-testing/pull/11
+- Understudy, 3h50m down to about 15 minutes by scoping to changed lines:
+  https://github.com/joeoct-oss/Understudy/pull/114
+
+Mutation in review elsewhere:
+- Arcmutate, the model for the reviewer experience (changed lines only,
+  annotations in the diff, seconds to run):
+  https://docs.arcmutate.com/docs/github/overview.html
+- Google, mutants shown in code review, with rules to suppress useless ones
+  such as logging lines: https://arxiv.org/abs/2102.11378
+- A 100% score from two mutants: https://github.com/jfolcini/agaric/issues/3691
+- Diff modes in other tools, and the blind spot for PRs that only weaken tests:
+  https://specstory.com/learning/test-quality/diff-scoped-mutation-testing
+
+Fail-before:
+- Proposal that only assertion failures count, plus the 80% figure:
+  https://github.com/agentic-templates/repo-template/issues/245 and
+  https://github.com/agentic-templates/repo-template/issues/244
+- A repo-local check that diffs collected test ids:
+  https://github.com/ScottHysom/claude-plugins/pull/681
+- Apex verify, model-written checks that must fail on old code, no Swift:
+  https://github.com/apex-engine-dev/apex-verify
+- Meta's generated tests that tell a diff from its parent:
+  https://www.alphaxiv.org/abs/2601.22832
+
+Receipts:
+- in-toto test-result predicate:
+  https://github.com/in-toto/attestation/blob/main/spec/predicates/test-result.md
+- attested, whose README says a receipt does not prove the tests are any good:
+  https://github.com/Praxso/attested
+- Repro, a card with VERIFIED, FLAGGED or UNVERIFIABLE and a "Missing" list:
+  https://github.com/DuhItzAniket/Repro
+- PDD Kit, "the pull request works as a receipt", Rust only, prototype:
+  https://githubnext.com/projects/pdd-kit/
+
+Triage, for the later stage:
+- opendrs, risk score and routing, no Swift: https://github.com/error-path/opendrs
+
+## Working agreements
+
+- Sample data comes from public repositories only. Do not run the tool on, or
+  mention, private or employer repositories anywhere in this repo.
+- Commit and push only when the owner asks.
+
+## Decisions by the owner (2026-12-08)
+
+1. Licence: MIT.
+2. The repository starts private and is made public later.
+3. The Phase 0 decision rule (half of usable PRs must build) stands.

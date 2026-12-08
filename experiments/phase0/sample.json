@@ -1,0 +1,482 @@
+[
+ {
+  "repo": "apple/swift-argument-parser",
+  "pr": 977,
+  "merged_at": "2026-10-24",
+  "files": 4,
+  "title": "check unique subcommand names",
+  "kind": "feature"
+ },
+ {
+  "repo": "apple/swift-argument-parser",
+  "pr": 966,
+  "merged_at": "2026-10-23",
+  "files": 7,
+  "title": "Escape `.list` completion candidates for fish",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-argument-parser",
+  "pr": 983,
+  "merged_at": "2026-10-05",
+  "files": 2,
+  "title": "Call validate() only once when parsing via ParsableArguments.parse(_:)",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-argument-parser",
+  "pr": 970,
+  "merged_at": "2026-09-16",
+  "files": 2,
+  "title": "Call validate() only once when parsing via ParsableArguments.parse(_:)",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-argument-parser",
+  "pr": 964,
+  "merged_at": "2026-09-16",
+  "files": 2,
+  "title": "Migrate the remaining subcommand end-to-end test to Swift Testing",
+  "kind": "other"
+ },
+ {
+  "repo": "apple/swift-argument-parser",
+  "pr": 961,
+  "merged_at": "2026-09-14",
+  "files": 3,
+  "title": "Fix --opt= silently consuming the next positional token",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-argument-parser",
+  "pr": 949,
+  "merged_at": "2026-09-01",
+  "files": 10,
+  "title": "Migrate ArgumentParserExampleTests to Swift Testing",
+  "kind": "other"
+ },
+ {
+  "repo": "apple/swift-argument-parser",
+  "pr": 942,
+  "merged_at": "2026-08-20",
+  "files": 7,
+  "title": "feat: add `helpBanner` to `CommandConfiguration`",
+  "kind": "feature"
+ },
+ {
+  "repo": "apple/swift-argument-parser",
+  "pr": 927,
+  "merged_at": "2026-08-10",
+  "files": 7,
+  "title": "Migrate HelpGeneration unit tests to Swift Testing",
+  "kind": "other"
+ },
+ {
+  "repo": "apple/swift-argument-parser",
+  "pr": 911,
+  "merged_at": "2026-06-04",
+  "files": 4,
+  "title": "Improve fish completions",
+  "kind": "feature"
+ },
+ {
+  "repo": "apple/swift-argument-parser",
+  "pr": 908,
+  "merged_at": "2026-05-27",
+  "files": 5,
+  "title": "Revert source break in 1.8.0 `parse` methods",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-argument-parser",
+  "pr": 745,
+  "merged_at": "2026-05-23",
+  "files": 6,
+  "title": "Make NameSpecification and its element ExpressibleByStringLiteral",
+  "kind": "feature"
+ },
+ {
+  "repo": "apple/swift-argument-parser",
+  "pr": 855,
+  "merged_at": "2026-04-06",
+  "files": 10,
+  "title": "Support async custom completion functions for `AsyncParsableCommand` via async/await",
+  "kind": "feature"
+ },
+ {
+  "repo": "apple/swift-argument-parser",
+  "pr": 866,
+  "merged_at": "2026-03-20",
+  "files": 2,
+  "title": "Fix --help in nested subcommands with default subcommands",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-argument-parser",
+  "pr": 864,
+  "merged_at": "2026-03-20",
+  "files": 3,
+  "title": "Improve zsh completions",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-argument-parser",
+  "pr": 859,
+  "merged_at": "2026-03-20",
+  "files": 3,
+  "title": "Prevent bash option reversion commands in bash completion function from being appended to bash history",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-argument-parser",
+  "pr": 873,
+  "merged_at": "2026-03-19",
+  "files": 2,
+  "title": "Fix OptionGroup type names appearing in help usage string",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-argument-parser",
+  "pr": 813,
+  "merged_at": "2026-01-12",
+  "files": 6,
+  "title": "Adds `aliases` to the dump-help output.",
+  "kind": "feature"
+ },
+ {
+  "repo": "apple/swift-argument-parser",
+  "pr": 838,
+  "merged_at": "2025-12-18",
+  "files": 4,
+  "title": "Fix handling of visibility with nested OptionGroups.",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-argument-parser",
+  "pr": 808,
+  "merged_at": "2025-12-17",
+  "files": 8,
+  "title": "Fix generated shell completion script handling of repeating & non-repeating positional arguments, flags & options",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-argument-parser",
+  "pr": 841,
+  "merged_at": "2025-12-15",
+  "files": 2,
+  "title": "Break ExpressibleByArgument default ambiguity",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-argument-parser",
+  "pr": 821,
+  "merged_at": "2025-10-01",
+  "files": 4,
+  "title": "Properly display help message of array of enum items option",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-argument-parser",
+  "pr": 811,
+  "merged_at": "2025-09-19",
+  "files": 7,
+  "title": "Escape single quotes in `shellCommand` completions for fish",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-argument-parser",
+  "pr": 802,
+  "merged_at": "2025-09-12",
+  "files": 5,
+  "title": "Add a parent command property wrapper to gain access to parent state",
+  "kind": "feature"
+ },
+ {
+  "repo": "apple/swift-argument-parser",
+  "pr": 801,
+  "merged_at": "2025-09-09",
+  "files": 7,
+  "title": "Consistently use enum raw value instead of description on the command line",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-collections",
+  "pr": 888,
+  "merged_at": "2026-11-30",
+  "files": 2,
+  "title": "[Containers] Fix spanwise zip indices on early exit",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-collections",
+  "pr": 887,
+  "merged_at": "2026-11-30",
+  "files": 2,
+  "title": "Fix BigSubstring.UTF16View == for slices starting on a trailing surrogate",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-collections",
+  "pr": 886,
+  "merged_at": "2026-11-30",
+  "files": 2,
+  "title": "Fix BigString UTF-16 backward indexing across chunk boundaries",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-collections",
+  "pr": 885,
+  "merged_at": "2026-11-30",
+  "files": 4,
+  "title": "[BitSet.Counted] Don't trap on ranges whose count overflows Int",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-collections",
+  "pr": 884,
+  "merged_at": "2026-11-30",
+  "files": 5,
+  "title": "[DequeModule] Keep items prepended from a throwing Iterable source at the front",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-collections",
+  "pr": 880,
+  "merged_at": "2026-11-30",
+  "files": 3,
+  "title": "[BasicContainers] Keep the items RigidArray copied before an Iterable source throws",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-collections",
+  "pr": 879,
+  "merged_at": "2026-11-30",
+  "files": 2,
+  "title": "[HashTreeCollections] Keep self's instances in TreeSet.union",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-collections",
+  "pr": 878,
+  "merged_at": "2026-11-30",
+  "files": 2,
+  "title": "[BasicContainers] Don't leak a zero-capacity allocation in RigidArray.setCapacity(0)",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-collections",
+  "pr": 873,
+  "merged_at": "2026-11-30",
+  "files": 2,
+  "title": "[SortedCollections] Keep the last key in SortedDictionary(keysWithValues:)",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-collections",
+  "pr": 848,
+  "merged_at": "2026-11-21",
+  "files": 4,
+  "title": "[TrailingElements] Don't deinitialize elements when the initializer throws",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-collections",
+  "pr": 870,
+  "merged_at": "2026-11-18",
+  "files": 2,
+  "title": "[BitCollections] Don't trap in BitArray shifts when the amount is Int.min",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-collections",
+  "pr": 869,
+  "merged_at": "2026-11-18",
+  "files": 3,
+  "title": "[RigidDictionary] Deallocate values buffer on deinit",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-collections",
+  "pr": 858,
+  "merged_at": "2026-11-18",
+  "files": 4,
+  "title": "[Rope] Don't take the same-leaf fast path in distance(from:to:in:) for shared leaves",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-collections",
+  "pr": 856,
+  "merged_at": "2026-11-16",
+  "files": 7,
+  "title": "An assortment of minor fixes",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-collections",
+  "pr": 855,
+  "merged_at": "2026-11-16",
+  "files": 8,
+  "title": "[BasicContainers] Make the hashed containers Sendable",
+  "kind": "feature"
+ },
+ {
+  "repo": "apple/swift-collections",
+  "pr": 847,
+  "merged_at": "2026-11-16",
+  "files": 3,
+  "title": "[BitCollections] Don't trap on BitSet[members:] closed ranges ending at Int.max",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-collections",
+  "pr": 846,
+  "merged_at": "2026-11-16",
+  "files": 4,
+  "title": "[BitCollections] Don't keep sign extension bits in BitSet(bitPattern:)",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-collections",
+  "pr": 845,
+  "merged_at": "2026-11-10",
+  "files": 2,
+  "title": "Fix ContainerIterator skip bounds",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-collections",
+  "pr": 817,
+  "merged_at": "2026-11-10",
+  "files": 6,
+  "title": "Add checkDrainableContainer and fix RigidArray's consumeLast recursion",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-collections",
+  "pr": 836,
+  "merged_at": "2026-11-06",
+  "files": 3,
+  "title": "[BasicContainers] Fix double destroy in UniqueDictionary.updateValue(forKey:with:)",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-collections",
+  "pr": 835,
+  "merged_at": "2026-11-06",
+  "files": 4,
+  "title": "[BasicContainers] Fix memoizedValue returning another key's value",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-collections",
+  "pr": 830,
+  "merged_at": "2026-11-05",
+  "files": 4,
+  "title": "[DequeModule] Make UniqueDeque Iterable without ContainersPreview",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-collections",
+  "pr": 829,
+  "merged_at": "2026-11-05",
+  "files": 2,
+  "title": "[SortedCollections] Collapse an empty root after removing a root key through _modify",
+  "kind": "fix"
+ },
+ {
+  "repo": "apple/swift-collections",
+  "pr": 827,
+  "merged_at": "2026-11-05",
+  "files": 5,
+  "title": "[BasicContainers] Make UniqueDictionary Equatable and Hashable with noncopyable contents",
+  "kind": "feature"
+ },
+ {
+  "repo": "apple/swift-collections",
+  "pr": 825,
+  "merged_at": "2026-11-05",
+  "files": 2,
+  "title": "[Heap] Make _checkInvariants() public in internal checks builds",
+  "kind": "fix"
+ },
+ {
+  "repo": "swiftlang/swift-markdown",
+  "pr": 298,
+  "merged_at": "2026-11-02",
+  "files": 2,
+  "title": "Fix table column alignment after spanned cells",
+  "kind": "fix"
+ },
+ {
+  "repo": "swiftlang/swift-markdown",
+  "pr": 259,
+  "merged_at": "2026-07-03",
+  "files": 2,
+  "title": "resolves #93 - allows backticks in code voice",
+  "kind": "fix"
+ },
+ {
+  "repo": "swiftlang/swift-markdown",
+  "pr": 280,
+  "merged_at": "2026-07-01",
+  "files": 2,
+  "title": "Render nested markup inside headings in HTMLFormatter",
+  "kind": "fix"
+ },
+ {
+  "repo": "swiftlang/swift-markdown",
+  "pr": 276,
+  "merged_at": "2026-06-22",
+  "files": 4,
+  "title": "Replace recursive CommonMark conversion with iterative traversal",
+  "kind": "fix"
+ },
+ {
+  "repo": "swiftlang/swift-markdown",
+  "pr": 274,
+  "merged_at": "2026-06-09",
+  "files": 2,
+  "title": "Escape HTML special characters in HTMLFormatter",
+  "kind": "fix"
+ },
+ {
+  "repo": "swiftlang/swift-markdown",
+  "pr": 272,
+  "merged_at": "2026-06-02",
+  "files": 2,
+  "title": "Fix a crash when the aside tag includes an en-dash and has no text afyer the tag-separator",
+  "kind": "fix"
+ },
+ {
+  "repo": "swiftlang/swift-markdown",
+  "pr": 250,
+  "merged_at": "2025-11-17",
+  "files": 2,
+  "title": "Fix #238 out of bounds crash when formatting tables",
+  "kind": "fix"
+ },
+ {
+  "repo": "swiftlang/swift-markdown",
+  "pr": 249,
+  "merged_at": "2025-11-05",
+  "files": 2,
+  "title": "un-revert \"Add preceding newlines before Doxygen commands\"",
+  "kind": "fix"
+ },
+ {
+  "repo": "swiftlang/swift-markdown",
+  "pr": 248,
+  "merged_at": "2025-10-30",
+  "files": 2,
+  "title": "Revert \"Add preceding newlines before Doxygen commands\"",
+  "kind": "other"
+ },
+ {
+  "repo": "swiftlang/swift-markdown",
+  "pr": 237,
+  "merged_at": "2025-10-29",
+  "files": 2,
+  "title": "Add preceding newlines before Doxygen commands",
+  "kind": "fix"
+ }
+]
