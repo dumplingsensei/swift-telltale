@@ -1,9 +1,9 @@
 # swift-telltale: plan
 
-**Status (2026-12-08):** Phase 0 is done and fail-before passed its decision
-rule. Phase 1's first step, the rebuild rule, is done. Nothing of the tool
-itself is built. The next action is a hands-on trial of SwiftMutator, under
-"Phase 1" below.
+**Status (2026-12-09):** Phase 0 is done and fail-before passed its decision
+rule. Phase 1's first two steps are done: the rebuild rule, and a trial of
+SwiftMutator, which passed. Nothing of the tool itself is built. The next
+action is the wrapper around SwiftMutator, step 3 under "Phase 1" below.
 Update this line whenever the state changes, so the file stays the place to start from.
 
 This file is the brief for whoever picks the project up, agent or human, with no
@@ -278,7 +278,42 @@ snapshot, finish the search for an existing report, and let the owner read
 the draft. The report describes what was observed and leaves the cause to
 the maintainers.
 
-Step 2, next: a hands-on trial of SwiftMutator on swift-collections. A desk
+Step 2, the trial of SwiftMutator, is done (2026-12-09) and it passed. Full
+report: `experiments/phase1-step2/REPORT.md`. The checks and the decision
+rule were written first (`PROTOCOL.md` in that folder). On two merged
+swift-collections PRs, 31 mutants:
+
+- The `@_alwaysEmitIntoClient` mutant that went stale in step 1 is reported
+  killed, with its code recorded as having run.
+- Every mutant the tool lists has a result, with the coverage step on or
+  off. Package traits reach its builds and tests.
+- Five of five verdicts agree with a hand check from a clean build.
+- 27 mutants took 321 seconds: 42 for the one build and baseline, then 6.6
+  seconds for a killed mutant and 13.5 for a survivor.
+- Not observed: a mutant whose code did not run, a timeout, a mutant that
+  does not compile, Swift Testing tests.
+
+Step 3, next: the wrapper. It is the first code of the tool itself.
+
+- List the mutants on the changed lines without running them
+  (`mutate-without-running --skip-coverage`, 2 seconds). That list is the
+  denominator.
+- Run the tool with `--skip-coverage` on a scratch copy with no build
+  folder, at a pinned commit of the tool.
+- Read `outcome` and `activated` from its results file and apply rule 2. A
+  listed mutant with no result is "not determinable". How a mutant was
+  killed (failed test or crash) changed between runs of the same mutant, so
+  the wrapper reports killed or not, and not the kind.
+- Check the tool's baseline against a run of its own: the same tests, all
+  passing.
+- Never publish the tool's results file as it is: its header names the
+  machine.
+- Give the wrapper tests of its own for the cases the trial did not see.
+- Decide how a survivor is worded. 12 of 27 mutants survive on the lines of
+  one merged fix, and some of those may sit in a guard that only saves work,
+  where no test could tell the difference.
+
+The brief the trial was run from, kept for reference. A desk
 survey (`experiments/phase1/TOOLS-SURVEY.md`) found it is the only one of
 the four tools surveyed with a switch that compiles in inlinable bodies, changed-line scoping
 and per-mutant output that keeps build errors, timeouts and not-covered
@@ -297,7 +332,7 @@ apart. Pin a commit, since it has no release. The trial must establish:
   Whether it shows "not reached" or "not determinable" follows rule 2.
 
 If it passes, wrap it. If not, write the small mutator described below,
-following the four rules above.
+following the four rules above. (It passed.)
 
 Optional, and cheap now that the harness exists: retry the 16 PRs that did not
 build in Phase 0 with one hunk reverted at a time, and with only the hunks
