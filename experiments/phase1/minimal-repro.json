@@ -2,81 +2,91 @@
  {
   "kind": "plain public function",
   "build_system": "swiftbuild",
-  "test_fails_after_incremental_rebuild": true,
-  "test_fails_after_touching_test_file": true,
-  "test_fails_after_clean_build": true,
-  "result": "correct"
+  "result": "correct",
+  "before_the_edit": "passes",
+  "after_incremental_rebuild": "fails: 2 is not 1",
+  "after_touching_test_file": "fails: 2 is not 1",
+  "after_clean_build": "fails: 2 is not 1"
  },
  {
   "kind": "plain public function",
   "build_system": "native",
-  "test_fails_after_incremental_rebuild": true,
-  "test_fails_after_touching_test_file": true,
-  "test_fails_after_clean_build": true,
-  "result": "correct"
+  "result": "correct",
+  "before_the_edit": "passes",
+  "after_incremental_rebuild": "fails: 2 is not 1",
+  "after_touching_test_file": "fails: 2 is not 1",
+  "after_clean_build": "fails: 2 is not 1"
  },
  {
   "kind": "@inlinable",
   "build_system": "swiftbuild",
-  "test_fails_after_incremental_rebuild": true,
-  "test_fails_after_touching_test_file": true,
-  "test_fails_after_clean_build": true,
-  "result": "correct"
+  "result": "correct",
+  "before_the_edit": "passes",
+  "after_incremental_rebuild": "fails: 2 is not 1",
+  "after_touching_test_file": "fails: 2 is not 1",
+  "after_clean_build": "fails: 2 is not 1"
  },
  {
   "kind": "@inlinable",
   "build_system": "native",
-  "test_fails_after_incremental_rebuild": true,
-  "test_fails_after_touching_test_file": true,
-  "test_fails_after_clean_build": true,
-  "result": "correct"
+  "result": "correct",
+  "before_the_edit": "passes",
+  "after_incremental_rebuild": "fails: 2 is not 1",
+  "after_touching_test_file": "fails: 2 is not 1",
+  "after_clean_build": "fails: 2 is not 1"
  },
  {
   "kind": "@_alwaysEmitIntoClient",
   "build_system": "swiftbuild",
-  "test_fails_after_incremental_rebuild": false,
-  "test_fails_after_touching_test_file": true,
-  "test_fails_after_clean_build": true,
-  "result": "STALE"
+  "result": "STALE",
+  "before_the_edit": "passes",
+  "after_incremental_rebuild": "passes",
+  "after_touching_test_file": "fails: 2 is not 1",
+  "after_clean_build": "fails: 2 is not 1"
  },
  {
   "kind": "@_alwaysEmitIntoClient",
   "build_system": "native",
-  "test_fails_after_incremental_rebuild": true,
-  "test_fails_after_touching_test_file": true,
-  "test_fails_after_clean_build": true,
-  "result": "correct"
+  "result": "correct",
+  "before_the_edit": "passes",
+  "after_incremental_rebuild": "fails: 2 is not 1",
+  "after_touching_test_file": "fails: 2 is not 1",
+  "after_clean_build": "fails: 2 is not 1"
  },
  {
   "kind": "@_transparent",
   "build_system": "swiftbuild",
-  "test_fails_after_incremental_rebuild": false,
-  "test_fails_after_touching_test_file": true,
-  "test_fails_after_clean_build": true,
-  "result": "STALE"
+  "result": "STALE",
+  "before_the_edit": "passes",
+  "after_incremental_rebuild": "passes",
+  "after_touching_test_file": "fails: 2 is not 1",
+  "after_clean_build": "fails: 2 is not 1"
  },
  {
   "kind": "@_transparent",
   "build_system": "native",
-  "test_fails_after_incremental_rebuild": false,
-  "test_fails_after_touching_test_file": true,
-  "test_fails_after_clean_build": true,
-  "result": "STALE"
+  "result": "STALE",
+  "before_the_edit": "passes",
+  "after_incremental_rebuild": "passes",
+  "after_touching_test_file": "fails: 2 is not 1",
+  "after_clean_build": "fails: 2 is not 1"
  },
  {
   "kind": "default argument",
   "build_system": "swiftbuild",
-  "test_fails_after_incremental_rebuild": true,
-  "test_fails_after_touching_test_file": true,
-  "test_fails_after_clean_build": true,
-  "result": "correct"
+  "result": "correct",
+  "before_the_edit": "passes",
+  "after_incremental_rebuild": "fails: 2 is not 1",
+  "after_touching_test_file": "fails: 2 is not 1",
+  "after_clean_build": "fails: 2 is not 1"
  },
  {
   "kind": "default argument",
   "build_system": "native",
-  "test_fails_after_incremental_rebuild": true,
-  "test_fails_after_touching_test_file": true,
-  "test_fails_after_clean_build": true,
-  "result": "correct"
+  "result": "correct",
+  "before_the_edit": "passes",
+  "after_incremental_rebuild": "fails: 2 is not 1",
+  "after_touching_test_file": "fails: 2 is not 1",
+  "after_clean_build": "fails: 2 is not 1"
  }
 ]

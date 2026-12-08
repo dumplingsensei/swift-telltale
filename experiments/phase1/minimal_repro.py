@@ -7,6 +7,11 @@ builds again on top and runs the test. If the test still passes, the test
 module is stale. Repeats for several kinds of declaration and both build
 systems.
 
+Each test run is read from its output, not its exit code: it has to execute
+exactly one test, and a failure has to be the expected assertion. A case only
+gets a verdict when its two controls (touch the test file and rebuild; delete
+the build folder and rebuild) both fail in the expected way.
+
     minimal_repro.py           run every case and write minimal-repro.json
 
 The packages are written under .work/phase1/repro/. Throwaway code.
@@ -14,6 +19,7 @@ The packages are written under .work/phase1/repro/. Throwaway code.
 
 import json
 import os
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -45,10 +51,25 @@ KINDS = {
     "default argument": ("public func answer(_ x: Int = 1) -> Int { x }\n", "= 1", "= 2"),
 }
 BUILD_SYSTEMS = {"swiftbuild": [], "native": ["--build-system", "native"]}
+PASSES, FAILS = "passes", "fails: 2 is not 1"
 
 
 def swift(args, cwd):
-    return subprocess.run(["swift", *args], cwd=cwd, capture_output=True, text=True).returncode
+    done = subprocess.run(["swift", *args], cwd=cwd, capture_output=True, text=True)
+    return done.returncode, done.stdout + done.stderr
+
+
+def run_test(root, flags):
+    """One of PASSES, FAILS, or a description of something else."""
+    code, text = swift(["test", "--skip-build", *flags], root)
+    ran = re.search(r"Executed (\d+) tests?, with (\d+) failures?", text)
+    if not ran or ran.group(1) != "1":
+        return "unexpected: did not execute exactly one test"
+    if code == 0 and ran.group(2) == "0":
+        return PASSES
+    if ran.group(2) == "1" and 'XCTAssertEqual failed: ("2") is not equal to ("1")' in text:
+        return FAILS
+    return "unexpected: failed some other way"
 
 
 def case(kind, build_system):
@@ -62,22 +83,19 @@ def case(kind, build_system):
     (root / "Sources" / "Lib" / "Lib.swift").write_text(before)
     (root / "Tests" / "LibTests" / "LibTests.swift").write_text(TEST)
 
-    build = ["build", "--build-tests", "-j", JOBS, *flags]
-    test = ["test", "--skip-build", *flags]
-    rec = {"kind": kind, "build_system": build_system}
-    if swift(build, root) != 0 or swift(test, root) != 0:
-        rec["result"] = "setup failed"
+    built = lambda: swift(["build", "--build-tests", "-j", JOBS, *flags], root)[0] == 0
+    rec = {"kind": kind, "build_system": build_system, "result": "invalid"}
+    rec["before_the_edit"] = run_test(root, flags) if built() else "build failed"
+    if rec["before_the_edit"] != PASSES:
         return rec
     (root / "Sources" / "Lib" / "Lib.swift").write_text(before.replace(old, new))
-    if swift(build, root) != 0:
-        rec["result"] = "rebuild failed"
-        return rec
-    rec["test_fails_after_incremental_rebuild"] = swift(test, root) != 0
+    rec["after_incremental_rebuild"] = run_test(root, flags) if built() else "build failed"
     os.utime(root / "Tests" / "LibTests" / "LibTests.swift")
-    rec["test_fails_after_touching_test_file"] = swift(build, root) == 0 and swift(test, root) != 0
+    rec["after_touching_test_file"] = run_test(root, flags) if built() else "build failed"
     shutil.rmtree(root / ".build")
-    rec["test_fails_after_clean_build"] = swift(build, root) == 0 and swift(test, root) != 0
-    rec["result"] = "correct" if rec["test_fails_after_incremental_rebuild"] else "STALE"
+    rec["after_clean_build"] = run_test(root, flags) if built() else "build failed"
+    if rec["after_touching_test_file"] == FAILS and rec["after_clean_build"] == FAILS:
+        rec["result"] = {FAILS: "correct", PASSES: "STALE"}.get(rec["after_incremental_rebuild"], "invalid")
     return rec
 
 
@@ -93,9 +111,9 @@ def main():
     for kind in KINDS:
         rows = [r for r in results if r["kind"] == kind]
         row = {r["build_system"]: r["result"] for r in rows}
-        word = lambda key: "correct" if all(r.get(key) for r in rows) else "STALE"
+        word = lambda key: "fails as it should" if all(r.get(key) == FAILS for r in rows) else "CHECK"
         print(f"| {kind} | {row['swiftbuild']} | {row['native']} | "
-              f"{word('test_fails_after_touching_test_file')} | {word('test_fails_after_clean_build')} |")
+              f"{word('after_touching_test_file')} | {word('after_clean_build')} |")
 
 
 if __name__ == "__main__":

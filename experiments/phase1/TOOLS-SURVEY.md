@@ -126,7 +126,7 @@ number. It runs three operators by default and seven with
 
 ## Reading
 
-SwiftMutator is the one tool worth a hands-on trial. It has a switch that
+Of the four tools surveyed, SwiftMutator is the one worth a hands-on trial. It has a switch that
 compiles in inlinable bodies, changed-line scoping, per-mutant output that
 keeps build errors, timeouts and not-covered apart, and an MIT licence. It has
 no release, so a trial pins a commit.
@@ -140,3 +140,9 @@ The trial has to establish what reading could not:
    `--skip-coverage`.
 3. Time about 30 mutants on a real PR with `--since --changed-lines`.
 4. Check that traits reach every build and test invocation.
+5. Check what is reported when the shared build fails.
+
+A wrapper has to keep two things visible that the tool itself plays down. A
+mutant whose switch never ran has `outcome: passed` and `activated: false`;
+it must not be counted as survived. And mutants dropped by the coverage step
+before any run must still be listed, as not reached.

@@ -1,6 +1,6 @@
 # Phase 0 report: does a fix PR's test fail on the pre-fix code?
 
-Run on 2026-12-08. Swift 6.4.2 (Xcode 27.2), macOS 27.2, arm64, 12 cores.
+Run on 2026-12-08. Swift 6.4.2 (Xcode 27.2), macOS 27.2.1, arm64, 12 cores.
 
 ## Result
 
@@ -351,8 +351,9 @@ fail-before is one more build and one more test run, not three.
    proven fixes were proven by tests that already existed.
 5. **Try hunk-level revert on the 16 C cases.** The plan made this mandatory
    only if C were the majority, and it is not. It is still the only way
-   fail-before can say anything about a feature PR, and file-level revert
-   already recovered 3 of 16.
+   fail-before can say anything about a feature PR, and the file-level
+   variants already recovered 3 of 16: two by reverting one source file, one
+   by keeping one test file.
 
 ## Reproducing
 

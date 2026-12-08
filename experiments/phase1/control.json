@@ -1,0 +1,50 @@
+[
+ {
+  "build_system": "swiftbuild",
+  "test_targets": [
+   "BasicContainersTests",
+   "BitCollectionsTests",
+   "ContainersTests",
+   "DequeTests",
+   "HashTreeCollectionsTests",
+   "RopeModuleTests",
+   "SortedCollectionsTests"
+  ],
+  "build_ok": true,
+  "build_s": 5.3,
+  "test_s": 96.0,
+  "test_rc": 0,
+  "test_timed_out": false,
+  "results_parsed": true,
+  "tests_run": 919,
+  "passed": 919,
+  "skipped": 0,
+  "failed": [],
+  "outcomes": "dc163013b154d42b",
+  "complete": true
+ },
+ {
+  "build_system": "native",
+  "test_targets": [
+   "BasicContainersTests",
+   "BitCollectionsTests",
+   "ContainersTests",
+   "DequeTests",
+   "HashTreeCollectionsTests",
+   "RopeModuleTests",
+   "SortedCollectionsTests"
+  ],
+  "build_ok": true,
+  "build_s": 0.8,
+  "test_s": 77.9,
+  "test_rc": 0,
+  "test_timed_out": false,
+  "results_parsed": true,
+  "tests_run": 919,
+  "passed": 919,
+  "skipped": 0,
+  "failed": [],
+  "outcomes": "dc163013b154d42b",
+  "complete": true
+ }
+]

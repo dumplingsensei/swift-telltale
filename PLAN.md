@@ -209,32 +209,38 @@ Three requirements for the engine came out of it:
 Step 1, the rebuild rule, is done (2026-12-08). Full report:
 `experiments/phase1/REPORT.md`. On 16 real edits to swift-collections:
 
-- A plain incremental `swift build` gave wrong test results for 2 of 16, both
-  times a test passing against code that was gone. Both edits were to
-  `@_alwaysEmitIntoClient` bodies. A two-target package reproduces it, and
-  also for `@_transparent`.
-- Deleting the build folder first (23 seconds), or touching every file of the
-  targets that depend on the edited one (median 11 seconds), was right 16 of
-  16 times.
-- `-disable-incremental-imports` does not help. `--build-system native` was
-  right 16 of 16 times but is deprecated and goes stale on `@_transparent`.
-- A hand-written runtime switch, declared `@usableFromInline` and built from
-  an empty build folder, turned a mutant on and off correctly in the function
-  that went stale. Rebuilt on top of an already instrumented build, it
-  answered to the wrong mutant number.
+- A plain incremental `swift build` gave test results different from a clean
+  build for 2 of 16, both times a test passing that should have failed. Both
+  edits were to `@_alwaysEmitIntoClient` bodies. A two-target package
+  reproduces it, and also for `@_transparent`.
+- Deleting the build folder first (23 seconds) is the reference. Touching
+  every file of the targets that depend on an edited one (median 11 seconds,
+  up to 31) agreed with it 16 of 16 times.
+- `-disable-incremental-imports` does not help. `--build-system native`
+  agreed 16 of 16 times, but it is deprecated, and in the two-target package
+  it goes stale on `@_transparent`.
+- A hand-written runtime switch, declared `@usableFromInline` or `public` and
+  built from an empty build folder, turned one mutant on and off correctly in
+  the function that went stale. With the default build system, renumbering
+  the switch in an already instrumented build and rebuilding on top left the
+  tests answering to the old number. The native build system got that right.
 
 Rules for the engine that follow:
 
 1. Compile mutants once behind a runtime switch, from an empty build folder.
-2. Record that a selected mutant's code ran. If it did not, the result is
-   "not determinable".
+2. Record whether a selected mutant's code ran. One that did not is never
+   reported as survived. From a fresh build it is "not reached by any test";
+   otherwise it is "not determinable".
 3. Any step that edits source and rebuilds (the fail-before revert, a mutant
    that cannot sit behind a switch) deletes the build folder first.
 4. Never build on top of an instrumented build folder.
 
+These rules are conservative. The experiment shows that the cheaper paths can
+be wrong, not how often they are.
+
 Step 2, next: a hands-on trial of SwiftMutator on swift-collections. A desk
-survey (`experiments/phase1/TOOLS-SURVEY.md`) found it is the only existing
-tool with a switch that compiles in inlinable bodies, changed-line scoping
+survey (`experiments/phase1/TOOLS-SURVEY.md`) found it is the only one of
+the four tools surveyed with a switch that compiles in inlinable bodies, changed-line scoping
 and per-mutant output that keeps build errors, timeouts and not-covered
 apart. Pin a commit, since it has no release. The trial must establish:
 
@@ -242,15 +248,22 @@ apart. Pin a commit, since it has no release. The trial must establish:
   catch is reported killed, with and without an existing `.build`;
 - that its coverage step does not drop such a mutant;
 - the time for about 30 mutants on a real PR with `--since --changed-lines`;
-- that package traits reach every build and test invocation.
+- that package traits reach every build and test invocation;
+- what it reports when the one shared build fails, and whether each mutant
+  then gets its own build error;
+- that nothing it leaves out is lost: it can report a mutant as `passed` with
+  `activated: false`, and can drop mutants in uncovered code before running
+  them. A wrapper must show both as "not reached", never as survived and
+  never by omission.
 
 If it passes, wrap it. If not, write the small mutator described below,
 following the four rules above.
 
 Optional, and cheap now that the harness exists: retry the 16 PRs that did not
 build in Phase 0 with one hunk reverted at a time, and with only the hunks
-inside existing function bodies reverted. Reverting one file at a time already
-recovered 3 of the 16.
+inside existing function bodies reverted. The file-level variants already
+found a failing test in 3 of the 16: two by reverting one source file, one by
+keeping one test file with all source reverted.
 
 The original brief for the tool survey, kept for the questions it lists.
 Before writing a mutator, try the existing
@@ -268,8 +281,10 @@ Wrap one if it is adequate. Otherwise write a small mutator with swift-syntax,
 starting with a few operators: negate a condition, swap a comparison, flip a
 boolean, replace a return value, remove a call whose result is unused.
 
-Lines that no test covers survive by definition, so coverage data can skip
-those runs and report them directly.
+A changed line that no test executes needs no mutant run. Report it directly
+as "not reached by any test", which is the plainest case of a line no test
+would notice. Keep it apart from "survived", and only say it when the
+coverage data comes from a fresh build in the configuration being reported.
 
 **Phase 2: the receipt.** One JSON file plus a Markdown summary that fits on
 one screen. Also emit SARIF, so GitHub shows survivors as annotations in the
