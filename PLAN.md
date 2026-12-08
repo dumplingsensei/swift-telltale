@@ -2,8 +2,9 @@
 
 **Status (2026-12-09):** Phase 0 is done and fail-before passed its decision
 rule. Phase 1's first two steps are done: the rebuild rule, and a trial of
-SwiftMutator, which passed. Nothing of the tool itself is built. The next
-action is the wrapper around SwiftMutator, step 3 under "Phase 1" below.
+SwiftMutator, whose rule came out as "wrap it, with one flag". Nothing of the
+tool itself is built. The next action is the wrapper around SwiftMutator,
+step 3 under "Phase 1" below.
 Update this line whenever the state changes, so the file stays the place to start from.
 
 This file is the brief for whoever picks the project up, agent or human, with no
@@ -278,37 +279,58 @@ snapshot, finish the search for an existing report, and let the owner read
 the draft. The report describes what was observed and leaves the cause to
 the maintainers.
 
-Step 2, the trial of SwiftMutator, is done (2026-12-09) and it passed. Full
-report: `experiments/phase1-step2/REPORT.md`. The checks and the decision
-rule were written first (`PROTOCOL.md` in that folder). On two merged
-swift-collections PRs, 31 mutants:
+Step 2, the trial of SwiftMutator, is done (2026-12-09). Full report:
+`experiments/phase1-step2/REPORT.md`. The checks and the decision rule were
+written first (`PROTOCOL.md` in that folder). Four of five checks pass. The
+fifth, telling outcomes apart from the results file, fails with the tool's
+default settings and passes with `--no-stop-at-first-failure`, and for that
+case the rule says: wrap it, with the flag. On two merged swift-collections
+PRs, 31 mutants, ten runs:
 
-- The `@_alwaysEmitIntoClient` mutant that went stale in step 1 is reported
-  killed, with its code recorded as having run.
-- Every mutant the tool lists has a result, with the coverage step on or
-  off. Package traits reach its builds and tests.
-- Five of five verdicts agree with a hand check from a clean build.
-- 27 mutants took 321 seconds: 42 for the one build and baseline, then 6.6
-  seconds for a killed mutant and 13.5 for a survivor.
-- Not observed: a mutant whose code did not run, a timeout, a mutant that
-  does not compile, Swift Testing tests.
+- A mutant in the `@_alwaysEmitIntoClient` body that went stale in step 1 is
+  reported killed, with its code recorded as having run.
+- Every mutant the tool lists has exactly one result, with the coverage step
+  on or off. Package traits reach its builds and tests.
+- Five of five verdicts agree with a hand check from a clean build. Killed
+  or survived never differed between runs of the same mutant.
+- By default the tool stops at the first failed test, and then labels a
+  mutant that also crashes the tests as a plain failed test (6 of 42). With
+  the flag the label fitted the log 23 of 23 times.
+- 27 mutants took 321 seconds with default settings and 420 with the flag:
+  42 for the one build and baseline, then about 13.4 seconds a mutant with
+  the flag.
+- A package made for the purpose showed the outcomes the PRs did not: a
+  mutant whose code does not run (`passed`, `activated: false`), a timeout,
+  two mutants that do not compile, and a Swift Testing test killing a
+  mutant. 15 of 15 as the source dictates.
+- When the shared build fails, the tool takes the mutant at fault out and
+  builds again in the same copy. That is what rule 4 forbids. The remaining
+  mutants came out right in the one case seen.
 
-Step 3, next: the wrapper. It is the first code of the tool itself.
+Step 3, next: the wrapper. It is the first code of the tool itself. Its
+terms, from the trial:
 
-- List the mutants on the changed lines without running them
-  (`mutate-without-running --skip-coverage`, 2 seconds). That list is the
-  denominator.
-- Run the tool with `--skip-coverage` on a scratch copy with no build
-  folder, at a pinned commit of the tool.
-- Read `outcome` and `activated` from its results file and apply rule 2. A
-  listed mutant with no result is "not determinable". How a mutant was
-  killed (failed test or crash) changed between runs of the same mutant, so
-  the wrapper reports killed or not, and not the kind.
+- Run the tool with `--no-stop-at-first-failure` and `--skip-coverage`, on a
+  scratch copy with no build folder, at a pinned commit of the tool.
+- List the mutants first (`mutate-without-running --skip-coverage`, about 2
+  seconds). Match them to results by place, operator and the text before
+  and after, not by the tool's identifier. A listed mutant with no result,
+  or more than one, is "not determinable".
+- Count changed lines too. In #885 the 27 mutants sit on 10 of 34 changed
+  lines. A changed line with no mutant is reported as that, and says nothing
+  about its tests.
+- Apply rule 2 to `outcome` and `activated`. Survived also needs a run that
+  exited by itself with status 0 and the full count of tests. Timeouts and
+  build errors are "not determinable", with the reason from the log.
+- If the tool reports a failed build, survivors and not-reached mutants of
+  that run are "not determinable" until a run with no failed build confirms
+  them. Work out how to get such a run.
 - Check the tool's baseline against a run of its own: the same tests, all
   passing.
 - Never publish the tool's results file as it is: its header names the
   machine.
-- Give the wrapper tests of its own for the cases the trial did not see.
+- Give the wrapper tests of its own, starting from the trial's fixture
+  package.
 - Decide how a survivor is worded. 12 of 27 mutants survive on the lines of
   one merged fix, and some of those may sit in a guard that only saves work,
   where no test could tell the difference.
@@ -332,7 +354,8 @@ apart. Pin a commit, since it has no release. The trial must establish:
   Whether it shows "not reached" or "not determinable" follows rule 2.
 
 If it passes, wrap it. If not, write the small mutator described below,
-following the four rules above. (It passed.)
+following the four rules above. (The outcome is above: wrap it, with one
+flag.)
 
 Optional, and cheap now that the harness exists: retry the 16 PRs that did not
 build in Phase 0 with one hunk reverted at a time, and with only the hunks

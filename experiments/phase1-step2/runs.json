@@ -4,7 +4,6 @@
   "since": "187c38b16",
   "head": "172e2d0ef",
   "test_filter": "^(ContainersTests)\\.",
-  "project_folder_held": "no build folder",
   "flags": [
    "run",
    "--since",
@@ -17,17 +16,20 @@
    "<config>",
    "--skip-coverage"
   ],
-  "wall_s": 45.0,
   "baseline_s": 30.1,
   "test_run_s": 3.1,
   "baseline_build_s": 22.4,
+  "baseline_tests_started": 58,
   "baseline_tests_executed": 58,
   "timeout_s": 20,
   "stops_at_first_failure": true,
   "coverage": false,
   "ended": "finished",
+  "mutants_left_out_by_coverage": 0,
   "planned_with_skip_coverage": 4,
-  "every_planned_mutant_has_a_result": true,
+  "every_planned_mutant_has_one_result": true,
+  "wall_s": 45.0,
+  "project_build_folder_before": "no build folder (as set up by hand; no inventory was kept)",
   "mutants": [
    {
     "path": "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift",
@@ -35,13 +37,20 @@
     "column": 56,
     "id": "Container+SpanwiseZip_d500e3cde9660cf1_ChangeArithmeticOperator_61_56_2374",
     "operator": "ChangeArithmeticOperator",
+    "before": "-",
+    "after": "+",
     "change": "changed - to +",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_earlyExitWithinSpan]"
+    ],
     "duration_s": 2.3,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": null
    },
    {
     "path": "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift",
@@ -49,13 +58,20 @@
     "column": 66,
     "id": "Container+SpanwiseZip_d500e3cde9660cf1_SwapTernary_61_66_2384",
     "operator": "SwapTernary",
+    "before": "a.isEmpty ? i : self.index(pi, offsetBy: ca - a.count)",
+    "after": "a.isEmpty ? self.index(pi, offsetBy: ca - a.count) :  i",
     "change": "swapped ternary operator",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_earlyExitWithinSpan]"
+    ],
     "duration_s": 2.1,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": null
    },
    {
     "path": "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift",
@@ -63,13 +79,20 @@
     "column": 57,
     "id": "Container+SpanwiseZip_d500e3cde9660cf1_ChangeArithmeticOperator_62_57_2443",
     "operator": "ChangeArithmeticOperator",
+    "before": "-",
+    "after": "+",
     "change": "changed - to +",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_earlyExitWithinSpan]"
+    ],
     "duration_s": 2.1,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": null
    },
    {
     "path": "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift",
@@ -77,13 +100,21 @@
     "column": 67,
     "id": "Container+SpanwiseZip_d500e3cde9660cf1_SwapTernary_62_67_2453",
     "operator": "SwapTernary",
+    "before": "b.isEmpty ? j : other.index(pj, offsetBy: cb - b.count)",
+    "after": "b.isEmpty ? other.index(pj, offsetBy: cb - b.count) :  j",
     "change": "swapped ternary operator",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 2,
+    "killed_by": [
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_earlyExitWithinSpan]",
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_spanLayouts]"
+    ],
     "duration_s": 2.1,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": null
    }
   ]
  },
@@ -92,7 +123,6 @@
   "since": "187c38b16",
   "head": "172e2d0ef",
   "test_filter": "^(ContainersTests)\\.",
-  "project_folder_held": "a build folder built from the unmutated commit",
   "flags": [
    "run",
    "--since",
@@ -105,17 +135,20 @@
    "<config>",
    "--skip-coverage"
   ],
-  "wall_s": 42.2,
   "baseline_s": 26.0,
   "test_run_s": 3.2,
   "baseline_build_s": 21.7,
+  "baseline_tests_started": 58,
   "baseline_tests_executed": 58,
   "timeout_s": 20,
   "stops_at_first_failure": true,
   "coverage": false,
   "ended": "finished",
+  "mutants_left_out_by_coverage": 0,
   "planned_with_skip_coverage": 4,
-  "every_planned_mutant_has_a_result": true,
+  "every_planned_mutant_has_one_result": true,
+  "wall_s": 42.2,
+  "project_build_folder_before": "a build folder built from the unmutated commit (as set up by hand; no inventory was kept)",
   "mutants": [
    {
     "path": "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift",
@@ -123,13 +156,20 @@
     "column": 56,
     "id": "Container+SpanwiseZip_d500e3cde9660cf1_ChangeArithmeticOperator_61_56_2374",
     "operator": "ChangeArithmeticOperator",
+    "before": "-",
+    "after": "+",
     "change": "changed - to +",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_earlyExitWithinSpan]"
+    ],
     "duration_s": 2.1,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": null
    },
    {
     "path": "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift",
@@ -137,13 +177,21 @@
     "column": 66,
     "id": "Container+SpanwiseZip_d500e3cde9660cf1_SwapTernary_61_66_2384",
     "operator": "SwapTernary",
+    "before": "a.isEmpty ? i : self.index(pi, offsetBy: ca - a.count)",
+    "after": "a.isEmpty ? self.index(pi, offsetBy: ca - a.count) :  i",
     "change": "swapped ternary operator",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 2,
+    "killed_by": [
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_earlyExitWithinSpan]",
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_spanLayouts]"
+    ],
     "duration_s": 2.3,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": null
    },
    {
     "path": "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift",
@@ -151,13 +199,20 @@
     "column": 57,
     "id": "Container+SpanwiseZip_d500e3cde9660cf1_ChangeArithmeticOperator_62_57_2443",
     "operator": "ChangeArithmeticOperator",
+    "before": "-",
+    "after": "+",
     "change": "changed - to +",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_earlyExitWithinSpan]"
+    ],
     "duration_s": 2.1,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": null
    },
    {
     "path": "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift",
@@ -165,13 +220,21 @@
     "column": 67,
     "id": "Container+SpanwiseZip_d500e3cde9660cf1_SwapTernary_62_67_2453",
     "operator": "SwapTernary",
+    "before": "b.isEmpty ? j : other.index(pj, offsetBy: cb - b.count)",
+    "after": "b.isEmpty ? other.index(pj, offsetBy: cb - b.count) :  j",
     "change": "swapped ternary operator",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 2,
+    "killed_by": [
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_earlyExitWithinSpan]",
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_spanLayouts]"
+    ],
     "duration_s": 2.2,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": null
    }
   ]
  },
@@ -180,7 +243,6 @@
   "since": "187c38b16",
   "head": "172e2d0ef",
   "test_filter": "^(ContainersTests)\\.",
-  "project_folder_held": "the same build folder",
   "flags": [
    "run",
    "--since",
@@ -195,17 +257,20 @@
    "--keep-all-logs",
    "--no-stop-at-first-failure"
   ],
-  "wall_s": 46.4,
   "baseline_s": 26.3,
   "test_run_s": 3.2,
   "baseline_build_s": 21.56,
+  "baseline_tests_started": 58,
   "baseline_tests_executed": 58,
   "timeout_s": 20,
   "stops_at_first_failure": false,
   "coverage": false,
   "ended": "finished",
+  "mutants_left_out_by_coverage": 0,
   "planned_with_skip_coverage": 4,
-  "every_planned_mutant_has_a_result": true,
+  "every_planned_mutant_has_one_result": true,
+  "wall_s": 46.4,
+  "project_build_folder_before": "the same build folder (as set up by hand; no inventory was kept)",
   "mutants": [
    {
     "path": "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift",
@@ -213,13 +278,24 @@
     "column": 56,
     "id": "Container+SpanwiseZip_d500e3cde9660cf1_ChangeArithmeticOperator_61_56_2374",
     "operator": "ChangeArithmeticOperator",
+    "before": "-",
+    "after": "+",
     "change": "changed - to +",
     "outcome": "runtimeError",
     "activated": true,
     "ended_by": "exited",
+    "exit_status": 1,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_earlyExitWithinSpan]"
+    ],
     "duration_s": 3.1,
-    "class": "killed by a crash"
+    "class": "killed, labelled a crash, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": true,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift",
@@ -227,13 +303,25 @@
     "column": 66,
     "id": "Container+SpanwiseZip_d500e3cde9660cf1_SwapTernary_61_66_2384",
     "operator": "SwapTernary",
+    "before": "a.isEmpty ? i : self.index(pi, offsetBy: ca - a.count)",
+    "after": "a.isEmpty ? self.index(pi, offsetBy: ca - a.count) :  i",
     "change": "swapped ternary operator",
     "outcome": "failed",
     "activated": true,
     "ended_by": "exited",
+    "exit_status": 1,
     "failed_test_count": 2,
+    "killed_by": [
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_earlyExitWithinSpan]",
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_spanLayouts]"
+    ],
     "duration_s": 3.2,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 58
+    }
    },
    {
     "path": "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift",
@@ -241,13 +329,24 @@
     "column": 57,
     "id": "Container+SpanwiseZip_d500e3cde9660cf1_ChangeArithmeticOperator_62_57_2443",
     "operator": "ChangeArithmeticOperator",
+    "before": "-",
+    "after": "+",
     "change": "changed - to +",
     "outcome": "runtimeError",
     "activated": true,
     "ended_by": "exited",
+    "exit_status": 1,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_earlyExitWithinSpan]"
+    ],
     "duration_s": 3.1,
-    "class": "killed by a crash"
+    "class": "killed, labelled a crash, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": true,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift",
@@ -255,13 +354,25 @@
     "column": 67,
     "id": "Container+SpanwiseZip_d500e3cde9660cf1_SwapTernary_62_67_2453",
     "operator": "SwapTernary",
+    "before": "b.isEmpty ? j : other.index(pj, offsetBy: cb - b.count)",
+    "after": "b.isEmpty ? other.index(pj, offsetBy: cb - b.count) :  j",
     "change": "swapped ternary operator",
     "outcome": "failed",
     "activated": true,
     "ended_by": "exited",
+    "exit_status": 1,
     "failed_test_count": 2,
+    "killed_by": [
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_earlyExitWithinSpan]",
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_spanLayouts]"
+    ],
     "duration_s": 3.2,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 58
+    }
    }
   ]
  },
@@ -270,7 +381,6 @@
   "since": "187c38b16",
   "head": "172e2d0ef",
   "test_filter": "^(ContainersTests)\\.",
-  "project_folder_held": "no build folder",
   "flags": [
    "run",
    "--since",
@@ -283,17 +393,20 @@
    "<config>",
    "--keep-all-logs"
   ],
-  "wall_s": 81.6,
   "baseline_s": 33.3,
   "test_run_s": 3.1,
   "baseline_build_s": 29.01,
+  "baseline_tests_started": 58,
   "baseline_tests_executed": 58,
   "timeout_s": 20,
   "stops_at_first_failure": true,
   "coverage": true,
   "ended": "finished",
+  "mutants_left_out_by_coverage": 0,
   "planned_with_skip_coverage": 4,
-  "every_planned_mutant_has_a_result": true,
+  "every_planned_mutant_has_one_result": true,
+  "wall_s": 81.6,
+  "project_build_folder_before": "no build folder (as set up by hand; no inventory was kept)",
   "mutants": [
    {
     "path": "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift",
@@ -301,13 +414,24 @@
     "column": 56,
     "id": "Container+SpanwiseZip_d500e3cde9660cf1_ChangeArithmeticOperator_61_56_2374",
     "operator": "ChangeArithmeticOperator",
+    "before": "-",
+    "after": "+",
     "change": "changed - to +",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_earlyExitWithinSpan]"
+    ],
     "duration_s": 2.1,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": true,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift",
@@ -315,13 +439,25 @@
     "column": 66,
     "id": "Container+SpanwiseZip_d500e3cde9660cf1_SwapTernary_61_66_2384",
     "operator": "SwapTernary",
+    "before": "a.isEmpty ? i : self.index(pi, offsetBy: ca - a.count)",
+    "after": "a.isEmpty ? self.index(pi, offsetBy: ca - a.count) :  i",
     "change": "swapped ternary operator",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 2,
+    "killed_by": [
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_earlyExitWithinSpan]",
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_spanLayouts]"
+    ],
     "duration_s": 2.1,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift",
@@ -329,13 +465,24 @@
     "column": 57,
     "id": "Container+SpanwiseZip_d500e3cde9660cf1_ChangeArithmeticOperator_62_57_2443",
     "operator": "ChangeArithmeticOperator",
+    "before": "-",
+    "after": "+",
     "change": "changed - to +",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_earlyExitWithinSpan]"
+    ],
     "duration_s": 2.2,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": true,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift",
@@ -343,13 +490,25 @@
     "column": 67,
     "id": "Container+SpanwiseZip_d500e3cde9660cf1_SwapTernary_62_67_2453",
     "operator": "SwapTernary",
+    "before": "b.isEmpty ? j : other.index(pj, offsetBy: cb - b.count)",
+    "after": "b.isEmpty ? other.index(pj, offsetBy: cb - b.count) :  j",
     "change": "swapped ternary operator",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 2,
+    "killed_by": [
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_earlyExitWithinSpan]",
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_spanLayouts]"
+    ],
     "duration_s": 2.1,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
    }
   ]
  },
@@ -358,7 +517,6 @@
   "since": "aaba16c8c",
   "head": "02363b16b",
   "test_filter": "^(BitCollectionsTests)\\.",
-  "project_folder_held": "no build folder",
   "flags": [
    "run",
    "--since",
@@ -372,17 +530,20 @@
    "--skip-coverage",
    "--keep-all-logs"
   ],
-  "wall_s": 321.3,
   "baseline_s": 41.7,
   "test_run_s": 13.7,
   "baseline_build_s": 23.91,
+  "baseline_tests_started": 129,
   "baseline_tests_executed": 129,
   "timeout_s": 68.7,
   "stops_at_first_failure": true,
   "coverage": false,
   "ended": "finished",
+  "mutants_left_out_by_coverage": 0,
   "planned_with_skip_coverage": 27,
-  "every_planned_mutant_has_a_result": true,
+  "every_planned_mutant_has_one_result": true,
+  "wall_s": 321.3,
+  "project_build_folder_before": "no build folder (as set up by hand; no inventory was kept)",
   "mutants": [
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -390,13 +551,22 @@
     "column": 33,
     "id": "BitSet.Counted_90ec3c72597404d3_RelationalOperatorReplacement_925_33_27310",
     "operator": "RelationalOperatorReplacement",
+    "before": "self.count == c",
+    "after": "true",
     "change": "replaced the comparison with true",
     "outcome": "passed",
     "activated": true,
     "ended_by": "exited",
+    "exit_status": 0,
     "failed_test_count": null,
+    "killed_by": [],
     "duration_s": 13.7,
-    "class": "survived, code ran"
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -404,13 +574,24 @@
     "column": 48,
     "id": "BitSet.Counted_90ec3c72597404d3_RelationalOperatorReplacement_925_48_27325",
     "operator": "RelationalOperatorReplacement",
+    "before": "self.count == c",
+    "after": "false",
     "change": "replaced the comparison with false",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isEqual]"
+    ],
     "duration_s": 6.8,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -418,13 +599,24 @@
     "column": 63,
     "id": "BitSet.Counted_90ec3c72597404d3_FlipBooleanLiteral_925_63_27340",
     "operator": "FlipBooleanLiteral",
+    "before": "false",
+    "after": "true",
     "change": "changed false to true",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isEqual]"
+    ],
     "duration_s": 6.7,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -432,13 +624,22 @@
     "column": 13,
     "id": "BitSet.Counted_90ec3c72597404d3_RelationalOperatorReplacement_1004_13_30047",
     "operator": "RelationalOperatorReplacement",
+    "before": "self.count <= c",
+    "after": "true",
     "change": "replaced the comparison with true",
     "outcome": "passed",
     "activated": true,
     "ended_by": "exited",
+    "exit_status": 0,
     "failed_test_count": null,
+    "killed_by": [],
     "duration_s": 13.5,
-    "class": "survived, code ran"
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -446,13 +647,22 @@
     "column": 24,
     "id": "BitSet.Counted_90ec3c72597404d3_RelationalBoundary_1004_24_30058",
     "operator": "RelationalBoundary",
+    "before": "<=",
+    "after": "<",
     "change": "changed <= to <",
     "outcome": "passed",
     "activated": true,
     "ended_by": "exited",
+    "exit_status": 0,
     "failed_test_count": null,
+    "killed_by": [],
     "duration_s": 13.6,
-    "class": "survived, code ran"
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -460,13 +670,24 @@
     "column": 24,
     "id": "BitSet.Counted_90ec3c72597404d3_RelationalOperatorReplacement_1004_24_30058",
     "operator": "RelationalOperatorReplacement",
+    "before": "<=",
+    "after": "==",
     "change": "changed <= to ==",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isSubset]"
+    ],
     "duration_s": 6.6,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -474,13 +695,24 @@
     "column": 43,
     "id": "BitSet.Counted_90ec3c72597404d3_FlipBooleanLiteral_1004_43_30077",
     "operator": "FlipBooleanLiteral",
+    "before": "false",
+    "after": "true",
     "change": "changed false to true",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isSubset]"
+    ],
     "duration_s": 6.6,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -488,13 +720,22 @@
     "column": 12,
     "id": "BitSet.Counted_90ec3c72597404d3_ReplaceBooleanValue_1006_12_30102",
     "operator": "ReplaceBooleanValue",
+    "before": "_bits.isSubset(of: other)",
+    "after": "true",
     "change": "replaced the Bool with true",
     "outcome": "passed",
     "activated": true,
     "ended_by": "exited",
+    "exit_status": 0,
     "failed_test_count": null,
+    "killed_by": [],
     "duration_s": 13.6,
-    "class": "survived, code ran"
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -502,13 +743,24 @@
     "column": 37,
     "id": "BitSet.Counted_90ec3c72597404d3_ReplaceBooleanValue_1006_37_30127",
     "operator": "ReplaceBooleanValue",
+    "before": "_bits.isSubset(of: other)",
+    "after": "false",
     "change": "replaced the Bool with false",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isSubset]"
+    ],
     "duration_s": 6.7,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -516,13 +768,22 @@
     "column": 33,
     "id": "BitSet.Counted_90ec3c72597404d3_RelationalOperatorReplacement_1087_33_32941",
     "operator": "RelationalOperatorReplacement",
+    "before": "self.count >= c",
+    "after": "true",
     "change": "replaced the comparison with true",
     "outcome": "passed",
     "activated": true,
     "ended_by": "exited",
+    "exit_status": 0,
     "failed_test_count": null,
+    "killed_by": [],
     "duration_s": 13.5,
-    "class": "survived, code ran"
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -530,13 +791,22 @@
     "column": 44,
     "id": "BitSet.Counted_90ec3c72597404d3_RelationalBoundary_1087_44_32952",
     "operator": "RelationalBoundary",
+    "before": ">=",
+    "after": ">",
     "change": "changed >= to >",
     "outcome": "passed",
     "activated": true,
     "ended_by": "exited",
+    "exit_status": 0,
     "failed_test_count": null,
+    "killed_by": [],
     "duration_s": 13.5,
-    "class": "survived, code ran"
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -544,13 +814,24 @@
     "column": 44,
     "id": "BitSet.Counted_90ec3c72597404d3_RelationalOperatorReplacement_1087_44_32952",
     "operator": "RelationalOperatorReplacement",
+    "before": ">=",
+    "after": "==",
     "change": "changed >= to ==",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isSuperset]"
+    ],
     "duration_s": 6.6,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -558,13 +839,24 @@
     "column": 63,
     "id": "BitSet.Counted_90ec3c72597404d3_FlipBooleanLiteral_1087_63_32971",
     "operator": "FlipBooleanLiteral",
+    "before": "false",
+    "after": "true",
     "change": "changed false to true",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isSuperset]"
+    ],
     "duration_s": 6.8,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -572,13 +864,22 @@
     "column": 12,
     "id": "BitSet.Counted_90ec3c72597404d3_ReplaceBooleanValue_1088_12_32990",
     "operator": "ReplaceBooleanValue",
+    "before": "_bits.isSuperset(of: other)",
+    "after": "true",
     "change": "replaced the Bool with true",
     "outcome": "passed",
     "activated": true,
     "ended_by": "exited",
+    "exit_status": 0,
     "failed_test_count": null,
+    "killed_by": [],
     "duration_s": 13.5,
-    "class": "survived, code ran"
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -586,13 +887,24 @@
     "column": 39,
     "id": "BitSet.Counted_90ec3c72597404d3_ReplaceBooleanValue_1088_39_33017",
     "operator": "ReplaceBooleanValue",
+    "before": "_bits.isSuperset(of: other)",
+    "after": "false",
     "change": "replaced the Bool with false",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isSuperset]"
+    ],
     "duration_s": 6.5,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -600,13 +912,22 @@
     "column": 24,
     "id": "BitSet.Counted_90ec3c72597404d3_RelationalBoundary_1179_24_36364",
     "operator": "RelationalBoundary",
+    "before": "<",
+    "after": "<=",
     "change": "changed < to <=",
     "outcome": "passed",
     "activated": true,
     "ended_by": "exited",
+    "exit_status": 0,
     "failed_test_count": null,
+    "killed_by": [],
     "duration_s": 13.8,
-    "class": "survived, code ran"
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -614,13 +935,22 @@
     "column": 24,
     "id": "BitSet.Counted_90ec3c72597404d3_RelationalOperatorReplacement_1179_24_36364",
     "operator": "RelationalOperatorReplacement",
+    "before": "<",
+    "after": "!=",
     "change": "changed < to !=",
     "outcome": "passed",
     "activated": true,
     "ended_by": "exited",
+    "exit_status": 0,
     "failed_test_count": null,
+    "killed_by": [],
     "duration_s": 13.8,
-    "class": "survived, code ran"
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -628,13 +958,24 @@
     "column": 27,
     "id": "BitSet.Counted_90ec3c72597404d3_RelationalOperatorReplacement_1179_27_36367",
     "operator": "RelationalOperatorReplacement",
+    "before": "self.count < c",
+    "after": "false",
     "change": "replaced the comparison with false",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isStrictSubset]"
+    ],
     "duration_s": 6.7,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -642,13 +983,24 @@
     "column": 42,
     "id": "BitSet.Counted_90ec3c72597404d3_FlipBooleanLiteral_1179_42_36382",
     "operator": "FlipBooleanLiteral",
+    "before": "false",
+    "after": "true",
     "change": "changed false to true",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isStrictSubset]"
+    ],
     "duration_s": 6.7,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -656,13 +1008,22 @@
     "column": 44,
     "id": "BitSet.Counted_90ec3c72597404d3_RelationalBoundary_1270_44_39774",
     "operator": "RelationalBoundary",
+    "before": ">",
+    "after": ">=",
     "change": "changed > to >=",
     "outcome": "passed",
     "activated": true,
     "ended_by": "exited",
+    "exit_status": 0,
     "failed_test_count": null,
+    "killed_by": [],
     "duration_s": 13.7,
-    "class": "survived, code ran"
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -670,13 +1031,22 @@
     "column": 44,
     "id": "BitSet.Counted_90ec3c72597404d3_RelationalOperatorReplacement_1270_44_39774",
     "operator": "RelationalOperatorReplacement",
+    "before": ">",
+    "after": "!=",
     "change": "changed > to !=",
     "outcome": "passed",
     "activated": true,
     "ended_by": "exited",
+    "exit_status": 0,
     "failed_test_count": null,
+    "killed_by": [],
     "duration_s": 13.5,
-    "class": "survived, code ran"
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -684,13 +1054,24 @@
     "column": 47,
     "id": "BitSet.Counted_90ec3c72597404d3_RelationalOperatorReplacement_1270_47_39777",
     "operator": "RelationalOperatorReplacement",
+    "before": "self.count > c",
+    "after": "false",
     "change": "replaced the comparison with false",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isStrictSuperset]"
+    ],
     "duration_s": 6.5,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -698,13 +1079,24 @@
     "column": 62,
     "id": "BitSet.Counted_90ec3c72597404d3_FlipBooleanLiteral_1270_62_39792",
     "operator": "FlipBooleanLiteral",
+    "before": "false",
+    "after": "true",
     "change": "changed false to true",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isStrictSuperset]"
+    ],
     "duration_s": 6.6,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -712,13 +1104,22 @@
     "column": 12,
     "id": "BitSet.Counted_90ec3c72597404d3_ReplaceBooleanValue_1271_12_39811",
     "operator": "ReplaceBooleanValue",
+    "before": "_bits.isStrictSuperset(of: other)",
+    "after": "true",
     "change": "replaced the Bool with true",
     "outcome": "passed",
     "activated": true,
     "ended_by": "exited",
+    "exit_status": 0,
     "failed_test_count": null,
+    "killed_by": [],
     "duration_s": 13.3,
-    "class": "survived, code ran"
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -726,13 +1127,24 @@
     "column": 45,
     "id": "BitSet.Counted_90ec3c72597404d3_ReplaceBooleanValue_1271_45_39844",
     "operator": "ReplaceBooleanValue",
+    "before": "_bits.isStrictSuperset(of: other)",
+    "after": "false",
     "change": "replaced the Bool with false",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isStrictSuperset]"
+    ],
     "duration_s": 6.7,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/InternalCollectionsUtilities/Range+Extras.swift",
@@ -740,13 +1152,28 @@
     "column": 8,
     "id": "Range+Extras_db5f86924be9ff61_NegateConditional_19_8_800",
     "operator": "NegateConditional",
+    "before": "overflow",
+    "after": "!(overflow)",
     "change": "negated the condition",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 5,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isEqual]",
+     "-[BitCollectionsTests.BitSetCountedTests test_isStrictSubset]",
+     "-[BitCollectionsTests.BitSetCountedTests test_isStrictSuperset]",
+     "-[BitCollectionsTests.BitSetCountedTests test_isSubset]",
+     "-[BitCollectionsTests.BitSetCountedTests test_isSuperset]"
+    ],
     "duration_s": 6.5,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/InternalCollectionsUtilities/Range+Extras.swift",
@@ -754,13 +1181,26 @@
     "column": 12,
     "id": "Range+Extras_db5f86924be9ff61_ReplaceReturnValue_20_12_835",
     "operator": "ReplaceReturnValue",
+    "before": "r",
+    "after": "nil",
     "change": "replaced the return value with nil",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 3,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isEqual]",
+     "-[BitCollectionsTests.BitSetCountedTests test_isStrictSuperset]",
+     "-[BitCollectionsTests.BitSetCountedTests test_isSuperset]"
+    ],
     "duration_s": 6.5,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
    }
   ]
  },
@@ -769,7 +1209,6 @@
   "since": "aaba16c8c",
   "head": "02363b16b",
   "test_filter": "^(BitCollectionsTests)\\.",
-  "project_folder_held": "no build folder",
   "flags": [
    "run",
    "--since",
@@ -782,17 +1221,20 @@
    "<config>",
    "--keep-all-logs"
   ],
-  "wall_s": 364.2,
   "baseline_s": 46.0,
   "test_run_s": 13.6,
   "baseline_build_s": 31.71,
+  "baseline_tests_started": 129,
   "baseline_tests_executed": 129,
   "timeout_s": 67.8,
   "stops_at_first_failure": true,
   "coverage": true,
   "ended": "finished",
+  "mutants_left_out_by_coverage": 0,
   "planned_with_skip_coverage": 27,
-  "every_planned_mutant_has_a_result": true,
+  "every_planned_mutant_has_one_result": true,
+  "wall_s": 364.2,
+  "project_build_folder_before": "no build folder (as set up by hand; no inventory was kept)",
   "mutants": [
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -800,13 +1242,22 @@
     "column": 33,
     "id": "BitSet.Counted_90ec3c72597404d3_RelationalOperatorReplacement_925_33_27310",
     "operator": "RelationalOperatorReplacement",
+    "before": "self.count == c",
+    "after": "true",
     "change": "replaced the comparison with true",
     "outcome": "passed",
     "activated": true,
     "ended_by": "exited",
+    "exit_status": 0,
     "failed_test_count": null,
+    "killed_by": [],
     "duration_s": 13.5,
-    "class": "survived, code ran"
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -814,13 +1265,24 @@
     "column": 48,
     "id": "BitSet.Counted_90ec3c72597404d3_RelationalOperatorReplacement_925_48_27325",
     "operator": "RelationalOperatorReplacement",
+    "before": "self.count == c",
+    "after": "false",
     "change": "replaced the comparison with false",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isEqual]"
+    ],
     "duration_s": 6.7,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -828,13 +1290,24 @@
     "column": 63,
     "id": "BitSet.Counted_90ec3c72597404d3_FlipBooleanLiteral_925_63_27340",
     "operator": "FlipBooleanLiteral",
+    "before": "false",
+    "after": "true",
     "change": "changed false to true",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isEqual]"
+    ],
     "duration_s": 6.4,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -842,13 +1315,22 @@
     "column": 13,
     "id": "BitSet.Counted_90ec3c72597404d3_RelationalOperatorReplacement_1004_13_30047",
     "operator": "RelationalOperatorReplacement",
+    "before": "self.count <= c",
+    "after": "true",
     "change": "replaced the comparison with true",
     "outcome": "passed",
     "activated": true,
     "ended_by": "exited",
+    "exit_status": 0,
     "failed_test_count": null,
+    "killed_by": [],
     "duration_s": 13.5,
-    "class": "survived, code ran"
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -856,13 +1338,22 @@
     "column": 24,
     "id": "BitSet.Counted_90ec3c72597404d3_RelationalBoundary_1004_24_30058",
     "operator": "RelationalBoundary",
+    "before": "<=",
+    "after": "<",
     "change": "changed <= to <",
     "outcome": "passed",
     "activated": true,
     "ended_by": "exited",
+    "exit_status": 0,
     "failed_test_count": null,
+    "killed_by": [],
     "duration_s": 13.6,
-    "class": "survived, code ran"
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -870,13 +1361,24 @@
     "column": 24,
     "id": "BitSet.Counted_90ec3c72597404d3_RelationalOperatorReplacement_1004_24_30058",
     "operator": "RelationalOperatorReplacement",
+    "before": "<=",
+    "after": "==",
     "change": "changed <= to ==",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isSubset]"
+    ],
     "duration_s": 6.6,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -884,13 +1386,24 @@
     "column": 43,
     "id": "BitSet.Counted_90ec3c72597404d3_FlipBooleanLiteral_1004_43_30077",
     "operator": "FlipBooleanLiteral",
+    "before": "false",
+    "after": "true",
     "change": "changed false to true",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isSubset]"
+    ],
     "duration_s": 6.5,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -898,13 +1411,22 @@
     "column": 12,
     "id": "BitSet.Counted_90ec3c72597404d3_ReplaceBooleanValue_1006_12_30102",
     "operator": "ReplaceBooleanValue",
+    "before": "_bits.isSubset(of: other)",
+    "after": "true",
     "change": "replaced the Bool with true",
     "outcome": "passed",
     "activated": true,
     "ended_by": "exited",
+    "exit_status": 0,
     "failed_test_count": null,
+    "killed_by": [],
     "duration_s": 13.5,
-    "class": "survived, code ran"
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -912,13 +1434,24 @@
     "column": 37,
     "id": "BitSet.Counted_90ec3c72597404d3_ReplaceBooleanValue_1006_37_30127",
     "operator": "ReplaceBooleanValue",
+    "before": "_bits.isSubset(of: other)",
+    "after": "false",
     "change": "replaced the Bool with false",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isSubset]"
+    ],
     "duration_s": 6.5,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -926,13 +1459,22 @@
     "column": 33,
     "id": "BitSet.Counted_90ec3c72597404d3_RelationalOperatorReplacement_1087_33_32941",
     "operator": "RelationalOperatorReplacement",
+    "before": "self.count >= c",
+    "after": "true",
     "change": "replaced the comparison with true",
     "outcome": "passed",
     "activated": true,
     "ended_by": "exited",
+    "exit_status": 0,
     "failed_test_count": null,
+    "killed_by": [],
     "duration_s": 13.6,
-    "class": "survived, code ran"
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -940,13 +1482,22 @@
     "column": 44,
     "id": "BitSet.Counted_90ec3c72597404d3_RelationalBoundary_1087_44_32952",
     "operator": "RelationalBoundary",
+    "before": ">=",
+    "after": ">",
     "change": "changed >= to >",
     "outcome": "passed",
     "activated": true,
     "ended_by": "exited",
+    "exit_status": 0,
     "failed_test_count": null,
+    "killed_by": [],
     "duration_s": 13.3,
-    "class": "survived, code ran"
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -954,13 +1505,24 @@
     "column": 44,
     "id": "BitSet.Counted_90ec3c72597404d3_RelationalOperatorReplacement_1087_44_32952",
     "operator": "RelationalOperatorReplacement",
+    "before": ">=",
+    "after": "==",
     "change": "changed >= to ==",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isSuperset]"
+    ],
     "duration_s": 6.5,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -968,13 +1530,24 @@
     "column": 63,
     "id": "BitSet.Counted_90ec3c72597404d3_FlipBooleanLiteral_1087_63_32971",
     "operator": "FlipBooleanLiteral",
+    "before": "false",
+    "after": "true",
     "change": "changed false to true",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isSuperset]"
+    ],
     "duration_s": 6.5,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -982,13 +1555,22 @@
     "column": 12,
     "id": "BitSet.Counted_90ec3c72597404d3_ReplaceBooleanValue_1088_12_32990",
     "operator": "ReplaceBooleanValue",
+    "before": "_bits.isSuperset(of: other)",
+    "after": "true",
     "change": "replaced the Bool with true",
     "outcome": "passed",
     "activated": true,
     "ended_by": "exited",
+    "exit_status": 0,
     "failed_test_count": null,
+    "killed_by": [],
     "duration_s": 13.5,
-    "class": "survived, code ran"
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -996,13 +1578,24 @@
     "column": 39,
     "id": "BitSet.Counted_90ec3c72597404d3_ReplaceBooleanValue_1088_39_33017",
     "operator": "ReplaceBooleanValue",
+    "before": "_bits.isSuperset(of: other)",
+    "after": "false",
     "change": "replaced the Bool with false",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isSuperset]"
+    ],
     "duration_s": 6.4,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -1010,13 +1603,22 @@
     "column": 24,
     "id": "BitSet.Counted_90ec3c72597404d3_RelationalBoundary_1179_24_36364",
     "operator": "RelationalBoundary",
+    "before": "<",
+    "after": "<=",
     "change": "changed < to <=",
     "outcome": "passed",
     "activated": true,
     "ended_by": "exited",
+    "exit_status": 0,
     "failed_test_count": null,
+    "killed_by": [],
     "duration_s": 13.5,
-    "class": "survived, code ran"
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -1024,13 +1626,22 @@
     "column": 24,
     "id": "BitSet.Counted_90ec3c72597404d3_RelationalOperatorReplacement_1179_24_36364",
     "operator": "RelationalOperatorReplacement",
+    "before": "<",
+    "after": "!=",
     "change": "changed < to !=",
     "outcome": "passed",
     "activated": true,
     "ended_by": "exited",
+    "exit_status": 0,
     "failed_test_count": null,
+    "killed_by": [],
     "duration_s": 13.3,
-    "class": "survived, code ran"
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -1038,13 +1649,24 @@
     "column": 27,
     "id": "BitSet.Counted_90ec3c72597404d3_RelationalOperatorReplacement_1179_27_36367",
     "operator": "RelationalOperatorReplacement",
+    "before": "self.count < c",
+    "after": "false",
     "change": "replaced the comparison with false",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isStrictSubset]"
+    ],
     "duration_s": 6.4,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -1052,13 +1674,24 @@
     "column": 42,
     "id": "BitSet.Counted_90ec3c72597404d3_FlipBooleanLiteral_1179_42_36382",
     "operator": "FlipBooleanLiteral",
+    "before": "false",
+    "after": "true",
     "change": "changed false to true",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isStrictSubset]"
+    ],
     "duration_s": 6.5,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -1066,13 +1699,22 @@
     "column": 44,
     "id": "BitSet.Counted_90ec3c72597404d3_RelationalBoundary_1270_44_39774",
     "operator": "RelationalBoundary",
+    "before": ">",
+    "after": ">=",
     "change": "changed > to >=",
     "outcome": "passed",
     "activated": true,
     "ended_by": "exited",
+    "exit_status": 0,
     "failed_test_count": null,
+    "killed_by": [],
     "duration_s": 13.2,
-    "class": "survived, code ran"
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -1080,13 +1722,22 @@
     "column": 44,
     "id": "BitSet.Counted_90ec3c72597404d3_RelationalOperatorReplacement_1270_44_39774",
     "operator": "RelationalOperatorReplacement",
+    "before": ">",
+    "after": "!=",
     "change": "changed > to !=",
     "outcome": "passed",
     "activated": true,
     "ended_by": "exited",
+    "exit_status": 0,
     "failed_test_count": null,
+    "killed_by": [],
     "duration_s": 13.3,
-    "class": "survived, code ran"
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -1094,13 +1745,24 @@
     "column": 47,
     "id": "BitSet.Counted_90ec3c72597404d3_RelationalOperatorReplacement_1270_47_39777",
     "operator": "RelationalOperatorReplacement",
+    "before": "self.count > c",
+    "after": "false",
     "change": "replaced the comparison with false",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isStrictSuperset]"
+    ],
     "duration_s": 6.4,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -1108,13 +1770,24 @@
     "column": 62,
     "id": "BitSet.Counted_90ec3c72597404d3_FlipBooleanLiteral_1270_62_39792",
     "operator": "FlipBooleanLiteral",
+    "before": "false",
+    "after": "true",
     "change": "changed false to true",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isStrictSuperset]"
+    ],
     "duration_s": 6.5,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -1122,13 +1795,22 @@
     "column": 12,
     "id": "BitSet.Counted_90ec3c72597404d3_ReplaceBooleanValue_1271_12_39811",
     "operator": "ReplaceBooleanValue",
+    "before": "_bits.isStrictSuperset(of: other)",
+    "after": "true",
     "change": "replaced the Bool with true",
     "outcome": "passed",
     "activated": true,
     "ended_by": "exited",
+    "exit_status": 0,
     "failed_test_count": null,
+    "killed_by": [],
     "duration_s": 13.4,
-    "class": "survived, code ran"
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
    },
    {
     "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
@@ -1136,13 +1818,24 @@
     "column": 45,
     "id": "BitSet.Counted_90ec3c72597404d3_ReplaceBooleanValue_1271_45_39844",
     "operator": "ReplaceBooleanValue",
+    "before": "_bits.isStrictSuperset(of: other)",
+    "after": "false",
     "change": "replaced the Bool with false",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isStrictSuperset]"
+    ],
     "duration_s": 6.5,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/InternalCollectionsUtilities/Range+Extras.swift",
@@ -1150,13 +1843,28 @@
     "column": 8,
     "id": "Range+Extras_db5f86924be9ff61_NegateConditional_19_8_800",
     "operator": "NegateConditional",
+    "before": "overflow",
+    "after": "!(overflow)",
     "change": "negated the condition",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 5,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isEqual]",
+     "-[BitCollectionsTests.BitSetCountedTests test_isStrictSubset]",
+     "-[BitCollectionsTests.BitSetCountedTests test_isStrictSuperset]",
+     "-[BitCollectionsTests.BitSetCountedTests test_isSubset]",
+     "-[BitCollectionsTests.BitSetCountedTests test_isSuperset]"
+    ],
     "duration_s": 6.6,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
    },
    {
     "path": "Sources/InternalCollectionsUtilities/Range+Extras.swift",
@@ -1164,13 +1872,1172 @@
     "column": 12,
     "id": "Range+Extras_db5f86924be9ff61_ReplaceReturnValue_20_12_835",
     "operator": "ReplaceReturnValue",
+    "before": "r",
+    "after": "nil",
     "change": "replaced the return value with nil",
     "outcome": "failed",
     "activated": true,
     "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
     "failed_test_count": 3,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isEqual]",
+     "-[BitCollectionsTests.BitSetCountedTests test_isStrictSuperset]",
+     "-[BitCollectionsTests.BitSetCountedTests test_isSuperset]"
+    ],
     "duration_s": 6.6,
-    "class": "killed by a failed test"
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
+   }
+  ]
+ },
+ "G": {
+  "pr": 888,
+  "since": "187c38b16",
+  "head": "172e2d0ef",
+  "test_filter": "^(ContainersTests)\\.",
+  "flags": [
+   "run",
+   "--since",
+   "<base>",
+   "--changed-lines",
+   "--skip-update-check",
+   "--workers",
+   "1",
+   "-c",
+   "<config>",
+   "--skip-coverage",
+   "--keep-all-logs"
+  ],
+  "baseline_s": 29.6,
+  "test_run_s": 3.0,
+  "baseline_build_s": 22.08,
+  "baseline_tests_started": 58,
+  "baseline_tests_executed": 58,
+  "timeout_s": 20,
+  "stops_at_first_failure": true,
+  "coverage": false,
+  "ended": "finished",
+  "mutants_left_out_by_coverage": 0,
+  "planned_with_skip_coverage": 4,
+  "every_planned_mutant_has_one_result": true,
+  "wall_s": 44.8,
+  "exit_status": 0,
+  "project_build_folder_before": {
+   "exists": false
+  },
+  "copy_build_folder_after": {
+   "exists": true,
+   "files": 9159,
+   "object_files": 738
+  },
+  "object_files_in_copy_identical_to_the_project's": 0,
+  "mutants": [
+   {
+    "path": "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift",
+    "line": 61,
+    "column": 56,
+    "id": "Container+SpanwiseZip_d500e3cde9660cf1_ChangeArithmeticOperator_61_56_2374",
+    "operator": "ChangeArithmeticOperator",
+    "before": "-",
+    "after": "+",
+    "change": "changed - to +",
+    "outcome": "failed",
+    "activated": true,
+    "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
+    "failed_test_count": 1,
+    "killed_by": [
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_earlyExitWithinSpan]"
+    ],
+    "duration_s": 2.0,
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": true,
+     "tests_executed": null
+    }
+   },
+   {
+    "path": "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift",
+    "line": 61,
+    "column": 66,
+    "id": "Container+SpanwiseZip_d500e3cde9660cf1_SwapTernary_61_66_2384",
+    "operator": "SwapTernary",
+    "before": "a.isEmpty ? i : self.index(pi, offsetBy: ca - a.count)",
+    "after": "a.isEmpty ? self.index(pi, offsetBy: ca - a.count) :  i",
+    "change": "swapped ternary operator",
+    "outcome": "failed",
+    "activated": true,
+    "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
+    "failed_test_count": 2,
+    "killed_by": [
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_earlyExitWithinSpan]",
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_spanLayouts]"
+    ],
+    "duration_s": 2.1,
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
+   },
+   {
+    "path": "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift",
+    "line": 62,
+    "column": 57,
+    "id": "Container+SpanwiseZip_d500e3cde9660cf1_ChangeArithmeticOperator_62_57_2443",
+    "operator": "ChangeArithmeticOperator",
+    "before": "-",
+    "after": "+",
+    "change": "changed - to +",
+    "outcome": "failed",
+    "activated": true,
+    "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
+    "failed_test_count": 1,
+    "killed_by": [
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_earlyExitWithinSpan]"
+    ],
+    "duration_s": 2.0,
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": true,
+     "tests_executed": null
+    }
+   },
+   {
+    "path": "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift",
+    "line": 62,
+    "column": 67,
+    "id": "Container+SpanwiseZip_d500e3cde9660cf1_SwapTernary_62_67_2453",
+    "operator": "SwapTernary",
+    "before": "b.isEmpty ? j : other.index(pj, offsetBy: cb - b.count)",
+    "after": "b.isEmpty ? other.index(pj, offsetBy: cb - b.count) :  j",
+    "change": "swapped ternary operator",
+    "outcome": "failed",
+    "activated": true,
+    "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
+    "failed_test_count": 2,
+    "killed_by": [
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_earlyExitWithinSpan]",
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_spanLayouts]"
+    ],
+    "duration_s": 2.0,
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
+   }
+  ]
+ },
+ "H": {
+  "pr": 888,
+  "since": "187c38b16",
+  "head": "172e2d0ef",
+  "test_filter": "^(ContainersTests)\\.",
+  "flags": [
+   "run",
+   "--since",
+   "<base>",
+   "--changed-lines",
+   "--skip-update-check",
+   "--workers",
+   "1",
+   "-c",
+   "<config>",
+   "--skip-coverage",
+   "--keep-all-logs"
+  ],
+  "baseline_s": 25.5,
+  "test_run_s": 3.1,
+  "baseline_build_s": 21.32,
+  "baseline_tests_started": 58,
+  "baseline_tests_executed": 58,
+  "timeout_s": 20,
+  "stops_at_first_failure": true,
+  "coverage": false,
+  "ended": "finished",
+  "mutants_left_out_by_coverage": 0,
+  "planned_with_skip_coverage": 4,
+  "every_planned_mutant_has_one_result": true,
+  "wall_s": 41.4,
+  "exit_status": 0,
+  "project_build_folder_before": {
+   "exists": true,
+   "files": 9126,
+   "object_files": 738
+  },
+  "copy_build_folder_after": {
+   "exists": true,
+   "files": 9361,
+   "object_files": 738
+  },
+  "object_files_in_copy_identical_to_the_project's": 0,
+  "mutants": [
+   {
+    "path": "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift",
+    "line": 61,
+    "column": 56,
+    "id": "Container+SpanwiseZip_d500e3cde9660cf1_ChangeArithmeticOperator_61_56_2374",
+    "operator": "ChangeArithmeticOperator",
+    "before": "-",
+    "after": "+",
+    "change": "changed - to +",
+    "outcome": "failed",
+    "activated": true,
+    "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
+    "failed_test_count": 1,
+    "killed_by": [
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_earlyExitWithinSpan]"
+    ],
+    "duration_s": 2.1,
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": true,
+     "tests_executed": null
+    }
+   },
+   {
+    "path": "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift",
+    "line": 61,
+    "column": 66,
+    "id": "Container+SpanwiseZip_d500e3cde9660cf1_SwapTernary_61_66_2384",
+    "operator": "SwapTernary",
+    "before": "a.isEmpty ? i : self.index(pi, offsetBy: ca - a.count)",
+    "after": "a.isEmpty ? self.index(pi, offsetBy: ca - a.count) :  i",
+    "change": "swapped ternary operator",
+    "outcome": "failed",
+    "activated": true,
+    "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
+    "failed_test_count": 1,
+    "killed_by": [
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_earlyExitWithinSpan]"
+    ],
+    "duration_s": 2.1,
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
+   },
+   {
+    "path": "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift",
+    "line": 62,
+    "column": 57,
+    "id": "Container+SpanwiseZip_d500e3cde9660cf1_ChangeArithmeticOperator_62_57_2443",
+    "operator": "ChangeArithmeticOperator",
+    "before": "-",
+    "after": "+",
+    "change": "changed - to +",
+    "outcome": "failed",
+    "activated": true,
+    "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
+    "failed_test_count": 1,
+    "killed_by": [
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_earlyExitWithinSpan]"
+    ],
+    "duration_s": 2.1,
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": true,
+     "tests_executed": null
+    }
+   },
+   {
+    "path": "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift",
+    "line": 62,
+    "column": 67,
+    "id": "Container+SpanwiseZip_d500e3cde9660cf1_SwapTernary_62_67_2453",
+    "operator": "SwapTernary",
+    "before": "b.isEmpty ? j : other.index(pj, offsetBy: cb - b.count)",
+    "after": "b.isEmpty ? other.index(pj, offsetBy: cb - b.count) :  j",
+    "change": "swapped ternary operator",
+    "outcome": "failed",
+    "activated": true,
+    "ended_by": "stoppedAtFailedTest",
+    "exit_status": null,
+    "failed_test_count": 2,
+    "killed_by": [
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_earlyExitWithinSpan]",
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_spanLayouts]"
+    ],
+    "duration_s": 2.1,
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": null
+    }
+   }
+  ]
+ },
+ "I": {
+  "pr": 888,
+  "since": "187c38b16",
+  "head": "172e2d0ef",
+  "test_filter": "^(ContainersTests)\\.",
+  "flags": [
+   "run",
+   "--since",
+   "<base>",
+   "--changed-lines",
+   "--skip-update-check",
+   "--workers",
+   "1",
+   "-c",
+   "<config>",
+   "--skip-coverage",
+   "--keep-all-logs",
+   "--no-stop-at-first-failure"
+  ],
+  "baseline_s": 26.5,
+  "test_run_s": 3.1,
+  "baseline_build_s": 22.0,
+  "baseline_tests_started": 58,
+  "baseline_tests_executed": 58,
+  "timeout_s": 20,
+  "stops_at_first_failure": false,
+  "coverage": false,
+  "ended": "finished",
+  "mutants_left_out_by_coverage": 0,
+  "planned_with_skip_coverage": 4,
+  "every_planned_mutant_has_one_result": true,
+  "wall_s": 44.7,
+  "exit_status": 0,
+  "project_build_folder_before": {
+   "exists": false
+  },
+  "copy_build_folder_after": {
+   "exists": true,
+   "files": 9159,
+   "object_files": 738
+  },
+  "object_files_in_copy_identical_to_the_project's": 0,
+  "mutants": [
+   {
+    "path": "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift",
+    "line": 61,
+    "column": 56,
+    "id": "Container+SpanwiseZip_d500e3cde9660cf1_ChangeArithmeticOperator_61_56_2374",
+    "operator": "ChangeArithmeticOperator",
+    "before": "-",
+    "after": "+",
+    "change": "changed - to +",
+    "outcome": "runtimeError",
+    "activated": true,
+    "ended_by": "exited",
+    "exit_status": 1,
+    "failed_test_count": 1,
+    "killed_by": [
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_earlyExitWithinSpan]"
+    ],
+    "duration_s": 3.0,
+    "class": "killed, labelled a crash, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": true,
+     "tests_executed": null
+    }
+   },
+   {
+    "path": "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift",
+    "line": 61,
+    "column": 66,
+    "id": "Container+SpanwiseZip_d500e3cde9660cf1_SwapTernary_61_66_2384",
+    "operator": "SwapTernary",
+    "before": "a.isEmpty ? i : self.index(pi, offsetBy: ca - a.count)",
+    "after": "a.isEmpty ? self.index(pi, offsetBy: ca - a.count) :  i",
+    "change": "swapped ternary operator",
+    "outcome": "failed",
+    "activated": true,
+    "ended_by": "exited",
+    "exit_status": 1,
+    "failed_test_count": 2,
+    "killed_by": [
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_earlyExitWithinSpan]",
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_spanLayouts]"
+    ],
+    "duration_s": 3.1,
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 58
+    }
+   },
+   {
+    "path": "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift",
+    "line": 62,
+    "column": 57,
+    "id": "Container+SpanwiseZip_d500e3cde9660cf1_ChangeArithmeticOperator_62_57_2443",
+    "operator": "ChangeArithmeticOperator",
+    "before": "-",
+    "after": "+",
+    "change": "changed - to +",
+    "outcome": "runtimeError",
+    "activated": true,
+    "ended_by": "exited",
+    "exit_status": 1,
+    "failed_test_count": 1,
+    "killed_by": [
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_earlyExitWithinSpan]"
+    ],
+    "duration_s": 3.0,
+    "class": "killed, labelled a crash, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": true,
+     "tests_executed": null
+    }
+   },
+   {
+    "path": "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift",
+    "line": 62,
+    "column": 67,
+    "id": "Container+SpanwiseZip_d500e3cde9660cf1_SwapTernary_62_67_2453",
+    "operator": "SwapTernary",
+    "before": "b.isEmpty ? j : other.index(pj, offsetBy: cb - b.count)",
+    "after": "b.isEmpty ? other.index(pj, offsetBy: cb - b.count) :  j",
+    "change": "swapped ternary operator",
+    "outcome": "failed",
+    "activated": true,
+    "ended_by": "exited",
+    "exit_status": 1,
+    "failed_test_count": 2,
+    "killed_by": [
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_earlyExitWithinSpan]",
+     "-[ContainersTests.Container_SpanwiseZip_Tests test_spanLayouts]"
+    ],
+    "duration_s": 3.1,
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 58
+    }
+   }
+  ]
+ },
+ "J": {
+  "pr": 885,
+  "since": "aaba16c8c",
+  "head": "02363b16b",
+  "test_filter": "^(BitCollectionsTests)\\.",
+  "flags": [
+   "run",
+   "--since",
+   "<base>",
+   "--changed-lines",
+   "--skip-update-check",
+   "--workers",
+   "1",
+   "-c",
+   "<config>",
+   "--skip-coverage",
+   "--keep-all-logs",
+   "--no-stop-at-first-failure"
+  ],
+  "baseline_s": 41.4,
+  "test_run_s": 13.5,
+  "baseline_build_s": 23.53,
+  "baseline_tests_started": 129,
+  "baseline_tests_executed": 129,
+  "timeout_s": 67.7,
+  "stops_at_first_failure": false,
+  "coverage": false,
+  "ended": "finished",
+  "mutants_left_out_by_coverage": 0,
+  "planned_with_skip_coverage": 27,
+  "every_planned_mutant_has_one_result": true,
+  "wall_s": 420.4,
+  "exit_status": 0,
+  "project_build_folder_before": {
+   "exists": false
+  },
+  "copy_build_folder_after": {
+   "exists": true,
+   "files": 9550,
+   "object_files": 739
+  },
+  "object_files_in_copy_identical_to_the_project's": 0,
+  "mutants": [
+   {
+    "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+    "line": 925,
+    "column": 33,
+    "id": "BitSet.Counted_90ec3c72597404d3_RelationalOperatorReplacement_925_33_27310",
+    "operator": "RelationalOperatorReplacement",
+    "before": "self.count == c",
+    "after": "true",
+    "change": "replaced the comparison with true",
+    "outcome": "passed",
+    "activated": true,
+    "ended_by": "exited",
+    "exit_status": 0,
+    "failed_test_count": null,
+    "killed_by": [],
+    "duration_s": 13.4,
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
+   },
+   {
+    "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+    "line": 925,
+    "column": 48,
+    "id": "BitSet.Counted_90ec3c72597404d3_RelationalOperatorReplacement_925_48_27325",
+    "operator": "RelationalOperatorReplacement",
+    "before": "self.count == c",
+    "after": "false",
+    "change": "replaced the comparison with false",
+    "outcome": "failed",
+    "activated": true,
+    "ended_by": "exited",
+    "exit_status": 1,
+    "failed_test_count": 2,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isEqual]",
+     "-[BitCollectionsTests.BitSetTest test_isEqual_to_integer_range]"
+    ],
+    "duration_s": 13.7,
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
+   },
+   {
+    "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+    "line": 925,
+    "column": 63,
+    "id": "BitSet.Counted_90ec3c72597404d3_FlipBooleanLiteral_925_63_27340",
+    "operator": "FlipBooleanLiteral",
+    "before": "false",
+    "after": "true",
+    "change": "changed false to true",
+    "outcome": "failed",
+    "activated": true,
+    "ended_by": "exited",
+    "exit_status": 1,
+    "failed_test_count": 2,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isEqual]",
+     "-[BitCollectionsTests.BitSetTest test_isEqual_to_integer_range]"
+    ],
+    "duration_s": 13.7,
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
+   },
+   {
+    "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+    "line": 1004,
+    "column": 13,
+    "id": "BitSet.Counted_90ec3c72597404d3_RelationalOperatorReplacement_1004_13_30047",
+    "operator": "RelationalOperatorReplacement",
+    "before": "self.count <= c",
+    "after": "true",
+    "change": "replaced the comparison with true",
+    "outcome": "passed",
+    "activated": true,
+    "ended_by": "exited",
+    "exit_status": 0,
+    "failed_test_count": null,
+    "killed_by": [],
+    "duration_s": 13.3,
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
+   },
+   {
+    "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+    "line": 1004,
+    "column": 24,
+    "id": "BitSet.Counted_90ec3c72597404d3_RelationalBoundary_1004_24_30058",
+    "operator": "RelationalBoundary",
+    "before": "<=",
+    "after": "<",
+    "change": "changed <= to <",
+    "outcome": "passed",
+    "activated": true,
+    "ended_by": "exited",
+    "exit_status": 0,
+    "failed_test_count": null,
+    "killed_by": [],
+    "duration_s": 13.5,
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
+   },
+   {
+    "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+    "line": 1004,
+    "column": 24,
+    "id": "BitSet.Counted_90ec3c72597404d3_RelationalOperatorReplacement_1004_24_30058",
+    "operator": "RelationalOperatorReplacement",
+    "before": "<=",
+    "after": "==",
+    "change": "changed <= to ==",
+    "outcome": "failed",
+    "activated": true,
+    "ended_by": "exited",
+    "exit_status": 1,
+    "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isSubset]"
+    ],
+    "duration_s": 13.5,
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
+   },
+   {
+    "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+    "line": 1004,
+    "column": 43,
+    "id": "BitSet.Counted_90ec3c72597404d3_FlipBooleanLiteral_1004_43_30077",
+    "operator": "FlipBooleanLiteral",
+    "before": "false",
+    "after": "true",
+    "change": "changed false to true",
+    "outcome": "failed",
+    "activated": true,
+    "ended_by": "exited",
+    "exit_status": 1,
+    "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isSubset]"
+    ],
+    "duration_s": 13.4,
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
+   },
+   {
+    "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+    "line": 1006,
+    "column": 12,
+    "id": "BitSet.Counted_90ec3c72597404d3_ReplaceBooleanValue_1006_12_30102",
+    "operator": "ReplaceBooleanValue",
+    "before": "_bits.isSubset(of: other)",
+    "after": "true",
+    "change": "replaced the Bool with true",
+    "outcome": "passed",
+    "activated": true,
+    "ended_by": "exited",
+    "exit_status": 0,
+    "failed_test_count": null,
+    "killed_by": [],
+    "duration_s": 13.5,
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
+   },
+   {
+    "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+    "line": 1006,
+    "column": 37,
+    "id": "BitSet.Counted_90ec3c72597404d3_ReplaceBooleanValue_1006_37_30127",
+    "operator": "ReplaceBooleanValue",
+    "before": "_bits.isSubset(of: other)",
+    "after": "false",
+    "change": "replaced the Bool with false",
+    "outcome": "failed",
+    "activated": true,
+    "ended_by": "exited",
+    "exit_status": 1,
+    "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isSubset]"
+    ],
+    "duration_s": 13.3,
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
+   },
+   {
+    "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+    "line": 1087,
+    "column": 33,
+    "id": "BitSet.Counted_90ec3c72597404d3_RelationalOperatorReplacement_1087_33_32941",
+    "operator": "RelationalOperatorReplacement",
+    "before": "self.count >= c",
+    "after": "true",
+    "change": "replaced the comparison with true",
+    "outcome": "passed",
+    "activated": true,
+    "ended_by": "exited",
+    "exit_status": 0,
+    "failed_test_count": null,
+    "killed_by": [],
+    "duration_s": 13.7,
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
+   },
+   {
+    "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+    "line": 1087,
+    "column": 44,
+    "id": "BitSet.Counted_90ec3c72597404d3_RelationalBoundary_1087_44_32952",
+    "operator": "RelationalBoundary",
+    "before": ">=",
+    "after": ">",
+    "change": "changed >= to >",
+    "outcome": "passed",
+    "activated": true,
+    "ended_by": "exited",
+    "exit_status": 0,
+    "failed_test_count": null,
+    "killed_by": [],
+    "duration_s": 13.2,
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
+   },
+   {
+    "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+    "line": 1087,
+    "column": 44,
+    "id": "BitSet.Counted_90ec3c72597404d3_RelationalOperatorReplacement_1087_44_32952",
+    "operator": "RelationalOperatorReplacement",
+    "before": ">=",
+    "after": "==",
+    "change": "changed >= to ==",
+    "outcome": "failed",
+    "activated": true,
+    "ended_by": "exited",
+    "exit_status": 1,
+    "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isSuperset]"
+    ],
+    "duration_s": 13.4,
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
+   },
+   {
+    "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+    "line": 1087,
+    "column": 63,
+    "id": "BitSet.Counted_90ec3c72597404d3_FlipBooleanLiteral_1087_63_32971",
+    "operator": "FlipBooleanLiteral",
+    "before": "false",
+    "after": "true",
+    "change": "changed false to true",
+    "outcome": "failed",
+    "activated": true,
+    "ended_by": "exited",
+    "exit_status": 1,
+    "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isSuperset]"
+    ],
+    "duration_s": 13.4,
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
+   },
+   {
+    "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+    "line": 1088,
+    "column": 12,
+    "id": "BitSet.Counted_90ec3c72597404d3_ReplaceBooleanValue_1088_12_32990",
+    "operator": "ReplaceBooleanValue",
+    "before": "_bits.isSuperset(of: other)",
+    "after": "true",
+    "change": "replaced the Bool with true",
+    "outcome": "passed",
+    "activated": true,
+    "ended_by": "exited",
+    "exit_status": 0,
+    "failed_test_count": null,
+    "killed_by": [],
+    "duration_s": 13.4,
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
+   },
+   {
+    "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+    "line": 1088,
+    "column": 39,
+    "id": "BitSet.Counted_90ec3c72597404d3_ReplaceBooleanValue_1088_39_33017",
+    "operator": "ReplaceBooleanValue",
+    "before": "_bits.isSuperset(of: other)",
+    "after": "false",
+    "change": "replaced the Bool with false",
+    "outcome": "failed",
+    "activated": true,
+    "ended_by": "exited",
+    "exit_status": 1,
+    "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isSuperset]"
+    ],
+    "duration_s": 13.5,
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
+   },
+   {
+    "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+    "line": 1179,
+    "column": 24,
+    "id": "BitSet.Counted_90ec3c72597404d3_RelationalBoundary_1179_24_36364",
+    "operator": "RelationalBoundary",
+    "before": "<",
+    "after": "<=",
+    "change": "changed < to <=",
+    "outcome": "passed",
+    "activated": true,
+    "ended_by": "exited",
+    "exit_status": 0,
+    "failed_test_count": null,
+    "killed_by": [],
+    "duration_s": 13.4,
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
+   },
+   {
+    "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+    "line": 1179,
+    "column": 24,
+    "id": "BitSet.Counted_90ec3c72597404d3_RelationalOperatorReplacement_1179_24_36364",
+    "operator": "RelationalOperatorReplacement",
+    "before": "<",
+    "after": "!=",
+    "change": "changed < to !=",
+    "outcome": "passed",
+    "activated": true,
+    "ended_by": "exited",
+    "exit_status": 0,
+    "failed_test_count": null,
+    "killed_by": [],
+    "duration_s": 13.3,
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
+   },
+   {
+    "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+    "line": 1179,
+    "column": 27,
+    "id": "BitSet.Counted_90ec3c72597404d3_RelationalOperatorReplacement_1179_27_36367",
+    "operator": "RelationalOperatorReplacement",
+    "before": "self.count < c",
+    "after": "false",
+    "change": "replaced the comparison with false",
+    "outcome": "failed",
+    "activated": true,
+    "ended_by": "exited",
+    "exit_status": 1,
+    "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isStrictSubset]"
+    ],
+    "duration_s": 13.6,
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
+   },
+   {
+    "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+    "line": 1179,
+    "column": 42,
+    "id": "BitSet.Counted_90ec3c72597404d3_FlipBooleanLiteral_1179_42_36382",
+    "operator": "FlipBooleanLiteral",
+    "before": "false",
+    "after": "true",
+    "change": "changed false to true",
+    "outcome": "failed",
+    "activated": true,
+    "ended_by": "exited",
+    "exit_status": 1,
+    "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isStrictSubset]"
+    ],
+    "duration_s": 13.4,
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
+   },
+   {
+    "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+    "line": 1270,
+    "column": 44,
+    "id": "BitSet.Counted_90ec3c72597404d3_RelationalBoundary_1270_44_39774",
+    "operator": "RelationalBoundary",
+    "before": ">",
+    "after": ">=",
+    "change": "changed > to >=",
+    "outcome": "passed",
+    "activated": true,
+    "ended_by": "exited",
+    "exit_status": 0,
+    "failed_test_count": null,
+    "killed_by": [],
+    "duration_s": 13.3,
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
+   },
+   {
+    "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+    "line": 1270,
+    "column": 44,
+    "id": "BitSet.Counted_90ec3c72597404d3_RelationalOperatorReplacement_1270_44_39774",
+    "operator": "RelationalOperatorReplacement",
+    "before": ">",
+    "after": "!=",
+    "change": "changed > to !=",
+    "outcome": "passed",
+    "activated": true,
+    "ended_by": "exited",
+    "exit_status": 0,
+    "failed_test_count": null,
+    "killed_by": [],
+    "duration_s": 13.4,
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
+   },
+   {
+    "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+    "line": 1270,
+    "column": 47,
+    "id": "BitSet.Counted_90ec3c72597404d3_RelationalOperatorReplacement_1270_47_39777",
+    "operator": "RelationalOperatorReplacement",
+    "before": "self.count > c",
+    "after": "false",
+    "change": "replaced the comparison with false",
+    "outcome": "failed",
+    "activated": true,
+    "ended_by": "exited",
+    "exit_status": 1,
+    "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isStrictSuperset]"
+    ],
+    "duration_s": 13.5,
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
+   },
+   {
+    "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+    "line": 1270,
+    "column": 62,
+    "id": "BitSet.Counted_90ec3c72597404d3_FlipBooleanLiteral_1270_62_39792",
+    "operator": "FlipBooleanLiteral",
+    "before": "false",
+    "after": "true",
+    "change": "changed false to true",
+    "outcome": "failed",
+    "activated": true,
+    "ended_by": "exited",
+    "exit_status": 1,
+    "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isStrictSuperset]"
+    ],
+    "duration_s": 13.4,
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
+   },
+   {
+    "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+    "line": 1271,
+    "column": 12,
+    "id": "BitSet.Counted_90ec3c72597404d3_ReplaceBooleanValue_1271_12_39811",
+    "operator": "ReplaceBooleanValue",
+    "before": "_bits.isStrictSuperset(of: other)",
+    "after": "true",
+    "change": "replaced the Bool with true",
+    "outcome": "passed",
+    "activated": true,
+    "ended_by": "exited",
+    "exit_status": 0,
+    "failed_test_count": null,
+    "killed_by": [],
+    "duration_s": 13.4,
+    "class": "survived, its code ran",
+    "log_shows": {
+     "a_failed_assertion": false,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
+   },
+   {
+    "path": "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+    "line": 1271,
+    "column": 45,
+    "id": "BitSet.Counted_90ec3c72597404d3_ReplaceBooleanValue_1271_45_39844",
+    "operator": "ReplaceBooleanValue",
+    "before": "_bits.isStrictSuperset(of: other)",
+    "after": "false",
+    "change": "replaced the Bool with false",
+    "outcome": "failed",
+    "activated": true,
+    "ended_by": "exited",
+    "exit_status": 1,
+    "failed_test_count": 1,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isStrictSuperset]"
+    ],
+    "duration_s": 13.3,
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
+   },
+   {
+    "path": "Sources/InternalCollectionsUtilities/Range+Extras.swift",
+    "line": 19,
+    "column": 8,
+    "id": "Range+Extras_db5f86924be9ff61_NegateConditional_19_8_800",
+    "operator": "NegateConditional",
+    "before": "overflow",
+    "after": "!(overflow)",
+    "change": "negated the condition",
+    "outcome": "failed",
+    "activated": true,
+    "ended_by": "exited",
+    "exit_status": 1,
+    "failed_test_count": 6,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isEqual]",
+     "-[BitCollectionsTests.BitSetCountedTests test_isStrictSubset]",
+     "-[BitCollectionsTests.BitSetCountedTests test_isStrictSuperset]",
+     "-[BitCollectionsTests.BitSetCountedTests test_isSubset]",
+     "-[BitCollectionsTests.BitSetCountedTests test_isSuperset]",
+     "-[BitCollectionsTests.BitSetTest test_isEqual_to_integer_range]"
+    ],
+    "duration_s": 13.2,
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
+   },
+   {
+    "path": "Sources/InternalCollectionsUtilities/Range+Extras.swift",
+    "line": 20,
+    "column": 12,
+    "id": "Range+Extras_db5f86924be9ff61_ReplaceReturnValue_20_12_835",
+    "operator": "ReplaceReturnValue",
+    "before": "r",
+    "after": "nil",
+    "change": "replaced the return value with nil",
+    "outcome": "failed",
+    "activated": true,
+    "ended_by": "exited",
+    "exit_status": 1,
+    "failed_test_count": 4,
+    "killed_by": [
+     "-[BitCollectionsTests.BitSetCountedTests test_isEqual]",
+     "-[BitCollectionsTests.BitSetCountedTests test_isStrictSuperset]",
+     "-[BitCollectionsTests.BitSetCountedTests test_isSuperset]",
+     "-[BitCollectionsTests.BitSetTest test_isEqual_to_integer_range]"
+    ],
+    "duration_s": 13.4,
+    "class": "killed, labelled a failed test, its code ran",
+    "log_shows": {
+     "a_failed_assertion": true,
+     "a_process_ended_by_a_signal": false,
+     "tests_executed": 129
+    }
    }
   ]
  }

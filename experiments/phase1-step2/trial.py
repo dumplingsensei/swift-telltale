@@ -165,13 +165,13 @@ def hand(args):
 
 
 def classify(m):
-    """One class per results line, from `outcome`, `activated` and `endedBy`. Anything else is said to be unknown."""
-    outcome, activated, ended = m.get("outcome"), m.get("activated"), m.get("endedBy")
+    """One class per results line, from `outcome` and `activated`. Anything else is said to be unknown."""
+    outcome, activated = m.get("outcome"), m.get("activated")
     ran = "its code ran" if activated is True else "its code not shown running"
     if outcome == "buildError":
-        if ended == "couldNotRun":
-            return "could not be run"
-        return "did not compile, taken out with others" if m.get("leftOutWithOthers") is True else "did not compile"
+        # One bucket in the file: the tool writes `endedBy: couldNotRun` both for a mutant it took out of
+        # the build because it does not compile and for one whose test command could not start.
+        return "not tested, build error" + (", taken out with others" if m.get("leftOutWithOthers") is True else "")
     if outcome == "timeout":
         return f"timed out, {ran}"
     if outcome == "failed":
@@ -200,6 +200,12 @@ def results(args):
 
 def plain(path):
     return re.sub(r"\x1b\[[0-9;]*m", "", Path(path).read_text(errors="replace"))
+
+
+def executed(log, target):
+    """How many tests the log says the target's bundle executed, or None if it does not say."""
+    found = re.findall(rf"Test Suite '{re.escape(target)}\.xctest' (?:passed|failed) at .*\n\s*Executed (\d+) tests?", log)
+    return int(found[-1]) if found else None
 
 
 def folder_state(build):
@@ -274,6 +280,7 @@ def collect(_args):
             "baseline_s": round(header["baselineSeconds"], 1), "test_run_s": round(header["testRunSeconds"], 1),
             "baseline_build_s": float(re.search(r"Build complete! \(([\d.]+) ?s", baseline_log).group(1)),
             "baseline_tests_started": len(set(re.findall(r"Test Case '(.+?)' started", baseline_log))),
+            "baseline_tests_executed": executed(baseline_log, target),
             "timeout_s": round(header["timeoutSeconds"], 1), "stops_at_first_failure": header["stopsAtFirstFailure"],
             "coverage": not header["skipCoverage"], "ended": end["reason"],
             "mutants_left_out_by_coverage": len(header.get("mutantsNotCovered", [])),
@@ -306,7 +313,8 @@ def collect(_args):
                 "log_shows": None if log is None else {
                     "a_failed_assertion": bool(re.search(r"error: -\[.+\] : ", log)),
                     "a_process_ended_by_a_signal": "exited with unexpected signal" in log,
-                    "tests_started": len(set(re.findall(r"Test Case '(.+?)' started", log)))}})
+                    # None when the bundle's run did not reach its summary, as when its process died.
+                    "tests_executed": executed(log, target)}})
         found[name] = rec
         print(name, pr, rec["wall_s"], len(mutants), rec["every_planned_mutant_has_one_result"])
     RUNS_OUT.write_text(json.dumps(found, indent=1) + "\n")

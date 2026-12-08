@@ -97,7 +97,7 @@ KILLED = "killed"
 SURVIVED = "survived, its code ran"
 NOT_RUN = "its code did not run"
 TIMED_OUT = "timed out"
-NO_COMPILE = "did not compile"
+NO_COMPILE = "not tested, build error"
 # (source line, text before, text after) -> the class the source dictates, and why.
 EXPECTED = {
     # Rank has `<` and nothing else, so any other comparison of two Ranks does not compile.
@@ -164,7 +164,7 @@ def reduce(cls):
         return KILLED
     if cls.startswith("timed out"):
         return TIMED_OUT
-    if cls.startswith("did not compile"):
+    if cls.startswith("not tested, build error"):
         return NO_COMPILE
     return cls
 
@@ -179,7 +179,8 @@ def main():
     code, secs, timed_out, text = tool("run", ["--workers", "1", "--keep-all-logs"], "run.out")
     found = re.search(r"^Results file: (.+)/results\.jsonl$", text, re.M)
     rec = {"exit_status": code, "timed_out": timed_out, "wall_s": secs, "planned": len(plan),
-           "what_the_tool_said_about_the_build": [line.strip() for line in text.splitlines() if line.strip()[:1] in "🔁⚠"]}
+           "what_the_tool_said_about_the_build": [line.strip() for line in text.splitlines()
+                                                  if line.strip().startswith(("🔁", "⚠"))]}
     if not found:
         rec["result"] = "the run left no results file"
         OUT.write_text(json.dumps(rec, indent=1, ensure_ascii=False) + "\n")
@@ -214,6 +215,9 @@ def main():
             "before": m["snapshot"]["before"], "after": m["snapshot"]["after"],
             "outcome": m["outcome"], "activated": m.get("activated"), "ended_by": m["endedBy"],
             "left_out_with_others": m.get("leftOutWithOthers"), "duration_s": round(m["durationSeconds"], 1),
+            # The file has one bucket for "does not compile" and "could not be run". The log says which.
+            "log_says_it_does_not_compile": ("taken out of the build, as it doesn't compile" in trial.plain(logs / m["log"])
+                                             if m["outcome"] == "buildError" and m.get("log") else None),
             "class": cls, "expected": want, "because": why,
             "agrees": None if want is None else reduce(cls) == want})
     judged = [m for m in rec["mutants"] if m["agrees"] is not None]
