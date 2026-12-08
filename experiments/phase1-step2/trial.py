@@ -14,6 +14,11 @@ that have to be the same every time.
         Apply one mutation by hand, build from no build folder, run the same
         tests and record the verdict in hand-checks.jsonl.
 
+    trial.py tool --name N --pr PR [--warm] [-- FLAGS ...]
+        Run SwiftMutator on a PR's changed lines in the trial clone and keep
+        what the report needs beside its output: what the project's build
+        folder held before, and whether the tool's copy reused it.
+
     trial.py results FILE
         Print a SwiftMutator results file as one line per mutant, with the
         class PROTOCOL.md's M4 asks for.
@@ -28,9 +33,12 @@ never touch the project the tool is working on. Throwaway code. Stdlib only.
 """
 
 import argparse
+import hashlib
 import json
+import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -45,7 +53,10 @@ LOGS = TRIAL / "hand-logs"
 CHECKS = HERE / "hand-checks.jsonl"
 BASELINES = HERE / "hand-baselines.json"
 RUNS_OUT = HERE / "runs.json"
+TOOL = ROOT / ".work" / "tools" / "SwiftMutator" / ".build" / "out" / "Products" / "Release" / "swift-mutator"
 PRS = {888: ("187c38b16", "172e2d0ef", "ContainersTests"), 885: ("aaba16c8c", "02363b16b", "BitCollectionsTests")}
+# The first six runs were started by hand from the shell. Later ones go through `tool`, which records
+# its own state, and are picked up from .work/trial/run-*.state.json.
 # run -> (PR, the tool's log folder, what the project folder held, flags besides the common ones)
 RUNS = {
     "A": (888, "Dec 9, 2026 at 3:18 AM", "no build folder", ["--skip-coverage"]),
@@ -104,6 +115,7 @@ def baseline(args):
     rec["complete"] = bool(rec["build_ok"] and rec["results_parsed"] and not rec["test_timed_out"]
                            and rec["test_rc"] == 0 and rec["tests_run"] and not rec["failed"]
                            and sorted(rec["roster"]) == sorted(args.targets)) if rec["build_ok"] else False
+    # A hand check is "not caught" only if every case of this run passes again, so skips are counted too.
     known = json.loads(BASELINES.read_text()) if BASELINES.exists() else {}
     known[key(head, args.targets, traits)] = {"commit": head, "targets": sorted(args.targets), "traits": traits, **rec}
     BASELINES.write_text(json.dumps(known, indent=1) + "\n")
@@ -116,47 +128,61 @@ def hand(args):
     base = known.get(key(head, args.targets, True))
     if not base or not base["complete"]:
         sys.exit("no complete baseline for this commit and these targets; run `baseline` first")
-    path = REPO / args.file
+    path = (REPO / args.file).resolve()
+    if args.file not in git("ls-files", "--", args.file).split("\n") or REPO.resolve() not in path.parents:
+        sys.exit(f"{args.file} is not a tracked file of the clone")
     lines = path.read_text().split("\n")
     line = lines[args.line - 1]
     at = len(line.encode()[:args.column - 1].decode())  # the tool's columns count UTF-8 bytes
     if line[at:at + len(args.before)] != args.before:
         sys.exit(f"{args.file}:{args.line}:{args.column} holds {line[at:at + len(args.before) + 8]!r}, not {args.before!r}")
     lines[args.line - 1] = line[:at] + args.after + line[at + len(args.before):]
-    path.write_text("\n".join(lines))
-    changed = git("diff", "--stat").strip().splitlines()[-1].strip()
     label = args.label or f"{Path(args.file).stem}-{args.line}-{args.column}"
-    rec = build_and_test(f"hand-{head[:10]}-{label}", args.targets, True)
+    try:
+        path.write_text("\n".join(lines))
+        changed = git("diff", "--stat").strip().splitlines()[-1].strip()
+        rec = build_and_test(f"hand-{head[:10]}-{label}", args.targets, True)
+    finally:
+        checkout(args.commit)
     why = rb.incomplete(rec, base["roster"])
     if not rec["build_ok"]:
         verdict = "does not build"
     elif why:
         verdict = f"unknown: {why}"
+    elif rec.get("test_rc") is None:
+        verdict = "unknown: no exit status"
+    elif rec["skipped"] != base["skipped"]:
+        verdict = "unknown: a test was skipped that the baseline ran"  # the roster holds ids, not outcomes
     else:
         verdict = "caught" if rec["failed"] else "not caught"
-    out = {"commit": head, "targets": sorted(args.targets), "file": args.file, "line": args.line,
-           "column": args.column, "before": args.before, "after": args.after, "diff": changed,
-           "verdict": verdict, **{k: v for k, v in rec.items() if k != "roster"}}
+    out = {"commit": head, "targets": sorted(args.targets), "tool_mutant": args.tool_id, "file": args.file,
+           "line": args.line, "column": args.column, "before": args.before, "after": args.after, "diff": changed,
+           "verdict": verdict, "roster_matches_baseline": rec.get("roster") == base["roster"], **rec}
     with CHECKS.open("a") as fh:
         fh.write(json.dumps(out) + "\n")
-    checkout(args.commit)
-    print(json.dumps({k: out[k] for k in ("file", "line", "column", "before", "after", "verdict", "tests_run",
+    print(json.dumps({k: out[k] for k in ("tool_mutant", "line", "before", "after", "verdict", "tests_run", "skipped",
                                            "failed", "test_rc", "build_s", "test_s") if k in out}))
 
 
 def classify(m):
-    """PROTOCOL.md, M4: exactly one class per mutant, from its results line alone."""
-    outcome, activated = m.get("outcome"), m.get("activated")
+    """One class per results line, from `outcome`, `activated` and `endedBy`. Anything else is said to be unknown."""
+    outcome, activated, ended = m.get("outcome"), m.get("activated"), m.get("endedBy")
+    ran = "its code ran" if activated is True else "its code not shown running"
     if outcome == "buildError":
-        return "did not compile"
+        if ended == "couldNotRun":
+            return "could not be run"
+        return "did not compile, taken out with others" if m.get("leftOutWithOthers") is True else "did not compile"
     if outcome == "timeout":
-        return "timed out"
-    if outcome in ("failed", "runtimeError"):
-        kind = "failed test" if outcome == "failed" else "crash"
-        return f"killed by a {kind}" if activated is True else f"killed by a {kind}, code not shown running"
+        return f"timed out, {ran}"
+    if outcome == "failed":
+        return f"killed, labelled a failed test, {ran}"
+    if outcome == "runtimeError":
+        return f"killed, labelled a crash, {ran}"
     if outcome == "passed":
-        return {True: "survived, code ran", False: "code not run"}.get(activated, "passed, activation unknown")
-    return f"unclassified ({outcome})"
+        if activated is True:
+            return "survived, its code ran"
+        return "its code did not run" if activated is False else "passed, activation not recorded"
+    return f"unknown outcome ({outcome})"
 
 
 def results(args):
@@ -172,41 +198,117 @@ def results(args):
             print(json.dumps({k: m[k] for k in keep if k in m}))
 
 
+def plain(path):
+    return re.sub(r"\x1b\[[0-9;]*m", "", Path(path).read_text(errors="replace"))
+
+
+def folder_state(build):
+    """What a build folder holds: how many files, how many object files, and a digest of each object file."""
+    if not build.is_dir():
+        return {"exists": False}
+    files = [f for f in build.rglob("*") if f.is_file()]
+    objects = {str(f.relative_to(build)): hashlib.sha256(f.read_bytes()).hexdigest() for f in files if f.suffix == ".o"}
+    return {"exists": True, "files": len(files), "object_files": len(objects), "objects": objects}
+
+
+def tool(args):
+    """One run of SwiftMutator on a PR's changed lines, with the state before and after."""
+    base, head, target = PRS[args.pr]
+    project = TRIAL / "swift-collections"
+    run_git = lambda *a: subprocess.run(["git", *a], cwd=project, check=True, capture_output=True, text=True).stdout
+    run_git("checkout", "-q", "-f", "--detach", head)
+    run_git("clean", "-q", "-fdx")  # also removes the build folder
+    config = TRIAL / "conf" / f"{args.pr}.yml"
+    state = {"name": args.name, "pr": args.pr, "flags": args.flags}
+    if args.warm:
+        code, secs, _ = rb.phase0.logged(["swift", "build", "--build-tests", "-j", rb.JOBS, *rb.TRAITS], project,
+                                         TRIAL / f"run-{args.pr}-{args.name}.prebuild.log", rb.BUILD_TIMEOUT)
+        if code:
+            sys.exit("the unmutated build failed")
+        state["prebuild_s"] = secs
+    before = folder_state(project / ".build")
+    cmd = [str(TOOL), "run", "--since", base, "--changed-lines", "--skip-update-check", "--workers", "1",
+           "-c", str(config), *args.flags]
+    started = time.time()
+    code, secs, timed_out = rb.phase0.logged(cmd, project, TRIAL / f"run-{args.pr}-{args.name}.out", 3600)
+    after = folder_state(TRIAL / "swift-collections_mutated.noindex" / ".build")
+    reused = sum(1 for path, sha in after.get("objects", {}).items() if before.get("objects", {}).get(path) == sha)
+    found = re.search(r"^Results file: (.+)/results\.jsonl$", plain(TRIAL / f"run-{args.pr}-{args.name}.out"), re.M)
+    state.update({"exit_status": code, "timed_out": timed_out, "wall_s": secs, "started": started,
+                  "log_folder": Path(found.group(1)).name if found else None,
+                  "project_build_folder_before": {k: v for k, v in before.items() if k != "objects"},
+                  "copy_build_folder_after": {k: v for k, v in after.items() if k != "objects"},
+                  "object_files_in_copy_identical_to_the_project's": reused})
+    (TRIAL / f"run-{args.name}.state.json").write_text(json.dumps(state, indent=1))
+    print(json.dumps(state))
+
+
+def identity(path, line, column, operator, snapshot):
+    return (path, line, column, operator, snapshot["before"], snapshot["after"])
+
+
 def collect(_args):
-    import re
     found = {}
-    for name, (pr, folder, state, flags) in RUNS.items():
+    runs = dict(RUNS)
+    for state_file in sorted(TRIAL.glob("run-*.state.json")):
+        state = json.loads(state_file.read_text())
+        runs[state["name"]] = (state["pr"], state["log_folder"], state, state["flags"])
+    for name, (pr, folder, state, flags) in runs.items():
         base, head, target = PRS[pr]
         logs = TRIAL / "swift-collections_muter_logs" / folder
         lines = [json.loads(line) for line in (logs / "results.jsonl").read_text().splitlines()]
         header, end = lines[0], lines[-1]
-        if header["kind"] != "header" or end["kind"] != "end":
-            sys.exit(f"run {name}: the results file is not whole")
-        planned = sorted(m["id"] for f in json.loads((TRIAL / f"plan-{pr}.json").read_text())["mappings"]
-                         for m in f["mappings"])
         mutants = sorted((m for m in lines if m["kind"] == "mutant"),
                          key=lambda m: (m["path"], m["line"], m["column"], m["mutationOperatorId"]))
-        out = (TRIAL / f"run-{pr}-{name}.out").read_text()
-        log = re.sub(r"\x1b\[[0-9;]*m", "", (logs / "baseline run.log").read_text(errors="replace"))
-        minutes, seconds = re.search(r"cpu (?:(\d+):)?([\d.]+) total", out).groups()
-        found[name] = {
+        if (header["kind"] != "header" or end["kind"] != "end" or end.get("recorded") != len(mutants)
+                or {line["kind"] for line in lines} - {"header", "mutant", "end"} or any("rerun" in m for m in mutants)):
+            sys.exit(f"run {name}: the results file is not one whole session of first runs")
+        plan = [m for f in json.loads((TRIAL / f"plan-{pr}.json").read_text())["mappings"] for m in f["mappings"]]
+        planned = sorted(identity(m["filePath"], m["position"]["line"], m["position"]["column"],
+                                  m["mutationOperatorId"], m["snapshot"]) for m in plan)
+        got = sorted(identity(m["path"], m["line"], m["column"], m["mutationOperatorId"], m["snapshot"]) for m in mutants)
+        baseline_log = plain(logs / "baseline run.log")
+        rec = {
             "pr": pr, "since": base, "head": head, "test_filter": f"^({target})\\.",
-            "project_folder_held": state, "flags": COMMON + flags,
-            "wall_s": round(int(minutes or 0) * 60 + float(seconds), 1),
+            "flags": COMMON + flags,
             "baseline_s": round(header["baselineSeconds"], 1), "test_run_s": round(header["testRunSeconds"], 1),
-            "baseline_build_s": float(re.search(r"Build complete! \(([\d.]+) ?s", log).group(1)),
-            "baseline_tests_executed": max(int(n) for n in re.findall(r"Executed (\d+) tests", log)),
+            "baseline_build_s": float(re.search(r"Build complete! \(([\d.]+) ?s", baseline_log).group(1)),
+            "baseline_tests_started": len(set(re.findall(r"Test Case '(.+?)' started", baseline_log))),
             "timeout_s": round(header["timeoutSeconds"], 1), "stops_at_first_failure": header["stopsAtFirstFailure"],
             "coverage": not header["skipCoverage"], "ended": end["reason"],
+            "mutants_left_out_by_coverage": len(header.get("mutantsNotCovered", [])),
             "planned_with_skip_coverage": len(planned),
-            "every_planned_mutant_has_a_result": planned == sorted(m["switchID"] for m in mutants),
-            "mutants": [{"path": m["path"], "line": m["line"], "column": m["column"], "id": m["switchID"],
-                         "operator": m["mutationOperatorId"], "change": m["snapshot"]["description"],
-                         "outcome": m["outcome"], "activated": m.get("activated"), "ended_by": m["endedBy"],
-                         "failed_test_count": m.get("failedTestCount"), "duration_s": round(m["durationSeconds"], 1),
-                         "class": classify(m)} for m in mutants],
+            # By place, operator and the text before and after, not by the tool's id.
+            "every_planned_mutant_has_one_result": planned == got and len(set(got)) == len(got),
         }
-        print(name, pr, found[name]["wall_s"], len(mutants), found[name]["every_planned_mutant_has_a_result"])
+        if isinstance(state, dict):
+            rec.update({"wall_s": state["wall_s"], "exit_status": state["exit_status"],
+                        "project_build_folder_before": state["project_build_folder_before"],
+                        "copy_build_folder_after": state["copy_build_folder_after"],
+                        "object_files_in_copy_identical_to_the_project's":
+                            state["object_files_in_copy_identical_to_the_project's"]})
+        else:
+            minutes, seconds = re.search(r"cpu (?:(\d+):)?([\d.]+) total", (TRIAL / f"run-{pr}-{name}.out").read_text()).groups()
+            rec.update({"wall_s": round(int(minutes or 0) * 60 + float(seconds), 1),
+                        "project_build_folder_before": f"{state} (as set up by hand; no inventory was kept)"})
+        rec["mutants"] = []
+        for m in mutants:
+            log = plain(logs / m["log"]) if m.get("log") and (logs / m["log"]).exists() else None
+            rec["mutants"].append({
+                "path": m["path"], "line": m["line"], "column": m["column"], "id": m["switchID"],
+                "operator": m["mutationOperatorId"], "before": m["snapshot"]["before"], "after": m["snapshot"]["after"],
+                "change": m["snapshot"]["description"], "outcome": m["outcome"], "activated": m.get("activated"),
+                "ended_by": m["endedBy"], "exit_status": m.get("exitStatus"),
+                "failed_test_count": m.get("failedTestCount"),
+                "killed_by": [k["name"] for k in m.get("killedBy", [])],
+                "duration_s": round(m["durationSeconds"], 1), "class": classify(m),
+                # What the mutant's own log shows, where the run kept it.
+                "log_shows": None if log is None else {
+                    "a_failed_assertion": bool(re.search(r"error: -\[.+\] : ", log)),
+                    "a_process_ended_by_a_signal": "exited with unexpected signal" in log,
+                    "tests_started": len(set(re.findall(r"Test Case '(.+?)' started", log)))}})
+        found[name] = rec
+        print(name, pr, rec["wall_s"], len(mutants), rec["every_planned_mutant_has_one_result"])
     RUNS_OUT.write_text(json.dumps(found, indent=1) + "\n")
 
 
@@ -227,10 +329,17 @@ def main():
             p.add_argument("--before", required=True)
             p.add_argument("--after", required=True)
             p.add_argument("--label")
+            p.add_argument("--tool-id", help="the id of the tool's mutant this edit stands for")
     p = sub.add_parser("results")
     p.add_argument("file")
     p.set_defaults(fn=results)
     sub.add_parser("collect").set_defaults(fn=collect)
+    p = sub.add_parser("tool")
+    p.add_argument("--name", required=True)
+    p.add_argument("--pr", type=int, required=True, choices=sorted(PRS))
+    p.add_argument("--warm", action="store_true", help="build the unmutated commit in the project folder first")
+    p.add_argument("flags", nargs="*")
+    p.set_defaults(fn=tool)
     args = parser.parse_args()
     args.fn(args)
 
