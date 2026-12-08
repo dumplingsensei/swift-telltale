@@ -113,9 +113,9 @@ def baseline(args):
     head = checkout(args.commit)
     rec = build_and_test(f"baseline-{key(head, args.targets, traits).replace(' ', '_')}", args.targets, traits)
     rec["complete"] = bool(rec["build_ok"] and rec["results_parsed"] and not rec["test_timed_out"]
-                           and rec["test_rc"] == 0 and rec["tests_run"] and not rec["failed"]
+                           and rec["test_rc"] == 0 and rec["tests_run"] and not rec["failed"] and not rec["skipped"]
                            and sorted(rec["roster"]) == sorted(args.targets)) if rec["build_ok"] else False
-    # A hand check is "not caught" only if every case of this run passes again, so skips are counted too.
+    # Complete means every case ran and passed. A skipped case would let a hand check hide behind it.
     known = json.loads(BASELINES.read_text()) if BASELINES.exists() else {}
     known[key(head, args.targets, traits)] = {"commit": head, "targets": sorted(args.targets), "traits": traits, **rec}
     BASELINES.write_text(json.dumps(known, indent=1) + "\n")
@@ -134,6 +134,8 @@ def hand(args):
     lines = path.read_text().split("\n")
     line = lines[args.line - 1]
     at = len(line.encode()[:args.column - 1].decode())  # the tool's columns count UTF-8 bytes
+    if args.before == args.after:
+        sys.exit("the edit changes nothing")
     if line[at:at + len(args.before)] != args.before:
         sys.exit(f"{args.file}:{args.line}:{args.column} holds {line[at:at + len(args.before) + 8]!r}, not {args.before!r}")
     lines[args.line - 1] = line[:at] + args.after + line[at + len(args.before):]
@@ -151,8 +153,8 @@ def hand(args):
         verdict = f"unknown: {why}"
     elif rec.get("test_rc") is None:
         verdict = "unknown: no exit status"
-    elif rec["skipped"] != base["skipped"]:
-        verdict = "unknown: a test was skipped that the baseline ran"  # the roster holds ids, not outcomes
+    elif rec["skipped"]:
+        verdict = "unknown: a test was skipped"  # the roster holds ids, not outcomes, and the baseline skips none
     else:
         verdict = "caught" if rec["failed"] else "not caught"
     out = {"commit": head, "targets": sorted(args.targets), "tool_mutant": args.tool_id, "file": args.file,
@@ -165,20 +167,25 @@ def hand(args):
 
 
 def classify(m):
-    """One class per results line, from `outcome` and `activated`. Anything else is said to be unknown."""
-    outcome, activated = m.get("outcome"), m.get("activated")
-    ran = "its code ran" if activated is True else "its code not shown running"
+    """One class per results line, from the line alone. The words are the tool's labels, not findings.
+
+    A line whose fields do not fit together is said to be unknown, not fitted into a class.
+    """
+    outcome, activated, ended = m.get("outcome"), m.get("activated"), m.get("endedBy")
     if outcome == "buildError":
         # One bucket in the file: the tool writes `endedBy: couldNotRun` both for a mutant it took out of
         # the build because it does not compile and for one whose test command could not start.
         return "not tested, build error" + (", taken out with others" if m.get("leftOutWithOthers") is True else "")
     if outcome == "timeout":
-        return f"timed out, {ran}"
-    if outcome == "failed":
-        return f"killed, labelled a failed test, {ran}"
-    if outcome == "runtimeError":
-        return f"killed, labelled a crash, {ran}"
+        return "timed out, its code ran" if activated is True else "timed out, its code not shown running"
+    if outcome in ("failed", "runtimeError"):
+        label = "a failed test" if outcome == "failed" else "a crash"
+        if activated is True:
+            return f"killed, labelled {label}, its code ran"
+        return f"labelled {label}, its code not shown running"  # not a kill: nothing ties the failure to the mutant
     if outcome == "passed":
+        if ended != "exited" or m.get("exitStatus") != 0:
+            return "labelled passed, but the run did not exit with status 0"
         if activated is True:
             return "survived, its code ran"
         return "its code did not run" if activated is False else "passed, activation not recorded"
@@ -233,6 +240,8 @@ def tool(args):
             sys.exit("the unmutated build failed")
         state["prebuild_s"] = secs
     before = folder_state(project / ".build")
+    if before["exists"] != bool(args.warm):
+        sys.exit("the project's build folder is not in the state this run was asked to start from")
     cmd = [str(TOOL), "run", "--since", base, "--changed-lines", "--skip-update-check", "--workers", "1",
            "-c", str(config), *args.flags]
     started = time.time()
@@ -266,9 +275,12 @@ def collect(_args):
         header, end = lines[0], lines[-1]
         mutants = sorted((m for m in lines if m["kind"] == "mutant"),
                          key=lambda m: (m["path"], m["line"], m["column"], m["mutationOperatorId"]))
-        if (header["kind"] != "header" or end["kind"] != "end" or end.get("recorded") != len(mutants)
-                or {line["kind"] for line in lines} - {"header", "mutant", "end"} or any("rerun" in m for m in mutants)):
-            sys.exit(f"run {name}: the results file is not one whole session of first runs")
+        kinds = [line["kind"] for line in lines]
+        if (kinds[0] != "header" or kinds[-1] != "end" or kinds.count("header") != 1 or kinds.count("end") != 1
+                or set(kinds) - {"header", "mutant", "end"} or end.get("reason") != "finished"
+                or end.get("recorded") != len(mutants) or any("rerun" in m or "reusedFrom" in m for m in mutants)
+                or any(m.get("log") and not (logs / m["log"]).exists() for m in mutants)):
+            sys.exit(f"run {name}: the results file is not one whole, finished session of first runs with its logs")
         plan = [m for f in json.loads((TRIAL / f"plan-{pr}.json").read_text())["mappings"] for m in f["mappings"]]
         planned = sorted(identity(m["filePath"], m["position"]["line"], m["position"]["column"],
                                   m["mutationOperatorId"], m["snapshot"]) for m in plan)
@@ -283,7 +295,9 @@ def collect(_args):
             "baseline_tests_executed": executed(baseline_log, target),
             "timeout_s": round(header["timeoutSeconds"], 1), "stops_at_first_failure": header["stopsAtFirstFailure"],
             "coverage": not header["skipCoverage"], "ended": end["reason"],
-            "mutants_left_out_by_coverage": len(header.get("mutantsNotCovered", [])),
+            "mutants_left_out_by_coverage": [
+                {k: m.get(k) for k in ("path", "line", "column", "mutationOperatorId")}
+                for m in header.get("mutantsNotCovered", [])],
             "planned_with_skip_coverage": len(planned),
             # By place, operator and the text before and after, not by the tool's id.
             "every_planned_mutant_has_one_result": planned == got and len(set(got)) == len(got),
@@ -300,12 +314,13 @@ def collect(_args):
                         "project_build_folder_before": f"{state} (as set up by hand; no inventory was kept)"})
         rec["mutants"] = []
         for m in mutants:
-            log = plain(logs / m["log"]) if m.get("log") and (logs / m["log"]).exists() else None
+            log = plain(logs / m["log"]) if m.get("log") else None
             rec["mutants"].append({
                 "path": m["path"], "line": m["line"], "column": m["column"], "id": m["switchID"],
                 "operator": m["mutationOperatorId"], "before": m["snapshot"]["before"], "after": m["snapshot"]["after"],
                 "change": m["snapshot"]["description"], "outcome": m["outcome"], "activated": m.get("activated"),
                 "ended_by": m["endedBy"], "exit_status": m.get("exitStatus"),
+                "left_out_with_others": m.get("leftOutWithOthers"),
                 "failed_test_count": m.get("failedTestCount"),
                 "killed_by": [k["name"] for k in m.get("killedBy", [])],
                 "duration_s": round(m["durationSeconds"], 1), "class": classify(m),
@@ -337,7 +352,7 @@ def main():
             p.add_argument("--before", required=True)
             p.add_argument("--after", required=True)
             p.add_argument("--label")
-            p.add_argument("--tool-id", help="the id of the tool's mutant this edit stands for")
+            p.add_argument("--tool-id", required=True, help="the id of the tool's mutant this edit stands for")
     p = sub.add_parser("results")
     p.add_argument("file")
     p.set_defaults(fn=results)

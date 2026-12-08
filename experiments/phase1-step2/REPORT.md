@@ -7,29 +7,32 @@ decision rule were fixed in `PROTOCOL.md` before the tool was run.
 
 ## Result
 
-**Four of the five deciding checks pass. M4 fails as it was written, under
-the tool's default settings. One flag that was tried removes that failure,
-and for that case the protocol's rule says: wrap SwiftMutator, with the
-flag.**
+**M1, M2, M3 and M5 pass. M4 fails, and no flag that was tried removes the
+failure. By the rule as it was written, the answer is: do not wrap
+SwiftMutator.**
+
+**This report also says that M4 was the wrong check, and leaves the decision
+to the owner.** The reasons are under "Decision". Nothing is built on either
+answer until that is settled.
 
 | Check | Result | Evidence |
 |---|---|---|
 | M1. A mutant in the body that went stale | pass | A mutant in `_spanwiseZip` that a hand check catches is reported killed with `activated: true`, from no build folder (run G) and with a build folder present (run H) |
 | M2. Nothing is lost | pass | 4 of 4 and 27 of 27 listed mutants have exactly one result in each of the 10 runs, coverage step on or off |
 | M3. Traits reach every invocation | pass | The tool's baseline and its completed mutant runs execute 58 tests (#888) and 129 (#885), as the hand runs with traits do. Without traits the #888 filter runs 0 |
-| M4. Outcomes are told apart in the results file | **fail** with default settings; pass with `--no-stop-at-first-failure` | By default 6 of 42 killed mutants whose log was kept are labelled "a test failed" though a test process died. With the flag the label fits the log for 23 of 23 |
+| M4. Outcomes are told apart in the results file | **fail** | The file cannot tell "killed by a failed test" from "killed by a crash", with the default settings or with `--no-stop-at-first-failure`. Three mutants do both, and their label changes with the setting, in opposite directions |
 | M5. Verdicts hold up by hand | pass | 5 of 5 hand checks agree with the tool |
 
-The rule for this case reads: "M2, M3 or M4 fails or is unknown, and M1 and
-M5 pass: wrap only if a flag or configuration that was tried here removes
-the failure." So the wrapper runs the tool with `--no-stop-at-first-failure`.
-That flag has a price, given under "Time".
+What did not vary, in 10 runs on the PRs and 2 on a package made for the
+purpose: whether a mutant was killed, survived, did not run, timed out or
+did not compile.
 
-The first version of this report called all five a pass. A review showed that
-was wrong for M4 and unsupported for M1. See "Corrections after review".
+The first version of this report called all five a pass, and the second
+called M4 a pass with a flag. Two reviews and one more experiment showed
+both were wrong. See "Corrections after review".
 
 What this covers is narrow: one package, two merged PRs, 31 different
-mutants, debug builds, one worker, and a 15-mutant package made for the
+mutants, debug builds, one worker, and a 17-mutant package made for the
 cases the PRs did not show. See "Limits".
 
 ## What was run
@@ -81,11 +84,13 @@ The tool reports that mutant killed with `activated: true` in run G (no
 build folder) and in run H (a build folder built from the unmutated commit
 just before). The other three mutants are killed in both runs too.
 
-In run H the tool copied the project with its build folder, and afterwards
-0 of the 738 object files in its copy were identical to the project's. So
-nothing shows the copied build being reused, and this starting state did not
-put the tool in the situation step 1 found dangerous. The check passes as
-written. It is weaker evidence than it was meant to be.
+In run H the tool copied the project with its build folder. Afterwards, 0
+of the 738 object files in its copy had the contents of the file at the same
+path in the project. So every object file was written again. Whether the
+build used anything else from the copied folder was not measured. The check
+passes as written: it asks about the project's starting state. It is weaker
+evidence than it was meant to be, because this starting state may not have
+put the tool in the situation step 1 found dangerous.
 
 ## M3: traits
 
@@ -104,32 +109,45 @@ The protocol asked whether, from the results file alone, each mutant falls
 in exactly one of six classes, two of them "killed by a failed test" and
 "killed by a crash".
 
-**With default settings it does not.** The tool stops a mutant's run at the
-first failed test and labels it `failed`. For 6 of the 42 killed mutants
-whose log was kept under default settings (the two `-` to `+` mutants of
-#888, in runs D, G and H), the log shows a failed assertion and then a test
-process ended by a signal. The file says "a test failed" for a mutant that
-also crashes the tests.
+It does not, and it cannot. Three mutants in this trial both fail an
+assertion and end a test process with a signal: the two `-` to `+` mutants
+of #888, and one in the fixture package that was written to do so. The tool
+gives each one label, and which one depends on the setting and on the order
+the tests run in:
 
-**With `--no-stop-at-first-failure` it did, on what was seen.** In runs C, I
-and J the label fits the log for 23 of 23 killed mutants: 4 labelled
-`runtimeError`, each with a process ended by a signal, and 19 labelled
-`failed`, each with failed assertions, no signal and a full count of
-executed tests. Runs G and I differ in this flag alone.
+| Mutant | Default: stop at the first failed test | `--no-stop-at-first-failure` |
+|---|---|---|
+| #888, line 61, `-` to `+` | `failed` (runs A, B, D, G, H) | `runtimeError` (runs C, I) |
+| #888, line 62, `-` to `+` | `failed` | `runtimeError` |
+| fixture, `pick`, `-` to `+` | `runtimeError` | `failed` |
 
-Result lines by the tool's label, over all ten runs:
+In #888 the assertion fails first and the crash comes later in the same
+bundle. In the fixture the crash is in the bundle that runs first and the
+failed assertion in another. So neither setting makes the label a property
+of the mutant.
+
+On the PR runs alone, the flag looked like a fix. By default 6 of the 42
+killed mutants whose log was kept are labelled `failed` though a process
+died. With the flag the label fitted the log for 23 of 23. The fixture's one
+mutant is the counterexample, and the tool's source agrees with it: on a
+completed run it looks for a failed-test summary before it looks at how the
+process ended.
+
+A second distinction is missing from the file. A mutant taken out of the
+build because it does not compile and, by the tool's documentation, one
+whose test command could not start are both written as `buildError` with
+`endedBy: couldNotRun`. The mutant's log says which.
+
+Result lines by the tool's label, over the ten PR runs:
 
 | Label in the file | Lines, of 109 |
 |---|---|
 | `failed`, activated | 69 |
 | `runtimeError`, activated | 4 |
-| `passed`, activated (survived) | 36 |
+| `passed`, activated, exited with status 0 | 36 |
 | `passed`, not activated | 0 |
 | `timeout` | 0 |
 | `buildError` | 0 |
-
-The last three were not produced by swift-collections. They were produced
-on purpose afterwards; see "The outcomes swift-collections did not show".
 
 Whether a mutant was killed or survived was the same in every run that
 tested it, with either setting: 4 of 4 for #888 across seven runs, 27 of 27
@@ -157,40 +175,42 @@ with the stricter helper, with the same verdicts.
 ## The outcomes swift-collections did not show
 
 Added after review, and not part of the protocol. `fixture.py` makes a
-package of one library and two test targets, one XCTest and one Swift
-Testing, whose 15 mutants have to come out a known way: the expectation for
+package of one library and three test targets, two XCTest and one Swift
+Testing, whose 17 mutants have to come out a known way. The expectation for
 each was written from the source and committed before the tool tested the
-package (`fixture-run.json`).
+package. An expectation is a class and a witness in the mutant's log, and
+both have to be there. The package was tested with default settings and with
+`--no-stop-at-first-failure` (`fixture-run.json`).
 
-| What the source dictates | Mutants | The tool |
+| What the source dictates | Mutants | The tool, both settings |
 |---|---|---|
-| Killed by an XCTest test | 7 | 7 killed |
-| Killed, and only a Swift Testing test can do it | 1 | 1 killed |
-| Survives: no test tells the difference | 2 | 2 survived, activated |
+| Killed by an XCTest assertion | 7 | 7 killed, each log with the failed assertion and no crash |
+| Killed, and only a Swift Testing test can do it | 1 | 1 killed, its log with the recorded issue |
+| Fails an assertion in one bundle and crashes another | 1 | 1 killed; labelled a crash by default and a failed test with the flag |
+| Survives: no test tells the difference | 3 | 3 `passed`, activated, exited with status 0 |
 | Its code is in a function no test calls | 2 | 2 `passed` with `activated: false` |
-| The loop never ends | 1 | 1 `timeout`, after the 20-second limit |
-| Does not compile: the type has `<` and no other comparison | 2 | 2 `buildError` |
+| The loop does not end within the time limit | 1 | 1 `timeout`, after the 20-second limit |
+| Does not compile: the type has `<` and no other comparison | 2 | 2 `buildError`, each log saying it does not compile |
 
-15 of 15 agree. What this adds:
+17 of 17 agree in each run. What this adds:
 
 - **A mutant whose code does not run is marked.** It comes back `passed`
   with `activated: false`, as documented. Counted as it is labelled, it
   would be a survivor.
-- **A shared build that fails is rebuilt on top.** The tool built, failed,
-  took one mutant out, built again in the same copy, failed, took the second
-  out, and built a third time. `PLAN.md`'s rule 4 says never to build on top
-  of an instrumented build folder. Here the 13 mutants that were left all
-  came out right, two of them in the `@_alwaysEmitIntoClient` function that
-  held both mutants that do not compile. That is one small package. It does
-  not show the practice is safe.
-- **`buildError` is one bucket.** The tool writes the same `outcome` and
-  `endedBy` for a mutant taken out because it does not compile and, by its
-  documentation, for one whose test command could not start. The mutant's
-  log says which. The file alone does not.
+- **A shared build that fails is rebuilt on top.** In each run the tool
+  built, failed, took one mutant out, built again in the same copy, failed,
+  took the second out, and built a third time. `PLAN.md`'s rule 4 says never
+  to build on top of an instrumented build folder. Here the 15 mutants that
+  were left all came out right, two of them in the `@_alwaysEmitIntoClient`
+  function that held both mutants that do not compile. That is one small
+  package. It does not show the practice is safe. The tool's source has a
+  second kind of retry, which rewrites switches without taking a mutant
+  out; it was not seen.
 - **Swift Testing tests are run and can kill.** One test, one mutant.
 
 The fixture runs without a test filter, which the tool handles differently
-from the filtered runs on swift-collections.
+from the filtered runs on swift-collections. The timeout mutant's loop would
+trap on overflow in the end; it is far past the time limit by then.
 
 ## Time
 
@@ -208,18 +228,21 @@ seconds in all:
 A killed mutant stops at its first failed test, and a survivor runs every
 test, so in this run a survivor cost twice as much.
 
-**The flag the rule requires removes that saving.** Run J is run E with
-`--no-stop-at-first-failure`: every mutant takes 13.2 to 13.7 seconds, the
-27 take 362.5, and the run 420.4, which is 99.1 seconds or 31% more. In
-return every killed mutant lists all the tests that fail for it.
+**Not stopping at the first failure removes that saving.** Run J is run E
+with `--no-stop-at-first-failure`: every mutant takes 13.2 to 13.7 seconds
+(mean 13.4), the 27 take 362.5, and the run 420.4, which is 99.1 seconds or
+31% more. Its baseline took 41.4 seconds. In return every killed mutant
+lists all the tests that fail for it. E's starting state is as set up by
+hand; J's is recorded.
 
 For scale, step 1's arithmetic for rebuilding from a clean build folder per
 mutant is 30 × 23.0 s = 690 s of build for 30 mutants, or 621 s for these
 27, before any test runs.
 
 Runs D and F, with the coverage step, took 36.6 and 42.9 seconds longer than
-runs A and E and gave the same results. D also keeps every log and A does
-not, so the first difference is not the coverage step's cost alone.
+runs A and E and gave the same outcome and activation for every mutant. D
+also keeps every log and A does not, so the first difference is not the
+coverage step's cost alone. E and F differ in the coverage step only.
 
 Listing the mutants without testing them took 2.2 seconds, timed once, on
 #888.
@@ -228,10 +251,11 @@ Listing the mutants without testing them took 2.2 seconds, timed once, on
 
 Observed in these runs:
 
-- **Mutants cover part of a change.** #885 adds or changes 34 source lines.
-  The 27 mutants sit on 10 of them. The other 24 get no mutant, which says
-  nothing about their tests. A receipt has to count changed lines, not only
-  mutants.
+- **Mutants cover part of a change.** #885 adds or changes 34 lines in two
+  Swift source files, by git's count (12 and 22; one more line is in a CMake
+  file). The 27 mutants sit on 10 of the 34. The other 24 get no mutant,
+  which says nothing about their tests. A receipt has to count changed
+  lines, not only mutants, and say which lines it counts.
 - **The list of killing tests is cut short by default.** With stopping at
   the first failure, the line-61 ternary mutant names two failed tests in
   run G and one in run H.
@@ -281,10 +305,12 @@ something".
 - One worker, debug builds, SwiftPM only, macOS only.
 - The tool has no release. This is one commit of a tool that changes often.
   The binary was built from a clone checked out at the stated commit;
-  nothing recorded ties the binary's hash to that commit.
-- No run reused a build folder, so M1 says nothing about what the tool does
-  when it can.
-- A shared build that fails was seen once, in a 15-mutant package.
+  nothing recorded ties the binary's hash to that commit, and the build
+  changed the clone's `Package.resolved`.
+- No run is known to have reused a build folder, so M1 says nothing about
+  what the tool does when it can. The fixture's retries after a failed build
+  did build on top of one, and came out right in that one case.
+- A shared build that fails was seen in one 17-mutant package.
 - A filled `mutantsNotCovered`, a mutant taken out with others, a test
   command that cannot start, more than one worker, resuming and reusing
   runs: not seen.
@@ -292,98 +318,173 @@ something".
 - Run C differs from run B in two flags. Runs G and I are the pair that
   differs in one.
 
-## Decision and next step
+## Decision
 
-Wrap SwiftMutator, on these terms. The first is what the protocol's rule
-requires. The rest come from `PLAN.md`'s rules and from what the trial saw.
+**By the rule as written: do not wrap.** M1 and M5 pass and M4 fails. The
+rule for that case is "wrap only if a flag or configuration that was tried
+here removes the failure", and none does.
 
-1. Run the tool with `--no-stop-at-first-failure`. Without it the wrapper
-   could still say killed or survived, which never differed between
-   settings, but it could not say how a mutant was killed, and the protocol
-   asked for that.
+**M4 was the wrong check.** `CLAUDE.md` says that when a rule turns out to
+be wrong, the report says so and does not quietly change it. So:
+
+- M4 asked for each mutant to fall in exactly one of six classes. Two of
+  them, "killed by a failed test" and "killed by a crash", are not exclusive.
+  A mutant can do both, and 3 of the 48 different mutants seen here do.
+  Which one a run shows depends on the order of the tests and on where the
+  run stops. No results file could pass the check as written.
+- The classes the engine needs were fixed before this trial, in `PLAN.md`'s
+  rule 2: killed, survived, not reached by any test, not determinable. How a
+  mutant was killed is not among them.
+- On those four classes the tool was right every time it could be checked:
+  5 of 5 hand checks, 17 of 17 fixture expectations in each of two runs, and
+  the same killed-or-survived answer for all 31 PR mutants in every run and
+  setting.
+
+**The choice is the owner's**, because it sets aside a rule that was fixed
+in advance:
+
+- *Apply the rule.* Write the small mutator `PLAN.md` describes. It would
+  have to solve what this tool already solves: a switch that compiles in
+  inlinable bodies, activation records, changed-line selection, and mutants
+  that do not compile.
+- *Amend M4 to the four classes and wrap.* This is what the author
+  recommends. The evidence against the tool is about a label the engine
+  would not publish. The evidence for it is on the question the project
+  exists for.
+
+If the tool is wrapped, these are the terms, from `PLAN.md`'s rules and from
+what the trial saw:
+
+1. Never report how a mutant was killed. The tool's `failed` and
+   `runtimeError` are read as one class.
 2. List the mutants first (`mutate-without-running --skip-coverage`) and
    match them to results by place, operator and text. A listed mutant with
    no result, or with more than one, is "not determinable".
 3. Count changed lines as well. A changed line with no mutant is reported
    as such, apart from lines whose mutants were killed.
 4. Run with `--skip-coverage` on a scratch copy that has no build folder.
+   What the tool writes for a mutant its coverage step leaves out was never
+   seen, so that step stays off.
 5. Killed needs `activated: true`. Survived needs `passed`, `activated:
-   true`, a run that exited by itself with status 0, and the full count of
-   tests. `passed` with `activated: false` is "not reached", on the
-   conditions of rule 2. Timeouts, build errors and anything else are "not
-   determinable", with the reason from the log.
-6. If the tool reports any failed build, its run was built on top of an
-   instrumented build. Killed mutants stand. Survivors and not-reached
-   mutants of that run are "not determinable" until a run with no failed
-   build confirms them. How to get such a run, with the mutants that do not
-   compile left out, is for step 3 to work out.
+   true`, a run that exited by itself with status 0, and the baseline's
+   tests, each one passing. The tool's kept logs give a count of tests and
+   not their names, so how the wrapper gets each test's outcome is open.
+   `passed` with `activated: false` is "not reached", on the conditions of
+   rule 2. Timeouts, build errors and anything else are "not determinable",
+   with the reason from the log.
+6. If the tool built again after a failed build, which shows in its log
+   folder and not only in its result lines, that run gives no verdicts. All
+   its mutants are "not determinable" until a run with no failed build. How
+   to get such a run, with the mutants that do not compile left out, is the
+   first thing step 3 has to work out.
 7. Check the tool's baseline against a run of the wrapper's own: the same
    tests, all passing.
 8. Pin the tool's commit and record it, with the binary's hash, in the
    receipt.
 
+`--no-stop-at-first-failure` is then a choice, not a requirement: it costs
+31% more time on #885 and gives the full list of tests that catch each
+mutant.
+
 ## Corrections after review
 
-The first version of this report said all five checks pass. A review found:
+This report was reviewed twice, and each review changed its result.
+
+**The first version said all five checks pass.** The first review found:
 
 - **M4 did not pass as written.** The first version listed "how a mutant
   was killed is not stable" as something a wrapper should know, and still
-  counted M4 as a pass. The protocol asked for exactly that distinction, so
-  it was a failure. Run D already held the evidence: two mutants labelled
-  `failed` whose logs show a process ended by a signal. Runs G, I and J were
-  added to find out what the stop flag changes, and the decision now goes
-  through the rule's third branch and not its first.
+  counted M4 as a pass. The protocol asked for exactly that distinction.
+  Run D already held the evidence: two mutants labelled `failed` whose logs
+  show a process ended by a signal.
 - **M1's second starting state had no record.** Run B's project did hold a
   build folder, but nothing kept shows it, and the sentence that the tool's
   copy "was built in full" was an inference from build times. Runs G and H
-  repeat the pair with the state recorded and the object files compared.
-  M1 now rests on those two.
+  repeat the pair with the state recorded. M1 now rests on those two.
 - **The plan called the M1 mutant "the mutant that went stale".** It is a
-  different change in the same body. Corrected here and in `PLAN.md`.
+  different change in the same body.
 - **A shared build that fails had not been looked at**, though `PLAN.md`
-  said the trial must establish what the tool then reports, and the tool's
-  documented recovery conflicts with rule 4. The fixture was added, and term
-  6 above.
+  said the trial must establish what the tool then reports. The fixture was
+  added.
 - **The wrapper's terms had gaps**: no count of changed lines, matching by
-  the tool's identifier, and "survived" without asking for a complete run.
-  Terms 2, 3 and 5.
-- **The helper** could have recorded a hand check as caught or not caught
-  with a skipped test or no exit status. It now cannot, the five checks were
-  run again, and each names its mutant. Its classes for the results file now
-  say "labelled" where the label is the tool's, and name what they cannot
-  classify. The reduction checks that a results file is one whole session,
-  matches by content, and keeps the exit status, the killing tests and what
-  each kept log shows.
-- **Numbers**: survivors average 13.6 seconds, not 13.5. 17.1 seconds of run
-  E are outside the listed parts. The coverage differences are between runs
-  that also differ in log keeping. The statement that `ContainersTests` is
-  only compiled with a trait was more than the evidence: the filter runs 58
-  tests with traits and 0 without. The statement that mutants left out by
-  coverage appear in no report came from the README; the results header has
+  the tool's identifier, "survived" without a complete run.
+- **The helper** could have recorded a hand check on incomplete evidence.
+  The five checks were run again with a stricter one, and each names its
+  mutant.
+- **Numbers and statements**: survivors average 13.6 seconds, not 13.5;
+  17.1 seconds of run E are outside the listed parts; the A and D runs
+  differ in log keeping as well as coverage; `ContainersTests` was said to
+  be compiled only with a trait, where the evidence is that the filter runs
+  58 tests with traits and 0 without; mutants left out by coverage were
+  said, after the README, to be in no report, where the results header has
   a list for them.
 
-One error was made while correcting. The helper first read the tool's
-`endedBy: couldNotRun` as "the test command could not start". The tool
-writes that value for mutants that do not compile too, so the first fixture
-run showed 13 of 15 agreeing, with both mutants that do not compile put in
-the wrong class by the helper. The helper was changed to the tool's one
-bucket and the fixture rerun: 15 of 15. The expectations were not changed.
+**The second version said M4 passes with `--no-stop-at-first-failure`, so
+the rule gives "wrap, with the flag".** Runs G, I and J supported that: 23 of
+23. The second review pointed out that the tool's source can still label a
+crash as a failed test with the flag, that the fixture had only been run
+with default settings, and that the report claimed more than the PR runs
+show. The fixture was given a mutant that does both, in two bundles, and
+was run with both settings. The label flipped the other way. So M4 fails
+with either setting, and the result above is the third.
+
+The second review also found, and this version changes:
+
+- "Killed mutants stand" after a failed build was an exception to rule 4
+  that nothing supports. Term 6 now gives no verdicts from such a run.
+- The fixture's tally could agree for the wrong cause. Each expectation now
+  needs its witness in the log, and a run that is not one whole session
+  gets no tally.
+- The hand helper compared the number of skipped tests, not which. It now
+  takes no skips at all, in the baseline or the check, and requires the
+  tool's mutant to be named. The five committed checks have none.
+- The helper's classes called a `passed` line a survivor without looking at
+  how the run ended, and called a `failed` line without activation a kill.
+  Both are now named as what they are. No committed line is affected: all
+  36 survivors exited with status 0 and all 109 lines are activated.
+- Run H's object files show that every object file was written again, not
+  that nothing of the copied build was used.
+- The steps under "Reproducing" did not work as written.
+
+One point of the second review was checked and not taken: it counted 33
+changed Swift lines in #885. git counts 34 in the two Swift files, and one
+more in a CMake file. The report now says which lines it counts.
+
+**Three errors were made in the helpers while correcting**, each caught
+because the expectations were committed before the run:
+
+- The helper read the tool's `endedBy: couldNotRun` as "the test command
+  could not start". The tool writes it for mutants that do not compile too.
+  The first fixture run showed 13 of 15, with both such mutants in the wrong
+  class. The class was renamed to the tool's one bucket.
+- That rename let any build error satisfy "does not compile". The witness
+  in the log is now required as well.
+- The pattern for a failed XCTest assertion was written with a doubled
+  backslash and matched nothing, so the first run with witnesses showed 10
+  of 17: every XCTest kill lacked its witness. The pattern was corrected
+  and the package tested again: 17 of 17 in both settings.
+
+The expected classes and the package's source were not changed in any of
+these. The second review compared them between commits.
 
 ## Reproducing
+
+From the repository root:
 
 ```sh
 git clone https://github.com/Joseph-Cursio/SwiftMutator.git .work/tools/SwiftMutator
 (cd .work/tools/SwiftMutator && git checkout 29ed9407 && swift build -c release -j 4 --product swift-mutator)
 git clone .work/repos/swift-collections .work/trial/swift-collections
-mkdir -p .work/trial/conf     # one configuration file per PR, as below
+mkdir -p .work/trial/conf     # 888.yml and 885.yml, as below
+SM="$PWD/.work/tools/SwiftMutator/.build/out/Products/Release/swift-mutator"
+
+# The lists of mutants. For #888: base 187c38b16, merge commit 172e2d0ef.
+# For #885: base aaba16c8c, merge commit 02363b16b.
+(cd .work/trial/swift-collections && git checkout --detach 172e2d0ef &&
+  "$SM" mutate-without-running --since 187c38b16 --changed-lines --skip-coverage --skip-update-check \
+    -c "$OLDPWD/.work/trial/conf/888.yml" && mv muter-mappings.json ../plan-888.json)
 
 cd experiments/phase1-step2
-SM=../../.work/tools/SwiftMutator/.build/out/Products/Release/swift-mutator
-
-# The lists of mutants, from .work/trial/swift-collections at each merge commit.
-# Each writes muter-mappings.json there; move it to .work/trial/plan-<PR>.json.
-$SM mutate-without-running --since <base> --changed-lines --skip-coverage --skip-update-check -c <config>
-
 python3 trial.py tool --name G --pr 888 -- --skip-coverage --keep-all-logs
 python3 trial.py tool --name H --pr 888 --warm -- --skip-coverage --keep-all-logs
 python3 trial.py tool --name I --pr 888 -- --skip-coverage --keep-all-logs --no-stop-at-first-failure
@@ -395,9 +496,14 @@ python3 trial.py baseline --commit 02363b16b --targets BitCollectionsTests
 python3 trial.py hand --commit <merge commit> --targets <test target> --file <path> \
     --line <n> --column <n> --before=<text> --after=<text> --tool-id <the tool's id>
 
-python3 trial.py collect      # also reads runs A to F, which were started by hand
 python3 fixture.py
+python3 trial.py collect
 ```
+
+Runs A to F were started by hand from the shell, with the flags `runs.json`
+lists for each, in the trial clone at the PR's merge commit. `collect` reads
+their log folders by the names in `trial.py`, so on another machine those
+six entries have to be removed from `RUNS` or run again and renamed.
 
 The configuration file for #888. For #885 the filter names
 `BitCollectionsTests`.
@@ -421,5 +527,5 @@ Files:
 - `hand-baselines.json`, `hand-checks.jsonl`: the unmutated runs and the five
   hand checks.
 - `fixture.py`, `fixture-run.json`: the package made for the missing
-  outcomes, its expectations and the result.
+  outcomes, its expectations and the two runs.
 - `trial.py`: the runner, the hand-check helper and the reduction.

@@ -187,7 +187,7 @@ def expected_class(source, m):
     return (line, *rule) if rule else (line, None, "no expectation was written for this mutant")
 
 
-ASSERTION = re.compile(r"error: -\\[.+\\] : |recorded an issue")
+ASSERTION = re.compile(r"error: -\[.+\] : |recorded an issue")
 SIGNAL = re.compile(r"exited with unexpected signal|Fatal error")
 
 
