@@ -10,10 +10,20 @@ the source says it has to be.
 The expectations below were written before the tool tested anything in the
 package. The tool's list of mutants, which it makes without building or
 testing, was read first, so that each expectation is keyed to a mutant the
-tool really makes: 15 mutants, 15 expectations. A mutant the expectations do
-not cover would be listed as such, not fitted in afterwards.
+tool really makes. A mutant the expectations do not cover is listed as such,
+not fitted in afterwards.
 
-    fixture.py            make the package, run the tool, write fixture-run.json
+An expectation is a class and the witness that has to be there for it: for a
+mutant that does not compile, the tool's log has to say so; for a kill, the
+log has to show the failed assertion; for `pick`, both a failed assertion
+and a process ended by a signal. Agreement needs the class and the witness.
+No tally is given unless the run finished as one whole session with exactly
+one result for every listed mutant.
+
+The package is tested twice: with the tool's default settings, and with
+`--no-stop-at-first-failure`, which is how the wrapper will run it.
+
+    fixture.py            make the package, run the tool twice, write fixture-run.json
 
 The package is written under .work/trial/fixture/. Throwaway code.
 """
@@ -39,6 +49,7 @@ let package = Package(
     .target(name: "Lib"),
     .testTarget(name: "LibTests", dependencies: ["Lib"]),
     .testTarget(name: "LibSwiftTests", dependencies: ["Lib"]),
+    .testTarget(name: "LibCrashTests", dependencies: ["Lib"]),
   ]
 )
 """
@@ -71,6 +82,10 @@ public func unreached(_ x: Int) -> Int {
 public func total(_ a: Int, _ b: Int) -> Int {
   a + b
 }
+
+public func pick(_ n: Int) -> Int {
+  n - 1
+}
 """
 XCTESTS = """import XCTest
 import Lib
@@ -80,6 +95,14 @@ final class LibTests: XCTestCase {
     XCTAssertEqual(lower(Rank(2), Rank(1)).value, 1)
   }
   func testCountUp() { XCTAssertEqual(countUp(to: 3), 3) }
+  func testPick() { XCTAssertEqual(pick(1), 0) }
+}
+"""
+# A second XCTest target, so one mutant can fail an assertion in one bundle and crash another.
+CRASH_TESTS = """import XCTest
+import Lib
+final class LibCrashTests: XCTestCase {
+  func testPickAsIndex() { XCTAssertEqual([10][pick(1)], 10) }
 }
 """
 SWIFT_TESTS = """import Testing
@@ -97,8 +120,9 @@ KILLED = "killed"
 SURVIVED = "survived, its code ran"
 NOT_RUN = "its code did not run"
 TIMED_OUT = "timed out"
-NO_COMPILE = "not tested, build error"
-# (source line, text before, text after) -> the class the source dictates, and why.
+NO_COMPILE = "does not compile"
+BOTH = "killed, by a failed assertion and by a crash"
+# (source line, text before, text after) -> what the source dictates, and why.
 EXPECTED = {
     # Rank has `<` and nothing else, so any other comparison of two Ranks does not compile.
     ("a < b ? a : b", "<", "<="): (NO_COMPILE, "Rank has no <="),
@@ -117,6 +141,8 @@ EXPECTED = {
     ("x + 1", "+", "-"): (NOT_RUN, "no test calls unreached"),
     ("x + 1", "x + 1", "0"): (NOT_RUN, "no test calls unreached"),
     ("a + b", "a + b", "0"): (KILLED, "0 is not 5; the only test of total is a Swift Testing test"),
+    ("n - 1", "-", "+"): (BOTH, "pick(1) is 2: testPick's assertion fails, and [10][2] in the other bundle traps"),
+    ("n - 1", "n - 1", "0"): (SURVIVED, "pick(1) is 0 either way, and no test calls it with anything else"),
 }
 
 
@@ -134,6 +160,8 @@ def make():
     (PROJECT / "Sources/Lib/Lib.swift").write_text("// Nothing yet.\n")
     (PROJECT / "Tests/LibTests/LibTests.swift").write_text("import XCTest\n")
     (PROJECT / "Tests/LibSwiftTests/LibSwiftTests.swift").write_text("import Testing\n")
+    (PROJECT / "Tests/LibCrashTests").mkdir(parents=True)
+    (PROJECT / "Tests/LibCrashTests/LibCrashTests.swift").write_text("import XCTest\n")
     (WORK / "conf.yml").write_text(CONFIG)
     git("init", "-q")
     git("add", "-A")
@@ -141,6 +169,7 @@ def make():
     (PROJECT / "Sources/Lib/Lib.swift").write_text(LIB)
     (PROJECT / "Tests/LibTests/LibTests.swift").write_text(XCTESTS)
     (PROJECT / "Tests/LibSwiftTests/LibSwiftTests.swift").write_text(SWIFT_TESTS)
+    (PROJECT / "Tests/LibCrashTests/LibCrashTests.swift").write_text(CRASH_TESTS)
     git("add", "-A")
     git("commit", "-q", "-m", "change")
 
@@ -158,15 +187,80 @@ def expected_class(source, m):
     return (line, *rule) if rule else (line, None, "no expectation was written for this mutant")
 
 
-def reduce(cls):
-    """The tool's class as far as the expectations go: killed is killed, however it was labelled."""
-    if cls.startswith("killed") and cls.endswith("its code ran"):
-        return KILLED
-    if cls.startswith("timed out"):
-        return TIMED_OUT
-    if cls.startswith("not tested, build error"):
-        return NO_COMPILE
-    return cls
+ASSERTION = re.compile(r"error: -\\[.+\\] : |recorded an issue")
+SIGNAL = re.compile(r"exited with unexpected signal|Fatal error")
+
+
+def judge(want, m, log):
+    """Does this result line, with its log, show what the source dictates? Returns (agrees, what was seen)."""
+    cls = trial.classify(m)
+    seen = {"a_failed_assertion": bool(ASSERTION.search(log)), "a_crash": bool(SIGNAL.search(log)),
+            "says_it_does_not_compile": "taken out of the build, as it doesn't compile" in log}
+    if want == KILLED:  # nothing in these tests can crash, so the kill has to be a failed assertion
+        ok = cls == "killed, labelled a failed test, its code ran" and seen["a_failed_assertion"] and not seen["a_crash"]
+    elif want == BOTH:  # whichever label the tool gives; the point is to see which
+        ok = cls.startswith("killed, labelled") and cls.endswith("its code ran")
+    elif want == SURVIVED:
+        ok = cls == SURVIVED and not seen["a_failed_assertion"] and not seen["a_crash"]
+    elif want == NOT_RUN:
+        ok = cls == NOT_RUN
+    elif want == TIMED_OUT:
+        ok = cls.startswith("timed out")
+    elif want == NO_COMPILE:  # the file has one bucket for build errors; the log has to say which
+        ok = cls == "not tested, build error" and seen["says_it_does_not_compile"]
+    else:
+        ok = None
+    return ok, cls, seen
+
+
+def one_run(name, flags, plan):
+    code, secs, timed_out, text = tool("run", ["--workers", "1", "--keep-all-logs", *flags], f"run-{name}.out")
+    found = re.search(r"^Results file: (.+)/results\.jsonl$", text, re.M)
+    rec = {"flags": flags, "exit_status": code, "timed_out": timed_out, "wall_s": secs, "listed": len(plan),
+           "what_the_tool_said_about_the_build": [line.strip() for line in text.splitlines()
+                                                  if line.strip().startswith(("🔁", "⚠"))]}
+    if code or timed_out or not found:
+        rec["agree"] = "no tally: the run did not finish with a results file"
+        return rec
+    logs = Path(found.group(1))
+    lines = [json.loads(line) for line in (logs / "results.jsonl").read_text().splitlines()]
+    kinds = [line["kind"] for line in lines]
+    mutants = sorted((m for m in lines if m["kind"] == "mutant"),
+                     key=lambda m: (m["line"], m["column"], m["mutationOperatorId"]))
+    identity = lambda path, line, column, op, snap: (path, line, column, op, snap["before"], snap["after"])
+    listed = sorted(identity(m["filePath"], m["position"]["line"], m["position"]["column"], m["mutationOperatorId"],
+                             m["snapshot"]) for m in plan)
+    got = sorted(identity(m["path"], m["line"], m["column"], m["mutationOperatorId"], m["snapshot"]) for m in mutants)
+    whole = (kinds[0] == "header" and kinds[-1] == "end" and kinds.count("header") == 1 and kinds.count("end") == 1
+             and set(kinds) == {"header", "mutant", "end"} and lines[-1]["reason"] == "finished"
+             and lines[-1]["recorded"] == len(mutants) and listed == got and len(set(got)) == len(got)
+             and not any("rerun" in m or "reusedFrom" in m for m in mutants)
+             and all(m.get("log") and (logs / m["log"]).exists() for m in mutants))
+    header, source = lines[0], LIB.split("\n")
+    baseline = trial.plain(logs / "baseline run.log")
+    rec.update({
+        "baseline_s": round(header["baselineSeconds"], 1), "timeout_s": round(header["timeoutSeconds"], 1),
+        "stops_at_first_failure": header["stopsAtFirstFailure"],
+        "failed_builds_before_the_baseline": len(list(logs.glob("failed build *.log"))),
+        "baseline_xctest_cases_started": len(set(re.findall(r"Test Case '(.+?)' started", baseline))),
+        "baseline_swift_testing_tests_passed": len(set(re.findall(r"Test (\S+\(\)) passed", baseline))),
+        "one_whole_session_with_one_result_per_listed_mutant": whole, "mutants": [],
+    })
+    for m in mutants:
+        line, want, why = expected_class(source, m)
+        ok, cls, seen = judge(want, m, trial.plain(logs / m["log"])) if m.get("log") and (logs / m["log"]).exists() \
+            else (None, trial.classify(m), None)
+        rec["mutants"].append({
+            "line": m["line"], "source": line, "operator": m["mutationOperatorId"],
+            "before": m["snapshot"]["before"], "after": m["snapshot"]["after"],
+            "outcome": m["outcome"], "activated": m.get("activated"), "ended_by": m["endedBy"],
+            "exit_status": m.get("exitStatus"), "left_out_with_others": m.get("leftOutWithOthers"),
+            "duration_s": round(m["durationSeconds"], 1), "class": cls, "log_shows": seen,
+            "expected": want, "because": why, "agrees": ok})
+    judged = [m for m in rec["mutants"] if m["agrees"] is not None]
+    rec["agree"] = (f"{sum(m['agrees'] for m in judged)} of {len(judged)} with an expectation, of {len(mutants)} mutants"
+                    if whole else "no tally: not one whole session with one result per listed mutant")
+    return rec
 
 
 def main():
@@ -176,57 +270,23 @@ def main():
         sys.exit("the tool could not list the mutants; see plan.out")
     plan = [m for f in json.loads((PROJECT / "muter-mappings.json").read_text())["mappings"] for m in f["mappings"]]
     (PROJECT / "muter-mappings.json").rename(WORK / "plan.json")
-    code, secs, timed_out, text = tool("run", ["--workers", "1", "--keep-all-logs"], "run.out")
-    found = re.search(r"^Results file: (.+)/results\.jsonl$", text, re.M)
-    rec = {"exit_status": code, "timed_out": timed_out, "wall_s": secs, "planned": len(plan),
-           "what_the_tool_said_about_the_build": [line.strip() for line in text.splitlines()
-                                                  if line.strip().startswith(("🔁", "⚠"))]}
-    if not found:
-        rec["result"] = "the run left no results file"
-        OUT.write_text(json.dumps(rec, indent=1, ensure_ascii=False) + "\n")
-        sys.exit(rec["result"])
-    logs = Path(found.group(1))
-    lines = [json.loads(line) for line in (logs / "results.jsonl").read_text().splitlines()]
-    header = lines[0]
     source = LIB.split("\n")
-    mutants = sorted((m for m in lines if m["kind"] == "mutant" and "rerun" not in m),
-                     key=lambda m: (m["line"], m["column"], m["mutationOperatorId"]))
-    reruns = [m for m in lines if m["kind"] == "mutant" and "rerun" in m]
-    identity = lambda path, line, column, op, snap: (path, line, column, op, snap["before"], snap["after"])
-    planned = sorted(identity(m["filePath"], m["position"]["line"], m["position"]["column"], m["mutationOperatorId"],
-                              m["snapshot"]) for m in plan)
-    got = sorted(identity(m["path"], m["line"], m["column"], m["mutationOperatorId"], m["snapshot"]) for m in mutants)
-    baseline = trial.plain(logs / "baseline run.log")
-    rec.update({
-        "baseline_s": round(header["baselineSeconds"], 1), "timeout_s": round(header["timeoutSeconds"], 1),
-        "failed_builds_before_the_baseline": len(list(logs.glob("failed build *.log"))),
-        "baseline_xctest_cases_started": len(set(re.findall(r"Test Case '(.+?)' started", baseline))),
-        "baseline_swift_testing_tests_passed": len(set(re.findall(r"Test (\S+\(\)) passed", baseline))),
-        "kinds_of_line_in_the_results_file": sorted({line["kind"] for line in lines}),
-        "lines_marked_as_a_rerun": len(reruns),
-        "every_planned_mutant_has_one_result": planned == got and len(set(got)) == len(got),
-        "mutants": [],
-    })
-    for m in mutants:
-        line, want, why = expected_class(source, m)
-        cls = trial.classify(m)
-        rec["mutants"].append({
-            "line": m["line"], "source": line, "operator": m["mutationOperatorId"],
-            "before": m["snapshot"]["before"], "after": m["snapshot"]["after"],
-            "outcome": m["outcome"], "activated": m.get("activated"), "ended_by": m["endedBy"],
-            "left_out_with_others": m.get("leftOutWithOthers"), "duration_s": round(m["durationSeconds"], 1),
-            # The file has one bucket for "does not compile" and "could not be run". The log says which.
-            "log_says_it_does_not_compile": ("taken out of the build, as it doesn't compile" in trial.plain(logs / m["log"])
-                                             if m["outcome"] == "buildError" and m.get("log") else None),
-            "class": cls, "expected": want, "because": why,
-            "agrees": None if want is None else reduce(cls) == want})
-    judged = [m for m in rec["mutants"] if m["agrees"] is not None]
-    rec["agree"] = f"{sum(m['agrees'] for m in judged)} of {len(judged)} with an expectation, of {len(mutants)} mutants"
-    OUT.write_text(json.dumps(rec, indent=1, ensure_ascii=False) + "\n")
-    for m in rec["mutants"]:
-        print(f"{m['line']:>3} {m['source']:<22} {m['before']} -> {m['after']} | {m['class']} | "
-              f"expected {m['expected']} | {m['agrees']}")
-    print(json.dumps({k: v for k, v in rec.items() if k != "mutants"}, indent=1, ensure_ascii=False))
+    uncovered = [m for m in plan if (source[m["position"]["line"] - 1].strip(), m["snapshot"]["before"],
+                                     m["snapshot"]["after"]) not in EXPECTED]
+    out = {"listed": len(plan), "expectations": len(EXPECTED), "listed_mutants_without_an_expectation": len(uncovered)}
+    if "--list" in sys.argv:
+        for m in plan:
+            key = (source[m["position"]["line"] - 1].strip(), m["snapshot"]["before"], m["snapshot"]["after"])
+            print(m["position"]["line"], m["mutationOperatorId"], key, "->", EXPECTED.get(key, "NO EXPECTATION"))
+        print(out)
+        return
+    for name, flags in (("default settings", []), ("with --no-stop-at-first-failure", ["--no-stop-at-first-failure"])):
+        out[name] = one_run(name.split()[-1].strip("-"), flags, plan)
+        for m in out[name].get("mutants", []):
+            print(f"{m['line']:>3} {m['source']:<20} {m['before']} -> {m['after']} | {m['class']} | "
+                  f"expected {m['expected']} | {m['agrees']}")
+        print(name, "|", out[name]["agree"], "|", out[name]["what_the_tool_said_about_the_build"][:2], flush=True)
+    OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":
