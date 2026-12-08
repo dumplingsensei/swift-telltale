@@ -13,12 +13,14 @@ the same freshly built state, applies the edit, rebuilds, runs the tests of
 the affected test targets and records every test's outcome. A strategy agrees
 with a clean build for an edit if the same tests ran and each one passed,
 failed or was skipped exactly as after a clean build. A trial whose test run
-is incomplete is judged "unknown", never "agrees".
+is incomplete is judged "unknown", never "agrees". Complete means: the results
+file holds the cases it declares, the tests that ran are exactly the tests the
+unedited control ran for those targets, and the runner's exit status fits.
 
     rebuild.py edits                    write edits.json from the Phase 0 results
     rebuild.py prepare                  build the pristine snapshots (slow, once)
     rebuild.py control                  run the tests on the unedited commit
-    rebuild.py run [--edit N] [--strategy S]
+    rebuild.py run [--edit N] [--strategy S] [--force]
     rebuild.py collect                  merge records into results.jsonl
     rebuild.py report                   print the tables as Markdown
 
@@ -27,6 +29,8 @@ Phase 0 harness. State lives under .work/phase1/, which is not committed.
 """
 
 import argparse
+import fcntl
+import functools
 import hashlib
 import json
 import os
@@ -36,6 +40,7 @@ import shutil
 import statistics
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -68,19 +73,20 @@ VARIANTS = {
 #              the clean strategy it is judged against)
 STRATEGIES = {
     "incremental": ("default", True, "nothing", "clean"),
-    "no-incremental-imports": ("no-incremental-imports", True, "nothing", "clean"),
+    "no-incremental-imports": ("no-incremental-imports", True, "nothing", "no-incremental-imports-clean"),
     "touch-tests": ("default", True, "touch every Swift file under Tests/", "clean"),
     "touch-dependents": ("default", True, "touch every Swift file of the targets that depend on an edited target", "clean"),
     "touch-all": ("default", True, "touch every Swift file in the package", "clean"),
     "clean": ("default", False, "delete the build folder", "clean"),
+    # Judged against the ordinary clean build: does the flag change the right answer?
     "no-incremental-imports-clean": ("no-incremental-imports", False, "delete the build folder", "clean"),
     "native-incremental": ("native", True, "nothing", "native-clean"),
     "native-clean": ("native", False, "delete the build folder", "native-clean"),
 }
-MAIN = ["incremental", "no-incremental-imports", "touch-tests", "touch-dependents", "touch-all", "clean"]
+MAIN = ["incremental", "touch-tests", "touch-dependents", "touch-all", "clean"]
+FLAG = ["no-incremental-imports", "no-incremental-imports-clean"]
 NATIVE = ["native-incremental", "native-clean"]
-# Run on a few edits only, so not part of the matrix that has to be complete.
-SUPPLEMENTARY = ["no-incremental-imports-clean"]
+MATRIX = MAIN + FLAG + NATIVE  # every edit needs a record for each of these
 
 
 def git(*args, **kwargs):
@@ -88,8 +94,20 @@ def git(*args, **kwargs):
 
 
 def swift_files(prefix=""):
+    """Tracked Swift files that exist. An edit can delete one, and touching it would bring it back empty."""
     return [f for f in git("ls-files", "-z", "*.swift").split("\0")
-            if f and f.startswith(prefix) and not phase0.MANIFEST.match(f)]
+            if f and f.startswith(prefix) and not phase0.MANIFEST.match(f) and (REPO_DIR / f).is_file()]
+
+
+def exclusive():
+    """Hold the one checkout and build folder for this process. Released when it exits."""
+    STATE.mkdir(parents=True, exist_ok=True)
+    handle = open(STATE / "lock", "w")
+    try:
+        fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        sys.exit(f"another run holds {STATE / 'lock'}; two runs cannot share the checkout")
+    return handle
 
 
 def build_flags(variant):
@@ -104,6 +122,7 @@ def remove(path):
         sys.exit(f"could not remove {path}")
 
 
+@functools.cache
 def configuration():
     """What a trial's result depends on besides the edit and the strategy."""
     config = {
@@ -123,25 +142,70 @@ def configuration():
 def build(variant, log):
     code, secs, timed_out = phase0.logged(
         ["swift", "build", "--build-tests", "-j", JOBS, *build_flags(variant)], REPO_DIR, log, BUILD_TIMEOUT)
-    # The log names no files, so there is no measure of how much was recompiled.
+    # Swift Build's log names no source files, so it gives no measure of what was recompiled.
     return {"build_ok": code == 0 and not timed_out, "build_s": secs}
+
+
+FORBIDDEN_IN_XML = re.compile("[^\\x09\\x0A\\x0D\\x20-\\uD7FF\\uE000-\\uFFFD]")
+
+
+def read_xunit(path, prefix):
+    """Every test case in one xUnit file as (id, status), one entry per case.
+
+    None when the file is missing, cannot be parsed, or does not hold the
+    number of cases its suites declare.
+    """
+    if not path.exists():
+        return None
+    text = path.read_text(errors="replace")
+    try:
+        root = ET.fromstring(text)
+    except ET.ParseError:
+        try:  # captured test output can hold characters XML 1.0 forbids
+            root = ET.fromstring(FORBIDDEN_IN_XML.sub("", text))
+        except ET.ParseError:
+            return None
+    cases = []
+    for case in root.iter("testcase"):
+        if case.find("failure") is not None or case.find("error") is not None:
+            status = "fail"
+        elif case.find("skipped") is not None:
+            status = "skip"
+        else:
+            status = "pass"
+        cases.append((f"{prefix}{case.get('classname')}/{case.get('name')}", status))
+    declared = [suite.get("tests") for suite in root.iter("testsuite")]
+    if any(d is None or not d.isdigit() for d in declared) or sum(map(int, declared)) != len(cases):
+        return None
+    return cases
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value).encode()).hexdigest()[:16]
+
+
+def target_of(test_id):
+    return test_id.removeprefix("st:").split(".")[0]
 
 
 def summarise(xml):
     """Every test's outcome from the xUnit files of one run, reduced to what a comparison needs."""
-    results, parsed = {}, False
+    cases, parsed = [], True
     for path, prefix in zip(phase0.xunit_paths(xml), ("", "st:")):
-        found = phase0.parse_xunit(path, prefix)
-        if found is not None and (prefix == "" or found):
-            parsed = True
-        results.update(found or {})
-    count = lambda status: sum(1 for r in results.values() if r["status"] == status)
-    outcomes = sorted((test, r["status"]) for test, r in results.items())
-    return {"results_parsed": parsed, "tests_run": len(results),
+        found = read_xunit(path, prefix)
+        if found is None:
+            parsed = False  # both files are written by every run, the second one often empty
+        cases += found or []
+    cases.sort()
+    count = lambda status: sum(1 for _, s in cases if s == status)
+    return {"results_parsed": parsed, "tests_run": len(cases),
             "passed": count("pass"), "skipped": count("skip"),
-            "failed": sorted(t for t, r in results.items() if r["status"] == "fail"),
-            # One value that is equal exactly when the same tests ran with the same outcomes.
-            "outcomes": hashlib.sha256(json.dumps(outcomes).encode()).hexdigest()[:16]}
+            "failed": sorted({t for t, s in cases if s == "fail"}),
+            # Equal exactly when the same cases ran with the same outcomes.
+            "outcomes": digest(cases),
+            # Per test target, which cases ran, whatever their outcome.
+            "roster": {target: digest([t for t, _ in cases if target_of(t) == target])
+                       for target in sorted({target_of(t) for t, _ in cases})}}
 
 
 def test(variant, targets, stem):
@@ -154,10 +218,38 @@ def test(variant, targets, stem):
     return {"test_s": secs, "test_rc": code, "test_timed_out": timed_out, **summarise(xml)}
 
 
-def complete(rec):
-    """Did the trial build and produce a full set of test results?"""
-    return bool(rec.get("build_ok") and rec.get("results_parsed") and rec.get("tests_run")
-                and not rec.get("test_timed_out"))
+def expected_roster(variant, targets):
+    """Which cases the unedited control ran for these test targets, or None if the control cannot say."""
+    if not CONTROL.exists():
+        return None
+    system = "native" if variant == "native" else "swiftbuild"
+    for rec in json.loads(CONTROL.read_text()):
+        if rec["build_system"] == system and rec.get("complete") and rec.get("config") == configuration()["id"]:
+            return {t: rec["roster"].get(t) for t in sorted(targets)}
+    return None
+
+
+def incomplete(rec, expected):
+    """Why a run's test results cannot be used as evidence, or None if they can.
+
+    `expected` is the roster the run has to match. A test that fails or
+    crashes still has its case in the results file, so a run that is missing
+    cases was cut short, however it exited.
+    """
+    if not rec.get("build_ok"):
+        return "the build failed"
+    if rec.get("test_timed_out"):
+        return "the test run timed out"
+    if not rec.get("results_parsed"):
+        return "a results file is missing, unreadable or short of the cases it declares"
+    if not rec.get("tests_run"):
+        return "no test ran"
+    if expected is None or rec.get("roster") != expected:
+        return "the tests that ran are not the tests the control ran"
+    code = rec.get("test_rc")  # not recorded by the first runs of this experiment
+    if code is not None and code != (1 if rec["failed"] else 0):
+        return "the runner's exit status does not fit its results"
+    return None
 
 
 # --------------------------------------------------------------------------
@@ -165,6 +257,11 @@ def complete(rec):
 
 
 def pin():
+    # Without this, git would walk up to the enclosing repository and change that instead.
+    top = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=REPO_DIR if REPO_DIR.is_dir() else ROOT,
+                         capture_output=True, text=True)
+    if not REPO_DIR.is_dir() or top.returncode or Path(top.stdout.strip()).resolve() != REPO_DIR.resolve():
+        sys.exit(f"{REPO_DIR} is not the root of a git checkout")
     git("checkout", "-q", "-f", "--detach", COMMIT)
     git("clean", "-q", "-fd", "-e", ".build")
     if git("rev-parse", "HEAD").strip() != COMMIT or git("status", "--porcelain").strip():
@@ -182,14 +279,19 @@ def restore_build(variant, from_snapshot=True):
     if from_snapshot:
         snapshot = STATE / f"pristine-{variant}"
         made_for = Path(f"{snapshot}.config")
-        if made_for.exists() and made_for.read_text() != configuration()["id"]:
-            sys.exit(f"{snapshot} was built for another configuration; run `prepare` again")
+        if not made_for.exists() or made_for.read_text() != configuration()["id"]:
+            sys.exit(f"{snapshot} is missing or was built for another configuration; run `prepare` again")
         # -c clones on APFS, so a snapshot costs seconds and almost no space.
         subprocess.run(["cp", "-Rcp", str(snapshot), str(REPO_DIR / ".build")], check=True)
 
 
 def write_manifest(timings):
-    MANIFEST.write_text(json.dumps({"configuration": configuration(), "pristine_builds": timings}, indent=1) + "\n")
+    config = configuration()
+    stale = [v for v in VARIANTS if timings.get(v, {}).get("config") != config["id"]]
+    if stale:
+        sys.exit(f"no pristine build under this configuration for {stale}; run `prepare` for them too")
+    xcode = " ".join(phase0.out(["xcodebuild", "-version"]).split())
+    MANIFEST.write_text(json.dumps({"configuration": config, "xcode": xcode, "pristine_builds": timings}, indent=1) + "\n")
 
 
 def prepare(args):
@@ -212,9 +314,10 @@ def prepare(args):
         remove(snapshot)
         subprocess.run(["cp", "-Rcp", str(REPO_DIR / ".build"), str(snapshot)], check=True)
         Path(f"{snapshot}.config").write_text(configuration()["id"])
-        timings[variant] = {"clean_build_s": cold["build_s"], "null_build_s": null["build_s"]}
+        timings[variant] = {"clean_build_s": cold["build_s"], "null_build_s": null["build_s"],
+                            "config": configuration()["id"]}
         print(variant, timings[variant], flush=True)
-    record.write_text(json.dumps(timings, indent=1))
+        record.write_text(json.dumps(timings, indent=1))
     write_manifest(timings)
 
 
@@ -227,10 +330,15 @@ def control(_args):
     for variant in ("default", "native"):
         restore_sources()
         restore_build(variant)
-        rec = {"build_system": "native" if variant == "native" else "swiftbuild", "test_targets": targets}
+        rec = {"build_system": "native" if variant == "native" else "swiftbuild", "test_targets": targets,
+               "config": configuration()["id"]}
         rec.update(build(variant, logs / f"{variant}.build.log"))
-        rec.update(test(variant, targets, logs / variant))
-        rec["complete"] = complete(rec)
+        if rec["build_ok"]:
+            rec.update(test(variant, targets, logs / variant))
+        # The control defines the roster, so it is held to everything else: a full, passing, clean exit.
+        rec["complete"] = bool(rec["build_ok"] and rec["results_parsed"] and not rec["test_timed_out"]
+                               and rec["test_rc"] == 0 and rec["tests_run"] and not rec["failed"]
+                               and sorted(rec["roster"]) == targets) if rec["build_ok"] else False
         found.append(rec)
         print(json.dumps(rec), flush=True)
     CONTROL.write_text(json.dumps(found, indent=1) + "\n")
@@ -349,7 +457,8 @@ def trial(edit, strategy):
     restore_sources()
     restore_build(variant, from_snapshot)
     apply_edit(edit)
-    rec = {"edit": edit["id"], "strategy": strategy, "config": configuration()["id"], "touched_files": 0}
+    rec = {"edit": edit["id"], "edit_ref": f"{edit['base']}..{edit['head']}", "strategy": strategy,
+           "config": configuration()["id"], "touched_files": 0}
     if strategy == "touch-tests":
         files = swift_files("Tests/")
     elif strategy == "touch-dependents":
@@ -378,7 +487,13 @@ def run(args):
         for strategy in args.strategy or MAIN:
             target = records / f"{edit['id']}.{strategy}.json"
             if target.exists() and not args.force:
+                old = json.loads(target.read_text())
+                ref = f"{edit['base']}..{edit['head']}"
+                if old.get("config") != configuration()["id"] or old.get("edit_ref", ref) != ref:
+                    sys.exit(f"{target.name} was recorded for another configuration or edit; rerun it with --force")
                 continue
+            # Gone before the trial overwrites its logs, so an interrupted rerun leaves a gap, not a mismatch.
+            target.unlink(missing_ok=True)
             rec = trial(edit, strategy)
             target.write_text(json.dumps(rec) + "\n")
             print(f"#{edit['id']} {strategy}: build {rec['build_s']}s ok={rec['build_ok']} "
@@ -386,14 +501,14 @@ def run(args):
     restore_sources()
 
 
-def judge(rec, clean):
+def judge(rec, clean, expected):
     """Compare one trial with its clean reference. Anything incomplete is unknown."""
     if clean is None:
         return "unknown: no clean reference"
-    if not complete(clean):
-        return "unknown: the clean reference is incomplete"
-    if not complete(rec):
-        return "unknown: the trial is incomplete"
+    if why := incomplete(clean, expected):
+        return f"unknown: the clean reference is incomplete ({why})"
+    if why := incomplete(rec, expected):
+        return f"unknown: the trial is incomplete ({why})"
     if rec["config"] != clean["config"]:
         return "unknown: the trial and its reference were run under different configurations"
     return "same" if rec["outcomes"] == clean["outcomes"] else "different"
@@ -404,26 +519,34 @@ def collect(_args):
     edits_by_id = {e["id"]: e for e in listed}
     recs = [json.loads(p.read_text()) for p in sorted((STATE / "records").glob("*.json"))]
     for r in recs:
-        if r.get("build_ok") and "outcomes" not in r:
-            # Written before every outcome was recorded: read them back from the saved xUnit files.
-            r.update(summarise(STATE / "logs" / str(r["edit"]) / f"{r['strategy']}.xml"))
+        if r.get("build_ok"):
+            # Results are always read from the saved xUnit files. The first runs recorded only
+            # failures; later ones recorded a digest, which has to match what the files say now.
+            fresh = summarise(STATE / "logs" / str(r["edit"]) / f"{r['strategy']}.xml")
+            if r.get("outcomes", fresh["outcomes"]) != fresh["outcomes"]:
+                sys.exit(f"the saved results of #{r['edit']} {r['strategy']} are not the ones its record was made from")
+            r.update(fresh)
             r.setdefault("test_rc", None)
     by_key = {(r["edit"], r["strategy"]): r for r in recs}
     order = list(STRATEGIES)
     recs.sort(key=lambda r: (list(edits_by_id).index(r["edit"]), order.index(r["strategy"])))
     for r in recs:
         r.pop("build_steps", None)
-        r["judgement"] = judge(r, by_key.get((r["edit"], STRATEGIES[r["strategy"]][3])))
+        variant, _, _, reference = STRATEGIES[r["strategy"]]
+        r["judged_against"] = reference
+        r["judgement"] = judge(r, by_key.get((r["edit"], reference)),
+                               expected_roster(variant, edits_by_id[r["edit"]]["test_targets"]))
         r["same_as_clean"] = {"same": True, "different": False}.get(r["judgement"])
         r["inlinable"] = bool(edits_by_id[r["edit"]]["inlinable_attributes"])
-    missing = [(e["id"], s) for e in listed if e["applies_in_reverse"]
-               for s in MAIN + NATIVE if (e["id"], s) not in by_key]
-    RESULTS.write_text("".join(json.dumps(r) + "\n" for r in recs))
-    print(f"{len(recs)} records -> {RESULTS.relative_to(ROOT)}")
+    # Nothing is published unless the matrix is whole and from the configuration the manifest describes.
+    missing = [(e["id"], s) for e in listed if e["applies_in_reverse"] for s in MATRIX if (e["id"], s) not in by_key]
     if missing:
         sys.exit(f"the matrix is incomplete, {len(missing)} trials missing: {missing[:8]}")
-    if len({r["config"] for r in recs}) != 1:
-        sys.exit("records come from more than one configuration")
+    manifest = json.loads(MANIFEST.read_text())["configuration"]["id"]
+    if {r["config"] for r in recs} != {manifest}:
+        sys.exit(f"not every record comes from the configuration in {MANIFEST.name}")
+    RESULTS.write_text("".join(json.dumps(r) + "\n" for r in recs))
+    print(f"{len(recs)} records -> {RESULTS.relative_to(ROOT)}")
 
 
 def tally(rows):
@@ -432,24 +555,43 @@ def tally(rows):
     return f"{same} of {len(rows)}" + (f" ({unknown} unknown)" if unknown else "")
 
 
+def median(values):
+    """Median of times recorded to 0.1 s. Shown exactly: an even count can land on a 0.05."""
+    values = list(values)
+    if not values:
+        return "n/a"
+    m = statistics.median(values)
+    return f"{m:.1f}" if abs(m * 10 - round(m * 10)) < 1e-6 else f"{m:.2f}"
+
+
 def report(_args):
     recs = [json.loads(line) for line in RESULTS.read_text().splitlines()]
     edits_by_id = {e["id"]: e for e in json.loads(EDITS.read_text())}
     ids = [i for i in edits_by_id if any(r["edit"] == i for r in recs)]
     cell = {(r["edit"], r["strategy"]): r for r in recs}
-    median = lambda values: round(statistics.median(values), 1)
-    print("| strategy | agrees with its clean build | edits to a body visible to other modules | other edits | "
-          "median build s | max build s | median test s | median Swift files touched |\n|---|---|---|---|---|---|---|---|")
-    for s in MAIN + NATIVE:
+    times = lambda rows, key: [r[key] for r in rows if key in r]
+    print("| strategy | judged against | agrees | edits to a body visible to other modules | other edits | "
+          "median build s | max build s | median test s | median Swift files touched |\n|---|---|---|---|---|---|---|---|---|")
+    for s in MATRIX:
         rows = [cell[i, s] for i in ids if (i, s) in cell]
         if rows:
-            print(f"| {s} | {tally(rows)} | {tally([r for r in rows if r['inlinable']])} | "
-                  f"{tally([r for r in rows if not r['inlinable']])} | {median(r['build_s'] for r in rows)} | "
-                  f"{max(r['build_s'] for r in rows)} | {median(r['test_s'] for r in rows)} | "
-                  f"{median(r['touched_files'] for r in rows)} |")
-    for name, rows in (("all default-build-system trials", [r for r in recs if r["strategy"] in MAIN]),
+            own = STRATEGIES[s][3] == s
+            agrees = [f"reference, {len(rows)} trials", "", ""] if own else [
+                tally(rows), tally([r for r in rows if r["inlinable"]]), tally([r for r in rows if not r["inlinable"]])]
+            print(f"| {s} | {'' if own else STRATEGIES[s][3]} | " + " | ".join(agrees) + f" | {median(times(rows, 'build_s'))} | "
+                  f"{max(times(rows, 'build_s'))} | {median(times(rows, 'test_s'))} | "
+                  f"{median(times(rows, 'touched_files'))} |")
+    swiftbuild = [r for r in recs if r["strategy"] in MAIN + FLAG]
+    for name, rows in (("the five flag-free Swift Build strategies", [r for r in recs if r["strategy"] in MAIN]),
+                       ("all Swift Build trials", swiftbuild),
                        ("all native trials", [r for r in recs if r["strategy"] in NATIVE])):
-        print(f"\nMedian test run, {name} ({len(rows)}): {median(r['test_s'] for r in rows)} s")
+        print(f"\nMedian test run, {name} ({len(times(rows, 'test_s'))} trials): {median(times(rows, 'test_s'))} s")
+    unknown = sum(r["judgement"].startswith("unknown") for r in recs)
+    print(f"\nUnknown judgements: {unknown} of {len(recs)}. Exit status recorded: "
+          f"{sum(r.get('test_rc') is not None for r in recs)} of {len(recs)}.")
+    for a, b in (("touch-dependents", "clean"), ("incremental", "clean")):
+        both = lambda s: [cell[i, s]["build_s"] + cell[i, s]["test_s"] for i in ids if "test_s" in cell[i, s]]
+        print(f"Median build plus test: {a} {median(both(a))} s, {b} {median(both(b))} s")
 
     def shown(r):
         if r is None:
@@ -459,21 +601,18 @@ def report(_args):
         word = {"same": "same", "different": "DIFFERENT"}.get(r["judgement"], "unknown")
         return f"{word} ({len(r['failed'])} of {r['tests_run']} failed, {r['build_s']} s)"
 
-    for title, strategies, reference in (("", [s for s in MAIN if s != "clean"], "clean"),
-                                         ("native ", ["native-incremental"], "native-clean")):
+    for title, strategies, reference in (
+            ("", [s for s in MAIN if s != "clean"] + ["no-incremental-imports-clean"], "clean"),
+            ("flag ", ["no-incremental-imports"], "no-incremental-imports-clean"),
+            ("native ", ["native-incremental"], "native-clean")):
         print(f"\n| edit | body visible to other modules | {title}clean: failed of run | "
               + " | ".join(strategies) + " |\n|---|---|---|" + "---|" * len(strategies))
         for i in ids:
             clean = cell.get((i, reference))
-            if clean:
+            if clean and clean["build_ok"]:
                 print(f"| #{i} | {', '.join(edits_by_id[i]['inlinable_attributes']) or 'no'} | "
                       f"{len(clean['failed'])} of {clean['tests_run']} ({clean['build_s']} s) | "
                       + " | ".join(shown(cell.get((i, s))) for s in strategies) + " |")
-    extra = [r for r in recs if r["strategy"] in SUPPLEMENTARY]
-    if extra:
-        print("\n| edit | strategy | compared with the ordinary clean build |\n|---|---|---|")
-        for r in extra:
-            print(f"| #{r['edit']} | {r['strategy']} | {shown(r)} |")
 
 
 def main():
@@ -490,7 +629,9 @@ def main():
     run_parser.add_argument("--force", action="store_true")
     run_parser.set_defaults(fn=run)
     args = parser.parse_args()
+    held = exclusive() if args.command in ("edits", "prepare", "control", "run") else None
     args.fn(args)
+    del held
 
 
 if __name__ == "__main__":

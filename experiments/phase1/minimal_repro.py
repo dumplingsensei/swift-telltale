@@ -7,10 +7,12 @@ builds again on top and runs the test. If the test still passes, the test
 module is stale. Repeats for several kinds of declaration and both build
 systems.
 
-Each test run is read from its output, not its exit code: it has to execute
-exactly one test, and a failure has to be the expected assertion. A case only
-gets a verdict when its two controls (touch the test file and rebuild; delete
-the build folder and rebuild) both fail in the expected way.
+Each test run is read from its output and its exit status together: every
+summary line has to report exactly one test, that test has to be the one this
+script wrote, and a failure has to be the expected assertion with exit status
+1. Anything else is "unexpected". A case only gets a verdict when its two
+controls (touch the test file and rebuild; delete the build folder and
+rebuild) both fail in the expected way.
 
     minimal_repro.py           run every case and write minimal-repro.json
 
@@ -52,22 +54,32 @@ KINDS = {
 }
 BUILD_SYSTEMS = {"swiftbuild": [], "native": ["--build-system", "native"]}
 PASSES, FAILS = "passes", "fails: 2 is not 1"
+THE_TEST = "-[LibTests.LibTests testAnswer]"
+TIMEOUT = 600
 
 
 def swift(args, cwd):
-    done = subprocess.run(["swift", *args], cwd=cwd, capture_output=True, text=True)
+    try:
+        done = subprocess.run(["swift", *args], cwd=cwd, capture_output=True, text=True, timeout=TIMEOUT)
+    except subprocess.TimeoutExpired:
+        return None, ""
     return done.returncode, done.stdout + done.stderr
 
 
 def run_test(root, flags):
     """One of PASSES, FAILS, or a description of something else."""
     code, text = swift(["test", "--skip-build", *flags], root)
-    ran = re.search(r"Executed (\d+) tests?, with (\d+) failures?", text)
-    if not ran or ran.group(1) != "1":
-        return "unexpected: did not execute exactly one test"
-    if code == 0 and ran.group(2) == "0":
+    if code is None:
+        return "unexpected: timed out"
+    summaries = set(re.findall(r"Executed (\d+) tests?, with (\d+) failures?", text))
+    started = re.findall(r"Test Case '(.+?)' started", text)
+    if started != [THE_TEST] or len(summaries) != 1 or next(iter(summaries))[0] != "1":
+        return "unexpected: did not execute exactly the one test"
+    failures = next(iter(summaries))[1]
+    if code == 0 and failures == "0" and f"Test Case '{THE_TEST}' passed" in text:
         return PASSES
-    if ran.group(2) == "1" and 'XCTAssertEqual failed: ("2") is not equal to ("1")' in text:
+    if (code == 1 and failures == "1" and f"Test Case '{THE_TEST}' failed" in text
+            and 'XCTAssertEqual failed: ("2") is not equal to ("1")' in text):
         return FAILS
     return "unexpected: failed some other way"
 

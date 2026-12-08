@@ -11,13 +11,16 @@ went stale in `rebuild.py`, and asks three things:
    build that is already instrumented, after the switch is renumbered?
 3. How does the switch have to be declared?
 
-A test run only counts when it is complete, and its result is named by what
-failed: the two tests known to catch this bug ("mutant on"), nothing ("mutant
-off"), or anything else ("unexpected"). An incomplete run is "unknown".
+A test run only counts when it is complete: it holds exactly the cases the
+unedited control ran for the target, and its exit status fits. Its result is
+then named by what failed: the two tests known to catch this bug, each on an
+assertion and with no process dying ("mutant on"), nothing ("mutant off"), or
+anything else ("unexpected"). An incomplete run is "unknown".
 
     switch_probe.py            run the probe and write switch-probe.json
 
-Needs the pristine snapshots made by `rebuild.py prepare`. Throwaway code.
+Needs the pristine snapshots made by `rebuild.py prepare` and the roster from
+`rebuild.py control`. Throwaway code.
 """
 
 import json
@@ -26,6 +29,7 @@ import re
 from pathlib import Path
 
 import rebuild as rb
+from rebuild import phase0
 
 FILE = "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift"
 ENV = "TELLTALE_ACTIVE_MUTANT"
@@ -55,20 +59,28 @@ def instrument(declared):
 
 def select(variant, name, mutant):
     """Run the tests with one mutant number selected. 0 selects none."""
-    os.environ[ENV] = str(mutant)  # always set, so nothing is inherited from the caller
+    stem = LOGS / f"{name}.selected-{mutant}"
+    before = os.environ.get(ENV)
+    os.environ[ENV] = str(mutant)  # always set, so the selection never comes from the caller
     try:
-        rec = rb.test(variant, TARGETS, LOGS / f"{name}.selected-{mutant}")
+        rec = rb.test(variant, TARGETS, stem)
     finally:
         os.environ.pop(ENV, None)
-    if not rb.complete({**rec, "build_ok": True}):
+        if before is not None:
+            os.environ[ENV] = before
+    log = re.sub(r"\x1b\[[0-9;]*m", "", Path(f"{stem}.test.log").read_text(errors="replace"))
+    why = rb.incomplete({**rec, "build_ok": True}, rb.expected_roster(variant, TARGETS))
+    if why:
         reading = "unknown"
-    elif rec["failed"] == WITNESSES:
-        reading = "mutant on"
     elif not rec["failed"]:
         reading = "mutant off"
+    elif (rec["failed"] == WITNESSES and "exited with unexpected signal" not in log
+          and all(phase0.failure_kind(test, "", log) == "assertion" for test in WITNESSES)):
+        reading = "mutant on"
     else:
         reading = "unexpected"
-    return {"reading": reading, "failed": len(rec["failed"]), "tests_run": rec["tests_run"]}
+    found = {"reading": reading, "failed": len(rec["failed"]), "tests_run": rec["tests_run"], "exit_status": rec["test_rc"]}
+    return {**found, "why": why} if why else found
 
 
 def build_errors(name):
@@ -93,7 +105,9 @@ def case(name, variant, from_snapshot, declared):
                          else "unknown" if "unknown" in readings else "wrong")
     else:
         rec["build_errors"] = build_errors(name)
-        rec["result"] = "does not compile"
+        # Only a compiler error about the switch itself says the declaration is the reason.
+        rejected = rec["build_errors"] and all("__telltaleActiveMutant" in e for e in rec["build_errors"])
+        rec["result"] = "does not compile" if rejected else "unknown"
     print(json.dumps(rec), flush=True)
     return rec
 
@@ -139,6 +153,7 @@ def renumbered(variant):
 
 
 def main():
+    held = rb.exclusive()
     LOGS.mkdir(parents=True, exist_ok=True)
     results = [
         case("clean", "default", False, "@usableFromInline internal"),
@@ -151,6 +166,7 @@ def main():
     ]
     rb.restore_sources()
     OUT.write_text(json.dumps(results, indent=1) + "\n")
+    del held
 
 
 if __name__ == "__main__":

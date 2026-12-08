@@ -2,7 +2,7 @@
 
 Read on 2026-12-08 from source and docs. **Nothing was built or run.** Each
 claim is marked *source* (read in the code), *docs* (read in the project's own
-documentation) or *inferred*. Four claims were checked a second time against
+documentation) or *inferred*. Five claims were checked a second time against
 the source and are marked *checked*.
 
 Commits read:
@@ -27,8 +27,9 @@ Two corrections to `PLAN.md`'s list:
 ## Why the mechanism matters
 
 `REPORT.md` in this folder shows that an incremental SwiftPM build after a
-source edit can leave test modules running the old body of an
-`@_alwaysEmitIntoClient` or `@_transparent` function. A tool is exposed to that in one of two ways:
+source edit can leave the tests behaving as if the old body of an
+`@_alwaysEmitIntoClient` or `@_transparent` function were still in place. A
+tool is exposed to that in one of two ways:
 
 - **Rebuild per mutant.** Each mutant is an edit followed by a build. If the
   build is incremental, the tool is exposed.
@@ -77,10 +78,10 @@ comment says this "keeps the rest of the build directory warm". Nothing in the
 sources touches files or forces a recompile (*source*). So when the project
 already has a `.build`, the instrumented build is an incremental build on top
 of it. Whether that goes stale was not tested with SwiftMutator itself.
-`REPORT.md`, experiment 2, tested the same situation with a hand-written
-switch and it came out right: adding the switch's declaration changes the
-module's interface, which makes the build system recompile the modules that
-use it. A fresh CI checkout has no `.build` and is not exposed either way.
+`REPORT.md`, experiment 2, tested a nearby situation with a hand-written
+switch, and it came out right. That test rebuilt in place, where SwiftMutator
+builds a copy at a new path, and why it came out right was not established.
+A fresh CI checkout has no `.build` and is not exposed either way.
 
 **SwiftMutator has an activation marker** (*source, docs*). Each switch
 records that its code ran. A mutant whose switch never ran is reported with
@@ -102,8 +103,9 @@ number. It runs three operators by default and seven with
 
 - Muter: relational, conditional boundary, logical connector, ternary swap,
   boolean literal, range operator, arithmetic, remove side effects.
-- SwiftMutator: those, plus negate conditional, replace boolean value, replace
-  return value, replace nil-coalescing. Eleven, all on by default.
+- SwiftMutator: those without the range operator, plus negate conditional,
+  replace boolean value, replace return value, replace nil-coalescing. Eleven,
+  all on by default.
 - swift-mutation-testing: arithmetic, boolean literal, logical, negate
   conditional, relational, remove side effects, ternary swap.
 
@@ -126,8 +128,9 @@ number. It runs three operators by default and seven with
 
 ## Reading
 
-Of the four tools surveyed, SwiftMutator is the one worth a hands-on trial. It has a switch that
-compiles in inlinable bodies, changed-line scoping, per-mutant output that
+Of the four tools surveyed (five codebases, counting the fork), SwiftMutator
+is the one worth a hands-on trial. It has a switch that compiles in inlinable
+bodies, changed-line scoping, per-mutant output that
 keeps build errors, timeouts and not-covered apart, and an MIT licence. It has
 no release, so a trial pins a commit.
 
@@ -145,4 +148,7 @@ The trial has to establish what reading could not:
 A wrapper has to keep two things visible that the tool itself plays down. A
 mutant whose switch never ran has `outcome: passed` and `activated: false`;
 it must not be counted as survived. And mutants dropped by the coverage step
-before any run must still be listed, as not reached.
+before any run must still be listed. Whether either may be called "not
+reached by any test" or only "not determinable" is rule 2 in `PLAN.md`; for
+the coverage step it is "not determinable" until the second open point above
+is settled.

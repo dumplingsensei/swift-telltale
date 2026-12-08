@@ -22,18 +22,22 @@
   },
   "id": "a55ef697a309"
  },
+ "xcode": "Xcode 27.2 Build version 27B52",
  "pristine_builds": {
   "default": {
    "clean_build_s": 23.5,
-   "null_build_s": 1.3
+   "null_build_s": 1.3,
+   "config": "a55ef697a309"
   },
   "no-incremental-imports": {
    "clean_build_s": 22.7,
-   "null_build_s": 1.3
+   "null_build_s": 1.3,
+   "config": "a55ef697a309"
   },
   "native": {
    "clean_build_s": 20.1,
-   "null_build_s": 0.7
+   "null_build_s": 0.7,
+   "config": "a55ef697a309"
   }
  }
 }
