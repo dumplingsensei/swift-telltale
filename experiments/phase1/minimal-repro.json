@@ -1,0 +1,82 @@
+[
+ {
+  "kind": "plain public function",
+  "build_system": "swiftbuild",
+  "test_fails_after_incremental_rebuild": true,
+  "test_fails_after_touching_test_file": true,
+  "test_fails_after_clean_build": true,
+  "result": "correct"
+ },
+ {
+  "kind": "plain public function",
+  "build_system": "native",
+  "test_fails_after_incremental_rebuild": true,
+  "test_fails_after_touching_test_file": true,
+  "test_fails_after_clean_build": true,
+  "result": "correct"
+ },
+ {
+  "kind": "@inlinable",
+  "build_system": "swiftbuild",
+  "test_fails_after_incremental_rebuild": true,
+  "test_fails_after_touching_test_file": true,
+  "test_fails_after_clean_build": true,
+  "result": "correct"
+ },
+ {
+  "kind": "@inlinable",
+  "build_system": "native",
+  "test_fails_after_incremental_rebuild": true,
+  "test_fails_after_touching_test_file": true,
+  "test_fails_after_clean_build": true,
+  "result": "correct"
+ },
+ {
+  "kind": "@_alwaysEmitIntoClient",
+  "build_system": "swiftbuild",
+  "test_fails_after_incremental_rebuild": false,
+  "test_fails_after_touching_test_file": true,
+  "test_fails_after_clean_build": true,
+  "result": "STALE"
+ },
+ {
+  "kind": "@_alwaysEmitIntoClient",
+  "build_system": "native",
+  "test_fails_after_incremental_rebuild": true,
+  "test_fails_after_touching_test_file": true,
+  "test_fails_after_clean_build": true,
+  "result": "correct"
+ },
+ {
+  "kind": "@_transparent",
+  "build_system": "swiftbuild",
+  "test_fails_after_incremental_rebuild": false,
+  "test_fails_after_touching_test_file": true,
+  "test_fails_after_clean_build": true,
+  "result": "STALE"
+ },
+ {
+  "kind": "@_transparent",
+  "build_system": "native",
+  "test_fails_after_incremental_rebuild": false,
+  "test_fails_after_touching_test_file": true,
+  "test_fails_after_clean_build": true,
+  "result": "STALE"
+ },
+ {
+  "kind": "default argument",
+  "build_system": "swiftbuild",
+  "test_fails_after_incremental_rebuild": true,
+  "test_fails_after_touching_test_file": true,
+  "test_fails_after_clean_build": true,
+  "result": "correct"
+ },
+ {
+  "kind": "default argument",
+  "build_system": "native",
+  "test_fails_after_incremental_rebuild": true,
+  "test_fails_after_touching_test_file": true,
+  "test_fails_after_clean_build": true,
+  "result": "correct"
+ }
+]

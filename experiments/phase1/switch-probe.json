@@ -1,0 +1,79 @@
+[
+ {
+  "case": "clean",
+  "build_system": "swiftbuild",
+  "starts_from": "no build folder",
+  "switch_declared": "@usableFromInline",
+  "build_ok": true,
+  "build_s": 23.4,
+  "failed_with_switch_off": [],
+  "failed_with_switch_on": [
+   "ContainersTests.Container_SpanwiseZip_Tests/test_earlyExitWithinSpan",
+   "ContainersTests.Container_SpanwiseZip_Tests/test_spanLayouts"
+  ]
+ },
+ {
+  "case": "warm",
+  "build_system": "swiftbuild",
+  "starts_from": "existing build folder",
+  "switch_declared": "@usableFromInline",
+  "build_ok": true,
+  "build_s": 20.2,
+  "failed_with_switch_off": [],
+  "failed_with_switch_on": [
+   "ContainersTests.Container_SpanwiseZip_Tests/test_earlyExitWithinSpan",
+   "ContainersTests.Container_SpanwiseZip_Tests/test_spanLayouts"
+  ]
+ },
+ {
+  "case": "warm-native",
+  "build_system": "native",
+  "starts_from": "existing build folder",
+  "switch_declared": "@usableFromInline",
+  "build_ok": true,
+  "build_s": 5.3,
+  "failed_with_switch_off": [],
+  "failed_with_switch_on": [
+   "ContainersTests.Container_SpanwiseZip_Tests/test_earlyExitWithinSpan",
+   "ContainersTests.Container_SpanwiseZip_Tests/test_spanLayouts"
+  ]
+ },
+ {
+  "case": "not-usable-from-inline",
+  "build_system": "swiftbuild",
+  "starts_from": "no build folder",
+  "switch_declared": "internal, no attribute",
+  "build_ok": false,
+  "build_s": 11.2,
+  "build_errors": [
+   "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift:62:54: error: let '__telltaleActiveMutant' is internal and cannot be referenced from an '@_alwaysEmitIntoClient' function",
+   "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift:63:55: error: let '__telltaleActiveMutant' is internal and cannot be referenced from an '@_alwaysEmitIntoClient' function"
+  ]
+ },
+ {
+  "case": "renumbered",
+  "build_system": "swiftbuild",
+  "starts_from": "instrumented build of mutant 1",
+  "switch_declared": "@usableFromInline",
+  "build_ok": true,
+  "build_s": 7.5,
+  "failed_with_old_number_1": [
+   "ContainersTests.Container_SpanwiseZip_Tests/test_earlyExitWithinSpan",
+   "ContainersTests.Container_SpanwiseZip_Tests/test_spanLayouts"
+  ],
+  "failed_with_new_number_2": []
+ },
+ {
+  "case": "renumbered-native",
+  "build_system": "native",
+  "starts_from": "instrumented build of mutant 1",
+  "switch_declared": "@usableFromInline",
+  "build_ok": true,
+  "build_s": 2.0,
+  "failed_with_old_number_1": [],
+  "failed_with_new_number_2": [
+   "ContainersTests.Container_SpanwiseZip_Tests/test_earlyExitWithinSpan",
+   "ContainersTests.Container_SpanwiseZip_Tests/test_spanLayouts"
+  ]
+ }
+]

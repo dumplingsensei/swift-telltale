@@ -1,8 +1,9 @@
 # swift-telltale: plan
 
 **Status (2026-12-08):** Phase 0 is done and fail-before passed its decision
-rule. Nothing of the tool itself is built. The next action is the first step
-of Phase 1 below: measure the cheapest rebuild that is sound after a source edit.
+rule. Phase 1's first step, the rebuild rule, is done. Nothing of the tool
+itself is built. The next action is a hands-on trial of SwiftMutator, under
+"Phase 1" below.
 Update this line whenever the state changes, so the file stays the place to start from.
 
 This file is the brief for whoever picks the project up, agent or human, with no
@@ -205,21 +206,54 @@ Three requirements for the engine came out of it:
 
 **Phase 1: changed-line mutation.**
 
-First, before anything else, settle the rebuild rule, because every mutant
-pays its cost. On swift-collections, take a handful of edits to inlinable and
-non-inlinable function bodies and compare three ways of rebuilding: plain
-incremental, recompiling the modules downstream of the edit, and recompiling
-everything (20 to 27 seconds on four jobs in Phase 0). Record which give the
-same test results as a clean build, and how long each takes. Check whether a
-mutation tool that compiles all mutants once behind a runtime switch avoids
-the problem or hits it too.
+Step 1, the rebuild rule, is done (2026-12-08). Full report:
+`experiments/phase1/REPORT.md`. On 16 real edits to swift-collections:
+
+- A plain incremental `swift build` gave wrong test results for 2 of 16, both
+  times a test passing against code that was gone. Both edits were to
+  `@_alwaysEmitIntoClient` bodies. A two-target package reproduces it, and
+  also for `@_transparent`.
+- Deleting the build folder first (23 seconds), or touching every file of the
+  targets that depend on the edited one (median 11 seconds), was right 16 of
+  16 times.
+- `-disable-incremental-imports` does not help. `--build-system native` was
+  right 16 of 16 times but is deprecated and goes stale on `@_transparent`.
+- A hand-written runtime switch, declared `@usableFromInline` and built from
+  an empty build folder, turned a mutant on and off correctly in the function
+  that went stale. Rebuilt on top of an already instrumented build, it
+  answered to the wrong mutant number.
+
+Rules for the engine that follow:
+
+1. Compile mutants once behind a runtime switch, from an empty build folder.
+2. Record that a selected mutant's code ran. If it did not, the result is
+   "not determinable".
+3. Any step that edits source and rebuilds (the fail-before revert, a mutant
+   that cannot sit behind a switch) deletes the build folder first.
+4. Never build on top of an instrumented build folder.
+
+Step 2, next: a hands-on trial of SwiftMutator on swift-collections. A desk
+survey (`experiments/phase1/TOOLS-SURVEY.md`) found it is the only existing
+tool with a switch that compiles in inlinable bodies, changed-line scoping
+and per-mutant output that keeps build errors, timeouts and not-covered
+apart. Pin a commit, since it has no release. The trial must establish:
+
+- that a mutant in an `@_alwaysEmitIntoClient` body which a test is known to
+  catch is reported killed, with and without an existing `.build`;
+- that its coverage step does not drop such a mutant;
+- the time for about 30 mutants on a real PR with `--since --changed-lines`;
+- that package traits reach every build and test invocation.
+
+If it passes, wrap it. If not, write the small mutator described below,
+following the four rules above.
 
 Optional, and cheap now that the harness exists: retry the 16 PRs that did not
 build in Phase 0 with one hunk reverted at a time, and with only the hunks
 inside existing function bodies reverted. Reverting one file at a time already
 recovered 3 of the 16.
 
-Then the mutator. Before writing one, try the existing
+The original brief for the tool survey, kept for the questions it lists.
+Before writing a mutator, try the existing
 Swift ones on a sample repository: stock Muter, SwiftMutator, swift-mutation-testing
 and Understudy. For each, find out:
 
