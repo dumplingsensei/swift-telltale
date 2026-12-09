@@ -60,19 +60,13 @@ public struct TestLog: Equatable, Sendable {
   /// rely on.
   public var countsMatchCases: Bool { !totalsDisagree }
 
-  /// Tests that started and have no outcome, as when the process died in one.
+  /// Names that started and have no outcome at all, as when the process
+  /// died in the test. By name, not by count: a name that started twice and
+  /// finished once is not listed, so a line of a test's own output that
+  /// reads like a start cannot make a finished test look cut short.
   public var unfinished: [String] {
-    var finished: [String: Int] = [:]
-    for testCase in cases { finished[testCase.name, default: 0] += 1 }
-    var result: [String] = []
-    for name in started {
-      if let left = finished[name], left > 0 {
-        finished[name] = left - 1
-      } else {
-        result.append(name)
-      }
-    }
-    return result
+    let finished = Set(cases.map(\.name))
+    return Set(started).subtracting(finished).sorted()
   }
 
   /// A whole run, and the same one: every test finished, nothing failed, the

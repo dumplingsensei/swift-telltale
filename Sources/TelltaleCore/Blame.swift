@@ -30,9 +30,10 @@ public enum Blame {
     }
   }
 
-  /// The errors a build log reports in Swift files, once each.
-  public static func errors(inBuildLog log: String) -> [CompilerError] {
-    let pattern = #/^(/.+?\.swift):(\d+):\d+: error: (.+)$/#
+  /// The errors a build log reports in source files, once each: in Swift
+  /// files only, or in files of any kind, such as C.
+  public static func errors(inBuildLog log: String, swiftOnly: Bool = true) -> [CompilerError] {
+    let pattern = swiftOnly ? #/^(/.+?\.swift):(\d+):\d+: error: (.+)$/# : #/^(/.+?):(\d+):\d+: error: (.+)$/#
     var seen: Set<String> = []
     var errors: [CompilerError] = []
     for line in log.withoutColour.lines {

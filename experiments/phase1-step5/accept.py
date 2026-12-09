@@ -2,7 +2,7 @@
 """Phase 1, step 5: run fail-before on the acceptance cases and check ACCEPTANCE.md.
 
     swift build -j 4
-    python3 experiments/phase1-step5/accept.py run unit failing-with tests-not-run added-file tests-only
+    python3 experiments/phase1-step5/accept.py run unit failing-with tests-not-run added-file tests-only one-left-out
     python3 experiments/phase1-step5/accept.py run 888 885 825 827          # about 2 min each
     python3 experiments/phase1-step5/accept.py run mutants-fixture mutants-early
     python3 experiments/phase1-step5/accept.py check                        # writes acceptance.json and outputs/
@@ -37,7 +37,7 @@ PRS = {  # base, head, the test target Phase 0 ran, Phase 0's category
     "825": ("24b919a5b", "13045ef84", "HeapTests", "B"),
     "827": ("ed857ee87", "5bfbff491", "BasicContainersTests", "C"),
 }
-MADE = ["failing-with", "tests-not-run", "added-file", "tests-only"]
+MADE = ["failing-with", "tests-not-run", "added-file", "tests-only", "one-left-out"]
 MUTANTS = ["mutants-fixture", "mutants-early"]
 REPORTS = [*PRS, *MADE]
 CASES = ["unit", *REPORTS, *MUTANTS]
@@ -79,6 +79,10 @@ CHANGES = {
     # A new source file, and a test that uses it.
     "added-file": ({"Sources/Lib/New.swift": "public func neu() -> Int { 1 }\n",
                     "Tests/LibTests/LibTests.swift": LIB_TESTS.replace("}\n}", "}\n  func testNeu() { XCTAssertEqual(neu(), 1) }\n}")}, []),
+    # Added after review: the change adds a test to a file, and the filter runs the file's other test only.
+    "one-left-out": ({"Sources/Lib/Lib.swift": LIB + "public func thrice(_ x: Int) -> Int { x + x + x }\n",
+                      "Tests/LibTests/LibTests.swift": LIB_TESTS.replace("}\n}", "}\n  func testTwiceAgain() { XCTAssertEqual(twice(3), 6) }\n}")},
+                     ["--filter", r"^LibTests\.LibTests/testTwice$"]),
     # Only a test file.
     "tests-only": ({"Tests/LibTests/LibTests.swift": LIB_TESTS.replace("}\n}", "}\n  func testTwiceAgain() { XCTAssertEqual(twice(3), 6) }\n}")}, []),
 }
@@ -156,20 +160,36 @@ def common(case, report, ran, result, exit_status):
 
 
 def undone(case, report, ran):
-    """F6: the second clone differs from the commit in exactly the files the report says were undone."""
+    """F6: the commit that was built without the change differs from the commit in exactly the files the report
+    says were undone, and holds each of them as the merge base does."""
     clones = list((WORK / f"{case}-work" / "without").glob("*/.git"))
     if len(clones) != 1:
         return [f"{case}: {len(clones)} second clones"]
-    differing = sorted(p for p in step3.git(clones[0].parent, "diff", "--no-renames", "--name-only", ran["head"]).split("\n") if p)
+    clone = clones[0].parent
+
+    def names(*args):
+        return sorted(p for p in step3.git(clone, "diff", "--no-renames", "--name-only", *args).split("\n") if p)
+
+    def held(commit, path):
+        done = subprocess.run(["git", "rev-parse", "--verify", "--quiet", f"{commit}:{path}"], cwd=clone, capture_output=True, text=True)
+        return done.stdout.strip() if done.returncode == 0 else None
+
     said = sorted(report["filesPutBack"] + report["filesRemoved"])
     kept = {k["path"] for k in report["filesKept"]}
     wrong = []
-    if differing != said or not said:
-        wrong.append(f"{case}: the second clone differs in {differing}, the report says {said}")
+    if names(ran["head"], "HEAD") != said or not said:
+        wrong.append(f"{case}: what was built differs from the commit in {names(ran['head'], 'HEAD')}, the report says {said}")
+    if step3.git(clone, "rev-parse", "HEAD^").strip() != ran["head"]:
+        wrong.append(f"{case}: what was built is not a commit on top of the commit under test")
+    for path in said:
+        if held("HEAD", path) != held(report["mergeBase"], path) or (path in report["filesRemoved"]) != (held("HEAD", path) is None):
+            wrong.append(f"{case}: {path} is not, in what was built, what it is at the merge base")
     if kept & set(said) or any(k["why"] not in ("test", "manifest") for k in report["filesKept"]):
         wrong.append(f"{case}: a file is both kept and undone, or kept for another reason than test or manifest")
-    changed = sorted(p for p in step3.git(clones[0].parent, "diff", "--no-renames", "--name-only", report["mergeBase"], ran["head"]).split("\n") if p)
-    if sorted(said + list(kept)) != changed:
+    for path in kept:
+        if held("HEAD", path) != held(ran["head"], path):
+            wrong.append(f"{case}: {path} was to be kept and is not as the commit has it")
+    if sorted(said + list(kept)) != names(report["mergeBase"], ran["head"]):
         wrong.append(f"{case}: undone and kept together are not the files the change touched")
     return wrong
 
@@ -198,6 +218,10 @@ def check_pr(case, result, exit_status=0):
     if not (report["commit"].startswith(head) and report["mergeBase"].startswith(base) and record["category"] == category
             and record["head"].startswith(head) and record["base"].startswith(base) and record["test_scope"] == [target]):
         wrong.append(f"{case}: not the commit, base and test target of Phase 0's record")
+    if report["testArguments"] != [*step3.TRAITS, "--filter", rf"^({target})\."] or record["swift_flags"] != step3.TRAITS:
+        wrong.append(f"{case}: test arguments {report['testArguments']}, not Phase 0's traits and its test target")
+    if report["tests"]["passedWithTheChange"] == 0 or report["tests"]["passedWithTheChange"] != report["tests"]["withTheChange"]:
+        wrong.append(f"{case}: {report['tests']['passedWithTheChange']} of {report['tests']['withTheChange']} tests passed with the change")
     wrong += undone(case, report, ran)
     tests, theirs = report["tests"], sorted(as_console(w["id"]) for w in record.get("witnesses") or [])
     said = f"{tests['passedWithTheChange']} tests with the change; without it {len(tests['failWithoutIt'])} fail, " \
@@ -216,6 +240,8 @@ def check_pr(case, result, exit_status=0):
     elif case == "827":
         if not any(e.startswith("Tests/BasicContainersTests/RigidDictionaryTests.swift:") for e in report["buildErrors"]):
             wrong.append(f"827: build errors {report['buildErrors']}")
+        if tests["notRunWithoutIt"] != tests["passedWithTheChange"]:
+            wrong.append(f"827: nothing was built, and {tests['notRunWithoutIt']} of {tests['passedWithTheChange']} tests are counted as not run")
     extra = f"; first error: {report['buildErrors'][0][:110]}" if report["buildErrors"] else ""
     return ("pass" if not wrong else "fail"), (
         f"Phase 0: {category}. Here: {report['result']}; {said}{extra}; {ran['wall_s']} s" if not wrong else wrong)
@@ -223,7 +249,8 @@ def check_pr(case, result, exit_status=0):
 
 def check_made():
     want = {"failing-with": ("notDeterminable", 1, "tests do not pass"),
-            "tests-not-run": ("notDeterminable", 1, "touches tests of OtherTests"),
+            "tests-not-run": ("notDeterminable", 1, "no XCTest test of its target passed"),
+            "one-left-out": ("notDeterminable", 1, "its test testTwiceAgain did not pass"),
             "added-file": ("doesNotBuildWithoutIt", 0, None),
             "tests-only": ("notDeterminable", 1, "nothing to undo")}
     wrong, said = [], []
@@ -238,11 +265,11 @@ def check_made():
             wrong += undone(case, report, ran)
             if report["filesRemoved"] != ["Sources/Lib/New.swift"] or not any("LibTests.swift" in e and "neu" in e for e in report["buildErrors"]):
                 wrong.append(f"added-file: removed {report['filesRemoved']}, errors {report['buildErrors']}")
-        if case == "tests-not-run":
+        if case in ("tests-not-run", "one-left-out"):
             wrong += undone(case, report, ran)
             tests = report["tests"]
             if tests["failWithoutIt"] or tests["cutShortWithoutIt"] or tests["notRunWithoutIt"] or tests["passedWithTheChange"] != 1:
-                wrong.append(f"tests-not-run: {tests}")
+                wrong.append(f"{case}: {tests}")
         said.append(f"{case}: {report['result']}" + (f" ({report['reason']})" if report.get("reason") else ""))
     return ("pass" if not wrong else "fail"), (said if not wrong else wrong)
 
