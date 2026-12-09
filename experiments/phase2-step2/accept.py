@@ -35,6 +35,8 @@ phase2.FAIL_BEFORE = HERE.parent / "phase1-step6" / "outputs"
 SUBJECTS = "test tests change changes line lines commit code project build check checks receipt request it".split()
 MUST_FIND = ["The change passed.", "It passed.", "Passed.", "The tests show that the change passed.",
              "This line passed its tests.", "With the change, the build passes.", "A safe change.", "Score: 3 of 4."]
+# Added after a review: two starts of a sentence that W3b names and the first version of `sentences` missed.
+ALSO_FIND = ["For the build, the tests are done:Passed.", "Tests ran\n* the change passed"]
 MUST_NOT_FIND = ["With the change, 129 of 129 tests pass.", "No test passed with the change.",
                  "Every test passes without the change."]
 
@@ -55,15 +57,17 @@ def make_all(folder):
 
 def sentences(text):
     """W3b's sentences: one starts after a full stop, a question mark, an exclamation mark or a colon, at a
-    blank line, at a heading, at a list item, and at a cell of a table."""
+    blank line, at a heading, at a list item, and at a cell of a table. After one of those marks whatever
+    follows it, a space or not."""
     parts, current = [], []
     for line in text.replace("**", "").split("\n"):
-        if not line.strip() or line.startswith("#") or line.lstrip().startswith("- "):
+        item = re.match(r"\s*(?:[-*+]|\d+[.)])\s+", line)
+        if not line.strip() or line.startswith("#") or item:
             parts.append(" ".join(current))
             current = []
-        current.append(line.strip().lstrip("#").removeprefix("- ").strip())
+        current.append(line[item.end():].strip() if item else line.strip().lstrip("#").strip())
     parts.append(" ".join(current))
-    found = [piece.strip() for part in parts for cell in part.split("|") for piece in re.split(r"(?<=[.!?:])(?:\s+|$)", cell)]
+    found = [piece.strip() for part in parts for cell in part.split("|") for piece in re.split(r"(?<=[.!?:])", cell)]
     return [piece for piece in found if piece]
 
 
@@ -103,7 +107,7 @@ def check_tests_pass():
 
 def check_verdict_words():
     wrong = []
-    for sentence in MUST_FIND:
+    for sentence in MUST_FIND + ALSO_FIND:
         if not verdict_words(sentence):
             wrong.append(f"the check finds nothing in {sentence!r}")
     for sentence in MUST_NOT_FIND:
@@ -116,7 +120,8 @@ def check_verdict_words():
                 wrong.append(f"{case}: {word!r} in {sentence[:100]!r}")
             allowed += len(re.findall(r"\b(pass|passes|passed|passing)\b", text, re.I))
     return ("pass" if not wrong else "fail"), (
-        f"the check finds the {len(MUST_FIND)} sentences it must and none of the {len(MUST_NOT_FIND)} it must not; in the six receipts' "
+        f"the check finds the {len(MUST_FIND)} sentences it must, {len(ALSO_FIND)} more added after a review, and none of the "
+        f"{len(MUST_NOT_FIND)} it must not; in the six receipts' "
         f"own words no score, safe or verified, and a form of pass {allowed} times, each of a test" if not wrong else wrong)
 
 
