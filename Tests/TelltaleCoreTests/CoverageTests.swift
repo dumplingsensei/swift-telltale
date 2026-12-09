@@ -27,13 +27,58 @@ private func key(_ line: Int, path: String = "Sources/Lib/Lib.swift") -> MutantK
     {"filename":"/b/P/Tests/T.swift","segments":[[1,1,3,true,true,false]]}]}]}
     """
 
-  @Test func countsALineAsLlvmCovDoes() throws {
+  static let source = [
+    "public func plainEarly(_ value: Int) -> Int {", "  if value == 0 { return 42 }", "  return value + 1", "}", "",
+    "public func unreached(_ x: Int) -> Int {", "  x + 1", "}",
+  ]
+
+  @Test func saysWhetherCodeOnALineRan() throws {
     let coverage = try Coverage(exportJSON: Data(Self.export.utf8))
     let file = "/b/P/Sources/Lib/Lib.swift"
-    let counts = (1...8).map { coverage.count(line: $0, inFile: file) }
-    // The line below the return every call takes did not run, though the function did.
-    #expect(counts == [1, 1, 0, 1, nil, 0, 0, 0])
-    #expect(coverage.count(line: 1, inFile: "/b/P/Sources/Lib/Other.swift") == nil)
+    let ran = (1...8).map { coverage.lineRan($0, inFile: file, text: Self.source[$0 - 1]) }
+    // Line 3, below the return every call takes, did not run, though the function did. The count that
+    // comes back at its end, column 19, is past its last character and covers no code.
+    // Lines 1 and 6 start with a signature, which has no count. Line 1's brace ran, so the line ran.
+    // Line 6's brace did not, and that is not enough to say none of the line did.
+    #expect(ran == [true, true, false, true, nil, nil, false, false])
+    #expect(coverage.lineRan(1, inFile: "/b/P/Sources/Lib/Other.swift", text: "x") == nil)
+  }
+
+  /// One file, with the segments given.
+  private func coverage(_ segments: [[Any]]) throws -> Coverage {
+    try Coverage(
+      exportJSON: JSONSerialization.data(withJSONObject: [
+        "type": "llvm.coverage.json.export", "data": [["files": [["filename": "/f.swift", "segments": segments]]]],
+      ]))
+  }
+
+  @Test func aLineThatStartsInARegionThatDidNotRunAndGoesOnWithCodeThatDidRan() throws {
+    // public func suffix(_ left: Bool, _ n: Int) -> Int {
+    //   _ = left && (
+    //     seed() == 0
+    //   ); return n + 45
+    // }
+    // The right side of `&&` never ran. Line 4 starts inside it and goes on with code that ran.
+    let data = try coverage([[1, 51, 1, true, true, false], [2, 15, 0, true, true, false], [4, 4, 1, true, false, false], [5, 2, 0, false, false, false]])
+    #expect(data.lineRan(3, inFile: "/f.swift", text: "    seed() == 0") == false)
+    #expect(data.lineRan(4, inFile: "/f.swift", text: "  ); return n + 45") == true)
+  }
+
+  @Test func aLineWithCodeThatHasNoCountGetsNoAnswer() throws {
+    // }; public let liveGlobal = seed() + 48     after a function no test calls.
+    // The function's region ends at the brace. What follows on the line has no count, and it ran.
+    let data = try coverage([[1, 39, 0, true, true, false], [3, 2, 0, false, false, false]])
+    #expect(data.lineRan(3, inFile: "/f.swift", text: "}; public let liveGlobal = seed() + 48") == nil)
+    #expect(data.lineRan(3, inFile: "/f.swift", text: "}") == false)  // the brace alone is all of the line
+    #expect(data.lineRan(3, inFile: "/f.swift", text: "}  ") == false)
+    #expect(data.lineRan(4, inFile: "/f.swift", text: "let other = 1") == nil)
+    #expect(data.lineRan(9, inFile: "/f.swift", text: "") == nil)
+  }
+
+  @Test func aLineOfWhichOnePartRanRan() throws {
+    // return flag ? left() : right()     with flag always true: the last arm has a count of 0.
+    let data = try coverage([[1, 30, 2, true, true, false], [2, 17, 2, true, true, false], [2, 26, 0, true, true, false], [2, 33, 2, true, false, false], [3, 2, 0, false, false, false]])
+    #expect(data.lineRan(2, inFile: "/f.swift", text: "  return flag ? left() : right()") == true)
   }
 
   @Test func findsAFileByItsPlaceInTheFolderThatWasBuilt() throws {
@@ -48,16 +93,18 @@ private func key(_ line: Int, path: String = "Sources/Lib/Lib.swift") -> MutantK
     // A truth value where a count belongs.
     let wrongKind = Self.export.replacingOccurrences(of: "[1,45,1,true,true,false]", with: "[1,45,true,true,true,false]")
     #expect(throws: Coverage.Unreadable.self) { try Coverage(exportJSON: Data(wrongKind.utf8)) }
+    let fraction = Self.export.replacingOccurrences(of: "[1,45,1,true,true,false]", with: "[1,45,1.5,true,true,false]")
+    #expect(throws: Coverage.Unreadable.self) { try Coverage(exportJSON: Data(fraction.utf8)) }
+    let noFiles = #"{"type":"llvm.coverage.json.export","data":[{}]}"#
+    #expect(throws: Coverage.Unreadable.self) { try Coverage(exportJSON: Data(noFiles.utf8)) }
   }
 }
 
 @Suite struct CoverageCheckTests {
-  private let counts: [Int: Int] = [2: 1, 3: 0, 7: 0]
-
-  private func check(_ judgements: [MutantKey: Judgement], _ counts: [MutantKey: Int])
+  private func check(_ judgements: [MutantKey: Judgement], _ ran: [MutantKey: Bool])
     -> (ran: [MutantKey: Bool], notUsed: [String: String])
   {
-    CoverageCheck.ranInBaseline(judgements: judgements) { counts[$0] }
+    CoverageCheck.ranInBaseline(judgements: judgements) { ran[$0] }
   }
 
   @Test func aSurvivorWhoseLineDidNotRunIsNotReached() {
@@ -65,7 +112,7 @@ private func key(_ line: Int, path: String = "Sources/Lib/Lib.swift") -> MutantK
       key(2): Judgement(.killed), key(3): Judgement(.survived), key(4): Judgement(.survived),
       key(7): Judgement(.notReached), key(9): Judgement(.survived),
     ]
-    let checked = check(judgements, [key(2): 1, key(3): 0, key(4): 5, key(7): 0])
+    let checked = check(judgements, [key(2): true, key(3): false, key(4): true, key(7): false])
     #expect(checked.notUsed.isEmpty)
     #expect(checked.ran == [key(2): true, key(3): false, key(4): true, key(7): false])  // nothing for line 9
 
@@ -91,7 +138,7 @@ private func key(_ line: Int, path: String = "Sources/Lib/Lib.swift") -> MutantK
       key(2): Judgement(.killed), key(3): Judgement(.survived), other: Judgement(.survived),
     ]
     // A test killed the mutant on line 2, so line 2 ran; coverage says it did not.
-    let checked = check(judgements, [key(2): 0, key(3): 0, other: 0])
+    let checked = check(judgements, [key(2): false, key(3): false, other: false])
     #expect(checked.notUsed.keys.sorted() == ["Sources/Lib/Lib.swift"])
     #expect(checked.ran == [other: false])
     let applied = CoverageCheck.applying(checked.ran, to: judgements)
@@ -99,12 +146,22 @@ private func key(_ line: Int, path: String = "Sources/Lib/Lib.swift") -> MutantK
     #expect(applied[other]?.verdict == .notReached)  // the other file's coverage holds up
   }
 
-  @Test func aFileWhoseCoverageContradictsABlockNotEnteredIsNotUsed() {
+  @Test func aKilledMutantWithNoAnswerForItsLineSaysNothingAgainstTheFile() {
+    let judgements: [MutantKey: Judgement] = [key(2): Judgement(.killed), key(3): Judgement(.survived)]
+    let checked = check(judgements, [key(3): false])
+    #expect(checked.notUsed.isEmpty)
+    #expect(checked.ran == [key(3): false])
+  }
+
+  @Test func aBlockNotEnteredOnALineThatRanIsNoContradiction() {
+    // `if n == 0 { return false }` with n never 0: the condition runs, the block is not entered.
     let judgements: [MutantKey: Judgement] = [key(7): Judgement(.notReached), key(3): Judgement(.survived)]
-    let checked = check(judgements, [key(7): 2, key(3): 0])
-    #expect(checked.notUsed.keys.sorted() == ["Sources/Lib/Lib.swift"])
-    #expect(checked.ran.isEmpty)
-    #expect(CoverageCheck.applying(checked.ran, to: judgements) == judgements)
+    let checked = check(judgements, [key(7): true, key(3): false])
+    #expect(checked.notUsed.isEmpty)
+    #expect(checked.ran == [key(7): true, key(3): false])
+    let applied = CoverageCheck.applying(checked.ran, to: judgements)
+    #expect(applied[key(7)] == Judgement(.notReached))
+    #expect(applied[key(3)]?.verdict == .notReached)
   }
 
   @Test func withNoCoverageNothingChanges() {
@@ -119,11 +176,14 @@ private func key(_ line: Int, path: String = "Sources/Lib/Lib.swift") -> MutantK
     var report = MutantsReport(status: .judged, commit: "c", mergeBase: "b", testArguments: [])
     report.coverage = .init(read: true, whyNot: nil, filesNotUsed: [.init(path: "Sources/X.swift", why: "it disagreed")])
     Compose.fill(
-      &report, changed: ["Sources/Lib/Lib.swift": [2, 3]], kind: { _ in .source }, source: { _ in "a\nb\nc" },
-      judgements: [key(2): Judgement(.survived), key(3): Judgement(.notReached)], ranInBaseline: [key(2): true])
+      &report, changed: ["Sources/Lib/Lib.swift": [2, 3, 4]], kind: { _ in .source }, source: { _ in "a\nb\nc\nd" },
+      judgements: [key(2): Judgement(.survived), key(3): Judgement(.notReached), key(4): Judgement(.survived)],
+      ranInBaseline: [key(2): true])
     let lines = try #require(report.files.first).lines
-    #expect(lines.map { $0.mutants[0].ranInBaseline } == [true, nil])
+    #expect(lines.map { $0.mutants[0].ranInBaseline } == [true, nil, nil])
     #expect(try JSONDecoder().decode(MutantsReport.self, from: report.json()) == report)
     #expect(report.summary().contains("Coverage of Sources/X.swift was not used: it disagreed."))
+    // One survivor is on a line that ran. Of the other nothing is known, and the summary says so.
+    #expect(report.summary().contains("For 1 of them nothing says a test ran the changed line"))
   }
 }

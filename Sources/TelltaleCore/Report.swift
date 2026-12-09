@@ -83,9 +83,11 @@ public struct MutantsReport: Codable, Sendable, Equatable {
     public var verdict: Verdict
     public var reason: Reason?
     public var detail: String?
-    /// Whether any part of the line it starts on ran in the unchanged
-    /// project's test run, by line coverage. Absent if coverage was not
-    /// read, does not hold the line, or was not used for this file.
+    /// Whether code on the line it starts on ran in the unchanged project's
+    /// test run, by coverage: true if any did, false if none did. Absent if
+    /// coverage was not read, has no count for part of the line, or was not
+    /// used for this file. True says something on the line ran, not that
+    /// the mutant's own code did.
     public var ranInBaseline: Bool?
   }
 
@@ -198,9 +200,10 @@ public struct MutantsReport: Codable, Sendable, Equatable {
         out.append(
           "A change that no test noticed is not proof of a missing test: some changes cannot alter what the code does."
         )
-        if !(coverage?.read ?? false) {
+        let unknown = files.flatMap(\.lines).flatMap(\.mutants).filter { $0.verdict == .survived && $0.ranInBaseline != true }.count
+        if unknown > 0 {
           out.append(
-            "Nor does it say a test ran the changed line: what is recorded is that the block around it was entered.")
+            "For \(unknown) of them nothing says a test ran the changed line: only that the block around it was entered.")
         }
       }
     }
