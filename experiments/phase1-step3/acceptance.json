@@ -34,7 +34,7 @@
    "other-baseline: nothing judged, exit status 1: the unchanged project ran 5 tests and the build with the switches in it ran 5, or with other outcomes (for one: -[LibTests.LibTests testPick])",
    "scratch-path: refused before anything was built, exit status 2",
    "existing-out: refused, and what --out named was left as it was, exit status 2",
-   "unit tests: 63 passed, among them the 4 that hold the demotions"
+   "unit tests: 64 passed, among them the 4 that hold the demotions"
   ]
  },
  "A7. Nothing private in the output (for these six outputs; see the report for what it cannot cover)": {
@@ -48,15 +48,15 @@
  "runs": {
   "unit": {
    "exit_status": 0,
-   "wall_s": 2.9,
+   "wall_s": 2.4,
    "test_runs": [
     [
-     "63",
+     "64",
      "11",
      "passed"
     ]
    ],
-   "commit": "642deabca00886f00141eef9c19f35faeeab4148",
+   "commit": "e490b1fe08e06f0ee7963f6b7ee310adedd6f719",
    "code_uncommitted": false
   },
   "fixture": {
