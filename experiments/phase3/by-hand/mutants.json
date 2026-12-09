@@ -1,0 +1,202 @@
+{
+  "attempts" : [
+    {
+      "ended" : "ran",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "sameInInstrumentedBuild" : true,
+    "skipped" : 0,
+    "tests" : 135
+  },
+  "commit" : "fa5d2c8d4043e13402ede6b64f7315d2eb0d4a31",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 5,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 14,
+      "changedInTestFiles" : 5,
+      "withMutants" : 7,
+      "withoutMutants" : 2
+    },
+    "mutants" : {
+      "killed" : 10,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 1,
+      "total" : 10
+    }
+  },
+  "coverage" : {
+    "filesNotUsed" : [
+
+    ],
+    "read" : true
+  },
+  "files" : [
+    {
+      "changedLines" : 14,
+      "lines" : [
+        {
+          "line" : 381,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "false",
+              "blockEntered" : true,
+              "column" : 40,
+              "mutationOperator" : "FlipBooleanLiteral",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "true",
+              "before" : "false",
+              "blockEntered" : true,
+              "column" : 47,
+              "mutationOperator" : "FlipBooleanLiteral",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "var (isValue, isForAnotherTool) = (false, false)"
+        },
+        {
+          "line" : 383,
+          "mutants" : [
+            {
+              "after" : "!(isForAnotherTool)",
+              "before" : "isForAnotherTool",
+              "blockEntered" : true,
+              "column" : 10,
+              "mutationOperator" : "NegateConditional",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "if isForAnotherTool {"
+        },
+        {
+          "line" : 384,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "false",
+              "blockEntered" : true,
+              "column" : 28,
+              "mutationOperator" : "FlipBooleanLiteral",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "isForAnotherTool = false"
+        },
+        {
+          "line" : 385,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "out.append(argument)",
+              "blockEntered" : true,
+              "column" : 29,
+              "mutationOperator" : "RemoveSideEffects",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "out.append(argument)"
+        },
+        {
+          "line" : 386,
+          "mutants" : [
+            {
+              "after" : "!(isValue)",
+              "before" : "isValue",
+              "blockEntered" : true,
+              "column" : 17,
+              "mutationOperator" : "NegateConditional",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "} else if isValue {"
+        },
+        {
+          "line" : 390,
+          "mutants" : [
+            {
+              "after" : "!(!argument.hasPrefix(\"--filter=\") && !argument.hasPrefix(\"--skip=\") && !MutantsOptions.verbosity.contains(argument))",
+              "before" : "!argument.hasPrefix(\"--filter=\") && !argument.hasPrefix(\"--skip=\") && !MutantsOptions.verbosity.contains(argument)",
+              "blockEntered" : true,
+              "column" : 17,
+              "mutationOperator" : "NegateConditional",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "||",
+              "before" : "&&",
+              "blockEntered" : true,
+              "column" : 50,
+              "mutationOperator" : "ChangeLogicalConnector",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "||",
+              "before" : "&&",
+              "blockEntered" : true,
+              "column" : 84,
+              "mutationOperator" : "ChangeLogicalConnector",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "} else if !argument.hasPrefix(\"--filter=\") && !argument.hasPrefix(\"--skip=\") && !MutantsOptions.verbosity.contains(argument) {"
+        },
+        {
+          "line" : 407,
+          "mutants" : [
+            {
+              "after" : "[]",
+              "before" : "output.lines.compactMap { whole in let line = whole.replacing(#/\\/[^\\/]+:\\d+:\\d+$/#, with: \"\") if let match = line.wholeMatch(of: #/(\\w+(?:\\.[^\\s\\/]+)+)\\/([^\\s\\/()]+)/#) { return \"-[\\(match.1) \\(match.2)]\" } guard let match = line.wholeMatch(of: #/(\\w+)([.\\/].*)?[.\\/]([^.\\/]+\\(.*\\))/#) else { return nil } let suites = (match.2.map(String.init) ?? \"\").replacing(\"/\", with: \".\") return \"\\(match.1)\\(suites)/\\(match.3)\" }",
+              "blockEntered" : true,
+              "column" : 5,
+              "mutationOperator" : "ReplaceReturnValue",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "output.lines.compactMap { whole in"
+        }
+      ],
+      "linesWithoutMutants" : [
+        [
+          391,
+          391
+        ],
+        [
+          408,
+          408
+        ]
+      ],
+      "path" : "Sources/TelltaleCore/FailBefore.swift"
+    }
+  ],
+  "mergeBase" : "e66a14d3a4b33990b1ecef958121c93b1a4bfe4c",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+
+  ],
+  "tool" : {
+    "executableSHA256" : "6fa643f53b31eeace9384a9ffbed99f268b128ea6248f463c5d77e392faf9eaa",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407",
+    "version" : "0.1.0"
+  }
+}
