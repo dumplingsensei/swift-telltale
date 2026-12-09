@@ -17,7 +17,8 @@ public struct FailBeforeReport: Codable, Sendable, Equatable {
 
   public struct Kept: Codable, Sendable, Equatable {
     public var path: String
-    /// `test` or `manifest`.
+    /// `test`, `manifest`, or `noTarget` for a file that belongs to no target, of which it is not
+    /// known what it is for.
     public var why: String
   }
 
@@ -42,8 +43,9 @@ public struct FailBeforeReport: Codable, Sendable, Equatable {
     public var notReportedWithoutIt = 0
   }
 
-  /// `/0` read the tests' outcomes from the console, and had tests cut short and tests not run.
-  public static let currentSchema = "telltale.failBefore/1"
+  /// `/0` read the tests' outcomes from the console, and had tests cut short and tests not run. `/1`
+  /// undid a changed file that is no target's, where `/2` keeps it and says so.
+  public static let currentSchema = "telltale.failBefore/2"
 
   public var schema = FailBeforeReport.currentSchema
   public var result: Result
@@ -71,7 +73,8 @@ public struct FailBeforeReport: Codable, Sendable, Equatable {
     var out = ["Fail-before at \(commit.prefix(9)), against merge base \(mergeBase.prefix(9))", ""]
     out.append(
       "Undone: \(filesPutBack.count) file(s) put back, \(filesRemoved.count) removed. "
-        + "Kept: \(filesKept.count) (tests and manifests).")
+        + "Kept: \(filesKept.filter { $0.why != "noTarget" }.count) (tests and manifests), and "
+        + "\(filesKept.filter { $0.why == "noTarget" }.count) that are no target's.")
     out.append("Tests with the change: \(tests.withTheChange), of which \(tests.passedWithTheChange) passed.")
     out.append("")
     switch result {
@@ -231,11 +234,9 @@ public struct FailBeforeRun {
       case .tests(let target):
         report.filesKept.append(.init(path: change.path, why: "test"))
         touched.append(TouchedTests(module: target.module, file: change.path))
-      case .unclear:
-        return finish(
-          .notDeterminable,
-          "the package has a test target at its root, and \(change.path) is no target's source or resource, so whether "
-            + "it is the tests' cannot be told")
+      case .noTarget:
+        // What it is for is not known, so it is not undone, and the output says that it was kept.
+        report.filesKept.append(.init(path: change.path, why: "noTarget"))
       case .notTests:
         // Test code that is not a test target's: a class that tests inherit from, a test declared beside
         // the code. Undone, it makes other tests of the ones that are kept. It can be in this file. Or
@@ -268,7 +269,8 @@ public struct FailBeforeRun {
       }
     }
     guard !undo.isEmpty else {
-      return finish(.notDeterminable, "the change touches no file but tests and manifests, so there is nothing to undo")
+      return finish(
+        .notDeterminable, "the change touches no file but tests, manifests and files that are no target's, so there is nothing to undo")
     }
     // Which tests a touched test target has: `swift test`'s own list, of what was just built.
     var listed = Listed.notAsked

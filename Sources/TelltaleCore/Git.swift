@@ -387,12 +387,11 @@ public struct PackageLayout: Sendable {
   public enum Ownership: Sendable, Equatable {
     /// A test target's: a source, a resource, or a file in its folder.
     case tests(Target)
-    /// Another target's, or no target's.
+    /// Another target's.
     case notTests
-    /// Not to be told. A test target at the package's root has no folder of
-    /// its own, so a file that is nobody's source or resource may be its
-    /// fixture or may be anything.
-    case unclear
+    /// No target's: a file that is no target's source or resource and in no target's folder. What it
+    /// is for is not known. It can be documentation, or a fixture a test reads.
+    case noTarget
   }
 
   private let kinds: [String: FileKind]
@@ -454,7 +453,7 @@ public struct PackageLayout: Sendable {
     if let resource = resourceFolders.first(where: { path.hasPrefix($0.path + "/") }) { return of(resource.target) }
     let inside = targets.indices.filter { targets[$0].path != "." && path.hasPrefix(targets[$0].path + "/") }
     if let owner = inside.max(by: { targets[$0].path.count < targets[$1].path.count }) { return of(owner) }
-    return targets.contains { $0.isTest && $0.path == "." } ? .unclear : .notTests
+    return .noTarget
   }
 
   /// The target a path belongs to, or nil if that cannot be told: it is a source of that target, or

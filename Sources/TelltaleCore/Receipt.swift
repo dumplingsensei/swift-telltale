@@ -16,7 +16,10 @@ public struct Receipt: Codable, Sendable, Equatable {
     public var reason: String?
     public var tests: FailBeforeReport.Tests
     public var filesUndone: Int
+    /// Tests and manifests, which are kept as the change has them.
     public var filesKept: Int
+    /// Files of the change that are no target's. They are kept too, since what they are for is not known.
+    public var filesKeptOfNoTarget: [String]
     public var buildErrors: [String]
   }
 
@@ -77,7 +80,7 @@ public struct Receipt: Codable, Sendable, Equatable {
   }
 
   /// `/0` had, of the check without the change, the tests cut short and the tests not run.
-  public var schema = "telltale.receipt/1"
+  public var schema = "telltale.receipt/2"
   public var commit: String
   public var mergeBase: String
   public var testArguments: [String]
@@ -143,7 +146,8 @@ public struct Receipt: Codable, Sendable, Equatable {
     withoutTheChange = failBefore.map {
       WithoutTheChange(
         result: $0.result, reason: $0.reason, tests: $0.tests, filesUndone: $0.filesPutBack.count + $0.filesRemoved.count,
-        filesKept: $0.filesKept.count, buildErrors: $0.buildErrors)
+        filesKept: $0.filesKept.filter { $0.why != "noTarget" }.count,
+        filesKeptOfNoTarget: $0.filesKept.filter { $0.why == "noTarget" }.map(\.path).sorted(), buildErrors: $0.buildErrors)
     }
     withEachLineChanged = try mutants.map(Self.lines(of:))
   }
@@ -371,9 +375,18 @@ extension Receipt {
       }
       if check.result != .notDeterminable {
         out.append("")
-        out.append(
-          "Files of the change undone for this: \(check.filesUndone) of \(check.filesUndone + check.filesKept). The others are "
-            + "tests and manifests, and were kept.")
+        let apart = check.filesKeptOfNoTarget
+        let files = "Files of the change undone for this: \(check.filesUndone) of \(check.filesUndone + check.filesKept + apart.count). "
+        if apart.isEmpty {
+          out.append(files + "The others are tests and manifests, and were kept.")
+        } else {
+          let named = apart.prefix(3).map { Self.code($0, atMost: 100) }.joined(separator: " ")
+          let more = apart.count > 3 ? " and \(apart.count - 3) more of these \(apart.count)" : ""
+          out.append(
+            files + "Kept: \(check.filesKept) of them as tests or manifests, and \(apart.count) as no target's: \(named)\(more). "
+              + "A file that is no target's is not undone, since what it is for is not known. If the code reads it, that part of "
+              + "the change was not tried.")
+        }
       }
     } else {
       out.append("Not run.")
