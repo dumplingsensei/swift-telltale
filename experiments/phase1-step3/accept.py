@@ -150,7 +150,8 @@ def attempts_of(case):
     found = []
     for folder in sorted((WORK / f"{case}-work").glob("attempt-*")):
         logs = [d for d in folder.glob("*_muter_logs/*") if d.is_dir()]
-        clone = next(d for d in folder.iterdir() if d.is_dir() and (d / ".git").exists())
+        # The clone, not the tool's copy of it, which holds a .git folder too.
+        clone = next(d for d in folder.iterdir() if (d / ".git").exists() and not d.name.endswith("_plan.noindex"))
         found.append((folder, logs[0] if len(logs) == 1 else None, clone))
     return found
 

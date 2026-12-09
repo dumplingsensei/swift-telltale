@@ -1,0 +1,100 @@
+{
+  "attempts" : [
+    {
+      "ended" : "ran",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "sameInInstrumentedBuild" : false,
+    "skipped" : 0,
+    "tests" : 5
+  },
+  "commit" : "b4b7a517c0ded0cded4a391340f57f161dbd831d",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 5,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 33,
+      "changedInTestFiles" : 15,
+      "withMutants" : 1,
+      "withoutMutants" : 27
+    },
+    "mutants" : {
+      "killed" : 0,
+      "notDeterminable" : 1,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 1
+    }
+  },
+  "files" : [
+    {
+      "changedLines" : 33,
+      "lines" : [
+        {
+          "line" : 28,
+          "mutants" : [
+            {
+              "after" : "0",
+              "before" : "a + b",
+              "column" : 3,
+              "detail" : "the unchanged project ran 5 tests and the build with the switches in it ran 5, or with other outcomes (for one: -[LibTests.LibTests testPick])",
+              "mutationOperator" : "ReplaceReturnValue",
+              "reason" : "runNotUsable",
+              "verdict" : "notDeterminable"
+            }
+          ],
+          "text" : "a + b"
+        }
+      ],
+      "linesWithoutMutants" : [
+        [
+          1,
+          7
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          14,
+          20
+        ],
+        [
+          22,
+          24
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          29,
+          29
+        ],
+        [
+          31,
+          33
+        ]
+      ],
+      "path" : "Sources/Lib/Lib.swift"
+    }
+  ],
+  "mergeBase" : "3b6d7e140ae40dc5da2e94cd390b29db6ea0cf76",
+  "reason" : "the unchanged project ran 5 tests and the build with the switches in it ran 5, or with other outcomes (for one: -[LibTests.LibTests testPick])",
+  "schema" : "telltale.mutants/0",
+  "status" : "nothingJudged",
+  "testArguments" : [
+
+  ],
+  "tool" : {
+    "executableSHA256" : "ebf9bd6a63a25cdfbdc8cb8c6f1aeef8d3f01197b760ee8690558df42eb0ccbd",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407",
+    "version" : "stand-in"
+  }
+}
