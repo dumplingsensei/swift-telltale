@@ -2,10 +2,10 @@
  "Y1. The four pull requests give what they gave": {
   "result": "pass",
   "evidence": [
-   "Phase 0: A. Here: testsNotice; 58 of 58 tests passed with the change; without it 2 fail, 0 in no report; 67.6 s",
-   "Phase 0: A2. Here: testsNotice; 129 of 129 tests passed with the change; without it 2 fail, 0 in no report; 97.1 s",
-   "Phase 0: B. Here: noTestNotices; 36 of 36 tests passed with the change; without it 0 fail, 0 in no report; 68.2 s",
-   "Phase 0: C. Here: doesNotBuildWithoutIt; 180 of 180 tests passed with the change; without it 0 fail, 180 in no report; first error: Tests/BasicContainersTests/RigidDictionaryTests.swift:562: referencing instance method 'hash(into:)' on 'Rigid; 75.0 s"
+   "Phase 0: A. Here: testsNotice; 58 of 58 tests passed with the change; without it 2 fail, 0 in no report; 67.0 s",
+   "Phase 0: A2. Here: testsNotice; 129 of 129 tests passed with the change; without it 2 fail, 0 in no report; 97.3 s",
+   "Phase 0: B. Here: noTestNotices; 36 of 36 tests passed with the change; without it 0 fail, 0 in no report; 68.3 s",
+   "Phase 0: C. Here: doesNotBuildWithoutIt; 180 of 180 tests passed with the change; without it 0 fail, 180 in no report; first error: Tests/BasicContainersTests/RigidDictionaryTests.swift:562: referencing instance method 'hash(into:)' on 'Rigid; 74.9 s"
   ]
  },
  "Y2. A test that ends differently without the change": {
@@ -74,8 +74,8 @@
   ]
  },
  "Y11. The unit tests pass": {
-  "result": "pass",
-  "evidence": "133 tests passed, among them 6 that hold what the review found"
+  "result": "fail",
+  "evidence": "133 tests passed, and the 6 tests Y11 names are among them. Two of them hold the opposite of what Y11 names, by a review of this step: a name of which one entry did not pass is no witness, and a report with a control character is not read"
  },
  "The runs are of this code": {
   "result": "pass",
@@ -91,7 +91,7 @@
  "runs": {
   "unit": {
    "exit_status": 0,
-   "wall_s": 2.9,
+   "wall_s": 2.6,
    "test_runs": [
     [
      "133",
@@ -99,12 +99,12 @@
      "passed"
     ]
    ],
-   "commit": "cb9601acbe98c065217539db00329cff94a77f8e",
+   "commit": "b918fd1bcaf96be12a2e92deb24b61f4b27a11ae",
    "code_uncommitted": false
   },
   "888": {
    "exit_status": 0,
-   "wall_s": 67.6,
+   "wall_s": 67.0,
    "command": "fail-before",
    "arguments_after_swift_test": [
     "--traits",
@@ -114,12 +114,12 @@
    ],
    "base": "187c38b16",
    "head": "172e2d0efe7f24a099bc96b3b43d163eb0552e88",
-   "commit": "cb9601acbe98c065217539db00329cff94a77f8e",
+   "commit": "b918fd1bcaf96be12a2e92deb24b61f4b27a11ae",
    "code_uncommitted": false
   },
   "885": {
    "exit_status": 0,
-   "wall_s": 97.1,
+   "wall_s": 97.3,
    "command": "fail-before",
    "arguments_after_swift_test": [
     "--traits",
@@ -129,12 +129,12 @@
    ],
    "base": "aaba16c8c",
    "head": "02363b16ba0682d8bb063a811a7e114f382cc67b",
-   "commit": "cb9601acbe98c065217539db00329cff94a77f8e",
+   "commit": "b918fd1bcaf96be12a2e92deb24b61f4b27a11ae",
    "code_uncommitted": false
   },
   "825": {
    "exit_status": 0,
-   "wall_s": 68.2,
+   "wall_s": 68.3,
    "command": "fail-before",
    "arguments_after_swift_test": [
     "--traits",
@@ -144,12 +144,12 @@
    ],
    "base": "24b919a5b",
    "head": "13045ef84c29b40560dbf854a84d83ac25076204",
-   "commit": "cb9601acbe98c065217539db00329cff94a77f8e",
+   "commit": "b918fd1bcaf96be12a2e92deb24b61f4b27a11ae",
    "code_uncommitted": false
   },
   "827": {
    "exit_status": 0,
-   "wall_s": 75.0,
+   "wall_s": 74.9,
    "command": "fail-before",
    "arguments_after_swift_test": [
     "--traits",
@@ -159,112 +159,112 @@
    ],
    "base": "ed857ee87",
    "head": "5bfbff491382944fa96ddfcb7c23cecd623c5ec8",
-   "commit": "cb9601acbe98c065217539db00329cff94a77f8e",
+   "commit": "b918fd1bcaf96be12a2e92deb24b61f4b27a11ae",
    "code_uncommitted": false
   },
   "printed-quiet": {
    "exit_status": 0,
-   "wall_s": 15.0,
+   "wall_s": 15.7,
    "command": "fail-before",
    "arguments_after_swift_test": [],
    "base": "HEAD^",
    "head": "f7d37fa96862ad5decb515aff59df1275a9f8e68",
-   "commit": "cb9601acbe98c065217539db00329cff94a77f8e",
+   "commit": "b918fd1bcaf96be12a2e92deb24b61f4b27a11ae",
    "code_uncommitted": false
   },
   "printed-noticed": {
    "exit_status": 0,
-   "wall_s": 15.2,
+   "wall_s": 15.5,
    "command": "fail-before",
    "arguments_after_swift_test": [],
    "base": "HEAD^",
    "head": "4c36c8b8db071b19769ad321e43fbc09995782f5",
-   "commit": "cb9601acbe98c065217539db00329cff94a77f8e",
+   "commit": "b918fd1bcaf96be12a2e92deb24b61f4b27a11ae",
    "code_uncommitted": false
   },
   "printed-skip": {
    "exit_status": 1,
-   "wall_s": 15.2,
+   "wall_s": 15.8,
    "command": "fail-before",
    "arguments_after_swift_test": [],
    "base": "HEAD^",
    "head": "efe507a6cb87522c003d32be4ac4a02dfd0bb976",
-   "commit": "cb9601acbe98c065217539db00329cff94a77f8e",
+   "commit": "b918fd1bcaf96be12a2e92deb24b61f4b27a11ae",
    "code_uncommitted": false
   },
   "crash-xctest": {
    "exit_status": 0,
-   "wall_s": 15.3,
+   "wall_s": 15.8,
    "command": "fail-before",
    "arguments_after_swift_test": [],
    "base": "HEAD^",
    "head": "d7fa5f5304e39a841f101762d02cc2345a96d8ce",
-   "commit": "cb9601acbe98c065217539db00329cff94a77f8e",
+   "commit": "b918fd1bcaf96be12a2e92deb24b61f4b27a11ae",
    "code_uncommitted": false
   },
   "crash-swift-testing": {
    "exit_status": 1,
-   "wall_s": 15.0,
+   "wall_s": 15.6,
    "command": "fail-before",
    "arguments_after_swift_test": [],
    "base": "HEAD^",
    "head": "b82c23028c78b5ac9251c4aa0ca0d0dc408929a8",
-   "commit": "cb9601acbe98c065217539db00329cff94a77f8e",
+   "commit": "b918fd1bcaf96be12a2e92deb24b61f4b27a11ae",
    "code_uncommitted": false
   },
   "same-name": {
    "exit_status": 0,
-   "wall_s": 15.4,
+   "wall_s": 15.6,
    "command": "fail-before",
    "arguments_after_swift_test": [],
    "base": "HEAD^",
    "head": "3db4e85f9b7db6ca7665428a825b21f57c8de83d",
-   "commit": "cb9601acbe98c065217539db00329cff94a77f8e",
+   "commit": "b918fd1bcaf96be12a2e92deb24b61f4b27a11ae",
    "code_uncommitted": false
   },
   "skips-itself": {
    "exit_status": 1,
-   "wall_s": 15.2,
+   "wall_s": 15.7,
    "command": "fail-before",
    "arguments_after_swift_test": [],
    "base": "HEAD^",
    "head": "876bb3838477735b61e98a98921cdb281fea176f",
-   "commit": "cb9601acbe98c065217539db00329cff94a77f8e",
+   "commit": "b918fd1bcaf96be12a2e92deb24b61f4b27a11ae",
    "code_uncommitted": false
   },
   "skips-without": {
    "exit_status": 1,
-   "wall_s": 15.1,
+   "wall_s": 15.9,
    "command": "fail-before",
    "arguments_after_swift_test": [],
    "base": "HEAD^",
    "head": "671a67628600519ce5e0fc63e1566251dd2b9bad",
-   "commit": "cb9601acbe98c065217539db00329cff94a77f8e",
+   "commit": "b918fd1bcaf96be12a2e92deb24b61f4b27a11ae",
    "code_uncommitted": false
   },
   "skips-without-printed": {
    "exit_status": 1,
-   "wall_s": 15.4,
+   "wall_s": 15.9,
    "command": "fail-before",
    "arguments_after_swift_test": [],
    "base": "HEAD^",
    "head": "6f0d52a778804e7e6df439d9105784e4c0c7cdc2",
-   "commit": "cb9601acbe98c065217539db00329cff94a77f8e",
+   "commit": "b918fd1bcaf96be12a2e92deb24b61f4b27a11ae",
    "code_uncommitted": false
   },
   "exits-early": {
    "exit_status": 1,
-   "wall_s": 16.9,
+   "wall_s": 17.5,
    "command": "fail-before",
    "arguments_after_swift_test": [],
    "base": "HEAD^",
    "head": "679d8aaa6b4edc19831b574986d9e0fec649a5eb",
-   "commit": "cb9601acbe98c065217539db00329cff94a77f8e",
+   "commit": "b918fd1bcaf96be12a2e92deb24b61f4b27a11ae",
    "code_uncommitted": false
   },
   "split-declaration": {
    "exit_status": 1,
-   "wall_s": 14.8,
+   "wall_s": 15.6,
    "command": "fail-before",
    "arguments_after_swift_test": [
     "--filter",
@@ -272,32 +272,32 @@
    ],
    "base": "HEAD^",
    "head": "e65c7edd7de96abc8ea06c6b94ce737d227a381c",
-   "commit": "cb9601acbe98c065217539db00329cff94a77f8e",
+   "commit": "b918fd1bcaf96be12a2e92deb24b61f4b27a11ae",
    "code_uncommitted": false
   },
   "escape-in-message": {
    "exit_status": 1,
-   "wall_s": 15.1,
+   "wall_s": 15.9,
    "command": "fail-before",
    "arguments_after_swift_test": [],
    "base": "HEAD^",
    "head": "cdb546fda51800cc422be0804b6bc78ec730fab7",
-   "commit": "cb9601acbe98c065217539db00329cff94a77f8e",
+   "commit": "b918fd1bcaf96be12a2e92deb24b61f4b27a11ae",
    "code_uncommitted": false
   },
   "failing-with": {
    "exit_status": 1,
-   "wall_s": 7.7,
+   "wall_s": 8.2,
    "command": "fail-before",
    "arguments_after_swift_test": [],
    "base": "HEAD^",
    "head": "bac5843bb3bf687a23150b1fc22a3629f28fb430",
-   "commit": "cb9601acbe98c065217539db00329cff94a77f8e",
+   "commit": "b918fd1bcaf96be12a2e92deb24b61f4b27a11ae",
    "code_uncommitted": false
   },
   "tests-not-run": {
    "exit_status": 1,
-   "wall_s": 16.0,
+   "wall_s": 16.7,
    "command": "fail-before",
    "arguments_after_swift_test": [
     "--filter",
@@ -305,32 +305,32 @@
    ],
    "base": "HEAD^",
    "head": "202de31826052cfe3904b80205b2e4041a94c93a",
-   "commit": "cb9601acbe98c065217539db00329cff94a77f8e",
+   "commit": "b918fd1bcaf96be12a2e92deb24b61f4b27a11ae",
    "code_uncommitted": false
   },
   "added-file": {
    "exit_status": 0,
-   "wall_s": 15.0,
+   "wall_s": 15.7,
    "command": "fail-before",
    "arguments_after_swift_test": [],
    "base": "HEAD^",
    "head": "f02c4a0bfa4b5aad1c4c5f38a0cde544ec37c6e4",
-   "commit": "cb9601acbe98c065217539db00329cff94a77f8e",
+   "commit": "b918fd1bcaf96be12a2e92deb24b61f4b27a11ae",
    "code_uncommitted": false
   },
   "tests-only": {
    "exit_status": 1,
-   "wall_s": 8.2,
+   "wall_s": 8.6,
    "command": "fail-before",
    "arguments_after_swift_test": [],
    "base": "HEAD^",
    "head": "438c29c1a1734c1d7569fe61388ce67cdaac6dd8",
-   "commit": "cb9601acbe98c065217539db00329cff94a77f8e",
+   "commit": "b918fd1bcaf96be12a2e92deb24b61f4b27a11ae",
    "code_uncommitted": false
   },
   "one-left-out": {
    "exit_status": 1,
-   "wall_s": 16.1,
+   "wall_s": 16.7,
    "command": "fail-before",
    "arguments_after_swift_test": [
     "--filter",
@@ -338,7 +338,7 @@
    ],
    "base": "HEAD^",
    "head": "2de8415b3926988e696bfbac9f736e977f002ff4",
-   "commit": "cb9601acbe98c065217539db00329cff94a77f8e",
+   "commit": "b918fd1bcaf96be12a2e92deb24b61f4b27a11ae",
    "code_uncommitted": false
   },
   "mutants-fixture": {
@@ -348,7 +348,7 @@
    "arguments_after_swift_test": [],
    "base": "HEAD^",
    "head": "b4b7a517c0ded0cded4a391340f57f161dbd831d",
-   "commit": "cb9601acbe98c065217539db00329cff94a77f8e",
+   "commit": "b918fd1bcaf96be12a2e92deb24b61f4b27a11ae",
    "code_uncommitted": false
   },
   "mutants-early": {
@@ -358,7 +358,7 @@
    "arguments_after_swift_test": [],
    "base": "HEAD^",
    "head": "97c87accab8ab1d9a65778c3a86170ac8bb4c610",
-   "commit": "cb9601acbe98c065217539db00329cff94a77f8e",
+   "commit": "b918fd1bcaf96be12a2e92deb24b61f4b27a11ae",
    "code_uncommitted": false
   }
  }

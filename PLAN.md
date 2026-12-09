@@ -21,8 +21,9 @@ settled its wording: one heading changes, and a test may be said to pass
 what it found is dealt with in step 7: the console of both runs is
 compared for what XCTest says of each test, so that a test which skips
 itself or whose process ends early without the change no longer reads as
-"no test notices". Two of step 7's eleven expectations fail as written,
-both because the expectation was wrong (see "Step 7"). Open beside it:
+"no test notices". Step 7 had a review of its own, which took two of its
+additions out again. Three of its eleven expectations fail as written,
+each because the expectation was wrong (see "Step 7"). Open beside it:
 the upstream report of the stale build, which the owner wants filed and
 has yet to read in full.
 Update this line whenever the state changes, so the file stays the place to start from.
@@ -471,17 +472,25 @@ report: `experiments/phase1-step7/REPORT.md`, with its expectations in
   passed and that it was skipped, and "no test notices" needs the two to
   say the same of every XCTest test. The console still only takes away: a
   test out of those that passed, or "no test notices" itself.
+- An XCTest test passed with the change only if XCTest said so on the
+  console, so a process that ends early with the change is no witness.
 - Also: a report's path that cannot be cleared is not read from; a test
-  declared over two lines is found; entries of one name are counted more
-  closely; the receipt refuses more counts that do not fit; `-vl`, `-ql`
-  and `--disable-xctest` are refused as test arguments.
-- Nine of eleven expectations pass. Two fail as written, and neither can
+  declared over two lines or in backticks is found; the receipt refuses
+  more counts that do not fit; `-vl`, `-ql` and `--show-codecov-path` are
+  refused as test arguments, and `--disable-xctest` by fail-before.
+- A review of the step took two of its additions out again. A name with
+  an entry that did not pass was made a witness if enough of its entries
+  failed, which rests on the two runs having the same tests. And a
+  control character in a report was read as a space, which can make XML
+  of what was none. Neither is in the tool.
+- Eight of eleven expectations pass. Three fail as written, and none can
   be met by the tool. One expected a failure's message with an escape
-  character to be read: on Swift 6.4.2 `swift test` then leaves no report
-  of Swift Testing's tests at all, so the result is "not determinable".
-  The other expected a receipt of a made package to be the same bytes as
-  one of an earlier run, and the package is of another commit each time
-  it is made.
+  character to be read: with the default build system `swift test` then
+  leaves no report of Swift Testing's tests at all, and with the other
+  one that is not XML, so the result is "not determinable". One expected
+  a receipt of a made package to be the same bytes as one of an earlier
+  run, and the package is of another commit each time it is made. One
+  named unit tests for the two additions that were taken out.
 
 Open after steps 3 to 7:
 
@@ -492,8 +501,14 @@ Open after steps 3 to 7:
 - The report has one entry for a test function. How many arguments a
   Swift Testing test ran with is not compared.
 - A failing Swift Testing test whose message holds an escape character
-  leaves no report, so it is never a witness. That is `swift test`'s
-  doing, and could be reported upstream.
+  leaves no report that can be read, so it is never a witness. That is
+  `swift test`'s and Swift Testing's doing, and could be reported
+  upstream.
+- Tests declared outside the test targets are undone with the change, and
+  the tool takes the tests of two runs to be the same. It could leave such
+  tests out by their module.
+- Two runs' consoles with each the other's lines printed into them still
+  read alike.
 - Fail-before refuses `--parallel` and `--num-workers`: it runs one test
   process at a time, which a large test suite pays for.
 - When the change does not build without itself, nothing narrower is tried.

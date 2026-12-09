@@ -289,7 +289,12 @@ def check_unit():
     missing = [name for name in named if f"@Test func {name}(" not in sources]
     if missing:
         return "fail", [f"no unit test named {name}" for name in missing]
-    return "pass", f"{' + '.join(run[0] for run in unit['test_runs'])} tests passed, among them {len(named)} that hold what the review found"
+    # Y11 names what six tests were to hold. After a review of this step, two of them hold the opposite:
+    # a name with an entry that did not pass is no witness, and a report with a control character is not
+    # read. So Y11 is not met as it was written, and that is recorded as what it is.
+    return "fail", (f"{' + '.join(run[0] for run in unit['test_runs'])} tests passed, and the {len(named)} tests Y11 names are among them. "
+                    "Two of them hold the opposite of what Y11 names, by a review of this step: a name of which one entry did not "
+                    "pass is no witness, and a report with a control character is not read")
 
 
 def check():
