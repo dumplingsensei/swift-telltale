@@ -283,7 +283,10 @@ public struct MutantsRun {
     }
     if tested.isEmpty { return .noMutants }
 
-    let copy = URL(fileURLWithPath: plan.mutatedProject, relativeTo: clone).standardizedFileURL
+    let copy =
+      plan.mutatedProject.hasPrefix("/")
+      ? URL(fileURLWithPath: plan.mutatedProject)
+      : clone.appendingPathComponent(plan.mutatedProject).standardizedFileURL
     guard files.fileExists(atPath: copy.path) else {
       return .failed("the copy the plan names is not there")
     }
