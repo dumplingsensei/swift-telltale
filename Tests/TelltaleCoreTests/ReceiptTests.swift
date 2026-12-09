@@ -70,8 +70,18 @@ import Testing
     #expect(receipt.withoutTheChange?.filesKeptOfNoTarget == ["Docs/a.md", "Docs/b.md", "Fixtures/expected.txt", "README.md"])
     let markdown = receipt.markdown().replacingOccurrences(of: "\n", with: " ")
     #expect(markdown.contains("Files of the change undone for this: 1 of 6. Kept: 1 of them as tests or manifests, and 4 as no target's:"))
-    #expect(markdown.contains("`Docs/a.md` `Docs/b.md` `Fixtures/expected.txt` and 1 more of these 4."))
-    #expect(markdown.contains("A file that is no target's is not undone, since what it is for is not known."))
+    #expect(markdown.contains("`Docs/a.md` `Docs/b.md` and 2 more of these 4. A file that is no target's is not undone, since what it is for"))
+    // Of a result that is not determinable too, where nothing is said of what was undone.
+    var unknown = try Self.failBefore("tests-only")
+    unknown.filesKept = [.init(path: "Fixtures/expected.txt", why: "noTarget")]
+    let said = try Receipt(mutants: nil, failBefore: unknown).markdown().replacingOccurrences(of: "\n", with: " ")
+    #expect(said.contains("1 of the files of the change is no target's: `Fixtures/expected.txt`. A file that is no target's is not undone"))
+    #expect(!(try Receipt(mutants: nil, failBefore: Self.failBefore("tests-only")).markdown().contains("no target's")))
+    // A hundred such files with long names add two lines to a summary, and no more.
+    var many = try Self.failBefore("885")
+    many.filesKept += (0..<100).map { .init(path: "Documentation/Guides/A long name of a file of no target, number \($0).md", why: "noTarget") }
+    let long = try Receipt(mutants: nil, failBefore: many).markdown().split(separator: "\n", omittingEmptySubsequences: false).count
+    #expect(long - plain.markdown().split(separator: "\n", omittingEmptySubsequences: false).count <= 2)
   }
 
   @Test func outputsOfTwoCommitsOrTwoSetsOfArgumentsAreRefused() throws {

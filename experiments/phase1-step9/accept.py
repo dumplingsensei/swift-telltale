@@ -107,6 +107,11 @@ def kept(report, why):
     return sorted(file["path"] for file in report["filesKept"] if file["why"] == why)
 
 
+def kept_only(report, path):
+    """Whether the one file an output has as kept is this one, as no target's."""
+    return report["filesKept"] == [{"path": path, "why": "noTarget"}]
+
+
 def check_prs():
     """F1. Step 8's check of the four, which was written for the schema before this one."""
     load = step3.load
@@ -136,7 +141,7 @@ def check_fixture():
     if result != "pass":
         return result, evidence
     report = step3.load("fixture-outside")[0]
-    if kept(report, "noTarget") != [FIXTURE] or report["filesPutBack"] != ["Sources/Lib/Lib.swift"] or report["filesRemoved"]:
+    if not kept_only(report, FIXTURE) or report["filesPutBack"] != ["Sources/Lib/Lib.swift"] or report["filesRemoved"]:
         return "fail", [f"kept as no target's: {kept(report, 'noTarget')}; put back: {report['filesPutBack']}"]
     before, ran = step3.load("old-fixture-outside")
     if before is None:
@@ -153,9 +158,12 @@ def check_fixture():
 def check_alone():
     result, evidence = summed([("fixture-alone", dict(result="notDeterminable", exit_status=1, passed=(7, 7), undoes=False,
                                                       phrases=["files that are no target's", "nothing to undo"]))])
-    if result == "pass" and kept(step3.load("fixture-alone")[0], "noTarget") != [FIXTURE]:
-        return "fail", ["the fixture is not in the list of kept files"]
-    return result, evidence
+    if result != "pass":
+        return result, evidence
+    report = step3.load("fixture-alone")[0]
+    if not kept_only(report, FIXTURE) or report["filesPutBack"] or report["filesRemoved"] or (WORK / "fixture-alone-work" / "without").exists():
+        return "fail", ["the fixture is not the one kept file, a file is said to be undone, or a second clone was made"]
+    return "pass", evidence + ["the fixture is the one kept file, nothing is said to be undone, and no second build was made"]
 
 
 def check_root():
@@ -163,7 +171,7 @@ def check_root():
     if result != "pass":
         return result, evidence
     report = step3.load("root-tests")[0]
-    if kept(report, "noTarget") != ["notes.txt"] or report["filesPutBack"] != ["Sources/Lib/Lib.swift"]:
+    if not kept_only(report, "notes.txt") or report["filesPutBack"] != ["Sources/Lib/Lib.swift"]:
         return "fail", [f"kept as no target's: {kept(report, 'noTarget')}; put back: {report['filesPutBack']}"]
     return "pass", evidence + ["notes.txt is kept as no target's, beside a test target at the root"]
 
@@ -193,11 +201,21 @@ def check_receipt():
     summary = (out / "receipt.md").read_text().replace("\n", " ") if done.returncode == 0 else ""
     if "The others are tests and manifests, and were kept." not in summary or "no target's" in summary:
         wrong.append("a receipt of an output with no such file speaks of files that are no target's, or was not made")
+    # Of a result that is not determinable: the file is named there too. And a change of tests only says
+    # nothing of such files, in its reason or beside it.
+    done, out = receipt(WORK / "fixture-alone.json", "alone")
+    summary = (out / "receipt.md").read_text().replace("\n", " ") if done.returncode == 0 else ""
+    if f"1 of the files of the change is no target's: `{FIXTURE}`" not in summary:
+        wrong.append("a receipt of a result that is not determinable does not name the kept file")
+    done, out = receipt(WORK / "tests-only.json", "tests-only")
+    if done.returncode != 0 or "no target's" in (out / "receipt.md").read_text():
+        wrong.append("a receipt of a change of tests only speaks of files that are no target's, or was not made")
     done, out = receipt(HERE.parent / "phase1-step8" / "outputs" / "885.json", "older")
     if done.returncode != 2 or out.exists() and any(out.iterdir()) or "telltale.failBefore/1" not in done.stderr:
         wrong.append(f"an output of the schema before: exit status {done.returncode}, {done.stderr.strip()[:120]!r}")
     return ("pass" if not wrong else "fail"), (
-        "the fixture is named in the summary and in receipt.json; a receipt of an output with no such file says nothing of them; "
+        "the fixture is named in the summary and in receipt.json, of a result that is not determinable too; a receipt of an output "
+        "with no such file says nothing of them; "
         "an output of telltale.failBefore/1 is refused" if not wrong else wrong)
 
 

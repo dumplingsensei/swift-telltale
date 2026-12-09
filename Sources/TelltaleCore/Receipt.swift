@@ -98,7 +98,9 @@ public struct Receipt: Codable, Sendable, Equatable {
       throw Mismatch(description: "the mutants output is of \(mutants.schema), which this version does not read")
     }
     if let failBefore, failBefore.schema != FailBeforeReport.currentSchema {
-      throw Mismatch(description: "the fail-before output is of \(failBefore.schema), which this version does not read")
+      throw Mismatch(
+        description: "the fail-before output is of \(failBefore.schema), which this version does not read: it reads "
+          + "\(FailBeforeReport.currentSchema). Make the output again with this version of telltale fail-before")
     }
     if let failBefore {
       // What the check never writes. A receipt made of it would give counts that do not add up.
@@ -373,20 +375,26 @@ extension Receipt {
       case .notDeterminable:
         out.append("**Not determinable.** " + Self.quoted(check.reason ?? "no reason was recorded"))
       }
+      // Files that are no target's are kept and named, whatever the result: two at most, each cut short.
+      let apart = check.filesKeptOfNoTarget
+      let named =
+        apart.prefix(2).map { Self.code($0, atMost: 60) }.joined(separator: " ")
+        + (apart.count > 2 ? " and \(apart.count - 2) more of these \(apart.count)" : "")
+      let explained =
+        "A file that is no target's is not undone, since what it is for is not known. If the code reads it, that part of the "
+        + "change was not tried."
       if check.result != .notDeterminable {
         out.append("")
-        let apart = check.filesKeptOfNoTarget
         let files = "Files of the change undone for this: \(check.filesUndone) of \(check.filesUndone + check.filesKept + apart.count). "
         if apart.isEmpty {
           out.append(files + "The others are tests and manifests, and were kept.")
         } else {
-          let named = apart.prefix(3).map { Self.code($0, atMost: 100) }.joined(separator: " ")
-          let more = apart.count > 3 ? " and \(apart.count - 3) more of these \(apart.count)" : ""
           out.append(
-            files + "Kept: \(check.filesKept) of them as tests or manifests, and \(apart.count) as no target's: \(named)\(more). "
-              + "A file that is no target's is not undone, since what it is for is not known. If the code reads it, that part of "
-              + "the change was not tried.")
+            files + "Kept: \(check.filesKept) of them as tests or manifests, and \(apart.count) as no target's: \(named). \(explained)")
         }
+      } else if !apart.isEmpty {
+        out.append("")
+        out.append("\(apart.count) of the files of the change \(apart.count == 1 ? "is" : "are") no target's: \(named). \(explained)")
       }
     } else {
       out.append("Not run.")

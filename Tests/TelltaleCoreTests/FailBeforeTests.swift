@@ -432,10 +432,33 @@ import Testing
     #expect(layout.testTarget(of: "fixture.txt")?.name == "RootTests")
     #expect(layout.testTarget(of: "Fixtures/deep/input.json")?.name == "RootTests")
     #expect(layout.ownership(of: "other.txt") == .noTarget)
-    // Without a test target at the root it is no target's too. A file in a library's folder is the library's.
+    // A file the change removed is not in the description of the package as it is now. With a test target
+    // at the root it could have been that target's test file.
+    #expect(layout.ownership(of: "Root/Gone.swift", removed: true) == .unclear)
+    // A target at the root that is no test target: a file that is nobody's by the description is taken for
+    // its own, as a header of it is, and as a source the change removed or renamed is.
+    let atRoot = try PackageLayout(
+      describeJSON: Data(
+        #"""
+        {"targets":[{"name":"CLib","type":"library","path":".","sources":["Implementation/lib.c"]},
+        {"name":"LibTests","type":"test","path":"Tests/LibTests","sources":["LibTests.swift"]}]}
+        """#.utf8))
+    #expect(atRoot.ownership(of: "Headers/Lib.h") == .notTests)
+    #expect(atRoot.ownership(of: "Implementation/Old.swift", removed: true) == .notTests)
+    #expect(atRoot.ownership(of: "Tests/LibTests/Fixtures/a.txt") == .tests(try #require(atRoot.testTarget(of: "Tests/LibTests/LibTests.swift"))))
+    // Both a test target and another at the root: not to be told.
+    let both = try PackageLayout(
+      describeJSON: Data(
+        #"""
+        {"targets":[{"name":"Lib","type":"library","path":".","sources":["Lib/Lib.swift"]},
+        {"name":"RootTests","type":"test","path":".","sources":["Root/RootTests.swift"]}]}
+        """#.utf8))
+    #expect(both.ownership(of: "notes.txt") == .unclear)
+    // Without a target at the root it is no target's, removed or not. A file in a library's folder is the library's.
     let plain = try PackageLayout(
       describeJSON: Data(#"{"targets":[{"name":"Lib","type":"library","path":"Sources/Lib","sources":["Lib.swift"]}]}"#.utf8))
     #expect(plain.ownership(of: "other.txt") == .noTarget)
+    #expect(plain.ownership(of: "other.txt", removed: true) == .noTarget)
     #expect(plain.ownership(of: "Sources/Lib/CMakeLists.txt") == .notTests)
   }
 

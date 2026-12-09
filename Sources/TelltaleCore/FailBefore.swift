@@ -71,10 +71,14 @@ public struct FailBeforeReport: Codable, Sendable, Equatable {
 
   public func summary() -> String {
     var out = ["Fail-before at \(commit.prefix(9)), against merge base \(mergeBase.prefix(9))", ""]
-    out.append(
-      "Undone: \(filesPutBack.count) file(s) put back, \(filesRemoved.count) removed. "
-        + "Kept: \(filesKept.filter { $0.why != "noTarget" }.count) (tests and manifests), and "
-        + "\(filesKept.filter { $0.why == "noTarget" }.count) that are no target's.")
+    // Nothing is said of the change's files if the run stopped before it looked at them.
+    let apart = filesKept.filter { $0.why == "noTarget" }.count
+    let files = filesPutBack.count + filesRemoved.count + filesKept.count
+    if files > 0 {
+      out.append(
+        "Of the \(files) file(s) of the change: \(filesPutBack.count) put back and \(filesRemoved.count) removed, to undo them; "
+          + "\(filesKept.count - apart) kept as tests and manifests, and \(apart) kept as no target's.")
+    }
     out.append("Tests with the change: \(tests.withTheChange), of which \(tests.passedWithTheChange) passed.")
     out.append("")
     switch result {
@@ -127,8 +131,9 @@ public struct FailBeforeOptions: Sendable {
 /// 1. A clone at the commit, built from nothing and tested. If its tests do
 ///    not pass, nothing is judged.
 /// 2. A second clone at the commit, with every file the change touched put
-///    back to what it was at the merge base, except test targets' files and
-///    package manifests. Built from nothing and tested.
+///    back to what it was at the merge base, except test targets' files,
+///    package manifests, and files that are no target's. Built from nothing
+///    and tested.
 /// 3. The two runs are compared test by test, by name.
 ///
 /// Which tests there are and which failed is read from the report files
@@ -230,7 +235,12 @@ public struct FailBeforeRun {
         report.filesKept.append(.init(path: change.path, why: "manifest"))
         continue
       }
-      switch layout.ownership(of: change.path) {
+      switch layout.ownership(of: change.path, removed: change.status == "D") {
+      case .unclear:
+        return finish(
+          .notDeterminable,
+          "the package has a target at its root, and \(change.path) is no target's source or resource as the package is now, so "
+            + "whether it is the tests' cannot be told")
       case .tests(let target):
         report.filesKept.append(.init(path: change.path, why: "test"))
         touched.append(TouchedTests(module: target.module, file: change.path))
@@ -269,8 +279,11 @@ public struct FailBeforeRun {
       }
     }
     guard !undo.isEmpty else {
+      let apart = report.filesKept.contains { $0.why == "noTarget" }
       return finish(
-        .notDeterminable, "the change touches no file but tests, manifests and files that are no target's, so there is nothing to undo")
+        .notDeterminable,
+        "the change touches no file but tests\(apart ? ", manifests and files that are no target's" : " and manifests"), so there is "
+          + "nothing to undo")
     }
     // Which tests a touched test target has: `swift test`'s own list, of what was just built.
     var listed = Listed.notAsked

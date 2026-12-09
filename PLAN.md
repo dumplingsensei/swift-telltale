@@ -122,7 +122,9 @@ evaluate(edit) -> killed | survived | invalid (did not build) | timeout
 ```
 
 - A mutant is an edit to one changed line.
-- Fail-before is the edit "revert all of the PR's non-test changes".
+- Fail-before is the edit "revert all of the PR's non-test changes". (Since
+  step 9 of Phase 1, a changed file that belongs to no target is not
+  reverted either.)
 - Reverting one hunk at a time sits between the two, and may help when the
   whole revert does not compile.
 
