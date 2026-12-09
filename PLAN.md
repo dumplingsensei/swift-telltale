@@ -25,8 +25,11 @@ itself or whose process ends early without the change no longer reads as
 additions out again. Three of its eleven expectations fail as written,
 each because the expectation was wrong (see "Step 7"). Open beside it:
 nothing: the stale build is reported upstream, as swiftlang/swift-build
-issue 2063. The rework after the review of step 7 is under a review of
-its own.
+issue 2063. A review of the rework after step 7's review was cut short by
+the reviewing service. What it left showed four things, which are dealt
+with (see "After the step was merged" in step 7's report): above all, a
+test declared in the code under test is no longer taken for the same test
+in both runs.
 Update this line whenever the state changes, so the file stays the place to start from.
 
 This file is the brief for whoever picks the project up, agent or human, with no
@@ -506,9 +509,9 @@ Open after steps 3 to 7:
   Swift Testing's doing and is known there: swiftlang/swift-testing issue
   1917, open. Nothing more is reported. When it is closed, try the case
   `escape-in-message` of step 7 again.
-- Tests declared outside the test targets are undone with the change, and
-  the tool takes the tests of two runs to be the same. It could leave such
-  tests out by their module.
+- A package with a test declared outside its test targets gets "not
+  determinable" unless another test is a witness. Which target's code was
+  undone could be looked at, to give more.
 - Two runs' consoles with each the other's lines printed into them still
   read alike.
 - Fail-before refuses `--parallel` and `--num-workers`: it runs one test

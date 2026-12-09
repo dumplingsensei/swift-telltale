@@ -50,15 +50,15 @@ of this step found".
 | Y3. A declaration over two lines | pass | `notDeterminable`: "its test testSplit did not pass with the change" |
 | Y4. An escape character in a failure's message | **fail** | `notDeterminable`, not `testsNotice`. No report of Swift Testing's tests is left. See above |
 | Y5. Arguments refused | pass | `-vl`, `-ql`, `--disable-xctest`, `@flags.args`: exit status 2, nothing built |
-| Y6. The receipt and counts that do not fit | pass | The four are refused with exit status 2 and nothing written. Each of this step's 21 outputs makes a receipt |
+| Y6. The receipt and counts that do not fit | pass | The four are refused with exit status 2 and nothing written. Each of this step's 22 outputs makes a receipt |
 | Y7. Step 6's other made cases | pass | X5b, X5d, X6, X7, X8 and X9 as step 6 had them |
-| Y8. Undone as said, nothing private | pass | 19 of 21 cases undid something, each exactly the files it lists. 21 outputs hold none of this machine's folders or names |
+| Y8. Undone as said, nothing private | pass | 20 of 22 cases undid something, each exactly the files it lists. 22 outputs hold none of this machine's folders or names |
 | Y9. The other check | pass | `telltale mutants` gives what step 4 recorded for both packages |
 | Y10. The receipt's checks | **fail** | W4 fails for the receipt of a made package. See above |
-| Y11. The unit tests | **fail** | 133 tests in 17 suites pass, and the six tests it names are among them. Two of the six hold the opposite of what it names. See above |
+| Y11. The unit tests | **fail** | 134 tests in 17 suites pass, and the six tests it names are among them. Two of the six hold the opposite of what it names. See above |
 
 `acceptance.json` holds the evidence and `outputs/` the tool's JSON for the
-21 fail-before cases.
+22 fail-before cases.
 
 ## What was built
 
@@ -227,6 +227,38 @@ And three checks of this step's runner show less than they could: that
 both test commands ended with status 0 is taken from the reason given,
 and the tests Y11 names are looked for in the sources.
 
+## After the step was merged
+
+The owner asked for a review of the rework above. It was cut short by
+the reviewing service before it gave any findings. What it had made in
+its work folder was read, and showed four things. The runs in this report
+were made again after them, with one case more.
+
+- **Tests declared in the code under test.** Both reviews before had
+  come to this from different sides, and the cut-short one was at it
+  again. Such a test is undone with the code, so without the change it
+  can be another test by the same name. Now a test whose module is not a
+  test target's is no witness, and with one in either run `noTestNotices`
+  is not given: `notDeterminable`, naming the first. The added case has a
+  Swift Testing test in the library that the change rewrites, passing
+  with the change and failing without it. Before this it gave
+  `testsNotice`. It is in the report twice, once for each test target
+  that links the library.
+- **The receipt took errors of a build beside a result that is not of a
+  build that failed**, and a result of a run without the change with
+  nothing undone for it. Both are refused.
+- **A count of lines too large to add to stopped `telltale receipt`**
+  with no message, in the mutation check's output this time. Counts are
+  held to what a file can hold before anything is added.
+- **`-Xswiftc -Xfrontend --show-codecov-path` got through.** The
+  argument behind a flag for another tool was let through whenever the
+  argument before it read like such an option, and here that was itself
+  the flag for the other tool. One argument is let through now, behind
+  the options of `swift test` that take such a flag and no other. Other
+  spellings that turn XCTest off are refused as `--disable-xctest` is.
+
+What that review would have said beyond this is not known.
+
 ## Limits
 
 - **A test that sets out to deceive still can.** To what step 6's report
@@ -234,10 +266,9 @@ and the tests Y11 names are looked for in the sources.
   where something prints in each run XCTest's line of the other. Both
   consoles then have both lines. The files alone would give
   `noTestNotices` for it too.
-- **Tests declared outside the test targets are undone with the change.**
-  The tool takes the tests to be the same in both runs, which holds for
-  the files it keeps. A Swift Testing test in the code under test can be
-  another test without the change, by the same name.
+- **A package with a test declared outside its test targets gets no
+  result but a witness among its other tests.** Which module's code was
+  undone is not looked at: one such test anywhere is enough.
 - **XCTest's lines are relied on for the run with the change.** A test of
   which the console does not have XCTest's line that it passed is not
   among those that passed, so it is no witness. On the four pull requests
@@ -266,7 +297,8 @@ and the tests Y11 names are looked for in the sources.
 swift build -j 4
 python3 experiments/phase1-step7/accept.py run unit printed-quiet printed-noticed printed-skip crash-xctest \
     crash-swift-testing same-name skips-itself skips-without skips-without-printed exits-early \
-    split-declaration escape-in-message failing-with tests-not-run added-file tests-only one-left-out
+    split-declaration escape-in-message tests-in-library failing-with tests-not-run added-file tests-only \
+    one-left-out
 python3 experiments/phase1-step7/accept.py run 888 885 825 827
 python3 experiments/phase1-step7/accept.py run mutants-fixture mutants-early
 python3 experiments/phase1-step7/accept.py check

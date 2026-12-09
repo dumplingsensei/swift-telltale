@@ -142,7 +142,9 @@ def check_ends_differently():
 
 def check_in_library():
     """Not in ACCEPTANCE.md: a case of the review of this step."""
-    result, evidence = summed([("tests-in-library", dict(result="notDeterminable", exit_status=1, passed=(7, 7),
+    # The test is in the report twice: each of the two test targets links the code under test, and Swift
+    # Testing finds it in both.
+    result, evidence = summed([("tests-in-library", dict(result="notDeterminable", exit_status=1, passed=(8, 8),
                                                          phrases=["declared outside the test targets", "Lib/inLibrary()"]))])
     if result != "pass":
         return result, evidence
