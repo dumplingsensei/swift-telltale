@@ -1,0 +1,118 @@
+# Runs telltale's two checks on a pull request and posts the receipt as one comment.
+#
+# The tool, its scripts and the configuration come from the pull request's base branch, so a pull request
+# cannot change how it is checked. This file is the pull request's own: GitHub runs a workflow as the
+# pull request has it.
+name: telltale
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: telltale-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  receipt:
+    # A pull request from a fork has no token that can write a comment. Posting for one takes a second
+    # workflow, which is a later step.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: macos-latest
+    timeout-minutes: 45
+    env:
+      # The commit of Joseph-Cursio/SwiftMutator that the trial pinned (experiments/phase1-step2/REPORT.md).
+      MUTATOR_COMMIT: 29ed9407
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Check out the pull request's head commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          path: project
+          persist-credentials: false
+
+      - name: Check out the base branch, for the tool and the configuration
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+
+      - name: Say which toolchain this is
+        id: toolchain
+        run: |
+          swift --version
+          echo "key=$(swift --version 2>&1 | shasum | cut -c1-12)" >> "$GITHUB_OUTPUT"
+
+      - name: Build telltale from the base branch
+        working-directory: base
+        run: |
+          swift build -c release -j 4 --product telltale
+          echo "TELLTALE=$(swift build -c release --show-bin-path)/telltale" >> "$GITHUB_ENV"
+          echo "The tool is built from $(git rev-parse HEAD), the base of the pull request."
+
+      - name: Look for the mutation tool in the cache
+        id: mutator
+        uses: actions/cache@v4
+        with:
+          path: mutator
+          key: swift-mutator-${{ env.MUTATOR_COMMIT }}-${{ runner.os }}-${{ runner.arch }}-${{ steps.toolchain.outputs.key }}
+
+      - name: Build the mutation tool
+        if: steps.mutator.outputs.cache-hit != 'true'
+        run: |
+          git clone --quiet https://github.com/Joseph-Cursio/SwiftMutator.git mutator-source
+          cd mutator-source
+          git checkout --quiet "$MUTATOR_COMMIT"
+          swift build -c release -j 4 --product swift-mutator
+          mkdir -p ../mutator
+          cp "$(swift build -c release --show-bin-path)/swift-mutator" ../mutator/
+
+      - name: Run the two checks and make the receipt
+        run: |
+          bash base/action/checks.sh "$TELLTALE" "$PWD/mutator/swift-mutator" "$PWD/project" "$BASE_SHA" \
+            base/.github/telltale.json "$PWD/out" "$RUNNER_TEMP/telltale-work"
+
+      - name: Show the receipt
+        run: |
+          # The receipt quotes the project. The runner is told not to take a line of it for a command.
+          stop="stop-$(uuidgen)"
+          echo "::stop-commands::$stop"
+          cat out/receipt/receipt.md
+          echo "::$stop::"
+
+      - name: Mark the lines no test noticed
+        run: |
+          "$TELLTALE" annotations --receipt out/receipt/receipt.json
+
+      - name: Post the receipt on the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash base/action/comment.sh "$GITHUB_REPOSITORY" "${{ github.event.pull_request.number }}" out/receipt/receipt.md \
+            "$HEAD_SHA" "$(git -C base rev-parse HEAD)"
+
+      - name: Keep the receipt and the checks' outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: telltale-receipt
+          path: |
+            out/mutants.json
+            out/fail-before.json
+            out/receipt
+          if-no-files-found: ignore
+
+      - name: Keep the logs of a run that failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: telltale-logs
+          path: out/logs
+          if-no-files-found: ignore
