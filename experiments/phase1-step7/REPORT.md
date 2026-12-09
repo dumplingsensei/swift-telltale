@@ -21,6 +21,15 @@ of this step found".
   same. With `--build-system native`, a reviewer's run showed, the file is
   left with the byte in it, and is then not XML. Either way the result is
   `notDeterminable`.
+
+  *Put right after the step was merged.* It is not the build system
+  alone. A package of one test target was run with each: the file is left
+  under both, with the byte in it, and is not XML. With two test targets
+  the default build system leaves no file, and says "invalid character in
+  attribute value", and the other leaves one that is not XML. So `swift
+  test` gives up where it has more than one report of Swift Testing's to
+  put together. The cause is known upstream: swiftlang/swift-testing
+  issue 1917, open, on control characters in that report.
 - **Y11 named two unit tests that now hold the opposite.** "A witness
   among entries of one name of which one did not pass" and "a report with
   a control character, read" were two things this step built. Both were
@@ -234,9 +243,10 @@ and the tests Y11 names are looked for in the sources.
   among those that passed, so it is no witness. On the four pull requests
   every entry has its line.
 - **A failing Swift Testing test whose message holds a control character
-  is never a witness.** The default build system leaves no report, and
-  the other leaves one that is not XML. This is `swift test`'s and Swift
-  Testing's doing.
+  is never a witness.** The report is then not XML, or, with the default
+  build system and more than one test target, is not left at all. This is
+  Swift Testing's doing and is known there (swiftlang/swift-testing issue
+  1917).
 - **A count of witnesses is a count of names.** Where two entries share a
   name, one name can stand for two tests. And the count of tests in no
   report is the most it can be where a name has entries of both kinds.
