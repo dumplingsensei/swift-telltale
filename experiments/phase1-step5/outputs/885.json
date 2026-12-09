@@ -27,7 +27,6 @@
   ],
   "tests" : {
     "cutShortWithoutIt" : [
-      "-[BitCollectionsTests.BitArrayTests test_replaceSubrange_Array]",
       "-[BitCollectionsTests.BitSetCountedTests test_isEqual]"
     ],
     "failWithoutIt" : [
