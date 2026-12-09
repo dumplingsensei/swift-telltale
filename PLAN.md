@@ -2,11 +2,10 @@
 
 **Status (2026-12-09):** Phase 0 is done and fail-before passed its decision
 rule. Phase 1's first two steps are done: the rebuild rule, and a trial of
-SwiftMutator. **A decision by the owner is open**: the trial's rule, as
-written, says not to wrap the tool, and the trial's report argues that one
-of the rule's five checks was wrong and recommends wrapping. See "Step 2"
-under "Phase 1" below. Nothing of the tool itself is built, and step 3 waits
-for that decision.
+SwiftMutator. The trial's rule, as written, said not to wrap the tool; the
+owner decided that one of its five checks was wrong, amended it, and chose
+to wrap (see "Step 2" under "Phase 1" below). Nothing of the tool itself is
+built. Next is step 3, the wrapper.
 Update this line whenever the state changes, so the file stays the place to start from.
 
 This file is the brief for whoever picks the project up, agent or human, with no
@@ -307,21 +306,21 @@ for the outcomes the PRs did not show:
   builds again in the same copy. That is what rule 4 forbids. The remaining
   mutants came out right in the one package where it was seen.
 
-**Open decision.** The rule fixed in advance says: with that check failed
-and no flag that removes the failure, do not wrap. The report says the check
-was wrong: "killed by a failed test" and "killed by a crash" are not
-exclusive, so no results file could pass it, and the classes this plan asks
-for (rule 2: killed, survived, not reached, not determinable) do not include
-how a mutant was killed. On those four classes the tool was right every time
-it could be checked. The owner decides between:
+**Decision (owner, 2026-12-09): wrap SwiftMutator.** The rule fixed in
+advance says: with that check failed and no flag that removes the failure,
+do not wrap. The report says the check was wrong: "killed by a failed test"
+and "killed by a crash" are not exclusive, so no results file could pass it,
+and the classes this plan asks for (rule 2: killed, survived, not reached,
+not determinable) do not include how a mutant was killed. On those four
+classes the tool was right every time it could be checked. The owner read
+both and chose to amend the check to the four classes and wrap, rather than
+apply the rule as written and write a mutator. The rule was set aside in the
+open, by the owner, after the result was known; `PROTOCOL.md` stays as it
+was written, and the report keeps both the rule's answer and the reason it
+was not followed.
 
-- applying the rule as written, and writing the small mutator described
-  below; or
-- amending the check to the four classes, and wrapping SwiftMutator. The
-  report recommends this.
-
-Step 3, if the tool is wrapped: the wrapper. It is the first code of the
-tool itself. Its terms, from the trial:
+Step 3: the wrapper. It is the first code of the tool itself. Its terms,
+from the trial:
 
 - Never report how a mutant was killed. The tool's two labels for a kill
   are one class.
@@ -373,8 +372,8 @@ apart. Pin a commit, since it has no release. The trial must establish:
   Whether it shows "not reached" or "not determinable" follows rule 2.
 
 If it passes, wrap it. If not, write the small mutator described below,
-following the four rules above. (The outcome is above, and it is an open
-decision.)
+following the four rules above. (The outcome is above: one check failed,
+the owner amended it, and the tool is wrapped.)
 
 Optional, and cheap now that the harness exists: retry the 16 PRs that did not
 build in Phase 0 with one hunk reverted at a time, and with only the hunks
@@ -483,8 +482,16 @@ Triage, for the later stage:
   mention, private or employer repositories anywhere in this repo.
 - Commit and push only when the owner asks.
 
-## Decisions by the owner (2026-12-08)
+## Decisions by the owner
+
+2026-12-08:
 
 1. Licence: MIT.
 2. The repository starts private and is made public later.
 3. The Phase 0 decision rule (half of usable PRs must build) stands.
+
+2026-12-09:
+
+4. Wrap SwiftMutator. Check M4 of the trial is amended from six classes to
+   the four of rule 2, against the trial's rule as written. The wrapper never
+   reports how a mutant was killed.

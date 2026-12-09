@@ -11,9 +11,11 @@ decision rule were fixed in `PROTOCOL.md` before the tool was run.
 failure. By the rule as it was written, the answer is: do not wrap
 SwiftMutator.**
 
-**This report also says that M4 was the wrong check, and leaves the decision
-to the owner.** The reasons are under "Decision". Nothing is built on either
-answer until that is settled.
+**This report also says that M4 was the wrong check, and left the decision
+to the owner.** The reasons are under "Decision". **The owner decided on
+2026-12-09 to amend M4 and wrap the tool.** That sets the rule aside after
+the result was known, so both answers stay in this report: what the rule
+says, and what was done.
 
 | Check | Result | Evidence |
 |---|---|---|
@@ -352,8 +354,14 @@ in advance:
   would not publish. The evidence for it is on the question the project
   exists for.
 
-If the tool is wrapped, these are the terms, from `PLAN.md`'s rules and from
-what the trial saw:
+**The owner's decision, 2026-12-09: amend M4 to the four classes and wrap
+SwiftMutator.** It was made with this report as it stands above, after the
+result was known. `PROTOCOL.md` is not edited. Anyone weighing the trial
+should read it as: four of five checks passed as written, the fifth failed
+as written, and the owner judged the fifth to have asked the wrong question.
+
+The terms of the wrapper, from `PLAN.md`'s rules and from what the trial
+saw:
 
 1. Never report how a mutant was killed. The tool's `failed` and
    `runtimeError` are read as one class.
