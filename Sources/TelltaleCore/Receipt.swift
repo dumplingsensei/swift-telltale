@@ -75,7 +75,8 @@ public struct Receipt: Codable, Sendable, Equatable {
     public var notDeterminable: [Line]
   }
 
-  public var schema = "telltale.receipt/0"
+  /// `/0` had, of the check without the change, the tests cut short and the tests not run.
+  public var schema = "telltale.receipt/1"
   public var commit: String
   public var mergeBase: String
   public var testArguments: [String]
@@ -92,8 +93,26 @@ public struct Receipt: Codable, Sendable, Equatable {
     if let mutants, mutants.schema != "telltale.mutants/0" {
       throw Mismatch(description: "the mutants output is of \(mutants.schema), which this version does not read")
     }
-    if let failBefore, failBefore.schema != "telltale.failBefore/0" {
+    if let failBefore, failBefore.schema != FailBeforeReport.currentSchema {
       throw Mismatch(description: "the fail-before output is of \(failBefore.schema), which this version does not read")
+    }
+    if let failBefore {
+      // What the check never writes. A receipt made of it would give counts that do not add up.
+      let tests = failBefore.tests
+      let fits: Bool
+      switch failBefore.result {
+      case .testsNotice: fits = !tests.failWithoutIt.isEmpty
+      case .noTestNotices: fits = tests.failWithoutIt.isEmpty && tests.notReportedWithoutIt == 0 && tests.passedWithTheChange > 0
+      case .doesNotBuildWithoutIt: fits = tests.failWithoutIt.isEmpty && !failBefore.buildErrors.isEmpty
+      case .notDeterminable: fits = failBefore.reason?.isEmpty == false
+      }
+      guard fits, tests.withTheChange >= 0, tests.notReportedWithoutIt >= 0, tests.passedWithTheChange >= 0,
+        tests.passedWithTheChange <= tests.withTheChange,
+        tests.failWithoutIt.count <= tests.passedWithTheChange - tests.notReportedWithoutIt
+          || failBefore.result == .notDeterminable && tests.notReportedWithoutIt <= tests.passedWithTheChange
+      else {
+        throw Mismatch(description: "the fail-before output's result and its counts of tests do not fit each other")
+      }
     }
     if let mutants, let failBefore {
       guard mutants.commit == failBefore.commit, mutants.mergeBase == failBefore.mergeBase else {
@@ -317,12 +336,10 @@ extension Receipt {
         out.append("- \(tests.failWithoutIt.count) \(tests.failWithoutIt.count == 1 ? "fails" : "fail")" + (tests.failWithoutIt.isEmpty ? "" : ":"))
         out += Self.names(tests.failWithoutIt)
         out.append(
-          "- \(tests.cutShortWithoutIt.count) \(tests.cutShortWithoutIt.count == 1 ? "is" : "are") cut short, as by a crash"
-            + (tests.cutShortWithoutIt.isEmpty ? "" : ":"))
-        out += Self.names(tests.cutShortWithoutIt)
-        out.append("- \(tests.notRunWithoutIt) \(tests.notRunWithoutIt == 1 ? "does" : "do") not run, which shows nothing either way")
+          "- \(tests.notReportedWithoutIt) \(tests.notReportedWithoutIt == 1 ? "is" : "are") in no report of the tests, "
+            + "which shows nothing either way")
       case .noTestNotices:
-        out.append("**No test fails without the change.** \(succeeded) Without it, every one of them ran and none failed.")
+        out.append("**No test fails without the change.** \(succeeded) Without it, every one of them is reported again and none failed.")
       case .doesNotBuildWithoutIt:
         out.append("**Not shown this way.** Without the change the tests do not build, so none of them can say anything:")
         out.append("")

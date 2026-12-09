@@ -10,13 +10,14 @@ wrapper, `telltale mutants`, is the first code of the tool and passed its
 acceptance checks (see "Step 3"). With line coverage it tells a survivor a
 test ran from one no test got to (see "Step 4"). `telltale fail-before` is
 the plan's second check, and gives Phase 0's answer for one pull request of
-each kind (see "Step 5"). Both checks are in the tool. Phase 2 has begun:
+each kind (see "Step 5"). It reads which tests failed from the report the
+test runner writes, not from the console (see "Step 6"). Both checks are in
+the tool. Phase 2 has begun:
 `telltale receipt` puts the two checks' outputs together (see "Phase 2").
 It was reviewed and reworked; nine of its ten expectations pass, and the
 tenth, a column in SARIF, was left unmet on purpose. Its wording is for the
-owner to settle. Open beside it: the upstream report
-of the stale build, whose draft waits for the owner to read, and reading
-fail-before's tests from the test runner's own report.
+owner to settle. Open beside it: the upstream report of the stale build,
+whose draft waits for the owner to read.
 Update this line whenever the state changes, so the file stays the place to start from.
 
 This file is the brief for whoever picks the project up, agent or human, with no
@@ -423,15 +424,45 @@ Step 5, fail-before in the tool, is done (2026-12-09). Full report:
   their own. In one file, a message landed in the middle of a test's line
   and a test that passed was read as cut short.
 
-Open after steps 3 to 5:
+Step 6, fail-before from the test runner's report, is done (2026-12-09).
+Full report: `experiments/phase1-step6/REPORT.md`, with its expectations in
+`ACCEPTANCE.md` there. It came after step 1 of Phase 2 (see decision 10).
 
-- Fail-before reads the console, and a test can print what reads like the
-  test runner's line. Reading the report the runner writes itself
-  (`--xunit-output`), as the Phase 0 harness did, is the first thing to
-  change in that check.
+- Both test runs are made with `--parallel --num-workers 1
+  --xunit-output`, and which tests there are and which failed is read from
+  the two files that writes. Without `--parallel` no file of XCTest's tests
+  is written. With it each XCTest test has a process of its own.
+- So a test that prints that tests failed, passed or did not end changes
+  nothing. On one commit with such a test, step 5's tool gives "not
+  determinable" and this one "no test notices".
+- A crash in an XCTest test is that test's failure, and the tests behind it
+  run: for swift-collections #885, two tests named and none left out,
+  where step 5 had one cut short and 67 not run.
+- The file for XCTest does not tell a test that skipped itself from one
+  that passed. That is still read from the console, of the run with the
+  change only, and it takes a test out of those that passed and does
+  nothing else: the two runs are compared by their files. A first version
+  compared them with the console's skips mixed in, and a review made a
+  printed line cancel a true one.
+- A test argument that starts with `@` is refused: `swift test` reads
+  more arguments from such a file, which the change can have touched.
+- When Swift Testing's process dies without the change, there is no file
+  and no test is named: not determinable. Step 5 named it from the
+  console.
+- The output's schema is `telltale.failBefore/1`, and the receipt reads
+  that one and is `telltale.receipt/1` itself.
 
-- Fail-before stops at the first crash of a test process. The tests behind
-  it are counted as not run.
+Open after steps 3 to 6:
+
+- The mutation check still reads the console, its own baseline and the
+  mutation tool's logs, so a test that prints can move a mutant's verdict.
+- A change that touches a file of Swift Testing tests cannot give "no test
+  notices". With the suite in the report it could be worked out.
+- The report has one entry for a test function. How many arguments a
+  Swift Testing test ran with is not compared, and an XCTest test that
+  skips itself without the change reads as it does when it passes.
+- Fail-before refuses `--parallel` and `--num-workers`: it runs one test
+  process at a time, which a large test suite pays for.
 - When the change does not build without itself, nothing narrower is tried.
 
 - On a line where only part ran, a mutant in the other part is still
@@ -662,3 +693,7 @@ Triage, for the later stage:
    offered both orders. To be confirmed.)
 9. The newest toolchain snapshot may be installed in the user's folder for
    the upstream report's check, and removed after. Done.
+10. Item 8 was read wrongly. The answer it was read from had a slip of one
+    character, and meant the other order: fail-before first. By then the
+    receipt was written (step 1 of Phase 2). The change to fail-before
+    follows it at once, as step 6 of Phase 1.

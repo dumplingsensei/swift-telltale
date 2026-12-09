@@ -4,9 +4,9 @@ import Foundation
 /// engine's output and not a receipt format.
 public struct FailBeforeReport: Codable, Sendable, Equatable {
   public enum Result: String, Codable, Sendable {
-    /// At least one test that passes with the change fails, or is cut short, without it.
+    /// At least one test that passes with the change fails without it.
     case testsNotice
-    /// Without the change, every test ran and had the outcome it has with it.
+    /// Without the change, every test is reported with the outcome it has with it.
     case noTestNotices
     /// Without the change the tests do not build, so none can say anything.
     case doesNotBuildWithoutIt
@@ -21,20 +21,24 @@ public struct FailBeforeReport: Codable, Sendable, Equatable {
   }
 
   public struct Tests: Codable, Sendable, Equatable {
-    /// Tests named with an outcome in the run with the change, and how many of them passed.
+    /// Entries in the test runner's reports of the run with the change, and
+    /// how many of them passed: not failed and not skipped. An entry is a
+    /// test function, whatever number of arguments it ran with.
     public var withTheChange = 0
     public var passedWithTheChange = 0
-    /// Of those that passed: named with a failed outcome in the run without the change.
+    /// Names of those that passed which are failed in a report of the run
+    /// without the change. An XCTest test whose process died is among
+    /// them. It is filled in whatever the result is.
     public var failWithoutIt: [String] = []
-    /// Of those that passed: started without the change and have no outcome, as when the process dies in one.
-    public var cutShortWithoutIt: [String] = []
-    /// Of those that passed: not named at all without the change. After a
-    /// test is cut short the rest of its process's tests do not run. These
-    /// show nothing either way.
-    public var notRunWithoutIt = 0
+    /// Of those that passed: how many have no entry in the reports of the
+    /// run without the change. These show nothing either way.
+    public var notReportedWithoutIt = 0
   }
 
-  public var schema = "telltale.failBefore/0"
+  /// `/0` read the tests' outcomes from the console, and had tests cut short and tests not run.
+  public static let currentSchema = "telltale.failBefore/1"
+
+  public var schema = FailBeforeReport.currentSchema
   public var result: Result
   public var reason: String?
   public var commit: String
@@ -65,14 +69,13 @@ public struct FailBeforeReport: Codable, Sendable, Equatable {
     out.append("")
     switch result {
     case .testsNotice:
-      out.append("The tests notice the change. Without it:")
+      out.append("Tests fail without the change. Of the \(tests.passedWithTheChange) that passed with it:")
       out.append("  \(tests.failWithoutIt.count) fail")
       for name in tests.failWithoutIt.prefix(20) { out.append("    \(name)") }
-      out.append("  \(tests.cutShortWithoutIt.count) are cut short, as by a crash")
-      for name in tests.cutShortWithoutIt.prefix(20) { out.append("    \(name)") }
-      out.append("  \(tests.notRunWithoutIt) did not run, which shows nothing either way")
+      if tests.failWithoutIt.count > 20 { out.append("    and \(tests.failWithoutIt.count - 20) more") }
+      out.append("  \(tests.notReportedWithoutIt) are in no report of the tests, which shows nothing either way")
     case .noTestNotices:
-      out.append("No test notices the change: without it, every test ran and had the outcome it has with it.")
+      out.append("No test fails without the change: every test is reported with the outcome it has with it.")
     case .doesNotBuildWithoutIt:
       out.append("Without the change the tests do not build, so this check can say nothing:")
       for error in buildErrors { out.append("  \(error)") }
@@ -117,6 +120,11 @@ public struct FailBeforeOptions: Sendable {
 ///    back to what it was at the merge base, except test targets' files and
 ///    package manifests. Built from nothing and tested.
 /// 3. The two runs are compared test by test, by name.
+///
+/// Which tests there are and which failed is read from the report files
+/// `swift test` writes (see `TestReport`), and not from the console. For
+/// that the tests are run with `--parallel`, which gives each XCTest test a
+/// process of its own, and with one worker, so that one runs at a time.
 public struct FailBeforeRun {
   public let options: FailBeforeOptions
   public let progress: @Sendable (String) -> Void
@@ -124,6 +132,12 @@ public struct FailBeforeRun {
   public init(options: FailBeforeOptions, progress: @escaping @Sendable (String) -> Void = { _ in }) {
     self.options = options
     self.progress = progress
+  }
+
+  /// What is put before the user's test arguments. Without `--parallel` no report of XCTest's tests is
+  /// written. One worker: tests that are not safe side by side must not fail for that reason alone.
+  static func runnerArguments(report: URL) -> [String] {
+    ["--parallel", "--num-workers", "1", "--xunit-output", report.path]
   }
 
   /// Whether a path is a package manifest or its lock file, at the project's root.
@@ -153,20 +167,26 @@ public struct FailBeforeRun {
     // The tests' lines go to standard output, and the build's and SwiftPM's own messages to standard error.
     // They are kept apart: in one file, a message can land in the middle of a test's line and hide its outcome.
     let withLog = work.appendingPathComponent("with.log")
+    let withFile = work.appendingPathComponent("with.xml")
+    TestReport.clear(at: withFile)
     let withRun = try Shell.run(
-      options.swift, ["test"] + setup.testArguments, in: withClone, output: withLog,
-      errors: work.appendingPathComponent("with.err"), timeout: options.timeout)
-    let with = TestLog.parse((try? String(contentsOf: withLog, encoding: .utf8)) ?? "")
-    report.tests.withTheChange = with.cases.count
-    report.tests.passedWithTheChange = with.cases.filter { $0.outcome == .passed }.count
+      options.swift, ["test"] + Self.runnerArguments(report: withFile) + setup.testArguments, in: withClone,
+      output: withLog, errors: work.appendingPathComponent("with.err"), timeout: options.timeout)
+    // A run that was stopped at the time limit left nothing to rely on, so nothing of it is read.
     if withRun.timedOut { return finish(.notDeterminable, "with the change, the tests did not finish in \(Int(options.timeout)) s") }
+    let with = TestReport.read(at: withFile, skipLinesIn: (try? String(contentsOf: withLog, encoding: .utf8)) ?? "")
+    report.tests.withTheChange = with.cases.count
+    report.tests.passedWithTheChange = with.passed.count
     guard withRun.status == 0, !with.anyFailure else {
       return finish(
         .notDeterminable,
         "with the change, the project does not build or its tests do not pass (swift test ended with status \(withRun.status))")
     }
-    guard !with.cases.isEmpty, with.countsMatchCases, with.unfinished.isEmpty else {
-      return finish(.notDeterminable, "with the change, the test run names no test, or its totals do not fit its tests")
+    if let (library, why) = with.unusable.sorted(by: { $0.key < $1.key }).first {
+      return finish(.notDeterminable, "with the change, the report of \(library.title)'s tests cannot be read: \(why)")
+    }
+    guard !with.cases.isEmpty else {
+      return finish(.notDeterminable, "with the change, the test runner's reports hold no test")
     }
     guard RunSetup.holdsBuildProducts(withClone.appendingPathComponent(".build")) else {
       return finish(.notDeterminable, "the project was not built in the folder this run made for it")
@@ -231,23 +251,36 @@ public struct FailBeforeRun {
     progress("Building and testing without the change")
     let withoutLog = work.appendingPathComponent("without.log")
     let withoutErrors = work.appendingPathComponent("without.err")
+    let withoutFile = work.appendingPathComponent("without.xml")
+    // Whatever is at the path now is not this run's: the run with the change could have written there.
+    TestReport.clear(at: withoutFile)
     let withoutRun = try Shell.run(
-      options.swift, ["test"] + setup.testArguments, in: withoutClone, output: withoutLog, errors: withoutErrors,
-      timeout: options.timeout)
-    let withoutText = (try? String(contentsOf: withoutLog, encoding: .utf8)) ?? ""
-    let withoutMessages = (try? String(contentsOf: withoutErrors, encoding: .utf8)) ?? ""
-    let log = TestLog.parse(withoutText)
+      options.swift, ["test"] + Self.runnerArguments(report: withoutFile) + setup.testArguments, in: withoutClone,
+      output: withoutLog, errors: withoutErrors, timeout: options.timeout)
     if withoutRun.timedOut {
       return finish(.notDeterminable, "without the change, the tests did not finish in \(Int(options.timeout)) s")
     }
+    let withoutText = (try? String(contentsOf: withoutLog, encoding: .utf8)) ?? ""
+    let withoutMessages = (try? String(contentsOf: withoutErrors, encoding: .utf8)) ?? ""
+    // The files alone: the two runs are compared by what the test runner wrote, and by nothing printed.
+    let withoutReport = TestReport.read(at: withoutFile)
 
-    // No test started. The build says on standard error, on a line of its own, when it is complete. If it
-    // did not, the build is what failed, whatever stopped it: a compiler, a plugin, the manifest.
-    if log.cases.isEmpty && log.started.isEmpty && withoutRun.status != 0 {
-      report.tests.notRunWithoutIt = Set(with.cases.filter { $0.outcome == .passed }.map(\.name)).count
+    // No report at all. The build says on standard error, on a line of its own, when it is complete. If it
+    // did not, the build is what failed, whatever stopped it: a compiler, a plugin, the manifest. No test
+    // ran then, so no test wrote that line.
+    if withoutReport.isEmpty {
+      report.tests.notReportedWithoutIt = with.passed.count
+      guard withoutRun.status != 0 else {
+        return finish(.notDeterminable, "without the change, the test command ended with status 0 and wrote no report of the tests")
+      }
       let messages = withoutMessages.withoutColour.lines
-      guard !messages.contains(where: { $0.hasPrefix("Build complete!") }) else {
-        return finish(.notDeterminable, "without the change, the build completed and the run failed before any test started")
+      // The line as SwiftPM writes it, whole. A build plugin can write it too, and then this says the
+      // build completed when it did not: the result is still that nothing can be said.
+      guard !messages.contains(where: { $0.wholeMatch(of: #/Build complete!( \(.*\))?/#) != nil }) else {
+        return finish(
+          .notDeterminable,
+          "without the change, the build completed and no report of the tests was written, as when the process the "
+            + "tests run in dies; which test it was in is not in a report")
       }
       let prefix = withoutClone.path + "/"
       let placed = Blame.errors(inBuildLog: withoutMessages + "\n" + withoutText, swiftOnly: false)
@@ -268,10 +301,9 @@ public struct FailBeforeRun {
       return finish(.doesNotBuildWithoutIt)
     }
 
-    let compared = Self.compare(with: with, without: log, withoutStatus: withoutRun.status, touched: touched)
+    let compared = Self.compare(with: with, without: withoutReport, withoutStatus: withoutRun.status, touched: touched)
     report.tests.failWithoutIt = compared.failed
-    report.tests.cutShortWithoutIt = compared.cutShort
-    report.tests.notRunWithoutIt = compared.notRun
+    report.tests.notReportedWithoutIt = compared.notReported
     return finish(compared.result, compared.reason)
   }
 
@@ -311,71 +343,84 @@ public struct FailBeforeRun {
 
   /// The two runs, test by test.
   ///
+  /// A name can stand for more than one entry: two Swift Testing functions
+  /// that differ in their parameters' types have one name. So a name is a
+  /// witness only if every entry of it passed with the change, it has as
+  /// many entries without the change, and at least one of those failed.
+  /// Then some test of that name passed with the change and fails without
+  /// it, whichever it is.
+  ///
   /// - Parameters:
-  ///   - with: the run with the change, which passed.
-  ///   - without: the run without it, in which at least one test started or the run ended well.
+  ///   - with: the reports of the run with the change, which passed.
+  ///   - without: the reports of the run without it, of which at least one file was there.
   ///   - touched: the test files the change touched.
   static func compare(
-    with: TestLog, without log: TestLog, withoutStatus: Int32, touched: [TouchedTests]
-  ) -> (result: FailBeforeReport.Result, reason: String?, failed: [String], cutShort: [String], notRun: Int) {
-    // A name counts only if every test of that name passed with the change: Swift Testing does not print
-    // the suite, so a name can stand for more than one test.
-    let notPassed = Set(with.cases.filter { $0.outcome != .passed }.map(\.name))
-    let passed = Set(with.cases.map(\.name)).subtracting(notPassed)
-    let named = Set(log.cases.map(\.name)).union(log.started)
-    // A failed outcome counts for a name that has no other outcome in this run, and no more outcomes than it
-    // had with the change. A test can print a line that reads like the runner's; a name that both passed
-    // and failed here is such a case.
+    with: TestReport, without: TestReport, withoutStatus: Int32, touched: [TouchedTests]
+  ) -> (result: FailBeforeReport.Result, reason: String?, failed: [String], notReported: Int) {
+    var entriesWith: [String: Int] = [:]
+    for testCase in with.cases { entriesWith[testCase.name, default: 0] += 1 }
+    var passedWith: [String: Int] = [:]
+    for testCase in with.passed { passedWith[testCase.name, default: 0] += 1 }
+    // Names of which every entry passed with the change.
+    let passed = passedWith.filter { $0.value == entriesWith[$0.key] }
     var outcomesWithout: [String: [TestLog.Outcome]] = [:]
-    for testCase in log.cases { outcomesWithout[testCase.name, default: []].append(testCase.outcome) }
-    var countWith: [String: Int] = [:]
-    for testCase in with.cases { countWith[testCase.name, default: 0] += 1 }
-    let failed = outcomesWithout.filter { name, outcomes in
-      passed.contains(name) && outcomes.allSatisfy { $0 == .failed } && outcomes.count <= countWith[name, default: 0]
+    for testCase in without.cases { outcomesWithout[testCase.name, default: []].append(testCase.outcome) }
+    let failed = passed.filter { name, entries in
+      let outcomes = outcomesWithout[name] ?? []
+      return outcomes.count == entries && outcomes.contains(.failed)
     }.keys.sorted()
-    let cutShort = Set(log.unfinished).intersection(passed).sorted()
-    let notRun = passed.subtracting(named).count
+    let notReported = passed.reduce(0) { $0 + max(0, $1.value - (outcomesWithout[$1.key]?.count ?? 0)) }
     func answer(_ result: FailBeforeReport.Result, _ reason: String? = nil)
-      -> (result: FailBeforeReport.Result, reason: String?, failed: [String], cutShort: [String], notRun: Int)
-    { (result, reason, failed, cutShort, notRun) }
+      -> (result: FailBeforeReport.Result, reason: String?, failed: [String], notReported: Int)
+    { (result, reason, failed, notReported) }
 
-    if !failed.isEmpty || !cutShort.isEmpty {
-      // A test command that ends well had no failed test. If the log names one, the log is not to be believed:
-      // a test can print a line that reads like the runner's.
+    if !failed.isEmpty {
+      // A test command that ends well had no failed test. If a report has one, the two do not fit.
       guard withoutStatus != 0 else {
         return answer(
           .notDeterminable,
-          "without the change a test reads as failed or cut short, and the test command ended with status 0")
+          "without the change a test is reported as failed, and the test command ended with status 0")
       }
       return answer(.testsNotice)
     }
 
-    guard withoutStatus == 0, log.isWholeRun(of: with) else {
+    // A file that was there with the change and is not now, or cannot be read. Swift Testing writes its
+    // own from the process its tests run in, and writes none if that process dies.
+    let lost = with.read.subtracting(without.read).sorted()
+    if let library = lost.first {
+      let why = without.unusable[library].map { "cannot be read (\($0))" } ?? "was not written"
       return answer(
         .notDeterminable,
-        "without the change no test is seen to fail or to be cut short, and the run is not the whole of the run with it "
-          + "(status \(withoutStatus), \(log.cases.count) tests named where the run with the change names \(with.cases.count))")
+        "without the change no test that passed with it is reported as failed, and the report of \(library.title)'s tests \(why), as when "
+          + "the process the tests run in dies; which test it was in is not in a report")
     }
-    // Two tests of one name with different outcomes: one could have taken the other's, and the log would read the same.
+    guard withoutStatus == 0, without.read == with.read, without.unusable.isEmpty, without.cases == with.cases else {
+      return answer(
+        .notDeterminable,
+        "without the change no test that passed with it is reported as failed, and the reports are not those of the run with it "
+          + "(status \(withoutStatus), \(without.cases.count) tests where the run with the change has \(with.cases.count))")
+    }
+    // Two tests of one name with different outcomes: one could have taken the other's, and the reports would read the same.
     var outcomes: [String: Set<TestLog.Outcome>] = [:]
     for testCase in with.cases { outcomes[testCase.name, default: []].insert(testCase.outcome) }
     if let name = outcomes.filter({ $0.value.count > 1 }).keys.sorted().first {
       return answer(
         .notDeterminable,
-        "two tests named \(name) had different outcomes with the change, and the console cannot tell them apart")
+        "two tests named \(name) had different outcomes with the change, and the reports cannot tell them apart")
     }
     guard !passed.isEmpty else {
       return answer(.notDeterminable, "no test passed with the change, so that none fails without it says nothing")
     }
-    // A change to tests that did not run is never "no test notices". Every test a touched file defines has
+    let passedCases = with.passed
+    // A change to tests that did not run is never "no test fails". Every test a touched file defines has
     // to have passed with the change.
     for file in touched {
       if file.usesSwiftTesting {
         return answer(
           .notDeterminable,
-          "the change touches Swift Testing tests in \(file.file), and the console does not say which of them ran")
+          "the change touches Swift Testing tests in \(file.file), and which tests that file defines is not worked out")
       }
-      let ofModule = with.cases.filter { $0.outcome == .passed && $0.name.hasPrefix("-[\(file.module).") }
+      let ofModule = passedCases.filter { $0.name.hasPrefix("-[\(file.module).") }
       guard !ofModule.isEmpty else {
         return answer(
           .notDeterminable,

@@ -35,17 +35,22 @@ public struct MutantsOptions: Sendable {
   }
 
   /// Arguments that would move the build out of the folder this run checks,
-  /// skip the build, or take the test names out of the output.
+  /// skip the build, take the test names out of the output, or change how
+  /// the tests are run and where their report goes, which the checks set.
   static let refused = [
     "--scratch-path", "--build-path", "--package-path", "--chdir", "-C", "--skip-build", "--parallel",
-    "--num-workers", "--quiet", "-q", "--list-tests", "-l",
+    "--no-parallel", "--num-workers", "--xunit-output", "--quiet", "-q", "--list-tests", "-l",
   ]
   static let verbosity = ["-v", "--verbose", "--very-verbose", "--vv"]
 
   /// The first argument that is refused, if any. `--name=value` is read as `--name`.
+  ///
+  /// `@file` is refused too: `swift test` reads more arguments from that file, after this has looked,
+  /// and the file can be one the change touched. So is a run of short flags with `q` in it.
   public static func refusedArgument(in arguments: [String]) -> String? {
     arguments.first { argument in
-      refused.contains { argument == $0 || ($0.hasPrefix("--") && argument.hasPrefix($0 + "=")) }
+      argument.hasPrefix("@") || argument.wholeMatch(of: #/-[qv]*q[qv]*/#) != nil
+        || refused.contains { argument == $0 || ($0.hasPrefix("--") && argument.hasPrefix($0 + "=")) }
     }
   }
 }

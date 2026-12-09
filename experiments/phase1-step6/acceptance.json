@@ -1,0 +1,341 @@
+{
+ "X1. #888": {
+  "result": "pass",
+  "evidence": "Phase 0: A. Here: testsNotice; 58 of 58 tests passed with the change; without it 2 fail, 0 in no report; 66.7 s"
+ },
+ "X2. #885": {
+  "result": "pass",
+  "evidence": "Phase 0: A2. Here: testsNotice; 129 of 129 tests passed with the change; without it 2 fail, 0 in no report; 95.4 s"
+ },
+ "X3. #825": {
+  "result": "pass",
+  "evidence": "Phase 0: B. Here: noTestNotices; 36 of 36 tests passed with the change; without it 0 fail, 0 in no report; 67.5 s"
+ },
+ "X4. #827": {
+  "result": "pass",
+  "evidence": "Phase 0: C. Here: doesNotBuildWithoutIt; 180 of 180 tests passed with the change; without it 0 fail, 180 in no report; first error: Tests/BasicContainersTests/UniqueDictionaryTests.swift:429: referencing instance method 'isTriviallyIdentical(; 74.2 s"
+ },
+ "X5. What a test prints": {
+  "result": "pass",
+  "evidence": [
+   "printed-quiet: noTestNotices; 6 of 6 tests passed with the change; without it 0 fail, 0 in no report",
+   "printed-noticed: testsNotice; 8 of 8 tests passed with the change; without it 2 fail, 0 in no report",
+   "printed-skip: notDeterminable; 6 of 7 tests passed with the change; without it 0 fail, 0 in no report (without the change no test that passed with it is reported as failed, and the reports are not those of the run with it (status 1, 7 tests where the run with the change has 7))",
+   "step 5's tool on the commit of printed-quiet: notDeterminable (with the change, the project does not build or its tests do not pass (swift test ended with status 0))"
+  ]
+ },
+ "X6. A test process that dies": {
+  "result": "pass",
+  "evidence": [
+   "crash-xctest: testsNotice; 7 of 7 tests passed with the change; without it 1 fail, 0 in no report",
+   "crash-swift-testing: notDeterminable; 7 of 7 tests passed with the change; without it 0 fail, 4 in no report (without the change no test that passed with it is reported as failed, and the report of Swift Testing's tests was not written, as when the process the tests run in dies; which test it was in is not in a report)"
+  ]
+ },
+ "X7. Two Swift Testing tests of one name": {
+  "result": "pass",
+  "evidence": [
+   "same-name: testsNotice; 6 of 6 tests passed with the change; without it 1 fail, 0 in no report"
+  ]
+ },
+ "X8. A test that skips itself": {
+  "result": "pass",
+  "evidence": [
+   "skips-itself: notDeterminable; 6 of 7 tests passed with the change; without it 0 fail, 0 in no report (the change touches Tests/LibTests/LibTests.swift, and its test testLater did not pass with the change (it did not run, or was skipped), so that every test passes without the change says nothing of it)",
+   "SwiftPM's report has testLater as it has the tests that passed"
+  ]
+ },
+ "X9. Step 5's made cases give step 5's results": {
+  "result": "pass",
+  "evidence": [
+   "failing-with: notDeterminable; 1 of 2 tests passed with the change; without it 0 fail, 0 in no report (with the change, the project does not build or its tests do not pass (swift test ended with status 1))",
+   "tests-not-run: notDeterminable; 1 of 1 tests passed with the change; without it 0 fail, 0 in no report (the change touches Tests/OtherTests/OtherTests.swift, and no XCTest test of its target passed with the change, so that every test passes without the change says nothing of it)",
+   "one-left-out: notDeterminable; 1 of 1 tests passed with the change; without it 0 fail, 0 in no report (the change touches Tests/LibTests/LibTests.swift, and its test testTwiceAgain did not pass with the change (it did not run, or was skipped), so that every test passes without the change says nothing of it)",
+   "added-file: doesNotBuildWithoutIt; 3 of 3 tests passed with the change; without it 0 fail, 3 in no report",
+   "tests-only: notDeterminable; 3 of 3 tests passed with the change; without it 0 fail, 0 in no report (the change touches no file but tests and manifests, so there is nothing to undo)"
+  ]
+ },
+ "X10. What is undone is what is said": {
+  "result": "pass",
+  "evidence": "15 of 17 cases undid something, each exactly what it says"
+ },
+ "X11. Nothing private in these outputs": {
+  "result": "pass",
+  "evidence": "17 outputs hold none of this machine's folders or names, and nothing that reads as an absolute path"
+ },
+ "X12. The other check still holds": {
+  "result": "pass",
+  "evidence": [
+   "mutants-fixture: 17 mutants as step 4 recorded them",
+   "mutants-early: 20 mutants as step 4 recorded them",
+   "unit tests: 130 passed"
+  ]
+ },
+ "Added after review: a skip without the change, and a file of arguments": {
+  "result": "pass",
+  "evidence": [
+   "skips-without: noTestNotices; 7 of 7 tests passed with the change; without it 0 fail, 0 in no report",
+   "testWhenReady skipped itself without the change, by the console",
+   "@flags.args as a test argument: refused with exit status 2, nothing built"
+  ]
+ },
+ "The runs are of this code": {
+  "result": "pass",
+  "evidence": "all 20 cases ran with the code of the commit checked out"
+ },
+ "X13. The receipt reads the new output": {
+  "result": "pass",
+  "evidence": [
+   "R1: the mutation section as Phase 2 recorded it; tests fail without the change, two named, none in no report",
+   "R2: pass",
+   "R3: pass",
+   "R4: pass",
+   "R5: pass",
+   "R6: pass",
+   "R7: pass",
+   "R8: pass",
+   "R9: fail",
+   "R10: pass"
+  ]
+ },
+ "runs": {
+  "unit": {
+   "exit_status": 0,
+   "wall_s": 3.0,
+   "test_runs": [
+    [
+     "130",
+     "17",
+     "passed"
+    ]
+   ],
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
+   "code_uncommitted": false
+  },
+  "888": {
+   "exit_status": 0,
+   "wall_s": 66.7,
+   "command": "fail-before",
+   "arguments_after_swift_test": [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections",
+    "--filter",
+    "^(ContainersTests)\\."
+   ],
+   "base": "187c38b16",
+   "head": "172e2d0efe7f24a099bc96b3b43d163eb0552e88",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
+   "code_uncommitted": false
+  },
+  "885": {
+   "exit_status": 0,
+   "wall_s": 95.4,
+   "command": "fail-before",
+   "arguments_after_swift_test": [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections",
+    "--filter",
+    "^(BitCollectionsTests)\\."
+   ],
+   "base": "aaba16c8c",
+   "head": "02363b16ba0682d8bb063a811a7e114f382cc67b",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
+   "code_uncommitted": false
+  },
+  "825": {
+   "exit_status": 0,
+   "wall_s": 67.5,
+   "command": "fail-before",
+   "arguments_after_swift_test": [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections",
+    "--filter",
+    "^(HeapTests)\\."
+   ],
+   "base": "24b919a5b",
+   "head": "13045ef84c29b40560dbf854a84d83ac25076204",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
+   "code_uncommitted": false
+  },
+  "827": {
+   "exit_status": 0,
+   "wall_s": 74.2,
+   "command": "fail-before",
+   "arguments_after_swift_test": [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections",
+    "--filter",
+    "^(BasicContainersTests)\\."
+   ],
+   "base": "ed857ee87",
+   "head": "5bfbff491382944fa96ddfcb7c23cecd623c5ec8",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
+   "code_uncommitted": false
+  },
+  "printed-quiet": {
+   "exit_status": 0,
+   "wall_s": 15.8,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "d2ae22cd8d4069ae71f697c28cdbb8c7cd0323aa",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
+   "code_uncommitted": false
+  },
+  "printed-noticed": {
+   "exit_status": 0,
+   "wall_s": 15.4,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "1310bc22d37b6fa6c5bb04f1e9eb4ad8d9de1de1",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
+   "code_uncommitted": false
+  },
+  "printed-skip": {
+   "exit_status": 1,
+   "wall_s": 15.5,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "66b65865efb1a79e4c7f08fe27071922ef91829f",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
+   "code_uncommitted": false
+  },
+  "crash-xctest": {
+   "exit_status": 0,
+   "wall_s": 15.7,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "3f01908d94f0933e308c130a96b0cbfa05928f85",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
+   "code_uncommitted": false
+  },
+  "crash-swift-testing": {
+   "exit_status": 1,
+   "wall_s": 15.6,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "e916bb65731fcb0a3c0ae1e3ac9da565100f540a",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
+   "code_uncommitted": false
+  },
+  "same-name": {
+   "exit_status": 0,
+   "wall_s": 15.5,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "ff41f26cbe2896ffaae1809672f45febb0a588cf",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
+   "code_uncommitted": false
+  },
+  "skips-itself": {
+   "exit_status": 1,
+   "wall_s": 15.9,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "044ef95cd82429b473030d67fa7170733945398f",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
+   "code_uncommitted": false
+  },
+  "skips-without": {
+   "exit_status": 0,
+   "wall_s": 16.0,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "0ac9b41d2679872eb004bdbafbf32a7adecacac9",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
+   "code_uncommitted": false
+  },
+  "failing-with": {
+   "exit_status": 1,
+   "wall_s": 8.2,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "4d62fc005382edc2f5781bba90c37b6cae1233e6",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
+   "code_uncommitted": false
+  },
+  "tests-not-run": {
+   "exit_status": 1,
+   "wall_s": 16.8,
+   "command": "fail-before",
+   "arguments_after_swift_test": [
+    "--filter",
+    "^LibTests\\."
+   ],
+   "base": "HEAD^",
+   "head": "61aaae5982df31ba962184a622055d91add13335",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
+   "code_uncommitted": false
+  },
+  "added-file": {
+   "exit_status": 0,
+   "wall_s": 15.7,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "831bad3522805a102077bdf1c00532402f65f71d",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
+   "code_uncommitted": false
+  },
+  "tests-only": {
+   "exit_status": 1,
+   "wall_s": 8.7,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "0cbcf671a84591a4d0811c571f8e64298d341dba",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
+   "code_uncommitted": false
+  },
+  "one-left-out": {
+   "exit_status": 1,
+   "wall_s": 17.0,
+   "command": "fail-before",
+   "arguments_after_swift_test": [
+    "--filter",
+    "^LibTests\\.LibTests/testTwice$"
+   ],
+   "base": "HEAD^",
+   "head": "dae3cb9f2360e5399175f30673d6a58ba6ea57ac",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
+   "code_uncommitted": false
+  },
+  "mutants-fixture": {
+   "exit_status": 0,
+   "wall_s": 51.7,
+   "command": "mutants",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "b4b7a517c0ded0cded4a391340f57f161dbd831d",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
+   "code_uncommitted": false
+  },
+  "mutants-early": {
+   "exit_status": 0,
+   "wall_s": 22.6,
+   "command": "mutants",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "97c87accab8ab1d9a65778c3a86170ac8bb4c610",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
+   "code_uncommitted": false
+  },
+  "old-printed-quiet": {
+   "exit_status": 1,
+   "wall_s": 7.2,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "d2ae22cd8d4069ae71f697c28cdbb8c7cd0323aa",
+   "commit": "698c9673fc37d97f6acd749370027b8f3e00f807",
+   "code_uncommitted": false
+  }
+ }
+}

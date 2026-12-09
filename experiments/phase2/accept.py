@@ -6,6 +6,10 @@
 
 The inputs are outputs of the two checks that are already in this repository. The checks below read the
 three files of each receipt, not the tool's own account of them.
+
+Since step 6 of Phase 1 the tool reads fail-before's output of schema /1 only, and step 5's outputs, which
+this reads, are of /0. So this runs as it was recorded only with the tool of the commit `acceptance.json`
+names. Step 6's runner makes the receipts again from its own outputs and runs these checks on them.
 """
 import json
 import re

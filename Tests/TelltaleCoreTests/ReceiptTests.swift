@@ -11,9 +11,22 @@ import Testing
     try JSONDecoder().decode(
       MutantsReport.self, from: Data(contentsOf: root.appendingPathComponent("experiments/phase1-step4/outputs/\(name).json")))
   }
+  /// A fail-before result of the commit, merge base and test arguments that the mutants output of that name has.
   static func failBefore(_ name: String) throws -> FailBeforeReport {
-    try JSONDecoder().decode(
-      FailBeforeReport.self, from: Data(contentsOf: root.appendingPathComponent("experiments/phase1-step5/outputs/\(name).json")))
+    if name == "tests-only" {
+      return FailBeforeReport(
+        result: .notDeterminable, reason: "the change touches no file but tests and manifests, so there is nothing to undo",
+        commit: "6dad01a6f", mergeBase: "40ea5405e", testArguments: [])
+    }
+    let mutants = try mutants(name)
+    var report = FailBeforeReport(
+      result: .testsNotice, commit: mutants.commit, mergeBase: mutants.mergeBase, testArguments: mutants.testArguments)
+    report.filesPutBack = ["Sources/Lib/Lib.swift"]
+    report.filesKept = [.init(path: "Tests/LibTests/LibTests.swift", why: "test")]
+    report.tests = .init(
+      withTheChange: 129, passedWithTheChange: 129,
+      failWithoutIt: ["-[BitCollectionsTests.BitSetCountedTests test_isEqual]", "NewTests.Sums/totals()"], notReportedWithoutIt: 3)
+    return report
   }
 
   @Test func aLineIsAsItsWorstChange() throws {
@@ -37,6 +50,11 @@ import Testing
     #expect(receipt.withEachLineChanged?.lines.proven == 2)
     #expect(try JSONDecoder().decode(Receipt.self, from: receipt.json()) == receipt)
     #expect(try receipt.json() == Receipt(mutants: Self.mutants("885"), failBefore: Self.failBefore("885")).json())
+    let markdown = receipt.markdown()
+    #expect(markdown.contains("**Tests fail without the change.** With the change, 129 of 129 tests succeed. Without it, of those 129 by name:"))
+    #expect(markdown.contains("- 2 fail:\n  - `-[BitCollectionsTests.BitSetCountedTests test_isEqual]`\n  - `NewTests.Sums/totals()`\n"))
+    #expect(markdown.contains("- 3 are in no report of the tests, which shows nothing either way"))
+    #expect(!markdown.contains("cut short"))
   }
 
   @Test func outputsOfTwoCommitsOrTwoSetsOfArgumentsAreRefused() throws {
@@ -109,6 +127,28 @@ import Testing
     var failBefore = try Self.failBefore("885")
     failBefore.schema = "something/else"
     #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: nil, failBefore: failBefore) }
+    // A result and counts that the check never writes together.
+    var odd = try Self.failBefore("885")
+    odd.tests.passedWithTheChange = 130
+    #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: nil, failBefore: odd) }
+    odd = try Self.failBefore("885")
+    odd.result = .noTestNotices
+    #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: nil, failBefore: odd) }
+    odd = try Self.failBefore("885")
+    odd.tests.failWithoutIt = []
+    #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: nil, failBefore: odd) }
+    odd = try Self.failBefore("885")
+    odd.tests.notReportedWithoutIt = 128
+    #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: nil, failBefore: odd) }
+    odd = try Self.failBefore("tests-only")
+    odd.reason = nil
+    #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: nil, failBefore: odd) }
+    #expect(try Receipt(mutants: nil, failBefore: Self.failBefore("885")).schema == "telltale.receipt/1")
+    // The schema before this one read the console, and is not read any more.
+    failBefore.schema = "telltale.failBefore/0"
+    #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: nil, failBefore: failBefore) }
+    let old = Data(#"{"schema":"telltale.failBefore/0","result":"noTestNotices","commit":"c","mergeBase":"b","testArguments":[],"filesPutBack":[],"filesRemoved":[],"filesKept":[],"buildErrors":[],"tests":{"withTheChange":1,"passedWithTheChange":1,"failWithoutIt":[],"cutShortWithoutIt":[],"notRunWithoutIt":0}}"#.utf8)
+    #expect(throws: (any Error).self) { try JSONDecoder().decode(FailBeforeReport.self, from: old) }
     // A verdict changed and the counts left as they were.
     var disagrees = try Self.mutants("fixture")
     disagrees.files[0].lines[0].mutants[0].verdict = .killed

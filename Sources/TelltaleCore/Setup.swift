@@ -37,7 +37,7 @@ public struct RunSetup {
     if let refused = MutantsOptions.refusedArgument(in: testArguments) {
       throw UsageError(
         "\(refused) is not supported as a test argument: the build has to be in the folder this run makes, "
-          + "it has to be built here, and the output has to name each test.")
+          + "it has to be built here, the output has to name each test, and the checks set how the tests are run.")
     }
     if files.fileExists(atPath: work.path), !(try files.contentsOfDirectory(atPath: work.path)).isEmpty {
       throw UsageError("The work folder \(work.path) is not empty.")
