@@ -51,7 +51,7 @@ import Testing
     #expect(try JSONDecoder().decode(Receipt.self, from: receipt.json()) == receipt)
     #expect(try receipt.json() == Receipt(mutants: Self.mutants("885"), failBefore: Self.failBefore("885")).json())
     let markdown = receipt.markdown()
-    #expect(markdown.contains("**Tests fail without the change.** With the change, 129 of 129 tests succeed. Without it, of those 129 by name:"))
+    #expect(markdown.contains("**Tests fail without the change.** With the change, 129 of 129 tests pass. Without it, of those 129 by name:"))
     #expect(markdown.contains("- 2 fail:\n  - `-[BitCollectionsTests.BitSetCountedTests test_isEqual]`\n  - `NewTests.Sums/totals()`\n"))
     #expect(markdown.contains("- 3 are in no report of the tests, which shows nothing either way"))
     #expect(!markdown.contains("cut short"))
@@ -77,7 +77,7 @@ import Testing
     #expect(receipt.markdown().contains("**Nothing was judged.** `the build with the switches in it failed"))
     let other = try Receipt(mutants: nil, failBefore: Self.failBefore("tests-only"))
     #expect(other.markdown().contains("**Not determinable.** `the change touches no file but tests and manifests"))
-    #expect(other.markdown().contains("## With each changed line changed\n\nNot run."))
+    #expect(other.markdown().contains("## With a small change on each changed line\n\nNot run."))
   }
 
   /// The fixture's report with one of its mutants replaced, and its counts made to agree.
