@@ -15,9 +15,11 @@ test runner writes, not from the console (see "Step 6"). Both checks are in
 the tool. Phase 2 has begun:
 `telltale receipt` puts the two checks' outputs together (see "Phase 2").
 It was reviewed and reworked; nine of its ten expectations pass, and the
-tenth, a column in SARIF, was left unmet on purpose. Its wording is for the
-owner to settle. Open beside it: the upstream report of the stale build,
-whose draft waits for the owner to read.
+tenth, a column in SARIF, stays unmet by the owner's decision. The owner
+settled its wording: one heading changes, and a test may be said to pass
+(step 2 of Phase 2, in work). The rework of step 6 is under a second
+review. Open beside it: the upstream report of the stale build, which the
+owner wants filed and has yet to read in full.
 Update this line whenever the state changes, so the file stays the place to start from.
 
 This file is the brief for whoever picks the project up, agent or human, with no
@@ -697,3 +699,19 @@ Triage, for the later stage:
     character, and meant the other order: fail-before first. By then the
     receipt was written (step 1 of Phase 2). The change to fail-before
     follows it at once, as step 6 of Phase 1.
+11. The receipt's words stand as step 1 left them, but for the heading of
+    its second section, which becomes "With a small change on each changed
+    line". They are looked at again when a receipt is first posted as a
+    comment on a pull request.
+12. R6 of the receipt is narrowed. The receipt may say that a test passes,
+    as the test libraries do. Nothing else passes in it, and it still has
+    no score.
+13. No column in SARIF, so R9 of the receipt stays unmet. GitHub shows an
+    annotation on its line. The column is added if the output of `telltale
+    mutants` changes for another reason.
+14. The in-toto statement waits for Phase 3. Its predicate has to say
+    passed, warned or failed, and that is for a policy of the project
+    under review to say, not for the tool.
+15. The stale build is to be reported upstream, once the owner has read
+    the report as it will be sent.
+16. The rework of fail-before after its review gets a review of its own.

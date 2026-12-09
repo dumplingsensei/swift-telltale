@@ -10,6 +10,9 @@ three files of each receipt, not the tool's own account of them.
 Since step 6 of Phase 1 the tool reads fail-before's output of schema /1 only, and step 5's outputs, which
 this reads, are of /0. So this runs as it was recorded only with the tool of the commit `acceptance.json`
 names. Step 6's runner makes the receipts again from its own outputs and runs these checks on them.
+
+Step 2 of Phase 2 changed the heading of the summary's second section. HEADING is what it was here. Step
+2's runner sets it to the new one and runs these checks again.
 """
 import json
 import re
@@ -25,6 +28,7 @@ TELLTALE = ROOT / ".build" / "out" / "Products" / "Debug" / "telltale"
 MUTANTS, FAIL_BEFORE = ROOT / "experiments/phase1-step4/outputs", ROOT / "experiments/phase1-step5/outputs"
 OUT = HERE / "outputs"
 CASES = {"885": ("885", "885"), "888": ("888", "888"), "fixture": ("fixture", None)}  # mutants input, fail-before input
+HEADING = "## With each changed line changed"
 
 
 def make(case, mutants, fail_before, folder):
@@ -138,7 +142,10 @@ def check_denominators():
     wrong = []
     for case in CASES:
         _, markdown, _ = read(case)
-        section = without_code(markdown.split("## With each changed line changed")[1])
+        if HEADING not in markdown:
+            wrong.append(f"{case}: the summary has no section headed {HEADING[3:]!r}")
+            continue
+        section = without_code(markdown.split(HEADING)[1])
         for line in section.splitlines():
             rest = line
             for part, whole in re.findall(r"\b(\d+) of (?:the |those |these )?(\d+)\b", line):
@@ -162,30 +169,35 @@ def check_one_screen():
     return ("pass" if not wrong else "fail"), (said + ["a list of more than 20 lines is cut: a unit test"] if not wrong else wrong)
 
 
+def own_words(case):
+    """A receipt's own words: its summary without the code spans, its SARIF rules, and each SARIF message
+    without what it quotes."""
+    receipt, markdown, sarif = read(case)
+    # The project's own code and test names are taken out first: what is left is the receipt's words.
+    # In the summary they are code spans. In a SARIF message they are what the receipt's JSON gives as a
+    # change's two texts and its reason, escaped as SARIF's message syntax has it.
+    check = receipt.get("withEachLineChanged") or {"unnoticed": [], "notDeterminable": []}
+    changes = [c for line in check["unnoticed"] + check["notDeterminable"] for c in line["changes"]]
+    def escaped(text):
+        return re.sub(r"([\\{}\[\]])", r"\\\1", text)
+    # A change's texts are taken out with the quotation marks they stand in, so that a one-letter
+    # text does not take letters out of the receipt's own words.
+    quoted = {f"'{escaped(c[side])}'" for c in changes for side in ("before", "after")}
+    quoted |= {escaped(c["detail"]) for c in changes if c.get("detail")}
+    messages = []
+    for result in sarif["runs"][0]["results"]:
+        text = result["message"]["text"]
+        for part in sorted(quoted, key=len, reverse=True):
+            text = text.replace(part, " ")
+        messages.append(text)
+    rules = [rule["shortDescription"]["text"] for rule in sarif["runs"][0]["tool"]["driver"]["rules"]]
+    return [without_code(markdown), *rules, *messages]
+
+
 def check_no_verdict():
     wrong = []
     for case in CASES:
-        receipt, markdown, sarif = read(case)
-        # The project's own code and test names are taken out first: what is left is the receipt's words.
-        # In the summary they are code spans. In a SARIF message they are what the receipt's JSON gives as a
-        # change's two texts and its reason, escaped as SARIF's message syntax has it.
-        check = receipt["withEachLineChanged"] or {"unnoticed": [], "notDeterminable": []}
-        changes = [c for line in check["unnoticed"] + check["notDeterminable"] for c in line["changes"]]
-        def escaped(text):
-            return re.sub(r"([\\{}\[\]])", r"\\\1", text)
-        # A change's texts are taken out with the quotation marks they stand in, so that a one-letter
-        # text does not take letters out of the receipt's own words.
-        quoted = {f"'{escaped(c[side])}'" for c in changes for side in ("before", "after")}
-        quoted |= {escaped(c["detail"]) for c in changes if c.get("detail")}
-        messages = []
-        for result in sarif["runs"][0]["results"]:
-            text = result["message"]["text"]
-            for part in sorted(quoted, key=len, reverse=True):
-                text = text.replace(part, " ")
-            messages.append(text)
-        rules = " ".join(rule["shortDescription"]["text"] for rule in sarif["runs"][0]["tool"]["driver"]["rules"])
-        words = without_code(markdown) + " " + rules + " " + " ".join(messages)
-        found = re.findall(r"\b(pass|passed|passes|score|safe|verified)\b", words, re.I)
+        found = re.findall(r"\b(pass|passed|passes|score|safe|verified)\b", " ".join(own_words(case)), re.I)
         if found:
             wrong.append(f"{case}: {sorted(set(found))}")
     return ("pass" if not wrong else "fail"), (
