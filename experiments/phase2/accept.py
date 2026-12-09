@@ -120,7 +120,7 @@ def check_fixture():
     items = blocks(markdown)
     eleven = [b for b in items if b.startswith("- `Sources/Lib/Lib.swift:11`")]
     seventeen = [b for b in items if b.startswith("- `Sources/Lib/Lib.swift:17`")]
-    if len(eleven) != 1 or eleven[0].count("not determinable: ") != 4 or "requires that 'Rank' conform" not in eleven[0] \
+    if len(eleven) != 1 or eleven[0].count("not determinable:") != 4 or "the build failed at its code: referencing operator function '<='" not in eleven[0] \
             or len(seventeen) != 1 or "time limit" not in seventeen[0]:
         wrong.append("the two lines are not in the summary with their reasons under them")
     if receipt.get("withoutTheChange") is not None or "## Without the change\n\nNot run." not in markdown:
@@ -163,14 +163,29 @@ def check_no_verdict():
     for case in CASES:
         receipt, markdown, sarif = read(case)
         # The project's own code and test names are taken out first: what is left is the receipt's words.
-        # Of SARIF: the rules' descriptions, which are the tool's own. A result's message quotes the project.
+        # In the summary they are code spans. In a SARIF message they are what the receipt's JSON gives as a
+        # change's two texts and its reason, escaped as SARIF's message syntax has it.
+        check = receipt["withEachLineChanged"] or {"unnoticed": [], "notDeterminable": []}
+        changes = [c for line in check["unnoticed"] + check["notDeterminable"] for c in line["changes"]]
+        def escaped(text):
+            return re.sub(r"([\\{}\[\]])", r"\\\1", text)
+        # A change's texts are taken out with the quotation marks they stand in, so that a one-letter
+        # text does not take letters out of the receipt's own words.
+        quoted = {f"'{escaped(c[side])}'" for c in changes for side in ("before", "after")}
+        quoted |= {escaped(c["detail"]) for c in changes if c.get("detail")}
+        messages = []
+        for result in sarif["runs"][0]["results"]:
+            text = result["message"]["text"]
+            for part in sorted(quoted, key=len, reverse=True):
+                text = text.replace(part, " ")
+            messages.append(text)
         rules = " ".join(rule["shortDescription"]["text"] for rule in sarif["runs"][0]["tool"]["driver"]["rules"])
-        words = without_code(markdown) + " " + rules
+        words = without_code(markdown) + " " + rules + " " + " ".join(messages)
         found = re.findall(r"\b(pass|passed|passes|score|safe|verified)\b", words, re.I)
         if found:
             wrong.append(f"{case}: {sorted(set(found))}")
     return ("pass" if not wrong else "fail"), (
-        "none of pass, passed, score, safe, verified in the three receipts' own words; what they quote of the checks is not looked at"
+        "none of pass, passed, score, safe, verified in the three receipts' own words, summary and SARIF; what they quote is not looked at"
         if not wrong else wrong)
 
 
@@ -222,11 +237,18 @@ def check_sarif():
     wrong = []
     if sarif.get("version") != "2.1.0" or len(results) != 12 or got != want or any(r["ruleId"] != "survived" for r in results):
         wrong.append(f"version {sarif.get('version')}, {len(results)} results")
-    if any(r["ruleId"] not in declared for r in results) or any("startColumn" in r["locations"][0]["physicalLocation"]["region"] for r in results):
-        wrong.append("a rule that is not declared, or a column")
-    return ("pass" if not wrong else "fail"), (
-        "SARIF 2.1.0 with 12 results, each at its mutant's file and line; no column, which ACCEPTANCE.md asked for: see the report"
-        if not wrong else wrong)
+    if any(r["ruleId"] not in declared for r in results):
+        wrong.append("a rule that is not declared")
+    if wrong:
+        return "fail", wrong
+    # R9 asks for each mutant's column too. The receipt gives none, on purpose: the mutation tool's column
+    # counts bytes, SARIF's counts UTF-16 units or code points, and the check's output keeps a line's text
+    # without its indentation, so the one cannot be made from the other. That is a fail of R9 as it was
+    # written, and it is recorded as one.
+    if not all("startColumn" in r["locations"][0]["physicalLocation"]["region"] for r in results):
+        return "fail", ("SARIF 2.1.0 with 12 results, each at its mutant's file and line, and the rule of each declared. "
+                        "No result has a column, which R9 asks for: left out on purpose, see the report")
+    return "pass", "SARIF 2.1.0 with 12 results, each at its mutant's file, line and column"
 
 
 def check_same_bytes():

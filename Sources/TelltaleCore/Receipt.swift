@@ -364,7 +364,7 @@ extension Receipt {
     out.append("| no test noticed some change on the line | \(lines.unnoticed) of \(lines.withMutants) |")
     out.append("| neither, and some change is not determinable | \(lines.notDeterminable) of \(lines.withMutants) |")
     out.append("")
-    out.append("| Of the \(mutants.total) changes listed | Changes |")
+    out.append("| Of the changes listed, \(mutants.total) in all | Changes |")
     out.append("|---|---|")
     out.append("| a test caught it | \(mutants.killed) of \(mutants.total) |")
     out.append("| no test noticed it | \(mutants.survived + mutants.notReached) of \(mutants.total) |")
