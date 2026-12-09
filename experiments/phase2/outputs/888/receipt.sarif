@@ -1,0 +1,36 @@
+{
+  "$schema" : "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs" : [
+    {
+      "results" : [
+
+      ],
+      "tool" : {
+        "driver" : {
+          "name" : "telltale",
+          "rules" : [
+            {
+              "id" : "survived",
+              "shortDescription" : {
+                "text" : "A small change to this line made no test fail, though a test enters the block it is in."
+              }
+            },
+            {
+              "id" : "notReached",
+              "shortDescription" : {
+                "text" : "No test runs this code."
+              }
+            },
+            {
+              "id" : "notDeterminable",
+              "shortDescription" : {
+                "text" : "A small change to this line could not be tried."
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "version" : "2.1.0"
+}

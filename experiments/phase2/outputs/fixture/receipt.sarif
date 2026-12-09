@@ -1,0 +1,235 @@
+{
+  "$schema" : "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs" : [
+    {
+      "results" : [
+        {
+          "level" : "warning",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/Lib/Lib.swift"
+                },
+                "region" : {
+                  "startColumn" : 13,
+                  "startLine" : 5
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing `<` to `<=` made no test fail: a test runs code on this line, and none fails."
+          },
+          "ruleId" : "survived"
+        },
+        {
+          "level" : "warning",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/Lib/Lib.swift"
+                },
+                "region" : {
+                  "startColumn" : 11,
+                  "startLine" : 16
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing `<` to `!=` made no test fail: a test runs code on this line, and none fails."
+          },
+          "ruleId" : "survived"
+        },
+        {
+          "level" : "warning",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/Lib/Lib.swift"
+                },
+                "region" : {
+                  "startColumn" : 3,
+                  "startLine" : 23
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing `x + 1` to `0` made no test fail: no test runs the block this is in."
+          },
+          "ruleId" : "notReached"
+        },
+        {
+          "level" : "warning",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/Lib/Lib.swift"
+                },
+                "region" : {
+                  "startColumn" : 5,
+                  "startLine" : 23
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing `+` to `-` made no test fail: no test runs the block this is in."
+          },
+          "ruleId" : "notReached"
+        },
+        {
+          "level" : "warning",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/Lib/Lib.swift"
+                },
+                "region" : {
+                  "startColumn" : 3,
+                  "startLine" : 32
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing `n - 1` to `0` made no test fail: a test runs code on this line, and none fails."
+          },
+          "ruleId" : "survived"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/Lib/Lib.swift"
+                },
+                "region" : {
+                  "startColumn" : 5,
+                  "startLine" : 11
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing `<` to `<=` could not be tried: the build failed at its code: referencing operator function '<=' on 'Comparable' requires that 'Rank' conform to 'Comparable'."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/Lib/Lib.swift"
+                },
+                "region" : {
+                  "startColumn" : 5,
+                  "startLine" : 11
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing `<` to `!=` could not be tried: left out with its line: the build failed at another mutant there, or on a line that reads the same."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/Lib/Lib.swift"
+                },
+                "region" : {
+                  "startColumn" : 8,
+                  "startLine" : 11
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing `a < b` to `false` could not be tried: left out with its line: the build failed at another mutant there, or on a line that reads the same."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/Lib/Lib.swift"
+                },
+                "region" : {
+                  "startColumn" : 16,
+                  "startLine" : 11
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing `a < b ? a : b` to `a < b ? b :  a` could not be tried: left out with its line: the build failed at another mutant there, or on a line that reads the same."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/Lib/Lib.swift"
+                },
+                "region" : {
+                  "startColumn" : 11,
+                  "startLine" : 17
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing `+` to `-` could not be tried: its test run was stopped at the time limit of 20 s."
+          },
+          "ruleId" : "notDeterminable"
+        }
+      ],
+      "tool" : {
+        "driver" : {
+          "name" : "telltale",
+          "rules" : [
+            {
+              "id" : "survived",
+              "shortDescription" : {
+                "text" : "A small change to this line made no test fail, though a test enters the block it is in."
+              }
+            },
+            {
+              "id" : "notReached",
+              "shortDescription" : {
+                "text" : "No test runs this code."
+              }
+            },
+            {
+              "id" : "notDeterminable",
+              "shortDescription" : {
+                "text" : "A small change to this line could not be tried."
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "version" : "2.1.0"
+}

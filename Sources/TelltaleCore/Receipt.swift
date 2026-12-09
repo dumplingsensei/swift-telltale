@@ -244,7 +244,7 @@ extension Receipt {
     out.append("- on \(lines.withoutMutants) of \(lines.changed) nothing was tried, which says nothing about their tests;")
     out.append("- on \(lines.withMutants) of \(lines.changed) a small change was made, to see whether a test fails.")
     out.append("")
-    out.append("| Of those \(lines.withMutants) lines | Lines | Changes tried |")
+    out.append("| Of those \(lines.withMutants) of \(lines.changed) lines | Lines | Changes tried |")
     out.append("|---|---|---|")
     out.append("| a test failed for every change | \(lines.proven) of \(lines.withMutants) | \(mutants.killed) of \(mutants.total) |")
     out.append(
