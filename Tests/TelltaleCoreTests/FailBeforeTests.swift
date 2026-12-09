@@ -150,10 +150,11 @@ import Testing
     let fails = FailBeforeRun.compare(with: said, without: Self.report([Self.lower: .failed]), withoutStatus: 1, touched: [])
     #expect(fails.result == .notDeterminable)
     #expect(fails.failed.isEmpty)
-    // A touched file's test that did not run is still caught.
-    let touched = FailBeforeRun.compare(
-      with: said, without: Self.report(), withoutStatus: 0, touched: [file("LibTests", "func testLower() {}")])
+    // A touched file's test that did not run is still caught. The console says the same in both runs
+    // here, so that it is this check that answers.
+    let touched = FailBeforeRun.compare(with: said, without: said, withoutStatus: 0, touched: [file("LibTests", "func testLower() {}")])
     #expect(touched.result == .notDeterminable)
+    #expect(touched.reason?.contains("its test testLower did not pass") == true)
     // Another witness still counts, and the test taken out is not counted as missing.
     let other = FailBeforeRun.compare(
       with: said, without: Self.report([Self.lower: .failed, Self.pick: .failed]), withoutStatus: 1, touched: [])
@@ -231,10 +232,11 @@ import Testing
     // One of the two did not pass with the change. One failure without it can be that one's: no witness.
     let mixed = FailBeforeRun.compare(with: report([.passed, .skipped]), without: report([.failed, .skipped]), withoutStatus: 1, touched: [])
     #expect(mixed.failed.isEmpty)
-    // Two failures cannot both be its: the one that passed fails.
+    // Nor do two failures make one. If the tests are the same in both runs the one that passed fails, and
+    // two runs of as many entries are not known to be of the same tests.
     let both = FailBeforeRun.compare(with: report([.passed, .skipped]), without: report([.failed, .failed]), withoutStatus: 1, touched: [])
-    #expect(both.result == .testsNotice)
-    #expect(both.failed == [twice])
+    #expect(both.result == .notDeterminable)
+    #expect(both.failed.isEmpty)
     // Such a name gone from the reports: the one that passed is counted as in no report.
     #expect(FailBeforeRun.compare(with: report([.passed, .skipped]), without: Self.report(), withoutStatus: 0, touched: []).notReported == 1)
     #expect(FailBeforeRun.compare(with: report([.passed, .skipped]), without: report([.passed]), withoutStatus: 0, touched: []).notReported == 1)
@@ -273,8 +275,9 @@ import Testing
     #expect(FailBeforeRun.TouchedTests(module: "M", file: "f", text: "@Suite struct S {}").usesSwiftTesting)
     // `func` and the name on two lines are one declaration, with a comment line between or not.
     let split = FailBeforeRun.TouchedTests(
-      module: "M", file: "f", text: "final class Split: XCTestCase {\n  func\n    testChanged() {}\n  func\n  // why\n  testOther() {}\n}")
-    #expect(split.functions.map { "\($0.type ?? "-").\($0.name)" } == ["Split.testChanged", "Split.testOther"])
+      module: "M", file: "f",
+      text: "final class Split: XCTestCase {\n  func\n    testChanged() {}\n  func\n  // why\n  testOther() {}\n  func `testQuoted`() {}\n}")
+    #expect(split.functions.map { "\($0.type ?? "-").\($0.name)" } == ["Split.testChanged", "Split.testOther", "Split.testQuoted"])
     #expect(FailBeforeRun.TouchedTests(module: "M", file: "f", text: nil).functions.isEmpty)
   }
 
@@ -289,9 +292,13 @@ import Testing
     #expect(MutantsOptions.refusedArgument(in: ["-qq"]) == "-qq")
     #expect(MutantsOptions.refusedArgument(in: ["-vq"]) == "-vq")
     // `l` lists the tests and runs none, alone or in a run of short flags.
-    for flags in ["-l", "-vl", "-ql", "-lv"] { #expect(MutantsOptions.refusedArgument(in: [flags]) == flags) }
-    #expect(MutantsOptions.refusedArgument(in: ["--disable-xctest"]) == "--disable-xctest")
+    for flags in ["-l", "-vl", "-ql", "-lv", "-vls", "--show-codecov-path"] { #expect(MutantsOptions.refusedArgument(in: [flags]) == flags) }
+    // A flag for the linker or the compiler is not one of `swift test`'s, whatever it reads like.
+    #expect(MutantsOptions.refusedArgument(in: ["-Xlinker", "-l", "-Xlinker", "c", "-Xswiftc", "-q"]) == nil)
     #expect(MutantsOptions.refusedArgument(in: ["-Xlinker", "-lz", "--filter=@Suite|Other", "--disable-swift-testing"]) == nil)
+    #expect(MutantsOptions.refusedArgument(in: ["-Xswiftc", "@flags.args"]) == "@flags.args")
+    // Refused by fail-before alone, which runs the tests in a way `swift test` has for XCTest only.
+    #expect(MutantsOptions.refusedArgument(in: ["--disable-xctest"]) == nil)
     #expect(MutantsOptions.refusedArgument(in: ["-v", "-Xswiftc", "-require-explicit-sendable", "-c", "release"]) == nil)
   }
 }

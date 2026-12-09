@@ -37,7 +37,8 @@ public struct FailBeforeReport: Codable, Sendable, Equatable {
     /// run without the change. These show nothing either way. Where a name
     /// has entries that passed and entries that did not, and fewer entries
     /// without the change, which of them are gone is not known, and as
-    /// many as could be of those that passed are counted.
+    /// many as could be of those that passed are counted: the number is
+    /// then the most it can be.
     public var notReportedWithoutIt = 0
   }
 
@@ -154,6 +155,12 @@ public struct FailBeforeRun {
   }
 
   public func run() throws -> FailBeforeReport {
+    // The tests are run in a way `swift test` has for XCTest only.
+    if options.testArguments.contains("--disable-xctest") {
+      throw UsageError(
+        "--disable-xctest is not supported as a test argument: fail-before runs the tests with --parallel, which swift test "
+          + "does not take without XCTest.")
+    }
     let setup = try RunSetup(
       project: options.project, base: options.base, work: options.work, testArguments: options.testArguments,
       jobs: options.jobs, reserved: [".build"])
@@ -282,9 +289,10 @@ public struct FailBeforeRun {
         return finish(.notDeterminable, "without the change, the test command ended with status 0 and wrote no report of the tests")
       }
       let messages = withoutMessages.withoutColour.lines
-      // The line as SwiftPM writes it, whole. A build plugin can write it too, and then this says the
-      // build completed when it did not: the result is still that nothing can be said.
-      guard !messages.contains(where: { $0.wholeMatch(of: #/Build complete!( \(.*\))?/#) != nil }) else {
+      // The line as SwiftPM writes it, whole, on either stream. A build plugin can write it too, and then
+      // this says the build completed when it did not: the result is still that nothing can be said.
+      guard !(messages + withoutText.withoutColour.lines).contains(where: { $0.wholeMatch(of: #/Build complete!( \(.*\))?/#) != nil })
+      else {
         return finish(
           .notDeterminable,
           "without the change, the build completed and no report of the tests was written, as when the process the "
@@ -326,8 +334,9 @@ public struct FailBeforeRun {
     let file: String
     /// The XCTest test methods the file defines, each with the type it is written in, by a test on the
     /// file's text: `func test…(` outside the lines that are comments, under the nearest `class` or
-    /// `extension` before it. `func` and the name may be on two lines. The type is nil if none is before it.
-    /// A comment between `func` and the name hides a test from this, and a test in a block comment is found.
+    /// `extension` before it. `func` and the name may be on two lines, and the name may be in backticks.
+    /// The type is nil if none is before it. A comment between `func` and the name hides a test from
+    /// this, and a test in a block comment is found.
     let functions: [(type: String?, name: String)]
     /// Whether the file holds a Swift Testing test.
     let usesSwiftTesting: Bool
@@ -342,7 +351,7 @@ public struct FailBeforeRun {
       let code = (text ?? "").lines.filter { !$0.drop(while: { $0 == " " || $0 == "\t" }).hasPrefix("//") }
       for line in code where line.contains("@Test") || line.contains("@Suite") { usesSwiftTesting = true }
       // Over the whole text, since white space in a declaration can be a line end.
-      for match in code.joined(separator: "\n").matches(of: #/\b(?:class|extension)\s+(?:\w+\.)*(\w+)|\bfunc\s+(test\w*)\s*[(<]/#) {
+      for match in code.joined(separator: "\n").matches(of: #/\b(?:class|extension)\s+(?:\w+\.)*(\w+)|\bfunc\s+`?(test\w*)`?\s*[(<]/#) {
         if let name = match.1 { type = String(name) }
         if let name = match.2 { functions.append((type, String(name))) }
       }
@@ -360,14 +369,16 @@ public struct FailBeforeRun {
   ///
   /// A name can stand for more than one entry: two Swift Testing functions
   /// that differ in their parameters' types have one name. So a name is a
-  /// witness only if it has as many entries without the change as with it,
-  /// and more of them failed without it than did not pass with it. Then
-  /// some test of that name passed with the change and fails without it,
-  /// whichever it is.
+  /// witness only if every entry of it passed with the change, it has as
+  /// many entries without the change, and at least one of those failed.
+  /// Then some test of that name passed with the change and fails without
+  /// it, whichever it is. That rests on the tests being the same in both
+  /// runs, as the tests of a test target are, which are kept.
   ///
   /// What the console says of XCTest's tests comes in twice, and both times
-  /// it can only take away. A test it says was skipped is not among those
-  /// that passed with the change. And "no test notices" is given only if,
+  /// it can only take away. An XCTest test is among those that passed with
+  /// the change only if XCTest said that it passed and did not say that it
+  /// was skipped. And "no test notices" is given only if,
   /// of every XCTest test both files have as passed, the console of the two
   /// runs says the same: that it passed, that it was skipped, both or
   /// neither. A test that skips itself, or whose process ends with status 0
@@ -388,8 +399,7 @@ public struct FailBeforeRun {
     for testCase in without.cases { outcomesWithout[testCase.name, default: []].append(testCase.outcome) }
     let failed = passedWith.filter { name, passed in
       let outcomes = outcomesWithout[name] ?? []
-      let entries = entriesWith[name] ?? 0
-      return outcomes.count == entries && outcomes.filter { $0 == .failed }.count > entries - passed
+      return passed == entriesWith[name] && outcomes.count == passed && outcomes.contains(.failed)
     }.keys.sorted()
     let notReported = passedWith.reduce(0) { sum, name in
       sum + min(name.value, max(0, (entriesWith[name.key] ?? 0) - (outcomesWithout[name.key]?.count ?? 0)))

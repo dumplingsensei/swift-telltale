@@ -144,6 +144,10 @@ import Testing
     odd = try Self.failBefore("tests-only")
     odd.tests = .init(withTheChange: 1, passedWithTheChange: 1, failWithoutIt: ["a", "b"], notReportedWithoutIt: 1)
     #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: nil, failBefore: odd) }
+    // A count too large to add to is refused as any other is.
+    odd = try Self.failBefore("885")
+    odd.tests.notReportedWithoutIt = .max
+    #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: nil, failBefore: odd) }
     // A build that failed, with tests still counted as reported.
     odd = try Self.failBefore("885")
     (odd.result, odd.buildErrors) = (.doesNotBuildWithoutIt, ["Lib.swift:1: wrong"])

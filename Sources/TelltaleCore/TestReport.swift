@@ -15,10 +15,11 @@ import Foundation
 /// has one that passed. XCTest's own lines that a test passed and that it
 /// was skipped are on the console. The tests they name are kept beside the
 /// files' outcomes, in `saidPassed` and `saidSkipped`, and never mixed into
-/// them. A test said to be skipped is taken out of the tests that passed.
-/// Two runs are compared by their files, and what the console adds can
-/// only take away: a test out of those that count, or the finding that two
-/// runs are the same (see `FailBeforeRun.compare`).
+/// them. An XCTest test is among those that passed only if XCTest said
+/// that it passed and did not say that it was skipped. Two runs are
+/// compared by their files, and what the console adds can only take away:
+/// a test out of those that count, or the finding that two runs are the
+/// same (see `FailBeforeRun.compare`).
 ///
 /// An entry is one test function. A Swift Testing test with arguments is
 /// one entry however many arguments it ran with, and two functions of one
@@ -46,6 +47,8 @@ public struct TestReport: Equatable, Sendable {
   /// XCTest tests that their file has as passed and of which the console
   /// holds XCTest's line that they passed.
   public var saidPassed: Set<String> = []
+  /// Whether a console was read with the files. If none was, what it says is not asked for.
+  public var consoleRead = false
   /// The libraries whose file was there and was read.
   public var read: Set<Library> = []
   /// The libraries whose file was there and could not be read, with why.
@@ -58,8 +61,15 @@ public struct TestReport: Equatable, Sendable {
 
   public var anyFailure: Bool { cases.contains { $0.outcome == .failed } }
 
-  /// The entries that passed: by their file, and not said by the console to have been skipped.
-  public var passed: [Case] { cases.filter { $0.outcome == .passed && !saidSkipped.contains($0.name) } }
+  /// The entries that passed: by their file, and for an XCTest test, if a console was read, said by
+  /// XCTest to have passed and not said to have been skipped. An XCTest test's name starts with `-[`,
+  /// and a Swift Testing test's with a module's name.
+  public var passed: [Case] {
+    cases.filter { test in
+      test.outcome == .passed && !saidSkipped.contains(test.name)
+        && (!consoleRead || !test.name.hasPrefix("-[") || saidPassed.contains(test.name))
+    }
+  }
 
   /// Where each library's file is, given the path handed to `--xunit-output`.
   public static func file(of library: Library, at path: URL) -> URL {
@@ -96,7 +106,10 @@ public struct TestReport: Equatable, Sendable {
       // A link is not followed: the file is one the test command made at this path.
       let file = file(of: library, at: path)
       var status = stat()
-      guard lstat(file.path, &status) == 0 else { continue }
+      guard lstat(file.path, &status) == 0 else {
+        if errno != ENOENT { report.unusable[library] = "it cannot be looked at" }
+        continue
+      }
       guard status.st_mode & S_IFMT == S_IFREG, let data = FileManager.default.contents(atPath: file.path) else {
         report.unusable[library] = "it is not a file that can be read"
         continue
@@ -117,14 +130,19 @@ public struct TestReport: Equatable, Sendable {
       }
     }
     report.cases.sort()
+    report.consoleRead = console != nil
     return report
   }
 
   /// The XCTest tests of which the console holds XCTest's line that they `passed` or were `skipped`.
+  ///
+  /// The line is looked for anywhere in a line of the console, as it is: a test can have written
+  /// something before it with no line end. A name has no quotation mark and no bracket in it, so what a
+  /// test wrote before the line is not taken into the name.
   public static func xctests(saidToBe outcome: String, inConsole console: String) -> Set<String> {
     var names: Set<String> = []
-    for line in console.withoutColour.lines {
-      for match in line.matches(of: #/Test Case '(-\[.+?\])' (passed|skipped) \(/#) where match.2 == outcome {
+    for line in console.lines {
+      for match in line.matches(of: #/Test Case '(-\[[^'\[\]]+\])' (passed|skipped) \(/#) where match.2 == outcome {
         names.insert(String(match.1))
       }
     }
@@ -144,10 +162,10 @@ public struct TestReport: Equatable, Sendable {
   /// totals have to fit its entries. The text is UTF-8. Anything else is
   /// not read, since what it would mean is not known.
   ///
-  /// One thing is put right first. Swift Testing writes a control character
-  /// of a failure's message into the file as it is, which XML does not
-  /// allow. Such a byte cannot be part of the file's structure, and each is
-  /// read as a space.
+  /// A control character in the file is one such thing. Swift Testing
+  /// writes one that is in a failure's message as it is, which XML does not
+  /// allow. It is not put right here: where in the file such a byte stands
+  /// is not known without reading the file as XML, and it cannot be.
   public static func cases(inXUnit data: Data, of library: Library) throws -> [Case] {
     // Both writers write UTF-8. In another encoding the search below would not find what it looks for.
     guard !data.contains(0), let text = String(data: data, encoding: .utf8) else {
@@ -160,8 +178,9 @@ public struct TestReport: Equatable, Sendable {
       throw Unusable(description: "it declares an encoding that is not UTF-8")
     }
     // In UTF-8 a byte under 0x20 is that character and never a part of another.
-    var data = data
-    for index in data.indices where data[index] < 0x20 && ![0x09, 0x0A, 0x0D].contains(data[index]) { data[index] = 0x20 }
+    guard !data.contains(where: { $0 < 0x20 && ![0x09, 0x0A, 0x0D].contains($0) }) else {
+      throw Unusable(description: "it holds a control character, as a failure's message can, and XML does not allow one")
+    }
     // A document type can define entities, and a report has no use for one.
     guard data.range(of: Data("<!DOCTYPE".utf8)) == nil, data.range(of: Data("<!ENTITY".utf8)) == nil else {
       throw Unusable(description: "it declares a document type")

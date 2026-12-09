@@ -140,14 +140,18 @@ import Testing
     #expect(why("<testsuites/>") == nil)
   }
 
-  @Test func aControlCharacterInAMessageIsReadAsASpace() throws {
+  @Test func aControlCharacterInAReportIsNotRead() {
+    func refused(_ text: String, _ library: TestReport.Library) -> Bool {
+      (try? TestReport.cases(inXUnit: Data(text.utf8), of: library)) == nil
+    }
     // Swift Testing writes an escape character of a failure's message as it is, which XML does not allow.
-    let text = Self.swiftTesting.replacingOccurrences(of: "answer() == 2 (error)", with: "\u{1B}[31mred\u{1B}[0m \u{07}")
-    #expect(text.utf8.contains(0x1B))
-    #expect(try cases(text, .swiftTesting) == cases(Self.swiftTesting, .swiftTesting))
-    // In a name it is a space too: a name is what the file says, as far as it can be read.
-    let named = Self.xctest.replacingOccurrences(of: "name=\"testSkips\"", with: "name=\"test\u{1B}Skips\"")
-    #expect(try cases(named, .xctest).contains("-[LibTests.ATests test Skips] passed"))
+    #expect(refused(Self.swiftTesting.replacingOccurrences(of: "answer() == 2 (error)", with: "\u{1B}[31mred\u{1B}[0m"), .swiftTesting))
+    // Reading it as a space would change what the file is: an element's name from its attribute, a name,
+    // and what the file says of its encoding.
+    #expect(refused(Self.xctest.replacingOccurrences(of: "<failure message", with: "<failure\u{1B}message"), .xctest))
+    #expect(refused(Self.xctest.replacingOccurrences(of: "name=\"testSkips\"", with: "name=\"test\u{1B}Skips\""), .xctest))
+    #expect(refused("<?xml version=\"1.0\" encoding\u{1B}=\"ISO-8859-1\"?><testsuites/>", .xctest))
+    #expect(!refused("<?xml version=\"1.0\"?>\r\n<testsuites>\t</testsuites>\n", .xctest))
   }
 
   @Test func aNameWithMarksIsReadAsItIs() throws {
@@ -170,6 +174,11 @@ import Testing
       Test Case 'not a name' skipped (0.000 seconds).
       """
     #expect(TestReport.xctests(saidToBe: "skipped", inConsole: console) == ["-[LibTests.ATests testSkips]", "-[LibTests.BTests testPasses]"])
+    // What a test wrote before the line, with no line end, does not hide it and is not taken into the name.
+    let behind = "Test Case '-[prefix Test Case '-[LibTests.ATests testSkips]' skipped (0.001 seconds).\n"
+      + "\u{1B}[Test Case '-[LibTests.ATests testPasses]' passed (0.001 seconds)."
+    #expect(TestReport.xctests(saidToBe: "skipped", inConsole: behind) == ["-[LibTests.ATests testSkips]"])
+    #expect(TestReport.xctests(saidToBe: "passed", inConsole: behind) == ["-[LibTests.ATests testPasses]"])
   }
 
   private func folder() throws -> URL {
@@ -247,12 +256,14 @@ import Testing
     // passed. Not a failed test, not a test that is in no file, not a Swift Testing test.
     #expect(read.saidSkipped == ["-[LibTests.ATests testSkips]"])
     #expect(read.saidPassed.isEmpty)
+    // An XCTest test passed if XCTest said so. With a console read and no such line, none did, and the
+    // two Swift Testing tests that passed are left.
     let passes = TestReport.read(at: path, console: "x Test Case '-[LibTests.ATests testPasses]' passed (0.001 seconds).")
     #expect(passes.saidPassed == ["-[LibTests.ATests testPasses]"])
-    #expect(passes.passed.count == 5)
+    #expect(passes.passed.map(\.name).sorted() == ["-[LibTests.ATests testPasses]", "NewTests.Second/same()", "NewTests/free()"])
     #expect(read.passed.map(\.name).contains("-[LibTests.ATests testSkips]") == false)
     #expect(plain.passed.count == 5)
-    #expect(read.passed.count == 4)
+    #expect(read.passed.map(\.name).sorted() == ["NewTests.Second/same()", "NewTests/free()"])
   }
 
   @Test func aPathThatCannotBeClearedIsSaidSo() throws {

@@ -128,8 +128,8 @@ def check_ends_differently():
     # What makes each case what it is.
     if not said("skips-without", "without", WHEN_READY, "skipped") or said("skips-without", "with", WHEN_READY, "skipped"):
         wrong.append("skips-without: the test is not said to be skipped without the change only")
-    if not said("skips-without-printed", "with", WHEN_READY, "skipped"):
-        wrong.append("skips-without-printed: the line is not printed in the run with the change")
+    if not said("skips-without-printed", "with", WHEN_READY, "skipped") or not said("skips-without-printed", "without", WHEN_READY, "skipped"):
+        wrong.append("skips-without-printed: the line is not on the console of both runs")
     if said("exits-early", "without", "testLeaves", "skipped") or "testLeaves]' started" not in (WORK / "exits-early-work" / "without.log").read_text():
         wrong.append("exits-early: without the change the test did not start, or was skipped")
     return ("pass" if not wrong else "fail"), (evidence + ["in the three, both report files have the test as passed, and XCTest says that it passed with the change only"] if not wrong else wrong)
@@ -285,7 +285,7 @@ def check_unit():
         return "fail", [f"unit tests: {unit}"]
     sources = "".join(path.read_text() for path in sorted((ROOT / "Tests" / "TelltaleCoreTests").glob("*.swift")))
     named = ["twoEntriesOfOneNameAreCountedAsTwo", "whatTheConsoleSaysOfATestHasToBeTheSameInBothRuns", "aPathThatCannotBeClearedIsSaidSo",
-             "totalsThatDoNotFitTheEntriesAreNotRead", "aControlCharacterInAMessageIsReadAsASpace", "readsTheTestsATouchedFileDefines"]
+             "totalsThatDoNotFitTheEntriesAreNotRead", "aControlCharacterInAReportIsNotRead", "readsTheTestsATouchedFileDefines"]
     missing = [name for name in named if f"@Test func {name}(" not in sources]
     if missing:
         return "fail", [f"no unit test named {name}" for name in missing]
@@ -297,7 +297,7 @@ def check():
     zip_tests = "-[ContainersTests.Container_SpanwiseZip_Tests {}]"
     prs = [step6.check_pr("888", "testsNotice", [zip_tests.format("test_earlyExitWithinSpan"), zip_tests.format("test_spanLayouts")], 58),
            step6.check_pr("885", "testsNotice", [counted.format("test_isEqual"), counted.format("test_isStrictSubset")], 129),
-           step6.check_pr("825", "noTestNotices", [], 36), step6.check_pr("827", "doesNotBuildWithoutIt")]
+           step6.check_pr("825", "noTestNotices", [], 36), step6.check_pr("827", "doesNotBuildWithoutIt", passed=180)]
     worst = next((result for result in ("fail", "unknown") if any(pr[0] == result for pr in prs)), "pass")
     checks = {
         "Y1. The four pull requests give what they gave": (worst, [pr[1] for pr in prs]),

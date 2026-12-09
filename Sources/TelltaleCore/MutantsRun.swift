@@ -39,21 +39,25 @@ public struct MutantsOptions: Sendable {
   /// the tests are run and where their report goes, which the checks set.
   static let refused = [
     "--scratch-path", "--build-path", "--package-path", "--chdir", "-C", "--skip-build", "--parallel",
-    "--no-parallel", "--num-workers", "--xunit-output", "--quiet", "-q", "--list-tests", "-l", "--disable-xctest",
+    "--no-parallel", "--num-workers", "--xunit-output", "--quiet", "-q", "--list-tests", "-l", "--show-codecov-path",
+    "--show-coverage-path",
   ]
   static let verbosity = ["-v", "--verbose", "--very-verbose", "--vv"]
 
   /// The first argument that is refused, if any. `--name=value` is read as `--name`.
   ///
   /// `@file` is refused too: `swift test` reads more arguments from that file, after this has looked,
-  /// and the file can be one the change touched. So is a run of the short flags `q`, `v` and `l` with
-  /// `q` or `l` in it. `--disable-xctest` is refused because fail-before runs the tests in a way `swift
-  /// test` has for XCTest only.
+  /// and the file can be one the change touched. So is a run of the short flags `q`, `v`, `l` and `s`
+  /// with `q` or `l` in it. What follows `-Xswiftc`, `-Xlinker` and their like is a flag for another
+  /// tool, and only the first of these is asked of it.
   public static func refusedArgument(in arguments: [String]) -> String? {
-    arguments.first { argument in
-      argument.hasPrefix("@") || argument.wholeMatch(of: #/-[qvl]*[ql][qvl]*/#) != nil
-        || refused.contains { argument == $0 || ($0.hasPrefix("--") && argument.hasPrefix($0 + "=")) }
+    for (index, argument) in arguments.enumerated() {
+      if argument.hasPrefix("@") { return argument }
+      if index > 0, arguments[index - 1].wholeMatch(of: #/-X[\w-]+/#) != nil { continue }
+      if argument.wholeMatch(of: #/-[qvls]*[ql][qvls]*/#) != nil { return argument }
+      if refused.contains(where: { argument == $0 || ($0.hasPrefix("--") && argument.hasPrefix($0 + "=")) }) { return argument }
     }
+    return nil
   }
 }
 

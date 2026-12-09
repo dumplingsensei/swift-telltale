@@ -113,7 +113,8 @@ public struct Receipt: Codable, Sendable, Equatable {
       // than the tests that passed, whatever the result. A witness has a name and is named once.
       guard fits, tests.withTheChange >= 0, tests.notReportedWithoutIt >= 0, tests.passedWithTheChange >= 0,
         tests.passedWithTheChange <= tests.withTheChange,
-        tests.failWithoutIt.count + tests.notReportedWithoutIt <= tests.passedWithTheChange,
+        tests.notReportedWithoutIt <= tests.passedWithTheChange,
+        tests.failWithoutIt.count <= tests.passedWithTheChange - tests.notReportedWithoutIt,
         !tests.failWithoutIt.contains(""), Set(tests.failWithoutIt).count == tests.failWithoutIt.count
       else {
         throw Mismatch(description: "the fail-before output's result and its counts of tests do not fit each other")
