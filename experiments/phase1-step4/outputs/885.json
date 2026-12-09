@@ -1,0 +1,400 @@
+{
+  "attempts" : [
+    {
+      "ended" : "ran",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "sameInInstrumentedBuild" : true,
+    "skipped" : 0,
+    "tests" : 129
+  },
+  "commit" : "02363b16ba0682d8bb063a811a7e114f382cc67b",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 13,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 34,
+      "changedInTestFiles" : 15,
+      "withMutants" : 10,
+      "withoutMutants" : 11
+    },
+    "mutants" : {
+      "killed" : 15,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 12,
+      "testedButNotReported" : 0,
+      "total" : 27
+    }
+  },
+  "coverage" : {
+    "filesNotUsed" : [
+
+    ],
+    "read" : true
+  },
+  "files" : [
+    {
+      "changedLines" : 12,
+      "lines" : [
+        {
+          "line" : 925,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "self.count == c",
+              "blockEntered" : true,
+              "column" : 33,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "false",
+              "before" : "self.count == c",
+              "blockEntered" : true,
+              "column" : 48,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "true",
+              "before" : "false",
+              "blockEntered" : true,
+              "column" : 63,
+              "mutationOperator" : "FlipBooleanLiteral",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "guard let c = other._count, self.count == c else { return false }"
+        },
+        {
+          "line" : 1004,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "self.count <= c",
+              "blockEntered" : true,
+              "column" : 13,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "<",
+              "before" : "<=",
+              "blockEntered" : true,
+              "column" : 24,
+              "mutationOperator" : "RelationalBoundary",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "==",
+              "before" : "<=",
+              "blockEntered" : true,
+              "column" : 24,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "true",
+              "before" : "false",
+              "blockEntered" : true,
+              "column" : 43,
+              "mutationOperator" : "FlipBooleanLiteral",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "guard self.count <= c else { return false }"
+        },
+        {
+          "line" : 1006,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "_bits.isSubset(of: other)",
+              "blockEntered" : true,
+              "column" : 12,
+              "mutationOperator" : "ReplaceBooleanValue",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "false",
+              "before" : "_bits.isSubset(of: other)",
+              "blockEntered" : true,
+              "column" : 37,
+              "mutationOperator" : "ReplaceBooleanValue",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "return _bits.isSubset(of: other)"
+        },
+        {
+          "line" : 1087,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "self.count >= c",
+              "blockEntered" : true,
+              "column" : 33,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : ">",
+              "before" : ">=",
+              "blockEntered" : true,
+              "column" : 44,
+              "mutationOperator" : "RelationalBoundary",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "==",
+              "before" : ">=",
+              "blockEntered" : true,
+              "column" : 44,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "true",
+              "before" : "false",
+              "blockEntered" : true,
+              "column" : 63,
+              "mutationOperator" : "FlipBooleanLiteral",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "guard let c = other._count, self.count >= c else { return false }"
+        },
+        {
+          "line" : 1088,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "_bits.isSuperset(of: other)",
+              "blockEntered" : true,
+              "column" : 12,
+              "mutationOperator" : "ReplaceBooleanValue",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "false",
+              "before" : "_bits.isSuperset(of: other)",
+              "blockEntered" : true,
+              "column" : 39,
+              "mutationOperator" : "ReplaceBooleanValue",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "return _bits.isSuperset(of: other)"
+        },
+        {
+          "line" : 1179,
+          "mutants" : [
+            {
+              "after" : "<=",
+              "before" : "<",
+              "blockEntered" : true,
+              "column" : 24,
+              "mutationOperator" : "RelationalBoundary",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "!=",
+              "before" : "<",
+              "blockEntered" : true,
+              "column" : 24,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "false",
+              "before" : "self.count < c",
+              "blockEntered" : true,
+              "column" : 27,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "true",
+              "before" : "false",
+              "blockEntered" : true,
+              "column" : 42,
+              "mutationOperator" : "FlipBooleanLiteral",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "guard self.count < c else { return false }"
+        },
+        {
+          "line" : 1270,
+          "mutants" : [
+            {
+              "after" : ">=",
+              "before" : ">",
+              "blockEntered" : true,
+              "column" : 44,
+              "mutationOperator" : "RelationalBoundary",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "!=",
+              "before" : ">",
+              "blockEntered" : true,
+              "column" : 44,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "false",
+              "before" : "self.count > c",
+              "blockEntered" : true,
+              "column" : 47,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "true",
+              "before" : "false",
+              "blockEntered" : true,
+              "column" : 62,
+              "mutationOperator" : "FlipBooleanLiteral",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "guard let c = other._count, self.count > c else { return false }"
+        },
+        {
+          "line" : 1271,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "_bits.isStrictSuperset(of: other)",
+              "blockEntered" : true,
+              "column" : 12,
+              "mutationOperator" : "ReplaceBooleanValue",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "false",
+              "before" : "_bits.isStrictSuperset(of: other)",
+              "blockEntered" : true,
+              "column" : 45,
+              "mutationOperator" : "ReplaceBooleanValue",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "return _bits.isStrictSuperset(of: other)"
+        }
+      ],
+      "linesWithoutMutants" : [
+        [
+          1003,
+          1003
+        ],
+        [
+          1005,
+          1005
+        ],
+        [
+          1178,
+          1178
+        ],
+        [
+          1180,
+          1180
+        ]
+      ],
+      "path" : "Sources/BitCollections/BitSet/BitSet.Counted.swift"
+    },
+    {
+      "changedLines" : 22,
+      "lines" : [
+        {
+          "line" : 19,
+          "mutants" : [
+            {
+              "after" : "!(overflow)",
+              "before" : "overflow",
+              "blockEntered" : true,
+              "column" : 8,
+              "mutationOperator" : "NegateConditional",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "if overflow { return nil }"
+        },
+        {
+          "line" : 20,
+          "mutants" : [
+            {
+              "after" : "nil",
+              "before" : "r",
+              "blockEntered" : true,
+              "column" : 12,
+              "mutationOperator" : "ReplaceReturnValue",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "return r"
+        }
+      ],
+      "linesWithoutMutants" : [
+        [
+          14,
+          18
+        ],
+        [
+          21,
+          22
+        ]
+      ],
+      "path" : "Sources/InternalCollectionsUtilities/Range+Extras.swift"
+    }
+  ],
+  "mergeBase" : "aaba16c8c1798eaf491e0573bb8eac394bbfc19c",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections",
+    "--filter",
+    "^(BitCollectionsTests)\\."
+  ],
+  "tool" : {
+    "executableSHA256" : "6fa643f53b31eeace9384a9ffbed99f268b128ea6248f463c5d77e392faf9eaa",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407",
+    "version" : "0.1.0"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "attempts" : [
+    {
+      "ended" : "ran",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "sameInInstrumentedBuild" : true,
+    "skipped" : 0,
+    "tests" : 2
+  },
+  "commit" : "598b4fbf54a182cb9d84a420bfeec79e4f902d21",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 0,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 8,
+      "changedInTestFiles" : 5,
+      "withMutants" : 2,
+      "withoutMutants" : 6
+    },
+    "mutants" : {
+      "killed" : 1,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 1,
+      "testedButNotReported" : 0,
+      "total" : 2
+    }
+  },
+  "coverage" : {
+    "filesNotUsed" : [
+
+    ],
+    "read" : true
+  },
+  "files" : [
+    {
+      "changedLines" : 8,
+      "lines" : [
+        {
+          "line" : 1,
+          "mutants" : [
+            {
+              "after" : "0",
+              "before" : "n",
+              "blockEntered" : true,
+              "column" : 37,
+              "mutationOperator" : "ReplaceReturnValue",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "public func keep(_ n: Int) -> Int { n }"
+        },
+        {
+          "line" : 4,
+          "mutants" : [
+            {
+              "after" : "-",
+              "before" : "+",
+              "blockEntered" : true,
+              "column" : 16,
+              "mutationOperator" : "ChangeArithmeticOperator",
+              "verdict" : "survived"
+            }
+          ],
+          "text" : "x = keep(n + 10)"
+        }
+      ],
+      "linesWithoutMutants" : [
+        [
+          2,
+          3
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "path" : "Sources/Lib/Lib.swift"
+    }
+  ],
+  "mergeBase" : "da87bf48aca022502f58c5970785120d8a11c8bc",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+
+  ],
+  "tool" : {
+    "executableSHA256" : "6fa643f53b31eeace9384a9ffbed99f268b128ea6248f463c5d77e392faf9eaa",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407",
+    "version" : "0.1.0"
+  }
+}

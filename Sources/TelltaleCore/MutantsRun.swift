@@ -153,8 +153,12 @@ public struct MutantsRun {
     _ = try git.clone(to: baselineClone, at: head)
     progress("Building and testing the unchanged project")
     let baselineLog = work.appendingPathComponent("baseline.log")
+    // The same run gives line coverage, which is what can tell a survivor a test ran from one no test got to.
+    // If the user's arguments say either way, they stand.
+    let saysEitherWay = options.testArguments.contains { $0 == "--enable-code-coverage" || $0 == "--disable-code-coverage" }
+    let withCoverage = saysEitherWay ? [] : ["--enable-code-coverage"]
     let baselineRun = try Shell.run(
-      options.swift, ["test"] + testArguments, in: baselineClone, output: baselineLog,
+      options.swift, ["test"] + testArguments + withCoverage, in: baselineClone, output: baselineLog,
       timeout: options.baselineTimeout)
     let ownBaseline = TestLog.parse((try? String(contentsOf: baselineLog, encoding: .utf8)) ?? "")
     let layout = try PackageLayout(
@@ -169,11 +173,13 @@ public struct MutantsRun {
     }
     let changedSource = changed.filter { kinds[$0.key] == .source }.mapValues { Set($0) }
 
+    var ranInBaseline: [MutantKey: Bool] = [:]
+    var blockEntered: [MutantKey: Bool] = [:]
     func finish(_ judgements: [MutantKey: Judgement]) -> MutantsReport {
       Compose.fill(
         &report, changed: changed, kind: { kinds[$0] ?? .other },
         source: { try? String(contentsOf: baselineClone.appendingPathComponent($0), encoding: .utf8) },
-        judgements: judgements)
+        judgements: judgements, ranInBaseline: ranInBaseline, blockEntered: blockEntered)
       report.scrub(with: scrubber)
       return report
     }
@@ -271,8 +277,7 @@ public struct MutantsRun {
         report.baseline?.sameInInstrumentedBuild = true
         report.counts.mutants.testedButNotReported = ran.onOtherLines
         report.status = .judged
-        return finish(
-          Compose.judgements(
+        let judged = Compose.judgements(
             listed: listed ?? ran.tested, tested: ran.tested, results: ran.results.mutants,
             log: { result in
               // The log a result names has to be that mutant's own, by what its first lines say.
@@ -282,7 +287,39 @@ public struct MutantsRun {
               else { return nil }
               return TestLog.parse(text)
             }, baseline: ran.baseline, blamed: blamed, sharedSwitch: ran.sharedSwitch, switchIDs: ran.switchIDs,
-            timeoutSeconds: ran.results.timeoutSeconds))
+            timeoutSeconds: ran.results.timeoutSeconds)
+
+        // What the tool recorded of each mutant that has one result: whether the block it is in was entered.
+        var resultCounts: [MutantKey: Int] = [:]
+        for result in ran.results.mutants { resultCounts[result.key, default: 0] += 1 }
+        for result in ran.results.mutants where resultCounts[result.key] == 1 {
+          blockEntered[result.key] = result.activated
+        }
+
+        // Line coverage of the unchanged project's run, checked against what the mutants themselves show.
+        var note = MutantsReport.CoverageNote(read: false)
+        do {
+          let coverage = try Coverage(
+            exportJSON: try exportCoverage(of: baselineClone, to: work.appendingPathComponent("coverage.json")))
+          // By file: the name coverage has for it, and its lines as the run that was measured had them.
+          var known: [String: (name: String, lines: [String])?] = [:]
+          let checked = CoverageCheck.ranInBaseline(judgements: judged) { key in
+            if known[key.path] == nil {
+              let text = try? String(contentsOf: baselineClone.appendingPathComponent(key.path), encoding: .utf8)
+              let name = coverage.name(of: key.path, builtIn: baselineClone)
+              known[key.path] = .some(name.flatMap { name in text.map { (name, $0.lines) } })
+            }
+            guard let file = known[key.path]! else { return nil }
+            return coverage.lineRan(key.line, inFile: file.name, lines: file.lines)
+          }
+          note.read = true
+          note.filesNotUsed = checked.notUsed.sorted { $0.key < $1.key }.map { .init(path: $0.key, why: $0.value) }
+          ranInBaseline = checked.ran
+        } catch {
+          note.whyNot = scrubber.message("\(error)")
+        }
+        report.coverage = note
+        return finish(CoverageCheck.applying(ranInBaseline, to: judged))
       }
     }
     return refuse(
@@ -414,6 +451,45 @@ public struct MutantsRun {
           switchIDs: Dictionary(uniqueKeysWithValues: plan.mutants.map { ($0.key, $0.id) }), results: results,
           logs: logs, baseline: TestLog.parse(baselineText)))
     }
+  }
+
+  /// Line coverage of the test run just made in `clone`, over every test bundle of the package.
+  ///
+  /// The file `swift test` writes itself is not used. It is an export over
+  /// one test bundle, so a package with several holds the source files of
+  /// one bundle's targets only. The profile data it is made from holds
+  /// them all, so the export is made again here with every bundle named.
+  func exportCoverage(of clone: URL, to file: URL) throws -> Data {
+    let files = FileManager.default
+    let codecov = URL(
+      fileURLWithPath: try Shell.capture(
+        options.swift, ["test", "--show-codecov-path"] + options.testArguments, in: clone
+      ).trimmingCharacters(in: .whitespacesAndNewlines)
+    ).deletingLastPathComponent()
+    let profile = codecov.appendingPathComponent("default.profdata")
+    guard files.fileExists(atPath: profile.path) else {
+      throw CommandFailure(description: "the test run left no profile data")
+    }
+    // A test bundle is a folder with the binary inside it on macOS, and the binary itself elsewhere.
+    let products = codecov.deletingLastPathComponent()
+    let binaries = try files.contentsOfDirectory(at: products, includingPropertiesForKeys: nil)
+      .filter { $0.pathExtension == "xctest" }.sorted { $0.path < $1.path }
+      .map { bundle -> URL in
+        let inside = bundle.appendingPathComponent("Contents/MacOS")
+          .appendingPathComponent(bundle.deletingPathExtension().lastPathComponent)
+        return files.fileExists(atPath: inside.path) ? inside : bundle
+      }
+    guard let first = binaries.first else { throw CommandFailure(description: "the build left no test bundle") }
+    guard let tool = (try? Shell.capture("/usr/bin/xcrun", ["-f", "llvm-cov"], in: clone))?
+      .trimmingCharacters(in: .whitespacesAndNewlines) ?? Shell.find("llvm-cov")
+    else { throw CommandFailure(description: "no llvm-cov was found") }
+    let exported = try Shell.run(
+      tool, ["export", "-instr-profile=\(profile.path)", first.path] + binaries.dropFirst().flatMap { ["-object", $0.path] },
+      in: clone, output: file, errors: file.appendingPathExtension("err"), timeout: 600)
+    guard exported.succeeded else {
+      throw CommandFailure(description: "llvm-cov export ended with status \(exported.status)")
+    }
+    return try Data(contentsOf: file)
   }
 
   /// SwiftMutator's configuration file. Each argument is written as a JSON

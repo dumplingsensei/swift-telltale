@@ -1,14 +1,15 @@
 # swift-telltale: plan
 
 **Status (2026-12-09):** Phase 0 is done and fail-before passed its decision
-rule. Phase 1 is done in three steps: the rebuild rule, a trial of
-SwiftMutator, and the wrapper. The trial's rule, as written, said not to
+rule. Phase 1 is done in four steps: the rebuild rule, a trial of
+SwiftMutator, the wrapper, and line coverage for the wrapper. The trial's rule, as written, said not to
 wrap the tool; the owner decided that one of its five checks was wrong,
 amended it, and chose to wrap (see "Step 2" under "Phase 1" below). The
 wrapper, `telltale mutants`, is the first code of the tool and passed its
-acceptance checks (see "Step 3"). Next is Phase 2, the receipt. The
-fail-before check exists only as the Phase 0 harness; when it moves into the
-tool is the owner's to place.
+acceptance checks (see "Step 3"). With line coverage it tells a survivor a
+test ran from one no test got to (see "Step 4"). Next, as the owner agreed
+on 2026-12-09: fail-before moves from the Phase 0 harness into the tool,
+and then Phase 2, the receipt.
 Update this line whenever the state changes, so the file stays the place to start from.
 
 This file is the brief for whoever picks the project up, agent or human, with no
@@ -267,8 +268,10 @@ each says what it rests on:
    Step 3 found what SwiftMutator's record is a record of: the block its
    switch wraps was entered, which is often a whole function body. So with
    that tool "its code ran" means "its block was entered". "Not reached"
-   stands as written. "Survived" also holds mutants below a return that
-   every test takes, which no test ran.
+   stands as written. "Survived" also held mutants below a return that
+   every test takes, which no test ran. Step 4 moved those to "not
+   reached", with line coverage of the unchanged project's test run: a
+   survivor whose line did not run at all is not reached.
 3. **Any step that edits source and rebuilds deletes the build folder
    first.** That covers the fail-before revert and a mutant that cannot sit
    behind a switch. It is the conservative choice, not a proof. It holds only
@@ -361,11 +364,42 @@ package at the root with no dependencies.
 - One expectation was too broad as written: the output cannot be free of
   every absolute path while it records the test arguments the user gave.
 
-Open after step 3:
+Step 4, line coverage, is done (2026-12-09). Full report:
+`experiments/phase1-step4/REPORT.md`, with its expectations in
+`ACCEPTANCE.md` there.
 
-- Survivors are of two kinds the output cannot tell apart: a test ran the
-  change and did not mind, or no test got as far as it. Line coverage from
-  the baseline run would split them. This is the first thing to add.
+- The wrapper's run of the unchanged project gathers coverage. A mutant
+  that would be "survived" is "not reached" if no code on its line ran.
+- A line is read stretch by stretch, from the points where the count
+  changes. The count `llvm-cov` shows beside a line is 0 for some lines
+  that ran, and a review showed mutants called "not reached" because of it.
+- Coverage is checked against the mutants before it is used: a killed
+  mutant's line has to have run. Where a file's coverage says otherwise it
+  is not used. The check is narrow, and a file can pass it and be wrong.
+- Coverage is an aid with known holes. A count belongs to where code is
+  written, and two reviews found code that runs while the place it is
+  written in counts 0: a capture list, a nested function's default
+  argument, a nested type's static property. The wrapper gives no answer
+  for the shapes it knows. Each mutant carries `blockEntered`, the tool's
+  record, and `ranInBaseline`, coverage's, so a "not reached" that rests on
+  the weaker of the two can be told from one that rests on the stronger.
+- In a package made for it, 6 mutants below a return that every test takes
+  moved from survived to not reached. On #885 all 12 survivors are on lines
+  of which some code ran.
+- Coverage sees `@_alwaysEmitIntoClient` bodies: the four mutants of #888
+  that tests kill are on lines it has as run. The plan was unsure of that.
+- The coverage file `swift test` writes holds one test bundle's sources
+  only. The wrapper makes the export itself over every bundle.
+
+Open after steps 3 and 4:
+
+- On a line where only part ran, a mutant in the other part is still
+  "survived".
+- Coverage is of another build and another run than the mutants'. Code
+  that behaves differently when coverage is gathered can be called "not
+  reached" when it ran.
+- The test for code that runs at another time than it is written in is a
+  list of shapes on the source text. A parser would do it properly.
 - A line is the unit of leaving out, so mutants that compile are lost with
   one on their line that does not.
 - Flaky tests are not handled.

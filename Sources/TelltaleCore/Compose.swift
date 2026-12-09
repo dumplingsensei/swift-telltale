@@ -108,9 +108,12 @@ public enum Compose {
   ///   - kind: what kind of file each is.
   ///   - source: a file's text at the commit under test.
   ///   - judgements: one for each mutant, all of them on changed lines of source files.
+  ///   - ranInBaseline: for a mutant, whether its line ran in the unchanged project's test run, where known.
+  ///   - blockEntered: for a mutant, what the tool recorded of the block it is in, where it recorded anything.
   public static func fill(
     _ report: inout MutantsReport, changed: [String: [Int]], kind: (String) -> FileKind,
-    source: (String) -> String?, judgements: [MutantKey: Judgement]
+    source: (String) -> String?, judgements: [MutantKey: Judgement], ranInBaseline: [MutantKey: Bool] = [:],
+    blockEntered: [MutantKey: Bool] = [:]
   ) {
     var lines = MutantsReport.Counts.Lines()
     var mutants = MutantsReport.Counts.Mutants()
@@ -140,7 +143,8 @@ public enum Compose {
                   let judgement = judgements[key]!
                   return MutantsReport.Mutant(
                     column: key.column, mutationOperator: key.mutationOperator, before: key.before,
-                    after: key.after, verdict: judgement.verdict, reason: judgement.reason, detail: judgement.detail)
+                    after: key.after, verdict: judgement.verdict, reason: judgement.reason, detail: judgement.detail,
+                    blockEntered: blockEntered[key], ranInBaseline: ranInBaseline[key])
                 }))
           } else if let lineText, isBlankOrComment(lineText) {
             lines.blankOrComment += 1

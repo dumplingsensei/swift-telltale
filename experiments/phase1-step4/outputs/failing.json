@@ -1,0 +1,71 @@
+{
+  "attempts" : [
+
+  ],
+  "commit" : "4c121312f735b2d276c2cb9eec45e3c434caa9b2",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 5,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 33,
+      "changedInTestFiles" : 15,
+      "withMutants" : 0,
+      "withoutMutants" : 28
+    },
+    "mutants" : {
+      "killed" : 0,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 0
+    }
+  },
+  "files" : [
+    {
+      "changedLines" : 33,
+      "lines" : [
+
+      ],
+      "linesWithoutMutants" : [
+        [
+          1,
+          7
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          14,
+          20
+        ],
+        [
+          22,
+          24
+        ],
+        [
+          26,
+          29
+        ],
+        [
+          31,
+          33
+        ]
+      ],
+      "path" : "Sources/Lib/Lib.swift"
+    }
+  ],
+  "mergeBase" : "3b6d7e140ae40dc5da2e94cd390b29db6ea0cf76",
+  "reason" : "the unchanged project does not build or its tests do not pass (swift test ended with status 1)",
+  "schema" : "telltale.mutants/0",
+  "status" : "nothingJudged",
+  "testArguments" : [
+
+  ],
+  "tool" : {
+    "executableSHA256" : "6fa643f53b31eeace9384a9ffbed99f268b128ea6248f463c5d77e392faf9eaa",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407"
+  }
+}
