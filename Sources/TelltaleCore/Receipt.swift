@@ -104,13 +104,17 @@ public struct Receipt: Codable, Sendable, Equatable {
       switch failBefore.result {
       case .testsNotice: fits = !tests.failWithoutIt.isEmpty
       case .noTestNotices: fits = tests.failWithoutIt.isEmpty && tests.notReportedWithoutIt == 0 && tests.passedWithTheChange > 0
-      case .doesNotBuildWithoutIt: fits = tests.failWithoutIt.isEmpty && !failBefore.buildErrors.isEmpty
+      // Nothing was built, so no test that passed is reported.
+      case .doesNotBuildWithoutIt:
+        fits = tests.failWithoutIt.isEmpty && !failBefore.buildErrors.isEmpty && tests.notReportedWithoutIt == tests.passedWithTheChange
       case .notDeterminable: fits = failBefore.reason?.isEmpty == false
       }
+      // A witness is a test that passed and is reported, so witnesses and tests in no report are no more
+      // than the tests that passed, whatever the result. A witness has a name and is named once.
       guard fits, tests.withTheChange >= 0, tests.notReportedWithoutIt >= 0, tests.passedWithTheChange >= 0,
         tests.passedWithTheChange <= tests.withTheChange,
-        tests.failWithoutIt.count <= tests.passedWithTheChange - tests.notReportedWithoutIt
-          || failBefore.result == .notDeterminable && tests.notReportedWithoutIt <= tests.passedWithTheChange
+        tests.failWithoutIt.count + tests.notReportedWithoutIt <= tests.passedWithTheChange,
+        !tests.failWithoutIt.contains(""), Set(tests.failWithoutIt).count == tests.failWithoutIt.count
       else {
         throw Mismatch(description: "the fail-before output's result and its counts of tests do not fit each other")
       }

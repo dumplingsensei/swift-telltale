@@ -35,6 +35,11 @@ public struct RunSetup {
           + uncommitted.prefix(10).joined(separator: "\n"))
     }
     if let refused = MutantsOptions.refusedArgument(in: testArguments) {
+      if refused.hasPrefix("@") {
+        throw UsageError(
+          "\(refused) is not supported as a test argument: swift test reads more arguments from a file named so, after "
+            + "this has looked at them. If it is the value of an option, write the two as one: --option=\(refused)")
+      }
       throw UsageError(
         "\(refused) is not supported as a test argument: the build has to be in the folder this run makes, "
           + "it has to be built here, the output has to name each test, and the checks set how the tests are run.")

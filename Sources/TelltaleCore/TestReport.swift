@@ -11,12 +11,14 @@ import Foundation
 /// tests run in. If that process dies, the file is not written.
 ///
 /// One thing the files do not give: SwiftPM's has a test that skipped
-/// itself as it has one that passed. XCTest's own line for a skipped test
-/// is on the console, and the tests it names are kept beside the files'
-/// outcomes, in `saidSkipped`, and never mixed into them. They are taken
-/// out of the tests that passed. Two runs are compared by their files
-/// alone, so a line a test prints can take a test out of those that count
-/// and can do nothing else.
+/// itself, or whose process ended with status 0 before the test did, as it
+/// has one that passed. XCTest's own lines that a test passed and that it
+/// was skipped are on the console. The tests they name are kept beside the
+/// files' outcomes, in `saidPassed` and `saidSkipped`, and never mixed into
+/// them. A test said to be skipped is taken out of the tests that passed.
+/// Two runs are compared by their files, and what the console adds can
+/// only take away: a test out of those that count, or the finding that two
+/// runs are the same (see `FailBeforeRun.compare`).
 ///
 /// An entry is one test function. A Swift Testing test with arguments is
 /// one entry however many arguments it ran with, and two functions of one
@@ -41,6 +43,9 @@ public struct TestReport: Equatable, Sendable {
   /// XCTest tests that their file has as passed and of which the console
   /// holds XCTest's line that they were skipped.
   public var saidSkipped: Set<String> = []
+  /// XCTest tests that their file has as passed and of which the console
+  /// holds XCTest's line that they passed.
+  public var saidPassed: Set<String> = []
   /// The libraries whose file was there and was read.
   public var read: Set<Library> = []
   /// The libraries whose file was there and could not be read, with why.
@@ -65,17 +70,27 @@ public struct TestReport: Equatable, Sendable {
 
   /// Removes what is at the two paths, so that a file found there after a
   /// test run is one that run wrote. A link is removed and not followed.
-  public static func clear(at path: URL) {
-    for library in Library.allCases { unlink(file(of: library, at: path).path) }
+  ///
+  /// - Returns: whether nothing is at either path now. If something is, a
+  ///   report read from there could be an old one.
+  public static func clear(at path: URL) -> Bool {
+    var nothingLeft = true
+    for library in Library.allCases {
+      let file = file(of: library, at: path)
+      unlink(file.path)
+      var status = stat()
+      if lstat(file.path, &status) == 0 || errno != ENOENT { nothingLeft = false }
+    }
+    return nothingLeft
   }
 
   /// Reads the files a test run left.
   ///
   /// - Parameters:
   ///   - path: the path handed to `--xunit-output`.
-  ///   - console: the run's standard output, for XCTest's lines about tests that skipped themselves, or
-  ///     nil if they are not wanted.
-  public static func read(at path: URL, skipLinesIn console: String? = nil) -> TestReport {
+  ///   - console: the run's standard output, for XCTest's lines that a test passed and that it was
+  ///     skipped, or nil if they are not wanted.
+  public static func read(at path: URL, console: String? = nil) -> TestReport {
     var report = TestReport()
     for library in Library.allCases {
       // A link is not followed: the file is one the test command made at this path.
@@ -92,7 +107,8 @@ public struct TestReport: Equatable, Sendable {
         report.read.insert(library)
         if library == .xctest, let console {
           let passed = Set(cases.filter { $0.outcome == .passed }.map(\.name))
-          report.saidSkipped = skippedXCTests(inConsole: console).intersection(passed)
+          report.saidSkipped = xctests(saidToBe: "skipped", inConsole: console).intersection(passed)
+          report.saidPassed = xctests(saidToBe: "passed", inConsole: console).intersection(passed)
         }
       } catch let error as Unusable {
         report.unusable[library] = error.description
@@ -104,11 +120,13 @@ public struct TestReport: Equatable, Sendable {
     return report
   }
 
-  /// The XCTest tests of which the console holds XCTest's line that they were skipped.
-  public static func skippedXCTests(inConsole console: String) -> Set<String> {
+  /// The XCTest tests of which the console holds XCTest's line that they `passed` or were `skipped`.
+  public static func xctests(saidToBe outcome: String, inConsole console: String) -> Set<String> {
     var names: Set<String> = []
     for line in console.withoutColour.lines {
-      for match in line.matches(of: #/Test Case '(-\[.+?\])' skipped \(/#) { names.insert(String(match.1)) }
+      for match in line.matches(of: #/Test Case '(-\[.+?\])' (passed|skipped) \(/#) where match.2 == outcome {
+        names.insert(String(match.1))
+      }
     }
     return names
   }
@@ -125,16 +143,25 @@ public struct TestReport: Equatable, Sendable {
   /// `error` and `skipped`, and not both a failure and a skip. A suite's
   /// totals have to fit its entries. The text is UTF-8. Anything else is
   /// not read, since what it would mean is not known.
+  ///
+  /// One thing is put right first. Swift Testing writes a control character
+  /// of a failure's message into the file as it is, which XML does not
+  /// allow. Such a byte cannot be part of the file's structure, and each is
+  /// read as a space.
   public static func cases(inXUnit data: Data, of library: Library) throws -> [Case] {
     // Both writers write UTF-8. In another encoding the search below would not find what it looks for.
-    guard !data.contains(0), String(data: data, encoding: .utf8) != nil else {
+    guard !data.contains(0), let text = String(data: data, encoding: .utf8) else {
       throw Unusable(description: "it is not UTF-8 text")
     }
-    if let declaration = String(decoding: data.prefix(200), as: UTF8.self).firstMatch(of: #/^\u{FEFF}?<\?xml[^>]*\?>/#),
+    // The declaration, if there is one, is the first thing in the file and ends at the first `?>`.
+    if let declaration = text.firstMatch(of: #/^\u{FEFF}?<\?xml[\s\S]*?\?>/#),
       let encoding = declaration.0.firstMatch(of: #/encoding\s*=\s*["']([^"']*)["']/#), encoding.1.lowercased() != "utf-8"
     {
       throw Unusable(description: "it declares an encoding that is not UTF-8")
     }
+    // In UTF-8 a byte under 0x20 is that character and never a part of another.
+    var data = data
+    for index in data.indices where data[index] < 0x20 && ![0x09, 0x0A, 0x0D].contains(data[index]) { data[index] = 0x20 }
     // A document type can define entities, and a report has no use for one.
     guard data.range(of: Data("<!DOCTYPE".utf8)) == nil, data.range(of: Data("<!ENTITY".utf8)) == nil else {
       throw Unusable(description: "it declares a document type")
@@ -144,7 +171,7 @@ public struct TestReport: Equatable, Sendable {
     parser.shouldResolveExternalEntities = false
     parser.delegate = reader
     guard parser.parse(), reader.problem == nil else {
-      throw Unusable(description: reader.problem ?? "it is not well-formed XML")
+      throw Unusable(description: reader.problem ?? "it is not well-formed XML, as a file that was not written to its end is not")
     }
     guard reader.sawRoot else { throw Unusable(description: "it has no testsuites element") }
     return reader.cases
@@ -157,7 +184,8 @@ public struct TestReport: Equatable, Sendable {
     var sawRoot = false
     private var path: [String] = []
     /// What a suite says of itself, and what was counted in it.
-    private var suite: (tests: Int, failures: Int, skipped: Int?, entries: Int, failureElements: Int, skippedEntries: Int)?
+    private var suite:
+      (tests: Int, failures: Int, errors: Int, skipped: Int?, entries: Int, failureElements: Int, errorElements: Int, skippedEntries: Int)?
     private var entry: (name: String, failed: Bool, skipped: Bool)?
 
     init(library: Library) { self.library = library }
@@ -192,16 +220,20 @@ public struct TestReport: Equatable, Sendable {
         guard let tests = counts["tests"], let failures = counts["failures"] else {
           return stop(parser, "a testsuite gives no count of tests or of failures")
         }
-        suite = (tests, failures + (counts["errors"] ?? 0), counts["skipped"], 0, 0, 0)
+        suite = (tests, failures, counts["errors"] ?? 0, counts["skipped"], 0, 0, 0, 0)
       case (["testsuites", "testsuite"], "testcase"):
         guard let type = attributes["classname"], let name = attributes["name"], !type.isEmpty, !name.isEmpty else {
           return stop(parser, "a testcase has no classname or no name")
         }
         entry = (library == .xctest ? "-[\(type) \(name)]" : "\(type)/\(name)", false, false)
-      case (["testsuites", "testsuite", "testcase"], "failure"), (["testsuites", "testsuite", "testcase"], "error"):
+      case (["testsuites", "testsuite", "testcase"], "failure"):
         entry?.failed = true
         suite?.failureElements += 1
+      case (["testsuites", "testsuite", "testcase"], "error"):
+        entry?.failed = true
+        suite?.errorElements += 1
       case (["testsuites", "testsuite", "testcase"], "skipped"):
+        guard entry?.skipped != true else { return stop(parser, "a testcase is skipped twice") }
         entry?.skipped = true
       default:
         stop(parser, "it holds a \(element) element where none is known")
@@ -218,10 +250,10 @@ public struct TestReport: Equatable, Sendable {
         self.entry = nil
       } else if element == "testsuite", let suite {
         // SwiftPM counts every entry as a test. Swift Testing leaves out those it gives as skipped.
-        let counted = suite.entries == suite.tests || suite.entries == suite.tests + (suite.skipped ?? 0)
+        let counted = suite.entries == suite.tests + (library == .swiftTesting ? suite.skipped ?? 0 : 0)
         // Both count a failure for each failure written: SwiftPM one for a test, Swift Testing one for
-        // each thing that went wrong in it.
-        let failures = suite.failures == suite.failureElements
+        // each thing that went wrong in it. Neither writes an error, and a count of them is held to that.
+        let failures = suite.failures == suite.failureElements && suite.errors == suite.errorElements
         let skipped = suite.skipped.map { $0 == suite.skippedEntries } ?? (suite.skippedEntries == 0)
         if !counted || !failures || !skipped { stop(parser, "a testsuite's totals do not fit its entries") }
         self.suite = nil

@@ -94,6 +94,13 @@ import Testing
     // Failed and skipped at once is neither.
     #expect(refused(Self.swiftTesting.replacingOccurrences(of: "<skipped>off</skipped>", with: "<skipped>off</skipped><failure/>")
       .replacingOccurrences(of: "failures=\"4\"", with: "failures=\"5\""), .swiftTesting))
+    // What a review found read: a count of errors met by a failure, a test skipped twice against a count of
+    // one, and a skipped test that Swift Testing would not have counted among its tests.
+    #expect(refused(Self.xctest.replacingOccurrences(of: "errors=\"0\" tests=\"4\" failures=\"1\"", with: "errors=\"1\" tests=\"4\" failures=\"0\"")))
+    #expect(refused(Self.swiftTesting.replacingOccurrences(of: "<skipped>off</skipped>", with: "<skipped>off</skipped><skipped/>"), .swiftTesting))
+    let skipped = "<testsuites><testsuite errors=\"0\" tests=\"1\" failures=\"0\" skipped=\"1\"><testcase classname=\"A\" name=\"b()\"><skipped/></testcase></testsuite></testsuites>"
+    #expect(refused(skipped, .swiftTesting))
+    #expect(!refused(skipped.replacingOccurrences(of: "tests=\"1\"", with: "tests=\"0\""), .swiftTesting))
     // An error is a failure, as a count and as an element.
     let error = Self.xctest.replacingOccurrences(of: "errors=\"0\" tests=\"4\" failures=\"1\"", with: "errors=\"1\" tests=\"4\" failures=\"0\"")
       .replacingOccurrences(of: "<failure message=\"failure\"></failure>", with: "<error/>")
@@ -124,10 +131,23 @@ import Testing
     #expect(refuses(doctype.data(using: .utf16LittleEndian)!))
     #expect(why("<?xml version=\"1.0\" encoding=\"ISO-8859-1\"?><testsuites/>") == "it declares an encoding that is not UTF-8")
     #expect(why("<?xml version='1.0' encoding='utf-8'?><testsuites/>") == nil)
+    // However far into its declaration the file says so.
+    let padding = String(repeating: " ", count: 300)
+    #expect(why("<?xml version=\"1.0\"\(padding)encoding=\"ISO-8859-1\"?><testsuites/>") == "it declares an encoding that is not UTF-8")
     #expect(refuses(Data([0x3C, 0x74, 0xFF, 0x3E])))
     // No tests at all is a report: a filter that matches nothing leaves this.
     #expect(why("<testsuites><testsuite name=\"TestResults\" errors=\"0\" tests=\"0\" failures=\"0\"></testsuite></testsuites>") == nil)
     #expect(why("<testsuites/>") == nil)
+  }
+
+  @Test func aControlCharacterInAMessageIsReadAsASpace() throws {
+    // Swift Testing writes an escape character of a failure's message as it is, which XML does not allow.
+    let text = Self.swiftTesting.replacingOccurrences(of: "answer() == 2 (error)", with: "\u{1B}[31mred\u{1B}[0m \u{07}")
+    #expect(text.utf8.contains(0x1B))
+    #expect(try cases(text, .swiftTesting) == cases(Self.swiftTesting, .swiftTesting))
+    // In a name it is a space too: a name is what the file says, as far as it can be read.
+    let named = Self.xctest.replacingOccurrences(of: "name=\"testSkips\"", with: "name=\"test\u{1B}Skips\"")
+    #expect(try cases(named, .xctest).contains("-[LibTests.ATests test Skips] passed"))
   }
 
   @Test func aNameWithMarksIsReadAsItIs() throws {
@@ -149,7 +169,7 @@ import Testing
       􀙟  Test off() skipped: "off"
       Test Case 'not a name' skipped (0.000 seconds).
       """
-    #expect(TestReport.skippedXCTests(inConsole: console) == ["-[LibTests.ATests testSkips]", "-[LibTests.BTests testPasses]"])
+    #expect(TestReport.xctests(saidToBe: "skipped", inConsole: console) == ["-[LibTests.ATests testSkips]", "-[LibTests.BTests testPasses]"])
   }
 
   private func folder() throws -> URL {
@@ -197,7 +217,7 @@ import Testing
     try Data(Self.xctest.utf8).write(to: elsewhere)
     try FileManager.default.removeItem(at: path)
     try FileManager.default.createSymbolicLink(at: path, withDestinationURL: elsewhere)
-    TestReport.clear(at: path)
+    #expect(TestReport.clear(at: path))
     #expect(TestReport.read(at: path).isEmpty)
     #expect(FileManager.default.fileExists(atPath: elsewhere.path))
   }
@@ -219,16 +239,30 @@ import Testing
       ✘ Test same() failed after 0.001 seconds with 1 issue.
       """
     let plain = TestReport.read(at: path)
-    let read = TestReport.read(at: path, skipLinesIn: console)
+    let read = TestReport.read(at: path, console: console)
     // The files' outcomes are the same whatever is printed: two runs are compared by these.
     #expect(read.cases == plain.cases)
     #expect(plain.saidSkipped.isEmpty)
-    // The one thing the console is read for: a test its file has as passed, said to have been skipped.
-    // Not a failed test, not a test that is in no file, not a Swift Testing test.
+    // What the console is read for: a test its file has as passed, said to have been skipped or to have
+    // passed. Not a failed test, not a test that is in no file, not a Swift Testing test.
     #expect(read.saidSkipped == ["-[LibTests.ATests testSkips]"])
+    #expect(read.saidPassed.isEmpty)
+    let passes = TestReport.read(at: path, console: "x Test Case '-[LibTests.ATests testPasses]' passed (0.001 seconds).")
+    #expect(passes.saidPassed == ["-[LibTests.ATests testPasses]"])
+    #expect(passes.passed.count == 5)
     #expect(read.passed.map(\.name).contains("-[LibTests.ATests testSkips]") == false)
     #expect(plain.passed.count == 5)
     #expect(read.passed.count == 4)
+  }
+
+  @Test func aPathThatCannotBeClearedIsSaidSo() throws {
+    let folder = try folder()
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let path = folder.appendingPathComponent("run.xml")
+    #expect(TestReport.clear(at: path))  // nothing there
+    // A folder is not removed as a file is.
+    try FileManager.default.createDirectory(at: TestReport.file(of: .swiftTesting, at: path), withIntermediateDirectories: false)
+    #expect(!TestReport.clear(at: path))
   }
 
   @Test func aLinkWhereAReportShouldBeIsNotFollowed() throws {

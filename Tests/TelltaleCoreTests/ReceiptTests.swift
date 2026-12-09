@@ -140,6 +140,23 @@ import Testing
     odd = try Self.failBefore("885")
     odd.tests.notReportedWithoutIt = 128
     #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: nil, failBefore: odd) }
+    // More witnesses and tests in no report than tests that passed, whatever the result.
+    odd = try Self.failBefore("tests-only")
+    odd.tests = .init(withTheChange: 1, passedWithTheChange: 1, failWithoutIt: ["a", "b"], notReportedWithoutIt: 1)
+    #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: nil, failBefore: odd) }
+    // A build that failed, with tests still counted as reported.
+    odd = try Self.failBefore("885")
+    (odd.result, odd.buildErrors) = (.doesNotBuildWithoutIt, ["Lib.swift:1: wrong"])
+    odd.tests = .init(withTheChange: 2, passedWithTheChange: 2, failWithoutIt: [], notReportedWithoutIt: 0)
+    #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: nil, failBefore: odd) }
+    odd.tests.notReportedWithoutIt = 2
+    #expect(try Receipt(mutants: nil, failBefore: odd).withoutTheChange?.result == .doesNotBuildWithoutIt)
+    // A witness named twice, and one with no name.
+    for names in [["a", "a"], [""]] {
+      odd = try Self.failBefore("885")
+      odd.tests.failWithoutIt = names
+      #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: nil, failBefore: odd) }
+    }
     odd = try Self.failBefore("tests-only")
     odd.reason = nil
     #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: nil, failBefore: odd) }
