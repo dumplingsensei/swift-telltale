@@ -662,3 +662,7 @@ Triage, for the later stage:
    offered both orders. To be confirmed.)
 9. The newest toolchain snapshot may be installed in the user's folder for
    the upstream report's check, and removed after. Done.
+10. Item 8 was read wrongly. The answer it was read from had a slip of one
+    character, and meant the other order: fail-before first. By then the
+    receipt was written (step 1 of Phase 2). The change to fail-before
+    follows it at once, as step 6 of Phase 1.
