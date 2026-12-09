@@ -56,110 +56,214 @@ import Testing
       """
     #expect(Diff.changedLines(inUnifiedDiff: diff) == ["A.swift": [2, 3, 11]])
   }
+
+  @Test func aFileWithCarriageReturnsDoesNotHideTheNextFile() {
+    let diff =
+      "--- a/A.swift\n+++ b/A.swift\n@@ -1 +1,2 @@\n-one\r\n+one\r\n+two\r\n"
+      + "--- a/B.swift\n+++ b/B.swift\n@@ -0,0 +1 @@\n+b\n"
+    #expect(Diff.changedLines(inUnifiedDiff: diff) == ["A.swift": [1, 2], "B.swift": [1]])
+  }
+}
+
+@Suite struct OfferTests {
+  private func data(_ text: String) -> Data { Data(text.utf8) }
+
+  @Test func aLineKeepsItsOwnEnding() {
+    #expect(Offer.split(data("a\nb\n")) == [data("a\n"), data("b\n")])
+    #expect(Offer.split(data("a\r\nb")) == [data("a\r\n"), data("b")])
+    #expect(Offer.split(data("")) == [])
+    #expect(Offer.without([2], in: data("a\nb\nc")) == data("a\nc"))
+    #expect(Offer.without([3], in: data("a\nb\nc")) == data("a\nb\n"))
+    #expect(Offer.without([1, 2], in: data("a\r\nb\r\n")) == data(""))
+  }
+
+  @Test func offersEveryLineThatReadsAsAChangedLine() {
+    //            1     2     3     4     5     6
+    let file = "x()\n}\n  y\n}\nx()\nz\n"
+    // Line 2 changed. Line 4 reads the same, so git could show either as the changed one: both are offered.
+    #expect(Offer.lines(in: data(file), changed: [2], leftOut: []) == [2, 4])
+    #expect(Offer.lines(in: data(file), changed: [1, 3], leftOut: []) == [1, 3, 5])
+    #expect(Offer.lines(in: data(file), changed: [6], leftOut: []) == [6])
+    #expect(Offer.lines(in: data(file), changed: [], leftOut: []) == [])
+  }
+
+  @Test func aLineLeftOutTakesTheLinesThatReadTheSameWithIt() {
+    let file = "x()\n}\n  y\n}\nx()\nz\n"
+    #expect(Offer.lines(in: data(file), changed: [1, 3, 5], leftOut: [1]) == [3])
+    #expect(Offer.lines(in: data(file), changed: [1, 3], leftOut: [3]) == [1, 5])
+  }
+
+  @Test func theLastLineWithoutAnEndingIsItsOwnText() {
+    // "z" at the end has no line feed, so it does not read the same as the "z" before it.
+    #expect(Offer.lines(in: data("z\na\nz"), changed: [1], leftOut: []) == [1])
+  }
 }
 
 @Suite struct TestLogTests {
-  static let baseline = """
-    Building for debugging...
-    Build complete! (6.07 sec)
-    Test Suite 'All tests' started at 2026-12-09 12:01:47.618.
-    Test Suite 'LibTests.xctest' started at 2026-12-09 12:01:47.619.
-    Test Suite 'LibTests' started at 2026-12-09 12:01:47.619.
-    Test Case '-[LibTests.LibTests testCountUp]' started.
-    Test Case '-[LibTests.LibTests testCountUp]' passed (0.001 seconds).
-    Test Case '-[LibTests.LibTests testLower]' started.
-    Test Case '-[LibTests.LibTests testLower]' passed (0.000 seconds).
-    Test Suite 'LibTests' passed at 2026-12-09 12:01:47.620.
-    \t Executed 2 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
-    Test Suite 'LibTests.xctest' passed at 2026-12-09 12:01:47.620.
-    \t Executed 2 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
-    Test Suite 'All tests' passed at 2026-12-09 12:01:47.620.
-    \t Executed 2 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
-    \u{1B}[0;36m􀟈\u{1B}[0;0m  Test run started.
-    􀟈  Test totals() started.
-    􁁛  Test totals() passed after 0.001 seconds.
-    􁁛  Test run with 1 test in 0 suites passed after 0.001 seconds.
-    """
+  /// The tests of a small package: three XCTest cases in two classes and one Swift Testing test.
+  static func run(lower: String = "passed", pickStarts: Bool = true, pickFinishes: Bool = true) -> String {
+    var lines = [
+      "Test Suite 'All tests' started at 2026-12-09 12:01:47.618.",
+      "Test Suite 'LibTests.xctest' started at 2026-12-09 12:01:47.619.",
+      "Test Suite 'LibTests' started at 2026-12-09 12:01:47.619.",
+      "Test Case '-[LibTests.LibTests testCountUp]' started.",
+      "Test Case '-[LibTests.LibTests testCountUp]' passed (0.001 seconds).",
+      "Test Case '-[LibTests.LibTests testLower]' started.",
+      "Test Case '-[LibTests.LibTests testLower]' \(lower) (0.000 seconds).",
+      "Test Suite 'LibTests' \(lower) at 2026-12-09 12:01:47.620.",
+      "\t Executed 2 tests, with \(lower == "failed" ? 1 : 0) failures (0 unexpected) in 0.001 (0.002) seconds",
+      "Test Suite 'LibTests.xctest' \(lower) at 2026-12-09 12:01:47.620.",
+      "\t Executed 2 tests, with \(lower == "failed" ? 1 : 0) failures (0 unexpected) in 0.001 (0.002) seconds",
+      "Test Suite 'All tests' \(lower) at 2026-12-09 12:01:47.620.",
+      "\t Executed 2 tests, with \(lower == "failed" ? 1 : 0) failures (0 unexpected) in 0.001 (0.002) seconds",
+      "\u{1B}[0;36m􀟈\u{1B}[0;0m  Test run started.",
+      "􀟈  Test totals() started.",
+      "􁁛  Test totals() passed after 0.001 seconds.",
+      "􁁛  Test run with 1 test in 0 suites passed after 0.001 seconds.",
+      "Test Suite 'All tests' started at 2026-12-09 12:01:48.249.",
+      "Test Suite 'LibCrashTests' started at 2026-12-09 12:01:48.249.",
+    ]
+    if pickStarts { lines.append("Test Case '-[LibCrashTests.LibCrashTests testPick]' started.") }
+    if pickStarts && pickFinishes {
+      lines += [
+        "Test Case '-[LibCrashTests.LibCrashTests testPick]' passed (0.000 seconds).",
+        "Test Suite 'LibCrashTests' passed at 2026-12-09 12:01:48.250.",
+        "\t Executed 1 test, with 0 failures (0 unexpected) in 0.000 (0.001) seconds",
+        "Test Suite 'All tests' passed at 2026-12-09 12:01:48.250.",
+        "\t Executed 1 test, with 0 failures (0 unexpected) in 0.000 (0.002) seconds",
+      ]
+    } else if pickStarts {
+      lines.append("Swift/ContiguousArrayBuffer.swift:690: Fatal error: Index out of range")
+    }
+    return lines.joined(separator: "\n") + "\n"
+  }
 
-  /// A mutant's log as SwiftMutator keeps it: suite counts, and no line per test.
-  static let survivor = """
-    Mutant:    Sources/Lib/Lib.swift:33:3
-    Outcome:   mutant survived
-    ────────────────────────────────────────
-    􁁛 Test run with 1 test in 0 suites passed after 0.001 seconds.
-    Test Suite 'All tests' started at 2026-12-09 12:02:12.830.
-    Test Suite 'LibTests' started at 2026-12-09 12:02:12.830.
-    Test Suite 'LibTests' passed at 2026-12-09 12:02:12.831.
-    \t Executed 2 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
-    Test Suite 'All tests' passed at 2026-12-09 12:02:12.831.
-    \t Executed 2 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
-    """
+  static let baseline = TestLog.parse(run())
 
-  @Test func readsBothTestLibrariesFromABaseline() {
-    let log = TestLog.parse(Self.baseline)
+  @Test func readsBothTestLibraries() {
+    let log = Self.baseline
     #expect(
       log.cases == [
+        .init(name: "-[LibCrashTests.LibCrashTests testPick]", outcome: .passed),
         .init(name: "-[LibTests.LibTests testCountUp]", outcome: .passed),
         .init(name: "-[LibTests.LibTests testLower]", outcome: .passed),
         .init(name: "totals()", outcome: .passed),
       ])
-    #expect(log.classes == ["LibTests": .init(executed: 2)])
+    #expect(log.started.count == 4)
+    #expect(log.xctestCases == 3)
+    #expect(log.xctestExecuted == 3)
+    #expect(log.swiftTestingCases == 1)
     #expect(log.swiftTestingTests == 1)
-    #expect(log.executed == 3)
     #expect(log.countsMatchCases)
+    #expect(log.unfinished.isEmpty)
     #expect(!log.anyFailure)
+    #expect(log.isWholeRun(of: log))
   }
 
-  @Test func aSurvivorsLogHasTheBaselinesCounts() {
-    let log = TestLog.parse(Self.survivor)
+  @Test func readsThroughCarriageReturns() {
+    #expect(TestLog.parse(Self.run().replacingOccurrences(of: "\n", with: "\r\n")) == Self.baseline)
+  }
+
+  @Test func aRunWithAnotherTestOfTheSameCountIsNotTheSameRun() {
+    let other = TestLog.parse(Self.run().replacingOccurrences(of: "testCountUp", with: "testSomethingElse"))
+    #expect(other.countsMatchCases)
+    #expect(!other.isWholeRun(of: Self.baseline))
+  }
+
+  @Test func aLogWithoutALinePerTestIsNotAWholeRun() {
+    // What SwiftMutator keeps of a quiet run: the totals, and no line for any test.
+    let quiet = Self.run().lines.filter { !$0.contains("Test Case '") && !$0.contains("Test totals()") }
+    let log = TestLog.parse(quiet.joined(separator: "\n"))
     #expect(log.cases.isEmpty)
-    #expect(log.hasCounts(of: TestLog.parse(Self.baseline)))
+    #expect(log.xctestExecuted == 3)
+    #expect(!log.isWholeRun(of: Self.baseline))
   }
 
-  @Test func aRunThatLostATestDoesNotHaveTheBaselinesCounts() {
-    let short = Self.survivor.replacingOccurrences(of: "Executed 2 tests", with: "Executed 1 test")
-    #expect(!TestLog.parse(short).hasCounts(of: TestLog.parse(Self.baseline)))
-    let noSwiftTesting = Self.survivor.replacingOccurrences(of: "with 1 test in", with: "with 0 tests in")
-    #expect(!TestLog.parse(noSwiftTesting).hasCounts(of: TestLog.parse(Self.baseline)))
+  @Test func aFailureIsSeenAtEveryLevel() {
+    let failed = TestLog.parse(Self.run(lower: "failed"))
+    #expect(failed.anyFailure)
+    #expect(failed.cases.contains(.init(name: "-[LibTests.LibTests testLower]", outcome: .failed)))
+    #expect(!failed.isWholeRun(of: Self.baseline))
+
+    // Only the enclosing suite says so.
+    let enclosing = TestLog.parse(
+      Self.run().replacingOccurrences(
+        of: "Test Suite 'All tests' passed at 2026-12-09 12:01:47.620.",
+        with: "Test Suite 'All tests' failed at 2026-12-09 12:01:47.620."))
+    #expect(enclosing.anyFailure)
+    let counted = TestLog.parse(
+      Self.run().replacingOccurrences(
+        of: "\t Executed 1 test, with 0 failures (0 unexpected) in 0.000 (0.002) seconds",
+        with: "\t Executed 1 test, with 1 failure (1 unexpected) in 0.000 (0.002) seconds"))
+    #expect(counted.anyFailure)
+    let swiftTesting = TestLog.parse(
+      Self.run().replacingOccurrences(of: "0 suites passed after", with: "0 suites failed after"))
+    #expect(swiftTesting.anyFailure)
   }
 
-  @Test func readsFailuresAndSkips() {
+  @Test func aTestThatStartedAndNeverFinishedIsSeen() {
+    let crashed = TestLog.parse(Self.run(pickFinishes: false))
+    #expect(crashed.unfinished == ["-[LibCrashTests.LibCrashTests testPick]"])
+    #expect(crashed.cases.count == 3)
+    #expect(!crashed.isWholeRun(of: Self.baseline))
+  }
+
+  @Test func totalsThatDisagreeWithTheTestsAreSeen() {
+    let lostALine = TestLog.parse(
+      Self.run().replacingOccurrences(
+        of: "Test Case '-[LibTests.LibTests testLower]' passed (0.000 seconds).\n", with: ""))
+    #expect(!lostALine.countsMatchCases)
+    let claimsTwo = TestLog.parse(Self.run().replacingOccurrences(of: "with 1 test in", with: "with 2 tests in"))
+    #expect(!claimsTwo.countsMatchCases)
+  }
+
+  @Test func readsSkipsAndLeavesOutLinesForOneArgument() {
     let log = TestLog.parse(
       """
-      Test Case '-[M.C a]' failed (0.045 seconds).
       Test Case '-[M.C b]' skipped (0.001 seconds).
-      Test Suite 'C' failed at 2026-12-09 03:55:44.514.
-      \t Executed 2 tests, with 1 test skipped and 1 failure (0 unexpected) in 6.321 (6.324) seconds
-      􀢄  Test broken() failed after 0.001 seconds with 1 issue.
+      Test Suite 'C' passed at 2026-12-09 03:55:44.514.
+      \t Executed 1 test, with 1 test skipped and 0 failures (0 unexpected) in 6.321 (6.324) seconds
+      􀟈  Test each(value:) started.
+      􀟈  Test case passing 1 argument value → 1 to each(value:) started.
+      􁁛  Test case passing 1 argument value → 1 to each(value:) passed after 0.001 seconds.
+      􁁛  Test each(value:) with 2 test cases passed after 0.001 seconds.
       􀙟  Test later() skipped.
-      􀢄  Test run with 2 tests in 0 suites failed after 0.001 seconds with 1 issue.
+      􁁛  Test run with 2 tests in 0 suites passed after 0.001 seconds.
       """)
-    #expect(log.classes == ["C": .init(executed: 2, skipped: 1, failures: 1, suitesFailed: 1)])
-    #expect(log.cases.map(\.outcome) == [.failed, .skipped, .failed, .skipped])
-    #expect(log.swiftTestingRunsFailed == 1)
-    #expect(log.anyFailure)
-  }
-
-  @Test func aBaselineWhoseCountsAndNamesDisagreeIsSeen() {
-    let cut = Self.baseline.replacingOccurrences(
-      of: "Test Case '-[LibTests.LibTests testLower]' passed (0.000 seconds).\n", with: "")
-    #expect(!TestLog.parse(cut).countsMatchCases)
+    #expect(
+      log.cases == [
+        .init(name: "-[M.C b]", outcome: .skipped),
+        .init(name: "each(value:)", outcome: .passed),
+        .init(name: "later()", outcome: .skipped),
+      ])
+    #expect(log.countsMatchCases)
+    #expect(log.unfinished.isEmpty)
+    #expect(!log.anyFailure)
   }
 }
 
 @Suite struct ToolFilesTests {
   static let mutantLine = """
     {"activated":true,"column":33,"endedBy":"exited","exitStatus":0,"kind":"mutant","line":925,\
-    "log":"a.log","mutationOperatorId":"RelationalOperatorReplacement","outcome":"passed",\
+    "log":"a.log","mutationOperatorId":"RelationalOperatorReplacement","outcome":"passed","session":1,\
     "path":"Sources/B/C.swift","snapshot":{"after":"true","before":"self.count == c"}}
     """
+  static let header = #"{"kind":"header","session":1,"usingTestPlan":true}"#
+  static let end = #"{"kind":"end","session":1,"reason":"finished","recorded":1}"#
+
+  private func shape(_ lines: String...) -> ToolResults.Shape {
+    ToolResults(jsonLines: lines.joined(separator: "\n")).shape
+  }
+  private func isUnusable(_ shape: ToolResults.Shape) -> Bool {
+    if case .unusable = shape { return true } else { return false }
+  }
 
   @Test func readsAFinishedRun() {
     let text = """
-      {"kind":"header","usingTestPlan":true,"timeoutSeconds":20,\
+      {"kind":"header","session":1,"usingTestPlan":true,"timeoutSeconds":20,\
       "provenance":{"host":"a-machine","swiftMutator":{"version":"0.1.0","executableSHA256":"6fa6"}}}
       \(Self.mutantLine)
-      {"kind":"end","reason":"finished","recorded":1}
+      \(Self.end)
       """
     let results = ToolResults(jsonLines: text)
     #expect(results.shape == .finished)
@@ -180,34 +284,58 @@ import Testing
   @Test func readsARunStoppedAtItsBuild() {
     let results = ToolResults(
       jsonLines: #"{"detail":"baselineTestFailed","kind":"stopped","reason":"failed","step":"baseline"}"#)
-    #expect(results.shape == .stoppedBeforeMutants(step: "baseline", detail: "baselineTestFailed"))
+    #expect(
+      results.shape == .stoppedBeforeMutants(step: "baseline", detail: "baselineTestFailed", reason: "failed"))
   }
 
   @Test func refusesAnythingThatIsNotOneWholeSession() {
-    let header = #"{"kind":"header","usingTestPlan":true}"#
-    let end = #"{"kind":"end","reason":"finished","recorded":1}"#
-    func shape(_ lines: String...) -> ToolResults.Shape { ToolResults(jsonLines: lines.joined(separator: "\n")).shape }
-    func isUnusable(_ shape: ToolResults.Shape) -> Bool {
-      if case .unusable = shape { return true } else { return false }
-    }
-    #expect(isUnusable(shape(header, Self.mutantLine)))  // no end
-    #expect(isUnusable(shape(header, end)))  // the end counts a mutant that is not there
-    #expect(isUnusable(shape(header, Self.mutantLine, end, header, Self.mutantLine, end)))  // two sessions
-    #expect(isUnusable(shape(header, Self.mutantLine, #"{"kind":"end","reason":"stopped","recorded":1}"#)))
-    #expect(isUnusable(shape(header, "not json", end)))
-    #expect(isUnusable(shape(header, #"{"kind":"mutant","outcome":"passed"}"#, end)))  // a mutant with no place
+    #expect(shape(Self.header, Self.mutantLine, Self.end) == .finished)
+    #expect(isUnusable(shape(Self.header, Self.mutantLine)))  // no end
+    #expect(isUnusable(shape(Self.header, Self.end)))  // the end counts a mutant that is not there
+    #expect(isUnusable(shape(Self.header, Self.mutantLine, Self.end, Self.header, Self.mutantLine, Self.end)))
+    #expect(isUnusable(shape(Self.header, Self.mutantLine, #"{"kind":"end","session":1,"reason":"stopped","recorded":1}"#)))
+    #expect(isUnusable(shape(Self.header, "not json", Self.end)))
+    #expect(isUnusable(shape(Self.header, #"{"kind":"mutant","session":1,"outcome":"passed"}"#, Self.end)))
     #expect(isUnusable(shape("")))
+    // A header of one session, a mutant of another and the end of a third.
+    #expect(
+      isUnusable(
+        shape(
+          Self.header, Self.mutantLine.replacingOccurrences(of: #""session":1"#, with: #""session":2"#),
+          #"{"kind":"end","session":3,"reason":"finished","recorded":1}"#)))
+  }
+
+  @Test func aValueOfTheWrongTypeMakesTheLineUnreadable() {
+    let numberForTruth = Self.mutantLine.replacingOccurrences(of: #""activated":true"#, with: #""activated":1"#)
+    #expect(isUnusable(shape(Self.header, numberForTruth, Self.end)))
+    let truthForNumber = Self.mutantLine.replacingOccurrences(of: #""exitStatus":0"#, with: #""exitStatus":false"#)
+    #expect(isUnusable(shape(Self.header, truthForNumber, Self.end)))
+  }
+
+  @Test func aLogNameThatIsAPathIsNotUsed() {
+    let outside = Self.mutantLine.replacingOccurrences(of: #""log":"a.log""#, with: #""log":"../../a.log""#)
+    let results = ToolResults(jsonLines: [Self.header, outside, Self.end].joined(separator: "\n"))
+    #expect(results.shape == .finished)
+    #expect(results.mutants.map(\.log) == [nil])
+  }
+
+  @Test func seesARerun() {
+    let rerun = Self.mutantLine.replacingOccurrences(of: #""kind":"mutant""#, with: #""kind":"mutant","rerun":{"of":1}"#)
+    #expect(ToolResults(jsonLines: [Self.header, rerun, Self.end].joined(separator: "\n")).mutants.map(\.isRerun) == [true])
+  }
+
+  static func plan(file: String) -> Data {
+    Data(
+      """
+      {"mutatedProject":"../Fixture_plan.noindex","mappings":[{"filePath":"\(file)","mappings":[
+      {"filePath":"\(file)","id":"Lib_ba90_SwapTernary_11_16_356","mutationOperatorId":"SwapTernary",
+      "position":{"column":16,"line":11,"utf8Offset":356},
+      "snapshot":{"after":"a < b ? b :  a","before":"a < b ? a : b","description":"swapped"}}]}]}
+      """.utf8)
   }
 
   @Test func readsAPlan() throws {
-    let plan = try ToolPlan(
-      json: Data(
-        """
-        {"mutatedProject":"../Fixture_plan.noindex","mappings":[{"filePath":"Sources/Lib/Lib.swift","mappings":[
-        {"filePath":"Sources/Lib/Lib.swift","id":"Lib_ba90_SwapTernary_11_16_356","mutationOperatorId":"SwapTernary",
-        "position":{"column":16,"line":11,"utf8Offset":356},
-        "snapshot":{"after":"a < b ? b :  a","before":"a < b ? a : b","description":"swapped"}}]}]}
-        """.utf8))
+    let plan = try ToolPlan(json: Self.plan(file: "Sources/Lib/Lib.swift"))
     #expect(plan.mutatedProject == "../Fixture_plan.noindex")
     #expect(plan.mutants.map(\.id) == ["Lib_ba90_SwapTernary_11_16_356"])
     #expect(
@@ -216,6 +344,11 @@ import Testing
           path: "Sources/Lib/Lib.swift", line: 11, column: 16, mutationOperator: "SwapTernary",
           before: "a < b ? a : b", after: "a < b ? b :  a")
       ])
+  }
+
+  @Test func refusesAPlanThatNamesAFileOutsideTheProject() {
+    #expect(throws: ToolPlan.Unusable.self) { try ToolPlan(json: Self.plan(file: "../Other/Lib.swift")) }
+    #expect(throws: ToolPlan.Unusable.self) { try ToolPlan(json: Self.plan(file: "/tmp/Lib.swift")) }
   }
 }
 
@@ -255,6 +388,8 @@ import Testing
   @Test func blamesTheSwitchAboveTheError() {
     #expect(Blame.switchID(above: 5, inRewritten: Self.rewritten) == "Lib_RelationalBoundary_11_5_345")
     #expect(Blame.switchID(above: 3, inRewritten: Self.rewritten) == "Lib_SwapTernary_11_16_356")
+    let withCarriageReturns = Self.rewritten.replacingOccurrences(of: "\n", with: "\r\n")
+    #expect(Blame.switchID(above: 5, inRewritten: withCarriageReturns) == "Lib_RelationalBoundary_11_5_345")
   }
 
   @Test func blamesNothingAboveTheFirstSwitchOrOutsideTheFile() {
@@ -264,27 +399,89 @@ import Testing
   }
 }
 
-@Suite struct ExclusionsTests {
-  @Test func addsADirectiveAboveEachLineLeftOut() {
-    var exclusions = Exclusions()
-    exclusions.leaveOut(path: "A.swift", line: 2)
-    exclusions.leaveOut(path: "A.swift", line: 3)
-    let again = exclusions.leaveOut(path: "A.swift", line: 3)
-    #expect(!again)
-    let source = "one\n  two\n\tthree\nfour\n"
-    #expect(
-      exclusions.applied(to: source, path: "A.swift")
-        == "one\n  // muter:disable-next-line\n  two\n\t// muter:disable-next-line\n\tthree\nfour\n")
-    #expect(exclusions.applied(to: source, path: "B.swift") == source)
+@Suite struct ShellTests {
+  private func scratch() -> URL {
+    FileManager.default.temporaryDirectory.appendingPathComponent("telltale-test-\(UUID().uuidString)")
+  }
+  private func alive(_ pid: pid_t) -> Bool { kill(pid, 0) == 0 }
+
+  @Test func writesOutputAndErrorsToTheLog() throws {
+    let log = scratch()
+    defer { try? FileManager.default.removeItem(at: log) }
+    let result = try Shell.run(
+      "/bin/sh", ["-c", "echo out; echo err 1>&2; exit 3"], in: URL(fileURLWithPath: "/"), output: log, timeout: 10)
+    #expect(result.status == 3)
+    #expect(!result.timedOut)
+    #expect(try String(contentsOf: log, encoding: .utf8) == "out\nerr\n")
   }
 
-  @Test func mapsTheClonesLinesBackToTheFilesOwn() {
-    var exclusions = Exclusions()
-    exclusions.leaveOut(path: "A.swift", line: 2)
-    exclusions.leaveOut(path: "A.swift", line: 3)
-    // Clone: 1 one, 2 comment, 3 two, 4 comment, 5 three, 6 four.
-    let own = (1...6).map { exclusions.ownLine(ofCloneLine: $0, path: "A.swift") }
-    #expect(own == [1, nil, 2, nil, 3, 4])
-    #expect(exclusions.ownLine(ofCloneLine: 5, path: "B.swift") == 5)
+  @Test func capturesOutputAndThrowsOnFailure() throws {
+    #expect(try Shell.capture("/bin/sh", ["-c", "pwd"], in: URL(fileURLWithPath: "/usr")) == "/usr\n")
+    #expect(throws: CommandFailure.self) {
+      try Shell.capture("/bin/sh", ["-c", "echo no 1>&2; exit 1"], in: URL(fileURLWithPath: "/"))
+    }
+    #expect(throws: CommandFailure.self) {
+      try Shell.capture("/bin/sh", ["-c", "sleep 20"], in: URL(fileURLWithPath: "/"), timeout: 0.2, grace: 0.2)
+    }
+    #expect(throws: CommandFailure.self) {
+      try Shell.capture("/no/such/command", [], in: URL(fileURLWithPath: "/"))
+    }
+  }
+
+  @Test func reportsTheSignalThatEndedACommand() throws {
+    let log = scratch()
+    defer { try? FileManager.default.removeItem(at: log) }
+    let result = try Shell.run(
+      "/bin/sh", ["-c", "kill -9 $$"], in: URL(fileURLWithPath: "/"), output: log, timeout: 10)
+    #expect(result.status == 128 + 9)
+  }
+
+  @Test func aCommandThatIgnoresTheRequestToStopIsKilledWithItsChildren() throws {
+    let log = scratch()
+    defer { try? FileManager.default.removeItem(at: log) }
+    // The shell ignores SIGTERM, and so does the child it starts.
+    let result = try Shell.run(
+      "/bin/sh", ["-c", "trap '' TERM; sh -c \"trap '' TERM; echo $$; sleep 20\" & echo $!; wait"],
+      in: URL(fileURLWithPath: "/"), output: log, timeout: 0.3, grace: 0.3)
+    #expect(result.timedOut)
+    #expect(result.seconds < 5)
+    let pids = try String(contentsOf: log, encoding: .utf8).lines.compactMap { pid_t($0) }
+    #expect(!pids.isEmpty)
+    usleep(200_000)
+    #expect(pids.allSatisfy { !alive($0) })
+  }
+
+  @Test func aChildLeftBehindDoesNotOutliveTheCommand() throws {
+    let log = scratch()
+    defer { try? FileManager.default.removeItem(at: log) }
+    let result = try Shell.run(
+      "/bin/sh", ["-c", "sleep 20 & echo $!"], in: URL(fileURLWithPath: "/"), output: log, timeout: 10)
+    #expect(result.succeeded)
+    #expect(result.seconds < 5)
+    let pids = try String(contentsOf: log, encoding: .utf8).lines.compactMap { pid_t($0) }
+    #expect(pids.count == 1)
+    usleep(200_000)
+    #expect(pids.allSatisfy { !alive($0) })
+  }
+}
+
+@Suite struct OptionsTests {
+  @Test func refusesArgumentsThatMoveOrSkipTheBuildOrHideTheTests() {
+    #expect(MutantsOptions.refusedArgument(in: ["--traits", "A,B", "--filter", "^X\\."]) == nil)
+    #expect(MutantsOptions.refusedArgument(in: ["--scratch-path", "/x"]) == "--scratch-path")
+    #expect(MutantsOptions.refusedArgument(in: ["--filter", "X", "--scratch-path=/x"]) == "--scratch-path=/x")
+    #expect(MutantsOptions.refusedArgument(in: ["--build-path=/x"]) == "--build-path=/x")
+    #expect(MutantsOptions.refusedArgument(in: ["-C", "elsewhere"]) == "-C")
+    #expect(MutantsOptions.refusedArgument(in: ["--skip-build"]) == "--skip-build")
+    #expect(MutantsOptions.refusedArgument(in: ["--parallel"]) == "--parallel")
+    #expect(MutantsOptions.refusedArgument(in: ["-q"]) == "-q")
+    #expect(MutantsOptions.refusedArgument(in: ["--verbose"]) == nil)
+  }
+
+  @Test func takesThisMachinesFoldersOutOfText() {
+    let scrubber = Scrubber(work: URL(fileURLWithPath: "/w/run 1"), project: URL(fileURLWithPath: "/p/Proj"))
+    #expect(scrubber("/w/run 1/attempt-1/x.swift: no '<=' in /p/Proj/S.swift") == "<work>/attempt-1/x.swift: no '<=' in <project>/S.swift")
+    #expect(scrubber("\(NSHomeDirectory())/Library/x") == "<home>/Library/x")
+    #expect(scrubber("a < b") == "a < b")
   }
 }

@@ -81,11 +81,14 @@ var options = MutantsOptions(
   testArguments: testArguments, jobs: jobs, work: work)
 options.maxAttempts = maxAttempts
 
+let out = values["--out"].map(url) ?? work.appendingPathComponent("mutants.json")
+// A result left by an earlier run must not be taken for this one's if this one stops early.
+try? FileManager.default.removeItem(at: out)
+
 do {
   let report = try MutantsRun(options: options) { message in
     FileHandle.standardError.write(Data("telltale: \(message)\n".utf8))
   }.run()
-  let out = values["--out"].map(url) ?? work.appendingPathComponent("mutants.json")
   try report.json().write(to: out)
   print(report.summary())
   print("Result: \(out.path)")

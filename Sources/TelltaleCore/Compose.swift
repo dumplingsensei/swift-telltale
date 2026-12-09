@@ -6,19 +6,48 @@ public enum Compose {
   /// One judgement for every mutant the tool listed before any line was left out.
   ///
   /// - Parameters:
-  ///   - listed: every mutant of the first plan.
-  ///   - tested: the mutants of the plan that ran. With no line left out it is `listed`.
+  ///   - listed: every mutant of the first plan that is on a changed line.
+  ///   - tested: the mutants of the plan that ran.
   ///   - results: the mutant lines of that run's results file.
   ///   - log: a mutant's test log, by the file name its result gives.
   ///   - blamed: mutants a failed build's error was found in, with the error.
+  ///   - sharedSwitch: mutants whose switch in the built copy is another mutant's too.
   public static func judgements(
     listed: [MutantKey], tested: [MutantKey], results: [ToolResult], log: (String) -> TestLog?,
-    baseline: TestLog, blamed: [MutantKey: String], timeoutSeconds: Double?
+    baseline: TestLog, blamed: [MutantKey: String], sharedSwitch: Set<MutantKey> = [], timeoutSeconds: Double?
   ) -> [MutantKey: Judgement] {
     let testedSet = Set(tested)
     var byKey: [MutantKey: [ToolResult]] = [:]
     for result in results { byKey[result.key, default: []].append(result) }
-    let someMutantRan = results.contains { $0.activated == true }
+
+    /// The one usable result of a mutant that was tested, or the reason there is none.
+    func usable(_ key: MutantKey) -> (ToolResult?, Judgement?) {
+      if sharedSwitch.contains(key) {
+        return (
+          nil,
+          .unknown(.sharesItsSwitch, "it shares its switch with another mutant, so a run cannot tell the two apart")
+        )
+      }
+      let found = byKey[key] ?? []
+      if found.isEmpty { return (nil, .unknown(.noResult, "the tool listed it and gave no result for it")) }
+      if found.count > 1 {
+        return (nil, .unknown(.moreThanOneResult, "the tool gave \(found.count) results for it"))
+      }
+      return (found[0], nil)
+    }
+    func judge(_ result: ToolResult, someMutantRan: Bool) -> Judgement {
+      Judge.judge(
+        result, log: result.log.flatMap(log), baseline: baseline, someMutantRan: someMutantRan,
+        timeoutSeconds: timeoutSeconds)
+    }
+
+    // The record of running is shown to work by a mutant that is itself judged killed or survived.
+    // Whether one is does not depend on the answer, so it is found first.
+    let someMutantRan = tested.contains { key in
+      guard let result = usable(key).0, result.activated == true else { return false }
+      let verdict = judge(result, someMutantRan: false).verdict
+      return verdict == .killed || verdict == .survived
+    }
 
     var judgements: [MutantKey: Judgement] = [:]
     for key in listed {
@@ -26,18 +55,11 @@ public enum Compose {
         judgements[key] = .unknown(.doesNotCompile, "the build failed at its code: \(error)")
       } else if !testedSet.contains(key) {
         judgements[key] = .unknown(
-          .leftOutWithItsLine, "left out with its line, where the build failed at another mutant")
+          .leftOutWithItsLine,
+          "left out with its line: the build failed at another mutant there, or on a line that reads the same")
       } else {
-        let found = byKey[key] ?? []
-        if found.isEmpty {
-          judgements[key] = .unknown(.noResult, "the tool listed it and gave no result for it")
-        } else if found.count > 1 {
-          judgements[key] = .unknown(.moreThanOneResult, "the tool gave \(found.count) results for it")
-        } else {
-          judgements[key] = Judge.judge(
-            found[0], log: found[0].log.flatMap(log), baseline: baseline, someMutantRan: someMutantRan,
-            timeoutSeconds: timeoutSeconds)
-        }
+        let (result, problem) = usable(key)
+        judgements[key] = problem ?? judge(result!, someMutantRan: someMutantRan)
       }
     }
     return judgements
@@ -47,11 +69,13 @@ public enum Compose {
   public static func difference(ownBaseline own: TestLog, toolBaseline tool: TestLog) -> String? {
     if tool.cases.isEmpty { return "the tool's baseline log names no test" }
     if tool.anyFailure { return "the tool's baseline log holds a failure" }
-    if !tool.countsMatchCases { return "the tool's baseline log names other tests than its suites count" }
+    if !tool.unfinished.isEmpty { return "the tool's baseline log holds a test that started and did not finish" }
+    if !tool.countsMatchCases { return "the tool's baseline log names other tests than its totals count" }
     if own.cases != tool.cases {
-      let ownSet = Set(own.cases)
-      let toolSet = Set(tool.cases)
-      let example = ownSet.symmetricDifference(toolSet).sorted().first.map { " (for one: \($0.name))" } ?? ""
+      var counts: [TestLog.Case: Int] = [:]
+      for testCase in own.cases { counts[testCase, default: 0] += 1 }
+      for testCase in tool.cases { counts[testCase, default: 0] -= 1 }
+      let example = counts.filter { $0.value != 0 }.keys.sorted().first.map { " (for one: \($0.name))" } ?? ""
       return "the unchanged project ran \(own.cases.count) tests and the build with the switches in it ran "
         + "\(tool.cases.count), or with other outcomes\(example)"
     }
@@ -60,7 +84,7 @@ public enum Compose {
 
   /// Whether a line holds nothing a mutant could be made of. A text test:
   /// blank, or starting with `//`. A line inside a `/* */` comment is not seen.
-  public static func isBlankOrComment(_ line: Substring) -> Bool {
+  public static func isBlankOrComment(_ line: String) -> Bool {
     let trimmed = line.drop(while: { $0 == " " || $0 == "\t" })
     return trimmed.isEmpty || trimmed.hasPrefix("//")
   }
@@ -71,74 +95,65 @@ public enum Compose {
   ///   - changed: by file, the lines the change added or changed.
   ///   - kind: what kind of file each is.
   ///   - source: a file's text at the commit under test.
+  ///   - judgements: one for each mutant, all of them on changed lines of source files.
   public static func fill(
     _ report: inout MutantsReport, changed: [String: [Int]], kind: (String) -> FileKind,
     source: (String) -> String?, judgements: [MutantKey: Judgement]
   ) {
-    var counts = MutantsReport.Counts()
+    var lines = MutantsReport.Counts.Lines()
+    var mutants = MutantsReport.Counts.Mutants()
+    mutants.testedButNotReported = report.counts.mutants.testedButNotReported
     var files: [MutantsReport.File] = []
-    var mutantsByFile: [String: [MutantKey]] = [:]
-    for key in judgements.keys { mutantsByFile[key.path, default: []].append(key) }
+    var byFileAndLine: [String: [Int: [MutantKey]]] = [:]
+    for key in judgements.keys { byFileAndLine[key.path, default: [:]][key.line, default: []].append(key) }
 
-    for path in Set(changed.keys).union(mutantsByFile.keys).sorted() {
-      let fileKind = kind(path)
+    for path in changed.keys.sorted() {
       let changedLines = Set(changed[path] ?? [])
-      let mutants = (mutantsByFile[path] ?? []).sorted()
-      switch fileKind {
-      case .test: counts.lines.changedInTestFiles += changedLines.count
-      case .other: counts.lines.changedInOtherSwiftFiles += changedLines.count
-      case .source: counts.lines.changedInSourceFiles += changedLines.count
-      }
-      if fileKind != .source && mutants.isEmpty { continue }
-
-      let text = source(path)?.split(separator: "\n", omittingEmptySubsequences: false) ?? []
-      func lineText(_ number: Int) -> Substring { number >= 1 && number <= text.count ? text[number - 1] : "" }
-
-      var lines: [MutantsReport.Line] = []
-      let mutantLines = Set(mutants.map(\.line))
-      for number in mutantLines.sorted() {
-        let counted = fileKind == .source && changedLines.contains(number)
-        let here = mutants.filter { $0.line == number }
-        lines.append(
-          MutantsReport.Line(
-            line: number, text: lineText(number).trimmingCharacters(in: .whitespaces), countedAsChanged: counted,
-            mutants: here.map { key in
-              let judgement = judgements[key]!
-              return MutantsReport.Mutant(
-                column: key.column, mutationOperator: key.mutationOperator, before: key.before, after: key.after,
-                verdict: judgement.verdict, reason: judgement.reason, detail: judgement.detail)
-            }))
-        if !counted { counts.mutants.onLinesNotCounted += here.count }
-      }
-
-      var without: [Int] = []
-      if fileKind == .source {
-        for number in changedLines.sorted() where !mutantLines.contains(number) {
-          if isBlankOrComment(lineText(number)) {
-            counts.lines.blankOrComment += 1
+      switch kind(path) {
+      case .test: lines.changedInTestFiles += changedLines.count
+      case .other: lines.changedInOtherSwiftFiles += changedLines.count
+      case .source:
+        lines.changedInSourceFiles += changedLines.count
+        let text = source(path)?.lines
+        let byLine = byFileAndLine[path] ?? [:]
+        var withMutants: [MutantsReport.Line] = []
+        var without: [Int] = []
+        for number in changedLines.sorted() {
+          let lineText = text.flatMap { number >= 1 && number <= $0.count ? $0[number - 1] : nil }
+          if let here = byLine[number] {
+            withMutants.append(
+              MutantsReport.Line(
+                line: number, text: (lineText ?? "").trimmingCharacters(in: .whitespaces),
+                mutants: here.sorted().map { key in
+                  let judgement = judgements[key]!
+                  return MutantsReport.Mutant(
+                    column: key.column, mutationOperator: key.mutationOperator, before: key.before,
+                    after: key.after, verdict: judgement.verdict, reason: judgement.reason, detail: judgement.detail)
+                }))
+          } else if let lineText, isBlankOrComment(lineText) {
+            lines.blankOrComment += 1
           } else {
-            without.append(number)
+            without.append(number)  // a line whose text could not be read is counted as code
           }
         }
-        counts.lines.withMutants += changedLines.intersection(mutantLines).count
-        counts.lines.withoutMutants += without.count
+        lines.withMutants += withMutants.count
+        lines.withoutMutants += without.count
+        files.append(
+          MutantsReport.File(
+            path: path, changedLines: changedLines.count, lines: withMutants, linesWithoutMutants: ranges(without)))
       }
-      files.append(
-        MutantsReport.File(
-          path: path, kind: fileKind, changedLines: changedLines.count, lines: lines,
-          linesWithoutMutants: ranges(without)))
     }
 
     for judgement in judgements.values {
-      counts.mutants.total += 1
+      mutants.total += 1
       switch judgement.verdict {
-      case .killed: counts.mutants.killed += 1
-      case .survived: counts.mutants.survived += 1
-      case .notReached: counts.mutants.notReached += 1
-      case .notDeterminable: counts.mutants.notDeterminable += 1
+      case .killed: mutants.killed += 1
+      case .survived: mutants.survived += 1
+      case .notReached: mutants.notReached += 1
+      case .notDeterminable: mutants.notDeterminable += 1
       }
     }
-    report.counts = counts
+    report.counts = MutantsReport.Counts(lines: lines, mutants: mutants)
     report.files = files
   }
 

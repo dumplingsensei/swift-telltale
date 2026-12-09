@@ -3,6 +3,7 @@ import Foundation
 /// The four things that may be said about a mutant. How a mutant was killed
 /// is not among them: SwiftMutator's labels for a failed test and for a
 /// crash changed with its settings in the trial, so they are read as one.
+/// What a kill does need is in `Judge`.
 public enum Verdict: String, Codable, Sendable, CaseIterable {
   /// Its code ran, and a test failed that passes without it.
   case killed
@@ -22,7 +23,9 @@ public enum Reason: String, Codable, Sendable {
   case buildError
   case noResult
   case moreThanOneResult
+  case sharesItsSwitch
   case failedButNotRecordedAsRun
+  case noBaselineTestFailed
   case testRunNotTheBaselines
   case recordOfRunningNotShownToWork
   case unexpectedResult
@@ -46,13 +49,19 @@ public struct Judgement: Equatable, Sendable {
 }
 
 public enum Judge {
-  /// Rule 2 of the plan, applied to one line of the results file.
+  /// Rule 2 of the plan, applied to one line of the results file and the
+  /// log of that mutant's test run.
+  ///
+  /// The tool's word is not taken for an outcome. A kill needs a test of the
+  /// baseline that failed, or was cut short, in the mutant's own log. A pass
+  /// needs every test of the baseline, by name, with the outcome it had.
   ///
   /// - Parameters:
   ///   - log: the mutant's own test log, if the tool kept one and it could be read.
   ///   - baseline: the tool's baseline log, from the same build.
-  ///   - someMutantRan: whether any mutant of this run was recorded as having run,
-  ///     which is what shows the record works in this build.
+  ///   - someMutantRan: whether a mutant of this run that was itself judged
+  ///     killed or survived was recorded as having run, which is what shows
+  ///     the record works in this build.
   public static func judge(
     _ result: ToolResult, log: TestLog?, baseline: TestLog, someMutantRan: Bool, timeoutSeconds: Double?
   ) -> Judgement {
@@ -63,7 +72,18 @@ public enum Judge {
     case "failed", "runtimeError":
       guard result.activated == true else {
         return .unknown(
-          .failedButNotRecordedAsRun, "a test failed, but the changed code is not recorded as having run")
+          .failedButNotRecordedAsRun, "a test run failed, but the changed code is not recorded as having run")
+      }
+      guard let log else {
+        return .unknown(.noBaselineTestFailed, "the log of its test run is missing or could not be read")
+      }
+      let passedBefore = Set(baseline.cases.filter { $0.outcome == .passed }.map(\.name))
+      let failed = log.cases.contains { $0.outcome == .failed && passedBefore.contains($0.name) }
+      let cutShort = log.unfinished.contains { passedBefore.contains($0) }
+      guard failed || cutShort else {
+        return .unknown(
+          .noBaselineTestFailed,
+          "the test run failed, but its log names no test of the baseline that failed or was cut short")
       }
       return Judgement(.killed)
 
@@ -76,13 +96,11 @@ public enum Judge {
       guard let log else {
         return .unknown(.testRunNotTheBaselines, "the log of its test run is missing or could not be read")
       }
-      guard !log.anyFailure else {
-        return .unknown(.testRunNotTheBaselines, "the tests are reported as passing, but its log holds a failure")
-      }
-      guard log.hasCounts(of: baseline) else {
+      guard log.isWholeRun(of: baseline) else {
         return .unknown(
           .testRunNotTheBaselines,
-          "its log holds \(log.executed) tests where the baseline holds \(baseline.executed), or in other classes")
+          "the tests are reported as passing, but its log does not hold every test of the baseline, "
+            + "each with the outcome it had (\(log.cases.count) tests named, the baseline has \(baseline.cases.count))")
       }
       guard let activated = result.activated else {
         return .unknown(.unexpectedResult, "the result does not say whether the changed code ran")
@@ -91,7 +109,7 @@ public enum Judge {
       guard someMutantRan else {
         return .unknown(
           .recordOfRunningNotShownToWork,
-          "the changed code is not recorded as having run, and no mutant in this build was, "
+          "the changed code is not recorded as having run, and no mutant judged in this build was, "
             + "so the record is not shown to work")
       }
       return Judgement(.notReached)

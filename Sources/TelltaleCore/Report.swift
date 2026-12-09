@@ -3,7 +3,10 @@ import Foundation
 /// What `telltale mutants` found. This is the engine's output, not a receipt
 /// format: Phase 2 decides what a reviewer is shown.
 ///
-/// It holds no host name and no absolute path, so it can be published.
+/// The wrapper puts no path of this machine and no host name into it: where
+/// a message from the compiler or an argument of the user's holds the work
+/// folder, the project folder, the home folder or the host name, that part is
+/// replaced. A path elsewhere that the user passes as a test argument is kept.
 public struct MutantsReport: Codable, Sendable, Equatable {
   public enum Status: String, Codable, Sendable {
     /// Mutants were judged. Some may still be not determinable, one by one.
@@ -14,10 +17,12 @@ public struct MutantsReport: Codable, Sendable, Equatable {
 
   public struct Tool: Codable, Sendable, Equatable {
     public var name = "SwiftMutator"
-    /// The commit of the tool this wrapper was tried against. The binary that
-    /// ran is identified by `executableSHA256`, as the tool itself reports it.
+    /// The commit of the tool this wrapper was tried against. Nothing checks
+    /// that the executable that ran was built from it.
     public var triedAgainstCommit = "29ed9407"
+    /// The version the executable reports for itself.
     public var version: String?
+    /// The SHA-256 of the executable that ran, computed by the wrapper.
     public var executableSHA256: String?
   }
 
@@ -59,8 +64,9 @@ public struct MutantsReport: Codable, Sendable, Equatable {
       public var survived = 0
       public var notReached = 0
       public var notDeterminable = 0
-      /// Mutants on lines that `changedInSourceFiles` does not count. They are in `total` too.
-      public var onLinesNotCounted = 0
+      /// Mutants the tool tested that are not in `total`, because their line
+      /// did not change: it only reads the same as a line that did (see `Offer`).
+      public var testedButNotReported = 0
     }
     public var lines = Lines()
     public var mutants = Mutants()
@@ -79,14 +85,11 @@ public struct MutantsReport: Codable, Sendable, Equatable {
   public struct Line: Codable, Sendable, Equatable {
     public var line: Int
     public var text: String
-    /// False for a mutant the tool put on a line this report does not count as changed.
-    public var countedAsChanged: Bool
     public var mutants: [Mutant]
   }
 
   public struct File: Codable, Sendable, Equatable {
     public var path: String
-    public var kind: FileKind
     public var changedLines: Int
     public var lines: [Line]
     /// Changed code lines with no mutant, as inclusive ranges.
@@ -137,8 +140,10 @@ public struct MutantsReport: Codable, Sendable, Equatable {
     out.append("  survived          \(mutants.survived)  the changed code ran, and every test still passed")
     out.append("  not reached       \(mutants.notReached)  no test ran the changed code")
     out.append("  not determinable  \(mutants.notDeterminable)")
-    if mutants.onLinesNotCounted > 0 {
-      out.append("  (\(mutants.onLinesNotCounted) of them are on lines not counted above)")
+    if mutants.testedButNotReported > 0 {
+      out.append(
+        "  (\(mutants.testedButNotReported) more were tested on lines that did not change and read the same as one that did)"
+      )
     }
 
     func list(_ title: String, _ verdict: Verdict) {

@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 """Phase 1, step 3: run the wrapper on the acceptance cases and check ACCEPTANCE.md.
 
-    python3 experiments/phase1-step3/accept.py run fixture      # about 45 s
+    swift build -j 4
+    python3 experiments/phase1-step3/accept.py run unit         # the wrapper's own tests, seconds
+    python3 experiments/phase1-step3/accept.py run fixture      # about 50 s
     python3 experiments/phase1-step3/accept.py run 888          # about 80 s
     python3 experiments/phase1-step3/accept.py run 885          # about 7 min
-    python3 experiments/phase1-step3/accept.py run failing unblamable other-baseline
+    python3 experiments/phase1-step3/accept.py run failing unblamable other-baseline scratch-path
     python3 experiments/phase1-step3/accept.py check            # writes acceptance.json and outputs/
 
-It needs the wrapper built (`swift build -j 4`), the SwiftMutator binary of step 2, and step 2's
-clone of swift-collections and fixture package under .work/trial/. One case runs at a time.
+It needs the SwiftMutator binary of step 2, and step 2's clone of swift-collections and fixture
+package under .work/trial/. One case runs at a time. `check` reads what the runs left under
+.work/step3/accept/ and judges every expectation from that, not from what the wrapper says of itself
+where another source exists.
 """
 import json
 import os
@@ -31,11 +35,12 @@ TOOL = ROOT / ".work" / "tools" / "SwiftMutator" / ".build" / "out" / "Products"
 FAKE = HERE / "fake_tool.py"
 RUNS = HERE.parent / "phase1-step2" / "runs.json"
 TRAITS = ["--traits", "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections"]
-PRS = {  # base, merge commit, test filter, the run of step 2 to compare with
-    "888": ("187c38b16", "172e2d0ef", r"^(ContainersTests)\.", "G"),
-    "885": ("aaba16c8c", "02363b16b", r"^(BitCollectionsTests)\.", "E"),
+PRS = {  # base, merge commit, test filter, the run of step 2 to compare with, tests in the baseline
+    "888": ("187c38b16", "172e2d0ef", r"^(ContainersTests)\.", "G", 58),
+    "885": ("aaba16c8c", "02363b16b", r"^(BitCollectionsTests)\.", "E", 129),
 }
-CASES = ["fixture", "888", "885", "failing", "unblamable", "other-baseline"]
+REPORTS = ["fixture", "888", "885", "failing", "unblamable", "other-baseline"]  # cases that leave a report
+CASES = ["unit", *REPORTS, "scratch-path"]
 
 
 def git(folder, *args):
@@ -57,7 +62,7 @@ def fixture_project():
 def prepare(case):
     """Returns (project, base, tool, test arguments, environment)."""
     if case in PRS:
-        base, head, pattern, _ = PRS[case]
+        base, head, pattern = PRS[case][:3]
         project = WORK / "swift-collections"
         if not project.exists():
             git(ROOT, "clone", "-q", str(ROOT / ".work" / "trial" / "swift-collections"), str(project))
@@ -65,6 +70,8 @@ def prepare(case):
         return project, base, TOOL, [*TRAITS, "--filter", pattern], {}
     if case == "fixture":
         return fixture_project(), "HEAD^", TOOL, [], {}
+    if case == "scratch-path":  # a shared build folder, which would let a second build land on the first
+        return fixture_project(), "HEAD^", TOOL, ["--scratch-path", str(WORK / "shared-build")], {}
     if case == "failing":  # the same package with one test that cannot pass
         project = WORK / "Failing"
         if not project.exists():
@@ -78,27 +85,45 @@ def prepare(case):
     return fixture_project(), "HEAD^", FAKE, [], {"FAKE_TOOL_MODE": case}
 
 
+CODE = ["Package.swift", "Sources", "Tests"]
+
+
+def code_state():
+    """The commit checked out, and whether the wrapper's code differs from it."""
+    return {"commit": git(ROOT, "rev-parse", "HEAD").strip(), "code_uncommitted": bool(git(ROOT, "status", "--porcelain", "--", *CODE))}
+
+
 def run(case):
-    project, base, tool, test_arguments, extra = prepare(case)
-    work, out = WORK / f"{case}-work", WORK / f"{case}.json"
-    shutil.rmtree(work, ignore_errors=True)
-    out.unlink(missing_ok=True)
-    command = [str(TELLTALE), "mutants", "--base", base, "--tool", str(tool), "--project", str(project),
-               "--work", str(work), "--out", str(out)]
-    if test_arguments:
-        command += ["--", *test_arguments]
     started = time.time()
-    done = subprocess.run(command, capture_output=True, text=True, env={**os.environ, **extra})
+    if case == "unit":
+        done = subprocess.run(["swift", "test", "-j", "4"], cwd=ROOT, capture_output=True, text=True)
+        said = re.findall(r"Test run with (\d+) tests? in (\d+) suites? (passed|failed)", done.stdout + done.stderr)
+        record = {"exit_status": done.returncode, "wall_s": round(time.time() - started, 1), "test_runs": said, **code_state()}
+    else:
+        subprocess.run(["swift", "build", "-j", "4"], cwd=ROOT, check=True, capture_output=True)  # the binary is this code's
+        started = time.time()
+        project, base, tool, test_arguments, extra = prepare(case)
+        work, out = WORK / f"{case}-work", WORK / f"{case}.json"
+        shutil.rmtree(work, ignore_errors=True)
+        out.unlink(missing_ok=True)
+        command = [str(TELLTALE), "mutants", "--base", base, "--tool", str(tool), "--project", str(project),
+                   "--work", str(work), "--out", str(out)]
+        if test_arguments:
+            command += ["--", *test_arguments]
+        done = subprocess.run(command, capture_output=True, text=True, env={**os.environ, **extra})
+        record = {"exit_status": done.returncode, "wall_s": round(time.time() - started, 1),
+                  "arguments_after_swift_test": ["--scratch-path", "<a folder>"] if case == "scratch-path" else test_arguments,
+                  "base": base, "head": git(project, "rev-parse", "HEAD").strip(),
+                  "tool": "the stand-in" if tool == FAKE else "SwiftMutator", **code_state()}
     (WORK / f"{case}.out").write_text(done.stdout + done.stderr)
-    (WORK / f"{case}.run.json").write_text(json.dumps({
-        "exit_status": done.returncode, "wall_s": round(time.time() - started, 1),
-        "arguments_after_swift_test": test_arguments, "base": base, "tool": "the stand-in" if tool == FAKE else "SwiftMutator"}))
-    print(case, "| exit", done.returncode, "|", round(time.time() - started, 1), "s", flush=True)
+    (WORK / f"{case}.run.json").write_text(json.dumps(record))
+    print(case, "| exit", done.returncode, "|", record["wall_s"], "s", flush=True)
 
 
-def mutants(report):
-    return {(f["path"], line["line"], m["column"], m["mutationOperator"], m["before"], m["after"]): (m, line)
-            for f in report["files"] for line in f["lines"] for m in line["mutants"]}
+def listed(report):
+    """Every mutant of a report, as (identity, mutant, its line). Not a dictionary: a repeat has to show."""
+    return [((f["path"], line["line"], m["column"], m["mutationOperator"], m["before"], m["after"]), m, line)
+            for f in report["files"] for line in f["lines"] for m in line["mutants"]]
 
 
 def load(case):
@@ -108,16 +133,50 @@ def load(case):
     return json.loads(out.read_text()), json.loads(ran.read_text())
 
 
+def plain(path):
+    return re.sub(r"\x1b\[[0-9;]*[A-Za-z]", "", path.read_text(errors="replace"))
+
+
+def tests_passed(log):
+    """The tests a console log names as passed, sorted, and how many lines name any other outcome."""
+    text = plain(log)
+    passed = re.findall(r"Test Case '(.+?)' passed \(", text) + re.findall(r"\bTest (?!Case |Suite |run |case )(.+?) passed after ", text)
+    others = len(re.findall(r"Test Case '.+?' (?:failed|skipped) \(|\bTest (?!Case |Suite |run |case ).+? (?:failed after |skipped[.:])", text))
+    return sorted(passed), others
+
+
+def attempts_of(case):
+    """For each attempt of a case, in order: its folder, the tool's one log folder, and the clone."""
+    found = []
+    for folder in sorted((WORK / f"{case}-work").glob("attempt-*")):
+        logs = [d for d in folder.glob("*_muter_logs/*") if d.is_dir()]
+        clone = next(d for d in folder.iterdir() if d.is_dir() and (d / ".git").exists())
+        found.append((folder, logs[0] if len(logs) == 1 else None, clone))
+    return found
+
+
+def untouched(case, head):
+    """Whether every attempt's clone holds exactly the tree of the commit under test, plus the tool's plan."""
+    problems = []
+    for folder, _logs, clone in attempts_of(case):
+        status = git(clone, "status", "--porcelain").split("\n")
+        if [s for s in status if s and s != "?? muter-mappings.json"]:
+            problems.append(f"{folder.name}: the clone has other changes than the tool's plan: {status}")
+        if git(clone, "rev-parse", "HEAD^{tree}") != git(clone, "rev-parse", f"{head}^{{tree}}"):
+            problems.append(f"{folder.name}: the clone's tree is not that of the commit under test")
+    return problems
+
+
 def check_fixture():
     report, ran = load("fixture")
     if report is None:
         return "unknown", "the fixture case was not run"
     want = {fixture.KILLED: "killed", fixture.BOTH: "killed", fixture.SURVIVED: "survived",
             fixture.NOT_RUN: "notReached", fixture.TIMED_OUT: "notDeterminable", fixture.NO_COMPILE: "notDeterminable"}
-    found, wrong, seen = mutants(report), [], set()
-    for (_path, _line, _column, _op, before, after), (m, line) in found.items():
+    found, wrong, seen = listed(report), [], []
+    for (_path, _line, _column, _op, before, after), m, line in found:
         key = (line["text"], before, after)
-        seen.add(key)
+        seen.append(key)
         if key not in fixture.EXPECTED:
             wrong.append(f"no expectation for {key}")
             continue
@@ -127,7 +186,9 @@ def check_fixture():
         if fixture.EXPECTED[key][0] == fixture.TIMED_OUT and m.get("reason") != "timedOut":
             wrong.append(f"{key}: reason {m.get('reason')}, expected timedOut")
     wrong += [f"not reported: {key}" for key in fixture.EXPECTED if key not in seen]
-    on_the_line = [m for (m, line) in found.values() if line["text"] == "a < b ? a : b"]
+    if len(seen) != len(set(seen)):
+        wrong.append("a mutant is reported twice")
+    on_the_line = [m for _key, m, line in found if line["text"] == "a < b ? a : b"]
     reasons = sorted(m.get("reason") or "" for m in on_the_line)
     if not (len(on_the_line) == 4 and "doesNotCompile" in reasons
             and set(reasons) <= {"doesNotCompile", "leftOutWithItsLine"}):
@@ -144,34 +205,71 @@ def check_fixture():
         wrong.append(f"totals {totals}, expected (7, 3, 2, 5, 17)")
     if report["status"] != "judged" or ran["exit_status"] != 0:
         wrong.append(f"status {report['status']}, exit status {ran['exit_status']}")
-    return ("pass" if not wrong else "fail"), (f"{len(found)} mutants, totals {totals}, attempts {ended}" if not wrong else wrong)
+
+    # What the attempts left on disk, not what the report says of them.
+    attempts = attempts_of("fixture")
+    if len(attempts) != 2 or any(logs is None for _f, logs, _c in attempts):
+        wrong.append(f"{len(attempts)} attempt folders, or one without exactly one log folder")
+    else:
+        (first, first_logs, _), (second, second_logs, _) = attempts
+        first_results = [json.loads(line) for line in (first_logs / "results.jsonl").read_text().splitlines()]
+        if [line["kind"] for line in first_results] != ["stopped"]:
+            wrong.append("the first attempt's results file holds more than the line that says it stopped")
+        second_results = [json.loads(line) for line in (second_logs / "results.jsonl").read_text().splitlines()]
+        if sum(line["kind"] == "mutant" for line in second_results) != 13:
+            wrong.append("the second attempt did not test 13 mutants")
+        for folder, logs in ((first, first_logs), (second, second_logs)):
+            if list(logs.glob("failed build*")):
+                wrong.append(f"{folder.name}: the tool built again in the same folder")
+        builds = {folder.name: sorted(str(p.parent.relative_to(folder)) for p in folder.rglob(".build") if p.is_dir())
+                  for folder in (first, second)}
+        if builds != {"attempt-1": ["Fixture_plan.noindex"], "attempt-2": ["Fixture_plan.noindex"]}:
+            wrong.append(f"build folders are not one per attempt, each in its own copy: {builds}")
+    wrong += untouched("fixture", ran["head"])
+    return ("pass" if not wrong else "fail"), (
+        f"{len(found)} mutants, totals {totals}, attempts {ended}, one build folder per attempt, "
+        "and the sources in every clone are the commit's" if not wrong else wrong)
 
 
 def check_pr(case):
     report, ran = load(case)
     if report is None:
         return "unknown", f"the {case} case was not run"
-    step2 = json.loads(RUNS.read_text())[PRS[case][3]]
-    theirs = {(m["path"], m["line"], m["column"], m["operator"], m["before"], m["after"]):
-              ("killed" if m["class"].startswith("killed") else
-               "survived" if m["class"] == "survived, its code ran" else m["class"]) for m in step2["mutants"]}
-    ours = {key: m["verdict"] for key, (m, _line) in mutants(report).items()}
-    wrong = [f"{key}: {ours.get(key)} here, {theirs.get(key)} in step 2"
-             for key in sorted(set(ours) | set(theirs)) if ours.get(key) != theirs.get(key)]
+    base, head, pattern, step2_run, _tests = PRS[case]
+    step2 = json.loads(RUNS.read_text())[step2_run]
+    theirs = [((m["path"], m["line"], m["column"], m["operator"], m["before"], m["after"]),
+               "killed" if m["class"].startswith("killed") else
+               "survived" if m["class"] == "survived, its code ran" else m["class"]) for m in step2["mutants"]]
+    ours = [(key, m["verdict"]) for key, m, _line in listed(report)]
+    wrong = []
+    if len(dict(ours)) != len(ours) or len(dict(theirs)) != len(theirs):
+        wrong.append("a mutant appears twice, here or in step 2")
+    ours_by, theirs_by = dict(ours), dict(theirs)
+    wrong += [f"{key}: {ours_by.get(key)} here, {theirs_by.get(key)} in step 2"
+              for key in sorted(set(ours_by) | set(theirs_by)) if ours_by.get(key) != theirs_by.get(key)]
     ended = [a["ended"] for a in report["attempts"]]
     if ended != ["ran"]:
         wrong.append(f"attempts ended {ended}, expected one run")
     if report["status"] != "judged" or ran["exit_status"] != 0:
         wrong.append(f"status {report['status']}, exit status {ran['exit_status']}")
-    tally = {v: sum(1 for x in ours.values() if x == v) for v in ("killed", "survived", "notReached", "notDeterminable")}
+    if not (report["commit"].startswith(head) and ran["head"].startswith(head) and report["mergeBase"].startswith(base)):
+        wrong.append(f"commit {report['commit'][:9]} and merge base {report['mergeBase'][:9]}, expected {head} and {base}")
+    if report["testArguments"] != [*TRAITS, "--filter", pattern] or step2["test_filter"] != pattern:
+        wrong.append(f"test arguments {report['testArguments']}")
+    wrong += untouched(case, head)
+    tally = {v: sum(1 for _k, x in ours if x == v) for v in ("killed", "survived", "notReached", "notDeterminable")}
     return ("pass" if not wrong else "fail"), (
-        f"{len(ours)} mutants, each as in run {PRS[case][3]} of step 2: {tally}; {ran['wall_s']} s" if not wrong else wrong)
+        f"{len(ours)} mutants at {head}, each as in run {step2_run} of step 2: {tally}; {ran['wall_s']} s" if not wrong else wrong)
 
 
 def check_lines():
     wrong, said = [], []
-    for case, want in (("885", {"changedInSourceFiles": 34, "withMutants": 10, "changedInTestFiles": 15}),
-                       ("888", {"changedInSourceFiles": 2})):
+    for case, want, per_file in (
+            ("885", {"changedInSourceFiles": 34, "withMutants": 10, "changedInTestFiles": 15},
+             {"Sources/BitCollections/BitSet/BitSet.Counted.swift": 12,
+              "Sources/InternalCollectionsUtilities/Range+Extras.swift": 22}),
+            ("888", {"changedInSourceFiles": 2},
+             {"Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift": 2})):
         report, _ = load(case)
         if report is None:
             return "unknown", f"the {case} case was not run"
@@ -179,28 +277,40 @@ def check_lines():
         wrong += [f"#{case}: {name} is {lines[name]}, expected {value}" for name, value in want.items() if lines[name] != value]
         if lines["changedInSourceFiles"] != lines["blankOrComment"] + lines["withMutants"] + lines["withoutMutants"]:
             wrong.append(f"#{case}: the three kinds of line do not add up to the lines counted")
-        per_file = {f["path"]: f["changedLines"] for f in report["files"] if f["kind"] == "source"}
-        said.append(f"#{case}: {lines} by file {per_file}")
+        found = {f["path"]: f["changedLines"] for f in report["files"]}
+        if found != per_file:
+            wrong.append(f"#{case}: lines by file {found}, expected {per_file}")
+        with_mutants = sum(len(f["lines"]) for f in report["files"])
+        if with_mutants != lines["withMutants"]:
+            wrong.append(f"#{case}: {with_mutants} lines listed with mutants, {lines['withMutants']} counted")
+        said.append(f"#{case}: {lines}, by file {list(found.values())}")
     return ("pass" if not wrong else "fail"), (said if not wrong else wrong)
 
 
 def check_baselines():
+    """From the two logs themselves: the wrapper's run of the unchanged project, and the tool's baseline."""
     wrong, said = [], []
-    for case, tests in (("fixture", 5), ("888", 58), ("885", 129)):
+    for case, tests in (("fixture", 5), ("888", PRS["888"][4]), ("885", PRS["885"][4])):
         report, _ = load(case)
         if report is None:
             return "unknown", f"the {case} case was not run"
+        own, own_others = tests_passed(WORK / f"{case}-work" / "baseline.log")
+        logs = attempts_of(case)[-1][1]
+        tool, tool_others = tests_passed(logs / "baseline run.log")
+        if not (own == tool and len(own) == tests and own_others == 0 and tool_others == 0):
+            wrong.append(f"{case}: {len(own)} passed in the wrapper's log and {len(tool)} in the tool's, the same "
+                         f"names: {own == tool}; other outcomes: {own_others} and {tool_others}; expected {tests}")
         baseline = report.get("baseline") or {}
-        if baseline.get("tests") != tests or baseline.get("sameInInstrumentedBuild") is not True:
-            wrong.append(f"{case}: {baseline}, expected {tests} tests, the same in the instrumented build")
-        said.append(f"{case}: {baseline.get('tests')} tests in both")
+        if baseline != {"tests": tests, "skipped": 0, "sameInInstrumentedBuild": True}:
+            wrong.append(f"{case}: the report says {baseline}")
+        said.append(f"{case}: {len(own)} tests, the same names in both logs, all passed")
     return ("pass" if not wrong else "fail"), (said if not wrong else wrong)
 
 
 def check_refusals():
     wrong, said = [], []
     for case, phrase in (("failing", "tests do not pass"), ("unblamable", "no mutant could be blamed"),
-                         ("other-baseline", "the unchanged project ran")):
+                         ("other-baseline", "or with other outcomes (for one: -[LibTests.LibTests testPick")):
         report, ran = load(case)
         if report is None:
             return "unknown", f"the {case} case was not run"
@@ -210,23 +320,62 @@ def check_refusals():
             wrong.append(f"{case}: status {report['status']}, exit status {ran['exit_status']}, {judged} judged, "
                          f"reason {report.get('reason')!r}")
         said.append(f"{case}: nothing judged, exit status 1: {report.get('reason')}")
+    report, _ = load("other-baseline")
+    if report and "ran 5 tests and the build with the switches in it ran 5" not in (report.get("reason") or ""):
+        wrong.append("other-baseline: the two baselines do not hold the same number of tests, so a count would tell them apart")
+
+    ran = WORK / "scratch-path.run.json"
+    if not ran.exists():
+        return "unknown", "the scratch-path case was not run"
+    status = json.loads(ran.read_text())["exit_status"]
+    refused = "--scratch-path is not supported" in (WORK / "scratch-path.out").read_text()
+    if status != 2 or not refused or (WORK / "scratch-path.json").exists() or (WORK / "shared-build").exists():
+        wrong.append(f"scratch-path: exit status {status}, refusal printed: {refused}, or something was built or written")
+    said.append("scratch-path: refused before anything was built, exit status 2")
+
+    unit = WORK / "unit.run.json"
+    if not unit.exists():
+        return "unknown", "the unit tests were not run"
+    unit = json.loads(unit.read_text())
+    runs = unit["test_runs"]
+    if unit["exit_status"] != 0 or not runs or any(r[2] != "passed" for r in runs):
+        wrong.append(f"unit tests: {unit}")
+    said.append(f"unit tests: {' + '.join(r[0] for r in runs)} passed; they hold the four demotions")
     return ("pass" if not wrong else "fail"), (said if not wrong else wrong)
 
 
-def check_private():
-    host = socket.gethostname().split(".")[0].lower()
-    patterns = [r"/Users/", r"/Volumes/", r"/private/", r"/tmp/", r"/var/folders", r"\.local\b"]
-    wrong, files = [], 0
+def check_code():
+    """Every case was run with the wrapper's code as it is at the commit checked out now."""
+    wrong = []
     for case in CASES:
+        ran = WORK / f"{case}.run.json"
+        if not ran.exists():
+            return "unknown", f"the {case} case was not run"
+        state = json.loads(ran.read_text())
+        same = subprocess.run(["git", "diff", "--quiet", state["commit"], "HEAD", "--", *CODE], cwd=ROOT).returncode == 0
+        if state["code_uncommitted"] or not same or git(ROOT, "status", "--porcelain", "--", *CODE):
+            wrong.append(f"{case}: run at {state['commit'][:9]}, uncommitted code then: {state['code_uncommitted']}, "
+                         f"the same code as now: {same}")
+    return ("pass" if not wrong else "fail"), (f"all {len(CASES)} cases ran with the code of the commit checked out" if not wrong else wrong)
+
+
+def check_private():
+    host = socket.gethostname()
+    values = {"the work folder": str(WORK), "the repository": str(ROOT), "the home folder": str(Path.home()),
+              "the host name": host, "the short host name": host.split(".")[0]}
+    patterns = [r"/Users/", r"/Volumes/", r"/private/", r"/tmp/", r"/var/folders", r"\.local\b", r"/opt/", r"(?<![<>\w])/[A-Za-z]\w+/\w+/"]
+    wrong, files = [], 0
+    for case in REPORTS:
         out = WORK / f"{case}.json"
         if not out.exists():
             return "unknown", f"the {case} case was not run"
         text = out.read_text()
         files += 1
+        wrong += [f"{case}.json holds {name}" for name, value in values.items() if len(value) > 3 and value.lower() in text.lower()]
         wrong += [f"{case}.json matches {p}" for p in patterns if re.search(p, text)]
-        if len(host) > 3 and host in text.lower():
-            wrong.append(f"{case}.json holds this machine's name")
-    return ("pass" if not wrong else "fail"), (f"{files} outputs hold no absolute path and no host name" if not wrong else wrong)
+    return ("pass" if not wrong else "fail"), (
+        f"{files} outputs hold none of this machine's folders or names, and nothing that reads as an absolute path"
+        if not wrong else wrong)
 
 
 def check():
@@ -236,13 +385,16 @@ def check():
         "A3. swift-collections #885": check_pr("885"),
         "A4. Lines": check_lines(),
         "A5. The baseline check": check_baselines(),
-        "A6. It refuses when it should (the three runs; the four demotions are unit tests)": check_refusals(),
+        "A6. It refuses when it should": check_refusals(),
         "A7. Nothing private in the output": check_private(),
+        "The runs are of this code": check_code(),
     }
-    (HERE / "outputs").mkdir(exist_ok=True)
-    for case in CASES:
-        if (WORK / f"{case}.json").exists():
-            shutil.copy(WORK / f"{case}.json", HERE / "outputs" / f"{case}.json")
+    outputs = HERE / "outputs"
+    shutil.rmtree(outputs, ignore_errors=True)
+    if checks["A7. Nothing private in the output"][0] == "pass":  # an output that fails A7 is not copied anywhere
+        outputs.mkdir()
+        for case in REPORTS:
+            shutil.copy(WORK / f"{case}.json", outputs / f"{case}.json")
     record = {name: {"result": result, "evidence": evidence} for name, (result, evidence) in checks.items()}
     record["runs"] = {case: json.loads((WORK / f"{case}.run.json").read_text())
                       for case in CASES if (WORK / f"{case}.run.json").exists()}

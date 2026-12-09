@@ -2,6 +2,7 @@ import Foundation
 
 /// How a command ended.
 public struct CommandResult: Sendable, Equatable {
+  /// The exit status, or 128 plus the signal that ended the command.
   public let status: Int32
   public let timedOut: Bool
   public let seconds: Double
@@ -14,73 +15,105 @@ public struct CommandFailure: Error, CustomStringConvertible {
 }
 
 public enum Shell {
-  /// Runs a command to its end, with its output and errors written to `log`.
+  /// Runs a command to its end, with what it prints written to files.
   ///
-  /// The output goes to a file and not a pipe, so a long build cannot fill a
-  /// buffer nobody reads. After `timeout` seconds the command is asked to
-  /// stop, and killed ten seconds later if it has not.
+  /// The command gets a process group of its own. After `timeout` seconds
+  /// the whole group is asked to stop, and killed `grace` seconds later. When the
+  /// command has ended, whatever is left of its group is killed too, so no
+  /// child of a build or a test run keeps writing after this returns.
+  ///
+  /// Nothing is read through a pipe, so a child that holds its output open
+  /// cannot keep this waiting.
+  ///
+  /// - Parameters:
+  ///   - output: where standard output goes.
+  ///   - errors: where standard error goes. With nil, it goes to `output`.
   public static func run(
-    _ executable: String, _ arguments: [String], in directory: URL, log: URL, timeout: TimeInterval
+    _ executable: String, _ arguments: [String], in directory: URL, output: URL, errors: URL? = nil,
+    timeout: TimeInterval, grace: TimeInterval = 10
   ) throws -> CommandResult {
-    FileManager.default.createFile(atPath: log.path, contents: nil)
-    let handle = try FileHandle(forWritingTo: log)
-    defer { try? handle.close() }
-
-    let process = Process()
-    process.executableURL = URL(fileURLWithPath: executable)
-    process.arguments = arguments
-    process.currentDirectoryURL = directory
-    process.standardInput = FileHandle.nullDevice
-    process.standardOutput = handle
-    process.standardError = handle
-
-    let done = DispatchSemaphore(value: 0)
-    process.terminationHandler = { _ in done.signal() }
-    let start = Date()
-    try process.run()
-
-    var timedOut = false
-    if done.wait(timeout: .now() + timeout) == .timedOut {
-      timedOut = true
-      process.terminate()
-      if done.wait(timeout: .now() + 10) == .timedOut {
-        kill(process.processIdentifier, SIGKILL)
-        done.wait()
-      }
+    var actions: posix_spawn_file_actions_t?
+    posix_spawn_file_actions_init(&actions)
+    defer { posix_spawn_file_actions_destroy(&actions) }
+    let flags = O_WRONLY | O_CREAT | O_TRUNC
+    posix_spawn_file_actions_addopen(&actions, 0, "/dev/null", O_RDONLY, 0)
+    posix_spawn_file_actions_addopen(&actions, 1, output.path, flags, 0o644)
+    if let errors {
+      posix_spawn_file_actions_addopen(&actions, 2, errors.path, flags, 0o644)
+    } else {
+      posix_spawn_file_actions_adddup2(&actions, 1, 2)
     }
-    return CommandResult(
-      status: process.terminationStatus, timedOut: timedOut, seconds: Date().timeIntervalSince(start))
+    posix_spawn_file_actions_addchdir_np(&actions, directory.path)
+
+    var attributes: posix_spawnattr_t?
+    posix_spawnattr_init(&attributes)
+    defer { posix_spawnattr_destroy(&attributes) }
+    posix_spawnattr_setpgroup(&attributes, 0)
+    posix_spawnattr_setflags(&attributes, Int16(POSIX_SPAWN_SETPGROUP))
+
+    var argv: [UnsafeMutablePointer<CChar>?] = ([executable] + arguments).map { strdup($0) }
+    argv.append(nil)
+    defer { argv.forEach { free($0) } }
+    var envp: [UnsafeMutablePointer<CChar>?] = ProcessInfo.processInfo.environment.map { strdup("\($0)=\($1)") }
+    envp.append(nil)
+    defer { envp.forEach { free($0) } }
+
+    var pid: pid_t = 0
+    let start = Date()
+    let spawned = posix_spawn(&pid, executable, &actions, &attributes, argv, envp)
+    guard spawned == 0 else {
+      throw CommandFailure(description: "could not start \(executable): \(String(cString: strerror(spawned)))")
+    }
+    defer { kill(-pid, SIGKILL) }  // whatever the command left running in its group
+
+    var status: Int32 = 0
+    var timedOut = false
+    var killAt: Date?
+    while true {
+      let waited = waitpid(pid, &status, WNOHANG)
+      if waited == pid { break }
+      if waited == -1 && errno != EINTR {
+        throw CommandFailure(description: "lost track of \(executable): \(String(cString: strerror(errno)))")
+      }
+      let now = Date()
+      if let deadline = killAt {
+        if now >= deadline { kill(-pid, SIGKILL) }
+      } else if now.timeIntervalSince(start) >= timeout {
+        timedOut = true
+        kill(-pid, SIGTERM)
+        killAt = now.addingTimeInterval(grace)
+      }
+      usleep(50_000)
+    }
+    let signal = status & 0x7f
+    let code = signal == 0 ? (status >> 8) & 0xff : 128 + signal
+    return CommandResult(status: code, timedOut: timedOut, seconds: Date().timeIntervalSince(start))
   }
 
-  /// Runs a short command and returns what it printed. Its errors go to a
-  /// file of their own, so they can neither block it nor mix into the output.
-  public static func capture(_ executable: String, _ arguments: [String], in directory: URL) throws -> String {
-    let errors = FileManager.default.temporaryDirectory.appendingPathComponent("telltale-\(UUID().uuidString).err")
-    FileManager.default.createFile(atPath: errors.path, contents: nil)
-    defer { try? FileManager.default.removeItem(at: errors) }
-    let errorHandle = try FileHandle(forWritingTo: errors)
-    defer { try? errorHandle.close() }
-
-    let process = Process()
-    process.executableURL = URL(fileURLWithPath: executable)
-    process.arguments = arguments
-    process.currentDirectoryURL = directory
-    process.standardInput = FileHandle.nullDevice
-    let output = Pipe()
-    process.standardOutput = output
-    process.standardError = errorHandle
-    try process.run()
-    let data = output.fileHandleForReading.readDataToEndOfFile()
-    process.waitUntilExit()
-
-    guard process.terminationStatus == 0 else {
+  /// Runs a short command and returns what it printed. It throws if the
+  /// command fails or takes longer than `timeout`.
+  public static func capture(
+    _ executable: String, _ arguments: [String], in directory: URL, timeout: TimeInterval = 600,
+    grace: TimeInterval = 10
+  ) throws -> String {
+    let stem = FileManager.default.temporaryDirectory.appendingPathComponent("telltale-\(UUID().uuidString)")
+    let output = stem.appendingPathExtension("out")
+    let errors = stem.appendingPathExtension("err")
+    defer {
+      try? FileManager.default.removeItem(at: output)
+      try? FileManager.default.removeItem(at: errors)
+    }
+    let result = try run(
+      executable, arguments, in: directory, output: output, errors: errors, timeout: timeout, grace: grace)
+    guard result.succeeded else {
       let said = (try? String(contentsOf: errors, encoding: .utf8)) ?? ""
       let command = ([URL(fileURLWithPath: executable).lastPathComponent] + arguments).joined(separator: " ")
       throw CommandFailure(
-        description: "`\(command)` ended with status \(process.terminationStatus): "
-          + said.trimmingCharacters(in: .whitespacesAndNewlines))
+        description: "`\(command)` "
+          + (result.timedOut ? "did not finish in \(Int(timeout)) s" : "ended with status \(result.status)")
+          + ": " + said.trimmingCharacters(in: .whitespacesAndNewlines))
     }
-    return String(decoding: data, as: UTF8.self)
+    return String(decoding: try Data(contentsOf: output), as: UTF8.self)
   }
 
   /// The first file named `name` in the folders of `PATH`.
@@ -98,5 +131,16 @@ extension String {
   /// The text without terminal colour codes.
   var withoutColour: String {
     replacing(#/\u{1B}\[[0-9;]*[A-Za-z]/#, with: "")
+  }
+
+  /// The lines of the text, cut at every line feed and nowhere else, each
+  /// without a carriage return at its end.
+  ///
+  /// `split(separator: "\n")` is not that: to Swift a carriage return and a
+  /// line feed together are one character, which is not equal to "\n".
+  var lines: [String] {
+    utf8.split(separator: UInt8(ascii: "\n"), omittingEmptySubsequences: false).map { line in
+      String(decoding: line.last == UInt8(ascii: "\r") ? line.dropLast() : line, as: UTF8.self)
+    }
   }
 }
