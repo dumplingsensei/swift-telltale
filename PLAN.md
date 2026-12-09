@@ -34,10 +34,12 @@ report): above all, a change that undoes a file with test code in it is
 not judged, and an XCTest test that XCTest never ran stops "no test
 notices". Step 8 stops reading the text of test files: the tests of a
 touched test target are asked of `swift test list`, and all ten of its
-expectations pass. A review of it made seven findings, which are dealt
-with in its report: above all, the whole target of an undone file is
-looked at for test code, and the list is of every test whatever test
-library is switched off. A report for upstream of a nested test case class that
+expectations pass. Two reviews of it made thirteen findings, which are
+dealt with in its report but for one that is put to the owner: above all,
+the target of an undone file is looked at for test code with every target
+it depends on, and the list is of every test whatever test library is
+switched off. Open for the owner: what to do with a changed file that is
+no target's, such as a fixture a test reads from outside its folder. A report for upstream of a nested test case class that
 `swift test --parallel` does not run is written and waits for the owner.
 Update this line whenever the state changes, so the file stays the place to start from.
 
@@ -522,9 +524,10 @@ its expectations in `ACCEPTANCE.md` there.
   step found out. It is asked for without one.
 - A review found that a switch which turns a test library off took that
   library's tests out of the list. It is asked for without that too.
-- A change that undoes a file of a target with test code anywhere in it
-  is not judged: a test method inherited from a support library need not
-  be in the file that imports XCTest.
+- A change that undoes a source file of a target with test code anywhere
+  in it, or in a target it depends on, is not judged: a test method
+  inherited from a support library need not be in the file, or the
+  target, that imports XCTest. Objective-C files are looked at too.
 
 Open after steps 3 to 8:
 
@@ -537,6 +540,13 @@ Open after steps 3 to 8:
   Swift Testing's doing and is known there: swiftlang/swift-testing issue
   1917, open. Nothing more is reported. When it is closed, try the case
   `escape-in-message` of step 7 again.
+- **For the owner.** A changed file that is no target's is undone like
+  any file that is no test's. Where a test reads such a file as a fixture,
+  from outside its target's folder, the test fails without the change and
+  is reported as noticing it, which says nothing of the code. Three ways:
+  leave it and say so; keep such files and say which were kept; or give
+  "not determinable" where a change touches one that is not known to be
+  inert, such as documentation.
 - The tests of a touched test target are held to have passed target by
   target. By file would give more results, and needs to know which file a
   test is in: a parser, or the list's longer form for Swift Testing.

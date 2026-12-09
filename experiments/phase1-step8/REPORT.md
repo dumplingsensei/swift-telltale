@@ -7,8 +7,9 @@ code was written.
 ## Result
 
 **L1 to L10 pass**, on the second run. On the first, L2 and L3 failed: see
-"What failed first". The tool these results are of is the one after a
-review of this step: see "What the review found".
+"What failed first". The tool these results are of is the one after two
+reviews of this step: see "What the review found" and "What a second
+review found".
 
 | Expectation | Result | Evidence |
 |---|---|---|
@@ -18,19 +19,19 @@ review of this step: see "What the review found".
 | L4. Declarations the reading of text missed | pass | `notDeterminable`: 5 of the 8 tests listed for the target did not pass. The list has each of the five, and the report of the run with the change has none of them |
 | L5. A test case class nested in a type | pass | `notDeterminable`, naming `-[LibTests.Outer.Inner testNested]` |
 | L6. Step 7's made cases | pass | As step 7 had them. Where a reason was of a touched file's tests it names the target and the test |
-| L7. Undone as said, nothing private | pass | 23 of 27 cases undid something, each exactly the files it lists. 27 outputs hold none of this machine's folders or names |
+| L7. Undone as said, nothing private | pass | 23 of 28 cases undid something, each exactly the files it lists. 28 outputs hold none of this machine's folders or names |
 | L8. The other check | pass | `telltale mutants` gives what step 4 recorded for both packages |
 | L9. The receipt's checks | pass | W1, W2, W3 and W5 of step 2 of Phase 2 |
-| L10. The unit tests | pass | 135 tests in 17 suites |
+| L10. The unit tests | pass | 136 tests in 17 suites |
 
 `acceptance.json` holds the evidence and `outputs/` the tool's JSON for the
-27 fail-before cases.
+28 fail-before cases.
 
 ## What was built
 
 Where a change touches a file of a test target, fail-before asks
 
-    swift test list --skip-build <the user's arguments, but for --filter, --skip, a verbosity and a switch that turns a test library off>
+    swift test list --skip-build <the user's arguments, but for --filter, --skip, --test-product, a verbosity and a switch that turns a test library off>
 
 in the clone it has just built and tested. For each test target with a
 touched file, every test the list has for that target has to be among
@@ -50,8 +51,10 @@ its listed tests did not pass, and the first of them by name.
   they are written at behind the name, which is taken off.
 - The list takes about 2 s on swift-collections, where it has 1158 tests.
 
-Nothing else changed: not the witnesses, not the comparison of the two
-runs, not the output's schema.
+The list is looked at on the way to `noTestNotices` only. A witness is
+found before it and does not need it. The comparison of the two runs and
+the output's schema are as they were. Which changes are judged at all did
+change, by the two reviews below.
 
 ## What failed first
 
@@ -110,6 +113,51 @@ run, L6 has step 7's checks of the printed skip again, L10 needs more than
 a hundred tests to have passed. Not changed: L5 passes by the rule of step
 7 for a test XCTest said nothing of, before the list is looked at.
 
+## What a second review found
+
+Asked for by the owner, of the rework above, on ordinary packages. Six
+findings.
+
+1. **A test in an Objective-C support target was a witness**, though the
+   change had rewritten what it expects. The rework above had stopped
+   looking at files that are not Swift, to leave a README alone, and so
+   had brought this in. Files of the C family are looked at again.
+2. **Test code over two targets.** A class that imports XCTest in one
+   library, and a class that inherits from it with the test method in
+   another, which depends on the first. The change rewrote the method, and
+   the test was a witness. Now the target of an undone file is looked at
+   with every target of the package it depends on. An added case shows
+   it.
+
+   Not taken up, of the same finding: a library with a value that test
+   code in another library takes for what it expects. Undone, the tests
+   fail, and they are reported as noticing the change. That is what
+   happened: a file that is no test's was put back and a test failed. The
+   tool does not know which values are expectations. It is under "Limits".
+3. **A fixture that a test reads, kept outside the test target's folder**,
+   is undone as any file that is no test's, and the test that reads it is
+   then a witness of a change to its own fixture. Right, and older than
+   this step. Not changed here: what to do with a changed file that
+   belongs to no target is a question of what the check is of, and it is
+   put to the owner. It is under "Limits" and in the plan's open list.
+4. **A Swift Testing test with fewer arguments without the change** reads
+   the same. Known.
+5. **A file in the folder of two targets was taken for one of them**, and
+   a package with such a layout was stopped for test code in a target the
+   file is not of. A file is a target's now only if it is that target's
+   source, or in the folder of that target and no other.
+6. **Counts without what they are of.** The summary said "1 fail" of two
+   tests of one name, beside a count of tests by entry. It says "counted
+   by name" now. And a reason gave a number of files with test code, with
+   no whole: it gives it of the files to undo.
+
+Also from it: the list was narrowed by `--test-product`, which is taken
+off now. An output said of files that they were put back when it had
+stopped before putting anything back: now it says so only once the commit
+without the change is checked out. A block comment or a string that names
+XCTest still makes a file one that is taken for test code, and the reason
+says what was seen and not more.
+
 ## What is different from step 7
 
 - **A change that touches Swift Testing tests can give `noTestNotices`.**
@@ -144,9 +192,19 @@ a hundred tests to have passed. Not changed: L5 passes by the rule of step
   unless a filter leaves that test out and its target is not touched.
   That is `swift test`'s doing. A report for upstream is written and
   waits for the owner.
-- **A change that undoes a file of a target with test code in it is not
-  judged**, whichever file of the target has the test code. A library
-  with one test declared in it is such a target.
+- **A change that undoes a source file of a target with test code in it,
+  or of a target that depends on one, is not judged.** A library with one
+  test declared in it is such a target. So is one with a block comment or
+  a string that names XCTest: the test is on the text.
+- **A changed file that is no target's is undone**, whatever it is: a
+  README, a script, a fixture a test reads from outside its own folder.
+  For the last, the test that reads it fails without the change and is
+  reported as noticing it. Open, for the owner.
+- **A library with a value that tests take for what they expect** is code
+  like any other. A change to that value is noticed by those tests, and
+  is reported so.
+- **Test code in another package** that a target depends on is not
+  looked at.
 - The limits of step 7 that are not of the scan stand.
 
 ## Reproducing
@@ -155,8 +213,8 @@ a hundred tests to have passed. Not changed: L5 passes by the rule of step
 swift build -j 4
 python3 experiments/phase1-step8/accept.py run unit printed-quiet printed-noticed printed-skip crash-xctest \
     crash-swift-testing same-name skips-itself skips-without skips-without-printed exits-early \
-    split-declaration tests-in-library st-touched st-left-out odd-declarations nested-class failing-with \
-    tests-not-run added-file tests-only one-left-out
+    split-declaration tests-in-library st-touched st-left-out odd-declarations nested-class st-switched-off \
+    inherited-in-support inherited-across-targets failing-with tests-not-run added-file tests-only one-left-out
 python3 experiments/phase1-step8/accept.py run 888 885 825 827
 python3 experiments/phase1-step8/accept.py run mutants-fixture mutants-early
 python3 experiments/phase1-step8/accept.py old

@@ -369,6 +369,7 @@ public struct PackageLayout: Sendable {
       let path: String
       let sources: [String]?
       let resources: [Resource]?
+      let target_dependencies: [String]?
     }
     let path: String?
     let targets: [Target]
@@ -398,6 +399,8 @@ public struct PackageLayout: Sendable {
   private let owners: [String: Int]
   /// Folders named as resources, with the target that names them.
   private let resourceFolders: [(path: String, target: Int)]
+  /// For each target, the targets of the package it depends on, by name.
+  private let dependencies: [String: [String]]
   public let targets: [Target]
 
   public init(describeJSON: Data) throws {
@@ -431,6 +434,7 @@ public struct PackageLayout: Sendable {
     self.kinds = kinds
     self.owners = owners
     self.resourceFolders = resourceFolders
+    dependencies = Dictionary(description.targets.map { ($0.name, $0.target_dependencies ?? []) }, uniquingKeysWith: { one, _ in one })
     targets = description.targets.map {
       Target(name: $0.name, module: $0.c99name ?? $0.name, isTest: $0.type == "test", path: $0.path)
     }
@@ -453,11 +457,28 @@ public struct PackageLayout: Sendable {
     return targets.contains { $0.isTest && $0.path == "." } ? .unclear : .notTests
   }
 
-  /// The target a path belongs to, with that target's source files, or nil if it is no target's.
-  public func target(of path: String) -> (target: Target, sources: [String])? {
-    let inside = targets.indices.filter { targets[$0].path != "." && path.hasPrefix(targets[$0].path + "/") }
-    guard let index = owners[path] ?? inside.max(by: { targets[$0].path.count < targets[$1].path.count }) else { return nil }
-    return (targets[index], kinds.keys.filter { owners[$0] == index }.sorted())
+  /// The target a path belongs to, or nil if that cannot be told: it is a source of that target, or
+  /// it is in the folder of that target and of no other. Two targets can share a folder and each name
+  /// its sources, and a file there that neither names is not known to be either's.
+  public func target(of path: String) -> Target? {
+    if let index = owners[path] { return targets[index] }
+    let inside = targets.filter { $0.path != "." && path.hasPrefix($0.path + "/") }
+    return inside.count == 1 ? inside[0] : nil
+  }
+
+  /// A target and every target of the package it depends on, directly or through another, with the
+  /// source files of each. A class of one target can inherit from a class of another it depends on.
+  public func withDependencies(_ target: Target) -> [(target: String, sources: [String])] {
+    var (names, queue) = ([target.name], [target.name])
+    while let name = queue.popLast() {
+      for next in dependencies[name] ?? [] where !names.contains(next) {
+        names.append(next)
+        queue.append(next)
+      }
+    }
+    return names.sorted().map { name in
+      (name, kinds.keys.filter { path in owners[path].map { targets[$0].name == name } ?? false }.sorted())
+    }
   }
 
   /// The test target a path is known to belong to.

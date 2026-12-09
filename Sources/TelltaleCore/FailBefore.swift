@@ -77,7 +77,7 @@ public struct FailBeforeReport: Codable, Sendable, Equatable {
     switch result {
     case .testsNotice:
       out.append("Tests fail without the change. Of the \(tests.passedWithTheChange) that passed with it:")
-      out.append("  \(tests.failWithoutIt.count) fail")
+      out.append("  \(tests.failWithoutIt.count) fail, counted by name")
       for name in tests.failWithoutIt.prefix(20) { out.append("    \(name)") }
       if tests.failWithoutIt.count > 20 { out.append("    and \(tests.failWithoutIt.count - 20) more") }
       out.append("  \(tests.notReportedWithoutIt) are in no report of the tests, which shows nothing either way")
@@ -167,7 +167,10 @@ public struct FailBeforeRun {
     let (git, head, mergeBase, work) = (setup.git, setup.head, setup.mergeBase, setup.work)
     var report = FailBeforeReport(
       result: .notDeterminable, commit: head, mergeBase: mergeBase, testArguments: options.testArguments)
+    // Whether the commit without the change was checked out. Until then nothing is undone.
+    var undid = false
     func finish(_ result: FailBeforeReport.Result, _ reason: String? = nil) -> FailBeforeReport {
+      if !undid { (report.filesPutBack, report.filesRemoved) = ([], []) }
       report.result = result
       report.reason = reason
       report.scrub(with: setup.scrubber)
@@ -213,12 +216,11 @@ public struct FailBeforeRun {
     var undo: [String] = []
     var testCode: [(path: String, why: String)] = []
     // For each target that is not a test target: its first source file with test code in it, if any.
-    var testCodeIn: [String: String?] = [:]
+    var testCodeIn: [String: (target: String, file: String)?] = [:]
     var touched: [TouchedTests] = []
     for change in try git.changedPaths(from: mergeBase, to: head) {
       // A submodule is a commit of another repository, and which of its files a build would use is not in this one.
       for commit in [mergeBase, head] where try git.entry(change.path, at: commit)?.type == "commit" {
-        (report.filesPutBack, report.filesRemoved) = ([], [])
         return finish(.notDeterminable, "the change touches a submodule, \(change.path), which is not supported")
       }
       if Self.isManifest(change.path) {
@@ -230,30 +232,34 @@ public struct FailBeforeRun {
         report.filesKept.append(.init(path: change.path, why: "test"))
         touched.append(TouchedTests(module: target.module, file: change.path))
       case .unclear:
-        (report.filesPutBack, report.filesRemoved) = ([], [])
         return finish(
           .notDeterminable,
           "the package has a test target at its root, and \(change.path) is no target's source or resource, so whether "
             + "it is the tests' cannot be told")
       case .notTests:
         // Test code that is not a test target's: a class that tests inherit from, a test declared beside
-        // the code. Undone, it makes other tests of the ones that are kept. It can be in this file, or
-        // this file can hold a test of a class that another file of its target declares.
-        if change.path.hasSuffix(".swift") {
+        // the code. Undone, it makes other tests of the ones that are kept. It can be in this file. Or
+        // this file can hold a test of a class that another file declares, of its target or of a target
+        // that one depends on.
+        if Self.isSourceCode(change.path) {
           let versions = try [mergeBase, head].compactMap { try git.file(change.path, at: $0) }
           if versions.contains(where: { Self.holdsTestCode(String(decoding: $0.bytes, as: UTF8.self)) }) {
-            testCode.append((change.path, "it names XCTest or Testing in its code, as a file with test code does"))
-          } else if let (target, sources) = layout.target(of: change.path) {
+            testCode.append((change.path, "it names XCTest or Testing in its code, as test code does"))
+          } else if let target = layout.target(of: change.path) {
             if testCodeIn[target.name] == nil {
-              testCodeIn[target.name] = .some(
-                sources.first { path in
-                  path.hasSuffix(".swift")
+              var found: (target: String, file: String)?
+              for (name, sources) in layout.withDependencies(target) where found == nil {
+                let holder = sources.first { path in
+                  Self.isSourceCode(path)
                     && ((try? String(contentsOf: withClone.appendingPathComponent(path), encoding: .utf8)).map(Self.holdsTestCode) ?? false)
-                })
+                }
+                if let holder { found = (name, holder) }
+              }
+              testCodeIn[target.name] = .some(found)
             }
-            if let holder = testCodeIn[target.name] ?? nil {
-              testCode.append(
-                (change.path, "its target \(target.name) has test code in it (\(holder) names XCTest or Testing), which this file can be part of"))
+            if let (holder, file) = testCodeIn[target.name] ?? nil {
+              let whose = holder == target.name ? "its target \(holder)" : "\(holder), a target that its target \(target.name) depends on,"
+              testCode.append((change.path, "\(whose) has a file that names XCTest or Testing, as test code does (\(file)), which this file can be part of"))
             }
           }
         }
@@ -270,19 +276,21 @@ public struct FailBeforeRun {
       let list = try Shell.run(
         options.swift, ["test", "list", "--skip-build"] + Self.listArguments(setup.testArguments), in: withClone,
         output: work.appendingPathComponent("list.log"), errors: work.appendingPathComponent("list.err"), timeout: options.timeout)
-      let output = (try? String(contentsOf: work.appendingPathComponent("list.log"), encoding: .utf8)) ?? ""
       if list.timedOut {
         listed = .failed("swift test list did not finish in \(Int(options.timeout)) s")
+      } else if list.status != 0 {
+        listed = .failed("swift test list ended with status \(list.status)")
+      } else if let output = try? String(contentsOf: work.appendingPathComponent("list.log"), encoding: .utf8) {
+        listed = .tests(Self.tests(inList: output))
       } else {
-        listed = list.status == 0 ? .tests(Self.tests(inList: output)) : .failed("swift test list ended with status \(list.status)")
+        listed = .failed("what swift test list wrote could not be read")
       }
     }
     if let (path, why) = testCode.first {
-      // Nothing is undone for this, so nothing is said to have been.
-      (report.filesPutBack, report.filesRemoved) = ([], [])
       return finish(
         .notDeterminable,
-        "the change touches \(path), which is no test target's, and \(why) (\(testCode.count) such file(s)). Undone, it could make "
+        "the change touches \(path), which is no test target's, and \(why) (\(testCode.count) of the \(undo.count) files to undo are "
+          + "such). Undone, it could make "
           + "other tests of those that are kept, so the two runs would not be known to be of the same tests")
     }
 
@@ -305,6 +313,7 @@ public struct FailBeforeRun {
       return finish(.notDeterminable, "without the change the project tracks .build, by some spelling, which the build writes")
     }
     try without.checkOut(undone)
+    undid = true
     guard try without.uncommitted().isEmpty else {
       return finish(.notDeterminable, "git does not check the commit without the change out as it stores it (a line-ending or filter setting)")
     }
@@ -370,12 +379,19 @@ public struct FailBeforeRun {
     return finish(compared.result, compared.reason)
   }
 
-  /// Whether a Swift file holds test code, by a test on its text: it imports XCTest or Testing, or
-  /// names a test case class, a test or a suite, on a line that is not a comment.
+  /// Whether a path is a file of source code, by its ending: Swift, or one of the C family.
+  static func isSourceCode(_ path: String) -> Bool {
+    ["swift", "m", "mm", "h", "c", "cc", "cpp", "hpp"].contains((path as NSString).pathExtension.lowercased())
+  }
+
+  /// Whether a source file holds test code, by a test on its text: it names XCTest, imports Testing, or
+  /// names a test or a suite, on a line that is not a `//` comment. That is how a Swift file and an
+  /// Objective-C file import XCTest and name its test case class. A block comment or a string that
+  /// names one of them counts too: a file is rather taken for test code than missed.
   static func holdsTestCode(_ text: String) -> Bool {
     text.lines.contains { line in
       !line.drop(while: { $0 == " " || $0 == "\t" }).hasPrefix("//")
-        && line.contains(#/\bimport\s+(XCTest|Testing)\b|\bXCTestCase\b|@Test\b|@Suite\b/#)
+        && line.contains(#/\bXCTest\b|\bXCTestCase\b|\bimport\s+Testing\b|@Test\b|@Suite\b/#)
     }
   }
 
@@ -412,9 +428,9 @@ public struct FailBeforeRun {
         out.append(argument)
       } else if isValue {
         isValue = false
-      } else if ["--filter", "--skip"].contains(argument) {
+      } else if ["--filter", "--skip", "--test-product"].contains(argument) {
         isValue = true
-      } else if !argument.hasPrefix("--filter=") && !argument.hasPrefix("--skip=") && !MutantsOptions.verbosity.contains(argument),
+      } else if !["--filter=", "--skip=", "--test-product="].contains(where: argument.hasPrefix), !MutantsOptions.verbosity.contains(argument),
         argument.wholeMatch(of: #/--(enable|disable|no-enable)-(experimental-)?(swift-testing|xctest)(=.*)?/#) == nil
       {
         isForAnotherTool = MutantsOptions.passedOn.contains(argument)
@@ -568,7 +584,6 @@ public struct FailBeforeRun {
     guard !passedWith.isEmpty else {
       return answer(.notDeterminable, "no test passed with the change, so that none fails without it says nothing")
     }
-    let passedCases = with.passed
     // A change to tests that did not run is never "no test fails". Every test of a test target the change
     // touches has to have passed with the change, as often as `swift test` lists it. By target and not
     // by file: the list does not say which file a test is in.
