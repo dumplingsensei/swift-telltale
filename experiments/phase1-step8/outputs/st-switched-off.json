@@ -1,0 +1,33 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "c11754a1b2084b8ed04365adf29f9ad8747062c4",
+  "filesKept" : [
+    {
+      "path" : "Tests/NewTests/NewTests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/Lib/Lib.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "ed18c2a16edf6772de77490caaf2bc4d483a2495",
+  "reason" : "the change touches Tests/NewTests/NewTests.swift, and 4 of the 4 tests swift test lists for its target NewTests did not pass with the change (the first is NewTests.First/extra()): they did not run, or were skipped, so that every test passes without the change says nothing of them",
+  "result" : "notDeterminable",
+  "schema" : "telltale.failBefore/1",
+  "testArguments" : [
+    "--disable-swift-testing"
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 3,
+    "withTheChange" : 3
+  }
+}

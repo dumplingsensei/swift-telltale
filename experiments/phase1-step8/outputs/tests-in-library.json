@@ -13,7 +13,7 @@
 
   ],
   "mergeBase" : "4eb605b964f3a20a7f447b28cad445c811555176",
-  "reason" : "the change touches Sources/Lib/Lib.swift, which is no test target's and holds test code (it names XCTest or Testing; 1 such file(s)). Undone, it would make other tests of those that are kept, so the two runs would not be of the same tests",
+  "reason" : "the change touches Sources/Lib/Lib.swift, which is no test target's, and it names XCTest or Testing in its code, as a file with test code does (1 such file(s)). Undone, it could make other tests of those that are kept, so the two runs would not be known to be of the same tests",
   "result" : "notDeterminable",
   "schema" : "telltale.failBefore/1",
   "testArguments" : [

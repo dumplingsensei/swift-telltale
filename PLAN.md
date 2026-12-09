@@ -34,7 +34,10 @@ report): above all, a change that undoes a file with test code in it is
 not judged, and an XCTest test that XCTest never ran stops "no test
 notices". Step 8 stops reading the text of test files: the tests of a
 touched test target are asked of `swift test list`, and all ten of its
-expectations pass. A report for upstream of a nested test case class that
+expectations pass. A review of it made seven findings, which are dealt
+with in its report: above all, the whole target of an undone file is
+looked at for test code, and the list is of every test whatever test
+library is switched off. A report for upstream of a nested test case class that
 `swift test --parallel` does not run is written and waits for the owner.
 Update this line whenever the state changes, so the file stays the place to start from.
 
@@ -517,6 +520,11 @@ its expectations in `ACCEPTANCE.md` there.
   test notices".
 - With a verbosity the list has another form, which the first runs of the
   step found out. It is asked for without one.
+- A review found that a switch which turns a test library off took that
+  library's tests out of the list. It is asked for without that too.
+- A change that undoes a file of a target with test code anywhere in it
+  is not judged: a test method inherited from a support library need not
+  be in the file that imports XCTest.
 
 Open after steps 3 to 8:
 

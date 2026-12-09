@@ -1,0 +1,30 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "9277ff7c0e350c633672c4dbd2a5e94ad6e57702",
+  "filesKept" : [
+
+  ],
+  "filesPutBack" : [
+
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "8c863b7307ab4b216b74af0126fbc53863bde99b",
+  "reason" : "the change touches Sources/Support/Shared.swift, which is no test target's, and its target Support has test code in it (Sources/Support/Root.swift names XCTest or Testing), which this file can be part of (1 such file(s)). Undone, it could make other tests of those that are kept, so the two runs would not be known to be of the same tests",
+  "result" : "notDeterminable",
+  "schema" : "telltale.failBefore/1",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 8,
+    "withTheChange" : 8
+  }
+}

@@ -7,29 +7,30 @@ code was written.
 ## Result
 
 **L1 to L10 pass**, on the second run. On the first, L2 and L3 failed: see
-"What failed first".
+"What failed first". The tool these results are of is the one after a
+review of this step: see "What the review found".
 
 | Expectation | Result | Evidence |
 |---|---|---|
-| L1. The four pull requests | pass | #888 and #885 `testsNotice` with the two witnesses each had, #825 `noTestNotices` with 36 tests, #827 `doesNotBuildWithoutIt`. #825 touches a test file, and the list has 36 tests of its target. The outputs for #885, #888 and #825 are the same bytes as step 6's |
+| L1. The four pull requests | pass | #888 and #885 `testsNotice` with the two witnesses each had, #825 `noTestNotices` with 36 tests, #827 `doesNotBuildWithoutIt`. #825 touches a test file, and the 36 tests the list has of its target are the 36 of the report. The outputs for #885, #888 and #825 are the same bytes as step 6's |
 | L2. A touched file of Swift Testing tests | pass | `noTestNotices`, 7 of 7 tests. Step 7's tool on that commit: `notDeterminable`, "which tests that file defines is not worked out" |
 | L3. A Swift Testing test a filter leaves out | pass | `notDeterminable`: 2 of the 4 tests listed for the target did not pass, the first `NewTests.Second/prints()` |
-| L4. Declarations the reading of text missed | pass | `notDeterminable`: 5 of the 8 tests listed for the target did not pass. The list has each of the five |
+| L4. Declarations the reading of text missed | pass | `notDeterminable`: 5 of the 8 tests listed for the target did not pass. The list has each of the five, and the report of the run with the change has none of them |
 | L5. A test case class nested in a type | pass | `notDeterminable`, naming `-[LibTests.Outer.Inner testNested]` |
 | L6. Step 7's made cases | pass | As step 7 had them. Where a reason was of a touched file's tests it names the target and the test |
-| L7. Undone as said, nothing private | pass | 22 of 25 cases undid something, each exactly the files it lists. 25 outputs hold none of this machine's folders or names |
+| L7. Undone as said, nothing private | pass | 23 of 27 cases undid something, each exactly the files it lists. 27 outputs hold none of this machine's folders or names |
 | L8. The other check | pass | `telltale mutants` gives what step 4 recorded for both packages |
 | L9. The receipt's checks | pass | W1, W2, W3 and W5 of step 2 of Phase 2 |
 | L10. The unit tests | pass | 135 tests in 17 suites |
 
 `acceptance.json` holds the evidence and `outputs/` the tool's JSON for the
-25 fail-before cases.
+27 fail-before cases.
 
 ## What was built
 
 Where a change touches a file of a test target, fail-before asks
 
-    swift test list --skip-build <the user's arguments, but for --filter, --skip and a verbosity>
+    swift test list --skip-build <the user's arguments, but for --filter, --skip, a verbosity and a switch that turns a test library off>
 
 in the clone it has just built and tested. For each test target with a
 touched file, every test the list has for that target has to be among
@@ -44,7 +45,9 @@ its listed tests did not pass, and the first of them by name.
   Testing tests is never judged.
 - **A name in the list is matched to its name in the reports.** An XCTest
   test `Module.Class/method` is `-[Module.Class method]`. A Swift Testing
-  test is the same in both but for `/` and `.` between its parts.
+  test is the same in both but for `/` and `.` between its parts. A name
+  in backticks can have either in it. Two tests of one name have the place
+  they are written at behind the name, which is taken off.
 - The list takes about 2 s on swift-collections, where it has 1158 tests.
 
 Nothing else changed: not the witnesses, not the comparison of the two
@@ -63,6 +66,49 @@ safe way to be wrong, and it was wrong.
 
 The list is now asked for without a verbosity, and a line in the longer
 form is read too.
+
+## What the review found
+
+One review, by a second model, of this step and of the rework before it,
+on ordinary packages only. Seven findings, each held against the code.
+
+1. **A test inherited from a support library was still a witness**
+   where the file with the test method names neither XCTest nor Testing,
+   and another file of its target imports XCTest. The rework before this
+   step looked at the undone file alone. Now the whole target of an
+   undone file is looked at: if any of its sources has test code, the
+   change is not judged. The added case had `testsNotice` for a test whose
+   expected value the change had rewritten, and has `notDeterminable`.
+   This takes back what the rework before had given: a test in a library
+   file the change does not touch stops the judging again, if the change
+   touches another file of that library.
+2. **With `--disable-swift-testing`, a Swift Testing test the change
+   added was not in the list**, since the switch went to the list too, and
+   the result was `noTestNotices`. This step brought that in. The list is
+   now asked for without such a switch, so it is of every test, and the
+   added case has `notDeterminable`: 4 of the 4 tests of the target did
+   not pass.
+3. **A Swift Testing name in backticks with `.` or `/` in it** was cut at
+   those, and a package with one got `notDeterminable` for nothing. Names
+   are split outside backticks now.
+4. **A test case class renamed with `@objc(...)`** stops `noTestNotices`
+   though it ran. Known, and under step 7's limits.
+5. **A comment that names `XCTestCase`** made a file one with test code
+   in it, and the reason said so as a fact. A comment line is no longer
+   looked at, only Swift files are, and the reason says what was seen.
+6. **A Swift Testing test with fewer arguments without the change** reads
+   the same. Known.
+7. **Reasons that said more than was seen**: a list that did not finish
+   was said to have ended with a status, and an output that stopped
+   before anything was undone could say of a file that it was put back.
+   Both put right.
+
+It also found five checks of this step's runner that showed less than
+the report said, and four are stricter now: L1 holds the tests of the
+list against those of the report by name, L4 looks that the five did not
+run, L6 has step 7's checks of the printed skip again, L10 needs more than
+a hundred tests to have passed. Not changed: L5 passes by the rule of step
+7 for a test XCTest said nothing of, before the list is looked at.
 
 ## What is different from step 7
 
@@ -94,9 +140,13 @@ form is read too.
   `noTestNotices` for a change that touches tests, with the reason. None
   was met: the four pull requests pass package traits.
 - **A test case class nested in a type** is in the list and is never run
-  by `swift test --parallel`, so a package with one never gets
-  `noTestNotices`. That is `swift test`'s doing. A report for upstream is
-  written and waits for the owner.
+  by `swift test --parallel`. A package with one gets no `noTestNotices`
+  unless a filter leaves that test out and its target is not touched.
+  That is `swift test`'s doing. A report for upstream is written and
+  waits for the owner.
+- **A change that undoes a file of a target with test code in it is not
+  judged**, whichever file of the target has the test code. A library
+  with one test declared in it is such a target.
 - The limits of step 7 that are not of the scan stand.
 
 ## Reproducing
