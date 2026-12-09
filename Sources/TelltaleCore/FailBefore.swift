@@ -410,11 +410,14 @@ public struct FailBeforeRun {
 
     // A file that was there with the change and is not now, or cannot be read. Swift Testing writes its
     // own from the process its tests run in, and writes none, or a part of one, if that process dies.
+    // `swift test` reads what that process wrote before the file is where it was asked for, and leaves
+    // none if it cannot: a failure's message with an escape character in it does that on Swift 6.4.2.
     let lost = with.read.subtracting(without.read).sorted()
     if let library = lost.first {
       let why =
         without.unusable[library].map { "cannot be read (\($0))" }
-        ?? "was not written, as when the process the tests run in dies; which test it was in is not in a report"
+        ?? "was not written, as when the process the tests run in dies, or when swift test cannot read what that process "
+        + "wrote; which test it was in is not in a report"
       return answer(
         .notDeterminable,
         "without the change no test that passed with it is reported as failed, and the report of \(library.title)'s tests \(why)")

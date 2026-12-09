@@ -142,7 +142,12 @@ def check_split():
 def check_escape():
     result, evidence = summed([("escape-in-message", dict(result="testsNotice", exit_status=0, passed=(7, 7), failing=["NewTests.First/coloured()"]))])
     if result != "pass":
-        return result, evidence
+        # What was there in place of what Y4 expects, for the report.
+        work = WORK / "escape-in-message-work"
+        said = [line for line in (work / "without.err").read_text(errors="replace").splitlines() if line.startswith("error: ")]
+        written = (work / "without-swift-testing.xml").exists()
+        return result, (evidence if isinstance(evidence, list) else [evidence]) + [
+            f"the report of Swift Testing's tests of the run without the change is there: {written}; swift test said: {said[:2]}"]
     if b"\x1b[31m" not in (WORK / "escape-in-message-work" / "without-swift-testing.xml").read_bytes():
         return "fail", ["the report of the run without the change holds no escape character, so the case shows nothing"]
     return "pass", evidence + ["the report file of the run without the change holds the escape character as a byte"]
