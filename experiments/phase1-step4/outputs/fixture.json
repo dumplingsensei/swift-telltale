@@ -1,0 +1,318 @@
+{
+  "attempts" : [
+    {
+      "detail" : "Sources/Lib/Lib.swift:11: referencing operator function '<=' on 'Comparable' requires that 'Rank' conform to 'Comparable'",
+      "ended" : "buildFailed",
+      "linesLeftOut" : [
+
+      ]
+    },
+    {
+      "ended" : "ran",
+      "linesLeftOut" : [
+        {
+          "line" : 11,
+          "path" : "Sources/Lib/Lib.swift"
+        }
+      ]
+    }
+  ],
+  "baseline" : {
+    "sameInInstrumentedBuild" : true,
+    "skipped" : 0,
+    "tests" : 5
+  },
+  "commit" : "b4b7a517c0ded0cded4a391340f57f161dbd831d",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 5,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 33,
+      "changedInTestFiles" : 15,
+      "withMutants" : 8,
+      "withoutMutants" : 20
+    },
+    "mutants" : {
+      "killed" : 7,
+      "notDeterminable" : 5,
+      "notReached" : 2,
+      "survived" : 3,
+      "testedButNotReported" : 0,
+      "total" : 17
+    }
+  },
+  "coverage" : {
+    "filesNotUsed" : [
+
+    ],
+    "read" : true
+  },
+  "files" : [
+    {
+      "changedLines" : 33,
+      "lines" : [
+        {
+          "line" : 5,
+          "mutants" : [
+            {
+              "after" : "<=",
+              "before" : "<",
+              "column" : 13,
+              "mutationOperator" : "RelationalBoundary",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "!=",
+              "before" : "<",
+              "column" : 13,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "false",
+              "before" : "a.value < b.value",
+              "column" : 22,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "a.value < b.value"
+        },
+        {
+          "line" : 11,
+          "mutants" : [
+            {
+              "after" : "<=",
+              "before" : "<",
+              "column" : 5,
+              "detail" : "the build failed at its code: referencing operator function '<=' on 'Comparable' requires that 'Rank' conform to 'Comparable'",
+              "mutationOperator" : "RelationalBoundary",
+              "ranInBaseline" : true,
+              "reason" : "doesNotCompile",
+              "verdict" : "notDeterminable"
+            },
+            {
+              "after" : "!=",
+              "before" : "<",
+              "column" : 5,
+              "detail" : "left out with its line: the build failed at another mutant there, or on a line that reads the same",
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "reason" : "leftOutWithItsLine",
+              "verdict" : "notDeterminable"
+            },
+            {
+              "after" : "false",
+              "before" : "a < b",
+              "column" : 8,
+              "detail" : "left out with its line: the build failed at another mutant there, or on a line that reads the same",
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "reason" : "leftOutWithItsLine",
+              "verdict" : "notDeterminable"
+            },
+            {
+              "after" : "a < b ? b :  a",
+              "before" : "a < b ? a : b",
+              "column" : 16,
+              "detail" : "left out with its line: the build failed at another mutant there, or on a line that reads the same",
+              "mutationOperator" : "SwapTernary",
+              "ranInBaseline" : true,
+              "reason" : "leftOutWithItsLine",
+              "verdict" : "notDeterminable"
+            }
+          ],
+          "text" : "a < b ? a : b"
+        },
+        {
+          "line" : 16,
+          "mutants" : [
+            {
+              "after" : "<=",
+              "before" : "<",
+              "column" : 11,
+              "mutationOperator" : "RelationalBoundary",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "!=",
+              "before" : "<",
+              "column" : 11,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "false",
+              "before" : "i < n",
+              "column" : 14,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "while i < n {"
+        },
+        {
+          "line" : 17,
+          "mutants" : [
+            {
+              "after" : "-",
+              "before" : "+",
+              "column" : 11,
+              "detail" : "its test run was stopped at the time limit of 20 s",
+              "mutationOperator" : "ChangeArithmeticOperator",
+              "ranInBaseline" : true,
+              "reason" : "timedOut",
+              "verdict" : "notDeterminable"
+            }
+          ],
+          "text" : "i = i + 1"
+        },
+        {
+          "line" : 19,
+          "mutants" : [
+            {
+              "after" : "0",
+              "before" : "i",
+              "column" : 10,
+              "mutationOperator" : "ReplaceReturnValue",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "return i"
+        },
+        {
+          "line" : 23,
+          "mutants" : [
+            {
+              "after" : "0",
+              "before" : "x + 1",
+              "column" : 3,
+              "mutationOperator" : "ReplaceReturnValue",
+              "ranInBaseline" : false,
+              "verdict" : "notReached"
+            },
+            {
+              "after" : "-",
+              "before" : "+",
+              "column" : 5,
+              "mutationOperator" : "ChangeArithmeticOperator",
+              "ranInBaseline" : false,
+              "verdict" : "notReached"
+            }
+          ],
+          "text" : "x + 1"
+        },
+        {
+          "line" : 28,
+          "mutants" : [
+            {
+              "after" : "0",
+              "before" : "a + b",
+              "column" : 3,
+              "mutationOperator" : "ReplaceReturnValue",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "a + b"
+        },
+        {
+          "line" : 32,
+          "mutants" : [
+            {
+              "after" : "0",
+              "before" : "n - 1",
+              "column" : 3,
+              "mutationOperator" : "ReplaceReturnValue",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "+",
+              "before" : "-",
+              "column" : 5,
+              "mutationOperator" : "ChangeArithmeticOperator",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "n - 1"
+        }
+      ],
+      "linesWithoutMutants" : [
+        [
+          1,
+          4
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          22,
+          22
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          29,
+          29
+        ],
+        [
+          31,
+          31
+        ],
+        [
+          33,
+          33
+        ]
+      ],
+      "path" : "Sources/Lib/Lib.swift"
+    }
+  ],
+  "mergeBase" : "3b6d7e140ae40dc5da2e94cd390b29db6ea0cf76",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+
+  ],
+  "tool" : {
+    "executableSHA256" : "6fa643f53b31eeace9384a9ffbed99f268b128ea6248f463c5d77e392faf9eaa",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407",
+    "version" : "0.1.0"
+  }
+}

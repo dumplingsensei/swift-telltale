@@ -289,10 +289,8 @@ public struct MutantsRun {
         // Line coverage of the unchanged project's run, checked against what the mutants themselves show.
         var note = MutantsReport.CoverageNote(read: false)
         do {
-          let file = try Shell.capture(
-            options.swift, ["test", "--show-codecov-path"] + options.testArguments, in: baselineClone
-          ).trimmingCharacters(in: .whitespacesAndNewlines)
-          let coverage = try Coverage(exportJSON: try Data(contentsOf: URL(fileURLWithPath: file)))
+          let coverage = try Coverage(
+            exportJSON: try exportCoverage(of: baselineClone, to: work.appendingPathComponent("coverage.json")))
           var names: [String: String?] = [:]
           let checked = CoverageCheck.ranInBaseline(judgements: judged) { key in
             if names[key.path] == nil { names[key.path] = .some(coverage.name(of: key.path, builtIn: baselineClone)) }
@@ -437,6 +435,45 @@ public struct MutantsRun {
           switchIDs: Dictionary(uniqueKeysWithValues: plan.mutants.map { ($0.key, $0.id) }), results: results,
           logs: logs, baseline: TestLog.parse(baselineText)))
     }
+  }
+
+  /// Line coverage of the test run just made in `clone`, over every test bundle of the package.
+  ///
+  /// The file `swift test` writes itself is not used. It is an export over
+  /// one test bundle, so a package with several holds the source files of
+  /// one bundle's targets only. The profile data it is made from holds
+  /// them all, so the export is made again here with every bundle named.
+  func exportCoverage(of clone: URL, to file: URL) throws -> Data {
+    let files = FileManager.default
+    let codecov = URL(
+      fileURLWithPath: try Shell.capture(
+        options.swift, ["test", "--show-codecov-path"] + options.testArguments, in: clone
+      ).trimmingCharacters(in: .whitespacesAndNewlines)
+    ).deletingLastPathComponent()
+    let profile = codecov.appendingPathComponent("default.profdata")
+    guard files.fileExists(atPath: profile.path) else {
+      throw CommandFailure(description: "the test run left no profile data")
+    }
+    // A test bundle is a folder with the binary inside it on macOS, and the binary itself elsewhere.
+    let products = codecov.deletingLastPathComponent()
+    let binaries = try files.contentsOfDirectory(at: products, includingPropertiesForKeys: nil)
+      .filter { $0.pathExtension == "xctest" }.sorted { $0.path < $1.path }
+      .map { bundle -> URL in
+        let inside = bundle.appendingPathComponent("Contents/MacOS")
+          .appendingPathComponent(bundle.deletingPathExtension().lastPathComponent)
+        return files.fileExists(atPath: inside.path) ? inside : bundle
+      }
+    guard let first = binaries.first else { throw CommandFailure(description: "the build left no test bundle") }
+    guard let tool = (try? Shell.capture("/usr/bin/xcrun", ["-f", "llvm-cov"], in: clone))?
+      .trimmingCharacters(in: .whitespacesAndNewlines) ?? Shell.find("llvm-cov")
+    else { throw CommandFailure(description: "no llvm-cov was found") }
+    let exported = try Shell.run(
+      tool, ["export", "-instr-profile=\(profile.path)", first.path] + binaries.dropFirst().flatMap { ["-object", $0.path] },
+      in: clone, output: file, errors: file.appendingPathExtension("err"), timeout: 600)
+    guard exported.succeeded else {
+      throw CommandFailure(description: "llvm-cov export ended with status \(exported.status)")
+    }
+    return try Data(contentsOf: file)
   }
 
   /// SwiftMutator's configuration file. Each argument is written as a JSON
