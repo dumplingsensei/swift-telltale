@@ -1,6 +1,5 @@
 {
   "buildErrors" : [
-    "Tests/BasicContainersTests/RigidDictionaryTests.swift:562: referencing instance method 'hash(into:)' on 'RigidDictionary' requires that 'Key' (aka 'LifetimeTrackedStruct<Int>') conform to 'Copyable'",
     "Tests/BasicContainersTests/UniqueDictionaryTests.swift:429: referencing instance method 'isTriviallyIdentical(to:)' on 'UniqueDictionary' requires that 'Key' (aka 'LifetimeTrackedStruct<Int>') conform to 'Copyable'",
     "Tests/BasicContainersTests/UniqueDictionaryTests.swift:429: referencing instance method 'isTriviallyIdentical(to:)' on 'UniqueDictionary' requires that 'Value' (aka 'LifetimeTrackedStruct<Int>') conform to 'Copyable'",
     "Tests/BasicContainersTests/UniqueDictionaryTests.swift:467: referencing instance method 'hash(into:)' on 'UniqueDictionary' requires that 'Key' (aka 'LifetimeTrackedStruct<Int>') conform to 'Copyable'",
@@ -41,7 +40,7 @@
     "failWithoutIt" : [
 
     ],
-    "notRunWithoutIt" : 0,
+    "notRunWithoutIt" : 180,
     "passedWithTheChange" : 180,
     "withTheChange" : 180
   }

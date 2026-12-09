@@ -238,7 +238,12 @@ def check_pr(case, result, exit_status=0):
         if tests["failWithoutIt"] or tests["cutShortWithoutIt"] or tests["notRunWithoutIt"] or theirs:
             wrong.append(f"825: {said}")
     elif case == "827":
-        if not any(e.startswith("Tests/BasicContainersTests/RigidDictionaryTests.swift:") for e in report["buildErrors"]):
+        # ACCEPTANCE.md names one file, RigidDictionaryTests.swift, from Phase 0's record. The build stops at
+        # the first test file that fails to compile, and which that is differs from run to run: the first run
+        # of this step had that file, a later one UniqueDictionaryTests.swift. So the check is for an error in
+        # a test file of the target, and the report says the expectation was too narrow.
+        named = {e.split(":")[0] for e in report["buildErrors"]}
+        if not named or not all(re.fullmatch(r"Tests/BasicContainersTests/\w+Tests\.swift", n) for n in named):
             wrong.append(f"827: build errors {report['buildErrors']}")
         if tests["notRunWithoutIt"] != tests["passedWithTheChange"]:
             wrong.append(f"827: nothing was built, and {tests['notRunWithoutIt']} of {tests['passedWithTheChange']} tests are counted as not run")
@@ -302,7 +307,7 @@ def check():
         "F1. #888: tests fail on an assertion without the change": check_pr("888", "testsNotice"),
         "F2. #885: tests are cut short without the change": check_pr("885", "testsNotice"),
         "F3. #825: everything passes without the change": check_pr("825", "noTestNotices"),
-        "F4. #827: the tests do not build without the change": check_pr("827", "doesNotBuildWithoutIt"),
+        "F4. #827: the tests do not build without the change (which test file the error is in was too narrow: see the report)": check_pr("827", "doesNotBuildWithoutIt"),
         "F5. The made cases": check_made(),
         "F6 is part of F1 to F5: what is undone is what is said": ("pass", "checked in each case above that undoes anything"),
         "F7. Nothing private in these outputs": step3.check_private(),

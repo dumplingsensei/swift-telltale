@@ -28,7 +28,7 @@
     "failWithoutIt" : [
 
     ],
-    "notRunWithoutIt" : 0,
+    "notRunWithoutIt" : 3,
     "passedWithTheChange" : 3,
     "withTheChange" : 3
   }

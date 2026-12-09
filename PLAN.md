@@ -398,14 +398,17 @@ Step 5, fail-before in the tool, is done (2026-12-09). Full report:
 `ACCEPTANCE.md` there.
 
 - `telltale fail-before` undoes the change's files but for its tests and
-  the manifests, in a clone of its own, and compares the test run with the
-  run that has the change, test by test.
+  the manifests, and compares the test run with the run that has the
+  change, test by test. The commit without the change is made from git's
+  objects and checked out by git. A first version put files back by hand,
+  and a review made it remove a file outside the clone through a link.
 - It gives one of four results: the tests notice the change, no test
   notices it, it does not build without the change, or not determinable.
   On four swift-collections pull requests, one of each kind, it gives what
   Phase 0 recorded.
-- "No test notices" needs a whole run, and needs the tests the change
-  touched to have run. That is Phase 0's requirement 2.
+- "No test notices" needs a whole run, and needs every test that a touched
+  test file defines to have passed with the change. That is Phase 0's
+  requirement 2, read from the file's text.
 - It does less than Phase 0's harness: it does not go on after a crash, run
   a witness again, try a narrower revert, or build the base.
 - The tests' output and the build's messages are now kept in files of

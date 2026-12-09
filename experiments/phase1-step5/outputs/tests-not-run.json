@@ -16,7 +16,7 @@
 
   ],
   "mergeBase" : "2323142199dbc8ec9a6cfccf7dd3c56b386947b3",
-  "reason" : "the change touches tests of OtherTests, and no XCTest test of OtherTests is seen to have run, so that every test passes without the change says nothing of them",
+  "reason" : "the change touches Tests/OtherTests/OtherTests.swift, and no XCTest test of its target passed with the change, so that every test passes without the change says nothing of it",
   "result" : "notDeterminable",
   "schema" : "telltale.failBefore/0",
   "testArguments" : [
