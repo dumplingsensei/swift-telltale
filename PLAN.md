@@ -1,9 +1,11 @@
 # swift-telltale: plan
 
-**Status (2026-12-08):** Phase 0 is done and fail-before passed its decision
-rule. Phase 1's first step, the rebuild rule, is done. Nothing of the tool
-itself is built. The next action is a hands-on trial of SwiftMutator, under
-"Phase 1" below.
+**Status (2026-12-09):** Phase 0 is done and fail-before passed its decision
+rule. Phase 1's first two steps are done: the rebuild rule, and a trial of
+SwiftMutator. The trial's rule, as written, said not to wrap the tool; the
+owner decided that one of its five checks was wrong, amended it, and chose
+to wrap (see "Step 2" under "Phase 1" below). Nothing of the tool itself is
+built. Next is step 3, the wrapper.
 Update this line whenever the state changes, so the file stays the place to start from.
 
 This file is the brief for whoever picks the project up, agent or human, with no
@@ -236,9 +238,10 @@ each says what it rests on:
 
 1. **Compile mutants once behind a runtime switch, from an empty build
    folder.** This rests on one hand-written switch for one mutant, in the
-   function that went stale, under the default build system. Generated
-   switches, many switches in one build, and what to do when the shared build
-   fails are untested. Before any mutant is judged, the instrumented build
+   function that went stale, under the default build system. Step 1 did not
+   test generated switches, many switches in one build, or a shared build
+   that fails; step 2 saw all three in SwiftMutator. Before any mutant is
+   judged, the instrumented build
    with no mutant selected has to give the test results of the uninstrumented
    build. If it does not, nothing is reported.
 2. **Record whether the selected mutant's own code ran, and let that record
@@ -278,7 +281,79 @@ snapshot, finish the search for an existing report, and let the owner read
 the draft. The report describes what was observed and leaves the cause to
 the maintainers.
 
-Step 2, next: a hands-on trial of SwiftMutator on swift-collections. A desk
+Step 2, the trial of SwiftMutator, is done (2026-12-09). Full report:
+`experiments/phase1-step2/REPORT.md`. The checks and the decision rule were
+written first (`PROTOCOL.md` in that folder). On two merged
+swift-collections PRs (31 mutants, ten runs) and a 17-mutant package made
+for the outcomes the PRs did not show:
+
+- A mutant in the `@_alwaysEmitIntoClient` body that went stale in step 1 is
+  reported killed, with its code recorded as having run.
+- Every mutant the tool lists has exactly one result, with the coverage step
+  on or off. Package traits reach its builds and tests.
+- Five of five verdicts agree with a hand check from a clean build. Killed
+  or survived never differed between runs of the same mutant. In the made
+  package, 17 of 17 mutants came out as the source dictates: killed,
+  survived, code not run (`passed` with `activated: false`), timed out, does
+  not compile, and one killed by a Swift Testing test.
+- 27 mutants took 321 seconds with the tool's default settings: 42 for the
+  one build and baseline, then 6.6 seconds for a killed mutant and 13.6 for
+  a survivor.
+- **One check failed.** The results file cannot tell a mutant killed by a
+  failed test from one killed by a crash. Three mutants do both, and the
+  tool's label for them changes with its settings, in both directions.
+- When the shared build fails, the tool takes the mutant at fault out and
+  builds again in the same copy. That is what rule 4 forbids. The remaining
+  mutants came out right in the one package where it was seen.
+
+**Decision (owner, 2026-12-09): wrap SwiftMutator.** The rule fixed in
+advance says: with that check failed and no flag that removes the failure,
+do not wrap. The report says the check was wrong: "killed by a failed test"
+and "killed by a crash" are not exclusive, so no results file could pass it,
+and the classes this plan asks for (rule 2: killed, survived, not reached,
+not determinable) do not include how a mutant was killed. On those four
+classes the tool was right every time it could be checked. The owner read
+both and chose to amend the check to the four classes and wrap, rather than
+apply the rule as written and write a mutator. The rule was set aside in the
+open, by the owner, after the result was known; `PROTOCOL.md` stays as it
+was written, and the report keeps both the rule's answer and the reason it
+was not followed.
+
+Step 3: the wrapper. It is the first code of the tool itself. Its terms,
+from the trial:
+
+- Never report how a mutant was killed. The tool's two labels for a kill
+  are one class.
+- Run the tool with `--skip-coverage`, on a scratch copy with no build
+  folder, at a pinned commit of the tool. Record the commit and the binary's
+  hash in the receipt. What the tool writes for a mutant its coverage step
+  leaves out was never seen; that stays open, and the step stays off.
+- List the mutants first (`mutate-without-running --skip-coverage`, about 2
+  seconds). Match them to results by place, operator and the text before
+  and after, not by the tool's identifier. A listed mutant with no result,
+  or more than one, is "not determinable".
+- Count changed lines too, and say which lines are counted. In #885 the 27
+  mutants sit on 10 of 34 changed Swift lines. A changed line with no mutant
+  is reported as that, and says nothing about its tests.
+- Apply rule 2 to `outcome` and `activated`. Survived also needs a run that
+  exited by itself with status 0 and the baseline's tests, each one passing.
+  The tool's logs give a count of tests, not their names, so how to get each
+  test's outcome is open. Timeouts and build errors are "not determinable",
+  with the reason from the log.
+- If the tool built again after a failed build, that run gives no verdicts
+  (rule 4). The first problem of step 3 is how to get a run with no failed
+  build when some mutants do not compile.
+- Check the tool's baseline against a run of its own: the same tests, all
+  passing.
+- Never publish the tool's results file as it is: its header names the
+  machine.
+- Give the wrapper tests of its own, starting from the trial's fixture
+  package.
+- Decide how a survivor is worded. 12 of 27 mutants survive on the lines of
+  one merged fix, and some of those may sit in a guard that only saves work,
+  where no test could tell the difference.
+
+The brief the trial was run from, kept for reference. A desk
 survey (`experiments/phase1/TOOLS-SURVEY.md`) found it is the only one of
 the four tools surveyed with a switch that compiles in inlinable bodies, changed-line scoping
 and per-mutant output that keeps build errors, timeouts and not-covered
@@ -297,7 +372,8 @@ apart. Pin a commit, since it has no release. The trial must establish:
   Whether it shows "not reached" or "not determinable" follows rule 2.
 
 If it passes, wrap it. If not, write the small mutator described below,
-following the four rules above.
+following the four rules above. (The outcome is above: one check failed,
+the owner amended it, and the tool is wrapped.)
 
 Optional, and cheap now that the harness exists: retry the 16 PRs that did not
 build in Phase 0 with one hunk reverted at a time, and with only the hunks
@@ -406,8 +482,16 @@ Triage, for the later stage:
   mention, private or employer repositories anywhere in this repo.
 - Commit and push only when the owner asks.
 
-## Decisions by the owner (2026-12-08)
+## Decisions by the owner
+
+2026-12-08:
 
 1. Licence: MIT.
 2. The repository starts private and is made public later.
 3. The Phase 0 decision rule (half of usable PRs must build) stands.
+
+2026-12-09:
+
+4. Wrap SwiftMutator. Check M4 of the trial is amended from six classes to
+   the four of rule 2, against the trial's rule as written. The wrapper never
+   reports how a mutant was killed.
