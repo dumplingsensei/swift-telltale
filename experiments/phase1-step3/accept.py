@@ -373,14 +373,19 @@ def check_refusals():
 
 
 def check_code():
-    """Every case was run with the wrapper's code as it is at the commit checked out now."""
+    """Every case was run with the wrapper's code as it is at the commit checked out now.
+
+    For the unit tests that is the sources and the tests. For the other cases it is what the binary is
+    built from: the sources.
+    """
     wrong = []
     for case in CASES:
         ran = WORK / f"{case}.run.json"
         if not ran.exists():
             return "unknown", f"the {case} case was not run"
         state = json.loads(ran.read_text())
-        same = subprocess.run(["git", "diff", "--quiet", state["commit"], "HEAD", "--", *CODE], cwd=ROOT).returncode == 0
+        paths = CODE if case == "unit" else CODE[:2]
+        same = subprocess.run(["git", "diff", "--quiet", state["commit"], "HEAD", "--", *paths], cwd=ROOT).returncode == 0
         if state["code_uncommitted"] or not same or git(ROOT, "status", "--porcelain", "--", *CODE):
             wrong.append(f"{case}: run at {state['commit'][:9]}, uncommitted code then: {state['code_uncommitted']}, "
                          f"the same code as now: {same}")

@@ -374,6 +374,16 @@ private let logs: [String: TestLog] = [
     #expect(try String(contentsOf: outside, encoding: .utf8) == "one\ntwo\n")
   }
 
+  @Test func aFileWhoseLineEndingsGitConvertsIsRefusedAndNotMisread() throws {
+    // Stored with CRLF, then told to be text: git compares the file in the folder as LF, so every line differs.
+    let git = try repository(["A.swift": "a\r\nb\r\nc\r\n"])
+    defer { try? FileManager.default.removeItem(at: git.directory) }
+    try Data("*.swift text\n".utf8).write(to: git.directory.appendingPathComponent(".gitattributes"))
+    _ = try git.text("add", ".gitattributes")
+    _ = try git.text("commit", "--quiet", "--no-gpg-sign", "-m", "attributes")
+    #expect(throws: CommandFailure.self) { try git.offer(lines: ["A.swift": [2]]) }
+  }
+
   @Test func knowsWhatACommitTracks() throws {
     let git = try repository(["A.swift": "a\n", "muter-mappings.json": "{}"])
     defer { try? FileManager.default.removeItem(at: git.directory) }

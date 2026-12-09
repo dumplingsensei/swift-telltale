@@ -334,24 +334,30 @@ package at the root with no dependencies.
   the 31 mutants. On the fixture it gives 7 killed, 3 survived, 2 not
   reached and 5 not determinable of 17, as its source dictates.
 - It uses the tool's plan path (`mutate-without-running`, then
-  `run-without-mutating`), which stops at a compile error. So no verdict
+  `run-without-mutating`), which stops at a compile error, and refuses to
+  judge when a build is not in the folder it made for it. So no verdict
   comes from a build on top of another (rule 4). When the build fails, the
   line of the mutant at fault is left out and everything starts again from
   a new clone.
-- The code under test is never edited. The tool is told which lines to
-  mutate through a base commit the wrapper makes in the clone.
+- The code under test is never edited, and the commit keeps its name. The
+  tool is told which lines to mutate through a base commit the wrapper
+  makes in the clone and grafts under the commit.
 - It takes the tool's word for nothing it can check: a kill needs a baseline
   test that failed or was cut short in the mutant's own log, and a pass
   needs every baseline test by name and outcome.
-- A review found the first version could give a wrong verdict in several
-  ways, one of them by an ordinary `--scratch-path`. The report lists all
-  eleven findings and what changed.
+- Two reviews found ways to a wrong verdict in the first version, one of
+  them by an ordinary `--scratch-path`, and two ways to lose a file in the
+  second. The report lists the findings and what changed.
+- One expectation was too broad as written: the output cannot be free of
+  every absolute path while it records the test arguments the user gave.
 
 Open after step 3:
 
 - A line is the unit of leaving out, so mutants that compile are lost with
   one on their line that does not.
 - Flaky tests are not handled.
+- Swift Testing's log gives a test's name without its suite, so tests of one
+  name are told apart only by how often the name occurs.
 - How a survivor is worded in a receipt. 12 of 27 mutants survive on the
   lines of one merged fix, and some may sit in a guard that only saves work.
   The command-line summary says "no test noticed" and that this is not

@@ -7,10 +7,19 @@ clone at `29ed9407`. What the wrapper had to reproduce was fixed in
 
 ## Result
 
-**A1 to A7 pass**, with the wrapper as it stands after one review. The
-wrapper that first met them was wrong in ways they did not look at, and one
-sentence of `ACCEPTANCE.md` was wrong. Both are under "What the review
-found".
+**A1 to A6 pass, and A7 passes on the outputs recorded here**, with the
+wrapper as it stands after two reviews. Three things have to be said with
+that:
+
+- The wrapper that first met the expectations was wrong in ways they did
+  not look at. See "What the first review found".
+- One sentence of `ACCEPTANCE.md` was wrong about the mechanism it
+  described. See finding 8 there.
+- **A7 as written cannot hold for every input.** It says the JSON holds no
+  absolute path. The report records the test arguments the user gave, and a
+  user can put a path in one, as in a `--filter`. The second review showed
+  it. What the wrapper does is narrower: see "What the wrapper keeps out of
+  its output".
 
 | Expectation | Result | Evidence |
 |---|---|---|
@@ -19,8 +28,8 @@ found".
 | A3. swift-collections #885 | pass | 27 mutants, 15 killed and 12 survived, each as in step 2's run E |
 | A4. Lines | pass | #885: 34 changed source lines (12 and 22 by file), mutants on 10, 13 blank or comment, 11 code with no mutant; the 15 test-file lines not counted. #888: 2 |
 | A5. The baseline check | pass | 5, 58 and 129 tests, the same names in the wrapper's own log and in the tool's baseline log, all passed |
-| A6. It refuses when it should | pass | Three runs end with nothing judged and say why; a fourth is refused before anything is built; the four demotions are among 53 unit tests |
-| A7. Nothing private in the output | pass | The six outputs hold none of this machine's folders or names |
+| A6. It refuses when it should | pass | Three runs end with nothing judged and say why; the four demotions are among 64 unit tests, each seen to pass by name. Two more refusals were added after review: `--scratch-path`, and an `--out` that is there already |
+| A7. Nothing private in the output | pass on these outputs | The six outputs hold none of this machine's folders or names, and nothing that reads as an absolute path. Not true of every input: see above |
 
 `acceptance.json` holds the evidence for each, and `outputs/` the wrapper's
 JSON for the six cases that leave one. `accept.py check` reads the logs and
@@ -59,31 +68,45 @@ with nothing uncommitted, it works in a folder of its own:
 
 ### How the tool is told which lines
 
-The code under test is never edited. In the clone the wrapper makes two
-commits: a base whose files are the commit's less the offered lines, and on
-top of it a commit with exactly the commit's tree, which is checked out. The
-tool is given the base as `--since`, so "the lines changed since" are the
-offered lines. Leaving a line out is not offering it.
+The code under test is never edited, and the commit under test stays the
+commit. In the clone the wrapper makes one commit, the base: the commit's
+files less the offered lines, with the commit's own parents. It is put
+together from git's objects, so no file in the folder is read or written
+for it. The commit is then given the base as its parent with
+`git replace --graft`. The tool is given the base as `--since`, so "the
+lines changed since" are the offered lines. Leaving a line out is not
+offering it.
 
-Git has to show those lines in one way only. If a line that stays reads the
-same as a line that goes, git may pair it with either and report another
-line as the changed one. So lines are offered by their text: every line of
-the file that reads as a changed line does. The wrapper then checks that git
-shows the offered lines and no others.
+What the build can see: the same tree, the same commit name and date, and
+the same `git describe --always`. The checker compares these between the
+unchanged clone and every attempt's clone. What differs is that the commit
+has one more ancestor, so a count of ancestors is one higher. A build that
+stamps itself with such a count would differ; none in the sample does.
+
+Git has to show the offered lines in one way only. If a line that stays
+reads the same as a line that goes, git may pair it with either and report
+another line as the changed one. So lines are offered by their text: every
+line of the file that reads as a changed line does. The wrapper then checks
+that git shows the offered lines and no others, with the comparison the
+tool makes.
 
 That has a cost, and #888 shows it. Its two changed lines each read the same
 as a line in a twin function that did not change. The tool tested 8 mutants,
 and 4 are reported. The other 4 are counted as `testedButNotReported`. The
-run took 88 seconds where the first version of the wrapper took 76.
+run took 89 seconds where the first version of the wrapper took 76.
 
 ### What a verdict rests on
 
 | Verdict | Needs |
 |---|---|
-| killed | The tool reports a failed run and `activated: true`, and the mutant's own log names a test that passed in the baseline and here failed, or started and has no outcome |
-| survived | The tool reports a pass, a run that ended by itself with status 0 and `activated: true`, and the mutant's log names every test of the baseline with the outcome it had, with totals that agree and no test left unfinished |
+| killed | The tool reports a failed run and `activated: true`; the run ended in a way that fits a failure (not at the time limit, not by itself with status 0); and the mutant's own log names a test that here failed, or started and has no outcome, where every baseline test of that name passed |
+| survived | The tool reports a pass, a run that ended by itself with status 0 and `activated: true`, and the mutant's log names every test of the baseline with the outcome it had, with totals that agree at every level and no test left unfinished |
 | not reached | As survived, with `activated: false`, and some mutant of the same run that is itself judged killed or survived has `activated: true` |
 | not determinable | Everything else, with one of 13 reasons |
+
+Before any of that, a result has to be the plan's: one result for the
+mutant, naming the plan's switch, with a log no other result names, in a
+results file of one named session.
 
 How a mutant was killed is not reported, as the owner decided in step 2.
 
@@ -94,11 +117,11 @@ sets a verbosity, so the wrapper adds `--verbose` to the test arguments.
 
 | Case | Wall time | Of which |
 |---|---|---|
-| Fixture | 47 s | Two attempts, and one mutant that runs into the tool's 20-second limit |
-| #888 | 88 s | 8 mutants tested for 4 reported |
-| #885 | 363 s | 27 mutants. Step 2's run E took 321 s without the wrapper's own baseline build |
+| Fixture | 51 s | Two attempts, and one mutant that runs into the tool's 20-second limit |
+| #888 | 89 s | 8 mutants tested for 4 reported |
+| #885 | 364 s | 27 mutants. Step 2's run E took 321 s without the wrapper's own baseline build |
 
-## What the review found
+## What the first review found
 
 The first version met A1 to A7 as its own checker read them. A review by
 Codex (GPT 6.2 Sol, high effort, in a checkout of its own) made eleven
@@ -135,8 +158,8 @@ of them (8) only in part.
    tool's `// muter:disable-next-line`, and that "a wrong guess at the
    mutant at fault costs mutants, not a wrong verdict". A comment line moves
    every line below it, which changes what `#line` gives, and the baseline
-   check would not see that. The mechanism above replaced it, and with it
-   the sentence holds: nothing the wrapper does on a retry touches the code
+   check would not see that. Offering lines through git replaced it. With
+   that, a retry changes which lines are offered and nothing in the tree
    that is built. The part of this finding not acted on: the guess at the
    mutant at fault is still the nearest switch above the error, and can
    still be wrong. It costs mutants.
@@ -160,6 +183,71 @@ One mistake of the new checker, found on its first use: it took the tool's
 copy for the clone, because the copy holds a `.git` folder too, and reported
 that the sources had been edited. They had not.
 
+## What the second review found
+
+The reworked wrapper went to a second review of the same kind. It found
+three of the eleven closed, and nine things of its own. Two of them were
+ways to lose a file, and both came from the rework.
+
+1. **`--out` was removed before anything was checked**, and removed whole
+   if it was a folder. The first rework had added that so a stale result
+   could not be mistaken for a new one. The reviewer ran it on a folder with
+   a file in it. Now an `--out` that is there is refused, and the wrapper
+   removes nothing of the user's.
+2. **A tracked symbolic link was written through.** The first rework made
+   its base commit by editing files in the clone, and a link's target can
+   be outside it. The base is now made from git's objects, and a file the
+   commit holds as a link is not mutated.
+3. **Two tests of one name pass for each other.** Swift Testing prints a
+   test's name without its suite. This cannot be mended from the log. What
+   changed: a name is evidence for a kill only if every baseline test of
+   that name passed, and XCTest's totals now have to agree at every level
+   of suite, where a class's count used to be enough. The rest is a limit.
+4. **The clone was not the commit.** The first rework checked out a commit
+   of its own making with the commit's tree, so `git describe` and the
+   commit's date differed from the unchanged clone's. The graft replaced
+   that. A tracked `muter-mappings.json` was deleted before the tool ran;
+   a project that tracks that name or `.build` is now refused.
+5. **A7 fails for a path in a test argument.** See "Result". Messages of
+   the compiler and the tool now also lose any absolute path outside this
+   machine's known folders.
+6. **Git's answer could differ from the wrapper's.** A `.swift` file that
+   is stored with CRLF and that git is told to convert is still refused:
+   git compares the file in the folder as LF, shows every line as changed,
+   and the wrapper stops there with nothing judged. A unit test holds that.
+   The base is now built from the stored bytes, so the wrapper itself no
+   longer converts anything. A file renamed to a `.swift` name was counted as all new lines;
+   the whole diff is now read. A file name that git writes in quotes was
+   dropped without a word; it is now refused. A mutant that starts above
+   the changed line it covers failed the attempt; it is now counted and not
+   reported.
+7. **Result records that contradict themselves.** A results file with no
+   session named was read as one run, and a "failed" run that ended at the
+   time limit could be a kill.
+8. **Build isolation by other routes.** With `SWIFTPM_BUILD_DIR` set, the
+   wrapper built in the wrong place and then refused, which is the right
+   end. Not acted on: a child process that starts a session of its own is
+   not in the group that is killed at a timeout.
+9. **The checker again.** It now compares the commit, its date and
+   `git describe` between clones, checks one build folder per attempt for
+   the PR cases too, and looks for the four demotion tests by name.
+
+Not acted on, with the reason: paths the tool itself could make into
+links (its copy, its logs). The tool is a program the wrapper runs, so
+there is nothing to defend there that running it has not already given up.
+
+### What the wrapper keeps out of its output
+
+- Never written by the wrapper: the host name, the work folder, the project
+  folder, the home folder. Where a message or an argument holds one, that
+  part is replaced.
+- In messages of the compiler and the tool: any other absolute path is cut
+  to its last part.
+- Kept: the test arguments as the user gave them, but for the four above.
+  A path the user puts there is in the report.
+- Kept: the project's own text, as the changed lines and what a mutant
+  replaces.
+
 ## Limits
 
 - **A line is the unit of leaving out.** On the fixture, two mutants that
@@ -172,8 +260,16 @@ that the sources had been edited. They had not.
 - **Flaky tests are not handled.** A test that fails by chance kills a
   mutant, and one that fails in the baseline stops the run. The tool has
   control runs and reruns for this; the wrapper does not use them.
-- **A parameterised Swift Testing test is one name.** Its arguments are not
-  compared. No such test was in the sample.
+- **A Swift Testing test is its name.** The log does not give its suite, so
+  two tests of one name are told apart only by how often the name occurs.
+  A parameterised test is one name, and its arguments are not compared. The
+  sample has one Swift Testing test.
+- **A mutant is reported under the line it starts on.** One whose code
+  starts above the changed line it covers is tested, counted in
+  `testedButNotReported`, and not reported.
+- **A timeout stops a process group.** A child that starts a session of its
+  own is not stopped.
+- **The commit has one more ancestor in the clone**, as above.
 - **Which lines hold code is a text test**: blank, or starting with `//`.
 - **Nothing ties the tool's executable to a commit.** The report gives its
   SHA-256 and the commit the wrapper was tried against.
@@ -188,7 +284,7 @@ that the sources had been edited. They had not.
 ```sh
 swift build -j 4
 python3 experiments/phase1-step3/accept.py run unit fixture 888 885
-python3 experiments/phase1-step3/accept.py run failing unblamable other-baseline scratch-path
+python3 experiments/phase1-step3/accept.py run failing unblamable other-baseline scratch-path existing-out
 python3 experiments/phase1-step3/accept.py check
 ```
 
