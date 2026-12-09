@@ -10,7 +10,9 @@ let usage = """
   telltale fail-before --base <ref> [options] [-- <swift test arguments>]
 
     Undoes what HEAD changed since its merge base with <ref>, but for its
-    tests, and reports which tests then fail.
+    tests, and reports which tests then fail. The tests are run with
+    --parallel --num-workers 1 --xunit-output, and which of them failed is
+    read from the report files that writes, not from what is printed.
 
     --base <ref>          The branch or commit the change is measured from.
     --project <folder>    The project, the root of its git repository. Default: the current folder.

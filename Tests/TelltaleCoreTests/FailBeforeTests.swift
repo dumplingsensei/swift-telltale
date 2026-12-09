@@ -4,95 +4,125 @@ import Testing
 @testable import TelltaleCore
 
 @Suite struct FailBeforeCompareTests {
-  private let with = TestLogTests.baseline
-  private func compare(_ without: String, status: Int32 = 0, touched: [FailBeforeRun.TouchedTests] = [])
-    -> (result: FailBeforeReport.Result, reason: String?, failed: [String], cutShort: [String], notRun: Int)
+  typealias Outcome = TestLog.Outcome
+  static let lower = "-[LibTests.LibTests testLower]"
+  static let countUp = "-[LibTests.LibTests testCountUp]"
+  static let pick = "-[LibCrashTests.LibCrashTests testPick]"
+  static let totals = "NewTests.Sums/totals()"
+
+  /// The reports of a small package: three XCTest tests in two modules and one Swift Testing test.
+  static func report(
+    _ outcomes: [String: Outcome] = [:], without left: Set<String> = [],
+    read: Set<TestReport.Library> = [.xctest, .swiftTesting]
+  ) -> TestReport {
+    var report = TestReport()
+    report.read = read
+    for name in [lower, countUp, pick, totals] where !left.contains(name) {
+      report.cases.append(.init(name: name, outcome: outcomes[name] ?? .passed))
+    }
+    report.cases.sort()
+    return report
+  }
+
+  private let with = FailBeforeCompareTests.report()
+  private func compare(_ without: TestReport, status: Int32 = 0, touched: [FailBeforeRun.TouchedTests] = [])
+    -> (result: FailBeforeReport.Result, reason: String?, failed: [String], notReported: Int)
   {
-    FailBeforeRun.compare(with: with, without: TestLog.parse(without), withoutStatus: status, touched: touched)
+    FailBeforeRun.compare(with: with, without: without, withoutStatus: status, touched: touched)
   }
   private func file(_ module: String, _ text: String?) -> FailBeforeRun.TouchedTests {
     .init(module: module, file: "Tests/\(module)/Some.swift", text: text)
   }
 
   @Test func aTestThatFailsWithoutTheChangeNoticesIt() {
-    let found = compare(TestLogTests.run(lower: "failed"), status: 1)
+    let found = compare(Self.report([Self.lower: .failed, Self.totals: .failed]), status: 1)
     #expect(found.result == .testsNotice)
-    #expect(found.failed == ["-[LibTests.LibTests testLower]"])
-    #expect(found.cutShort.isEmpty)
-    #expect(found.notRun == 0)
+    #expect(found.failed == [Self.lower, Self.totals].sorted())
+    #expect(found.notReported == 0)
   }
 
-  @Test func aTestCutShortNoticesItAndTheRestOfItsProcessIsNotRun() {
-    // The process dies in testPick. The log is cut there, so nothing after it in that process is named.
-    let found = compare(TestLogTests.run(pickFinishes: false), status: 1)
-    #expect(found.result == .testsNotice)
-    #expect(found.failed.isEmpty)
-    #expect(found.cutShort == ["-[LibCrashTests.LibCrashTests testPick]"])
-    #expect(found.notRun == 0)
-
-    let cutEarlier = TestLogTests.run(pickFinishes: false).replacingOccurrences(of: "testPick]' started", with: "testOther]' started")
-    let other = compare(cutEarlier, status: 1)
-    #expect(other.result == .notDeterminable)  // what was cut short is not a test of the run with the change
-    #expect(other.notRun == 1)
+  @Test func aRunThatIsTheSameIsNoTestNotices() {
+    #expect(compare(Self.report()).result == .noTestNotices)
   }
 
-  @Test func aWholeRunThatPassesIsNoTestNotices() {
-    #expect(compare(TestLogTests.run()).result == .noTestNotices)
-  }
-
-  @Test func aRunThatIsNotWholeIsNeverNoTestNotices() {
-    // A test of the run with the change is missing, and nothing failed.
-    let found = compare(TestLogTests.run(pickStarts: false))
+  @Test func aRunThatIsNotTheSameIsNeverNoTestNotices() {
+    // A test of the run with the change is in no report, and nothing failed.
+    let found = compare(Self.report(without: [Self.pick]))
     #expect(found.result == .notDeterminable)
-    #expect(found.notRun == 1)
-    #expect(compare(TestLogTests.run(), status: 1).result == .notDeterminable)  // every test passed, and the command did not
-    let substituted = TestLogTests.run().replacingOccurrences(of: "testCountUp", with: "testSubstitute")
+    #expect(found.notReported == 1)
+    #expect(compare(Self.report(), status: 1).result == .notDeterminable)  // every test passed, and the command did not
+    var substituted = Self.report(without: [Self.countUp])
+    substituted.cases.append(.init(name: "-[LibTests.LibTests testSubstitute]", outcome: .passed))
+    substituted.cases.sort()
     #expect(compare(substituted).result == .notDeterminable)
+    // A test that passed with the change and is skipped without it.
+    #expect(compare(Self.report([Self.lower: .skipped])).result == .notDeterminable)
+    // One more test than with the change.
+    var more = Self.report()
+    more.cases.append(.init(name: "-[LibTests.LibTests testNew]", outcome: .passed))
+    #expect(compare(more).result == .notDeterminable)
   }
 
   @Test func aWitnessNeedsATestCommandThatFailed() {
-    // A test printed a line that reads like the runner's start of it, and then passed. The command ended well.
-    let spoofed = TestLogTests.run().replacingOccurrences(
-      of: "Test Case '-[LibTests.LibTests testLower]' started.",
-      with: "Test Case '-[LibTests.LibTests testLower]' started.\nnote: Test Case '-[LibTests.LibTests testGone]' started.")
-    #expect(compare(spoofed).result != .testsNotice)
-    // A failed line in the log of a command that ended with status 0 is not believed either.
-    let found = compare(TestLogTests.run(lower: "failed"), status: 0)
+    let found = compare(Self.report([Self.lower: .failed]), status: 0)
     #expect(found.result == .notDeterminable)
-    #expect(found.failed == ["-[LibTests.LibTests testLower]"])
+    #expect(found.failed == [Self.lower])
   }
 
-  @Test func aStartPrintedTwiceDoesNotMakeAFinishedTestCutShort() {
-    let twice = TestLogTests.run().replacingOccurrences(
-      of: "Test Case '-[LibTests.LibTests testLower]' started.",
-      with: "Test Case '-[LibTests.LibTests testLower]' started.\nseen: Test Case '-[LibTests.LibTests testLower]' started.")
-    #expect(TestLog.parse(twice).unfinished.isEmpty)
-    #expect(compare(twice, status: 1).cutShort.isEmpty)
+  @Test func aTestThatFailsCountsThoughAnotherIsInNoReport() {
+    // Swift Testing's process died and wrote no file. An XCTest test failed in a process of its own.
+    let found = compare(Self.report([Self.lower: .failed], without: [Self.totals], read: [.xctest]), status: 1)
+    #expect(found.result == .testsNotice)
+    #expect(found.failed == [Self.lower])
+    #expect(found.notReported == 1)
+  }
+
+  @Test func aReportThatIsGoneNamesNoTest() {
+    // Swift Testing's process died, and no test of XCTest's failed.
+    let gone = compare(Self.report(without: [Self.totals], read: [.xctest]), status: 1)
+    #expect(gone.result == .notDeterminable)
+    #expect(gone.reason?.contains("the report of Swift Testing's tests was not written") == true)
+    #expect(gone.failed.isEmpty)
+    #expect(gone.notReported == 1)
+
+    var unread = Self.report(without: [Self.totals], read: [.xctest])
+    unread.unusable[.swiftTesting] = "it is not well-formed XML"
+    let found = compare(unread, status: 1)
+    #expect(found.result == .notDeterminable)
+    #expect(found.reason?.contains("cannot be read (it is not well-formed XML)") == true)
+
+    // A report without the change that the run with it did not have.
+    let fewer = FailBeforeRun.compare(
+      with: Self.report(without: [Self.totals], read: [.xctest]), without: Self.report(without: [Self.totals]), withoutStatus: 0,
+      touched: [])
+    #expect(fewer.result == .notDeterminable)
   }
 
   @Test func aChangeToTestsThatDidNotRunIsNeverNoTestNotices() {
     let lower = "final class LibTests: XCTestCase {\n  func testLower() {}\n  // func testOld() {}\n}"
-    #expect(compare(TestLogTests.run(), touched: [file("LibTests", lower)]).result == .noTestNotices)
+    #expect(compare(Self.report(), touched: [file("LibTests", lower)]).result == .noTestNotices)
 
     // Another test of the file ran, and the one the file also defines did not: a filter left it out.
     let more = lower + "\nextension LibTests {\n  func testLeftOut() {}\n  func testGeneric<T>(_ x: T) {}\n}"
-    let leftOut = compare(TestLogTests.run(), touched: [file("LibTests", more)])
+    let leftOut = compare(Self.report(), touched: [file("LibTests", more)])
     #expect(leftOut.result == .notDeterminable)
     #expect(leftOut.reason?.contains("testLeftOut") == true)
 
     // No test of the target ran at all.
-    let other = compare(TestLogTests.run(), touched: [file("OtherTests", "func testOther() {}")])
+    let other = compare(Self.report(), touched: [file("OtherTests", "func testOther() {}")])
     #expect(other.result == .notDeterminable)
     // A file of the target that defines no test, such as a fixture: some test of the target has to have passed.
-    #expect(compare(TestLogTests.run(), touched: [file("LibTests", nil)]).result == .noTestNotices)
-    #expect(compare(TestLogTests.run(), touched: [file("OtherTests", nil)]).result == .notDeterminable)
-    // Swift Testing: the console does not say which module a test is in.
-    #expect(compare(TestLogTests.run(), touched: [file("LibTests", "@Test func totals() {}")]).result == .notDeterminable)
+    #expect(compare(Self.report(), touched: [file("LibTests", nil)]).result == .noTestNotices)
+    #expect(compare(Self.report(), touched: [file("OtherTests", nil)]).result == .notDeterminable)
+    // Swift Testing: which tests the file defines is not worked out.
+    #expect(compare(Self.report(), touched: [file("NewTests", "@Test func totals() {}")]).result == .notDeterminable)
   }
 
   @Test func aTestOfTheSameNameInAnotherTypeDoesNotStandIn() {
     // The file changes LibTests.testLower. Only Other.testLower ran, of the same module.
-    let other = TestLog.parse(TestLogTests.run().replacingOccurrences(of: "LibTests.LibTests testLower", with: "LibTests.Other testLower"))
+    var other = Self.report(without: [Self.lower])
+    other.cases.append(.init(name: "-[LibTests.Other testLower]", outcome: .passed))
+    other.cases.sort()
     let touched = [file("LibTests", "final class LibTests: XCTestCase {\n  func testLower() {}\n}")]
     let found = FailBeforeRun.compare(with: other, without: other, withoutStatus: 0, touched: touched)
     #expect(found.result == .notDeterminable)
@@ -100,39 +130,33 @@ import Testing
     #expect(FailBeforeRun.compare(with: with, without: with, withoutStatus: 0, touched: touched).result == .noTestNotices)
   }
 
-  @Test func aNameThatBothPassedAndFailedWithoutTheChangeIsNoWitness() {
-    // testLower fails. It also prints a line that says testCountUp failed, and testCountUp passed.
-    let printed = TestLogTests.run(lower: "failed").replacingOccurrences(
-      of: "Test Case '-[LibTests.LibTests testLower]' started.",
-      with: "Test Case '-[LibTests.LibTests testLower]' started.\nTest Case '-[LibTests.LibTests testCountUp]' failed (0.000 seconds).")
-    let found = compare(printed, status: 1)
-    #expect(found.result == .testsNotice)
-    #expect(found.failed == ["-[LibTests.LibTests testLower]"])
-  }
-
   @Test func aTestThatWasSkippedDidNotRun() {
-    let skipped = TestLogTests.run().replacingOccurrences(
-      of: "Test Case '-[LibTests.LibTests testLower]' passed (0.000 seconds).",
-      with: "Test Case '-[LibTests.LibTests testLower]' skipped (0.000 seconds).")
+    let skipped = Self.report([Self.lower: .skipped])
     let found = FailBeforeRun.compare(
-      with: TestLog.parse(skipped), without: TestLog.parse(skipped), withoutStatus: 0,
-      touched: [file("LibTests", "func testLower() {}")])
+      with: skipped, without: skipped, withoutStatus: 0, touched: [file("LibTests", "func testLower() {}")])
     #expect(found.result == .notDeterminable)
     #expect(found.reason?.contains("testLower") == true)
+    // And it is no witness if it fails without the change: it did not pass with it.
+    let fails = FailBeforeRun.compare(with: skipped, without: Self.report([Self.lower: .failed]), withoutStatus: 1, touched: [])
+    #expect(fails.result == .notDeterminable)
+    #expect(fails.failed.isEmpty)
   }
 
   @Test func twoTestsOfOneNameWithDifferentOutcomesAreNeverNoTestNotices() {
-    // A.shared() passes and B.shared() is disabled; without the change it is the other way round. The logs read the same.
-    let log = TestLog.parse(
-      """
-      Test run started.
-      Test shared() passed after 0.001 seconds.
-      Test shared() skipped.
-      Test run with 2 tests in 2 suites passed after 0.001 seconds.
-      """)
-    let found = FailBeforeRun.compare(with: log, without: log, withoutStatus: 0, touched: [])
+    var twice = Self.report()
+    twice.cases.append(.init(name: Self.totals, outcome: .skipped))
+    twice.cases.sort()
+    let found = FailBeforeRun.compare(with: twice, without: twice, withoutStatus: 0, touched: [])
     #expect(found.result == .notDeterminable)
-    #expect(found.reason?.contains("shared()") == true)
+    #expect(found.reason?.contains("totals()") == true)
+
+    // Such a name is no witness either, and a name that both failed and passed without the change is not.
+    var without = Self.report([Self.totals: .failed])
+    without.cases.append(.init(name: Self.totals, outcome: .skipped))
+    #expect(FailBeforeRun.compare(with: twice, without: without, withoutStatus: 1, touched: []).failed.isEmpty)
+    var both = Self.report([Self.lower: .failed])
+    both.cases.append(.init(name: Self.lower, outcome: .passed))
+    #expect(compare(both, status: 1).failed.isEmpty)
   }
 
   @Test func readsTheTestsATouchedFileDefines() {
@@ -151,24 +175,12 @@ import Testing
     #expect(FailBeforeRun.TouchedTests(module: "M", file: "f", text: nil).functions.isEmpty)
   }
 
-  @Test func aNameThatAlsoStandsForATestThatDidNotPassIsNoWitness() {
-    let with = TestLog.parse(
-      """
-      Test run started.
-      Test same() passed after 0.001 seconds.
-      Test same() skipped.
-      Test run with 2 tests in 2 suites passed after 0.001 seconds.
-      """)
-    let without = TestLog.parse(
-      """
-      Test run started.
-      Test same() failed after 0.001 seconds with 1 issue.
-      Test same() skipped.
-      Test run with 2 tests in 2 suites failed after 0.001 seconds with 1 issue.
-      """)
-    let found = FailBeforeRun.compare(with: with, without: without, withoutStatus: 1, touched: [])
-    #expect(found.result == .notDeterminable)
-    #expect(found.failed.isEmpty)
+  @Test func theTestsAreRunOneProcessAtATimeWithAReport() {
+    let arguments = FailBeforeRun.runnerArguments(report: URL(fileURLWithPath: "/w/with.xml"))
+    #expect(arguments == ["--parallel", "--num-workers", "1", "--xunit-output", "/w/with.xml"])
+    #expect(MutantsOptions.refusedArgument(in: ["--no-parallel"]) == "--no-parallel")
+    #expect(MutantsOptions.refusedArgument(in: ["--filter", "X", "--xunit-output=/x.xml"]) == "--xunit-output=/x.xml")
+    #expect(MutantsOptions.refusedArgument(in: ["--num-workers", "8"]) == "--num-workers")
   }
 }
 
@@ -340,11 +352,12 @@ import Testing
     var report = FailBeforeReport(result: .testsNotice, commit: "c", mergeBase: "b", testArguments: ["--filter", "X"])
     report.filesPutBack = ["Sources/Lib/Lib.swift"]
     report.filesKept = [.init(path: "Tests/LibTests/LibTests.swift", why: "test")]
-    report.tests = .init(withTheChange: 5, passedWithTheChange: 5, failWithoutIt: ["-[A.B c]"], cutShortWithoutIt: [], notRunWithoutIt: 2)
+    report.tests = .init(withTheChange: 5, passedWithTheChange: 5, failWithoutIt: ["-[A.B c]"], notReportedWithoutIt: 2)
+    #expect(report.schema == "telltale.failBefore/1")
     #expect(try JSONDecoder().decode(FailBeforeReport.self, from: report.json()) == report)
     let summary = report.summary()
-    #expect(summary.contains("The tests notice the change."))
+    #expect(summary.contains("Tests fail without the change."))
     #expect(summary.contains("-[A.B c]"))
-    #expect(summary.contains("2 did not run"))
+    #expect(summary.contains("2 are in no report"))
   }
 }

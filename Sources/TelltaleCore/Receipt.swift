@@ -92,7 +92,7 @@ public struct Receipt: Codable, Sendable, Equatable {
     if let mutants, mutants.schema != "telltale.mutants/0" {
       throw Mismatch(description: "the mutants output is of \(mutants.schema), which this version does not read")
     }
-    if let failBefore, failBefore.schema != "telltale.failBefore/0" {
+    if let failBefore, failBefore.schema != FailBeforeReport.currentSchema {
       throw Mismatch(description: "the fail-before output is of \(failBefore.schema), which this version does not read")
     }
     if let mutants, let failBefore {
@@ -317,12 +317,10 @@ extension Receipt {
         out.append("- \(tests.failWithoutIt.count) \(tests.failWithoutIt.count == 1 ? "fails" : "fail")" + (tests.failWithoutIt.isEmpty ? "" : ":"))
         out += Self.names(tests.failWithoutIt)
         out.append(
-          "- \(tests.cutShortWithoutIt.count) \(tests.cutShortWithoutIt.count == 1 ? "is" : "are") cut short, as by a crash"
-            + (tests.cutShortWithoutIt.isEmpty ? "" : ":"))
-        out += Self.names(tests.cutShortWithoutIt)
-        out.append("- \(tests.notRunWithoutIt) \(tests.notRunWithoutIt == 1 ? "does" : "do") not run, which shows nothing either way")
+          "- \(tests.notReportedWithoutIt) \(tests.notReportedWithoutIt == 1 ? "is" : "are") in no report of the tests, "
+            + "which shows nothing either way")
       case .noTestNotices:
-        out.append("**No test fails without the change.** \(succeeded) Without it, every one of them ran and none failed.")
+        out.append("**No test fails without the change.** \(succeeded) Without it, every one of them is reported again and none failed.")
       case .doesNotBuildWithoutIt:
         out.append("**Not shown this way.** Without the change the tests do not build, so none of them can say anything:")
         out.append("")

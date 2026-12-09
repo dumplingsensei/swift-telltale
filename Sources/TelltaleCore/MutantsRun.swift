@@ -35,10 +35,11 @@ public struct MutantsOptions: Sendable {
   }
 
   /// Arguments that would move the build out of the folder this run checks,
-  /// skip the build, or take the test names out of the output.
+  /// skip the build, take the test names out of the output, or change how
+  /// the tests are run and where their report goes, which the checks set.
   static let refused = [
     "--scratch-path", "--build-path", "--package-path", "--chdir", "-C", "--skip-build", "--parallel",
-    "--num-workers", "--quiet", "-q", "--list-tests", "-l",
+    "--no-parallel", "--num-workers", "--xunit-output", "--quiet", "-q", "--list-tests", "-l",
   ]
   static let verbosity = ["-v", "--verbose", "--very-verbose", "--vv"]
 
