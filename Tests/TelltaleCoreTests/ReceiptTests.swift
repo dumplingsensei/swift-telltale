@@ -57,6 +57,33 @@ import Testing
     #expect(!markdown.contains("cut short"))
   }
 
+  @Test func aKeptFileThatIsNoTargetsIsNamed() throws {
+    // Tests and manifests only: the summary is as it was.
+    let plain = try Receipt(mutants: nil, failBefore: Self.failBefore("885"))
+    #expect(plain.withoutTheChange?.filesKeptOfNoTarget == [])
+    #expect(plain.markdown().contains("Files of the change undone for this: 1 of 2. The others are tests and manifests, and were kept."))
+    // A file of no target is kept too, and the reader is told which and why.
+    var report = try Self.failBefore("885")
+    report.filesKept += ["Fixtures/expected.txt", "README.md", "Docs/a.md", "Docs/b.md"].map { .init(path: $0, why: "noTarget") }
+    let receipt = try Receipt(mutants: nil, failBefore: report)
+    #expect(receipt.withoutTheChange?.filesKept == 1)
+    #expect(receipt.withoutTheChange?.filesKeptOfNoTarget == ["Docs/a.md", "Docs/b.md", "Fixtures/expected.txt", "README.md"])
+    let markdown = receipt.markdown().replacingOccurrences(of: "\n", with: " ")
+    #expect(markdown.contains("Files of the change undone for this: 1 of 6. Kept: 1 of them as tests or manifests, and 4 as no target's:"))
+    #expect(markdown.contains("`Docs/a.md` `Docs/b.md` and 2 more of these 4. A file that is no target's is not undone, since what it is for"))
+    // Of a result that is not determinable too, where nothing is said of what was undone.
+    var unknown = try Self.failBefore("tests-only")
+    unknown.filesKept = [.init(path: "Fixtures/expected.txt", why: "noTarget")]
+    let said = try Receipt(mutants: nil, failBefore: unknown).markdown().replacingOccurrences(of: "\n", with: " ")
+    #expect(said.contains("1 of the files of the change is no target's: `Fixtures/expected.txt`. A file that is no target's is not undone"))
+    #expect(!(try Receipt(mutants: nil, failBefore: Self.failBefore("tests-only")).markdown().contains("no target's")))
+    // A hundred such files with long names add two lines to a summary, and no more.
+    var many = try Self.failBefore("885")
+    many.filesKept += (0..<100).map { .init(path: "Documentation/Guides/A long name of a file of no target, number \($0).md", why: "noTarget") }
+    let long = try Receipt(mutants: nil, failBefore: many).markdown().split(separator: "\n", omittingEmptySubsequences: false).count
+    #expect(long - plain.markdown().split(separator: "\n", omittingEmptySubsequences: false).count <= 2)
+  }
+
   @Test func outputsOfTwoCommitsOrTwoSetsOfArgumentsAreRefused() throws {
     #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: Self.mutants("885"), failBefore: Self.failBefore("888")) }
     var other = try Self.failBefore("885")
@@ -174,7 +201,10 @@ import Testing
     odd = try Self.failBefore("tests-only")
     odd.reason = nil
     #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: nil, failBefore: odd) }
-    #expect(try Receipt(mutants: nil, failBefore: Self.failBefore("885")).schema == "telltale.receipt/1")
+    #expect(try Receipt(mutants: nil, failBefore: Self.failBefore("885")).schema == "telltale.receipt/2")
+    // The schema before this one undid files that are no target's.
+    failBefore.schema = "telltale.failBefore/1"
+    #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: nil, failBefore: failBefore) }
     // The schema before this one read the console, and is not read any more.
     failBefore.schema = "telltale.failBefore/0"
     #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: nil, failBefore: failBefore) }

@@ -1,0 +1,33 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "a9240039f26a594c6db6d30fccb7d89cd20bed12",
+  "filesKept" : [
+    {
+      "path" : "Tests/LibTests/LibTests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/Lib/Lib.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "be4003701345fa23d5a3f3e2b767836bc84a1e60",
+  "reason" : "without the change no test is reported as failed, and of 1 XCTest test(s) the console does not say what it says with the change, that the test passed or that it was skipped (the first is -[LibTests.LibTests testWhenReady]): as when a test skips itself, or its process ends before the test does, in one run and not in the other",
+  "result" : "notDeterminable",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 7,
+    "withTheChange" : 7
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "cfdc2e0217e208b2dc0818ad7975d448e04f15be",
+  "filesKept" : [
+    {
+      "path" : "Tests/LibTests/LibTests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/Lib/Lib.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "6dcbb18907e4cb19b9d8bc33d77546dd501c7322",
+  "reason" : "1 XCTest test(s) are in the report as passed, and XCTest does not say on the console that they passed or were skipped (the first is -[LibTests.Outer.Inner testNested]), as when a test is not run at all",
+  "result" : "notDeterminable",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 6,
+    "withTheChange" : 7
+  }
+}

@@ -387,11 +387,14 @@ public struct PackageLayout: Sendable {
   public enum Ownership: Sendable, Equatable {
     /// A test target's: a source, a resource, or a file in its folder.
     case tests(Target)
-    /// Another target's, or no target's.
+    /// Another target's.
     case notTests
-    /// Not to be told. A test target at the package's root has no folder of
-    /// its own, so a file that is nobody's source or resource may be its
-    /// fixture or may be anything.
+    /// No target's: a file that is no target's source or resource and in no target's folder. What it
+    /// is for is not known. It can be documentation, or a fixture a test reads.
+    case noTarget
+    /// Not to be told. A target at the package's root has no folder of its own, and the package's
+    /// description names its sources and resources as they are now. A header of such a target is not
+    /// among them, and a file the change removed is not either.
     case unclear
   }
 
@@ -448,13 +451,24 @@ public struct PackageLayout: Sendable {
   /// Whose a path is. A target's source or resource is that target's. Any
   /// other path belongs to the target whose folder it is in, the innermost
   /// if folders nest, so a fixture beside the tests is the tests'.
-  public func ownership(of path: String) -> Ownership {
+  ///
+  /// A file that is in no target's folder is no target's, unless a target is at the package's root.
+  /// Every file is in the folder of a target there. With a target at the root that is no test target,
+  /// the file is taken for that target's, as a header of it is. With a test target at the root it is
+  /// no target's, and kept either way, unless the change removed it: then it could have been that
+  /// target's test file, and whose it was is not to be told. With both at the root it is not to be told.
+  ///
+  /// - Parameter removed: whether the change removed the file, so that the package's description, which
+  ///   is of the package with the change, cannot have it.
+  public func ownership(of path: String, removed: Bool = false) -> Ownership {
     func of(_ index: Int) -> Ownership { targets[index].isTest ? .tests(targets[index]) : .notTests }
     if let index = owners[path] { return of(index) }
     if let resource = resourceFolders.first(where: { path.hasPrefix($0.path + "/") }) { return of(resource.target) }
     let inside = targets.indices.filter { targets[$0].path != "." && path.hasPrefix(targets[$0].path + "/") }
     if let owner = inside.max(by: { targets[$0].path.count < targets[$1].path.count }) { return of(owner) }
-    return targets.contains { $0.isTest && $0.path == "." } ? .unclear : .notTests
+    let testsAtRoot = targets.contains { $0.isTest && $0.path == "." }
+    if targets.contains(where: { !$0.isTest && $0.path == "." }) { return testsAtRoot ? .unclear : .notTests }
+    return testsAtRoot && removed ? .unclear : .noTarget
   }
 
   /// The target a path belongs to, or nil if that cannot be told: it is a source of that target, or

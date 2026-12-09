@@ -1,0 +1,35 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "13045ef84c29b40560dbf854a84d83ac25076204",
+  "filesKept" : [
+    {
+      "path" : "Tests/HeapTests/HeapTests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/HeapModule/Heap+Invariants.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "24b919a5bad7451fcea0d18547a665bbc02c5cdb",
+  "result" : "noTestNotices",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections",
+    "--filter",
+    "^(HeapTests)\\."
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 36,
+    "withTheChange" : 36
+  }
+}

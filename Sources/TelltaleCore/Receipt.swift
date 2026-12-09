@@ -16,7 +16,10 @@ public struct Receipt: Codable, Sendable, Equatable {
     public var reason: String?
     public var tests: FailBeforeReport.Tests
     public var filesUndone: Int
+    /// Tests and manifests, which are kept as the change has them.
     public var filesKept: Int
+    /// Files of the change that are no target's. They are kept too, since what they are for is not known.
+    public var filesKeptOfNoTarget: [String]
     public var buildErrors: [String]
   }
 
@@ -77,7 +80,7 @@ public struct Receipt: Codable, Sendable, Equatable {
   }
 
   /// `/0` had, of the check without the change, the tests cut short and the tests not run.
-  public var schema = "telltale.receipt/1"
+  public var schema = "telltale.receipt/2"
   public var commit: String
   public var mergeBase: String
   public var testArguments: [String]
@@ -95,7 +98,9 @@ public struct Receipt: Codable, Sendable, Equatable {
       throw Mismatch(description: "the mutants output is of \(mutants.schema), which this version does not read")
     }
     if let failBefore, failBefore.schema != FailBeforeReport.currentSchema {
-      throw Mismatch(description: "the fail-before output is of \(failBefore.schema), which this version does not read")
+      throw Mismatch(
+        description: "the fail-before output is of \(failBefore.schema), which this version does not read: it reads "
+          + "\(FailBeforeReport.currentSchema). Make the output again with this version of telltale fail-before")
     }
     if let failBefore {
       // What the check never writes. A receipt made of it would give counts that do not add up.
@@ -143,7 +148,8 @@ public struct Receipt: Codable, Sendable, Equatable {
     withoutTheChange = failBefore.map {
       WithoutTheChange(
         result: $0.result, reason: $0.reason, tests: $0.tests, filesUndone: $0.filesPutBack.count + $0.filesRemoved.count,
-        filesKept: $0.filesKept.count, buildErrors: $0.buildErrors)
+        filesKept: $0.filesKept.filter { $0.why != "noTarget" }.count,
+        filesKeptOfNoTarget: $0.filesKept.filter { $0.why == "noTarget" }.map(\.path).sorted(), buildErrors: $0.buildErrors)
     }
     withEachLineChanged = try mutants.map(Self.lines(of:))
   }
@@ -369,11 +375,26 @@ extension Receipt {
       case .notDeterminable:
         out.append("**Not determinable.** " + Self.quoted(check.reason ?? "no reason was recorded"))
       }
+      // Files that are no target's are kept and named, whatever the result: two at most, each cut short.
+      let apart = check.filesKeptOfNoTarget
+      let named =
+        apart.prefix(2).map { Self.code($0, atMost: 60) }.joined(separator: " ")
+        + (apart.count > 2 ? " and \(apart.count - 2) more of these \(apart.count)" : "")
+      let explained =
+        "A file that is no target's is not undone, since what it is for is not known. If the code reads it, that part of the "
+        + "change was not tried."
       if check.result != .notDeterminable {
         out.append("")
-        out.append(
-          "Files of the change undone for this: \(check.filesUndone) of \(check.filesUndone + check.filesKept). The others are "
-            + "tests and manifests, and were kept.")
+        let files = "Files of the change undone for this: \(check.filesUndone) of \(check.filesUndone + check.filesKept + apart.count). "
+        if apart.isEmpty {
+          out.append(files + "The others are tests and manifests, and were kept.")
+        } else {
+          out.append(
+            files + "Kept: \(check.filesKept) of them as tests or manifests, and \(apart.count) as no target's: \(named). \(explained)")
+        }
+      } else if !apart.isEmpty {
+        out.append("")
+        out.append("\(apart.count) of the files of the change \(apart.count == 1 ? "is" : "are") no target's: \(named). \(explained)")
       }
     } else {
       out.append("Not run.")
