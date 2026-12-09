@@ -1,0 +1,51 @@
+{
+ "R1. swift-collections #885": {
+  "result": "pass",
+  "evidence": "lines (34, 13, 11, 10, 2, 8, 0); 27 mutants, 15 killed, 12 survived; 8 lines listed"
+ },
+ "R2. swift-collections #888": {
+  "result": "pass",
+  "evidence": "2 tests named; lines (2, 0, 0, 2, 2, 0, 0); no unnoticed line"
+ },
+ "R3. Step 2's fixture": {
+  "result": "pass",
+  "evidence": "lines (33, 5, 20, 8, 2, 4, 2); not determinable with reasons ['doesNotCompile', 'leftOutWithItsLine', 'timedOut']"
+ },
+ "R4. Every count has its denominator": {
+  "result": "pass",
+  "evidence": "every number in the mutation section is a part of a whole that is on its line"
+ },
+ "R5. One screen": {
+  "result": "pass",
+  "evidence": [
+   "885: 59 lines, longest 149",
+   "888: 37 lines, longest 145",
+   "fixture: 53 lines, longest 142",
+   "a list of more than 20 lines is cut: a unit test"
+  ]
+ },
+ "R6. Nothing is called passed": {
+  "result": "pass",
+  "evidence": "none of pass, passed, score, safe, verified in the three receipts' own words, summary and SARIF; what they quote is not looked at"
+ },
+ "R7. Unknown is kept apart": {
+  "result": "pass",
+  "evidence": "not determinable is listed and levelled apart; a check that judged nothing says so first"
+ },
+ "R8. The two inputs have to be of one commit": {
+  "result": "pass",
+  "evidence": "outputs of two commits: refused with exit status 2, nothing written"
+ },
+ "R9. SARIF": {
+  "result": "fail",
+  "evidence": "SARIF 2.1.0 with 12 results, each at its mutant's file and line, and the rule of each declared. No result has a column, which R9 asks for: left out on purpose, see the report"
+ },
+ "R10. Same input, same output": {
+  "result": "pass",
+  "evidence": "the same bytes twice; no time, host name or absolute path"
+ },
+ "made with": {
+  "commit": "f02738fd6d47187f552628a6a5c9a1a17a343279",
+  "code_uncommitted": false
+ }
+}

@@ -10,8 +10,13 @@ wrapper, `telltale mutants`, is the first code of the tool and passed its
 acceptance checks (see "Step 3"). With line coverage it tells a survivor a
 test ran from one no test got to (see "Step 4"). `telltale fail-before` is
 the plan's second check, and gives Phase 0's answer for one pull request of
-each kind (see "Step 5"). Both checks are now in the tool. Next is Phase 2,
-the receipt.
+each kind (see "Step 5"). Both checks are in the tool. Phase 2 has begun:
+`telltale receipt` puts the two checks' outputs together (see "Phase 2").
+It was reviewed and reworked; nine of its ten expectations pass, and the
+tenth, a column in SARIF, was left unmet on purpose. Its wording is for the
+owner to settle. Open beside it: the upstream report
+of the stale build, whose draft waits for the owner to read, and reading
+fail-before's tests from the test runner's own report.
 Update this line whenever the state changes, so the file stays the place to start from.
 
 This file is the brief for whoever picks the project up, agent or human, with no
@@ -289,11 +294,12 @@ each says what it rests on:
 The experiment shows that the cheaper paths can be wrong, not how often they
 are.
 
-Pending once this step is merged: report the stale build upstream. Before
-filing, run `experiments/phase1/minimal_repro.py` on the newest toolchain
-snapshot, finish the search for an existing report, and let the owner read
-the draft. The report describes what was observed and leaves the cause to
-the maintainers.
+Pending: report the stale build upstream. Done for it on 2026-12-09:
+`experiments/phase1/minimal_repro.py` gives the same table on the main
+snapshot of 2026-12-07 as on Swift 6.4.2, and a search of four swiftlang
+repositories found no existing report. The draft waits for the owner to
+read. It describes what was observed and leaves the cause to the
+maintainers.
 
 Step 2, the trial of SwiftMutator, is done (2026-12-09). Full report:
 `experiments/phase1-step2/REPORT.md`. The checks and the decision rule were
@@ -528,8 +534,30 @@ as "not reached by any test", which is the plainest case of a line no test
 would notice. Keep it apart from "survived", and only say it when the
 coverage data comes from a fresh build in the configuration being reported.
 
-**Phase 2: the receipt.** One JSON file plus a Markdown summary that fits on
-one screen. Also emit SARIF, so GitHub shows survivors as annotations in the
+**Phase 2: the receipt.** Step 1 is done (2026-12-09). Full report:
+`experiments/phase2/REPORT.md`, with its expectations in `ACCEPTANCE.md`
+there and three receipts in `outputs/`.
+
+- `telltale receipt` reads the two checks' outputs for one commit and
+  writes `receipt.json`, `receipt.md` and `receipt.sarif`. It builds
+  nothing and gives no verdict.
+- A changed line is as its worst change: unnoticed, else not determinable,
+  else proven. A line on which nothing was tried is none of the three.
+- For swift-collections #885: 34 changed lines, 10 with changes listed, 2
+  proven and 8 unnoticed; and tests fail without the change.
+- Text that is not the receipt's own, such as a file's name or a line of
+  the project, is always a code span in the summary, so it cannot make a
+  link or a heading there.
+- Nine of ten expectations pass. R9 asked for each mutant's column in
+  SARIF. The mutation tool's column counts bytes and SARIF's does not, so a
+  result is placed on its line only. To give the column, `telltale mutants`
+  would have to record it in SARIF's unit.
+- Not done: the in-toto statement, whose predicate has to say passed,
+  warned or failed and has no place for "not determinable"; and one command
+  that runs both checks and writes the receipt.
+
+The brief for the phase, as first written: One JSON file plus a Markdown
+summary that fits on one screen. Also emit SARIF, so GitHub shows survivors as annotations in the
 diff, and an in-toto test-result statement. Sections: commands run and their
 results, lines proven, lines unnoticed, not determinable (with reasons).
 
@@ -629,3 +657,8 @@ Triage, for the later stage:
    4 built it. The alternative, verdicts from the tool's record alone with
    coverage as a note, was offered and not taken. The output carries both
    observations, so the other reading can be made from it.
+8. The receipt comes before fail-before is changed to read the test
+   runner's own report. (Read from a two-word answer to a question that
+   offered both orders. To be confirmed.)
+9. The newest toolchain snapshot may be installed in the user's folder for
+   the upstream report's check, and removed after. Done.

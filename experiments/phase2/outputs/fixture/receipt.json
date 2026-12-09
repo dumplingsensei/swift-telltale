@@ -1,0 +1,171 @@
+{
+  "commit" : "b4b7a517c0ded0cded4a391340f57f161dbd831d",
+  "mergeBase" : "3b6d7e140ae40dc5da2e94cd390b29db6ea0cf76",
+  "schema" : "telltale.receipt/0",
+  "testArguments" : [
+
+  ],
+  "withEachLineChanged" : {
+    "coverageRead" : true,
+    "judged" : true,
+    "lines" : {
+      "blankOrComment" : 5,
+      "changed" : 33,
+      "notDeterminable" : 2,
+      "proven" : 2,
+      "unnoticed" : 4,
+      "withMutants" : 8,
+      "withoutMutants" : 20
+    },
+    "mutants" : {
+      "killed" : 7,
+      "notDeterminable" : 5,
+      "notReached" : 2,
+      "survived" : 3,
+      "testedButNotReported" : 0,
+      "total" : 17
+    },
+    "notDeterminable" : [
+      {
+        "changes" : [
+          {
+            "after" : "<=",
+            "before" : "<",
+            "column" : 5,
+            "detail" : "the build failed at its code: referencing operator function '<=' on 'Comparable' requires that 'Rank' conform to 'Comparable'",
+            "ranInBaseline" : true,
+            "reason" : "doesNotCompile",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "!=",
+            "before" : "<",
+            "column" : 5,
+            "detail" : "left out with its line: the build failed at another mutant there, or on a line that reads the same",
+            "ranInBaseline" : true,
+            "reason" : "leftOutWithItsLine",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "false",
+            "before" : "a < b",
+            "column" : 8,
+            "detail" : "left out with its line: the build failed at another mutant there, or on a line that reads the same",
+            "ranInBaseline" : true,
+            "reason" : "leftOutWithItsLine",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "a < b ? b :  a",
+            "before" : "a < b ? a : b",
+            "column" : 16,
+            "detail" : "left out with its line: the build failed at another mutant there, or on a line that reads the same",
+            "ranInBaseline" : true,
+            "reason" : "leftOutWithItsLine",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 11,
+        "path" : "Sources/Lib/Lib.swift",
+        "text" : "a < b ? a : b"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "-",
+            "before" : "+",
+            "blockEntered" : true,
+            "column" : 11,
+            "detail" : "its test run was stopped at the time limit of 20 s",
+            "ranInBaseline" : true,
+            "reason" : "timedOut",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 17,
+        "path" : "Sources/Lib/Lib.swift",
+        "text" : "i = i + 1"
+      }
+    ],
+    "proven" : [
+      {
+        "line" : 19,
+        "path" : "Sources/Lib/Lib.swift"
+      },
+      {
+        "line" : 28,
+        "path" : "Sources/Lib/Lib.swift"
+      }
+    ],
+    "unnoticed" : [
+      {
+        "changes" : [
+          {
+            "after" : "<=",
+            "before" : "<",
+            "blockEntered" : true,
+            "column" : 13,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 5,
+        "path" : "Sources/Lib/Lib.swift",
+        "text" : "a.value < b.value"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "!=",
+            "before" : "<",
+            "blockEntered" : true,
+            "column" : 11,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 16,
+        "path" : "Sources/Lib/Lib.swift",
+        "text" : "while i < n {"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "0",
+            "before" : "x + 1",
+            "blockEntered" : false,
+            "column" : 3,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          },
+          {
+            "after" : "-",
+            "before" : "+",
+            "blockEntered" : false,
+            "column" : 5,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 23,
+        "path" : "Sources/Lib/Lib.swift",
+        "text" : "x + 1"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "0",
+            "before" : "n - 1",
+            "blockEntered" : true,
+            "column" : 3,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 32,
+        "path" : "Sources/Lib/Lib.swift",
+        "text" : "n - 1"
+      }
+    ]
+  }
+}

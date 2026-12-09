@@ -1,0 +1,534 @@
+import Foundation
+
+/// What the two checks found for one commit, put together for a reviewer.
+///
+/// It gives no verdict on the change: it has no "passed" and no score.
+/// Whether what it shows is enough is a policy's to say.
+public struct Receipt: Codable, Sendable, Equatable {
+  public struct Mismatch: Error, CustomStringConvertible {
+    public let description: String
+  }
+
+  /// What undoing the change showed. Absent from a receipt if that check was not run.
+  public struct WithoutTheChange: Codable, Sendable, Equatable {
+    public var result: FailBeforeReport.Result
+    public var reason: String?
+    public var tests: FailBeforeReport.Tests
+    public var filesUndone: Int
+    public var filesKept: Int
+    public var buildErrors: [String]
+  }
+
+  /// One change tried on a line, and what came of it.
+  public struct Change: Codable, Sendable, Equatable {
+    public var column: Int
+    public var before: String
+    public var after: String
+    public var verdict: Verdict
+    public var reason: Reason?
+    public var detail: String?
+    public var blockEntered: Bool?
+    public var ranInBaseline: Bool?
+  }
+
+  public struct Line: Codable, Sendable, Equatable {
+    public var path: String
+    public var line: Int
+    public var text: String
+    /// Every change on the line that no test caught: those no test noticed,
+    /// and those that are not determinable. A change a test caught is not listed.
+    public var changes: [Change]
+  }
+
+  public struct Place: Codable, Sendable, Equatable {
+    public var path: String
+    public var line: Int
+  }
+
+  /// How the changed lines of source files divide. Each number is a count
+  /// of lines, and `changed` is what they are all out of.
+  public struct Lines: Codable, Sendable, Equatable {
+    public var changed = 0
+    public var blankOrComment = 0
+    /// Code for which no change was listed.
+    public var withoutMutants = 0
+    public var withMutants = 0
+    /// Of `withMutants`: a test caught every change listed for the line.
+    public var proven = 0
+    /// Of `withMutants`: some change on the line survived or was not reached.
+    public var unnoticed = 0
+    /// Of `withMutants`: none of that, and some change is not determinable.
+    public var notDeterminable = 0
+  }
+
+  /// What changing each changed line showed. Absent if that check was not run.
+  public struct WithEachLineChanged: Codable, Sendable, Equatable {
+    /// False if the check judged no mutant. `reason` then says why.
+    public var judged: Bool
+    public var reason: String?
+    public var lines: Lines
+    public var mutants: MutantsReport.Counts.Mutants
+    /// Whether coverage of the unchanged run was read. If not, a survivor may be a change no test ran.
+    public var coverageRead: Bool
+    public var proven: [Place]
+    public var unnoticed: [Line]
+    public var notDeterminable: [Line]
+  }
+
+  public var schema = "telltale.receipt/0"
+  public var commit: String
+  public var mergeBase: String
+  public var testArguments: [String]
+  public var withoutTheChange: WithoutTheChange?
+  public var withEachLineChanged: WithEachLineChanged?
+
+  /// Puts the two checks' outputs together. They have to be outputs this
+  /// version reads, whose own counts add up, of one commit, one merge base
+  /// and one set of test arguments.
+  public init(mutants: MutantsReport?, failBefore: FailBeforeReport?) throws {
+    guard mutants != nil || failBefore != nil else {
+      throw Mismatch(description: "a receipt needs the output of at least one check")
+    }
+    if let mutants, mutants.schema != "telltale.mutants/0" {
+      throw Mismatch(description: "the mutants output is of \(mutants.schema), which this version does not read")
+    }
+    if let failBefore, failBefore.schema != "telltale.failBefore/0" {
+      throw Mismatch(description: "the fail-before output is of \(failBefore.schema), which this version does not read")
+    }
+    if let mutants, let failBefore {
+      guard mutants.commit == failBefore.commit, mutants.mergeBase == failBefore.mergeBase else {
+        throw Mismatch(description: "the two outputs are not of one commit and one merge base")
+      }
+      guard mutants.testArguments == failBefore.testArguments else {
+        throw Mismatch(description: "the two outputs are not of the same test arguments")
+      }
+    }
+    commit = mutants?.commit ?? failBefore!.commit
+    mergeBase = mutants?.mergeBase ?? failBefore!.mergeBase
+    testArguments = mutants?.testArguments ?? failBefore!.testArguments
+
+    withoutTheChange = failBefore.map {
+      WithoutTheChange(
+        result: $0.result, reason: $0.reason, tests: $0.tests, filesUndone: $0.filesPutBack.count + $0.filesRemoved.count,
+        filesKept: $0.filesKept.count, buildErrors: $0.buildErrors)
+    }
+    withEachLineChanged = try mutants.map(Self.lines(of:))
+  }
+
+  private static func lines(of report: MutantsReport) throws -> WithEachLineChanged {
+    var lines = Lines()
+    lines.changed = report.counts.lines.changedInSourceFiles
+    lines.blankOrComment = report.counts.lines.blankOrComment
+    lines.withoutMutants = report.counts.lines.withoutMutants
+    lines.withMutants = report.counts.lines.withMutants
+    var proven: [Place] = []
+    var unnoticed: [Line] = []
+    var notDeterminable: [Line] = []
+    var tally: [Verdict: Int] = [:]
+    for file in report.files {
+      for line in file.lines {
+        guard !line.mutants.isEmpty else {
+          throw Mismatch(description: "the mutants output lists \(file.path):\(line.line) with no mutant on it")
+        }
+        for mutant in line.mutants { tally[mutant.verdict, default: 0] += 1 }
+        // Every change a test did not catch is listed with its line, whichever list the line is in.
+        let notCaught = line.mutants.filter { $0.verdict != .killed }.map {
+          Change(
+            column: $0.column, before: $0.before, after: $0.after, verdict: $0.verdict, reason: $0.reason,
+            detail: $0.detail, blockEntered: $0.blockEntered, ranInBaseline: $0.ranInBaseline)
+        }
+        // A line is as its worst change: unnoticed before not determinable, and that before proven.
+        if notCaught.contains(where: { $0.verdict == .survived || $0.verdict == .notReached }) {
+          lines.unnoticed += 1
+          unnoticed.append(Line(path: file.path, line: line.line, text: line.text, changes: notCaught))
+        } else if !notCaught.isEmpty {
+          lines.notDeterminable += 1
+          notDeterminable.append(Line(path: file.path, line: line.line, text: line.text, changes: notCaught))
+        } else {
+          lines.proven += 1
+          proven.append(Place(path: file.path, line: line.line))
+        }
+      }
+    }
+    // The output's own counts have to be what its list adds up to. A receipt is not made of one that disagrees with itself.
+    let counts = report.counts.mutants
+    guard lines.proven + lines.unnoticed + lines.notDeterminable == lines.withMutants,
+      lines.blankOrComment + lines.withoutMutants + lines.withMutants == lines.changed,
+      tally[.killed, default: 0] == counts.killed, tally[.survived, default: 0] == counts.survived,
+      tally[.notReached, default: 0] == counts.notReached, tally[.notDeterminable, default: 0] == counts.notDeterminable,
+      counts.killed + counts.survived + counts.notReached + counts.notDeterminable == counts.total
+    else { throw Mismatch(description: "the mutants output's counts are not what its lines and mutants add up to") }
+    return WithEachLineChanged(
+      judged: report.status == .judged, reason: report.reason, lines: lines, mutants: counts,
+      coverageRead: report.coverage?.read ?? false, proven: proven, unnoticed: unnoticed, notDeterminable: notDeterminable)
+  }
+
+  public func json() throws -> Data {
+    let encoder = JSONEncoder()
+    encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
+    return try encoder.encode(self) + Data("\n".utf8)
+  }
+}
+
+// MARK: - For a reviewer
+
+extension Receipt {
+  /// How many lines of a list the summary shows before it says how many more there are.
+  static let shown = 20
+
+  /// Text that is not the receipt's own, as a Markdown code span: a line of
+  /// the project, a file's name, a test's name, a message of the compiler or
+  /// of a check. The summary is to be posted where the code under review was
+  /// written by the party being reviewed, so none of it may be read as
+  /// Markdown. In a code span nothing is: no link, heading, image, HTML or
+  /// mention. A line break or control character becomes a space, the text is
+  /// cut to a length, and the span is fenced with more backticks than the
+  /// text holds in a row.
+  static func code(_ text: String, atMost limit: Int = 90) -> String {
+    var plain = String(text.map { $0.isNewline || $0.unicodeScalars.contains { $0.properties.generalCategory == .control } ? " " : $0 })
+    if plain.count > limit { plain = plain.prefix(limit - 1) + "…" }
+    if plain.allSatisfy({ $0 == " " }) { return "(nothing)" }
+    var longest = 0
+    var run = 0
+    for character in plain {
+      run = character == "`" ? run + 1 : 0
+      longest = max(longest, run)
+    }
+    let fence = String(repeating: "`", count: longest + 1)
+    let pad = plain.hasPrefix("`") || plain.hasSuffix("`") || plain.hasPrefix(" ") || plain.hasSuffix(" ") ? " " : ""
+    return fence + pad + plain + pad + fence
+  }
+
+  /// A message of a check or of the compiler, as code spans: one if it is
+  /// short, and several, cut at spaces, if it is long, so that a line can be
+  /// broken between them.
+  static func quoted(_ text: String, atMost limit: Int = 400) -> String {
+    var plain = String(text.map { $0.isNewline ? " " : $0 })
+    if plain.count > limit { plain = plain.prefix(limit - 1) + "…" }
+    var spans: [String] = []
+    var current = ""
+    for word in plain.split(separator: " ") {
+      if !current.isEmpty, current.count + 1 + word.count > 100 {
+        spans.append(code(current, atMost: 140))
+        current = String(word)
+      } else {
+        current += (current.isEmpty ? "" : " ") + word
+      }
+    }
+    return (spans + [code(current, atMost: 140)]).joined(separator: " ")
+  }
+
+  /// A change as two code spans. Where both are too long to show whole, what
+  /// they begin with in common is left out, so that what differs is shown.
+  static func change(_ before: String, _ after: String, atMost limit: Int = 60) -> String {
+    var (shownBefore, shownAfter) = (before, after)
+    if before.count > limit || after.count > limit {
+      let common = zip(before, after).prefix { $0 == $1 }.count
+      let cut = max(0, common - 12)
+      if cut > 0 {
+        shownBefore = "…" + before.dropFirst(cut)
+        shownAfter = "…" + after.dropFirst(cut)
+      }
+    }
+    return code(shownBefore, atMost: limit) + " to " + code(shownAfter, atMost: limit)
+  }
+
+  /// A line of the summary, broken where it is longer than a screen is wide.
+  /// It is broken at a space that is not inside a code span, and what
+  /// follows the break is indented to stay in its list item. A table's row
+  /// is left whole.
+  static func wrapped(_ line: String, width: Int = 150) -> [String] {
+    guard line.count > width, !line.hasPrefix("|") else { return [line] }
+    // The pieces a line may be broken between: words, and code spans whole.
+    var pieces: [String] = []
+    var current = ""
+    var fence = 0  // the length of the backtick run that opened the code span this is in, or 0
+    var run = 0
+    func closeRun() {
+      if run > 0 {
+        if fence == 0 { fence = run } else if fence == run { fence = 0 }
+        run = 0
+      }
+    }
+    for character in line {
+      if character == "`" {
+        run += 1
+        current.append(character)
+        continue
+      }
+      closeRun()
+      if character == " " && fence == 0 {
+        pieces.append(current)
+        current = ""
+      } else {
+        current.append(character)
+      }
+    }
+    closeRun()
+    pieces.append(current)
+
+    let lead = line.prefix { $0 == " " }
+    let indent = String(lead) + (line.dropFirst(lead.count).hasPrefix("- ") ? "  " : "")
+    var out: [String] = []
+    var row = ""
+    for (index, piece) in pieces.enumerated() {
+      if index > 0, !row.isEmpty, row.count + 1 + piece.count > width, !row.allSatisfy({ $0 == " " }) {
+        out.append(row)
+        row = indent + piece
+      } else {
+        row += (index == 0 ? "" : " ") + piece
+      }
+    }
+    return out + [row]
+  }
+
+  private static func some<T>(_ items: [T], of total: Int, _ line: (T) -> [String]) -> [String] {
+    var out = items.prefix(shown).flatMap(line)
+    if items.count > shown {
+      out.append("- and \(items.count - shown) more of these \(items.count) lines, in " + code("receipt.json"))
+    }
+    return out
+  }
+
+  private static func names(_ tests: [String]) -> [String] {
+    var out = tests.prefix(5).map { "  - " + code($0, atMost: 130) }
+    if tests.count > 5 { out.append("  - and \(tests.count - 5) more of these \(tests.count)") }
+    return out
+  }
+
+  /// A summary for a reviewer, in Markdown, meant to fit on one screen.
+  public func markdown() -> String {
+    var out = ["# Receipt for " + Self.code(String(commit.prefix(9))) + ", against " + Self.code(String(mergeBase.prefix(9))), ""]
+    out.append(
+      testArguments.isEmpty
+        ? "No test arguments were given."
+        : "Test arguments given: " + testArguments.map { Self.code($0, atMost: 130) }.joined(separator: " "))
+    out.append("")
+
+    out.append("## Without the change")
+    out.append("")
+    if let check = withoutTheChange {
+      let tests = check.tests
+      let succeeded = "With the change, \(tests.passedWithTheChange) of \(tests.withTheChange) tests succeed."
+      switch check.result {
+      case .testsNotice:
+        out.append("**Tests fail without the change.** \(succeeded) Without it, of those \(tests.passedWithTheChange) by name:")
+        out.append("")
+        out.append("- \(tests.failWithoutIt.count) \(tests.failWithoutIt.count == 1 ? "fails" : "fail")" + (tests.failWithoutIt.isEmpty ? "" : ":"))
+        out += Self.names(tests.failWithoutIt)
+        out.append(
+          "- \(tests.cutShortWithoutIt.count) \(tests.cutShortWithoutIt.count == 1 ? "is" : "are") cut short, as by a crash"
+            + (tests.cutShortWithoutIt.isEmpty ? "" : ":"))
+        out += Self.names(tests.cutShortWithoutIt)
+        out.append("- \(tests.notRunWithoutIt) \(tests.notRunWithoutIt == 1 ? "does" : "do") not run, which shows nothing either way")
+      case .noTestNotices:
+        out.append("**No test fails without the change.** \(succeeded) Without it, every one of them ran and none failed.")
+      case .doesNotBuildWithoutIt:
+        out.append("**Not shown this way.** Without the change the tests do not build, so none of them can say anything:")
+        out.append("")
+        out += check.buildErrors.prefix(3).map { "- " + Self.code($0, atMost: 140) }
+      case .notDeterminable:
+        out.append("**Not determinable.** " + Self.quoted(check.reason ?? "no reason was recorded"))
+      }
+      if check.result != .notDeterminable {
+        out.append("")
+        out.append(
+          "Files of the change undone for this: \(check.filesUndone) of \(check.filesUndone + check.filesKept). The others are "
+            + "tests and manifests, and were kept.")
+      }
+    } else {
+      out.append("Not run.")
+    }
+    out.append("")
+
+    out.append("## With each changed line changed")
+    out.append("")
+    guard let check = withEachLineChanged else {
+      out.append("Not run.")
+      return out.flatMap { Self.wrapped($0) }.joined(separator: "\n") + "\n"
+    }
+    if !check.judged {
+      out.append("**Nothing was judged.** " + Self.quoted(check.reason ?? "no reason was recorded"))
+      out.append("")
+    }
+    let (lines, mutants) = (check.lines, check.mutants)
+    out.append("\(lines.changed) lines were added or changed in source files:")
+    out.append("")
+    out.append("- \(lines.blankOrComment) of \(lines.changed) are blank or a comment;")
+    out.append("- for \(lines.withoutMutants) of \(lines.changed) no small change was listed, which says nothing about their tests;")
+    out.append("- for \(lines.withMutants) of \(lines.changed) small changes were listed, \(mutants.total) in all, to see whether a test fails.")
+    out.append("")
+    out.append("| Of those \(lines.withMutants) of \(lines.changed) lines | Lines |")
+    out.append("|---|---|")
+    out.append("| a test caught every change listed for the line | \(lines.proven) of \(lines.withMutants) |")
+    out.append("| no test noticed some change on the line | \(lines.unnoticed) of \(lines.withMutants) |")
+    out.append("| neither, and some change is not determinable | \(lines.notDeterminable) of \(lines.withMutants) |")
+    out.append("")
+    out.append("| Of the changes listed, \(mutants.total) in all | Changes |")
+    out.append("|---|---|")
+    out.append("| a test caught it | \(mutants.killed) of \(mutants.total) |")
+    out.append("| no test noticed it | \(mutants.survived + mutants.notReached) of \(mutants.total) |")
+    out.append("| not determinable | \(mutants.notDeterminable) of \(mutants.total) |")
+    out.append("")
+    if mutants.testedButNotReported > 0 {
+      let tried = mutants.total + mutants.testedButNotReported
+      out.append(
+        "\(mutants.testedButNotReported) of the \(tried) changes tried were on lines that did not change, and are not among "
+          + "these \(mutants.total) of \(tried).")
+      out.append("")
+    }
+
+    func listed(_ line: Line) -> [String] {
+      ["- " + Self.code("\(line.path):\(line.line)", atMost: 120) + " " + Self.code(line.text)]
+        + line.changes.map { "  - " + Self.change($0.before, $0.after) + ": " + Self.said(of: $0) }
+    }
+    if !check.unnoticed.isEmpty {
+      out.append("**No test noticed some change on \(check.unnoticed.count) of \(lines.withMutants) lines:**")
+      out.append("")
+      out += Self.some(check.unnoticed, of: lines.withMutants, listed)
+      out.append("")
+      out.append("A change no test noticed is not proof of a missing test. Some changes cannot alter what the code does.")
+      out.append("")
+    }
+    if !check.notDeterminable.isEmpty {
+      out.append("**Not determinable on \(check.notDeterminable.count) of \(lines.withMutants) lines:**")
+      out.append("")
+      out += Self.some(check.notDeterminable, of: lines.withMutants, listed)
+      out.append("")
+    }
+    while out.last == "" { out.removeLast() }
+    return out.flatMap { Self.wrapped($0) }.joined(separator: "\n") + "\n"
+  }
+
+  /// What is known of a change a test did not catch, in a reviewer's words.
+  /// What a check recorded is quoted as a code span.
+  static func said(of change: Change) -> String {
+    switch (change.verdict, change.blockEntered, change.ranInBaseline) {
+    case (.notDeterminable, _, _): return "not determinable: " + quoted(change.detail ?? "no reason recorded", atMost: 300)
+    case (.notReached, false, _): return "no test enters the block this is in"
+    case (.notReached, _, _):
+      return "a test enters the block this is in, and with nothing changed no code on this line ran"
+    case (_, _, true): return "no test fails; with nothing changed, code on this line ran"
+    default: return "no test fails; a test enters the block this is in, and whether code on this line ran is not known"
+    }
+  }
+}
+
+// MARK: - For GitHub's diff
+
+extension Receipt {
+  private struct Sarif: Encodable {
+    struct Run: Encodable {
+      struct Tool: Encodable {
+        struct Driver: Encodable {
+          struct Rule: Encodable {
+            struct Text: Encodable { let text: String }
+            let id: String
+            let shortDescription: Text
+          }
+          let name: String
+          let rules: [Rule]
+        }
+        let driver: Driver
+      }
+      struct Result: Encodable {
+        struct Message: Encodable { let text: String }
+        struct Location: Encodable {
+          struct Physical: Encodable {
+            struct Artifact: Encodable {
+              let uri: String
+              let uriBaseId = "%SRCROOT%"
+            }
+            struct Region: Encodable { let startLine: Int }
+            let artifactLocation: Artifact
+            let region: Region
+          }
+          let physicalLocation: Physical
+        }
+        let ruleId: String
+        let level: String
+        let message: Message
+        let locations: [Location]
+      }
+      let tool: Tool
+      let results: [Result]
+    }
+    let schema = "https://json.schemastore.org/sarif-2.1.0.json"
+    let version = "2.1.0"
+    let runs: [Run]
+
+    enum CodingKeys: String, CodingKey {
+      case schema = "$schema"
+      case version, runs
+    }
+  }
+
+  /// Text as a SARIF message holds it plainly. Braces and square brackets
+  /// have a meaning there, of a placeholder and of a link, and so does the
+  /// backslash that takes it from them.
+  static func sarifText(_ text: String) -> String {
+    var out = ""
+    for character in text {
+      switch character {
+      case "{": out += "{{"
+      case "}": out += "}}"
+      case "[", "]", "\\": out += "\\" + String(character)
+      default: out.append(character.isNewline ? " " : character)
+      }
+    }
+    return out
+  }
+
+  /// A file's path in the repository as a reference SARIF can resolve: a
+  /// space, a `#` and whatever else a path may not hold as it is are encoded.
+  static func sarifPath(_ path: String) -> String {
+    var allowed = CharacterSet.urlPathAllowed
+    allowed.remove(charactersIn: ";?#%")
+    return path.addingPercentEncoding(withAllowedCharacters: allowed) ?? path
+  }
+
+  /// Every change a test did not catch, as SARIF 2.1.0, which GitHub shows
+  /// as annotations in a diff: a warning for one no test noticed, a note for
+  /// one that is not determinable. A change a test caught has no result.
+  ///
+  /// A result is placed on its line and not on a column. The column the
+  /// mutation tool gives counts bytes, and SARIF counts UTF-16 units or code
+  /// points; the two differ on any line with a character outside ASCII
+  /// before the place. The column is in `receipt.json`.
+  public func sarif() throws -> Data {
+    typealias Run = Sarif.Run
+    var results: [Run.Result] = []
+    for line in (withEachLineChanged?.unnoticed ?? []) + (withEachLineChanged?.notDeterminable ?? []) {
+      for change in line.changes {
+        let unknown = change.verdict == .notDeterminable
+        let what = "Changing '\(change.before)' to '\(change.after)'"
+        let said =
+          unknown
+          ? "\(what) gave no answer: \(change.detail ?? "no reason recorded")."
+          : "\(what): \(Self.said(of: change))."
+        results.append(
+          Run.Result(
+            ruleId: change.verdict.rawValue, level: unknown ? "note" : "warning", message: .init(text: Self.sarifText(said)),
+            locations: [
+              .init(
+                physicalLocation: .init(
+                  artifactLocation: .init(uri: Self.sarifPath(line.path)), region: .init(startLine: line.line)))
+            ]))
+      }
+    }
+    let rules: [(Verdict, String)] = [
+      (.survived, "A small change to this line made no test fail, though a test enters the block it is in."),
+      (.notReached, "A small change to this line made no test fail, and no test is seen to run it."),
+      (.notDeterminable, "A small change to this line gave no answer."),
+    ]
+    let sarif = Sarif(runs: [
+      Run(
+        tool: .init(
+          driver: .init(name: "telltale", rules: rules.map { .init(id: $0.0.rawValue, shortDescription: .init(text: $0.1)) })),
+        results: results)
+    ])
+    let encoder = JSONEncoder()
+    encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
+    return try encoder.encode(sarif) + Data("\n".utf8)
+  }
+}
