@@ -2,7 +2,7 @@
   "buildErrors" : [
 
   ],
-  "commit" : "0ed41e8bdaca0c010a9913f18d9a901584488c4f",
+  "commit" : "d2ae22cd8d4069ae71f697c28cdbb8c7cd0323aa",
   "filesKept" : [
 
   ],
@@ -12,7 +12,7 @@
   "filesRemoved" : [
 
   ],
-  "mergeBase" : "3d398ba7c68a549e7de74aee2471bc76ee7282c3",
+  "mergeBase" : "41c907270285e2eb2a740e9ffd4ed1bceb290a61",
   "result" : "noTestNotices",
   "schema" : "telltale.failBefore/1",
   "testArguments" : [

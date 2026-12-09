@@ -432,20 +432,25 @@ Full report: `experiments/phase1-step6/REPORT.md`, with its expectations in
   --xunit-output`, and which tests there are and which failed is read from
   the two files that writes. Without `--parallel` no file of XCTest's tests
   is written. With it each XCTest test has a process of its own.
-- So a test that prints the runner's lines changes nothing. On one commit
-  with such a test, step 5's tool gives "not determinable" and this one
-  "no test notices".
+- So a test that prints that tests failed, passed or did not end changes
+  nothing. On one commit with such a test, step 5's tool gives "not
+  determinable" and this one "no test notices".
 - A crash in an XCTest test is that test's failure, and the tests behind it
   run: for swift-collections #885, two tests named and none left out,
   where step 5 had one cut short and 67 not run.
 - The file for XCTest does not tell a test that skipped itself from one
-  that passed. That is still read from the console, which can so take a
-  test out of those that passed and do nothing else.
+  that passed. That is still read from the console, of the run with the
+  change only, and it takes a test out of those that passed and does
+  nothing else: the two runs are compared by their files. A first version
+  compared them with the console's skips mixed in, and a review made a
+  printed line cancel a true one.
+- A test argument that starts with `@` is refused: `swift test` reads
+  more arguments from such a file, which the change can have touched.
 - When Swift Testing's process dies without the change, there is no file
   and no test is named: not determinable. Step 5 named it from the
   console.
 - The output's schema is `telltale.failBefore/1`, and the receipt reads
-  that one.
+  that one and is `telltale.receipt/1` itself.
 
 Open after steps 3 to 6:
 
@@ -453,6 +458,9 @@ Open after steps 3 to 6:
   mutation tool's logs, so a test that prints can move a mutant's verdict.
 - A change that touches a file of Swift Testing tests cannot give "no test
   notices". With the suite in the report it could be worked out.
+- The report has one entry for a test function. How many arguments a
+  Swift Testing test ran with is not compared, and an XCTest test that
+  skips itself without the change reads as it does when it passes.
 - Fail-before refuses `--parallel` and `--num-workers`: it runs one test
   process at a time, which a large test suite pays for.
 - When the change does not build without itself, nothing narrower is tried.

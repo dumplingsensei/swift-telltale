@@ -1,19 +1,19 @@
 {
  "X1. #888": {
   "result": "pass",
-  "evidence": "Phase 0: A. Here: testsNotice; 58 of 58 tests passed with the change; without it 2 fail, 0 in no report; 66.9 s"
+  "evidence": "Phase 0: A. Here: testsNotice; 58 of 58 tests passed with the change; without it 2 fail, 0 in no report; 66.7 s"
  },
  "X2. #885": {
   "result": "pass",
-  "evidence": "Phase 0: A2. Here: testsNotice; 129 of 129 tests passed with the change; without it 2 fail, 0 in no report; 95.7 s"
+  "evidence": "Phase 0: A2. Here: testsNotice; 129 of 129 tests passed with the change; without it 2 fail, 0 in no report; 95.4 s"
  },
  "X3. #825": {
   "result": "pass",
-  "evidence": "Phase 0: B. Here: noTestNotices; 36 of 36 tests passed with the change; without it 0 fail, 0 in no report; 67.4 s"
+  "evidence": "Phase 0: B. Here: noTestNotices; 36 of 36 tests passed with the change; without it 0 fail, 0 in no report; 67.5 s"
  },
  "X4. #827": {
   "result": "pass",
-  "evidence": "Phase 0: C. Here: doesNotBuildWithoutIt; 180 of 180 tests passed with the change; without it 0 fail, 180 in no report; first error: Tests/BasicContainersTests/UniqueDictionaryTests.swift:429: referencing instance method 'isTriviallyIdentical(; 73.8 s"
+  "evidence": "Phase 0: C. Here: doesNotBuildWithoutIt; 180 of 180 tests passed with the change; without it 0 fail, 180 in no report; first error: Tests/BasicContainersTests/UniqueDictionaryTests.swift:429: referencing instance method 'isTriviallyIdentical(; 74.2 s"
  },
  "X5. What a test prints": {
   "result": "pass",
@@ -56,23 +56,31 @@
  },
  "X10. What is undone is what is said": {
   "result": "pass",
-  "evidence": "14 of 16 cases undid something, each exactly what it says"
+  "evidence": "15 of 17 cases undid something, each exactly what it says"
  },
  "X11. Nothing private in these outputs": {
   "result": "pass",
-  "evidence": "16 outputs hold none of this machine's folders or names, and nothing that reads as an absolute path"
+  "evidence": "17 outputs hold none of this machine's folders or names, and nothing that reads as an absolute path"
  },
  "X12. The other check still holds": {
   "result": "pass",
   "evidence": [
    "mutants-fixture: 17 mutants as step 4 recorded them",
    "mutants-early: 20 mutants as step 4 recorded them",
-   "unit tests: 128 passed"
+   "unit tests: 130 passed"
+  ]
+ },
+ "Added after review: a skip without the change, and a file of arguments": {
+  "result": "pass",
+  "evidence": [
+   "skips-without: noTestNotices; 7 of 7 tests passed with the change; without it 0 fail, 0 in no report",
+   "testWhenReady skipped itself without the change, by the console",
+   "@flags.args as a test argument: refused with exit status 2, nothing built"
   ]
  },
  "The runs are of this code": {
   "result": "pass",
-  "evidence": "all 19 cases ran with the code of the commit checked out"
+  "evidence": "all 20 cases ran with the code of the commit checked out"
  },
  "X13. The receipt reads the new output": {
   "result": "pass",
@@ -92,20 +100,20 @@
  "runs": {
   "unit": {
    "exit_status": 0,
-   "wall_s": 3.4,
+   "wall_s": 3.0,
    "test_runs": [
     [
-     "128",
+     "130",
      "17",
      "passed"
     ]
    ],
-   "commit": "13f634aa1678013ec2e743c997d15d9e8339bbbd",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
    "code_uncommitted": false
   },
   "888": {
    "exit_status": 0,
-   "wall_s": 66.9,
+   "wall_s": 66.7,
    "command": "fail-before",
    "arguments_after_swift_test": [
     "--traits",
@@ -115,12 +123,12 @@
    ],
    "base": "187c38b16",
    "head": "172e2d0efe7f24a099bc96b3b43d163eb0552e88",
-   "commit": "13f634aa1678013ec2e743c997d15d9e8339bbbd",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
    "code_uncommitted": false
   },
   "885": {
    "exit_status": 0,
-   "wall_s": 95.7,
+   "wall_s": 95.4,
    "command": "fail-before",
    "arguments_after_swift_test": [
     "--traits",
@@ -130,12 +138,12 @@
    ],
    "base": "aaba16c8c",
    "head": "02363b16ba0682d8bb063a811a7e114f382cc67b",
-   "commit": "13f634aa1678013ec2e743c997d15d9e8339bbbd",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
    "code_uncommitted": false
   },
   "825": {
    "exit_status": 0,
-   "wall_s": 67.4,
+   "wall_s": 67.5,
    "command": "fail-before",
    "arguments_after_swift_test": [
     "--traits",
@@ -145,12 +153,12 @@
    ],
    "base": "24b919a5b",
    "head": "13045ef84c29b40560dbf854a84d83ac25076204",
-   "commit": "13f634aa1678013ec2e743c997d15d9e8339bbbd",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
    "code_uncommitted": false
   },
   "827": {
    "exit_status": 0,
-   "wall_s": 73.8,
+   "wall_s": 74.2,
    "command": "fail-before",
    "arguments_after_swift_test": [
     "--traits",
@@ -160,27 +168,27 @@
    ],
    "base": "ed857ee87",
    "head": "5bfbff491382944fa96ddfcb7c23cecd623c5ec8",
-   "commit": "13f634aa1678013ec2e743c997d15d9e8339bbbd",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
    "code_uncommitted": false
   },
   "printed-quiet": {
    "exit_status": 0,
-   "wall_s": 16.2,
+   "wall_s": 15.8,
    "command": "fail-before",
    "arguments_after_swift_test": [],
    "base": "HEAD^",
-   "head": "0ed41e8bdaca0c010a9913f18d9a901584488c4f",
-   "commit": "13f634aa1678013ec2e743c997d15d9e8339bbbd",
+   "head": "d2ae22cd8d4069ae71f697c28cdbb8c7cd0323aa",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
    "code_uncommitted": false
   },
   "printed-noticed": {
    "exit_status": 0,
-   "wall_s": 15.5,
+   "wall_s": 15.4,
    "command": "fail-before",
    "arguments_after_swift_test": [],
    "base": "HEAD^",
-   "head": "fa2bba40651392066deaf2b63f5914542c0a866f",
-   "commit": "13f634aa1678013ec2e743c997d15d9e8339bbbd",
+   "head": "1310bc22d37b6fa6c5bb04f1e9eb4ad8d9de1de1",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
    "code_uncommitted": false
   },
   "printed-skip": {
@@ -189,63 +197,73 @@
    "command": "fail-before",
    "arguments_after_swift_test": [],
    "base": "HEAD^",
-   "head": "75e585bba8eabe8957e27e8215a6bb25e6baab71",
-   "commit": "13f634aa1678013ec2e743c997d15d9e8339bbbd",
+   "head": "66b65865efb1a79e4c7f08fe27071922ef91829f",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
    "code_uncommitted": false
   },
   "crash-xctest": {
    "exit_status": 0,
-   "wall_s": 15.3,
+   "wall_s": 15.7,
    "command": "fail-before",
    "arguments_after_swift_test": [],
    "base": "HEAD^",
-   "head": "91f5c92d7f8afe551e73ce52f8e337e361c3dfbb",
-   "commit": "13f634aa1678013ec2e743c997d15d9e8339bbbd",
+   "head": "3f01908d94f0933e308c130a96b0cbfa05928f85",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
    "code_uncommitted": false
   },
   "crash-swift-testing": {
-   "exit_status": 1,
-   "wall_s": 15.4,
-   "command": "fail-before",
-   "arguments_after_swift_test": [],
-   "base": "HEAD^",
-   "head": "c7143394fc90f7bf48d166751e92701011f4b238",
-   "commit": "13f634aa1678013ec2e743c997d15d9e8339bbbd",
-   "code_uncommitted": false
-  },
-  "same-name": {
-   "exit_status": 0,
-   "wall_s": 15.4,
-   "command": "fail-before",
-   "arguments_after_swift_test": [],
-   "base": "HEAD^",
-   "head": "20bec470934d6f44ebf93efa5174d92ec9348afd",
-   "commit": "13f634aa1678013ec2e743c997d15d9e8339bbbd",
-   "code_uncommitted": false
-  },
-  "skips-itself": {
    "exit_status": 1,
    "wall_s": 15.6,
    "command": "fail-before",
    "arguments_after_swift_test": [],
    "base": "HEAD^",
-   "head": "8348e4ee4948f234cb22f24cc14ad94c5f5086f9",
-   "commit": "13f634aa1678013ec2e743c997d15d9e8339bbbd",
+   "head": "e916bb65731fcb0a3c0ae1e3ac9da565100f540a",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
+   "code_uncommitted": false
+  },
+  "same-name": {
+   "exit_status": 0,
+   "wall_s": 15.5,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "ff41f26cbe2896ffaae1809672f45febb0a588cf",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
+   "code_uncommitted": false
+  },
+  "skips-itself": {
+   "exit_status": 1,
+   "wall_s": 15.9,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "044ef95cd82429b473030d67fa7170733945398f",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
+   "code_uncommitted": false
+  },
+  "skips-without": {
+   "exit_status": 0,
+   "wall_s": 16.0,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "0ac9b41d2679872eb004bdbafbf32a7adecacac9",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
    "code_uncommitted": false
   },
   "failing-with": {
    "exit_status": 1,
-   "wall_s": 8.0,
+   "wall_s": 8.2,
    "command": "fail-before",
    "arguments_after_swift_test": [],
    "base": "HEAD^",
    "head": "4d62fc005382edc2f5781bba90c37b6cae1233e6",
-   "commit": "13f634aa1678013ec2e743c997d15d9e8339bbbd",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
    "code_uncommitted": false
   },
   "tests-not-run": {
    "exit_status": 1,
-   "wall_s": 16.5,
+   "wall_s": 16.8,
    "command": "fail-before",
    "arguments_after_swift_test": [
     "--filter",
@@ -253,7 +271,7 @@
    ],
    "base": "HEAD^",
    "head": "61aaae5982df31ba962184a622055d91add13335",
-   "commit": "13f634aa1678013ec2e743c997d15d9e8339bbbd",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
    "code_uncommitted": false
   },
   "added-file": {
@@ -263,22 +281,22 @@
    "arguments_after_swift_test": [],
    "base": "HEAD^",
    "head": "831bad3522805a102077bdf1c00532402f65f71d",
-   "commit": "13f634aa1678013ec2e743c997d15d9e8339bbbd",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
    "code_uncommitted": false
   },
   "tests-only": {
    "exit_status": 1,
-   "wall_s": 8.5,
+   "wall_s": 8.7,
    "command": "fail-before",
    "arguments_after_swift_test": [],
    "base": "HEAD^",
    "head": "0cbcf671a84591a4d0811c571f8e64298d341dba",
-   "commit": "13f634aa1678013ec2e743c997d15d9e8339bbbd",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
    "code_uncommitted": false
   },
   "one-left-out": {
    "exit_status": 1,
-   "wall_s": 16.7,
+   "wall_s": 17.0,
    "command": "fail-before",
    "arguments_after_swift_test": [
     "--filter",
@@ -286,36 +304,36 @@
    ],
    "base": "HEAD^",
    "head": "dae3cb9f2360e5399175f30673d6a58ba6ea57ac",
-   "commit": "13f634aa1678013ec2e743c997d15d9e8339bbbd",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
    "code_uncommitted": false
   },
   "mutants-fixture": {
    "exit_status": 0,
-   "wall_s": 52.6,
+   "wall_s": 51.7,
    "command": "mutants",
    "arguments_after_swift_test": [],
    "base": "HEAD^",
    "head": "b4b7a517c0ded0cded4a391340f57f161dbd831d",
-   "commit": "13f634aa1678013ec2e743c997d15d9e8339bbbd",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
    "code_uncommitted": false
   },
   "mutants-early": {
    "exit_status": 0,
-   "wall_s": 22.3,
+   "wall_s": 22.6,
    "command": "mutants",
    "arguments_after_swift_test": [],
    "base": "HEAD^",
    "head": "97c87accab8ab1d9a65778c3a86170ac8bb4c610",
-   "commit": "13f634aa1678013ec2e743c997d15d9e8339bbbd",
+   "commit": "a0b0c7c31e422a77a248e7e02c91d64834fc0918",
    "code_uncommitted": false
   },
   "old-printed-quiet": {
    "exit_status": 1,
-   "wall_s": 7.4,
+   "wall_s": 7.2,
    "command": "fail-before",
    "arguments_after_swift_test": [],
    "base": "HEAD^",
-   "head": "0ed41e8bdaca0c010a9913f18d9a901584488c4f",
+   "head": "d2ae22cd8d4069ae71f697c28cdbb8c7cd0323aa",
    "commit": "698c9673fc37d97f6acd749370027b8f3e00f807",
    "code_uncommitted": false
   }

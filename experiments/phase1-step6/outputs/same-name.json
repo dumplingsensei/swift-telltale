@@ -2,7 +2,7 @@
   "buildErrors" : [
 
   ],
-  "commit" : "20bec470934d6f44ebf93efa5174d92ec9348afd",
+  "commit" : "ff41f26cbe2896ffaae1809672f45febb0a588cf",
   "filesKept" : [
     {
       "path" : "Tests/NewTests/NewTests.swift",
@@ -15,7 +15,7 @@
   "filesRemoved" : [
 
   ],
-  "mergeBase" : "9556de5226cf032821ef0b1b3aa4d334ad470d86",
+  "mergeBase" : "6a9cbc4e8fd5c63ce3ed035eab8c5e1d8989ce62",
   "result" : "testsNotice",
   "schema" : "telltale.failBefore/1",
   "testArguments" : [

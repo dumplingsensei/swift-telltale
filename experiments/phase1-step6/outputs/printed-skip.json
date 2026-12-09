@@ -2,7 +2,7 @@
   "buildErrors" : [
 
   ],
-  "commit" : "75e585bba8eabe8957e27e8215a6bb25e6baab71",
+  "commit" : "66b65865efb1a79e4c7f08fe27071922ef91829f",
   "filesKept" : [
     {
       "path" : "Tests/LibTests/LibTests.swift",
@@ -19,7 +19,7 @@
   "filesRemoved" : [
 
   ],
-  "mergeBase" : "7cd2a6b07ab9a0578653bf3292d4d8335f70c594",
+  "mergeBase" : "7561e67bfcec1b8312c9fee97093a5e250253b9d",
   "reason" : "without the change no test that passed with it is reported as failed, and the reports are not those of the run with it (status 1, 7 tests where the run with the change has 7)",
   "result" : "notDeterminable",
   "schema" : "telltale.failBefore/1",

@@ -2,7 +2,7 @@
   "buildErrors" : [
 
   ],
-  "commit" : "fa2bba40651392066deaf2b63f5914542c0a866f",
+  "commit" : "1310bc22d37b6fa6c5bb04f1e9eb4ad8d9de1de1",
   "filesKept" : [
     {
       "path" : "Tests/LibTests/LibTests.swift",
@@ -19,7 +19,7 @@
   "filesRemoved" : [
 
   ],
-  "mergeBase" : "7a1e81f364e76fb7a1b5b02ecf7e010d360a2f91",
+  "mergeBase" : "c28743dfcfd29beb36f7a92be1baa881c55fb3af",
   "result" : "testsNotice",
   "schema" : "telltale.failBefore/1",
   "testArguments" : [

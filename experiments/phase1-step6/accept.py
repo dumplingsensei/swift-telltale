@@ -3,7 +3,8 @@
 
     swift build -j 4
     python3 experiments/phase1-step6/accept.py run unit printed-quiet printed-noticed printed-skip crash-xctest \\
-        crash-swift-testing same-name skips-itself failing-with tests-not-run added-file tests-only one-left-out
+        crash-swift-testing same-name skips-itself skips-without failing-with tests-not-run added-file tests-only \\
+        one-left-out
     python3 experiments/phase1-step6/accept.py run 888 885 825 827          # about 1 to 2 min each
     python3 experiments/phase1-step6/accept.py run mutants-fixture mutants-early
     python3 experiments/phase1-step6/accept.py old                          # builds step 5's tool and runs it once
@@ -42,7 +43,8 @@ WORK = ROOT / ".work" / "step6" / "accept"
 OLD_COMMIT = "698c967"  # main with step 5 merged: the tool that reads the console
 OLD = ROOT / ".work" / "step6" / "old"
 PRS = step5.PRS
-PRINTED = ["printed-quiet", "printed-noticed", "printed-skip", "crash-xctest", "crash-swift-testing", "same-name", "skips-itself"]
+PRINTED = ["printed-quiet", "printed-noticed", "printed-skip", "crash-xctest", "crash-swift-testing", "same-name", "skips-itself",
+           "skips-without"]
 MADE = step5.MADE
 MUTANTS = step5.MUTANTS
 REPORTS = [*PRS, *PRINTED, *MADE]
@@ -64,6 +66,7 @@ let package = Package(
 LIB = """public func twice(_ x: Int) -> Int { x + x }
 public func half(_ x: Int) -> Int { x / 2 }
 public func pick(_ items: [Int], _ index: Int) -> Int { items[index] }
+public func ready() -> Bool { false }
 """
 LIB_TESTS = """import XCTest
 import Lib
@@ -149,6 +152,10 @@ CHANGES = {
     "skips-itself": {"Sources/Lib/Lib.swift": UNUSED,
                      "Tests/LibTests/LibTests.swift": LIB_TESTS.replace(
                          "}\n}", "}\n  func testLater() throws { throw XCTSkip(\"not yet\") }\n}")},
+    # Added after review. A test that passes with the change and skips itself without it.
+    "skips-without": {"Sources/Lib/Lib.swift": LIB.replace("{ false }", "{ true }"),
+                      "Tests/LibTests/LibTests.swift": LIB_TESTS.replace(
+                          "}\n}", "}\n  func testWhenReady() throws { try XCTSkipUnless(ready()); XCTAssertTrue(ready()) }\n}")},
 }
 
 
@@ -297,11 +304,18 @@ def check_printed():
         return "fail", [f"step 5's tool at {ran['commit'][:9]} ran on {before['commit'][:9]}, X5a is of {now['commit'][:9]}"]
     if before["result"] == "noTestNotices":
         return "fail", ["step 5's tool gives noTestNotices on the commit of X5a too, so X5a shows nothing"]
-    # The skipped line has to be what took the test out: the run has it as passed in SwiftPM's report.
-    skip = (WORK / "printed-skip-work" / "with.xml").read_text()
-    entry = re.search(r'<testcase classname="LibTests.LibTests" name="testHalfRoundsUp"[^>]*>\s*</testcase>', skip)
-    if not entry:
+    # And it has to be for the printed lines that it does not: it takes them for failures of a run that
+    # ended well. Any other reason would show nothing about what is printed.
+    reason = before.get("reason") or ""
+    if before["result"] != "notDeterminable" or "its tests do not pass" not in reason or "ended with status 0" not in reason:
+        return "fail", [f"step 5's tool gives {before['result']} on the commit of X5a for another reason: {reason!r}"]
+    # X5d. The skipped line has to be what took the test out: the files have it as passed with the change
+    # and as failed without it, which with nothing printed is a witness.
+    entry = r'<testcase classname="LibTests.LibTests" name="testHalfRoundsUp"[^>]*>\s*{}</testcase>'
+    if not re.search(entry.format(""), (WORK / "printed-skip-work" / "with.xml").read_text()):
         return "fail", ["in X5d the report file of the run with the change does not have testHalfRoundsUp as passed"]
+    if not re.search(entry.format(r"<failure[^>]*>\s*(</failure>)?\s*"), (WORK / "printed-skip-work" / "without.xml").read_text()):
+        return "fail", ["in X5d the report file of the run without the change does not have testHalfRoundsUp as failed"]
     return "pass", evidence + [f"step 5's tool on the commit of printed-quiet: {before['result']} ({before.get('reason')})"]
 
 
@@ -326,6 +340,27 @@ def check_skips():
     if not re.search(r'<testcase classname="LibTests.LibTests" name="testLater"[^>]*>\s*</testcase>', report):
         return "fail", ["the report file does not have testLater as the tests that passed"]
     return "pass", evidence + ["SwiftPM's report has testLater as it has the tests that passed"]
+
+
+def check_after_review():
+    """Two things a review found, each as a run. They are not in ACCEPTANCE.md."""
+    # A test that passes with the change and skips itself without it. The two report files are alike, and
+    # the two runs are compared by their files, so this is `noTestNotices`: no test fails without the change.
+    result, evidence = summed([("skips-without", dict(result="noTestNotices", exit_status=0, passed=(7, 7)))])
+    if result != "pass":
+        return result, evidence
+    console = (WORK / "skips-without-work" / "without.log").read_text()
+    if "Test Case '-[LibTests.LibTests testWhenReady]' skipped (" not in console:
+        return "fail", ["without the change testWhenReady did not skip itself, so the case shows nothing"]
+    # `swift test` reads more arguments from a file named with @. The tool refuses it before it builds anything.
+    project, work = printed_project("printed-quiet"), WORK / "response-file-work"
+    shutil.rmtree(work, ignore_errors=True)
+    done = subprocess.run([str(step3.TELLTALE), "fail-before", "--base", "HEAD^", "--project", str(project), "--work", str(work),
+                           "--", "@flags.args"], capture_output=True, text=True)
+    if done.returncode != 2 or "@flags.args is not supported as a test argument" not in done.stderr or work.exists():
+        return "fail", [f"@flags.args: exit status {done.returncode}, said {done.stderr.strip()[:120]!r}, work folder made: {work.exists()}"]
+    return "pass", evidence + ["testWhenReady skipped itself without the change, by the console",
+                               "@flags.args as a test argument: refused with exit status 2, nothing built"]
 
 
 def check_step5_made():
@@ -387,9 +422,12 @@ def check_receipt():
               "R8. The two inputs have to be of one commit": phase2.check_one_commit, "R9. SARIF": phase2.check_sarif,
               "R10. Same input, same output": phase2.check_same_bytes}
     for name, check in checks.items():
-        result, _ = check()
+        result, evidence = check()
         if result != recorded[name]["result"]:
             wrong.append(f"{name}: {result}, and Phase 2 recorded {recorded[name]['result']}")
+        # R9 was recorded as failed, for the column SARIF does not have. It has to fail for that and nothing else.
+        if name.startswith("R9") and evidence != recorded[name]["evidence"]:
+            wrong.append(f"R9: {evidence}, and Phase 2 recorded {recorded[name]['evidence']}")
         shown.append(f"{name.split('.')[0]}: {result}")
     return ("pass" if not wrong else "fail"), (shown if not wrong else wrong)
 
@@ -410,6 +448,7 @@ def check():
         "X10. What is undone is what is said": check_undone(),
         "X11. Nothing private in these outputs": step3.check_private(),
         "X12. The other check still holds": step5.check_mutants(),
+        "Added after review: a skip without the change, and a file of arguments": check_after_review(),
         "The runs are of this code": step3.check_code(),
     }
     outputs = HERE / "outputs"
