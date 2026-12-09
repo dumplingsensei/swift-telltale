@@ -17,18 +17,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # For now: the first run got no macOS runner in two tries of fifteen minutes. This shows whether the
-  # account gets a hosted runner at all. To be taken out when the runs are made.
-  probe:
-    runs-on: ubuntu-latest
-    timeout-minutes: 2
-    steps:
-      - run: echo "A hosted runner was acquired."
-
   receipt:
     # A pull request from a fork has no token that can write a comment. Posting for one takes a second
     # workflow, which is a later step.
     if: github.event.pull_request.head.repo.full_name == github.repository
+    # Named, and not macos-latest: a run that asked for the latest got no runner in two tries of fifteen
+    # minutes each.
     runs-on: macos-15
     timeout-minutes: 45
     env:
@@ -51,6 +45,14 @@ jobs:
           ref: ${{ github.event.pull_request.base.sha }}
           path: base
           persist-credentials: false
+
+      - name: Choose the newest Xcode the runner has
+        run: |
+          # The mutation tool's dependencies need a newer Swift than the runner's default.
+          ls -d /Applications/Xcode*.app
+          newest=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1)
+          sudo xcode-select -s "$newest"
+          echo "Chosen: $newest"
 
       - name: Say which toolchain this is
         id: toolchain
