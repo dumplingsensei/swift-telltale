@@ -67,7 +67,8 @@ public struct RunSetup {
     self.work = work.resolvingSymlinksInPath()
     self.scrubber = Scrubber(work: self.work, project: project)
     // Without a verbosity, a quiet run's output names no test.
-    let verbose = testArguments.contains(where: MutantsOptions.verbosity.contains) ? [] : ["--verbose"]
+    // A `-v` behind `-Xswiftc` is the compiler's and not `swift test`'s.
+    let verbose = MutantsOptions.own(testArguments).contains(where: MutantsOptions.verbosity.contains) ? [] : ["--verbose"]
     self.testArguments = testArguments + verbose + ["-j", String(jobs)]
   }
 

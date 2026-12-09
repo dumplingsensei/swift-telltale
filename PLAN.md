@@ -24,8 +24,14 @@ itself or whose process ends early without the change no longer reads as
 "no test notices". Step 7 had a review of its own, which took two of its
 additions out again. Three of its eleven expectations fail as written,
 each because the expectation was wrong (see "Step 7"). Open beside it:
-the upstream report of the stale build, which the owner wants filed and
-has yet to read in full.
+nothing: the stale build is reported upstream, as swiftlang/swift-build
+issue 2063. The rework after step 7's review had two reviews more: one
+cut short by the reviewing service, of which what it left behind was
+read, and one of ordinary packages only, with eight findings. What they
+showed is dealt with (see "After the step was merged" in step 7's
+report): above all, a change that undoes a file with test code in it is
+not judged, and an XCTest test that XCTest never ran stops "no test
+notices".
 Update this line whenever the state changes, so the file stays the place to start from.
 
 This file is the brief for whoever picks the project up, agent or human, with no
@@ -483,11 +489,11 @@ report: `experiments/phase1-step7/REPORT.md`, with its expectations in
   failed, which rests on the two runs having the same tests. And a
   control character in a report was read as a space, which can make XML
   of what was none. Neither is in the tool.
-- Eight of eleven expectations pass. Three fail as written, and none can
-  be met by the tool. One expected a failure's message with an escape
-  character to be read: with the default build system `swift test` then
-  leaves no report of Swift Testing's tests at all, and with the other
-  one that is not XML, so the result is "not determinable". One expected
+- Eight of eleven expectations pass. Three fail as written, and none by
+  a fault of the tool. One expected a failure's message with an escape
+  character to be read: the report is then not XML, and with the default
+  build system and more than one test target `swift test` leaves none at
+  all, so the result is "not determinable". One expected
   a receipt of a made package to be the same bytes as one of an earlier
   run, and the package is of another commit each time it is made. One
   named unit tests for the two additions that were taken out.
@@ -502,11 +508,16 @@ Open after steps 3 to 7:
   Swift Testing test ran with is not compared.
 - A failing Swift Testing test whose message holds an escape character
   leaves no report that can be read, so it is never a witness. That is
-  `swift test`'s and Swift Testing's doing, and could be reported
-  upstream.
-- Tests declared outside the test targets are undone with the change, and
-  the tool takes the tests of two runs to be the same. It could leave such
-  tests out by their module.
+  Swift Testing's doing and is known there: swiftlang/swift-testing issue
+  1917, open. Nothing more is reported. When it is closed, try the case
+  `escape-in-message` of step 7 again.
+- Which tests a touched test file defines is read from its text, and
+  three reviews each found a declaration the scan missed. `swift test
+  list` gives the tests of a target without reading any text: hold every
+  test of a touched test target to have passed with the change.
+- A test case class nested in a type is not run by `swift test
+  --parallel`, though the report has it as passed. Such a package gets
+  "not determinable". That may be worth a report upstream.
 - Two runs' consoles with each the other's lines printed into them still
   read alike.
 - Fail-before refuses `--parallel` and `--num-workers`: it runs one test
@@ -772,3 +783,8 @@ Triage, for the later stage:
 15. The stale build is to be reported upstream, once the owner has read
     the report as it will be sent.
 16. The rework of fail-before after its review gets a review of its own.
+17. The owner read the report of the stale build and had it filed:
+    https://github.com/swiftlang/swift-build/issues/2063
+18. The rework after the review of step 7 gets a review too. And the
+    missing report of Swift Testing's tests was to be written up for
+    upstream: a search found it reported already, so nothing was filed.
