@@ -25,12 +25,15 @@ public enum Shell {
   /// Nothing is read through a pipe, so a child that holds its output open
   /// cannot keep this waiting.
   ///
+  /// A child that leaves the group, by starting a session of its own, is
+  /// not stopped.
+  ///
   /// - Parameters:
   ///   - output: where standard output goes.
   ///   - errors: where standard error goes. With nil, it goes to `output`.
   public static func run(
     _ executable: String, _ arguments: [String], in directory: URL, output: URL, errors: URL? = nil,
-    timeout: TimeInterval, grace: TimeInterval = 10
+    environment: [String: String] = [:], timeout: TimeInterval, grace: TimeInterval = 10
   ) throws -> CommandResult {
     var actions: posix_spawn_file_actions_t?
     posix_spawn_file_actions_init(&actions)
@@ -54,7 +57,8 @@ public enum Shell {
     var argv: [UnsafeMutablePointer<CChar>?] = ([executable] + arguments).map { strdup($0) }
     argv.append(nil)
     defer { argv.forEach { free($0) } }
-    var envp: [UnsafeMutablePointer<CChar>?] = ProcessInfo.processInfo.environment.map { strdup("\($0)=\($1)") }
+    let inherited = ProcessInfo.processInfo.environment.merging(environment) { _, given in given }
+    var envp: [UnsafeMutablePointer<CChar>?] = inherited.map { strdup("\($0)=\($1)") }
     envp.append(nil)
     defer { envp.forEach { free($0) } }
 
@@ -90,12 +94,12 @@ public enum Shell {
     return CommandResult(status: code, timedOut: timedOut, seconds: Date().timeIntervalSince(start))
   }
 
-  /// Runs a short command and returns what it printed. It throws if the
-  /// command fails or takes longer than `timeout`.
-  public static func capture(
-    _ executable: String, _ arguments: [String], in directory: URL, timeout: TimeInterval = 600,
-    grace: TimeInterval = 10
-  ) throws -> String {
+  /// Runs a short command and returns what it printed, as bytes. It throws
+  /// if the command fails or takes longer than `timeout`.
+  public static func captureData(
+    _ executable: String, _ arguments: [String], in directory: URL, environment: [String: String] = [:],
+    timeout: TimeInterval = 600, grace: TimeInterval = 10
+  ) throws -> Data {
     let stem = FileManager.default.temporaryDirectory.appendingPathComponent("telltale-\(UUID().uuidString)")
     let output = stem.appendingPathExtension("out")
     let errors = stem.appendingPathExtension("err")
@@ -104,7 +108,8 @@ public enum Shell {
       try? FileManager.default.removeItem(at: errors)
     }
     let result = try run(
-      executable, arguments, in: directory, output: output, errors: errors, timeout: timeout, grace: grace)
+      executable, arguments, in: directory, output: output, errors: errors, environment: environment,
+      timeout: timeout, grace: grace)
     guard result.succeeded else {
       let said = (try? String(contentsOf: errors, encoding: .utf8)) ?? ""
       let command = ([URL(fileURLWithPath: executable).lastPathComponent] + arguments).joined(separator: " ")
@@ -113,7 +118,18 @@ public enum Shell {
           + (result.timedOut ? "did not finish in \(Int(timeout)) s" : "ended with status \(result.status)")
           + ": " + said.trimmingCharacters(in: .whitespacesAndNewlines))
     }
-    return String(decoding: try Data(contentsOf: output), as: UTF8.self)
+    return try Data(contentsOf: output)
+  }
+
+  /// As `captureData`, read as text.
+  public static func capture(
+    _ executable: String, _ arguments: [String], in directory: URL, environment: [String: String] = [:],
+    timeout: TimeInterval = 600, grace: TimeInterval = 10
+  ) throws -> String {
+    String(
+      decoding: try captureData(
+        executable, arguments, in: directory, environment: environment, timeout: timeout, grace: grace),
+      as: UTF8.self)
   }
 
   /// The first file named `name` in the folders of `PATH`.

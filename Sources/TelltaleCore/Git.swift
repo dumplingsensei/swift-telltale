@@ -16,8 +16,8 @@ public struct Git {
     self.executable = executable
   }
 
-  public func raw(_ arguments: [String]) throws -> String {
-    try Shell.capture(executable, Self.fixed + arguments, in: directory)
+  public func raw(_ arguments: [String], environment: [String: String] = [:]) throws -> String {
+    try Shell.capture(executable, Self.fixed + arguments, in: directory, environment: environment)
   }
 
   public func text(_ arguments: String...) throws -> String {
@@ -42,15 +42,42 @@ public struct Git {
     try raw(["status", "--porcelain"]).lines.filter { !$0.isEmpty }
   }
 
+  /// Whether a path is a file the commit holds.
+  public func tracks(_ path: String, at commit: String) throws -> Bool {
+    !(try text("ls-tree", commit, "--", path)).isEmpty
+  }
+
+  /// A file as a commit holds it: its mode, and its bytes with no filter
+  /// applied. Nil if the path is not an ordinary file there: a symbolic
+  /// link, a submodule, a folder, or nothing.
+  public func file(_ path: String, at commit: String) throws -> (mode: String, bytes: Data)? {
+    // "<mode> <type> <object>\t<path>"
+    let entry = try text("ls-tree", commit, "--", path)
+    let fields = entry.prefix { $0 != "\t" }.split(separator: " ")
+    guard fields.count == 3, fields[1] == "blob", fields[0] == "100644" || fields[0] == "100755" else { return nil }
+    return (
+      String(fields[0]),
+      try Shell.captureData(executable, Self.fixed + ["cat-file", "blob", String(fields[2])], in: directory)
+    )
+  }
+
+  /// The options SwiftMutator gives `git diff` for changed lines, and prefixes that no setting can change.
+  private static let diffOptions = [
+    "diff", "-U0", "-a", "--inter-hunk-context=0", "--diff-algorithm=myers", "--find-renames",
+    "--ignore-submodules=all", "--no-ext-diff", "--no-textconv", "--no-color", "--src-prefix=a/", "--dst-prefix=b/",
+  ]
+
   /// The lines each Swift file gained or had changed from one commit to
-  /// another, asked for as SwiftMutator asks git for them.
+  /// another. The whole change is asked for, so that a file renamed to a
+  /// `.swift` name with its text unchanged is a rename and not new lines.
   public func changedSwiftLines(from base: String, to head: String) throws -> [String: [Int]] {
-    Diff.changedLines(
-      inUnifiedDiff: try raw([
-        "diff", "-U0", "-a", "--inter-hunk-context=0", "--diff-algorithm=myers", "--find-renames",
-        "--ignore-submodules=all", "--no-ext-diff", "--no-textconv", "--no-color", "--src-prefix=a/",
-        "--dst-prefix=b/", base, head, "--", "*.swift",
-      ]))
+    try Diff.changedSwiftLines(inUnifiedDiff: try raw(Self.diffOptions + [base, head, "--"]))
+  }
+
+  /// The lines of Swift files in the working tree that a commit does not
+  /// hold, which is the comparison SwiftMutator makes for `--since`.
+  public func changedSwiftLines(since base: String) throws -> [String: [Int]] {
+    try Diff.changedSwiftLines(inUnifiedDiff: try raw(Self.diffOptions + [base, "--"]))
   }
 
   /// A clone of this repository at one commit, in a folder of its own.
@@ -64,39 +91,55 @@ public struct Git {
     return clone
   }
 
-  /// Puts two commits of this run's making into the clone, and checks out
-  /// the second:
+  /// Tells the tool which lines to mutate, by making them "the lines changed
+  /// since" a commit made for the purpose.
   ///
-  /// - a base whose files are the checked-out commit's, less the lines in `offered`;
-  /// - on top of it, a commit with exactly the tree of the checked-out commit.
-  ///
-  /// So the sources that get built are untouched, and "the lines changed
-  /// since the base" are `offered` and nothing else. That is how the tool is
-  /// told which lines to mutate, and how a line is left out, without a
-  /// comment or any other edit to the code under test.
+  /// That base holds the checked-out commit's files less the lines in
+  /// `offered`, and has the commit's own parents. The commit is then given
+  /// the base as its parent with `git replace --graft`. The commit keeps its
+  /// name, its tree and its date, the working tree and the index are not
+  /// written to, and no file is read or written through the file system: the
+  /// base is put together from git's objects. What differs from the real
+  /// history is that the commit has one more ancestor, so anything that
+  /// counts ancestors, as `git describe` does past a tag, is one higher.
   ///
   /// `offered` has to come from `Offer.lines`, which makes sure git can show
-  /// the lines in one way only. That is checked here.
+  /// the lines in one way only. That is checked here, with the comparison
+  /// the tool makes.
   ///
   /// - Returns: the base, to give the tool as `--since`.
   public func offer(lines offered: [String: Set<Int>]) throws -> String {
     let head = try commit("HEAD")
-    let headTree = try text("rev-parse", "\(head)^{tree}")
-    for (path, numbers) in offered where !numbers.isEmpty {
-      let file = directory.appendingPathComponent(path)
-      try Offer.without(numbers, in: try Data(contentsOf: file)).write(to: file)
+    let parents = try text("rev-list", "--parents", "-n", "1", head).split(separator: " ").dropFirst()
+    let gitFolder = URL(fileURLWithPath: try text("rev-parse", "--absolute-git-dir"))
+    let index = gitFolder.appendingPathComponent("telltale-offer-index")
+    let scratch = gitFolder.appendingPathComponent("telltale-offer-blob")
+    defer {
+      try? FileManager.default.removeItem(at: index)
+      try? FileManager.default.removeItem(at: scratch)
     }
-    _ = try text("add", "--all")
-    let baseTree = try text("write-tree")
-    let base = try text("commit-tree", baseTree, "-p", head, "-m", "telltale: the base the lines are offered against")
-    let top = try text("commit-tree", headTree, "-p", base, "-m", "telltale: the commit under test")
-    _ = try text("checkout", "--quiet", "--force", "--detach", top)
+    let withIndex = ["GIT_INDEX_FILE": index.path]
 
-    guard try uncommitted().isEmpty, try text("rev-parse", "HEAD^{tree}") == headTree else {
-      throw CommandFailure(description: "the clone does not hold the commit under test after the lines were offered")
+    _ = try raw(["read-tree", head], environment: withIndex)
+    for (path, numbers) in offered where !numbers.isEmpty {
+      guard let file = try file(path, at: head) else {
+        throw CommandFailure(description: "\(path) is not an ordinary file in the commit, so its lines cannot be offered")
+      }
+      try Offer.without(numbers, in: file.bytes).write(to: scratch)
+      let blob = try text("hash-object", "-w", "--no-filters", scratch.path)
+      _ = try raw(["update-index", "--cacheinfo", "\(file.mode),\(blob),\(path)"], environment: withIndex)
     }
-    let shown = try changedSwiftLines(from: base, to: top).mapValues { Set($0) }
-    guard shown == offered.filter({ !$0.value.isEmpty }) else {
+    let baseTree = try raw(["write-tree"], environment: withIndex).trimmingCharacters(in: .whitespacesAndNewlines)
+    let base = try raw(
+      ["commit-tree", baseTree] + parents.flatMap { ["-p", String($0)] }
+        + ["-m", "telltale: the base the lines are offered against"]
+    ).trimmingCharacters(in: .whitespacesAndNewlines)
+    _ = try text("replace", "--graft", head, base)
+
+    guard try commit("HEAD") == head, try mergeBase(base, head) == base else {
+      throw CommandFailure(description: "the clone's history is not the commit on top of the base that was made")
+    }
+    guard try changedSwiftLines(since: base).mapValues({ Set($0) }) == offered.filter({ !$0.value.isEmpty }) else {
       throw CommandFailure(description: "git does not show the offered lines, and only those, as changed")
     }
     return base
@@ -150,10 +193,19 @@ public enum Offer {
 }
 
 public enum Diff {
-  /// The lines each file gained or had changed, by the file's path after
-  /// the change, read from `git diff -U0` with the prefixes `a/` and `b/`.
-  /// A file that was deleted has no entry.
-  public static func changedLines(inUnifiedDiff text: String) -> [String: [Int]] {
+  public struct Unreadable: Error, CustomStringConvertible {
+    public let description: String
+  }
+
+  /// The lines each Swift file gained or had changed, by the file's path
+  /// after the change, read from `git diff -U0` with the prefixes `a/` and
+  /// `b/`. A file that was deleted has no entry, and neither has a file
+  /// whose name does not end in `.swift`.
+  ///
+  /// It throws for a file name git writes in quotes, which it does for a
+  /// name with a quote, a backslash or a control character in it. Leaving
+  /// such a file out would be leaving its lines out of the count.
+  public static func changedSwiftLines(inUnifiedDiff text: String) throws -> [String: [Int]] {
     let hunk = #/^@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/#
     var result: [String: [Int]] = [:]
     var file: String?
@@ -169,7 +221,10 @@ public enum Diff {
       if line.hasPrefix("+++ ") {
         var path = String(line.dropFirst(4))
         if path.hasSuffix("\t") { path.removeLast() }  // git ends a path that holds a space with a tab
-        file = path.hasPrefix("b/") ? String(path.dropFirst(2)) : nil
+        guard !path.hasPrefix("\"") else {
+          throw Unreadable(description: "a changed file has a name git writes in quotes, which is not supported: \(path)")
+        }
+        file = path.hasPrefix("b/") && path.hasSuffix(".swift") ? String(path.dropFirst(2)) : nil
       } else if let match = line.prefixMatch(of: hunk) {
         let removed = match.1.flatMap { Int($0) } ?? 1
         let start = Int(match.2) ?? 0

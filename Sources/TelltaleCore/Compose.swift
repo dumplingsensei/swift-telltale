@@ -12,13 +12,19 @@ public enum Compose {
   ///   - log: a mutant's test log, by the file name its result gives.
   ///   - blamed: mutants a failed build's error was found in, with the error.
   ///   - sharedSwitch: mutants whose switch in the built copy is another mutant's too.
+  ///   - switchIDs: the switch the plan gives each mutant. A result that names another is not used.
   public static func judgements(
     listed: [MutantKey], tested: [MutantKey], results: [ToolResult], log: (String) -> TestLog?,
-    baseline: TestLog, blamed: [MutantKey: String], sharedSwitch: Set<MutantKey> = [], timeoutSeconds: Double?
+    baseline: TestLog, blamed: [MutantKey: String], sharedSwitch: Set<MutantKey> = [],
+    switchIDs: [MutantKey: String] = [:], timeoutSeconds: Double?
   ) -> [MutantKey: Judgement] {
     let testedSet = Set(tested)
     var byKey: [MutantKey: [ToolResult]] = [:]
-    for result in results { byKey[result.key, default: []].append(result) }
+    var usesOfLog: [String: Int] = [:]
+    for result in results {
+      byKey[result.key, default: []].append(result)
+      if let log = result.log { usesOfLog[log, default: 0] += 1 }
+    }
 
     /// The one usable result of a mutant that was tested, or the reason there is none.
     func usable(_ key: MutantKey) -> (ToolResult?, Judgement?) {
@@ -32,6 +38,12 @@ public enum Compose {
       if found.isEmpty { return (nil, .unknown(.noResult, "the tool listed it and gave no result for it")) }
       if found.count > 1 {
         return (nil, .unknown(.moreThanOneResult, "the tool gave \(found.count) results for it"))
+      }
+      if let planned = switchIDs[key], let named = found[0].switchID, planned != named {
+        return (nil, .unknown(.unexpectedResult, "its result names another switch than the plan gives it"))
+      }
+      if let log = found[0].log, usesOfLog[log, default: 0] > 1 {
+        return (nil, .unknown(.unexpectedResult, "its result names a log that another result names too"))
       }
       return (found[0], nil)
     }

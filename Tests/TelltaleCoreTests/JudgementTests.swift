@@ -7,12 +7,17 @@ private func key(_ line: Int, _ after: String = "x", path: String = "Sources/Lib
   MutantKey(path: path, line: line, column: 3, mutationOperator: "Op", before: "y", after: after)
 }
 
+/// A result line. Its log is named after one of `logs`, with the mutant added so that no two results share a name.
 private func result(
   _ key: MutantKey, _ outcome: String, activated: Bool? = true, endedBy: String? = "exited", exitStatus: Int? = 0,
   log: String? = "whole"
 ) -> ToolResult {
-  ToolResult(key: key, outcome: outcome, activated: activated, endedBy: endedBy, exitStatus: exitStatus, log: log)
+  ToolResult(
+    key: key, outcome: outcome, activated: activated, endedBy: endedBy, exitStatus: exitStatus,
+    log: log.map { "\($0)#\(key.line)-\(key.after)" })
 }
+
+private func log(named name: String) -> TestLog? { logs[String(name.prefix { $0 != "#" })] }
 
 private let baseline = TestLogTests.baseline
 /// Logs of a mutant's test run, by the name a result gives.
@@ -26,7 +31,7 @@ private let logs: [String: TestLog] = [
 @Suite struct JudgeTests {
   private func judge(_ result: ToolResult, someMutantRan: Bool = true) -> Judgement {
     Judge.judge(
-      result, log: result.log.flatMap { logs[$0] }, baseline: baseline, someMutantRan: someMutantRan,
+      result, log: result.log.flatMap(log(named:)), baseline: baseline, someMutantRan: someMutantRan,
       timeoutSeconds: 20)
   }
 
@@ -51,6 +56,32 @@ private let logs: [String: TestLog] = [
     let other = TestLog.parse(TestLogTests.run(lower: "failed").replacingOccurrences(of: "testLower", with: "testNew"))
     let judgement = Judge.judge(
       result(key(1), "failed", exitStatus: 1), log: other, baseline: baseline, someMutantRan: true, timeoutSeconds: 20)
+    #expect(judgement.reason == .noBaselineTestFailed)
+  }
+
+  @Test func aFailedRunThatEndedInAWayThatDoesNotFitIsNotAKill() {
+    // The process died in a baseline test, but the tool says the run hit the time limit, or ended well.
+    #expect(judge(result(key(1), "runtimeError", endedBy: "timedOut", exitStatus: nil, log: "crashed")).reason == .unexpectedResult)
+    #expect(judge(result(key(1), "failed", endedBy: "exited", exitStatus: 0, log: "failed")).reason == .unexpectedResult)
+    #expect(judge(result(key(1), "failed", endedBy: nil, exitStatus: 1, log: "failed")).reason == .unexpectedResult)
+  }
+
+  @Test func aNameThatAlsoStandsForATestThatDidNotPassIsNoEvidence() {
+    // Two Swift Testing tests of one name in two suites: one passed in the baseline and one was skipped.
+    let twoOfAName = TestLog.parse(
+      """
+      Test same() passed after 0.001 seconds.
+      Test same() skipped.
+      Test run with 2 tests in 2 suites passed after 0.001 seconds.
+      """)
+    let oneFailed = TestLog.parse(
+      """
+      Test same() failed after 0.001 seconds with 1 issue.
+      Test run with 1 test in 2 suites failed after 0.001 seconds with 1 issue.
+      """)
+    let judgement = Judge.judge(
+      result(key(1), "failed", exitStatus: 1), log: oneFailed, baseline: twoOfAName, someMutantRan: true,
+      timeoutSeconds: 20)
     #expect(judgement.reason == .noBaselineTestFailed)
   }
 
@@ -116,11 +147,11 @@ private let logs: [String: TestLog] = [
 @Suite struct ComposeTests {
   private func judgements(
     listed: [MutantKey], tested: [MutantKey]? = nil, results: [ToolResult], blamed: [MutantKey: String] = [:],
-    sharedSwitch: Set<MutantKey> = []
+    sharedSwitch: Set<MutantKey> = [], switchIDs: [MutantKey: String] = [:]
   ) -> [MutantKey: Judgement] {
     Compose.judgements(
-      listed: listed, tested: tested ?? listed, results: results, log: { logs[$0] }, baseline: baseline,
-      blamed: blamed, sharedSwitch: sharedSwitch, timeoutSeconds: 20)
+      listed: listed, tested: tested ?? listed, results: results, log: log(named:), baseline: baseline,
+      blamed: blamed, sharedSwitch: sharedSwitch, switchIDs: switchIDs, timeoutSeconds: 20)
   }
   private func killed(_ key: MutantKey) -> ToolResult { result(key, "failed", exitStatus: 1, log: "failed") }
 
@@ -138,6 +169,24 @@ private let logs: [String: TestLog] = [
     #expect(found[key(5)] == .unknown(.doesNotCompile, "the build failed at its code: no '<=' for Rank"))
     #expect(found[key(6)]?.reason == .leftOutWithItsLine)
     #expect(found[key(7)]?.reason == .sharesItsSwitch)
+  }
+
+  @Test func aResultThatDoesNotFitThePlanIsNotUsed() {
+    var other = killed(key(1))
+    other.switchID = "another"
+    let mismatch = judgements(listed: [key(1)], results: [other], switchIDs: [key(1): "planned"])
+    #expect(mismatch[key(1)]?.reason == .unexpectedResult)
+    other.switchID = "planned"
+    #expect(judgements(listed: [key(1)], results: [other], switchIDs: [key(1): "planned"])[key(1)]?.verdict == .killed)
+
+    // Two results that name one log cannot both be judged from it.
+    var first = killed(key(1))
+    var second = result(key(2), "passed")
+    first.log = "failed#shared"
+    second.log = "failed#shared"
+    let shared = judgements(listed: [key(1), key(2)], results: [first, second])
+    #expect(shared[key(1)]?.reason == .unexpectedResult)
+    #expect(shared[key(2)]?.reason == .unexpectedResult)
   }
 
   @Test func twoMutantsOfOnePlaceAreToldApartByTheirText() {
@@ -274,20 +323,27 @@ private let logs: [String: TestLog] = [
     return git
   }
 
-  @Test func offeredLinesAreWhatGitShowsAndTheSourcesAreUntouched() throws {
+  @Test func offeredLinesAreWhatGitShowsAndTheCommitIsStillTheCommit() throws {
     //            1      2    3      4    5      6
     let text = "x()\r\n}\r\n  y\r\n}\r\nx()\r\nz"
-    let git = try repository(["A.swift": text, "B.swift": "b\n"])
+    let git = try repository(["A.swift": text, "B.swift": "b\n", "notes.txt": "}\r\n"])
     defer { try? FileManager.default.removeItem(at: git.directory) }
     let head = try git.commit("HEAD")
+    let described = try git.text("describe", "--always")
+    let file = try #require(try git.file("A.swift", at: head))
+    #expect(file.bytes == Data(text.utf8))
+    #expect(file.mode == "100644")
 
-    let offered = ["A.swift": Offer.lines(in: Data(text.utf8), changed: [2, 6], leftOut: []), "B.swift": Set<Int>()]
+    let offered = ["A.swift": Offer.lines(in: file.bytes, changed: [2, 6], leftOut: []), "B.swift": Set<Int>()]
     #expect(offered["A.swift"] == [2, 4, 6])
     let base = try git.offer(lines: offered)
 
+    #expect(try git.changedSwiftLines(since: base) == ["A.swift": [2, 4, 6]])
     #expect(try git.changedSwiftLines(from: base, to: "HEAD") == ["A.swift": [2, 4, 6]])
-    #expect(try git.text("rev-parse", "HEAD^{tree}") == git.text("rev-parse", "\(head)^{tree}"))
     #expect(try git.mergeBase(base, "HEAD") == base)
+    // The commit under test keeps its name and its tree, and nothing in the folder was written.
+    #expect(try git.commit("HEAD") == head)
+    #expect(try git.text("describe", "--always") == described)
     #expect(try String(contentsOf: git.directory.appendingPathComponent("A.swift"), encoding: .utf8) == text)
     #expect(try git.uncommitted().isEmpty)
   }
@@ -297,5 +353,31 @@ private let logs: [String: TestLog] = [
     let git = try repository(["A.swift": "}\n}\n"])
     defer { try? FileManager.default.removeItem(at: git.directory) }
     #expect(throws: CommandFailure.self) { try git.offer(lines: ["A.swift": [1]]) }
+  }
+
+  @Test func aSymbolicLinkIsNotAFileToOfferAndItsTargetIsNotWritten() throws {
+    let outside = FileManager.default.temporaryDirectory.appendingPathComponent("telltale-test-\(UUID().uuidString).swift")
+    try Data("one\ntwo\n".utf8).write(to: outside)
+    let git = try repository(["A.swift": "a\n"])
+    defer {
+      try? FileManager.default.removeItem(at: git.directory)
+      try? FileManager.default.removeItem(at: outside)
+    }
+    try FileManager.default.createSymbolicLink(
+      at: git.directory.appendingPathComponent("Link.swift"), withDestinationURL: outside)
+    _ = try git.text("add", "--all")
+    _ = try git.text("commit", "--quiet", "--no-gpg-sign", "-m", "a link")
+
+    #expect(try git.file("Link.swift", at: "HEAD") == nil)
+    #expect(try git.file("Missing.swift", at: "HEAD") == nil)
+    #expect(throws: CommandFailure.self) { try git.offer(lines: ["Link.swift": [2]]) }
+    #expect(try String(contentsOf: outside, encoding: .utf8) == "one\ntwo\n")
+  }
+
+  @Test func knowsWhatACommitTracks() throws {
+    let git = try repository(["A.swift": "a\n", "muter-mappings.json": "{}"])
+    defer { try? FileManager.default.removeItem(at: git.directory) }
+    #expect(try git.tracks("muter-mappings.json", at: "HEAD"))
+    #expect(try !git.tracks(".build", at: "HEAD"))
   }
 }

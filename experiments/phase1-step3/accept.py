@@ -6,7 +6,7 @@
     python3 experiments/phase1-step3/accept.py run fixture      # about 50 s
     python3 experiments/phase1-step3/accept.py run 888          # about 80 s
     python3 experiments/phase1-step3/accept.py run 885          # about 7 min
-    python3 experiments/phase1-step3/accept.py run failing unblamable other-baseline scratch-path
+    python3 experiments/phase1-step3/accept.py run failing unblamable other-baseline scratch-path existing-out
     python3 experiments/phase1-step3/accept.py check            # writes acceptance.json and outputs/
 
 It needs the SwiftMutator binary of step 2, and step 2's clone of swift-collections and fixture
@@ -40,7 +40,7 @@ PRS = {  # base, merge commit, test filter, the run of step 2 to compare with, t
     "885": ("aaba16c8c", "02363b16b", r"^(BitCollectionsTests)\.", "E", 129),
 }
 REPORTS = ["fixture", "888", "885", "failing", "unblamable", "other-baseline"]  # cases that leave a report
-CASES = ["unit", *REPORTS, "scratch-path"]
+CASES = ["unit", *REPORTS, "scratch-path", "existing-out"]
 
 
 def git(folder, *args):
@@ -72,6 +72,8 @@ def prepare(case):
         return fixture_project(), "HEAD^", TOOL, [], {}
     if case == "scratch-path":  # a shared build folder, which would let a second build land on the first
         return fixture_project(), "HEAD^", TOOL, ["--scratch-path", str(WORK / "shared-build")], {}
+    if case == "existing-out":  # --out names a folder that is there, with a file in it
+        return fixture_project(), "HEAD^", TOOL, [], {}
     if case == "failing":  # the same package with one test that cannot pass
         project = WORK / "Failing"
         if not project.exists():
@@ -86,6 +88,11 @@ def prepare(case):
 
 
 CODE = ["Package.swift", "Sources", "Tests"]
+# The unit tests that show one mutant turned into "not determinable", as A6 lists them: a pass whose log
+# is not the baseline's run, a failure without the code run, a pass without the code run where no mutant
+# was recorded as run, and a planned mutant with no result or two.
+DEMOTIONS = ["passingIsNotSurvivedUnlessTheRunIsShownWhole", "aFailedTestWithoutTheCodeRunIsNotDeterminable",
+             "notReachedNeedsAMutantOfTheRunThatIsItselfJudgedAndRecordedAsRun", "everyListedMutantGetsOneJudgement"]
 
 
 def code_state():
@@ -105,7 +112,12 @@ def run(case):
         project, base, tool, test_arguments, extra = prepare(case)
         work, out = WORK / f"{case}-work", WORK / f"{case}.json"
         shutil.rmtree(work, ignore_errors=True)
-        out.unlink(missing_ok=True)
+        if case == "existing-out":
+            out = WORK / "existing-out-folder"
+            out.mkdir(exist_ok=True)
+            (out / "kept.txt").write_text("not the wrapper's to remove\n")
+        else:
+            out.unlink(missing_ok=True)
         command = [str(TELLTALE), "mutants", "--base", base, "--tool", str(tool), "--project", str(project),
                    "--work", str(work), "--out", str(out)]
         if test_arguments:
@@ -157,14 +169,23 @@ def attempts_of(case):
 
 
 def untouched(case, head):
-    """Whether every attempt's clone holds exactly the tree of the commit under test, plus the tool's plan."""
+    """What each attempt left on disk: a clone that is still the commit under test, and one build, in the copy."""
     problems = []
-    for folder, _logs, clone in attempts_of(case):
+    baseline = next(d for d in (WORK / f"{case}-work" / "baseline").iterdir() if (d / ".git").exists())
+    for folder, logs, clone in attempts_of(case):
         status = git(clone, "status", "--porcelain").split("\n")
         if [s for s in status if s and s != "?? muter-mappings.json"]:
             problems.append(f"{folder.name}: the clone has other changes than the tool's plan: {status}")
-        if git(clone, "rev-parse", "HEAD^{tree}") != git(clone, "rev-parse", f"{head}^{{tree}}"):
-            problems.append(f"{folder.name}: the clone's tree is not that of the commit under test")
+        if git(clone, "rev-parse", "HEAD").strip() != head:
+            problems.append(f"{folder.name}: the clone's HEAD is not the commit under test")
+        for what in (["rev-parse", "HEAD^{tree}"], ["describe", "--always"], ["log", "-1", "--format=%H %ct %s"]):
+            if git(clone, *what) != git(baseline, *what):
+                problems.append(f"{folder.name}: `git {' '.join(what)}` differs from the unchanged clone's")
+        if logs is None or list(logs.glob("failed build*")):
+            problems.append(f"{folder.name}: not one log folder, or the tool built again in the same folder")
+        builds = sorted(str(p.parent.relative_to(folder)) for p in folder.glob("*/.build"))
+        if builds != [f"{clone.name}_plan.noindex"]:
+            problems.append(f"{folder.name}: build folders in {builds}, expected one, in the copy")
     return problems
 
 
@@ -219,17 +240,10 @@ def check_fixture():
         second_results = [json.loads(line) for line in (second_logs / "results.jsonl").read_text().splitlines()]
         if sum(line["kind"] == "mutant" for line in second_results) != 13:
             wrong.append("the second attempt did not test 13 mutants")
-        for folder, logs in ((first, first_logs), (second, second_logs)):
-            if list(logs.glob("failed build*")):
-                wrong.append(f"{folder.name}: the tool built again in the same folder")
-        builds = {folder.name: sorted(str(p.parent.relative_to(folder)) for p in folder.rglob(".build") if p.is_dir())
-                  for folder in (first, second)}
-        if builds != {"attempt-1": ["Fixture_plan.noindex"], "attempt-2": ["Fixture_plan.noindex"]}:
-            wrong.append(f"build folders are not one per attempt, each in its own copy: {builds}")
     wrong += untouched("fixture", ran["head"])
     return ("pass" if not wrong else "fail"), (
         f"{len(found)} mutants, totals {totals}, attempts {ended}, one build folder per attempt, "
-        "and the sources in every clone are the commit's" if not wrong else wrong)
+        "and every clone is still the commit" if not wrong else wrong)
 
 
 def check_pr(case):
@@ -249,15 +263,15 @@ def check_pr(case):
     wrong += [f"{key}: {ours_by.get(key)} here, {theirs_by.get(key)} in step 2"
               for key in sorted(set(ours_by) | set(theirs_by)) if ours_by.get(key) != theirs_by.get(key)]
     ended = [a["ended"] for a in report["attempts"]]
-    if ended != ["ran"]:
-        wrong.append(f"attempts ended {ended}, expected one run")
+    if ended != ["ran"] or len(attempts_of(case)) != 1:
+        wrong.append(f"attempts ended {ended} in {len(attempts_of(case))} folders, expected one run")
     if report["status"] != "judged" or ran["exit_status"] != 0:
         wrong.append(f"status {report['status']}, exit status {ran['exit_status']}")
     if not (report["commit"].startswith(head) and ran["head"].startswith(head) and report["mergeBase"].startswith(base)):
         wrong.append(f"commit {report['commit'][:9]} and merge base {report['mergeBase'][:9]}, expected {head} and {base}")
     if report["testArguments"] != [*TRAITS, "--filter", pattern] or step2["test_filter"] != pattern:
         wrong.append(f"test arguments {report['testArguments']}")
-    wrong += untouched(case, head)
+    wrong += untouched(case, ran["head"])
     tally = {v: sum(1 for _k, x in ours if x == v) for v in ("killed", "survived", "notReached", "notDeterminable")}
     return ("pass" if not wrong else "fail"), (
         f"{len(ours)} mutants at {head}, each as in run {step2_run} of step 2: {tally}; {ran['wall_s']} s" if not wrong else wrong)
@@ -334,6 +348,15 @@ def check_refusals():
         wrong.append(f"scratch-path: exit status {status}, refusal printed: {refused}, or something was built or written")
     said.append("scratch-path: refused before anything was built, exit status 2")
 
+    ran = WORK / "existing-out.run.json"
+    if not ran.exists():
+        return "unknown", "the existing-out case was not run"
+    status = json.loads(ran.read_text())["exit_status"]
+    kept = WORK / "existing-out-folder" / "kept.txt"
+    if status != 2 or not kept.exists() or (WORK / "existing-out-work").exists():
+        wrong.append(f"existing-out: exit status {status}, the file in the folder still there: {kept.exists()}")
+    said.append("existing-out: refused, and what --out named was left as it was, exit status 2")
+
     unit = WORK / "unit.run.json"
     if not unit.exists():
         return "unknown", "the unit tests were not run"
@@ -341,7 +364,11 @@ def check_refusals():
     runs = unit["test_runs"]
     if unit["exit_status"] != 0 or not runs or any(r[2] != "passed" for r in runs):
         wrong.append(f"unit tests: {unit}")
-    said.append(f"unit tests: {' + '.join(r[0] for r in runs)} passed; they hold the four demotions")
+    said_by_tests = plain(WORK / "unit.out")
+    missing = [name for name in DEMOTIONS if not re.search(rf"\bTest {name}\(\) passed after", said_by_tests)]
+    if missing:
+        wrong.append(f"unit tests: no passing line for {missing}")
+    said.append(f"unit tests: {' + '.join(r[0] for r in runs)} passed, among them the {len(DEMOTIONS)} that hold the demotions")
     return ("pass" if not wrong else "fail"), (said if not wrong else wrong)
 
 
@@ -387,12 +414,12 @@ def check():
         "A4. Lines": check_lines(),
         "A5. The baseline check": check_baselines(),
         "A6. It refuses when it should": check_refusals(),
-        "A7. Nothing private in the output": check_private(),
+        "A7. Nothing private in the output (for these six outputs; see the report for what it cannot cover)": check_private(),
         "The runs are of this code": check_code(),
     }
     outputs = HERE / "outputs"
     shutil.rmtree(outputs, ignore_errors=True)
-    if checks["A7. Nothing private in the output"][0] == "pass":  # an output that fails A7 is not copied anywhere
+    if check_private()[0] == "pass":  # an output that fails A7 is not copied anywhere
         outputs.mkdir()
         for case in REPORTS:
             shutil.copy(WORK / f"{case}.json", outputs / f"{case}.json")

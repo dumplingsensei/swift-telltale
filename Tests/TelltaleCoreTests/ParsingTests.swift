@@ -4,7 +4,7 @@ import Testing
 @testable import TelltaleCore
 
 @Suite struct DiffTests {
-  @Test func readsAddedLinesAndSkipsDeletions() {
+  @Test func readsAddedLinesAndSkipsDeletions() throws {
     let diff = """
       diff --git a/Sources/Lib/A.swift b/Sources/Lib/A.swift
       index 2d65f99..8b66fbe 100644
@@ -21,10 +21,10 @@ import Testing
       -  gone
       -  gone too
       """
-    #expect(Diff.changedLines(inUnifiedDiff: diff) == ["Sources/Lib/A.swift": [3, 11, 12, 13]])
+    #expect(try Diff.changedSwiftLines(inUnifiedDiff: diff) == ["Sources/Lib/A.swift": [3, 11, 12, 13]])
   }
 
-  @Test func readsAPathWithASpaceAndLeavesOutADeletedFile() {
+  @Test func readsAPathWithASpaceAndLeavesOutADeletedFile() throws {
     let diff = """
       diff --git a/Tests/T/Counted Tests.swift b/Tests/T/Counted Tests.swift
       --- a/Tests/T/Counted Tests.swift\t
@@ -40,10 +40,10 @@ import Testing
       -one
       -two
       """
-    #expect(Diff.changedLines(inUnifiedDiff: diff) == ["Tests/T/Counted Tests.swift": [1, 2]])
+    #expect(try Diff.changedSwiftLines(inUnifiedDiff: diff) == ["Tests/T/Counted Tests.swift": [1, 2]])
   }
 
-  @Test func anAddedLineThatLooksLikeAHeaderIsContent() {
+  @Test func anAddedLineThatLooksLikeAHeaderIsContent() throws {
     // The added line's text is "++ b/Other.swift", so the diff shows "+++ b/Other.swift".
     let diff = """
       --- a/A.swift
@@ -54,14 +54,31 @@ import Testing
       @@ -8,0 +11 @@
       +last
       """
-    #expect(Diff.changedLines(inUnifiedDiff: diff) == ["A.swift": [2, 3, 11]])
+    #expect(try Diff.changedSwiftLines(inUnifiedDiff: diff) == ["A.swift": [2, 3, 11]])
   }
 
-  @Test func aFileWithCarriageReturnsDoesNotHideTheNextFile() {
+  @Test func aFileWithCarriageReturnsDoesNotHideTheNextFile() throws {
     let diff =
       "--- a/A.swift\n+++ b/A.swift\n@@ -1 +1,2 @@\n-one\r\n+one\r\n+two\r\n"
       + "--- a/B.swift\n+++ b/B.swift\n@@ -0,0 +1 @@\n+b\n"
-    #expect(Diff.changedLines(inUnifiedDiff: diff) == ["A.swift": [1, 2], "B.swift": [1]])
+    #expect(try Diff.changedSwiftLines(inUnifiedDiff: diff) == ["A.swift": [1, 2], "B.swift": [1]])
+  }
+}
+
+@Suite struct DiffScopeTests {
+  @Test func aFileThatIsNotSwiftIsLeftOut() throws {
+    let diff = "--- a/CMakeLists.txt\n+++ b/CMakeLists.txt\n@@ -1,0 +2 @@\n+  A.swift\n--- a/A.swift\n+++ b/A.swift\n@@ -1 +1 @@\n-a\n+b\n"
+    #expect(try Diff.changedSwiftLines(inUnifiedDiff: diff) == ["A.swift": [1]])
+  }
+
+  @Test func aFileRenamedWithItsTextUnchangedHasNoChangedLines() throws {
+    let diff = "diff --git a/Code.txt b/Code.swift\nsimilarity index 100%\nrename from Code.txt\nrename to Code.swift\n"
+    #expect(try Diff.changedSwiftLines(inUnifiedDiff: diff) == [:])
+  }
+
+  @Test func aNameGitWritesInQuotesIsRefusedAndNotDropped() {
+    let diff = "--- \"a/Quote\\\"Name.swift\"\n+++ \"b/Quote\\\"Name.swift\"\n@@ -1 +1 @@\n-a\n+b\n"
+    #expect(throws: Diff.Unreadable.self) { try Diff.changedSwiftLines(inUnifiedDiff: diff) }
   }
 }
 
@@ -121,6 +138,7 @@ import Testing
       "􁁛  Test totals() passed after 0.001 seconds.",
       "􁁛  Test run with 1 test in 0 suites passed after 0.001 seconds.",
       "Test Suite 'All tests' started at 2026-12-09 12:01:48.249.",
+      "Test Suite 'LibCrashTests.xctest' started at 2026-12-09 12:01:48.249.",
       "Test Suite 'LibCrashTests' started at 2026-12-09 12:01:48.249.",
     ]
     if pickStarts { lines.append("Test Case '-[LibCrashTests.LibCrashTests testPick]' started.") }
@@ -128,6 +146,8 @@ import Testing
       lines += [
         "Test Case '-[LibCrashTests.LibCrashTests testPick]' passed (0.000 seconds).",
         "Test Suite 'LibCrashTests' passed at 2026-12-09 12:01:48.250.",
+        "\t Executed 1 test, with 0 failures (0 unexpected) in 0.000 (0.001) seconds",
+        "Test Suite 'LibCrashTests.xctest' passed at 2026-12-09 12:01:48.250.",
         "\t Executed 1 test, with 0 failures (0 unexpected) in 0.000 (0.001) seconds",
         "Test Suite 'All tests' passed at 2026-12-09 12:01:48.250.",
         "\t Executed 1 test, with 0 failures (0 unexpected) in 0.000 (0.002) seconds",
@@ -152,6 +172,8 @@ import Testing
     #expect(log.started.count == 4)
     #expect(log.xctestCases == 3)
     #expect(log.xctestExecuted == 3)
+    #expect(log.xctestExecutedInBundles == 3)
+    #expect(log.xctestExecutedInAll == 3)
     #expect(log.swiftTestingCases == 1)
     #expect(log.swiftTestingTests == 1)
     #expect(log.countsMatchCases)
@@ -215,6 +237,20 @@ import Testing
     #expect(!lostALine.countsMatchCases)
     let claimsTwo = TestLog.parse(Self.run().replacingOccurrences(of: "with 1 test in", with: "with 2 tests in"))
     #expect(!claimsTwo.countsMatchCases)
+    // The class counts one test and names one, and the suite around it counts two.
+    let enclosingClaimsMore = TestLog.parse(
+      Self.run().replacingOccurrences(
+        of: "\t Executed 1 test, with 0 failures (0 unexpected) in 0.000 (0.002) seconds",
+        with: "\t Executed 2 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds"))
+    #expect(!enclosingClaimsMore.countsMatchCases)
+    #expect(!enclosingClaimsMore.isWholeRun(of: Self.baseline))
+  }
+
+  @Test func aLogWithoutEnclosingSuitesIsCountedByItsClasses() {
+    let log = TestLog.parse(Self.run().lines.filter { !$0.contains("All tests") && !$0.contains(".xctest'") }.joined(separator: "\n"))
+    #expect(log.xctestExecutedInAll == nil)
+    #expect(log.xctestExecutedInBundles == nil)
+    #expect(log.cases == Self.baseline.cases)
   }
 
   @Test func readsSkipsAndLeavesOutLinesForOneArgument() {
@@ -297,6 +333,12 @@ import Testing
     #expect(isUnusable(shape(Self.header, "not json", Self.end)))
     #expect(isUnusable(shape(Self.header, #"{"kind":"mutant","session":1,"outcome":"passed"}"#, Self.end)))
     #expect(isUnusable(shape("")))
+    // No line names a session.
+    #expect(
+      isUnusable(
+        shape(
+          #"{"kind":"header","usingTestPlan":true}"#, Self.mutantLine.replacingOccurrences(of: #""session":1,"#, with: ""),
+          #"{"kind":"end","reason":"finished","recorded":1}"#)))
     // A header of one session, a mutant of another and the end of a third.
     #expect(
       isUnusable(
@@ -483,5 +525,14 @@ import Testing
     #expect(scrubber("/w/run 1/attempt-1/x.swift: no '<=' in /p/Proj/S.swift") == "<work>/attempt-1/x.swift: no '<=' in <project>/S.swift")
     #expect(scrubber("\(NSHomeDirectory())/Library/x") == "<home>/Library/x")
     #expect(scrubber("a < b") == "a < b")
+  }
+
+  @Test func cutsOtherAbsolutePathsOutOfMessagesAndKeepsWhatIsNotOne() {
+    let scrubber = Scrubber(work: URL(fileURLWithPath: "/w/run"), project: URL(fileURLWithPath: "/p/Proj"))
+    #expect(scrubber.message("error in /opt/sdk/usr/include/x.h: no 'a / b' here") == "error in x.h: no 'a / b' here")
+    #expect(scrubber.message("/w/run/attempt-1/S.swift:3: bad") == "<work>/attempt-1/S.swift:3: bad")
+    #expect(scrubber.message("Sources/Lib/Lib.swift:11: a/b and x / y") == "Sources/Lib/Lib.swift:11: a/b and x / y")
+    // What the user passed is kept but for this machine's own folders.
+    #expect(scrubber("^X|/opt/elsewhere/y") == "^X|/opt/elsewhere/y")
   }
 }

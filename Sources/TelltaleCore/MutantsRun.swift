@@ -86,6 +86,7 @@ public struct MutantsRun {
     let tested: [MutantKey]
     let onOtherLines: Int
     let sharedSwitch: Set<MutantKey>
+    let switchIDs: [MutantKey: String]
     let results: ToolResults
     let logs: URL
     let baseline: TestLog
@@ -122,11 +123,16 @@ public struct MutantsRun {
     {
       throw UsageError("The work folder \(options.work.path) is not empty.")
     }
+    let head = try git.commit("HEAD")
+    // Two names this run needs for itself in the clones. A project that tracks either would not be built as it is.
+    for name in ["muter-mappings.json", ".build"] where try git.tracks(name, at: head) {
+      throw UsageError(
+        "The project tracks \(name), which the tool or the build writes in every clone. That is not supported.")
+    }
     try files.createDirectory(at: options.work, withIntermediateDirectories: true)
     let work = options.work.resolvingSymlinksInPath()
     let scrubber = Scrubber(work: work, project: project)
 
-    let head = try git.commit("HEAD")
     let mergeBase = try git.mergeBase(try git.commit(options.base), head)
     let changed = try git.changedSwiftLines(from: mergeBase, to: head)
     // Without a verbosity of its own, the tool runs each mutant's tests quietly and its log names no test.
@@ -149,11 +155,18 @@ public struct MutantsRun {
     let layout = try PackageLayout(
       describeJSON: Data(
         try Shell.capture(options.swift, ["package", "describe", "--type", "json"], in: baselineClone).utf8))
-    let changedSource = changed.filter { layout.kind(of: $0.key) == .source }.mapValues { Set($0) }
+    // A source file that the commit holds as a symbolic link, or as anything but a file, is not mutated.
+    var kinds: [String: FileKind] = [:]
+    for path in changed.keys {
+      let kind = layout.kind(of: path)
+      let ordinary = try git.file(path, at: head) != nil
+      kinds[path] = kind == .source && !ordinary ? .other : kind
+    }
+    let changedSource = changed.filter { kinds[$0.key] == .source }.mapValues { Set($0) }
 
     func finish(_ judgements: [MutantKey: Judgement]) -> MutantsReport {
       Compose.fill(
-        &report, changed: changed, kind: layout.kind(of:),
+        &report, changed: changed, kind: { kinds[$0] ?? .other },
         source: { try? String(contentsOf: baselineClone.appendingPathComponent($0), encoding: .utf8) },
         judgements: judgements)
       report.scrub(with: scrubber)
@@ -258,7 +271,7 @@ public struct MutantsRun {
             listed: listed ?? ran.tested, tested: ran.tested, results: ran.results.mutants,
             log: { name in
               (try? String(contentsOf: ran.logs.appendingPathComponent(name), encoding: .utf8)).map(TestLog.parse)
-            }, baseline: ran.baseline, blamed: blamed, sharedSwitch: ran.sharedSwitch,
+            }, baseline: ran.baseline, blamed: blamed, sharedSwitch: ran.sharedSwitch, switchIDs: ran.switchIDs,
             timeoutSeconds: ran.results.timeoutSeconds))
       }
     }
@@ -277,15 +290,15 @@ public struct MutantsRun {
 
     var offered: [String: Set<Int>] = [:]
     for (path, lines) in changedSource {
-      offered[path] = Offer.lines(
-        in: try Data(contentsOf: cloneFolder.appendingPathComponent(path)), changed: lines,
-        leftOut: leftOut[path] ?? [])
+      guard let file = try clone.file(path, at: head) else { return .failed("\(path) is not an ordinary file") }
+      offered[path] = Offer.lines(in: file.bytes, changed: lines, leftOut: leftOut[path] ?? [])
     }
     let since = try clone.offer(lines: offered)
 
-    // A plan that the project itself tracks is not this run's. The tool leaves an old plan alone when it finds no mutant.
+    // The tool leaves an old plan alone when it finds no mutant, so a plan here has to be this run's.
     let planFile = cloneFolder.appendingPathComponent("muter-mappings.json")
-    if files.fileExists(atPath: planFile.path) { try files.removeItem(at: planFile) }
+    guard !files.fileExists(atPath: planFile.path), !files.fileExists(atPath: cloneFolder.appendingPathComponent(".build").path)
+    else { return .failed("the clone holds a plan or a build folder before the tool has run") }
 
     let common = ["--skip-update-check", "-c", configuration.path]
     let planned = try Shell.run(
@@ -301,9 +314,9 @@ public struct MutantsRun {
     guard Set(keys).count == keys.count else {
       return .failed("the tool listed two mutants with the same place, operator and text")
     }
-    guard keys.allSatisfy({ offered[$0.path]?.contains($0.line) ?? false }) else {
-      return .failed("the tool listed a mutant on a line it was not offered")
-    }
+    // A mutant is reported under the line it starts on. One that starts on a line that did not change is
+    // tested and counted, and not reported: it is on a line that only reads the same as a changed one, or
+    // its code starts above the changed line it covers.
     let tested = keys.filter { changedSource[$0.path]?.contains($0.line) ?? false }
     var idCounts: [String: Int] = [:]
     for mutant in plan.mutants { idCounts[mutant.id, default: 0] += 1 }
@@ -349,7 +362,9 @@ public struct MutantsRun {
       guard ran.status == 3, step == "baseline", reason == "failed" else {
         return .failed("the tool stopped at its \(step) step (\(detail), \(reason), status \(ran.status))")
       }
-      let errors = Blame.errors(inBuildLog: baselineText).filter { $0.path.hasPrefix(copy.path + "/") }
+      let errors = Blame.errors(inBuildLog: baselineText).filter {
+        URL(fileURLWithPath: $0.path).standardizedFileURL.path.hasPrefix(copy.path + "/")
+      }
       guard !errors.isEmpty else {
         return .failed(
           "the tool's baseline failed (\(detail)) with no compiler error in the copy; "
@@ -384,7 +399,8 @@ public struct MutantsRun {
       }
       return .ran(
         Ran(
-          tested: tested, onOtherLines: keys.count - tested.count, sharedSwitch: sharedSwitch, results: results,
+          tested: tested, onOtherLines: keys.count - tested.count, sharedSwitch: sharedSwitch,
+          switchIDs: Dictionary(uniqueKeysWithValues: plan.mutants.map { ($0.key, $0.id) }), results: results,
           logs: logs, baseline: TestLog.parse(baselineText)))
     }
   }
@@ -425,22 +441,30 @@ public struct Scrubber: Sendable {
     self.replacements = replacements.filter { $0.0.count > 1 }.sorted { $0.0.count > $1.0.count }
   }
 
+  /// For text the user gave, such as a test argument: this machine's folders and name are replaced.
   public func callAsFunction(_ text: String) -> String {
     replacements.reduce(text) { $0.replacingOccurrences(of: $1.0, with: $1.1) }
+  }
+
+  /// For text the wrapper wrote around a message of the compiler or the
+  /// tool: the same, and any other absolute path is cut down to its last part.
+  public func message(_ text: String) -> String {
+    self(text).replacing(#/(^|[^\w<>.])/(?:[^\s/:'"]+/)+/#) { String($0.1) }
   }
 }
 
 extension MutantsReport {
   /// Applies the scrubber to every text that did not come from the project's sources.
   mutating func scrub(with scrubber: Scrubber) {
-    reason = reason.map { scrubber($0) }
+    reason = reason.map { scrubber.message($0) }
+    tool.version = tool.version.map { scrubber.message($0) }
     testArguments = testArguments.map { scrubber($0) }
-    for index in attempts.indices { attempts[index].detail = attempts[index].detail.map { scrubber($0) } }
+    for index in attempts.indices { attempts[index].detail = attempts[index].detail.map { scrubber.message($0) } }
     for file in files.indices {
       for line in files[file].lines.indices {
         for mutant in files[file].lines[line].mutants.indices {
           files[file].lines[line].mutants[mutant].detail = files[file].lines[line].mutants[mutant].detail.map {
-            scrubber($0)
+            scrubber.message($0)
           }
         }
       }

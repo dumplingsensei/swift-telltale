@@ -95,11 +95,13 @@ public struct ToolResult: Sendable, Equatable {
   public var exitStatus: Int?
   /// The name of the mutant's log in the run's log folder. Nil if the line names none, or names a path.
   public var log: String?
+  /// The switch the tool says it turned on for this run.
+  public var switchID: String?
   public var isRerun: Bool
 
   public init(
     key: MutantKey, outcome: String, activated: Bool?, endedBy: String?, exitStatus: Int?, log: String?,
-    isRerun: Bool = false
+    switchID: String? = nil, isRerun: Bool = false
   ) {
     self.key = key
     self.outcome = outcome
@@ -107,6 +109,7 @@ public struct ToolResult: Sendable, Equatable {
     self.endedBy = endedBy
     self.exitStatus = exitStatus
     self.log = log
+    self.switchID = switchID
     self.isRerun = isRerun
   }
 }
@@ -163,6 +166,7 @@ public struct ToolResults: Sendable {
     let endedBy: String?
     let exitStatus: Int?
     let log: String?
+    let switchID: String?
     let rerun: Present?
     let reusedFrom: Present?
     let reason: String?
@@ -199,7 +203,7 @@ public struct ToolResults: Sendable {
           path: path, line: number, column: column, mutationOperator: mutationOperator, before: snapshot.before,
           after: snapshot.after),
         outcome: outcome, activated: line.activated, endedBy: line.endedBy, exitStatus: line.exitStatus, log: log,
-        isRerun: line.rerun != nil || line.reusedFrom != nil)
+        switchID: line.switchID, isRerun: line.rerun != nil || line.reusedFrom != nil)
     }
 
     if unreadable > 0 {
@@ -211,8 +215,8 @@ public struct ToolResults: Sendable {
       || kinds.filter({ $0 == "end" }).count != 1 || !Set(kinds).isSubset(of: ["header", "mutant", "end"])
     {
       shape = .unusable("it is not one session of a header, mutants and an end")
-    } else if Set(lines.map(\.session)).count != 1 {
-      shape = .unusable("its lines are not all of one session")
+    } else if Set(lines.map(\.session)).count != 1 || lines[0].session == nil {
+      shape = .unusable("its lines do not all name one session")
     } else if lines.last?.reason != "finished" {
       shape = .unusable("the run ended with \"\(lines.last?.reason ?? "no reason")\"")
     } else if lines.last?.recorded != mutantLines.count || mutants.count != mutantLines.count {

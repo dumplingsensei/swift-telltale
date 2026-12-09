@@ -12,7 +12,8 @@ let usage = """
     --project <folder>    The project, the root of its git repository. Default: the current folder.
     --work <folder>       Where clones, builds and logs go. It has to be empty or absent.
                           Default: a new folder in the temporary directory.
-    --out <file>          Where the JSON result is written. Default: mutants.json in the work folder.
+    --out <file>          Where the JSON result is written. It must not be there yet.
+                          Default: mutants.json in the work folder.
     --jobs <n>            Build jobs. Default: TELLTALE_JOBS, or 4.
     --max-attempts <n>    How often to start again without a line whose mutant does not compile. Default: 4.
     -- <arguments>        What follows `swift test`, such as --traits or --filter.
@@ -82,8 +83,11 @@ var options = MutantsOptions(
 options.maxAttempts = maxAttempts
 
 let out = values["--out"].map(url) ?? work.appendingPathComponent("mutants.json")
-// A result left by an earlier run must not be taken for this one's if this one stops early.
-try? FileManager.default.removeItem(at: out)
+// A result left by an earlier run must not be taken for this one's if this one stops early. The file is
+// the user's, so it is not removed here either.
+guard !FileManager.default.fileExists(atPath: out.path) else {
+  fail("\(out.path) is there already. Remove it, or name another file with --out.")
+}
 
 do {
   let report = try MutantsRun(options: options) { message in

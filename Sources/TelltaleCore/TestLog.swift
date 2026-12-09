@@ -10,8 +10,11 @@ import Foundation
 /// SwiftMutator drops the test-by-test lines from a mutant's log unless the
 /// test command sets a verbosity, so the wrapper always passes `--verbose`.
 ///
-/// Not read: the arguments of a parameterised Swift Testing test. Such a
-/// test is one name with one outcome.
+/// Two things a log does not give. Swift Testing prints a test's name and
+/// not its suite, so two tests of one name in different suites are one name
+/// twice: they are told apart by how often the name occurs, not by which is
+/// which. And the arguments of a parameterised Swift Testing test are not
+/// read: such a test is one name with one outcome.
 public struct TestLog: Equatable, Sendable {
   public enum Outcome: String, Codable, Sendable, Comparable {
     case passed, failed, skipped
@@ -37,10 +40,13 @@ public struct TestLog: Equatable, Sendable {
   /// How many of `cases` are XCTest's, and how many Swift Testing's.
   public var xctestCases = 0
   public var swiftTestingCases = 0
-  /// The sum of XCTest's `Executed N tests` under each test class. The suites
-  /// around the classes (`All tests`, `Selected tests`, a bundle) repeat
-  /// those numbers and are not added.
+  /// The sum of XCTest's `Executed N tests` under each test class.
   public var xctestExecuted = 0
+  /// The same sums one and two levels up, under each bundle and under each
+  /// `All tests` or `Selected tests`. Nil if the log holds no suite of that
+  /// level. They repeat the classes' numbers, and have to.
+  public var xctestExecutedInBundles: Int?
+  public var xctestExecutedInAll: Int?
   /// The sum of Swift Testing's `Test run with N tests`.
   public var swiftTestingTests = 0
   /// A suite or a run at any level said it failed, or counted a failure.
@@ -55,7 +61,8 @@ public struct TestLog: Equatable, Sendable {
   /// The tests' own lines and the libraries' totals count the same tests.
   /// A log where they do not is not one to rely on.
   public var countsMatchCases: Bool {
-    xctestCases == xctestExecuted && swiftTestingCases == swiftTestingTests
+    xctestCases == xctestExecuted && (xctestExecutedInBundles ?? xctestCases) == xctestCases
+      && (xctestExecutedInAll ?? xctestCases) == xctestCases && swiftTestingCases == swiftTestingTests
   }
 
   /// Tests that started and have no outcome, as when the process died in one.
@@ -106,8 +113,15 @@ public struct TestLog: Equatable, Sendable {
       } else if let match = line.firstMatch(of: executedLine) {
         defer { openSuite = nil }
         if (Int(match.3) ?? 0) > 0 { log.totalsReportFailure = true }
-        guard let suite = openSuite, !isEnclosing(suite.name) else { continue }
-        log.xctestExecuted += Int(match.1) ?? 0
+        guard let suite = openSuite else { continue }
+        let executed = Int(match.1) ?? 0
+        if suite.name == "All tests" || suite.name == "Selected tests" {
+          log.xctestExecutedInAll = (log.xctestExecutedInAll ?? 0) + executed
+        } else if suite.name.hasSuffix(".xctest") {
+          log.xctestExecutedInBundles = (log.xctestExecutedInBundles ?? 0) + executed
+        } else {
+          log.xctestExecuted += executed
+        }
       } else if line.contains("Test Suite '") || line.contains("Test Case '") {
         continue  // other XCTest lines, which Swift Testing's patterns must not read
       } else if let match = line.firstMatch(of: runFinished) {
@@ -129,9 +143,5 @@ public struct TestLog: Equatable, Sendable {
     log.cases.sort()
     log.started.sort()
     return log
-  }
-
-  private static func isEnclosing(_ suite: String) -> Bool {
-    suite == "All tests" || suite == "Selected tests" || suite.hasSuffix(".xctest")
   }
 }

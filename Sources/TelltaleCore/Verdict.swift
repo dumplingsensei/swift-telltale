@@ -77,7 +77,18 @@ public enum Judge {
       guard let log else {
         return .unknown(.noBaselineTestFailed, "the log of its test run is missing or could not be read")
       }
-      let passedBefore = Set(baseline.cases.filter { $0.outcome == .passed }.map(\.name))
+      // How the run ended has to fit a failure: not at the time limit, and not by itself with status 0.
+      let endings = ["exited", "stoppedAtFailedTest", "stoppedAtCrash"]
+      guard let endedBy = result.endedBy, endings.contains(endedBy), !(endedBy == "exited" && result.exitStatus == 0)
+      else {
+        return .unknown(
+          .unexpectedResult,
+          "the tool reports a failed run that ended by \(result.endedBy ?? "nothing it names"), which does not fit")
+      }
+      // A name counts only if every test of that name passed in the baseline: Swift Testing does not
+      // print the suite, so a name can stand for more than one test.
+      let notPassedBefore = Set(baseline.cases.filter { $0.outcome != .passed }.map(\.name))
+      let passedBefore = Set(baseline.cases.map(\.name)).subtracting(notPassedBefore)
       let failed = log.cases.contains { $0.outcome == .failed && passedBefore.contains($0.name) }
       let cutShort = log.unfinished.contains { passedBefore.contains($0) }
       guard failed || cutShort else {
