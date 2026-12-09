@@ -1,0 +1,29 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "0ed41e8bdaca0c010a9913f18d9a901584488c4f",
+  "filesKept" : [
+
+  ],
+  "filesPutBack" : [
+    "Sources/Lib/Lib.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "3d398ba7c68a549e7de74aee2471bc76ee7282c3",
+  "result" : "noTestNotices",
+  "schema" : "telltale.failBefore/1",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 6,
+    "withTheChange" : 6
+  }
+}

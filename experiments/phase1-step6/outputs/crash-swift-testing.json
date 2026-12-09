@@ -1,0 +1,33 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "c7143394fc90f7bf48d166751e92701011f4b238",
+  "filesKept" : [
+    {
+      "path" : "Tests/NewTests/NewTests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/Lib/Lib.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "592751119ec412fb6d8a49136af483554823d7a3",
+  "reason" : "without the change no test that passed with it is reported as failed, and the report of Swift Testing's tests was not written, as when the process the tests run in dies; which test it was in is not in a report",
+  "result" : "notDeterminable",
+  "schema" : "telltale.failBefore/1",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 4,
+    "passedWithTheChange" : 7,
+    "withTheChange" : 7
+  }
+}

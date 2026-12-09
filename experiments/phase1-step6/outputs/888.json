@@ -1,0 +1,36 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "172e2d0efe7f24a099bc96b3b43d163eb0552e88",
+  "filesKept" : [
+    {
+      "path" : "Tests/ContainersTests/Container_SpanwiseZip_Tests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "187c38b16987e1ac85afff1603fcead9edfbb707",
+  "result" : "testsNotice",
+  "schema" : "telltale.failBefore/1",
+  "testArguments" : [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections",
+    "--filter",
+    "^(ContainersTests)\\."
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+      "-[ContainersTests.Container_SpanwiseZip_Tests test_earlyExitWithinSpan]",
+      "-[ContainersTests.Container_SpanwiseZip_Tests test_spanLayouts]"
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 58,
+    "withTheChange" : 58
+  }
+}
