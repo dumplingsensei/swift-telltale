@@ -31,6 +31,16 @@
     "notDeterminable" : [
 
     ],
+    "proven" : [
+      {
+        "line" : 61,
+        "path" : "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift"
+      },
+      {
+        "line" : 62,
+        "path" : "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift"
+      }
+    ],
     "unnoticed" : [
 
     ]

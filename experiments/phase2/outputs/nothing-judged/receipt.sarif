@@ -9,17 +9,17 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Sources/Lib/Lib.swift"
+                  "uri" : "Sources/Lib/Lib.swift",
+                  "uriBaseId" : "%SRCROOT%"
                 },
                 "region" : {
-                  "startColumn" : 3,
                   "startLine" : 28
                 }
               }
             }
           ],
           "message" : {
-            "text" : "Changing `a + b` to `0` could not be tried: the build with the switches in it failed, and no mutant could be blamed: something no mutant is to blame for."
+            "text" : "Changing 'a + b' to '0' gave no answer: the build with the switches in it failed, and no mutant could be blamed: something no mutant is to blame for."
           },
           "ruleId" : "notDeterminable"
         }
@@ -37,13 +37,13 @@
             {
               "id" : "notReached",
               "shortDescription" : {
-                "text" : "No test runs this code."
+                "text" : "A small change to this line made no test fail, and no test is seen to run it."
               }
             },
             {
               "id" : "notDeterminable",
               "shortDescription" : {
-                "text" : "A small change to this line could not be tried."
+                "text" : "A small change to this line gave no answer."
               }
             }
           ]

@@ -1,6 +1,6 @@
-# Receipt for b4b7a517c, against 3b6d7e140
+# Receipt for `b4b7a517c`, against `3b6d7e140`
 
-Tests were run with `swift test`.
+No test arguments were given.
 
 ## Without the change
 
@@ -8,22 +8,27 @@ Not run.
 
 ## With each changed line changed
 
-**Nothing was judged.** the build with the switches in it failed, and no mutant could be blamed: something no mutant is to blame for
+**Nothing was judged.** `the build with the switches in it failed, and no mutant could be blamed: something no mutant is to` `blame for`
 
 33 lines were added or changed in source files:
 
 - 5 of 33 are blank or a comment;
-- on 27 of 33 nothing was tried, which says nothing about their tests;
-- on 1 of 33 a small change was made, to see whether a test fails.
+- for 27 of 33 no small change was listed, which says nothing about their tests;
+- for 1 of 33 small changes were listed, 1 in all, to see whether a test fails.
 
-| Of those 1 of 33 lines | Lines | Changes tried |
-|---|---|---|
-| a test failed for every change | 0 of 1 | 0 of 1 |
-| no test noticed a change | 0 of 1 | 0 of 1 |
-| not determinable | 1 of 1 | 1 of 1 |
+| Of those 1 of 33 lines | Lines |
+|---|---|
+| a test caught every change listed for the line | 0 of 1 |
+| no test noticed some change on the line | 0 of 1 |
+| neither, and some change is not determinable | 1 of 1 |
+
+| Of the changes listed, 1 in all | Changes |
+|---|---|
+| a test caught it | 0 of 1 |
+| no test noticed it | 0 of 1 |
+| not determinable | 1 of 1 |
 
 **Not determinable on 1 of 1 lines:**
 
-- Sources/Lib/Lib.swift:28 `a + b`
-  - `a + b` to `0`: the build with the switches in it failed, and no mutant could be blamed: something no mutant is to blame for
-
+- `Sources/Lib/Lib.swift:28` `a + b`
+  - `a + b` to `0`: not determinable: `the build with the switches in it failed, and no mutant could be blamed: something no mutant is to` `blame for`

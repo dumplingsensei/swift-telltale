@@ -31,6 +31,16 @@
     "notDeterminable" : [
 
     ],
+    "proven" : [
+      {
+        "line" : 19,
+        "path" : "Sources/InternalCollectionsUtilities/Range+Extras.swift"
+      },
+      {
+        "line" : 20,
+        "path" : "Sources/InternalCollectionsUtilities/Range+Extras.swift"
+      }
+    ],
     "unnoticed" : [
       {
         "changes" : [

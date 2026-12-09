@@ -18,13 +18,13 @@
             {
               "id" : "notReached",
               "shortDescription" : {
-                "text" : "No test runs this code."
+                "text" : "A small change to this line made no test fail, and no test is seen to run it."
               }
             },
             {
               "id" : "notDeterminable",
               "shortDescription" : {
-                "text" : "A small change to this line could not be tried."
+                "text" : "A small change to this line gave no answer."
               }
             }
           ]

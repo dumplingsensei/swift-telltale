@@ -13,20 +13,20 @@
  },
  "R4. Every count has its denominator": {
   "result": "pass",
-  "evidence": "every count in the mutation section is given as a part of a whole"
+  "evidence": "every number in the mutation section is a part of a whole that is on its line"
  },
  "R5. One screen": {
   "result": "pass",
   "evidence": [
-   "885: 54 lines, longest 126",
-   "888: 29 lines, longest 149",
-   "fixture: 45 lines, longest 142",
+   "885: 59 lines, longest 149",
+   "888: 37 lines, longest 145",
+   "fixture: 53 lines, longest 142",
    "a list of more than 20 lines is cut: a unit test"
   ]
  },
  "R6. Nothing is called passed": {
   "result": "pass",
-  "evidence": "none of pass, passed, score, safe, verified in the receipts' own words"
+  "evidence": "none of pass, passed, score, safe, verified in the three receipts' own words, summary and SARIF; what they quote is not looked at"
  },
  "R7. Unknown is kept apart": {
   "result": "pass",
@@ -37,15 +37,15 @@
   "evidence": "outputs of two commits: refused with exit status 2, nothing written"
  },
  "R9. SARIF": {
-  "result": "pass",
-  "evidence": "SARIF 2.1.0 with 12 results, each at its mutant's file, line and column"
+  "result": "fail",
+  "evidence": "SARIF 2.1.0 with 12 results, each at its mutant's file and line, and the rule of each declared. No result has a column, which R9 asks for: left out on purpose, see the report"
  },
  "R10. Same input, same output": {
   "result": "pass",
   "evidence": "the same bytes twice; no time, host name or absolute path"
  },
  "made with": {
-  "commit": "e2400de8264e0ef651f4ab97aa8432dd6fb1e876",
+  "commit": "f02738fd6d47187f552628a6a5c9a1a17a343279",
   "code_uncommitted": false
  }
 }

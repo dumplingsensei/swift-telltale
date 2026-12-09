@@ -9,17 +9,17 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Sources/BitCollections/BitSet/BitSet.Counted.swift"
+                  "uri" : "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+                  "uriBaseId" : "%SRCROOT%"
                 },
                 "region" : {
-                  "startColumn" : 33,
                   "startLine" : 925
                 }
               }
             }
           ],
           "message" : {
-            "text" : "Changing `self.count == c` to `true` made no test fail: a test runs code on this line, and none fails."
+            "text" : "Changing 'self.count == c' to 'true': no test fails; with nothing changed, code on this line ran."
           },
           "ruleId" : "survived"
         },
@@ -29,17 +29,17 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Sources/BitCollections/BitSet/BitSet.Counted.swift"
+                  "uri" : "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+                  "uriBaseId" : "%SRCROOT%"
                 },
                 "region" : {
-                  "startColumn" : 13,
                   "startLine" : 1004
                 }
               }
             }
           ],
           "message" : {
-            "text" : "Changing `self.count <= c` to `true` made no test fail: a test runs code on this line, and none fails."
+            "text" : "Changing 'self.count <= c' to 'true': no test fails; with nothing changed, code on this line ran."
           },
           "ruleId" : "survived"
         },
@@ -49,17 +49,17 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Sources/BitCollections/BitSet/BitSet.Counted.swift"
+                  "uri" : "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+                  "uriBaseId" : "%SRCROOT%"
                 },
                 "region" : {
-                  "startColumn" : 24,
                   "startLine" : 1004
                 }
               }
             }
           ],
           "message" : {
-            "text" : "Changing `<=` to `<` made no test fail: a test runs code on this line, and none fails."
+            "text" : "Changing '<=' to '<': no test fails; with nothing changed, code on this line ran."
           },
           "ruleId" : "survived"
         },
@@ -69,17 +69,17 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Sources/BitCollections/BitSet/BitSet.Counted.swift"
+                  "uri" : "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+                  "uriBaseId" : "%SRCROOT%"
                 },
                 "region" : {
-                  "startColumn" : 12,
                   "startLine" : 1006
                 }
               }
             }
           ],
           "message" : {
-            "text" : "Changing `_bits.isSubset(of: other)` to `true` made no test fail: a test runs code on this line, and none fails."
+            "text" : "Changing '_bits.isSubset(of: other)' to 'true': no test fails; with nothing changed, code on this line ran."
           },
           "ruleId" : "survived"
         },
@@ -89,17 +89,17 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Sources/BitCollections/BitSet/BitSet.Counted.swift"
+                  "uri" : "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+                  "uriBaseId" : "%SRCROOT%"
                 },
                 "region" : {
-                  "startColumn" : 33,
                   "startLine" : 1087
                 }
               }
             }
           ],
           "message" : {
-            "text" : "Changing `self.count >= c` to `true` made no test fail: a test runs code on this line, and none fails."
+            "text" : "Changing 'self.count >= c' to 'true': no test fails; with nothing changed, code on this line ran."
           },
           "ruleId" : "survived"
         },
@@ -109,17 +109,17 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Sources/BitCollections/BitSet/BitSet.Counted.swift"
+                  "uri" : "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+                  "uriBaseId" : "%SRCROOT%"
                 },
                 "region" : {
-                  "startColumn" : 44,
                   "startLine" : 1087
                 }
               }
             }
           ],
           "message" : {
-            "text" : "Changing `>=` to `>` made no test fail: a test runs code on this line, and none fails."
+            "text" : "Changing '>=' to '>': no test fails; with nothing changed, code on this line ran."
           },
           "ruleId" : "survived"
         },
@@ -129,17 +129,17 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Sources/BitCollections/BitSet/BitSet.Counted.swift"
+                  "uri" : "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+                  "uriBaseId" : "%SRCROOT%"
                 },
                 "region" : {
-                  "startColumn" : 12,
                   "startLine" : 1088
                 }
               }
             }
           ],
           "message" : {
-            "text" : "Changing `_bits.isSuperset(of: other)` to `true` made no test fail: a test runs code on this line, and none fails."
+            "text" : "Changing '_bits.isSuperset(of: other)' to 'true': no test fails; with nothing changed, code on this line ran."
           },
           "ruleId" : "survived"
         },
@@ -149,17 +149,17 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Sources/BitCollections/BitSet/BitSet.Counted.swift"
+                  "uri" : "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+                  "uriBaseId" : "%SRCROOT%"
                 },
                 "region" : {
-                  "startColumn" : 24,
                   "startLine" : 1179
                 }
               }
             }
           ],
           "message" : {
-            "text" : "Changing `<` to `<=` made no test fail: a test runs code on this line, and none fails."
+            "text" : "Changing '<' to '<=': no test fails; with nothing changed, code on this line ran."
           },
           "ruleId" : "survived"
         },
@@ -169,17 +169,17 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Sources/BitCollections/BitSet/BitSet.Counted.swift"
+                  "uri" : "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+                  "uriBaseId" : "%SRCROOT%"
                 },
                 "region" : {
-                  "startColumn" : 24,
                   "startLine" : 1179
                 }
               }
             }
           ],
           "message" : {
-            "text" : "Changing `<` to `!=` made no test fail: a test runs code on this line, and none fails."
+            "text" : "Changing '<' to '!=': no test fails; with nothing changed, code on this line ran."
           },
           "ruleId" : "survived"
         },
@@ -189,17 +189,17 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Sources/BitCollections/BitSet/BitSet.Counted.swift"
+                  "uri" : "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+                  "uriBaseId" : "%SRCROOT%"
                 },
                 "region" : {
-                  "startColumn" : 44,
                   "startLine" : 1270
                 }
               }
             }
           ],
           "message" : {
-            "text" : "Changing `>` to `>=` made no test fail: a test runs code on this line, and none fails."
+            "text" : "Changing '>' to '>=': no test fails; with nothing changed, code on this line ran."
           },
           "ruleId" : "survived"
         },
@@ -209,17 +209,17 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Sources/BitCollections/BitSet/BitSet.Counted.swift"
+                  "uri" : "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+                  "uriBaseId" : "%SRCROOT%"
                 },
                 "region" : {
-                  "startColumn" : 44,
                   "startLine" : 1270
                 }
               }
             }
           ],
           "message" : {
-            "text" : "Changing `>` to `!=` made no test fail: a test runs code on this line, and none fails."
+            "text" : "Changing '>' to '!=': no test fails; with nothing changed, code on this line ran."
           },
           "ruleId" : "survived"
         },
@@ -229,17 +229,17 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Sources/BitCollections/BitSet/BitSet.Counted.swift"
+                  "uri" : "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+                  "uriBaseId" : "%SRCROOT%"
                 },
                 "region" : {
-                  "startColumn" : 12,
                   "startLine" : 1271
                 }
               }
             }
           ],
           "message" : {
-            "text" : "Changing `_bits.isStrictSuperset(of: other)` to `true` made no test fail: a test runs code on this line, and none fails."
+            "text" : "Changing '_bits.isStrictSuperset(of: other)' to 'true': no test fails; with nothing changed, code on this line ran."
           },
           "ruleId" : "survived"
         }
@@ -257,13 +257,13 @@
             {
               "id" : "notReached",
               "shortDescription" : {
-                "text" : "No test runs this code."
+                "text" : "A small change to this line made no test fail, and no test is seen to run it."
               }
             },
             {
               "id" : "notDeterminable",
               "shortDescription" : {
-                "text" : "A small change to this line could not be tried."
+                "text" : "A small change to this line gave no answer."
               }
             }
           ]

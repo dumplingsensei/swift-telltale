@@ -87,6 +87,16 @@
         "text" : "i = i + 1"
       }
     ],
+    "proven" : [
+      {
+        "line" : 19,
+        "path" : "Sources/Lib/Lib.swift"
+      },
+      {
+        "line" : 28,
+        "path" : "Sources/Lib/Lib.swift"
+      }
+    ],
     "unnoticed" : [
       {
         "changes" : [

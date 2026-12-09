@@ -9,17 +9,17 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Sources/Lib/Lib.swift"
+                  "uri" : "Sources/Lib/Lib.swift",
+                  "uriBaseId" : "%SRCROOT%"
                 },
                 "region" : {
-                  "startColumn" : 13,
                   "startLine" : 5
                 }
               }
             }
           ],
           "message" : {
-            "text" : "Changing `<` to `<=` made no test fail: a test runs code on this line, and none fails."
+            "text" : "Changing '<' to '<=': no test fails; with nothing changed, code on this line ran."
           },
           "ruleId" : "survived"
         },
@@ -29,17 +29,17 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Sources/Lib/Lib.swift"
+                  "uri" : "Sources/Lib/Lib.swift",
+                  "uriBaseId" : "%SRCROOT%"
                 },
                 "region" : {
-                  "startColumn" : 11,
                   "startLine" : 16
                 }
               }
             }
           ],
           "message" : {
-            "text" : "Changing `<` to `!=` made no test fail: a test runs code on this line, and none fails."
+            "text" : "Changing '<' to '!=': no test fails; with nothing changed, code on this line ran."
           },
           "ruleId" : "survived"
         },
@@ -49,17 +49,17 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Sources/Lib/Lib.swift"
+                  "uri" : "Sources/Lib/Lib.swift",
+                  "uriBaseId" : "%SRCROOT%"
                 },
                 "region" : {
-                  "startColumn" : 3,
                   "startLine" : 23
                 }
               }
             }
           ],
           "message" : {
-            "text" : "Changing `x + 1` to `0` made no test fail: no test runs the block this is in."
+            "text" : "Changing 'x + 1' to '0': no test enters the block this is in."
           },
           "ruleId" : "notReached"
         },
@@ -69,17 +69,17 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Sources/Lib/Lib.swift"
+                  "uri" : "Sources/Lib/Lib.swift",
+                  "uriBaseId" : "%SRCROOT%"
                 },
                 "region" : {
-                  "startColumn" : 5,
                   "startLine" : 23
                 }
               }
             }
           ],
           "message" : {
-            "text" : "Changing `+` to `-` made no test fail: no test runs the block this is in."
+            "text" : "Changing '+' to '-': no test enters the block this is in."
           },
           "ruleId" : "notReached"
         },
@@ -89,17 +89,17 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Sources/Lib/Lib.swift"
+                  "uri" : "Sources/Lib/Lib.swift",
+                  "uriBaseId" : "%SRCROOT%"
                 },
                 "region" : {
-                  "startColumn" : 3,
                   "startLine" : 32
                 }
               }
             }
           ],
           "message" : {
-            "text" : "Changing `n - 1` to `0` made no test fail: a test runs code on this line, and none fails."
+            "text" : "Changing 'n - 1' to '0': no test fails; with nothing changed, code on this line ran."
           },
           "ruleId" : "survived"
         },
@@ -109,17 +109,17 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Sources/Lib/Lib.swift"
+                  "uri" : "Sources/Lib/Lib.swift",
+                  "uriBaseId" : "%SRCROOT%"
                 },
                 "region" : {
-                  "startColumn" : 5,
                   "startLine" : 11
                 }
               }
             }
           ],
           "message" : {
-            "text" : "Changing `<` to `<=` could not be tried: the build failed at its code: referencing operator function '<=' on 'Comparable' requires that 'Rank' conform to 'Comparable'."
+            "text" : "Changing '<' to '<=' gave no answer: the build failed at its code: referencing operator function '<=' on 'Comparable' requires that 'Rank' conform to 'Comparable'."
           },
           "ruleId" : "notDeterminable"
         },
@@ -129,17 +129,17 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Sources/Lib/Lib.swift"
+                  "uri" : "Sources/Lib/Lib.swift",
+                  "uriBaseId" : "%SRCROOT%"
                 },
                 "region" : {
-                  "startColumn" : 5,
                   "startLine" : 11
                 }
               }
             }
           ],
           "message" : {
-            "text" : "Changing `<` to `!=` could not be tried: left out with its line: the build failed at another mutant there, or on a line that reads the same."
+            "text" : "Changing '<' to '!=' gave no answer: left out with its line: the build failed at another mutant there, or on a line that reads the same."
           },
           "ruleId" : "notDeterminable"
         },
@@ -149,17 +149,17 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Sources/Lib/Lib.swift"
+                  "uri" : "Sources/Lib/Lib.swift",
+                  "uriBaseId" : "%SRCROOT%"
                 },
                 "region" : {
-                  "startColumn" : 8,
                   "startLine" : 11
                 }
               }
             }
           ],
           "message" : {
-            "text" : "Changing `a < b` to `false` could not be tried: left out with its line: the build failed at another mutant there, or on a line that reads the same."
+            "text" : "Changing 'a < b' to 'false' gave no answer: left out with its line: the build failed at another mutant there, or on a line that reads the same."
           },
           "ruleId" : "notDeterminable"
         },
@@ -169,17 +169,17 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Sources/Lib/Lib.swift"
+                  "uri" : "Sources/Lib/Lib.swift",
+                  "uriBaseId" : "%SRCROOT%"
                 },
                 "region" : {
-                  "startColumn" : 16,
                   "startLine" : 11
                 }
               }
             }
           ],
           "message" : {
-            "text" : "Changing `a < b ? a : b` to `a < b ? b :  a` could not be tried: left out with its line: the build failed at another mutant there, or on a line that reads the same."
+            "text" : "Changing 'a < b ? a : b' to 'a < b ? b :  a' gave no answer: left out with its line: the build failed at another mutant there, or on a line that reads the same."
           },
           "ruleId" : "notDeterminable"
         },
@@ -189,17 +189,17 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Sources/Lib/Lib.swift"
+                  "uri" : "Sources/Lib/Lib.swift",
+                  "uriBaseId" : "%SRCROOT%"
                 },
                 "region" : {
-                  "startColumn" : 11,
                   "startLine" : 17
                 }
               }
             }
           ],
           "message" : {
-            "text" : "Changing `+` to `-` could not be tried: its test run was stopped at the time limit of 20 s."
+            "text" : "Changing '+' to '-' gave no answer: its test run was stopped at the time limit of 20 s."
           },
           "ruleId" : "notDeterminable"
         }
@@ -217,13 +217,13 @@
             {
               "id" : "notReached",
               "shortDescription" : {
-                "text" : "No test runs this code."
+                "text" : "A small change to this line made no test fail, and no test is seen to run it."
               }
             },
             {
               "id" : "notDeterminable",
               "shortDescription" : {
-                "text" : "A small change to this line could not be tried."
+                "text" : "A small change to this line gave no answer."
               }
             }
           ]

@@ -12,7 +12,9 @@ test ran from one no test got to (see "Step 4"). `telltale fail-before` is
 the plan's second check, and gives Phase 0's answer for one pull request of
 each kind (see "Step 5"). Both checks are in the tool. Phase 2 has begun:
 `telltale receipt` puts the two checks' outputs together (see "Phase 2").
-Its wording is for the owner to settle. Open beside it: the upstream report
+It was reviewed and reworked; nine of its ten expectations pass, and the
+tenth, a column in SARIF, was left unmet on purpose. Its wording is for the
+owner to settle. Open beside it: the upstream report
 of the stale build, whose draft waits for the owner to read, and reading
 fail-before's tests from the test runner's own report.
 Update this line whenever the state changes, so the file stays the place to start from.
@@ -541,8 +543,15 @@ there and three receipts in `outputs/`.
   nothing and gives no verdict.
 - A changed line is as its worst change: unnoticed, else not determinable,
   else proven. A line on which nothing was tried is none of the three.
-- For swift-collections #885: 34 changed lines, 10 with a change tried, 2
-  proven and 8 unnoticed; and the tests notice the change as a whole.
+- For swift-collections #885: 34 changed lines, 10 with changes listed, 2
+  proven and 8 unnoticed; and tests fail without the change.
+- Text that is not the receipt's own, such as a file's name or a line of
+  the project, is always a code span in the summary, so it cannot make a
+  link or a heading there.
+- Nine of ten expectations pass. R9 asked for each mutant's column in
+  SARIF. The mutation tool's column counts bytes and SARIF's does not, so a
+  result is placed on its line only. To give the column, `telltale mutants`
+  would have to record it in SARIF's unit.
 - Not done: the in-toto statement, whose predicate has to say passed,
   warned or failed and has no place for "not determinable"; and one command
   that runs both checks and writes the receipt.
