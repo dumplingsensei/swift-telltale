@@ -69,10 +69,10 @@ step6.CHANGES.update({
 })
 # Added after the review of this step. A Swift Testing test declared in the code under test. The change
 # rewrites it with the code, so without the change it is another test, and that one fails.
-IN_LIBRARY = "import Testing\n" + step6.LIB + "@Test func inLibrary() {{ #expect(twice(2) == {}) }}\n"
-step6.CHANGES["tests-in-library"] = {"Sources/Lib/Lib.swift": IN_LIBRARY.format(4)}
+IN_LIBRARY = "import Testing\n" + step6.LIB + "@Test func inLibrary() { #expect(twice(2) == EXPECTED) }\n"
+step6.CHANGES["tests-in-library"] = {"Sources/Lib/Lib.swift": IN_LIBRARY.replace("EXPECTED", "4")}
 BASES = {"exits-early": {**step6.BASE, "Sources/Lib/Lib.swift": LEAVES},
-         "tests-in-library": {**step6.BASE, "Sources/Lib/Lib.swift": IN_LIBRARY.format(5)}}
+         "tests-in-library": {**step6.BASE, "Sources/Lib/Lib.swift": IN_LIBRARY.replace("EXPECTED", "5")}}
 ARGUMENTS = {"split-declaration": ["--filter", r"LibTests\.LibTests/test(Twice|Other)$"]}
 
 
