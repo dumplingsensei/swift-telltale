@@ -7,13 +7,13 @@
 
   ],
   "filesPutBack" : [
-    "Sources/Lib/Lib.swift"
+
   ],
   "filesRemoved" : [
 
   ],
   "mergeBase" : "10a468b714bd85a6f27378df82541e4f33c9323f",
-  "reason" : "1 test(s) are declared outside the test targets (the first is Lib/inLibrary()), in code this check undoes, so they are not known to be the same tests in both runs",
+  "reason" : "the change touches Sources/Lib/Lib.swift, which is no test target's and holds test code (it names XCTest or Testing; 1 such file(s)). Undone, it would make other tests of those that are kept, so the two runs would not be of the same tests",
   "result" : "notDeterminable",
   "schema" : "telltale.failBefore/1",
   "testArguments" : [
