@@ -113,8 +113,8 @@ What Phase 0's harness did and this does not:
   by chance is a witness here.
 - **It tries one revert.** When the whole change does not build without
   itself, as for a new feature with tests, the answer is
-  `doesNotBuildWithoutIt`. Phase 0 found a narrower revert that built for 3
-  of 16 such pull requests.
+  `doesNotBuildWithoutIt`. Phase 0 tried narrower reverts, one file at a
+  time, and found a failing test that way for 3 of 16 such pull requests.
 - **It does not build the base.** Phase 0 ran the merge base as a third
   control. Which tests the change added is therefore not known here.
 
