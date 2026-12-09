@@ -120,9 +120,11 @@ public struct MutantsRun {
     // If the user's arguments say either way, they stand.
     let saysEitherWay = options.testArguments.contains { $0 == "--enable-code-coverage" || $0 == "--disable-code-coverage" }
     let withCoverage = saysEitherWay ? [] : ["--enable-code-coverage"]
+    // The tests' lines go to standard output. The build's and SwiftPM's own messages go to standard error,
+    // and are kept in a file of their own, so that none can land in the middle of a test's line.
     let baselineRun = try Shell.run(
       options.swift, ["test"] + testArguments + withCoverage, in: baselineClone, output: baselineLog,
-      timeout: options.baselineTimeout)
+      errors: work.appendingPathComponent("baseline.err"), timeout: options.baselineTimeout)
     let ownBaseline = TestLog.parse((try? String(contentsOf: baselineLog, encoding: .utf8)) ?? "")
     let layout = try PackageLayout(
       describeJSON: Data(

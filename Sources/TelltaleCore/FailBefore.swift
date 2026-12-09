@@ -150,9 +150,12 @@ public struct FailBeforeRun {
     let withClone = work.appendingPathComponent("with").appendingPathComponent(name)
     _ = try git.clone(to: withClone, at: head)
     progress("Building and testing with the change")
+    // The tests' lines go to standard output, and the build's and SwiftPM's own messages to standard error.
+    // They are kept apart: in one file, a message can land in the middle of a test's line and hide its outcome.
     let withLog = work.appendingPathComponent("with.log")
     let withRun = try Shell.run(
-      options.swift, ["test"] + setup.testArguments, in: withClone, output: withLog, timeout: options.timeout)
+      options.swift, ["test"] + setup.testArguments, in: withClone, output: withLog,
+      errors: work.appendingPathComponent("with.err"), timeout: options.timeout)
     let with = TestLog.parse((try? String(contentsOf: withLog, encoding: .utf8)) ?? "")
     report.tests.withTheChange = with.cases.count
     report.tests.passedWithTheChange = with.cases.filter { $0.outcome == .passed }.count
@@ -198,8 +201,10 @@ public struct FailBeforeRun {
 
     progress("Building and testing without the change")
     let withoutLog = work.appendingPathComponent("without.log")
+    let withoutErrors = work.appendingPathComponent("without.err")
     let withoutRun = try Shell.run(
-      options.swift, ["test"] + setup.testArguments, in: withoutClone, output: withoutLog, timeout: options.timeout)
+      options.swift, ["test"] + setup.testArguments, in: withoutClone, output: withoutLog, errors: withoutErrors,
+      timeout: options.timeout)
     let withoutText = (try? String(contentsOf: withoutLog, encoding: .utf8)) ?? ""
     let log = TestLog.parse(withoutText)
     if withoutRun.timedOut {
@@ -209,7 +214,8 @@ public struct FailBeforeRun {
     // No test started: the build failed, or something else did before the tests.
     if log.cases.isEmpty && log.started.isEmpty && withoutRun.status != 0 {
       let prefix = withoutClone.path + "/"
-      let errors = Blame.errors(inBuildLog: withoutText)
+      let errors = Blame.errors(
+        inBuildLog: ((try? String(contentsOf: withoutErrors, encoding: .utf8)) ?? "") + "\n" + withoutText)
       guard !errors.isEmpty else {
         return finish(.notDeterminable, "without the change, the run failed before any test and the log holds no compiler error")
       }

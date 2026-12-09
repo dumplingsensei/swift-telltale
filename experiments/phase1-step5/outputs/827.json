@@ -1,0 +1,48 @@
+{
+  "buildErrors" : [
+    "Tests/BasicContainersTests/RigidDictionaryTests.swift:562: referencing instance method 'hash(into:)' on 'RigidDictionary' requires that 'Key' (aka 'LifetimeTrackedStruct<Int>') conform to 'Copyable'",
+    "Tests/BasicContainersTests/UniqueDictionaryTests.swift:429: referencing instance method 'isTriviallyIdentical(to:)' on 'UniqueDictionary' requires that 'Key' (aka 'LifetimeTrackedStruct<Int>') conform to 'Copyable'",
+    "Tests/BasicContainersTests/UniqueDictionaryTests.swift:429: referencing instance method 'isTriviallyIdentical(to:)' on 'UniqueDictionary' requires that 'Value' (aka 'LifetimeTrackedStruct<Int>') conform to 'Copyable'",
+    "Tests/BasicContainersTests/UniqueDictionaryTests.swift:467: referencing instance method 'hash(into:)' on 'UniqueDictionary' requires that 'Key' (aka 'LifetimeTrackedStruct<Int>') conform to 'Copyable'",
+    "Tests/BasicContainersTests/UniqueDictionaryTests.swift:467: referencing instance method 'hash(into:)' on 'UniqueDictionary' requires that 'Value' (aka 'LifetimeTrackedStruct<Int>') conform to 'Copyable'"
+  ],
+  "commit" : "5bfbff491382944fa96ddfcb7c23cecd623c5ec8",
+  "filesKept" : [
+    {
+      "path" : "Tests/BasicContainersTests/RigidDictionaryTests.swift",
+      "why" : "test"
+    },
+    {
+      "path" : "Tests/BasicContainersTests/UniqueDictionaryTests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/BasicContainers/RigidDictionary/RigidDictionary+Hashable.swift",
+    "Sources/BasicContainers/UniqueDictionary/UniqueDictionary+Equatable.swift",
+    "Sources/BasicContainers/UniqueDictionary/UniqueDictionary+Hashable.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "ed857ee877f34e4a6ae72be05f8387beda908b01",
+  "result" : "doesNotBuildWithoutIt",
+  "schema" : "telltale.failBefore/0",
+  "testArguments" : [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections",
+    "--filter",
+    "^(BasicContainersTests)\\."
+  ],
+  "tests" : {
+    "cutShortWithoutIt" : [
+
+    ],
+    "failWithoutIt" : [
+
+    ],
+    "notRunWithoutIt" : 0,
+    "passedWithTheChange" : 180,
+    "withTheChange" : 180
+  }
+}

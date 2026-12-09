@@ -65,13 +65,13 @@ public struct Git {
   /// A file as a commit holds it: its mode, and its bytes with no filter
   /// applied. Nil if the path is not an ordinary file there: a symbolic
   /// link, a submodule, a folder, or nothing.
-  public func file(_ path: String, at commit: String) throws -> (mode: String, bytes: Data)? {
+  public func file(_ path: String, at commit: String) throws -> (mode: String, object: String, bytes: Data)? {
     // "<mode> <type> <object>\t<path>"
     let entry = try text("ls-tree", commit, "--", path)
     let fields = entry.prefix { $0 != "\t" }.split(separator: " ")
     guard fields.count == 3, fields[1] == "blob", fields[0] == "100644" || fields[0] == "100755" else { return nil }
     return (
-      String(fields[0]),
+      String(fields[0]), String(fields[2]),
       try Shell.captureData(executable, Self.fixed + ["cat-file", "blob", String(fields[2])], in: directory)
     )
   }
@@ -166,6 +166,14 @@ public struct Git {
     for (path, numbers) in offered where !numbers.isEmpty {
       guard let file = try file(path, at: head) else {
         throw CommandFailure(description: "\(path) is not an ordinary file in the commit, so its lines cannot be offered")
+      }
+      // Git has to store the file in the folder as the commit stores it. Where it would not, as for a file
+      // kept with CRLF that an attribute says to convert, git compares another text than the commit's, and
+      // which one it compares depends on whether it reads the file again. So that is settled here.
+      guard try text("hash-object", "--", path) == file.object else {
+        throw CommandFailure(
+          description: "git would store \(path) otherwise than the commit does (a line-ending or filter setting), "
+            + "so its lines cannot be offered")
       }
       try Offer.without(numbers, in: file.bytes).write(to: scratch)
       let blob = try text("hash-object", "-w", "--no-filters", scratch.path)
