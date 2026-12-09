@@ -1,0 +1,9 @@
+[
+ {
+  "id": 7562269382,
+  "by": "github-actions[bot]",
+  "created": "2026-12-09T18:54:13Z",
+  "updated": "2026-12-09T19:18:37Z",
+  "body": "<!-- telltale-receipt -->\n# Receipt for `9bd977db5`, against `f3b2cd27f`\n\nNo test arguments were given.\n\n## Without the change\n\n**Not determinable.** `the change touches no file but tests, manifests and files that are no target's, so there is nothing` `to undo`\n\n1 of the files of the change is no target's: `.github/workflows/telltale.yml`. A file that is no target's is not undone, since what it is for is not\nknown. If the code reads it, that part of the change was not tried.\n\n## With a small change on each changed line\n\n0 lines were added or changed in source files:\n\n- 0 of 0 are blank or a comment;\n- for 0 of 0 no small change was listed, which says nothing about their tests;\n- for 0 of 0 small changes were listed, 0 in all, to see whether a test fails.\n\n| Of those 0 of 0 lines | Lines |\n|---|---|\n| a test caught every change listed for the line | 0 of 0 |\n| no test noticed some change on the line | 0 of 0 |\n| neither, and some change is not determinable | 0 of 0 |\n\n| Of the changes listed, 0 in all | Changes |\n|---|---|\n| a test caught it | 0 of 0 |\n| no test noticed it | 0 of 0 |\n| not determinable | 0 of 0 |\n\n<sub>Made by telltale for commit 9bd977db5, with the tool as it is at f3b2cd27f of the base branch. Each run changes this comment.</sub>\n"
+ }
+]

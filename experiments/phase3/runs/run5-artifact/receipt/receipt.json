@@ -1,0 +1,84 @@
+{
+  "commit" : "dc27a2e8a18315fda8d69c8f74572ac262778f04",
+  "mergeBase" : "f2f7907616bd505a790ae590403fdeaf780db31e",
+  "schema" : "telltale.receipt/2",
+  "testArguments" : [
+
+  ],
+  "withEachLineChanged" : {
+    "coverageRead" : true,
+    "judged" : true,
+    "lines" : {
+      "blankOrComment" : 5,
+      "changed" : 13,
+      "notDeterminable" : 0,
+      "proven" : 1,
+      "unnoticed" : 1,
+      "withMutants" : 2,
+      "withoutMutants" : 6
+    },
+    "mutants" : {
+      "killed" : 3,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 2,
+      "testedButNotReported" : 0,
+      "total" : 5
+    },
+    "notDeterminable" : [
+
+    ],
+    "proven" : [
+      {
+        "line" : 6,
+        "path" : "Sources/TelltaleCore/Trial.swift"
+      }
+    ],
+    "unnoticed" : [
+      {
+        "changes" : [
+          {
+            "after" : ">=",
+            "before" : ">",
+            "blockEntered" : true,
+            "column" : 11,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          },
+          {
+            "after" : "!=",
+            "before" : ">",
+            "blockEntered" : true,
+            "column" : 11,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 11,
+        "path" : "Sources/TelltaleCore/Trial.swift",
+        "text" : "lines > 60"
+      }
+    ]
+  },
+  "withoutTheChange" : {
+    "buildErrors" : [
+      "Tests/TelltaleCoreTests/TrialTests.swift:7: cannot find 'Trial' in scope",
+      "Tests/TelltaleCoreTests/TrialTests.swift:8: cannot find 'Trial' in scope",
+      "Tests/TelltaleCoreTests/TrialTests.swift:13: cannot find 'Trial' in scope"
+    ],
+    "filesKept" : 1,
+    "filesKeptOfNoTarget" : [
+
+    ],
+    "filesUndone" : 1,
+    "result" : "doesNotBuildWithoutIt",
+    "tests" : {
+      "failWithoutIt" : [
+
+      ],
+      "notReportedWithoutIt" : 141,
+      "passedWithTheChange" : 141,
+      "withTheChange" : 141
+    }
+  }
+}

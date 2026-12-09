@@ -1,0 +1,34 @@
+{
+  "buildErrors" : [
+    "Tests/TelltaleCoreTests/TrialTests.swift:7: cannot find 'Trial' in scope",
+    "Tests/TelltaleCoreTests/TrialTests.swift:8: cannot find 'Trial' in scope",
+    "Tests/TelltaleCoreTests/TrialTests.swift:13: cannot find 'Trial' in scope"
+  ],
+  "commit" : "dc27a2e8a18315fda8d69c8f74572ac262778f04",
+  "filesKept" : [
+    {
+      "path" : "Tests/TelltaleCoreTests/TrialTests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+
+  ],
+  "filesRemoved" : [
+    "Sources/TelltaleCore/Trial.swift"
+  ],
+  "mergeBase" : "f2f7907616bd505a790ae590403fdeaf780db31e",
+  "result" : "doesNotBuildWithoutIt",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 141,
+    "passedWithTheChange" : 141,
+    "withTheChange" : 141
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "attempts" : [
+    {
+      "ended" : "ran",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "sameInInstrumentedBuild" : true,
+    "skipped" : 0,
+    "tests" : 141
+  },
+  "commit" : "dc27a2e8a18315fda8d69c8f74572ac262778f04",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 5,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 13,
+      "changedInTestFiles" : 15,
+      "withMutants" : 2,
+      "withoutMutants" : 6
+    },
+    "mutants" : {
+      "killed" : 3,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 2,
+      "testedButNotReported" : 0,
+      "total" : 5
+    }
+  },
+  "coverage" : {
+    "filesNotUsed" : [
+
+    ],
+    "read" : true
+  },
+  "files" : [
+    {
+      "changedLines" : 13,
+      "lines" : [
+        {
+          "line" : 6,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "!name.isEmpty",
+              "blockEntered" : true,
+              "column" : 5,
+              "mutationOperator" : "ReplaceBooleanValue",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "false",
+              "before" : "!name.isEmpty",
+              "blockEntered" : true,
+              "column" : 18,
+              "mutationOperator" : "ReplaceBooleanValue",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "!name.isEmpty"
+        },
+        {
+          "line" : 11,
+          "mutants" : [
+            {
+              "after" : ">=",
+              "before" : ">",
+              "blockEntered" : true,
+              "column" : 11,
+              "mutationOperator" : "RelationalBoundary",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "!=",
+              "before" : ">",
+              "blockEntered" : true,
+              "column" : 11,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "false",
+              "before" : "lines > 60",
+              "blockEntered" : true,
+              "column" : 15,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "lines > 60"
+        }
+      ],
+      "linesWithoutMutants" : [
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "path" : "Sources/TelltaleCore/Trial.swift"
+    }
+  ],
+  "mergeBase" : "f2f7907616bd505a790ae590403fdeaf780db31e",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+
+  ],
+  "tool" : {
+    "executableSHA256" : "8b228f47042e7e4db923180f4d9457854664d92dd9198d18ecddb02555ad611b",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407",
+    "version" : "0.1.0"
+  }
+}

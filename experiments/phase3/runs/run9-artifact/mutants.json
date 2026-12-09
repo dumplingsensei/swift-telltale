@@ -1,0 +1,135 @@
+{
+  "attempts" : [
+    {
+      "ended" : "ran",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "sameInInstrumentedBuild" : true,
+    "skipped" : 0,
+    "tests" : 141
+  },
+  "commit" : "30503ae8aa375d84f5c2688f6fcbe79c28a35943",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 5,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 13,
+      "changedInTestFiles" : 18,
+      "withMutants" : 2,
+      "withoutMutants" : 6
+    },
+    "mutants" : {
+      "killed" : 5,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 5
+    }
+  },
+  "coverage" : {
+    "filesNotUsed" : [
+
+    ],
+    "read" : false,
+    "whyNot" : "a segment of <work>/baseline/project/Sources/TelltaleCore/Shell.swift is not five or six values of the kinds expected"
+  },
+  "files" : [
+    {
+      "changedLines" : 13,
+      "lines" : [
+        {
+          "line" : 6,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "!name.isEmpty",
+              "blockEntered" : true,
+              "column" : 5,
+              "mutationOperator" : "ReplaceBooleanValue",
+              "verdict" : "killed"
+            },
+            {
+              "after" : "false",
+              "before" : "!name.isEmpty",
+              "blockEntered" : true,
+              "column" : 18,
+              "mutationOperator" : "ReplaceBooleanValue",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "!name.isEmpty"
+        },
+        {
+          "line" : 11,
+          "mutants" : [
+            {
+              "after" : ">=",
+              "before" : ">",
+              "blockEntered" : true,
+              "column" : 11,
+              "mutationOperator" : "RelationalBoundary",
+              "verdict" : "killed"
+            },
+            {
+              "after" : "!=",
+              "before" : ">",
+              "blockEntered" : true,
+              "column" : 11,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "verdict" : "killed"
+            },
+            {
+              "after" : "false",
+              "before" : "lines > 60",
+              "blockEntered" : true,
+              "column" : 15,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "lines > 60"
+        }
+      ],
+      "linesWithoutMutants" : [
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "path" : "Sources/TelltaleCore/Trial.swift"
+    }
+  ],
+  "mergeBase" : "f2f7907616bd505a790ae590403fdeaf780db31e",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+
+  ],
+  "tool" : {
+    "executableSHA256" : "8b228f47042e7e4db923180f4d9457854664d92dd9198d18ecddb02555ad611b",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407",
+    "version" : "0.1.0"
+  }
+}
