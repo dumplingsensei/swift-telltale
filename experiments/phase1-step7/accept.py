@@ -4,7 +4,7 @@
     swift build -j 4
     python3 experiments/phase1-step7/accept.py run unit printed-quiet printed-noticed printed-skip crash-xctest \\
         crash-swift-testing same-name skips-itself skips-without skips-without-printed exits-early \\
-        split-declaration escape-in-message failing-with tests-not-run added-file tests-only one-left-out
+        split-declaration escape-in-message tests-in-library failing-with tests-not-run added-file tests-only one-left-out
     python3 experiments/phase1-step7/accept.py run 888 885 825 827          # about 1 to 2 min each
     python3 experiments/phase1-step7/accept.py run mutants-fixture mutants-early
     python3 experiments/phase1-step7/accept.py check                        # writes acceptance.json and outputs/
@@ -37,7 +37,7 @@ step3, step5 = step6.step3, step6.step5
 words = module("words", HERE.parent / "phase2-step2" / "accept.py")
 
 WORK = ROOT / ".work" / "step7" / "accept"
-NEW = ["skips-without-printed", "exits-early", "split-declaration", "escape-in-message"]
+NEW = ["skips-without-printed", "exits-early", "split-declaration", "escape-in-message", "tests-in-library"]
 PRINTED = [*step6.PRINTED, *NEW]
 REPORTS = [*step6.PRS, *PRINTED, *step6.MADE]
 CASES = ["unit", *REPORTS, *step6.MUTANTS]
@@ -67,7 +67,12 @@ step6.CHANGES.update({
                               "@Suite struct First {",
                               "@Suite struct First {\n  @Test func coloured() { if half(3) != 2 { Issue.record(\"\\u{1B}[31mnot rounded up\\u{1B}[0m\") } }")},
 })
-BASES = {"exits-early": {**step6.BASE, "Sources/Lib/Lib.swift": LEAVES}}
+# Added after the review of this step. A Swift Testing test declared in the code under test. The change
+# rewrites it with the code, so without the change it is another test, and that one fails.
+IN_LIBRARY = "import Testing\n" + step6.LIB + "@Test func inLibrary() {{ #expect(twice(2) == {}) }}\n"
+step6.CHANGES["tests-in-library"] = {"Sources/Lib/Lib.swift": IN_LIBRARY.format(4)}
+BASES = {"exits-early": {**step6.BASE, "Sources/Lib/Lib.swift": LEAVES},
+         "tests-in-library": {**step6.BASE, "Sources/Lib/Lib.swift": IN_LIBRARY.format(5)}}
 ARGUMENTS = {"split-declaration": ["--filter", r"LibTests\.LibTests/test(Twice|Other)$"]}
 
 
@@ -133,6 +138,21 @@ def check_ends_differently():
     if said("exits-early", "without", "testLeaves", "skipped") or "testLeaves]' started" not in (WORK / "exits-early-work" / "without.log").read_text():
         wrong.append("exits-early: without the change the test did not start, or was skipped")
     return ("pass" if not wrong else "fail"), (evidence + ["in the three, both report files have the test as passed, and XCTest says that it passed with the change only"] if not wrong else wrong)
+
+
+def check_in_library():
+    """Not in ACCEPTANCE.md: a case of the review of this step."""
+    result, evidence = summed([("tests-in-library", dict(result="notDeterminable", exit_status=1, passed=(7, 7),
+                                                         phrases=["declared outside the test targets", "Lib/inLibrary()"]))])
+    if result != "pass":
+        return result, evidence
+    # The case shows something only if the test is reported as passed with the change and as failed without it.
+    entry = r'<testcase classname="Lib" name="inLibrary\(\)"[^>]*{}'
+    work = WORK / "tests-in-library-work"
+    if not re.search(entry.format("/>"), (work / "with-swift-testing.xml").read_text()) \
+            or not re.search(entry.format(r">\s*<failure"), (work / "without-swift-testing.xml").read_text()):
+        return "fail", ["the reports do not have Lib/inLibrary() as passed with the change and failed without it"]
+    return "pass", evidence + ["the report files have the test as passed with the change and as failed without it"]
 
 
 def check_split():
@@ -312,6 +332,7 @@ def check():
         "Y5. Arguments refused": check_refused(),
         "Y6. The receipt and counts that do not fit": check_receipt_refuses(),
         "Y7. Step 6's other made cases give what they gave": check_step6_made(),
+        "Added after the review of this step: a test declared in the code under test": check_in_library(),
         "Y8. What is undone is what is said": step6.check_undone(),
         "Y8. Nothing private in the outputs": step3.check_private(),
         "Y9. The other check still holds": step5.check_mutants(),

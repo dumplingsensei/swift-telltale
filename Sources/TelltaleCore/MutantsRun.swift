@@ -43,17 +43,28 @@ public struct MutantsOptions: Sendable {
     "--show-coverage-path",
   ]
   static let verbosity = ["-v", "--verbose", "--very-verbose", "--vv"]
+  /// The options of `swift test` whose value is a flag for another tool.
+  static let passedOn = ["-Xcc", "-Xswiftc", "-Xlinker", "-Xcxx", "-Xbuild-tools-swiftc", "-Xmanifest", "-Xxcbuild"]
 
   /// The first argument that is refused, if any. `--name=value` is read as `--name`.
   ///
   /// `@file` is refused too: `swift test` reads more arguments from that file, after this has looked,
   /// and the file can be one the change touched. So is a run of the short flags `q`, `v`, `l` and `s`
   /// with `q` or `l` in it. What follows `-Xswiftc`, `-Xlinker` and their like is a flag for another
-  /// tool, and only the first of these is asked of it.
+  /// tool, and only the first of these is asked of it. What follows that is `swift test`'s again,
+  /// whatever the flag for the other tool reads like.
   public static func refusedArgument(in arguments: [String]) -> String? {
-    for (index, argument) in arguments.enumerated() {
+    var isForAnotherTool = false
+    for argument in arguments {
       if argument.hasPrefix("@") { return argument }
-      if index > 0, arguments[index - 1].wholeMatch(of: #/-X[\w-]+/#) != nil { continue }
+      if isForAnotherTool {
+        isForAnotherTool = false
+        continue
+      }
+      if passedOn.contains(argument) {
+        isForAnotherTool = true
+        continue
+      }
       if argument.wholeMatch(of: #/-[qvls]*[ql][qvls]*/#) != nil { return argument }
       if refused.contains(where: { argument == $0 || ($0.hasPrefix("--") && argument.hasPrefix($0 + "=")) }) { return argument }
     }

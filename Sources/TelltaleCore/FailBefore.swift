@@ -156,9 +156,9 @@ public struct FailBeforeRun {
 
   public func run() throws -> FailBeforeReport {
     // The tests are run in a way `swift test` has for XCTest only.
-    if options.testArguments.contains("--disable-xctest") {
+    if let off = options.testArguments.first(where: { $0.wholeMatch(of: #/--(disable-xctest|no-enable-xctest|enable-xctest=.*)(=.*)?/#) != nil }) {
       throw UsageError(
-        "--disable-xctest is not supported as a test argument: fail-before runs the tests with --parallel, which swift test "
+        "\(off) is not supported as a test argument: fail-before runs the tests with --parallel, which swift test "
           + "does not take without XCTest.")
     }
     let setup = try RunSetup(
@@ -317,7 +317,9 @@ public struct FailBeforeRun {
       return finish(.doesNotBuildWithoutIt)
     }
 
-    let compared = Self.compare(with: with, without: withoutReport, withoutStatus: withoutRun.status, touched: touched)
+    let compared = Self.compare(
+      with: with, without: withoutReport, withoutStatus: withoutRun.status, touched: touched,
+      testModules: Set(layout.targets.filter(\.isTest).map(\.module)))
     report.tests.failWithoutIt = compared.failed
     report.tests.notReportedWithoutIt = compared.notReported
     return finish(compared.result, compared.reason)
@@ -384,13 +386,27 @@ public struct FailBeforeRun {
   /// neither. A test that skips itself, or whose process ends with status 0
   /// before the test does, is in SwiftPM's file as one that passed.
   ///
+  /// All of this takes the tests to be the same in both runs. That holds
+  /// for the tests of test targets, whose files are kept. A test declared
+  /// in another target is in code this check undoes: it can be another test
+  /// without the change, by the same name. So a test whose module is not a
+  /// test target's is no witness, and with one in either run "no test
+  /// notices" is not given.
+  ///
   /// - Parameters:
   ///   - with: the reports of the run with the change, which passed.
   ///   - without: the reports of the run without it, of which at least one file was there.
   ///   - touched: the test files the change touched.
+  ///   - testModules: the modules of the package's test targets, or nil if they are not asked about.
   static func compare(
-    with: TestReport, without: TestReport, withoutStatus: Int32, touched: [TouchedTests]
+    with: TestReport, without: TestReport, withoutStatus: Int32, touched: [TouchedTests], testModules: Set<String>? = nil
   ) -> (result: FailBeforeReport.Result, reason: String?, failed: [String], notReported: Int) {
+    // The module a test's name starts with: `-[Module.Class method]`, `Module.Suite/function()`, `Module/function()`.
+    func isKept(_ name: String) -> Bool {
+      guard let testModules else { return true }
+      return testModules.contains(String((name.hasPrefix("-[") ? name.dropFirst(2) : Substring(name)).prefix { $0 != "." && $0 != "/" }))
+    }
+    let notKept = Set((with.cases + without.cases).map(\.name)).filter { !isKept($0) }.sorted()
     var entriesWith: [String: Int] = [:]
     for testCase in with.cases { entriesWith[testCase.name, default: 0] += 1 }
     var passedWith: [String: Int] = [:]
@@ -399,7 +415,7 @@ public struct FailBeforeRun {
     for testCase in without.cases { outcomesWithout[testCase.name, default: []].append(testCase.outcome) }
     let failed = passedWith.filter { name, passed in
       let outcomes = outcomesWithout[name] ?? []
-      return passed == entriesWith[name] && outcomes.count == passed && outcomes.contains(.failed)
+      return isKept(name) && passed == entriesWith[name] && outcomes.count == passed && outcomes.contains(.failed)
     }.keys.sorted()
     let notReported = passedWith.reduce(0) { sum, name in
       sum + min(name.value, max(0, (entriesWith[name.key] ?? 0) - (outcomesWithout[name.key]?.count ?? 0)))
@@ -418,6 +434,13 @@ public struct FailBeforeRun {
       return answer(.testsNotice)
     }
 
+    // No kept test is a witness. Whatever else the runs show, these tests are not known to be the same in both.
+    if let name = notKept.first {
+      return answer(
+        .notDeterminable,
+        "\(notKept.count) test(s) are declared outside the test targets (the first is \(name)), in code this check undoes, so "
+          + "they are not known to be the same tests in both runs")
+    }
     // A file that was there with the change and is not now, or cannot be read. Swift Testing writes its
     // own from the process its tests run in, and writes none, or a part of one, if that process dies.
     // `swift test` reads what that process wrote before the file is where it was asked for, and leaves

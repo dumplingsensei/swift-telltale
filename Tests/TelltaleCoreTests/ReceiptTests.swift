@@ -144,6 +144,16 @@ import Testing
     odd = try Self.failBefore("tests-only")
     odd.tests = .init(withTheChange: 1, passedWithTheChange: 1, failWithoutIt: ["a", "b"], notReportedWithoutIt: 1)
     #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: nil, failBefore: odd) }
+    // Errors of a build with a result that is not of a build that failed, and a result with nothing undone for it.
+    odd = try Self.failBefore("885")
+    odd.buildErrors = ["there was no build"]
+    #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: nil, failBefore: odd) }
+    odd = try Self.failBefore("885")
+    odd.filesPutBack = []
+    #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: nil, failBefore: odd) }
+    var huge = try Self.mutants("fixture")
+    huge.counts.lines.blankOrComment = .max
+    #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: huge, failBefore: nil) }
     // A count too large to add to is refused as any other is.
     odd = try Self.failBefore("885")
     odd.tests.notReportedWithoutIt = .max

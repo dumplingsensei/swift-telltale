@@ -109,6 +109,14 @@ public struct Receipt: Codable, Sendable, Equatable {
         fits = tests.failWithoutIt.isEmpty && !failBefore.buildErrors.isEmpty && tests.notReportedWithoutIt == tests.passedWithTheChange
       case .notDeterminable: fits = failBefore.reason?.isEmpty == false
       }
+      // Only a build that failed has errors of the build, and each of the three results that are of a run
+      // without the change has something that was undone for it.
+      let undone = !failBefore.filesPutBack.isEmpty || !failBefore.filesRemoved.isEmpty
+      guard failBefore.buildErrors.isEmpty || failBefore.result == .doesNotBuildWithoutIt,
+        undone || failBefore.result == .notDeterminable
+      else {
+        throw Mismatch(description: "the fail-before output's result does not fit what it says was undone or what it says of the build")
+      }
       // A witness is a test that passed and is reported, so witnesses and tests in no report are no more
       // than the tests that passed, whatever the result. A witness has a name and is named once.
       guard fits, tests.withTheChange >= 0, tests.notReportedWithoutIt >= 0, tests.passedWithTheChange >= 0,
@@ -177,6 +185,14 @@ public struct Receipt: Codable, Sendable, Equatable {
     }
     // The output's own counts have to be what its list adds up to. A receipt is not made of one that disagrees with itself.
     let counts = report.counts.mutants
+    // No count is under nothing or over what a file can hold of lines, so the sums below cannot overflow.
+    let all = [
+      lines.changed, lines.blankOrComment, lines.withoutMutants, lines.withMutants, counts.total, counts.killed, counts.survived,
+      counts.notReached, counts.notDeterminable, counts.testedButNotReported,
+    ]
+    guard all.allSatisfy({ (0...1_000_000_000).contains($0) }) else {
+      throw Mismatch(description: "the mutants output has a count that is no count of lines or of mutants")
+    }
     guard lines.proven + lines.unnoticed + lines.notDeterminable == lines.withMutants,
       lines.blankOrComment + lines.withoutMutants + lines.withMutants == lines.changed,
       tally[.killed, default: 0] == counts.killed, tally[.survived, default: 0] == counts.survived,
