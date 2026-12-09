@@ -1,0 +1,34 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "2de8415b3926988e696bfbac9f736e977f002ff4",
+  "filesKept" : [
+    {
+      "path" : "Tests/LibTests/LibTests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/Lib/Lib.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "10cc00b23216e5c5a8143c9a6317a98fc1999c0a",
+  "reason" : "the change touches Tests/LibTests/LibTests.swift, and its test testTwiceAgain did not pass with the change (it did not run, or was skipped), so that every test passes without the change says nothing of it",
+  "result" : "notDeterminable",
+  "schema" : "telltale.failBefore/1",
+  "testArguments" : [
+    "--filter",
+    "^LibTests\\.LibTests/testTwice$"
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 1,
+    "withTheChange" : 1
+  }
+}

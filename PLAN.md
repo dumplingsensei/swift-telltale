@@ -1,9 +1,9 @@
 # swift-telltale: plan
 
 **Status (2026-12-09):** Phase 0 is done and fail-before passed its decision
-rule. Phase 1 is done in five steps: the rebuild rule, a trial of
-SwiftMutator, the wrapper, line coverage for the wrapper, and fail-before
-in the tool. The trial's rule, as written, said not to
+rule. Phase 1 is done in seven steps: the rebuild rule, a trial of
+SwiftMutator, the wrapper, line coverage for the wrapper, fail-before
+in the tool, and two reworks of how it reads the tests' outcomes. The trial's rule, as written, said not to
 wrap the tool; the owner decided that one of its five checks was wrong,
 amended it, and chose to wrap (see "Step 2" under "Phase 1" below). The
 wrapper, `telltale mutants`, is the first code of the tool and passed its
@@ -17,9 +17,15 @@ the tool. Phase 2 has begun:
 It was reviewed and reworked; nine of its ten expectations pass, and the
 tenth, a column in SARIF, stays unmet by the owner's decision. The owner
 settled its wording: one heading changes, and a test may be said to pass
-(step 2 of Phase 2, in work). The rework of step 6 is under a second
-review. Open beside it: the upstream report of the stale build, which the
-owner wants filed and has yet to read in full.
+(step 2 of Phase 2, done). The rework of step 6 had a second review, and
+what it found is dealt with in step 7: the console of both runs is
+compared for what XCTest says of each test, so that a test which skips
+itself or whose process ends early without the change no longer reads as
+"no test notices". Step 7 had a review of its own, which took two of its
+additions out again. Three of its eleven expectations fail as written,
+each because the expectation was wrong (see "Step 7"). Open beside it:
+the upstream report of the stale build, which the owner wants filed and
+has yet to read in full.
 Update this line whenever the state changes, so the file stays the place to start from.
 
 This file is the brief for whoever picks the project up, agent or human, with no
@@ -448,21 +454,61 @@ Full report: `experiments/phase1-step6/REPORT.md`, with its expectations in
   printed line cancel a true one.
 - A test argument that starts with `@` is refused: `swift test` reads
   more arguments from such a file, which the change can have touched.
-- When Swift Testing's process dies without the change, there is no file
-  and no test is named: not determinable. Step 5 named it from the
-  console.
+- When Swift Testing's process dies without the change, there is no file,
+  or a part of one, and no test is named: not determinable, unless an
+  XCTest test fails too. Step 5 named it from the console.
 - The output's schema is `telltale.failBefore/1`, and the receipt reads
   that one and is `telltale.receipt/1` itself.
 
-Open after steps 3 to 6:
+Step 7, fail-before after a second review, is done (2026-12-09). Full
+report: `experiments/phase1-step7/REPORT.md`, with its expectations in
+`ACCEPTANCE.md` there.
+
+- SwiftPM's file has an XCTest test that skipped itself, or whose process
+  ended with status 0 before the test did, as one that passed. So two runs
+  could read alike in their files where a test no longer ran its
+  assertion, and step 6 gave "no test notices" for that.
+- Now the console of both runs is read for XCTest's own lines that a test
+  passed and that it was skipped, and "no test notices" needs the two to
+  say the same of every XCTest test. The console still only takes away: a
+  test out of those that passed, or "no test notices" itself.
+- An XCTest test passed with the change only if XCTest said so on the
+  console, so a process that ends early with the change is no witness.
+- Also: a report's path that cannot be cleared is not read from; a test
+  declared over two lines or in backticks is found; the receipt refuses
+  more counts that do not fit; `-vl`, `-ql` and `--show-codecov-path` are
+  refused as test arguments, and `--disable-xctest` by fail-before.
+- A review of the step took two of its additions out again. A name with
+  an entry that did not pass was made a witness if enough of its entries
+  failed, which rests on the two runs having the same tests. And a
+  control character in a report was read as a space, which can make XML
+  of what was none. Neither is in the tool.
+- Eight of eleven expectations pass. Three fail as written, and none can
+  be met by the tool. One expected a failure's message with an escape
+  character to be read: with the default build system `swift test` then
+  leaves no report of Swift Testing's tests at all, and with the other
+  one that is not XML, so the result is "not determinable". One expected
+  a receipt of a made package to be the same bytes as one of an earlier
+  run, and the package is of another commit each time it is made. One
+  named unit tests for the two additions that were taken out.
+
+Open after steps 3 to 7:
 
 - The mutation check still reads the console, its own baseline and the
   mutation tool's logs, so a test that prints can move a mutant's verdict.
 - A change that touches a file of Swift Testing tests cannot give "no test
   notices". With the suite in the report it could be worked out.
 - The report has one entry for a test function. How many arguments a
-  Swift Testing test ran with is not compared, and an XCTest test that
-  skips itself without the change reads as it does when it passes.
+  Swift Testing test ran with is not compared.
+- A failing Swift Testing test whose message holds an escape character
+  leaves no report that can be read, so it is never a witness. That is
+  `swift test`'s and Swift Testing's doing, and could be reported
+  upstream.
+- Tests declared outside the test targets are undone with the change, and
+  the tool takes the tests of two runs to be the same. It could leave such
+  tests out by their module.
+- Two runs' consoles with each the other's lines printed into them still
+  read alike.
 - Fail-before refuses `--parallel` and `--num-workers`: it runs one test
   process at a time, which a large test suite pays for.
 - When the change does not build without itself, nothing narrower is tried.
