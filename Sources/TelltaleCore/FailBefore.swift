@@ -211,11 +211,14 @@ public struct FailBeforeRun {
     let layout = try PackageLayout(
       describeJSON: Data(try Shell.capture(options.swift, ["package", "describe", "--type", "json"], in: withClone).utf8))
     var undo: [String] = []
-    var testCode: [String] = []
+    var testCode: [(path: String, why: String)] = []
+    // For each target that is not a test target: its first source file with test code in it, if any.
+    var testCodeIn: [String: String?] = [:]
     var touched: [TouchedTests] = []
     for change in try git.changedPaths(from: mergeBase, to: head) {
       // A submodule is a commit of another repository, and which of its files a build would use is not in this one.
       for commit in [mergeBase, head] where try git.entry(change.path, at: commit)?.type == "commit" {
+        (report.filesPutBack, report.filesRemoved) = ([], [])
         return finish(.notDeterminable, "the change touches a submodule, \(change.path), which is not supported")
       }
       if Self.isManifest(change.path) {
@@ -227,16 +230,33 @@ public struct FailBeforeRun {
         report.filesKept.append(.init(path: change.path, why: "test"))
         touched.append(TouchedTests(module: target.module, file: change.path))
       case .unclear:
+        (report.filesPutBack, report.filesRemoved) = ([], [])
         return finish(
           .notDeterminable,
           "the package has a test target at its root, and \(change.path) is no target's source or resource, so whether "
             + "it is the tests' cannot be told")
       case .notTests:
-        // A file with test code in it that is not a test target's: a class that tests inherit from, a
-        // test declared beside the code. Undone, it makes other tests of the ones that are kept.
-        let before = try git.file(change.path, at: mergeBase).map { String(decoding: $0.bytes, as: UTF8.self) }
-        let now = try git.file(change.path, at: head).map { String(decoding: $0.bytes, as: UTF8.self) }
-        if [before, now].contains(where: { $0.map(Self.holdsTestCode) == true }) { testCode.append(change.path) }
+        // Test code that is not a test target's: a class that tests inherit from, a test declared beside
+        // the code. Undone, it makes other tests of the ones that are kept. It can be in this file, or
+        // this file can hold a test of a class that another file of its target declares.
+        if change.path.hasSuffix(".swift") {
+          let versions = try [mergeBase, head].compactMap { try git.file(change.path, at: $0) }
+          if versions.contains(where: { Self.holdsTestCode(String(decoding: $0.bytes, as: UTF8.self)) }) {
+            testCode.append((change.path, "it names XCTest or Testing in its code, as a file with test code does"))
+          } else if let (target, sources) = layout.target(of: change.path) {
+            if testCodeIn[target.name] == nil {
+              testCodeIn[target.name] = .some(
+                sources.first { path in
+                  path.hasSuffix(".swift")
+                    && ((try? String(contentsOf: withClone.appendingPathComponent(path), encoding: .utf8)).map(Self.holdsTestCode) ?? false)
+                })
+            }
+            if let holder = testCodeIn[target.name] ?? nil {
+              testCode.append(
+                (change.path, "its target \(target.name) has test code in it (\(holder) names XCTest or Testing), which this file can be part of"))
+            }
+          }
+        }
         undo.append(change.path)
         if change.status == "A" { report.filesRemoved.append(change.path) } else { report.filesPutBack.append(change.path) }
       }
@@ -251,15 +271,19 @@ public struct FailBeforeRun {
         options.swift, ["test", "list", "--skip-build"] + Self.listArguments(setup.testArguments), in: withClone,
         output: work.appendingPathComponent("list.log"), errors: work.appendingPathComponent("list.err"), timeout: options.timeout)
       let output = (try? String(contentsOf: work.appendingPathComponent("list.log"), encoding: .utf8)) ?? ""
-      listed = list.status == 0 && !list.timedOut ? .tests(Self.tests(inList: output)) : .failed("swift test list ended with status \(list.status)")
+      if list.timedOut {
+        listed = .failed("swift test list did not finish in \(Int(options.timeout)) s")
+      } else {
+        listed = list.status == 0 ? .tests(Self.tests(inList: output)) : .failed("swift test list ended with status \(list.status)")
+      }
     }
-    if let path = testCode.first {
+    if let (path, why) = testCode.first {
       // Nothing is undone for this, so nothing is said to have been.
       (report.filesPutBack, report.filesRemoved) = ([], [])
       return finish(
         .notDeterminable,
-        "the change touches \(path), which is no test target's and holds test code (it names XCTest or Testing; \(testCode.count) such "
-          + "file(s)). Undone, it would make other tests of those that are kept, so the two runs would not be of the same tests")
+        "the change touches \(path), which is no test target's, and \(why) (\(testCode.count) such file(s)). Undone, it could make "
+          + "other tests of those that are kept, so the two runs would not be known to be of the same tests")
     }
 
     // The commit without its change is made from git's objects and then checked out into an empty folder
@@ -347,9 +371,12 @@ public struct FailBeforeRun {
   }
 
   /// Whether a Swift file holds test code, by a test on its text: it imports XCTest or Testing, or
-  /// names a test case class, a test or a suite. A comment that does counts too.
+  /// names a test case class, a test or a suite, on a line that is not a comment.
   static func holdsTestCode(_ text: String) -> Bool {
-    text.contains(#/\bimport\s+(XCTest|Testing)\b|\bXCTestCase\b|@Test\b|@Suite\b/#)
+    text.lines.contains { line in
+      !line.drop(while: { $0 == " " || $0 == "\t" }).hasPrefix("//")
+        && line.contains(#/\bimport\s+(XCTest|Testing)\b|\bXCTestCase\b|@Test\b|@Suite\b/#)
+    }
   }
 
   static let notCleared =
@@ -374,8 +401,8 @@ public struct FailBeforeRun {
   }
 
   /// The user's arguments for `swift test list`: all but those that narrow which tests are run, with
-  /// their values, and but a verbosity. The list is to be of every test, and with a verbosity a Swift
-  /// Testing test's line has the place it is written at behind it.
+  /// their values, those that switch a test library off, and a verbosity. The list is to be of every
+  /// test, and with a verbosity a Swift Testing test's line has the place it is written at behind it.
   static func listArguments(_ arguments: [String]) -> [String] {
     var out: [String] = []
     var (isValue, isForAnotherTool) = (false, false)
@@ -387,7 +414,9 @@ public struct FailBeforeRun {
         isValue = false
       } else if ["--filter", "--skip"].contains(argument) {
         isValue = true
-      } else if !argument.hasPrefix("--filter=") && !argument.hasPrefix("--skip=") && !MutantsOptions.verbosity.contains(argument) {
+      } else if !argument.hasPrefix("--filter=") && !argument.hasPrefix("--skip=") && !MutantsOptions.verbosity.contains(argument),
+        argument.wholeMatch(of: #/--(enable|disable|no-enable)-(experimental-)?(swift-testing|xctest)(=.*)?/#) == nil
+      {
         isForAnotherTool = MutantsOptions.passedOn.contains(argument)
         out.append(argument)
       }
@@ -400,16 +429,27 @@ public struct FailBeforeRun {
   /// A line of the list is `Module.Class/method` for an XCTest test, which a report has as
   /// `-[Module.Class method]`. A Swift Testing test's line ends with its parameters in brackets:
   /// `Module.Suite/function()`, with `/` between nested suites, and `Module.function()` in no suite.
-  /// A report has it as `Module.Suite.Inner/function()` and `Module/function()`. With a verbosity the
-  /// line has `/File.swift:line:column` behind it, which is taken off. A line that is neither is not a
-  /// test's.
+  /// A report has it as `Module.Suite.Inner/function()` and `Module/function()`. A name in backticks
+  /// can have `.` and `/` in it, which are then no separators. A line can have
+  /// `/File.swift:line:column` behind it, which is taken off. A line that is neither is not a test's.
   static func tests(inList output: String) -> [String] {
     output.lines.compactMap { whole in
-      let line = whole.replacing(#/\/[^\/]+:\d+:\d+$/#, with: "")
-      if let match = line.wholeMatch(of: #/(\w+(?:\.[^\s\/]+)+)\/([^\s\/()]+)/#) { return "-[\(match.1) \(match.2)]" }
-      guard let match = line.wholeMatch(of: #/(\w+)([.\/].*)?[.\/]([^.\/]+\(.*\))/#) else { return nil }
-      let suites = (match.2.map(String.init) ?? "").replacing("/", with: ".")
-      return "\(match.1)\(suites)/\(match.3)"
+      let line = whole.replacing(#/\/[^\/`]+:\d+:\d+$/#, with: "")
+      guard line.hasSuffix(")") else {
+        guard let match = line.wholeMatch(of: #/(\w+(?:\.[^\s\/]+)+)\/([^\s\/()]+)/#) else { return nil }
+        return "-[\(match.1) \(match.2)]"
+      }
+      // The parts of a Swift Testing test's name, split at `.` and `/` outside backticks and brackets.
+      var parts = [""]
+      var (quoted, depth) = (false, 0)
+      for character in line {
+        if character == "`" { quoted.toggle() }
+        if !quoted, character == "(" { depth += 1 }
+        if !quoted, character == ")" { depth -= 1 }
+        if !quoted, depth == 0, character == "." || character == "/" { parts.append("") } else { parts[parts.count - 1].append(character) }
+      }
+      guard parts.count >= 2, parts.allSatisfy({ !$0.isEmpty }), parts[0].wholeMatch(of: #/\w+/#) != nil else { return nil }
+      return parts.dropLast().joined(separator: ".") + "/" + parts[parts.count - 1]
     }
   }
 
@@ -428,9 +468,10 @@ public struct FailBeforeRun {
   /// the change only if XCTest said that it passed and did not say that it
   /// was skipped. And "no test notices" is given only if,
   /// of every XCTest test both files have as passed, the console of the two
-  /// runs says the same: that it passed, that it was skipped, both or
-  /// neither. A test that skips itself, or whose process ends with status 0
-  /// before the test does, is in SwiftPM's file as one that passed.
+  /// runs says the same of the two, and at least one of them with the
+  /// change. A test that skips itself, or whose process ends with status 0
+  /// before the test does, or that XCTest does not find, is in SwiftPM's
+  /// file as one that passed.
   ///
   /// All of this takes the tests to be the same in both runs. That holds
   /// for the tests of test targets, whose files are kept, as long as the
@@ -531,8 +572,6 @@ public struct FailBeforeRun {
     // A change to tests that did not run is never "no test fails". Every test of a test target the change
     // touches has to have passed with the change, as often as `swift test` lists it. By target and not
     // by file: the list does not say which file a test is in.
-    var passedByName: [String: Int] = [:]
-    for testCase in passedCases { passedByName[testCase.name, default: 0] += 1 }
     for module in Set(touched.map(\.module)).sorted() {
       let file = touched.filter { $0.module == module }.map(\.file).sorted()[0]
       let says = "so that every test passes without the change says nothing of them"
@@ -549,11 +588,11 @@ public struct FailBeforeRun {
       }
       var wanted: [String: Int] = [:]
       for name in tests { wanted[name, default: 0] += 1 }
-      let missing = wanted.filter { passedByName[$0.key, default: 0] < $0.value }
+      let missing = wanted.filter { passedWith[$0.key, default: 0] < $0.value }
       if let name = missing.keys.sorted().first {
         return answer(
           .notDeterminable,
-          "the change touches \(file), and \(missing.reduce(0) { $0 + $1.value - passedByName[$1.key, default: 0] }) of the \(tests.count) "
+          "the change touches \(file), and \(missing.reduce(0) { $0 + $1.value - passedWith[$1.key, default: 0] }) of the \(tests.count) "
             + "tests swift test lists for its target "
             + "\(module) did not pass with the change (the first is \(name)): they did not run, or were skipped, \(says)")
       }

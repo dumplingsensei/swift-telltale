@@ -4,8 +4,8 @@
     swift build -j 4
     python3 experiments/phase1-step8/accept.py run unit printed-quiet printed-noticed printed-skip crash-xctest \\
         crash-swift-testing same-name skips-itself skips-without skips-without-printed exits-early \\
-        split-declaration tests-in-library st-touched st-left-out odd-declarations nested-class failing-with \\
-        tests-not-run added-file tests-only one-left-out
+        split-declaration tests-in-library st-touched st-left-out odd-declarations nested-class st-switched-off \\
+        inherited-in-support failing-with tests-not-run added-file tests-only one-left-out
     python3 experiments/phase1-step8/accept.py run 888 885 825 827          # about 1 to 2 min each
     python3 experiments/phase1-step8/accept.py run mutants-fixture mutants-early
     python3 experiments/phase1-step8/accept.py old                          # builds step 7's tool and runs it once
@@ -34,7 +34,7 @@ step6, step5, step3, words = step7.step6, step7.step5, step7.step3, step7.words
 WORK = ROOT / ".work" / "step8" / "accept"
 OLD_COMMIT = "688621d"  # main with step 7 and what followed it merged: the tool that reads a test file's text
 OLD = ROOT / ".work" / "step8" / "old"
-NEW = ["st-touched", "st-left-out", "odd-declarations", "nested-class"]
+NEW = ["st-touched", "st-left-out", "odd-declarations", "nested-class", "st-switched-off", "inherited-in-support"]
 PRINTED = [case for case in step7.PRINTED if case != "escape-in-message"] + NEW
 REPORTS = [*step6.PRS, *PRINTED, *step6.MADE]
 CASES = ["unit", *REPORTS, *step6.MUTANTS]
@@ -67,8 +67,28 @@ step6.CHANGES.update({
 })
 # L3. The change of L2, with a filter that runs one suite of the two.
 step6.CHANGES["st-left-out"] = step6.CHANGES["st-touched"]
+# Added after review. The change of L2, with Swift Testing switched off.
+step6.CHANGES["st-switched-off"] = step6.CHANGES["st-touched"]
+# Added after review. A support library with a test case class that a test target's class inherits from.
+# One of its files imports XCTest. The test method is in another, which names neither XCTest nor Testing,
+# and the change rewrites what that method expects.
+SUPPORT_MANIFEST = step6.MANIFEST.replace(
+    '.testTarget(name: "LibTests", dependencies: ["Lib"]),',
+    '.target(name: "Support", dependencies: ["Lib"]),\n    .testTarget(name: "LibTests", dependencies: ["Lib", "Support"]),')
+ROOT_CASE = """import XCTest
+open class RootCase: XCTestCase {
+  public func check(_ one: Int, _ other: Int) { XCTAssertEqual(one, other) }
+}
+"""
+SHARED = "import Lib\nopen class SharedChecks: RootCase {\n  public func testShared() { check(twice(2), EXPECTED) }\n}\n"
+LOCAL = step6.LIB_TESTS.replace("import Lib\n", "import Lib\nimport Support\n") + "final class LocalChecks: SharedChecks {}\n"
+step7.BASES["inherited-in-support"] = {
+    **step6.BASE, "Package.swift": SUPPORT_MANIFEST, "Sources/Support/Root.swift": ROOT_CASE,
+    "Sources/Support/Shared.swift": SHARED.replace("EXPECTED", "5"), "Tests/LibTests/LibTests.swift": LOCAL}
+step6.CHANGES["inherited-in-support"] = {"Sources/Support/Shared.swift": SHARED.replace("EXPECTED", "4")}
 step7.ARGUMENTS.update({
     "st-left-out": ["--filter", r"NewTests\.First"],
+    "st-switched-off": ["--disable-swift-testing"],
     # Every test of the target but the five.
     "odd-declarations": ["--filter", r"LibTests\.(LibTests/test(Twice|Other)|PrintingTests/testPrints)$"],
 })
@@ -96,9 +116,11 @@ def check_prs():
         # #825 touches a test file, so its result rests on the list: every test listed for the target passed.
         report = step3.load("825")[0]
         listed = (WORK / "825-work" / "list.log").read_text().splitlines()
-        if not any(kept["why"] == "test" for kept in report["filesKept"]) or sum(line.startswith("HeapTests.") for line in listed) != 36:
-            return "fail", ["#825 does not touch a test file, or the list does not have 36 tests of HeapTests"]
-        evidence.append("#825 touches a test file, and the list has 36 tests of HeapTests")
+        of_target = sorted(f"-[{line.replace('/', ' ')}]" for line in listed if line.startswith("HeapTests."))
+        ran = sorted(f"-[{c} {n}]" for c, n in re.findall(r'<testcase classname="([^"]+)" name="([^"]+)"', (WORK / "825-work" / "with.xml").read_text()))
+        if not any(kept["why"] == "test" for kept in report["filesKept"]) or len(of_target) != 36 or of_target != ran:
+            return "fail", ["#825 does not touch a test file, or the 36 tests the list has of HeapTests are not the 36 of the report"]
+        evidence.append("#825 touches a test file, and the 36 tests the list has of HeapTests are the 36 of the report")
     return worst, evidence
 
 
@@ -130,9 +152,31 @@ def check_odd():
         return result, evidence
     listed = (WORK / "odd-declarations-work" / "list.log").read_text().splitlines()
     missing = [name for name in ODD_NAMES if f"LibTests.LibTests/{name}" not in listed]
-    if missing:
-        return "fail", [f"the list does not have {missing}"]
-    return "pass", evidence + ["the list has each of the five"]
+    report = (WORK / "odd-declarations-work" / "with.xml").read_text()
+    ran = [name for name in ODD_NAMES if f'name="{name}"' in report]
+    if missing or ran:
+        return "fail", [f"the list does not have {missing}, or the report of the run with the change has {ran}"]
+    return "pass", evidence + ["the list has each of the five, and the report of the run with the change has none of them"]
+
+
+def check_after_review():
+    """Not in ACCEPTANCE.md: two cases of the review of this step."""
+    result, evidence = summed([
+        # The list is of every test, so the tests of the switched-off library are held not to have passed.
+        ("st-switched-off", dict(result="notDeterminable", exit_status=1, passed=(3, 3),
+                                 phrases=["4 of the 4 tests swift test lists for its target NewTests", NOT_PASSED])),
+        ("inherited-in-support", dict(result="notDeterminable", exit_status=1, passed=(8, 8), undoes=False,
+                                      phrases=["Sources/Support/Shared.swift", "its target Support has test code in it",
+                                               "Sources/Support/Root.swift"])),
+    ])
+    if result != "pass":
+        return result, evidence
+    # The inherited test passed with the change, by the report and by XCTest. No second build was made.
+    work = WORK / "inherited-in-support-work"
+    if not re.search(r'<testcase classname="LibTests.LocalChecks" name="testShared"[^>]*>\s*</testcase>', (work / "with.xml").read_text()) \
+            or "Test Case '-[LibTests.LocalChecks testShared]' passed (" not in (work / "with.log").read_text() or (work / "without").exists():
+        return "fail", ["inherited-in-support: the inherited test did not pass with the change, or a second clone was made"]
+    return "pass", evidence + ["the inherited test passed with the change, and no second build was made"]
 
 
 def check_nested():
@@ -157,6 +201,9 @@ def check_made_before():
                                    phrases=["its target LibTests", NOT_PASSED, "-[LibTests.LibTests testSplit]"])),
         ("tests-not-run", dict(result="notDeterminable", exit_status=1, passed=(1, 1), phrases=[NOT_PASSED])),
         ("one-left-out", dict(result="notDeterminable", exit_status=1, passed=(1, 1), phrases=[NOT_PASSED, "testTwiceAgain"])),
+        # The case added after step 7, of a test in the code under test. Its reason has other words now.
+        ("tests-in-library", dict(result="notDeterminable", exit_status=1, passed=(8, 8), undoes=False,
+                                  phrases=["Sources/Lib/Lib.swift", "as a file with test code does"])),
         # The rest of X9.
         ("failing-with", dict(result="notDeterminable", exit_status=1, phrases=["tests do not pass"], undoes=False)),
         ("added-file", dict(result="doesNotBuildWithoutIt", exit_status=0, not_reported=3)),
@@ -164,12 +211,16 @@ def check_made_before():
     ])
     if result != "pass":
         return result, evidence
-    for check in (step7.check_ends_differently, step7.check_in_library):
-        result, more = check()
-        if result != "pass":
-            return result, more
-        evidence += more
-    return "pass", evidence
+    # X5d as step 7 had it: the printed line is what took the test out. The files have it as passed and then
+    # as failed, and XCTest itself says that it passed with the change.
+    test = "testHalfRoundsUp"
+    if not step7.entry("printed-skip", "with", test) or not step7.entry("printed-skip", "without", test, failed=True) \
+            or not step7.said("printed-skip", "with", test, "passed") or not step7.said("printed-skip", "with", test, "skipped"):
+        return "fail", ["printed-skip: the report files or the console of the run with the change are not as X5d needs them"]
+    if (WORK / "tests-in-library-work" / "without").exists():
+        return "fail", ["tests-in-library: a second clone was made"]
+    result, more = step7.check_ends_differently()
+    return result, (evidence + more if result == "pass" else more)
 
 
 def check_words():
@@ -191,7 +242,7 @@ def check_unit():
     if not unit.exists():
         return "unknown", "the unit tests were not run"
     unit = json.loads(unit.read_text())
-    if unit["exit_status"] != 0 or not unit["test_runs"] or any(run[2] != "passed" for run in unit["test_runs"]):
+    if unit["exit_status"] != 0 or not unit["test_runs"] or any(run[2] != "passed" or int(run[0]) < 100 for run in unit["test_runs"]):
         return "fail", [f"unit tests: {unit}"]
     return "pass", f"{' + '.join(run[0] for run in unit['test_runs'])} tests passed"
 
@@ -204,6 +255,7 @@ def check():
         "L4. Declarations the reading of text missed": check_odd(),
         "L5. A test case class nested in a type": check_nested(),
         "L6. Step 7's made cases give their results": check_made_before(),
+        "Added after review: a library switched off, and a test inherited from a support library": check_after_review(),
         "L7. What is undone is what is said": step6.check_undone(),
         "L7. Nothing private in the outputs": step3.check_private(),
         "L8. The other check still holds": step5.check_mutants(),

@@ -215,6 +215,8 @@ import Testing
     #expect(FailBeforeRun.holdsTestCode("@Suite struct Checks {}"))
     #expect(!FailBeforeRun.holdsTestCode("import Foundation\npublic func testing() -> Bool { true }\nlet importXCTestLater = 1"))
     #expect(!FailBeforeRun.holdsTestCode("import TestingSupport\nstruct Suite {}"))
+    // A comment that names one of them is no test code.
+    #expect(!FailBeforeRun.holdsTestCode("// This constant is covered by XCTestCase assertions.\n  /// See `@Test`.\npublic let limit = 3"))
   }
 
   @Test func aTestXCTestSaidNothingOfIsNotKnownToHaveRun() {
@@ -300,13 +302,15 @@ import Testing
       ReproTests.Sums/each(_:)
       ReproTests.free()
       NewTests.First/extra()/NewTests.swift:5:4
+      Only_Testing.`path/name`()
+      Only_Testing.`Suite 1.0`/`a.b`(_:)/Only.swift:9:4
       warning: something else
       """
     #expect(
       FailBeforeRun.tests(inList: output) == [
         "-[ReproTests.PlainTests testPlain]", "-[ReproTests.EndToEnd.Checks testNested]", "-[OtherTests.OtherTests test🚀]",
         "ReproTests.Sums.Inner/deep()", "ReproTests.Sums/adds()", "ReproTests.Sums/each(_:)", "ReproTests/free()",
-        "NewTests.First/extra()",
+        "NewTests.First/extra()", "Only_Testing/`path/name`()", "Only_Testing.`Suite 1.0`/`a.b`(_:)",
       ])
     // The names are those a report gives: the list and the report of one run have to meet.
     let swiftTesting = "<testsuites><testsuite tests=\"2\" failures=\"0\" skipped=\"0\">"
@@ -318,6 +322,8 @@ import Testing
     #expect(
       FailBeforeRun.listArguments(["--traits", "A,B", "--filter", "^(HeapTests)\\.", "--skip=Slow", "--skip", "X", "--verbose", "--filter=Y", "-j", "4"])
         == ["--traits", "A,B", "-j", "4"])
+    // A switch that turns a test library off would take its tests out of the list.
+    #expect(FailBeforeRun.listArguments(["--disable-swift-testing", "--enable-xctest", "--no-enable-swift-testing", "-c", "release"]) == ["-c", "release"])
     // A flag for the compiler is kept, whatever it reads like.
     #expect(FailBeforeRun.listArguments(["-Xswiftc", "-v", "-v", "-Xswiftc", "--filter"]) == ["-Xswiftc", "-v", "-Xswiftc", "--filter"])
   }
@@ -378,6 +384,10 @@ import Testing
     // With a test target at the root, a file that is nobody's source or resource and in nobody's folder may be its fixture.
     #expect(layout.ownership(of: "fixture.txt") == .unclear)
     #expect(layout.ownership(of: "Sources/Lib/Lib.swift") == .notTests)
+    // A file's target, with the target's sources: where test code that the file is part of can be.
+    #expect(layout.target(of: "Tests/LibTests/Support/S.swift")?.target.name == "Support")
+    #expect(layout.target(of: "Tests/LibTests/Support/New.swift")?.sources == ["Tests/LibTests/Support/S.swift"])
+    #expect(layout.target(of: "README.md") == nil)
   }
 
   @Test func aResourceIsItsTargets() throws {
