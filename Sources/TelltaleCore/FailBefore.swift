@@ -225,8 +225,7 @@ public struct FailBeforeRun {
       switch layout.ownership(of: change.path) {
       case .tests(let target):
         report.filesKept.append(.init(path: change.path, why: "test"))
-        let text = try? String(contentsOf: withClone.appendingPathComponent(change.path), encoding: .utf8)
-        touched.append(TouchedTests(module: target.module, file: change.path, text: change.status == "D" ? nil : text))
+        touched.append(TouchedTests(module: target.module, file: change.path))
       case .unclear:
         return finish(
           .notDeterminable,
@@ -244,6 +243,15 @@ public struct FailBeforeRun {
     }
     guard !undo.isEmpty else {
       return finish(.notDeterminable, "the change touches no file but tests and manifests, so there is nothing to undo")
+    }
+    // Which tests a touched test target has: `swift test`'s own list, of what was just built.
+    var listed = Listed.notAsked
+    if !touched.isEmpty {
+      let list = try Shell.run(
+        options.swift, ["test", "list", "--skip-build"] + Self.listArguments(setup.testArguments), in: withClone,
+        output: work.appendingPathComponent("list.log"), errors: work.appendingPathComponent("list.err"), timeout: options.timeout)
+      let output = (try? String(contentsOf: work.appendingPathComponent("list.log"), encoding: .utf8)) ?? ""
+      listed = list.status == 0 && !list.timedOut ? .tests(Self.tests(inList: output)) : .failed("swift test list ended with status \(list.status)")
     }
     if let path = testCode.first {
       // Nothing is undone for this, so nothing is said to have been.
@@ -332,7 +340,7 @@ public struct FailBeforeRun {
     }
 
     let compared = Self.compare(
-      with: with, without: withoutReport, withoutStatus: withoutRun.status, touched: touched)
+      with: with, without: withoutReport, withoutStatus: withoutRun.status, touched: touched, listed: listed)
     report.tests.failWithoutIt = compared.failed
     report.tests.notReportedWithoutIt = compared.notReported
     return finish(compared.result, compared.reason)
@@ -348,42 +356,53 @@ public struct FailBeforeRun {
     "something is where the test runner's report is to be written and cannot be removed, so that a report found there "
     + "could be an old one"
 
-  /// A test file the change touched, and what it says of the tests in it.
+  /// A file of a test target that the change touched.
   struct TouchedTests {
-    /// The module of the test target the file is in, which an XCTest test's name starts with.
+    /// The module of the test target the file is in, which a test's name starts with.
     let module: String
     let file: String
-    /// The XCTest test methods the file defines, each with the type it is written in, by a test on the
-    /// file's text: `func test…(` outside the lines that are comments, under the nearest `class` or
-    /// `extension` before it. `func` and the name may be on two lines or have a block comment between
-    /// them, the name may be in backticks, and a name given with `@objc(test…)` counts. The type is nil if
-    /// none is before it. A test in a block comment is found, and then has to have run.
-    let functions: [(type: String?, name: String)]
-    /// Whether the file holds a Swift Testing test.
-    let usesSwiftTesting: Bool
+  }
 
-    /// - Parameter text: the file at the commit under test, or nil if the change removed it or it cannot be read.
-    init(module: String, file: String, text: String?) {
-      self.module = module
-      self.file = file
-      var functions: [(type: String?, name: String)] = []
-      var usesSwiftTesting = false
-      var type: String?
-      let code = (text ?? "").lines.filter { !$0.drop(while: { $0 == " " || $0 == "\t" }).hasPrefix("//") }
-      for line in code where line.contains("@Test") || line.contains("@Suite") { usesSwiftTesting = true }
-      // Over the whole text, since white space in a declaration can be a line end.
-      for match in code.joined(separator: "\n").matches(of: #/\b(?:class|extension)\s+(?:\w+\.)*(\w+)|\bfunc(?:\s|\/\*.*?\*\/)+`?(test[^\s`(<]*)`?\s*[(<]|@objc\s*\(\s*(test\w*)\s*\)/#) {
-        if let name = match.1 { type = String(name) }
-        // A method is a test by the name XCTest knows it by, which `@objc(...)` can give it.
-        if let name = match.2 ?? match.3 { functions.append((type, String(name))) }
+  /// What `swift test list` gave for the tests of the package.
+  enum Listed {
+    /// The tests, each by the name the reports have it under.
+    case tests([String])
+    /// The list could not be had, with why.
+    case failed(String)
+    /// Not asked for: the change touches no test target.
+    case notAsked
+  }
+
+  /// The user's arguments for `swift test list`: all but those that narrow which tests are run, with
+  /// their values. The list is to be of every test.
+  static func listArguments(_ arguments: [String]) -> [String] {
+    var out: [String] = []
+    var isValue = false
+    for argument in arguments {
+      if isValue {
+        isValue = false
+      } else if ["--filter", "--skip"].contains(argument) {
+        isValue = true
+      } else if !argument.hasPrefix("--filter=") && !argument.hasPrefix("--skip=") {
+        out.append(argument)
       }
-      self.functions = functions
-      self.usesSwiftTesting = usesSwiftTesting
     }
+    return out
+  }
 
-    /// What XCTest names a test of this file, where the type it is written in is known.
-    func names(of function: (type: String?, name: String)) -> (exact: String?, ending: String) {
-      (function.type.map { "-[\(module).\($0) \(function.name)]" }, " \(function.name)]")
+  /// The tests in the output of `swift test list`, each by the name the reports have it under.
+  ///
+  /// A line of the list is `Module.Class/method` for an XCTest test, which a report has as
+  /// `-[Module.Class method]`. A Swift Testing test's line ends with its parameters in brackets:
+  /// `Module.Suite/function()`, with `/` between nested suites, and `Module.function()` in no suite.
+  /// A report has it as `Module.Suite.Inner/function()` and `Module/function()`. A line that is neither
+  /// is not a test's.
+  static func tests(inList output: String) -> [String] {
+    output.lines.compactMap { line in
+      if let match = line.wholeMatch(of: #/(\w+(?:\.[^\s\/]+)+)\/([^\s\/()]+)/#) { return "-[\(match.1) \(match.2)]" }
+      guard let match = line.wholeMatch(of: #/(\w+)([.\/].*)?[.\/]([^.\/]+\(.*\))/#) else { return nil }
+      let suites = (match.2.map(String.init) ?? "").replacing("/", with: ".")
+      return "\(match.1)\(suites)/\(match.3)"
     }
   }
 
@@ -415,8 +434,9 @@ public struct FailBeforeRun {
   ///   - with: the reports of the run with the change, which passed.
   ///   - without: the reports of the run without it, of which at least one file was there.
   ///   - touched: the test files the change touched.
+  ///   - listed: the package's tests by `swift test list`, which is asked if a test file was touched.
   static func compare(
-    with: TestReport, without: TestReport, withoutStatus: Int32, touched: [TouchedTests]
+    with: TestReport, without: TestReport, withoutStatus: Int32, touched: [TouchedTests], listed: Listed = .notAsked
   ) -> (result: FailBeforeReport.Result, reason: String?, failed: [String], notReported: Int) {
     var entriesWith: [String: Int] = [:]
     for testCase in with.cases { entriesWith[testCase.name, default: 0] += 1 }
@@ -501,32 +521,34 @@ public struct FailBeforeRun {
       return answer(.notDeterminable, "no test passed with the change, so that none fails without it says nothing")
     }
     let passedCases = with.passed
-    // A change to tests that did not run is never "no test fails". Every test a touched file defines has
-    // to have passed with the change.
-    for file in touched {
-      if file.usesSwiftTesting {
+    // A change to tests that did not run is never "no test fails". Every test of a test target the change
+    // touches has to have passed with the change, as often as `swift test` lists it. By target and not
+    // by file: the list does not say which file a test is in.
+    var passedByName: [String: Int] = [:]
+    for testCase in passedCases { passedByName[testCase.name, default: 0] += 1 }
+    for module in Set(touched.map(\.module)).sorted() {
+      let file = touched.filter { $0.module == module }.map(\.file).sorted()[0]
+      let says = "so that every test passes without the change says nothing of them"
+      let tests: [String]
+      switch listed {
+      case .tests(let all): tests = all.filter { $0.hasPrefix("-[\(module).") || $0.hasPrefix("\(module).") || $0.hasPrefix("\(module)/") }
+      case .failed(let why):
+        return answer(.notDeterminable, "the change touches \(file), and the tests of its target \(module) could not be listed (\(why)), \(says)")
+      case .notAsked:
+        return answer(.notDeterminable, "the change touches \(file), and the tests of its target \(module) were not listed, \(says)")
+      }
+      guard !tests.isEmpty else {
+        return answer(.notDeterminable, "the change touches \(file), and swift test lists no test of its target \(module), \(says)")
+      }
+      var wanted: [String: Int] = [:]
+      for name in tests { wanted[name, default: 0] += 1 }
+      let missing = wanted.filter { passedByName[$0.key, default: 0] < $0.value }
+      if let name = missing.keys.sorted().first {
         return answer(
           .notDeterminable,
-          "the change touches Swift Testing tests in \(file.file), and which tests that file defines is not worked out")
-      }
-      let ofModule = passedCases.filter { $0.name.hasPrefix("-[\(file.module).") }
-      guard !ofModule.isEmpty else {
-        return answer(
-          .notDeterminable,
-          "the change touches \(file.file), and no XCTest test of its target passed with the change, so that "
-            + "every test passes without the change says nothing of it")
-      }
-      for function in file.functions {
-        // By its full name where the file says which type it is in. A test of the same name in another
-        // type does not stand in for it.
-        let names = file.names(of: function)
-        let ran = ofModule.contains { names.exact.map($0.name.elementsEqual) ?? $0.name.hasSuffix(names.ending) }
-        guard ran else {
-          return answer(
-            .notDeterminable,
-            "the change touches \(file.file), and its test \(function.name) did not pass with the change (it did "
-              + "not run, or was skipped), so that every test passes without the change says nothing of it")
-        }
+          "the change touches \(file), and \(missing.reduce(0) { $0 + $1.value - passedByName[$1.key, default: 0] }) of the \(tests.count) "
+            + "tests swift test lists for its target "
+            + "\(module) did not pass with the change (the first is \(name)): they did not run, or were skipped, \(says)")
       }
     }
     return answer(.noTestNotices)
