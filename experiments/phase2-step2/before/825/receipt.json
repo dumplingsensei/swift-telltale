@@ -1,0 +1,27 @@
+{
+  "commit" : "13045ef84c29b40560dbf854a84d83ac25076204",
+  "mergeBase" : "24b919a5bad7451fcea0d18547a665bbc02c5cdb",
+  "schema" : "telltale.receipt/1",
+  "testArguments" : [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections",
+    "--filter",
+    "^(HeapTests)\\."
+  ],
+  "withoutTheChange" : {
+    "buildErrors" : [
+
+    ],
+    "filesKept" : 1,
+    "filesUndone" : 1,
+    "result" : "noTestNotices",
+    "tests" : {
+      "failWithoutIt" : [
+
+      ],
+      "notReportedWithoutIt" : 0,
+      "passedWithTheChange" : 36,
+      "withTheChange" : 36
+    }
+  }
+}

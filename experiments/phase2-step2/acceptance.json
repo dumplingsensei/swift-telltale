@@ -1,0 +1,41 @@
+{
+ "W1. The heading": {
+  "result": "pass",
+  "evidence": "each of the six summaries has the new heading once and the old one nowhere"
+ },
+ "W2. A test passes": {
+  "result": "pass",
+  "evidence": "129 of 129, 58 of 58 and 36 of 36 tests pass; no summary says succeed"
+ },
+ "W3. Nothing but a test passes": {
+  "result": "pass",
+  "evidence": "the check finds the 8 sentences it must, 2 more added after a review, and none of the 3 it must not; in the six receipts' own words no score, safe or verified, and a form of pass 3 times, each of a test"
+ },
+ "W4. Nothing else is different": {
+  "result": "pass",
+  "evidence": "receipt.json and receipt.sarif are the same bytes as before; each summary is the one before with the heading and the word replaced"
+ },
+ "W5. Step 1's other expectations hold": {
+  "result": "pass",
+  "evidence": [
+   "R1: the mutation section as step 1 recorded it; tests fail without the change, two named, none in no report",
+   "R2: pass",
+   "R3: pass",
+   "R4: pass",
+   "R5: pass",
+   "R7: pass",
+   "R8: pass",
+   "R9: fail",
+   "R10: pass",
+   "R6 as step 1 wrote it: fail, [\"885: ['pass']\", \"888: ['pass']\", \"825: ['pass']\"]"
+  ]
+ },
+ "W6. The unit tests pass": {
+  "result": "pass",
+  "evidence": "130 tests in 17 suites"
+ },
+ "made with": {
+  "commit": "d889e8e95ab52bb8a0a6c55bee7347d4f1d84fff",
+  "code_uncommitted": false
+ }
+}

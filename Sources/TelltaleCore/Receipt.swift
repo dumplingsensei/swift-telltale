@@ -2,8 +2,9 @@ import Foundation
 
 /// What the two checks found for one commit, put together for a reviewer.
 ///
-/// It gives no verdict on the change: it has no "passed" and no score.
-/// Whether what it shows is enough is a policy's to say.
+/// It gives no verdict on the change: a test passes in it, the change
+/// never does, and it has no score. Whether what it shows is enough is a
+/// policy's to say.
 public struct Receipt: Codable, Sendable, Equatable {
   public struct Mismatch: Error, CustomStringConvertible {
     public let description: String
@@ -328,10 +329,10 @@ extension Receipt {
     out.append("")
     if let check = withoutTheChange {
       let tests = check.tests
-      let succeeded = "With the change, \(tests.passedWithTheChange) of \(tests.withTheChange) tests succeed."
+      let passed = "With the change, \(tests.passedWithTheChange) of \(tests.withTheChange) tests pass."
       switch check.result {
       case .testsNotice:
-        out.append("**Tests fail without the change.** \(succeeded) Without it, of those \(tests.passedWithTheChange) by name:")
+        out.append("**Tests fail without the change.** \(passed) Without it, of those \(tests.passedWithTheChange) by name:")
         out.append("")
         out.append("- \(tests.failWithoutIt.count) \(tests.failWithoutIt.count == 1 ? "fails" : "fail")" + (tests.failWithoutIt.isEmpty ? "" : ":"))
         out += Self.names(tests.failWithoutIt)
@@ -339,7 +340,7 @@ extension Receipt {
           "- \(tests.notReportedWithoutIt) \(tests.notReportedWithoutIt == 1 ? "is" : "are") in no report of the tests, "
             + "which shows nothing either way")
       case .noTestNotices:
-        out.append("**No test fails without the change.** \(succeeded) Without it, every one of them is reported again and none failed.")
+        out.append("**No test fails without the change.** \(passed) Without it, every one of them is reported again and none failed.")
       case .doesNotBuildWithoutIt:
         out.append("**Not shown this way.** Without the change the tests do not build, so none of them can say anything:")
         out.append("")
@@ -358,7 +359,7 @@ extension Receipt {
     }
     out.append("")
 
-    out.append("## With each changed line changed")
+    out.append("## With a small change on each changed line")
     out.append("")
     guard let check = withEachLineChanged else {
       out.append("Not run.")

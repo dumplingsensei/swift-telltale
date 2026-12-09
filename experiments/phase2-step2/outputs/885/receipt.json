@@ -1,0 +1,216 @@
+{
+  "commit" : "02363b16ba0682d8bb063a811a7e114f382cc67b",
+  "mergeBase" : "aaba16c8c1798eaf491e0573bb8eac394bbfc19c",
+  "schema" : "telltale.receipt/1",
+  "testArguments" : [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections",
+    "--filter",
+    "^(BitCollectionsTests)\\."
+  ],
+  "withEachLineChanged" : {
+    "coverageRead" : true,
+    "judged" : true,
+    "lines" : {
+      "blankOrComment" : 13,
+      "changed" : 34,
+      "notDeterminable" : 0,
+      "proven" : 2,
+      "unnoticed" : 8,
+      "withMutants" : 10,
+      "withoutMutants" : 11
+    },
+    "mutants" : {
+      "killed" : 15,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 12,
+      "testedButNotReported" : 0,
+      "total" : 27
+    },
+    "notDeterminable" : [
+
+    ],
+    "proven" : [
+      {
+        "line" : 19,
+        "path" : "Sources/InternalCollectionsUtilities/Range+Extras.swift"
+      },
+      {
+        "line" : 20,
+        "path" : "Sources/InternalCollectionsUtilities/Range+Extras.swift"
+      }
+    ],
+    "unnoticed" : [
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "self.count == c",
+            "blockEntered" : true,
+            "column" : 33,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 925,
+        "path" : "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+        "text" : "guard let c = other._count, self.count == c else { return false }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "self.count <= c",
+            "blockEntered" : true,
+            "column" : 13,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          },
+          {
+            "after" : "<",
+            "before" : "<=",
+            "blockEntered" : true,
+            "column" : 24,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 1004,
+        "path" : "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+        "text" : "guard self.count <= c else { return false }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "_bits.isSubset(of: other)",
+            "blockEntered" : true,
+            "column" : 12,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 1006,
+        "path" : "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+        "text" : "return _bits.isSubset(of: other)"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "self.count >= c",
+            "blockEntered" : true,
+            "column" : 33,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          },
+          {
+            "after" : ">",
+            "before" : ">=",
+            "blockEntered" : true,
+            "column" : 44,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 1087,
+        "path" : "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+        "text" : "guard let c = other._count, self.count >= c else { return false }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "_bits.isSuperset(of: other)",
+            "blockEntered" : true,
+            "column" : 12,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 1088,
+        "path" : "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+        "text" : "return _bits.isSuperset(of: other)"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "<=",
+            "before" : "<",
+            "blockEntered" : true,
+            "column" : 24,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          },
+          {
+            "after" : "!=",
+            "before" : "<",
+            "blockEntered" : true,
+            "column" : 24,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 1179,
+        "path" : "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+        "text" : "guard self.count < c else { return false }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : ">=",
+            "before" : ">",
+            "blockEntered" : true,
+            "column" : 44,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          },
+          {
+            "after" : "!=",
+            "before" : ">",
+            "blockEntered" : true,
+            "column" : 44,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 1270,
+        "path" : "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+        "text" : "guard let c = other._count, self.count > c else { return false }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "_bits.isStrictSuperset(of: other)",
+            "blockEntered" : true,
+            "column" : 12,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 1271,
+        "path" : "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+        "text" : "return _bits.isStrictSuperset(of: other)"
+      }
+    ]
+  },
+  "withoutTheChange" : {
+    "buildErrors" : [
+
+    ],
+    "filesKept" : 1,
+    "filesUndone" : 3,
+    "result" : "testsNotice",
+    "tests" : {
+      "failWithoutIt" : [
+        "-[BitCollectionsTests.BitSetCountedTests test_isEqual]",
+        "-[BitCollectionsTests.BitSetCountedTests test_isStrictSubset]"
+      ],
+      "notReportedWithoutIt" : 0,
+      "passedWithTheChange" : 129,
+      "withTheChange" : 129
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "commit" : "b4b7a517c0ded0cded4a391340f57f161dbd831d",
+  "mergeBase" : "3b6d7e140ae40dc5da2e94cd390b29db6ea0cf76",
+  "schema" : "telltale.receipt/1",
+  "testArguments" : [
+
+  ],
+  "withEachLineChanged" : {
+    "coverageRead" : false,
+    "judged" : false,
+    "lines" : {
+      "blankOrComment" : 5,
+      "changed" : 33,
+      "notDeterminable" : 1,
+      "proven" : 0,
+      "unnoticed" : 0,
+      "withMutants" : 1,
+      "withoutMutants" : 27
+    },
+    "mutants" : {
+      "killed" : 0,
+      "notDeterminable" : 1,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 1
+    },
+    "notDeterminable" : [
+      {
+        "changes" : [
+          {
+            "after" : "0",
+            "before" : "a + b",
+            "column" : 3,
+            "detail" : "the build with the switches in it failed, and no mutant could be blamed: something no mutant is to blame for",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 28,
+        "path" : "Sources/Lib/Lib.swift",
+        "text" : "a + b"
+      }
+    ],
+    "proven" : [
+
+    ],
+    "reason" : "the build with the switches in it failed, and no mutant could be blamed: something no mutant is to blame for",
+    "unnoticed" : [
+
+    ]
+  }
+}

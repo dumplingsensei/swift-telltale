@@ -1,0 +1,25 @@
+{
+  "commit" : "0cbcf671a84591a4d0811c571f8e64298d341dba",
+  "mergeBase" : "77b51c56e3ea392865296f48bd1b238204ff5e45",
+  "schema" : "telltale.receipt/1",
+  "testArguments" : [
+
+  ],
+  "withoutTheChange" : {
+    "buildErrors" : [
+
+    ],
+    "filesKept" : 1,
+    "filesUndone" : 0,
+    "reason" : "the change touches no file but tests and manifests, so there is nothing to undo",
+    "result" : "notDeterminable",
+    "tests" : {
+      "failWithoutIt" : [
+
+      ],
+      "notReportedWithoutIt" : 0,
+      "passedWithTheChange" : 3,
+      "withTheChange" : 3
+    }
+  }
+}
