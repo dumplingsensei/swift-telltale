@@ -586,3 +586,11 @@ Triage, for the later stage:
 4. Wrap SwiftMutator. Check M4 of the trial is amended from six classes to
    the four of rule 2, against the trial's rule as written. The wrapper never
    reports how a mutant was killed.
+5. Merge with merge commits, not squashes: the order of commits is the
+   record that expectations were written before code.
+6. After the wrapper: line coverage, then fail-before in the tool, then
+   Phase 2.
+7. Coverage keeps changing a verdict, from survived to not reached, as step
+   4 built it. The alternative, verdicts from the tool's record alone with
+   coverage as a note, was offered and not taken. The output carries both
+   observations, so the other reading can be made from it.
