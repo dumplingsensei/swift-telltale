@@ -219,8 +219,8 @@ out after both builds, with the wrong reason. It is now checked first.
 | Case | Phase 0, three builds and a confirming run | Here, two builds |
 |---|---|---|
 | #888 | 95 s | 62 s |
-| #885 | 122 s | 78 s |
-| #825 | 78 s | 66 s |
+| #885 | 122 s | 77 s |
+| #825 | 78 s | 65 s |
 | #827 | 93 s | 65 s |
 
 ## Limits
