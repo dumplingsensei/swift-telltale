@@ -2,9 +2,9 @@
  "C1. The early-return package": {
   "result": "pass",
   "evidence": [
-   "6 below the return every test takes: ['notReached'], ranInBaseline False",
-   "10 ran: ['killed', 'survived'], ranInBaseline True",
-   "4 in a function no test calls: ['notReached'], ranInBaseline False",
+   "6 below the return every test takes: ['notReached'], ranInBaseline False, blockEntered True",
+   "10 ran: ['killed', 'survived'], ranInBaseline True, blockEntered True",
+   "4 in a function no test calls: ['notReached'], ranInBaseline False, blockEntered False",
    "with step 3's wrapper the 6 below the return were survived"
   ]
  },
@@ -18,7 +18,7 @@
  "C3. swift-collections #888": {
   "result": "pass",
   "evidence": [
-   "4 mutants at 172e2d0ef, each as in run G of step 2: {'killed': 4, 'survived': 0, 'notReached': 0, 'notDeterminable': 0}; 90.5 s",
+   "4 mutants at 172e2d0ef, each as in run G of step 2: {'killed': 4, 'survived': 0, 'notReached': 0, 'notDeterminable': 0}; 91.0 s",
    "4 killed with ranInBaseline True"
   ]
  },
@@ -38,7 +38,7 @@
    "BitSet.Counted.swift:1270:44 > to >=: survived",
    "BitSet.Counted.swift:1270:44 > to !=: survived",
    "BitSet.Counted.swift:1271:12 _bits.isStrictSuperset(of: other) to true: survived",
-   "371.3 s"
+   "367.1 s"
   ]
  },
  "C5. Coverage that contradicts a killed mutant is not used (unit tests; half of C5 was wrong, see the report)": {
@@ -52,6 +52,10 @@
  "Added after review. A line that starts in code that did not run and goes on with code that did": {
   "result": "pass",
   "evidence": "3 mutants on the line that goes on with code that ran: survived, ranInBaseline true; 2 on the line that did not run: not reached, false"
+ },
+ "Added after the second review. Code that runs at another time than it is written in": {
+  "result": "pass",
+  "evidence": "1 mutants in the capture list of a closure that is never called: survived, with no answer from coverage"
  },
  "C7. Step 3: lines": {
   "result": "pass",
@@ -76,16 +80,16 @@
    "other-baseline: nothing judged, exit status 1: the unchanged project ran 5 tests and the build with the switches in it ran 5, or with other outcomes (for one: -[LibTests.LibTests testPick])",
    "scratch-path: refused before anything was built, exit status 2",
    "existing-out: refused, and what --out named was left as it was, exit status 2",
-   "unit tests: 83 passed, among them the 4 that hold the demotions"
+   "unit tests: 85 passed, among them the 4 that hold the demotions"
   ]
  },
  "C7. Step 3: nothing private in these outputs": {
   "result": "pass",
-  "evidence": "9 outputs hold none of this machine's folders or names, and nothing that reads as an absolute path"
+  "evidence": "10 outputs hold none of this machine's folders or names, and nothing that reads as an absolute path"
  },
  "The runs are of this code": {
   "result": "pass",
-  "evidence": "all 12 cases ran with the code of the commit checked out"
+  "evidence": "all 13 cases ran with the code of the commit checked out"
  },
  "runs": {
   "unit": {
@@ -93,44 +97,54 @@
    "wall_s": 2.7,
    "test_runs": [
     [
-     "83",
+     "85",
      "13",
      "passed"
     ]
    ],
-   "commit": "5b0100bc06519f4c0ffd133f0313070fb4e1f139",
+   "commit": "9e8c4fd4b4dc433b538630806ed35afe02d82c0f",
    "code_uncommitted": false
   },
   "early": {
    "exit_status": 0,
-   "wall_s": 22.9,
+   "wall_s": 22.7,
    "arguments_after_swift_test": [],
    "base": "HEAD^",
    "head": "97c87accab8ab1d9a65778c3a86170ac8bb4c610",
    "tool": "SwiftMutator",
-   "commit": "5b0100bc06519f4c0ffd133f0313070fb4e1f139",
+   "commit": "9e8c4fd4b4dc433b538630806ed35afe02d82c0f",
    "code_uncommitted": false
   },
   "resumed": {
    "exit_status": 0,
-   "wall_s": 20.3,
+   "wall_s": 20.5,
    "arguments_after_swift_test": [],
    "base": "HEAD^",
    "head": "cb5c2d357f15ca629b193a362cf2dd9e7c58d8d7",
    "tool": "SwiftMutator",
-   "commit": "5b0100bc06519f4c0ffd133f0313070fb4e1f139",
+   "commit": "9e8c4fd4b4dc433b538630806ed35afe02d82c0f",
+   "code_uncommitted": false
+  },
+  "capture": {
+   "exit_status": 0,
+   "wall_s": 19.4,
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "598b4fbf54a182cb9d84a420bfeec79e4f902d21",
+   "tool": "SwiftMutator",
+   "commit": "097a83f1b1fa2d7d07bcda6d9e890a6fd55bd8a1",
    "code_uncommitted": false
   },
   "no-coverage": {
    "exit_status": 0,
-   "wall_s": 21.7,
+   "wall_s": 22.1,
    "arguments_after_swift_test": [
     "--disable-code-coverage"
    ],
    "base": "HEAD^",
    "head": "97c87accab8ab1d9a65778c3a86170ac8bb4c610",
    "tool": "SwiftMutator",
-   "commit": "5b0100bc06519f4c0ffd133f0313070fb4e1f139",
+   "commit": "9e8c4fd4b4dc433b538630806ed35afe02d82c0f",
    "code_uncommitted": false
   },
   "fixture": {
@@ -140,12 +154,12 @@
    "base": "HEAD^",
    "head": "b4b7a517c0ded0cded4a391340f57f161dbd831d",
    "tool": "SwiftMutator",
-   "commit": "5b0100bc06519f4c0ffd133f0313070fb4e1f139",
+   "commit": "9e8c4fd4b4dc433b538630806ed35afe02d82c0f",
    "code_uncommitted": false
   },
   "888": {
    "exit_status": 0,
-   "wall_s": 90.5,
+   "wall_s": 91.0,
    "arguments_after_swift_test": [
     "--traits",
     "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections",
@@ -155,12 +169,12 @@
    "base": "187c38b16",
    "head": "172e2d0efe7f24a099bc96b3b43d163eb0552e88",
    "tool": "SwiftMutator",
-   "commit": "5b0100bc06519f4c0ffd133f0313070fb4e1f139",
+   "commit": "097a83f1b1fa2d7d07bcda6d9e890a6fd55bd8a1",
    "code_uncommitted": false
   },
   "885": {
    "exit_status": 0,
-   "wall_s": 371.3,
+   "wall_s": 367.1,
    "arguments_after_swift_test": [
     "--traits",
     "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections",
@@ -170,27 +184,27 @@
    "base": "aaba16c8c",
    "head": "02363b16ba0682d8bb063a811a7e114f382cc67b",
    "tool": "SwiftMutator",
-   "commit": "5b0100bc06519f4c0ffd133f0313070fb4e1f139",
+   "commit": "097a83f1b1fa2d7d07bcda6d9e890a6fd55bd8a1",
    "code_uncommitted": false
   },
   "failing": {
    "exit_status": 1,
-   "wall_s": 9.6,
+   "wall_s": 9.7,
    "arguments_after_swift_test": [],
    "base": "HEAD~2",
    "head": "4c121312f735b2d276c2cb9eec45e3c434caa9b2",
    "tool": "SwiftMutator",
-   "commit": "5b0100bc06519f4c0ffd133f0313070fb4e1f139",
+   "commit": "097a83f1b1fa2d7d07bcda6d9e890a6fd55bd8a1",
    "code_uncommitted": false
   },
   "unblamable": {
    "exit_status": 1,
-   "wall_s": 10.4,
+   "wall_s": 10.7,
    "arguments_after_swift_test": [],
    "base": "HEAD^",
    "head": "b4b7a517c0ded0cded4a391340f57f161dbd831d",
    "tool": "the stand-in",
-   "commit": "5b0100bc06519f4c0ffd133f0313070fb4e1f139",
+   "commit": "097a83f1b1fa2d7d07bcda6d9e890a6fd55bd8a1",
    "code_uncommitted": false
   },
   "other-baseline": {
@@ -200,7 +214,7 @@
    "base": "HEAD^",
    "head": "b4b7a517c0ded0cded4a391340f57f161dbd831d",
    "tool": "the stand-in",
-   "commit": "5b0100bc06519f4c0ffd133f0313070fb4e1f139",
+   "commit": "097a83f1b1fa2d7d07bcda6d9e890a6fd55bd8a1",
    "code_uncommitted": false
   },
   "scratch-path": {
@@ -213,7 +227,7 @@
    "base": "HEAD^",
    "head": "b4b7a517c0ded0cded4a391340f57f161dbd831d",
    "tool": "SwiftMutator",
-   "commit": "5b0100bc06519f4c0ffd133f0313070fb4e1f139",
+   "commit": "097a83f1b1fa2d7d07bcda6d9e890a6fd55bd8a1",
    "code_uncommitted": false
   },
   "existing-out": {
@@ -223,7 +237,7 @@
    "base": "HEAD^",
    "head": "b4b7a517c0ded0cded4a391340f57f161dbd831d",
    "tool": "SwiftMutator",
-   "commit": "5b0100bc06519f4c0ffd133f0313070fb4e1f139",
+   "commit": "097a83f1b1fa2d7d07bcda6d9e890a6fd55bd8a1",
    "code_uncommitted": false
   },
   "early-step3": {

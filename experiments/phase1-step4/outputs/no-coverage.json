@@ -48,6 +48,7 @@
             {
               "after" : "true",
               "before" : "value == 0",
+              "blockEntered" : true,
               "column" : 6,
               "mutationOperator" : "RelationalOperatorReplacement",
               "verdict" : "survived"
@@ -55,6 +56,7 @@
             {
               "after" : "false",
               "before" : "value == 0",
+              "blockEntered" : true,
               "column" : 16,
               "mutationOperator" : "RelationalOperatorReplacement",
               "verdict" : "killed"
@@ -62,6 +64,7 @@
             {
               "after" : "0",
               "before" : "42",
+              "blockEntered" : true,
               "column" : 26,
               "mutationOperator" : "ReplaceReturnValue",
               "verdict" : "killed"
@@ -75,6 +78,7 @@
             {
               "after" : "0",
               "before" : "value + 1",
+              "blockEntered" : true,
               "column" : 10,
               "mutationOperator" : "ReplaceReturnValue",
               "verdict" : "survived"
@@ -82,6 +86,7 @@
             {
               "after" : "-",
               "before" : "+",
+              "blockEntered" : true,
               "column" : 16,
               "mutationOperator" : "ChangeArithmeticOperator",
               "verdict" : "survived"
@@ -95,6 +100,7 @@
             {
               "after" : "true",
               "before" : "value == 0",
+              "blockEntered" : true,
               "column" : 6,
               "mutationOperator" : "RelationalOperatorReplacement",
               "verdict" : "survived"
@@ -102,6 +108,7 @@
             {
               "after" : "false",
               "before" : "value == 0",
+              "blockEntered" : true,
               "column" : 16,
               "mutationOperator" : "RelationalOperatorReplacement",
               "verdict" : "killed"
@@ -109,6 +116,7 @@
             {
               "after" : "0",
               "before" : "42",
+              "blockEntered" : true,
               "column" : 26,
               "mutationOperator" : "ReplaceReturnValue",
               "verdict" : "killed"
@@ -122,6 +130,7 @@
             {
               "after" : "0",
               "before" : "value + 1",
+              "blockEntered" : true,
               "column" : 10,
               "mutationOperator" : "ReplaceReturnValue",
               "verdict" : "survived"
@@ -129,6 +138,7 @@
             {
               "after" : "-",
               "before" : "+",
+              "blockEntered" : true,
               "column" : 16,
               "mutationOperator" : "ChangeArithmeticOperator",
               "verdict" : "survived"
@@ -142,6 +152,7 @@
             {
               "after" : "0",
               "before" : "a + b",
+              "blockEntered" : true,
               "column" : 3,
               "mutationOperator" : "ReplaceReturnValue",
               "verdict" : "killed"
@@ -155,6 +166,7 @@
             {
               "after" : "true",
               "before" : "value == 0",
+              "blockEntered" : true,
               "column" : 6,
               "mutationOperator" : "RelationalOperatorReplacement",
               "verdict" : "survived"
@@ -162,6 +174,7 @@
             {
               "after" : "false",
               "before" : "value == 0",
+              "blockEntered" : true,
               "column" : 16,
               "mutationOperator" : "RelationalOperatorReplacement",
               "verdict" : "killed"
@@ -169,6 +182,7 @@
             {
               "after" : "0",
               "before" : "42",
+              "blockEntered" : true,
               "column" : 26,
               "mutationOperator" : "ReplaceReturnValue",
               "verdict" : "killed"
@@ -182,6 +196,7 @@
             {
               "after" : "0",
               "before" : "value + 1",
+              "blockEntered" : true,
               "column" : 10,
               "mutationOperator" : "ReplaceReturnValue",
               "verdict" : "survived"
@@ -189,6 +204,7 @@
             {
               "after" : "-",
               "before" : "+",
+              "blockEntered" : true,
               "column" : 16,
               "mutationOperator" : "ChangeArithmeticOperator",
               "verdict" : "survived"
@@ -202,6 +218,7 @@
             {
               "after" : "0",
               "before" : "x + 1",
+              "blockEntered" : false,
               "column" : 3,
               "mutationOperator" : "ReplaceReturnValue",
               "verdict" : "notReached"
@@ -209,6 +226,7 @@
             {
               "after" : "-",
               "before" : "+",
+              "blockEntered" : false,
               "column" : 5,
               "mutationOperator" : "ChangeArithmeticOperator",
               "verdict" : "notReached"
@@ -222,6 +240,7 @@
             {
               "after" : "0",
               "before" : "x + 1",
+              "blockEntered" : false,
               "column" : 3,
               "mutationOperator" : "ReplaceReturnValue",
               "verdict" : "notReached"
@@ -229,6 +248,7 @@
             {
               "after" : "-",
               "before" : "+",
+              "blockEntered" : false,
               "column" : 5,
               "mutationOperator" : "ChangeArithmeticOperator",
               "verdict" : "notReached"

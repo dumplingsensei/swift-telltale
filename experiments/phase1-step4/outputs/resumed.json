@@ -47,6 +47,7 @@
             {
               "after" : "0",
               "before" : "3",
+              "blockEntered" : true,
               "column" : 29,
               "mutationOperator" : "ReplaceReturnValue",
               "ranInBaseline" : true,
@@ -61,6 +62,7 @@
             {
               "after" : "||",
               "before" : "&&",
+              "blockEntered" : true,
               "column" : 12,
               "mutationOperator" : "ChangeLogicalConnector",
               "ranInBaseline" : true,
@@ -75,6 +77,7 @@
             {
               "after" : "true",
               "before" : "seed() == 0",
+              "blockEntered" : true,
               "column" : 5,
               "detail" : "a test entered the block it is in, and no code on its line ran in the unchanged project's test run",
               "mutationOperator" : "RelationalOperatorReplacement",
@@ -84,6 +87,7 @@
             {
               "after" : "false",
               "before" : "seed() == 0",
+              "blockEntered" : true,
               "column" : 16,
               "detail" : "a test entered the block it is in, and no code on its line ran in the unchanged project's test run",
               "mutationOperator" : "RelationalOperatorReplacement",
@@ -99,6 +103,7 @@
             {
               "after" : "removed line",
               "before" : "_ = left && ( seed() == 0 );",
+              "blockEntered" : true,
               "column" : 6,
               "mutationOperator" : "RemoveSideEffects",
               "ranInBaseline" : true,
@@ -107,6 +112,7 @@
             {
               "after" : "0",
               "before" : "n + 45",
+              "blockEntered" : true,
               "column" : 13,
               "mutationOperator" : "ReplaceReturnValue",
               "ranInBaseline" : true,
@@ -115,6 +121,7 @@
             {
               "after" : "-",
               "before" : "+",
+              "blockEntered" : true,
               "column" : 15,
               "mutationOperator" : "ChangeArithmeticOperator",
               "ranInBaseline" : true,

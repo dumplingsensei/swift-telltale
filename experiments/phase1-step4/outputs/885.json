@@ -47,6 +47,7 @@
             {
               "after" : "true",
               "before" : "self.count == c",
+              "blockEntered" : true,
               "column" : 33,
               "mutationOperator" : "RelationalOperatorReplacement",
               "ranInBaseline" : true,
@@ -55,6 +56,7 @@
             {
               "after" : "false",
               "before" : "self.count == c",
+              "blockEntered" : true,
               "column" : 48,
               "mutationOperator" : "RelationalOperatorReplacement",
               "ranInBaseline" : true,
@@ -63,6 +65,7 @@
             {
               "after" : "true",
               "before" : "false",
+              "blockEntered" : true,
               "column" : 63,
               "mutationOperator" : "FlipBooleanLiteral",
               "ranInBaseline" : true,
@@ -77,6 +80,7 @@
             {
               "after" : "true",
               "before" : "self.count <= c",
+              "blockEntered" : true,
               "column" : 13,
               "mutationOperator" : "RelationalOperatorReplacement",
               "ranInBaseline" : true,
@@ -85,6 +89,7 @@
             {
               "after" : "<",
               "before" : "<=",
+              "blockEntered" : true,
               "column" : 24,
               "mutationOperator" : "RelationalBoundary",
               "ranInBaseline" : true,
@@ -93,6 +98,7 @@
             {
               "after" : "==",
               "before" : "<=",
+              "blockEntered" : true,
               "column" : 24,
               "mutationOperator" : "RelationalOperatorReplacement",
               "ranInBaseline" : true,
@@ -101,6 +107,7 @@
             {
               "after" : "true",
               "before" : "false",
+              "blockEntered" : true,
               "column" : 43,
               "mutationOperator" : "FlipBooleanLiteral",
               "ranInBaseline" : true,
@@ -115,6 +122,7 @@
             {
               "after" : "true",
               "before" : "_bits.isSubset(of: other)",
+              "blockEntered" : true,
               "column" : 12,
               "mutationOperator" : "ReplaceBooleanValue",
               "ranInBaseline" : true,
@@ -123,6 +131,7 @@
             {
               "after" : "false",
               "before" : "_bits.isSubset(of: other)",
+              "blockEntered" : true,
               "column" : 37,
               "mutationOperator" : "ReplaceBooleanValue",
               "ranInBaseline" : true,
@@ -137,6 +146,7 @@
             {
               "after" : "true",
               "before" : "self.count >= c",
+              "blockEntered" : true,
               "column" : 33,
               "mutationOperator" : "RelationalOperatorReplacement",
               "ranInBaseline" : true,
@@ -145,6 +155,7 @@
             {
               "after" : ">",
               "before" : ">=",
+              "blockEntered" : true,
               "column" : 44,
               "mutationOperator" : "RelationalBoundary",
               "ranInBaseline" : true,
@@ -153,6 +164,7 @@
             {
               "after" : "==",
               "before" : ">=",
+              "blockEntered" : true,
               "column" : 44,
               "mutationOperator" : "RelationalOperatorReplacement",
               "ranInBaseline" : true,
@@ -161,6 +173,7 @@
             {
               "after" : "true",
               "before" : "false",
+              "blockEntered" : true,
               "column" : 63,
               "mutationOperator" : "FlipBooleanLiteral",
               "ranInBaseline" : true,
@@ -175,6 +188,7 @@
             {
               "after" : "true",
               "before" : "_bits.isSuperset(of: other)",
+              "blockEntered" : true,
               "column" : 12,
               "mutationOperator" : "ReplaceBooleanValue",
               "ranInBaseline" : true,
@@ -183,6 +197,7 @@
             {
               "after" : "false",
               "before" : "_bits.isSuperset(of: other)",
+              "blockEntered" : true,
               "column" : 39,
               "mutationOperator" : "ReplaceBooleanValue",
               "ranInBaseline" : true,
@@ -197,6 +212,7 @@
             {
               "after" : "<=",
               "before" : "<",
+              "blockEntered" : true,
               "column" : 24,
               "mutationOperator" : "RelationalBoundary",
               "ranInBaseline" : true,
@@ -205,6 +221,7 @@
             {
               "after" : "!=",
               "before" : "<",
+              "blockEntered" : true,
               "column" : 24,
               "mutationOperator" : "RelationalOperatorReplacement",
               "ranInBaseline" : true,
@@ -213,6 +230,7 @@
             {
               "after" : "false",
               "before" : "self.count < c",
+              "blockEntered" : true,
               "column" : 27,
               "mutationOperator" : "RelationalOperatorReplacement",
               "ranInBaseline" : true,
@@ -221,6 +239,7 @@
             {
               "after" : "true",
               "before" : "false",
+              "blockEntered" : true,
               "column" : 42,
               "mutationOperator" : "FlipBooleanLiteral",
               "ranInBaseline" : true,
@@ -235,6 +254,7 @@
             {
               "after" : ">=",
               "before" : ">",
+              "blockEntered" : true,
               "column" : 44,
               "mutationOperator" : "RelationalBoundary",
               "ranInBaseline" : true,
@@ -243,6 +263,7 @@
             {
               "after" : "!=",
               "before" : ">",
+              "blockEntered" : true,
               "column" : 44,
               "mutationOperator" : "RelationalOperatorReplacement",
               "ranInBaseline" : true,
@@ -251,6 +272,7 @@
             {
               "after" : "false",
               "before" : "self.count > c",
+              "blockEntered" : true,
               "column" : 47,
               "mutationOperator" : "RelationalOperatorReplacement",
               "ranInBaseline" : true,
@@ -259,6 +281,7 @@
             {
               "after" : "true",
               "before" : "false",
+              "blockEntered" : true,
               "column" : 62,
               "mutationOperator" : "FlipBooleanLiteral",
               "ranInBaseline" : true,
@@ -273,6 +296,7 @@
             {
               "after" : "true",
               "before" : "_bits.isStrictSuperset(of: other)",
+              "blockEntered" : true,
               "column" : 12,
               "mutationOperator" : "ReplaceBooleanValue",
               "ranInBaseline" : true,
@@ -281,6 +305,7 @@
             {
               "after" : "false",
               "before" : "_bits.isStrictSuperset(of: other)",
+              "blockEntered" : true,
               "column" : 45,
               "mutationOperator" : "ReplaceBooleanValue",
               "ranInBaseline" : true,
@@ -319,6 +344,7 @@
             {
               "after" : "!(overflow)",
               "before" : "overflow",
+              "blockEntered" : true,
               "column" : 8,
               "mutationOperator" : "NegateConditional",
               "ranInBaseline" : true,
@@ -333,6 +359,7 @@
             {
               "after" : "nil",
               "before" : "r",
+              "blockEntered" : true,
               "column" : 12,
               "mutationOperator" : "ReplaceReturnValue",
               "ranInBaseline" : true,

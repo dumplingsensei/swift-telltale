@@ -376,6 +376,13 @@ Step 4, line coverage, is done (2026-12-09). Full report:
 - Coverage is checked against the mutants before it is used: a killed
   mutant's line has to have run. Where a file's coverage says otherwise it
   is not used. The check is narrow, and a file can pass it and be wrong.
+- Coverage is an aid with known holes. A count belongs to where code is
+  written, and two reviews found code that runs while the place it is
+  written in counts 0: a capture list, a nested function's default
+  argument, a nested type's static property. The wrapper gives no answer
+  for the shapes it knows. Each mutant carries `blockEntered`, the tool's
+  record, and `ranInBaseline`, coverage's, so a "not reached" that rests on
+  the weaker of the two can be told from one that rests on the stronger.
 - In a package made for it, 6 mutants below a return that every test takes
   moved from survived to not reached. On #885 all 12 survivors are on lines
   of which some code ran.
@@ -391,6 +398,8 @@ Open after steps 3 and 4:
 - Coverage is of another build and another run than the mutants'. Code
   that behaves differently when coverage is gathered can be called "not
   reached" when it ran.
+- The test for code that runs at another time than it is written in is a
+  list of shapes on the source text. A parser would do it properly.
 - A line is the unit of leaving out, so mutants that compile are lost with
   one on their line that does not.
 - Flaky tests are not handled.

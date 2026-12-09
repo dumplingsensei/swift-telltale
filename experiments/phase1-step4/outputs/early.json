@@ -47,6 +47,7 @@
             {
               "after" : "true",
               "before" : "value == 0",
+              "blockEntered" : true,
               "column" : 6,
               "mutationOperator" : "RelationalOperatorReplacement",
               "ranInBaseline" : true,
@@ -55,6 +56,7 @@
             {
               "after" : "false",
               "before" : "value == 0",
+              "blockEntered" : true,
               "column" : 16,
               "mutationOperator" : "RelationalOperatorReplacement",
               "ranInBaseline" : true,
@@ -63,6 +65,7 @@
             {
               "after" : "0",
               "before" : "42",
+              "blockEntered" : true,
               "column" : 26,
               "mutationOperator" : "ReplaceReturnValue",
               "ranInBaseline" : true,
@@ -77,6 +80,7 @@
             {
               "after" : "0",
               "before" : "value + 1",
+              "blockEntered" : true,
               "column" : 10,
               "detail" : "a test entered the block it is in, and no code on its line ran in the unchanged project's test run",
               "mutationOperator" : "ReplaceReturnValue",
@@ -86,6 +90,7 @@
             {
               "after" : "-",
               "before" : "+",
+              "blockEntered" : true,
               "column" : 16,
               "detail" : "a test entered the block it is in, and no code on its line ran in the unchanged project's test run",
               "mutationOperator" : "ChangeArithmeticOperator",
@@ -101,6 +106,7 @@
             {
               "after" : "true",
               "before" : "value == 0",
+              "blockEntered" : true,
               "column" : 6,
               "mutationOperator" : "RelationalOperatorReplacement",
               "ranInBaseline" : true,
@@ -109,6 +115,7 @@
             {
               "after" : "false",
               "before" : "value == 0",
+              "blockEntered" : true,
               "column" : 16,
               "mutationOperator" : "RelationalOperatorReplacement",
               "ranInBaseline" : true,
@@ -117,6 +124,7 @@
             {
               "after" : "0",
               "before" : "42",
+              "blockEntered" : true,
               "column" : 26,
               "mutationOperator" : "ReplaceReturnValue",
               "ranInBaseline" : true,
@@ -131,6 +139,7 @@
             {
               "after" : "0",
               "before" : "value + 1",
+              "blockEntered" : true,
               "column" : 10,
               "detail" : "a test entered the block it is in, and no code on its line ran in the unchanged project's test run",
               "mutationOperator" : "ReplaceReturnValue",
@@ -140,6 +149,7 @@
             {
               "after" : "-",
               "before" : "+",
+              "blockEntered" : true,
               "column" : 16,
               "detail" : "a test entered the block it is in, and no code on its line ran in the unchanged project's test run",
               "mutationOperator" : "ChangeArithmeticOperator",
@@ -155,6 +165,7 @@
             {
               "after" : "0",
               "before" : "a + b",
+              "blockEntered" : true,
               "column" : 3,
               "mutationOperator" : "ReplaceReturnValue",
               "ranInBaseline" : true,
@@ -169,6 +180,7 @@
             {
               "after" : "true",
               "before" : "value == 0",
+              "blockEntered" : true,
               "column" : 6,
               "mutationOperator" : "RelationalOperatorReplacement",
               "ranInBaseline" : true,
@@ -177,6 +189,7 @@
             {
               "after" : "false",
               "before" : "value == 0",
+              "blockEntered" : true,
               "column" : 16,
               "mutationOperator" : "RelationalOperatorReplacement",
               "ranInBaseline" : true,
@@ -185,6 +198,7 @@
             {
               "after" : "0",
               "before" : "42",
+              "blockEntered" : true,
               "column" : 26,
               "mutationOperator" : "ReplaceReturnValue",
               "ranInBaseline" : true,
@@ -199,6 +213,7 @@
             {
               "after" : "0",
               "before" : "value + 1",
+              "blockEntered" : true,
               "column" : 10,
               "detail" : "a test entered the block it is in, and no code on its line ran in the unchanged project's test run",
               "mutationOperator" : "ReplaceReturnValue",
@@ -208,6 +223,7 @@
             {
               "after" : "-",
               "before" : "+",
+              "blockEntered" : true,
               "column" : 16,
               "detail" : "a test entered the block it is in, and no code on its line ran in the unchanged project's test run",
               "mutationOperator" : "ChangeArithmeticOperator",
@@ -223,6 +239,7 @@
             {
               "after" : "0",
               "before" : "x + 1",
+              "blockEntered" : false,
               "column" : 3,
               "mutationOperator" : "ReplaceReturnValue",
               "ranInBaseline" : false,
@@ -231,6 +248,7 @@
             {
               "after" : "-",
               "before" : "+",
+              "blockEntered" : false,
               "column" : 5,
               "mutationOperator" : "ChangeArithmeticOperator",
               "ranInBaseline" : false,
@@ -245,6 +263,7 @@
             {
               "after" : "0",
               "before" : "x + 1",
+              "blockEntered" : false,
               "column" : 3,
               "mutationOperator" : "ReplaceReturnValue",
               "ranInBaseline" : false,
@@ -253,6 +272,7 @@
             {
               "after" : "-",
               "before" : "+",
+              "blockEntered" : false,
               "column" : 5,
               "mutationOperator" : "ChangeArithmeticOperator",
               "ranInBaseline" : false,

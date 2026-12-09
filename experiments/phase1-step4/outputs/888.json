@@ -47,6 +47,7 @@
             {
               "after" : "+",
               "before" : "-",
+              "blockEntered" : true,
               "column" : 56,
               "mutationOperator" : "ChangeArithmeticOperator",
               "ranInBaseline" : true,
@@ -55,6 +56,7 @@
             {
               "after" : "a.isEmpty ? self.index(pi, offsetBy: ca - a.count) :  i",
               "before" : "a.isEmpty ? i : self.index(pi, offsetBy: ca - a.count)",
+              "blockEntered" : true,
               "column" : 66,
               "mutationOperator" : "SwapTernary",
               "ranInBaseline" : true,
@@ -69,6 +71,7 @@
             {
               "after" : "+",
               "before" : "-",
+              "blockEntered" : true,
               "column" : 57,
               "mutationOperator" : "ChangeArithmeticOperator",
               "ranInBaseline" : true,
@@ -77,6 +80,7 @@
             {
               "after" : "b.isEmpty ? other.index(pj, offsetBy: cb - b.count) :  j",
               "before" : "b.isEmpty ? j : other.index(pj, offsetBy: cb - b.count)",
+              "blockEntered" : true,
               "column" : 67,
               "mutationOperator" : "SwapTernary",
               "ranInBaseline" : true,

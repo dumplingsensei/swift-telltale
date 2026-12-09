@@ -57,6 +57,7 @@
             {
               "after" : "<=",
               "before" : "<",
+              "blockEntered" : true,
               "column" : 13,
               "mutationOperator" : "RelationalBoundary",
               "ranInBaseline" : true,
@@ -65,6 +66,7 @@
             {
               "after" : "!=",
               "before" : "<",
+              "blockEntered" : true,
               "column" : 13,
               "mutationOperator" : "RelationalOperatorReplacement",
               "ranInBaseline" : true,
@@ -73,6 +75,7 @@
             {
               "after" : "false",
               "before" : "a.value < b.value",
+              "blockEntered" : true,
               "column" : 22,
               "mutationOperator" : "RelationalOperatorReplacement",
               "ranInBaseline" : true,
@@ -133,6 +136,7 @@
             {
               "after" : "<=",
               "before" : "<",
+              "blockEntered" : true,
               "column" : 11,
               "mutationOperator" : "RelationalBoundary",
               "ranInBaseline" : true,
@@ -141,6 +145,7 @@
             {
               "after" : "!=",
               "before" : "<",
+              "blockEntered" : true,
               "column" : 11,
               "mutationOperator" : "RelationalOperatorReplacement",
               "ranInBaseline" : true,
@@ -149,6 +154,7 @@
             {
               "after" : "false",
               "before" : "i < n",
+              "blockEntered" : true,
               "column" : 14,
               "mutationOperator" : "RelationalOperatorReplacement",
               "ranInBaseline" : true,
@@ -163,6 +169,7 @@
             {
               "after" : "-",
               "before" : "+",
+              "blockEntered" : true,
               "column" : 11,
               "detail" : "its test run was stopped at the time limit of 20 s",
               "mutationOperator" : "ChangeArithmeticOperator",
@@ -179,6 +186,7 @@
             {
               "after" : "0",
               "before" : "i",
+              "blockEntered" : true,
               "column" : 10,
               "mutationOperator" : "ReplaceReturnValue",
               "ranInBaseline" : true,
@@ -193,6 +201,7 @@
             {
               "after" : "0",
               "before" : "x + 1",
+              "blockEntered" : false,
               "column" : 3,
               "mutationOperator" : "ReplaceReturnValue",
               "ranInBaseline" : false,
@@ -201,6 +210,7 @@
             {
               "after" : "-",
               "before" : "+",
+              "blockEntered" : false,
               "column" : 5,
               "mutationOperator" : "ChangeArithmeticOperator",
               "ranInBaseline" : false,
@@ -215,6 +225,7 @@
             {
               "after" : "0",
               "before" : "a + b",
+              "blockEntered" : true,
               "column" : 3,
               "mutationOperator" : "ReplaceReturnValue",
               "ranInBaseline" : true,
@@ -229,6 +240,7 @@
             {
               "after" : "0",
               "before" : "n - 1",
+              "blockEntered" : true,
               "column" : 3,
               "mutationOperator" : "ReplaceReturnValue",
               "ranInBaseline" : true,
@@ -237,6 +249,7 @@
             {
               "after" : "+",
               "before" : "-",
+              "blockEntered" : true,
               "column" : 5,
               "mutationOperator" : "ChangeArithmeticOperator",
               "ranInBaseline" : true,
