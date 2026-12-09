@@ -56,10 +56,24 @@ changes a result.
 - R1's check of the fail-before section did not look at how many tests
   ran with the change. Here it has to be 129.
 
+## What a review found
+
+One review, by a second model, of this step with the next. Of this step
+it found one thing: the check of W3 did not start a sentence where W3
+says one starts, in two cases. After a colon with no space behind it, and
+at a list item marked with `*`. "For the build, the tests are done:Passed."
+was not found. The check now starts a sentence at each, and has both as
+sentences it must find. The receipts have neither, and W3's result is the
+same.
+
+It also showed sentences the rule cannot find, which is the first limit
+below.
+
 ## Limits
 
 - **W3 is a rule about words.** It keeps "pass" beside the tests. It
-  cannot tell what a sentence means.
+  cannot tell what a sentence means: "the change, unlike the tests,
+  passed" and "the build with tests passes" are not found.
 - **What a receipt quotes is not looked at**: a reason one of the checks
   gave, a test's name, a line of the project. Those are code spans in the
   summary.
@@ -76,6 +90,6 @@ swift build -j 4
 python3 experiments/phase2-step2/accept.py
 ```
 
-It builds nothing but the tool and takes under a minute, most of it the
-unit tests. `before/` was made with `accept.py before` at commit `d997282`,
+It builds the tool and its unit tests and nothing else, and takes under a
+minute. `before/` was made with `accept.py before` at commit `d997282`,
 and can only be made again with the tool of that commit.

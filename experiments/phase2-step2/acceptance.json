@@ -9,7 +9,7 @@
  },
  "W3. Nothing but a test passes": {
   "result": "pass",
-  "evidence": "the check finds the 8 sentences it must and none of the 3 it must not; in the six receipts' own words no score, safe or verified, and a form of pass 3 times, each of a test"
+  "evidence": "the check finds the 8 sentences it must, 2 more added after a review, and none of the 3 it must not; in the six receipts' own words no score, safe or verified, and a form of pass 3 times, each of a test"
  },
  "W4. Nothing else is different": {
   "result": "pass",
@@ -35,7 +35,7 @@
   "evidence": "130 tests in 17 suites"
  },
  "made with": {
-  "commit": "05eb6279589562fbd23b5d38a2bbba8f71be690d",
+  "commit": "d889e8e95ab52bb8a0a6c55bee7347d4f1d84fff",
   "code_uncommitted": false
  }
 }
