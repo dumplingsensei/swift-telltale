@@ -1,0 +1,179 @@
+[
+ {
+  "case": "clean",
+  "build_system": "swiftbuild",
+  "starts_from": "no build folder",
+  "switch_declared": "@usableFromInline internal",
+  "build_ok": true,
+  "build_s": 23.4,
+  "selected_0": {
+   "reading": "mutant off",
+   "failed": 0,
+   "tests_run": 58,
+   "exit_status": 0
+  },
+  "selected_1": {
+   "reading": "mutant on",
+   "failed": 2,
+   "tests_run": 58,
+   "exit_status": 1
+  },
+  "result": "correct"
+ },
+ {
+  "case": "warm",
+  "build_system": "swiftbuild",
+  "starts_from": "uninstrumented build folder",
+  "switch_declared": "@usableFromInline internal",
+  "build_ok": true,
+  "build_s": 21.5,
+  "selected_0": {
+   "reading": "mutant off",
+   "failed": 0,
+   "tests_run": 58,
+   "exit_status": 0
+  },
+  "selected_1": {
+   "reading": "mutant on",
+   "failed": 2,
+   "tests_run": 58,
+   "exit_status": 1
+  },
+  "result": "correct"
+ },
+ {
+  "case": "warm-native",
+  "build_system": "native",
+  "starts_from": "uninstrumented build folder",
+  "switch_declared": "@usableFromInline internal",
+  "build_ok": true,
+  "build_s": 5.9,
+  "selected_0": {
+   "reading": "mutant off",
+   "failed": 0,
+   "tests_run": 58,
+   "exit_status": 0
+  },
+  "selected_1": {
+   "reading": "mutant on",
+   "failed": 2,
+   "tests_run": 58,
+   "exit_status": 1
+  },
+  "result": "correct"
+ },
+ {
+  "case": "public",
+  "build_system": "swiftbuild",
+  "starts_from": "no build folder",
+  "switch_declared": "public",
+  "build_ok": true,
+  "build_s": 22.5,
+  "selected_0": {
+   "reading": "mutant off",
+   "failed": 0,
+   "tests_run": 58,
+   "exit_status": 0
+  },
+  "selected_1": {
+   "reading": "mutant on",
+   "failed": 2,
+   "tests_run": 58,
+   "exit_status": 1
+  },
+  "result": "correct"
+ },
+ {
+  "case": "internal",
+  "build_system": "swiftbuild",
+  "starts_from": "no build folder",
+  "switch_declared": "internal",
+  "build_ok": false,
+  "build_s": 10.8,
+  "build_errors": [
+   "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift:62:54: error: let '__telltaleActiveMutant' is internal and cannot be referenced from an '@_alwaysEmitIntoClient' function",
+   "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift:63:55: error: let '__telltaleActiveMutant' is internal and cannot be referenced from an '@_alwaysEmitIntoClient' function"
+  ],
+  "result": "does not compile"
+ },
+ {
+  "case": "renumbered",
+  "build_system": "swiftbuild",
+  "starts_from": "build folder instrumented with mutant 1",
+  "switch_declared": "@usableFromInline internal",
+  "before_renumbering_selected_1": {
+   "reading": "mutant on",
+   "failed": 2,
+   "tests_run": 58,
+   "exit_status": 1
+  },
+  "build_ok": true,
+  "build_s": 7.4,
+  "selected_1": {
+   "reading": "mutant on",
+   "failed": 2,
+   "tests_run": 58,
+   "exit_status": 1
+  },
+  "selected_2": {
+   "reading": "mutant off",
+   "failed": 0,
+   "tests_run": 58,
+   "exit_status": 0
+  },
+  "clean_build_ok": true,
+  "clean_selected_1": {
+   "reading": "mutant off",
+   "failed": 0,
+   "tests_run": 58,
+   "exit_status": 0
+  },
+  "clean_selected_2": {
+   "reading": "mutant on",
+   "failed": 2,
+   "tests_run": 58,
+   "exit_status": 1
+  },
+  "result": "wrong"
+ },
+ {
+  "case": "renumbered-native",
+  "build_system": "native",
+  "starts_from": "build folder instrumented with mutant 1",
+  "switch_declared": "@usableFromInline internal",
+  "before_renumbering_selected_1": {
+   "reading": "mutant on",
+   "failed": 2,
+   "tests_run": 58,
+   "exit_status": 1
+  },
+  "build_ok": true,
+  "build_s": 2.2,
+  "selected_1": {
+   "reading": "mutant off",
+   "failed": 0,
+   "tests_run": 58,
+   "exit_status": 0
+  },
+  "selected_2": {
+   "reading": "mutant on",
+   "failed": 2,
+   "tests_run": 58,
+   "exit_status": 1
+  },
+  "clean_build_ok": true,
+  "clean_selected_1": {
+   "reading": "mutant off",
+   "failed": 0,
+   "tests_run": 58,
+   "exit_status": 0
+  },
+  "clean_selected_2": {
+   "reading": "mutant on",
+   "failed": 2,
+   "tests_run": 58,
+   "exit_status": 1
+  },
+  "result": "correct"
+ }
+]

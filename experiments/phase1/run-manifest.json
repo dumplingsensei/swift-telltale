@@ -1,0 +1,43 @@
+{
+ "configuration": {
+  "repository": "apple/swift-collections",
+  "commit": "1fafba0208bc3daf47ecd707fc41d2f40c4337e7",
+  "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+  "os": "macOS 27.2.1 arm64",
+  "jobs_and_test_workers": "4",
+  "package_flags": [
+   "--traits",
+   "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections"
+  ],
+  "variants": {
+   "default": [],
+   "no-incremental-imports": [
+    "-Xswiftc",
+    "-disable-incremental-imports"
+   ],
+   "native": [
+    "--build-system",
+    "native"
+   ]
+  },
+  "id": "a55ef697a309"
+ },
+ "xcode": "Xcode 27.2 Build version 27B52",
+ "pristine_builds": {
+  "default": {
+   "clean_build_s": 23.5,
+   "null_build_s": 1.3,
+   "config": "a55ef697a309"
+  },
+  "no-incremental-imports": {
+   "clean_build_s": 22.7,
+   "null_build_s": 1.3,
+   "config": "a55ef697a309"
+  },
+  "native": {
+   "clean_build_s": 20.1,
+   "null_build_s": 0.7,
+   "config": "a55ef697a309"
+  }
+ }
+}

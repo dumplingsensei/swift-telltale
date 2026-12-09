@@ -1,0 +1,70 @@
+[
+ {
+  "build_system": "swiftbuild",
+  "test_targets": [
+   "BasicContainersTests",
+   "BitCollectionsTests",
+   "ContainersTests",
+   "DequeTests",
+   "HashTreeCollectionsTests",
+   "RopeModuleTests",
+   "SortedCollectionsTests"
+  ],
+  "config": "a55ef697a309",
+  "build_ok": true,
+  "build_s": 6.3,
+  "test_s": 78.6,
+  "test_rc": 0,
+  "test_timed_out": false,
+  "results_parsed": true,
+  "tests_run": 919,
+  "passed": 919,
+  "skipped": 0,
+  "failed": [],
+  "outcomes": "dc163013b154d42b",
+  "roster": {
+   "BasicContainersTests": "6914ea555f3fb58e",
+   "BitCollectionsTests": "07c47ca206c46766",
+   "ContainersTests": "4db563fffdf881e8",
+   "DequeTests": "a0a8e0013436f02d",
+   "HashTreeCollectionsTests": "3024e2dabff6d887",
+   "RopeModuleTests": "7acdab3737e62877",
+   "SortedCollectionsTests": "d778f274e2e32475"
+  },
+  "complete": true
+ },
+ {
+  "build_system": "native",
+  "test_targets": [
+   "BasicContainersTests",
+   "BitCollectionsTests",
+   "ContainersTests",
+   "DequeTests",
+   "HashTreeCollectionsTests",
+   "RopeModuleTests",
+   "SortedCollectionsTests"
+  ],
+  "config": "a55ef697a309",
+  "build_ok": true,
+  "build_s": 0.8,
+  "test_s": 84.3,
+  "test_rc": 0,
+  "test_timed_out": false,
+  "results_parsed": true,
+  "tests_run": 919,
+  "passed": 919,
+  "skipped": 0,
+  "failed": [],
+  "outcomes": "dc163013b154d42b",
+  "roster": {
+   "BasicContainersTests": "6914ea555f3fb58e",
+   "BitCollectionsTests": "07c47ca206c46766",
+   "ContainersTests": "4db563fffdf881e8",
+   "DequeTests": "a0a8e0013436f02d",
+   "HashTreeCollectionsTests": "3024e2dabff6d887",
+   "RopeModuleTests": "7acdab3737e62877",
+   "SortedCollectionsTests": "d778f274e2e32475"
+  },
+  "complete": true
+ }
+]

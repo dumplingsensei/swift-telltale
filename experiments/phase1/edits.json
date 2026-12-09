@@ -1,0 +1,464 @@
+[
+ {
+  "id": 888,
+  "title": "[Containers] Fix spanwise zip indices on early exit",
+  "base": "187c38b16987e1ac85afff1603fcead9edfbb707",
+  "head": "172e2d0efe7f24a099bc96b3b43d163eb0552e88",
+  "paths": [
+   "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift"
+  ],
+  "edited_targets": [
+   "ContainersPreview"
+  ],
+  "test_targets": [
+   "ContainersTests"
+  ],
+  "phase0_witnesses": [
+   "ContainersTests.Container_SpanwiseZip_Tests/test_earlyExitWithinSpan",
+   "ContainersTests.Container_SpanwiseZip_Tests/test_spanLayouts"
+  ],
+  "inlinable_attributes": [
+   "_alwaysEmitIntoClient"
+  ],
+  "edited_declarations": [
+   "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift:27: internal func _spanwiseZip<Other: Container & ~Copyable & ~Escapable,   [_alwaysEmitIntoClient]"
+  ],
+  "applies_in_reverse": true
+ },
+ {
+  "id": 887,
+  "title": "Fix BigSubstring.UTF16View == for slices starting on a trailing surrogate",
+  "base": "02363b16ba0682d8bb063a811a7e114f382cc67b",
+  "head": "333287defc05e42b52b7081b700ee265735f1c01",
+  "paths": [
+   "Sources/RopeModule/BigString/Views/BigSubstring+UTF16View.swift"
+  ],
+  "edited_targets": [
+   "_RopeModule"
+  ],
+  "test_targets": [
+   "RopeModuleTests"
+  ],
+  "phase0_witnesses": [
+   "RopeModuleTests.TestBigString/test_UTF16View_equality_from_trailing_surrogate"
+  ],
+  "inlinable_attributes": [],
+  "edited_declarations": [
+   "Sources/RopeModule/BigString/Views/BigSubstring+UTF16View.swift:62: public static func ==(left: Self, right: Self) -> Bool {"
+  ],
+  "applies_in_reverse": true
+ },
+ {
+  "id": 886,
+  "title": "Fix BigString UTF-16 backward indexing across chunk boundaries",
+  "base": "333287defc05e42b52b7081b700ee265735f1c01",
+  "head": "71d2fa0c31211f4b1cb7320b34249ff9fd22204c",
+  "paths": [
+   "Sources/RopeModule/BigString/Basics/BigString+Metrics.swift"
+  ],
+  "edited_targets": [
+   "_RopeModule"
+  ],
+  "test_targets": [
+   "RopeModuleTests"
+  ],
+  "phase0_witnesses": [
+   "RopeModuleTests.TestBigString/test_indices_utf16_everyNegativeOffset",
+   "RopeModuleTests.TestBigString/test_indices_utf16_negativeOffsetAcrossChunkBoundary"
+  ],
+  "inlinable_attributes": [],
+  "edited_declarations": [
+   "Sources/RopeModule/BigString/Basics/BigString+Metrics.swift:256: func formIndex("
+  ],
+  "applies_in_reverse": true
+ },
+ {
+  "id": 885,
+  "title": "[BitSet.Counted] Don't trap on ranges whose count overflows Int",
+  "base": "aaba16c8c1798eaf491e0573bb8eac394bbfc19c",
+  "head": "02363b16ba0682d8bb063a811a7e114f382cc67b",
+  "paths": [
+   "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+   "Sources/InternalCollectionsUtilities/Range+Extras.swift"
+  ],
+  "edited_targets": [
+   "BitCollections",
+   "InternalCollectionsUtilities"
+  ],
+  "test_targets": [
+   "BitCollectionsTests"
+  ],
+  "phase0_witnesses": [
+   "BitCollectionsTests.BitSetCountedTests/test_isEqual",
+   "BitCollectionsTests.BitSetCountedTests/test_isStrictSubset"
+  ],
+  "inlinable_attributes": [
+   "_alwaysEmitIntoClient"
+  ],
+  "edited_declarations": [
+   "Sources/BitCollections/BitSet/BitSet.Counted.swift:924: public func isEqualSet(to other: Range<Int>) -> Bool {",
+   "Sources/BitCollections/BitSet/BitSet.Counted.swift:1002: public func isSubset(of other: Range<Int>) -> Bool {",
+   "Sources/BitCollections/BitSet/BitSet.Counted.swift:1086: public func isSuperset(of other: Range<Int>) -> Bool {",
+   "Sources/BitCollections/BitSet/BitSet.Counted.swift:1177: public func isStrictSubset(of other: Range<Int>) -> Bool {",
+   "Sources/BitCollections/BitSet/BitSet.Counted.swift:1269: public func isStrictSuperset(of other: Range<Int>) -> Bool {",
+   "Sources/InternalCollectionsUtilities/Range+Extras.swift:16: package var _count: Bound? {  [_alwaysEmitIntoClient]"
+  ],
+  "applies_in_reverse": true
+ },
+ {
+  "id": 884,
+  "title": "[DequeModule] Keep items prepended from a throwing Iterable source at the front",
+  "base": "2c66f6017915d735ef3e5d35eef9915989b54359",
+  "head": "ea11add66313361343a960c68ea48d5ec9960186",
+  "paths": [
+   "Sources/DequeModule/RigidDeque/RigidDeque+Prepend.swift",
+   "Sources/DequeModule/UniqueDeque/UniqueDeque+Prepend.swift"
+  ],
+  "edited_targets": [
+   "DequeModule"
+  ],
+  "test_targets": [
+   "DequeTests"
+  ],
+  "phase0_witnesses": [
+   "DequeTests.RigidDequeTests/test_prepend_copying_ThrowingIterable",
+   "DequeTests.RigidDequeTests/test_prepend_copying_ThrowingIterableSequence",
+   "DequeTests.UniqueDequeTests/test_prepend_copying_ThrowingIterable",
+   "DequeTests.UniqueDequeTests/test_prepend_copying_ThrowingIterableSequence"
+  ],
+  "inlinable_attributes": [
+   "inlinable"
+  ],
+  "edited_declarations": [
+   "Sources/DequeModule/RigidDeque/RigidDeque+Prepend.swift:258: internal mutating func _prepend<  [inlinable]",
+   "Sources/DequeModule/UniqueDeque/UniqueDeque+Prepend.swift:247: internal mutating func _prepend<S: Iterable & ~Copyable & ~Escapable>(  [inlinable]"
+  ],
+  "applies_in_reverse": true
+ },
+ {
+  "id": 880,
+  "title": "[BasicContainers] Keep the items RigidArray copied before an Iterable source throws",
+  "base": "1ac370cbf1a731f0ea15be75dcfaae539bb3e5a4",
+  "head": "066668f63f635ef6a0193558279ae665d751c565",
+  "paths": [
+   "Sources/BasicContainers/RigidArray/RigidArray+Append.swift",
+   "Sources/InternalCollectionsUtilities/Iterable+CopyContents.swift"
+  ],
+  "edited_targets": [
+   "BasicContainers",
+   "InternalCollectionsUtilities"
+  ],
+  "test_targets": [
+   "BasicContainersTests"
+  ],
+  "phase0_witnesses": [
+   "BasicContainersTests.RigidArrayTests/test_append_copying_throwingIterableSequence_afterExistingItems",
+   "BasicContainersTests.RigidArrayTests/test_append_copying_throwingIterable_keepsCopiedItems",
+   "BasicContainersTests.RigidArrayTests/test_init_capacity_copying_throwingIterableSequence_doesNotLeak",
+   "BasicContainersTests.RigidArrayTests/test_init_capacity_copying_throwingIterable_doesNotLeak"
+  ],
+  "inlinable_attributes": [
+   "inlinable"
+  ],
+  "edited_declarations": [
+   "Sources/BasicContainers/RigidArray/RigidArray+Append.swift:298: internal mutating func _append<  [inlinable]",
+   "Sources/InternalCollectionsUtilities/Iterable+CopyContents.swift:20: package func _copyContents(  [inlinable]"
+  ],
+  "applies_in_reverse": true
+ },
+ {
+  "id": 879,
+  "title": "[HashTreeCollections] Keep self's instances in TreeSet.union",
+  "base": "71d2fa0c31211f4b1cb7320b34249ff9fd22204c",
+  "head": "76f84a419c890a706828874b11fa8f2fc216d08c",
+  "paths": [
+   "Sources/HashTreeCollections/HashNode/_HashNode+Structural union.swift"
+  ],
+  "edited_targets": [
+   "HashTreeCollections"
+  ],
+  "test_targets": [
+   "HashTreeCollectionsTests"
+  ],
+  "phase0_witnesses": [
+   "HashTreeCollectionsTests.TreeSetTests/test_union_keeps_self_instances"
+  ],
+  "inlinable_attributes": [
+   "inlinable"
+  ],
+  "edited_declarations": [
+   "Sources/HashTreeCollections/HashNode/_HashNode+Structural union.swift:46: internal func _union<Value2>(  [inlinable]",
+   "Sources/HashTreeCollections/HashNode/_HashNode+Structural union.swift:159: internal func _union_slow<Value2>(  [inlinable]",
+   "Sources/HashTreeCollections/HashNode/_HashNode+Structural union.swift:271: internal func _updatingItem(  [inlinable]"
+  ],
+  "applies_in_reverse": true
+ },
+ {
+  "id": 878,
+  "title": "[BasicContainers] Don't leak a zero-capacity allocation in RigidArray.setCapacity(0)",
+  "base": "76f84a419c890a706828874b11fa8f2fc216d08c",
+  "head": "1ac370cbf1a731f0ea15be75dcfaae539bb3e5a4",
+  "paths": [
+   "Sources/BasicContainers/RigidArray/RigidArray.swift"
+  ],
+  "edited_targets": [
+   "BasicContainers"
+  ],
+  "test_targets": [
+   "BasicContainersTests"
+  ],
+  "phase0_witnesses": [
+   "BasicContainersTests.RigidArrayTests/test_setCapacity_toZero_doesNotLeak"
+  ],
+  "inlinable_attributes": [
+   "inlinable"
+  ],
+  "edited_declarations": [
+   "Sources/BasicContainers/RigidArray/RigidArray.swift:251: public mutating func setCapacity(_ newCapacity: Int) {  [inlinable]"
+  ],
+  "applies_in_reverse": true
+ },
+ {
+  "id": 873,
+  "title": "[SortedCollections] Keep the last key in SortedDictionary(keysWithValues:)",
+  "base": "7f46c6d8cc12f2bc5f7ea446eed70b4ae0527f50",
+  "head": "187c38b16987e1ac85afff1603fcead9edfbb707",
+  "paths": [
+   "Sources/SortedCollections/SortedDictionary/SortedDictionary+Initializers.swift"
+  ],
+  "edited_targets": [
+   "SortedCollections"
+  ],
+  "test_targets": [
+   "SortedCollectionsTests"
+  ],
+  "phase0_witnesses": [
+   "SortedCollectionsTests.SortedDictionaryTests/test_keysWithValues_duplicates_keepLastKey"
+  ],
+  "inlinable_attributes": [
+   "inlinable"
+  ],
+  "edited_declarations": [
+   "Sources/SortedCollections/SortedDictionary/SortedDictionary+Initializers.swift:28: public init<S>(  [inlinable]"
+  ],
+  "applies_in_reverse": true
+ },
+ {
+  "id": 848,
+  "title": "[TrailingElements] Don't deinitialize elements when the initializer throws",
+  "base": "a807eb67ee7421ba6f1871be1ca6ae2c366b4bd1",
+  "head": "3b10d15a65b1f390cb1a191b1c30ca3fad28d8d8",
+  "paths": [
+   "Sources/TrailingElementsModule/TrailingArray.swift"
+  ],
+  "edited_targets": [
+   "TrailingElementsModule"
+  ],
+  "test_targets": [
+   "TrailingElementsTests"
+  ],
+  "phase0_witnesses": [
+   "st:TrailingElementsTests.TrailingElementsTests/repeatingInit()",
+   "st:TrailingElementsTests.TrailingElementsTests/simpleCoordinates()",
+   "st:TrailingElementsTests.TrailingElementsTests/temporaryCoordinates()",
+   "st:TrailingElementsTests.TrailingElementsTests/throwingInitializerOnHeap(initializedCount:)",
+   "st:TrailingElementsTests.TrailingElementsTests/throwingInitializerOnStack(initializedCount:)",
+   "st:TrailingElementsTests.TrailingElementsTests/trackedElementsAreReleased()",
+   "st:TrailingElementsTests.TrailingElementsTests/underalignedByteOnHeap(count:)",
+   "st:TrailingElementsTests.TrailingElementsTests/underalignedByteOnStack(count:)",
+   "st:TrailingElementsTests.TrailingElementsTests/underalignedBytesOnHeap(count:)",
+   "st:TrailingElementsTests.TrailingElementsTests/underalignedBytesOnStack(count:)"
+  ],
+  "inlinable_attributes": [],
+  "edited_declarations": [],
+  "applies_in_reverse": false
+ },
+ {
+  "id": 870,
+  "title": "[BitCollections] Don't trap in BitArray shifts when the amount is Int.min",
+  "base": "68388f097f4cf0a1d888a0cec7e2274b4c7eabc6",
+  "head": "43803b742a91c0d2b7f4ba3b9e5c32fdd3484d26",
+  "paths": [
+   "Sources/BitCollections/BitArray/BitArray+Shifts.swift"
+  ],
+  "edited_targets": [
+   "BitCollections"
+  ],
+  "test_targets": [
+   "BitCollectionsTests"
+  ],
+  "phase0_witnesses": [
+   "BitCollectionsTests.BitArrayTests/test_shift_byExtremeAmounts"
+  ],
+  "inlinable_attributes": [],
+  "edited_declarations": [
+   "Sources/BitCollections/BitArray/BitArray+Shifts.swift:21: internal static func _magnitude(ofNegativeShift amount: Int) -> Int {",
+   "Sources/BitCollections/BitArray/BitArray+Shifts.swift:42: public mutating func resizingShiftLeft(by amount: Int) {",
+   "Sources/BitCollections/BitArray/BitArray+Shifts.swift:69: public mutating func resizingShiftRight(by amount: Int) {",
+   "Sources/BitCollections/BitArray/BitArray+Shifts.swift:118: public mutating func maskingShiftLeft(by amount: Int) {",
+   "Sources/BitCollections/BitArray/BitArray+Shifts.swift:148: public mutating func maskingShiftRight(by amount: Int) {"
+  ],
+  "applies_in_reverse": true
+ },
+ {
+  "id": 869,
+  "title": "[RigidDictionary] Deallocate values buffer on deinit",
+  "base": "86da5fc128393754b508b7e5c1e889346de563e3",
+  "head": "8c409d4e0649c2d64b4a7bce28a57c83d6817668",
+  "paths": [
+   "Sources/BasicContainers/RigidDictionary/RigidDictionary.swift"
+  ],
+  "edited_targets": [
+   "BasicContainers"
+  ],
+  "test_targets": [
+   "BasicContainersTests"
+  ],
+  "phase0_witnesses": [
+   "BasicContainersTests.RigidDictionaryTests/test_deinit_empty_doesNotLeak"
+  ],
+  "inlinable_attributes": [
+   "_alwaysEmitIntoClient"
+  ],
+  "edited_declarations": [
+   "Sources/BasicContainers/RigidDictionary/RigidDictionary.swift:62: deinit {  [_alwaysEmitIntoClient]",
+   "Sources/BasicContainers/RigidDictionary/RigidDictionary.swift:74: internal func _deinitializeValues() {  [_alwaysEmitIntoClient]"
+  ],
+  "applies_in_reverse": true
+ },
+ {
+  "id": 858,
+  "title": "[Rope] Don't take the same-leaf fast path in distance(from:to:in:) for shared leaves",
+  "base": "8c409d4e0649c2d64b4a7bce28a57c83d6817668",
+  "head": "68388f097f4cf0a1d888a0cec7e2274b4c7eabc6",
+  "paths": [
+   "Sources/RopeModule/Rope/Conformances/Rope+Collection.swift",
+   "Sources/RopeModule/Rope/Conformances/Rope+Index.swift"
+  ],
+  "edited_targets": [
+   "_RopeModule"
+  ],
+  "test_targets": [
+   "RopeModuleTests"
+  ],
+  "phase0_witnesses": [
+   "RopeModuleTests.TestBigString/test_distance_with_shared_subtrees",
+   "RopeModuleTests.TestRope/test_distance_with_shared_leaves"
+  ],
+  "inlinable_attributes": [
+   "inlinable"
+  ],
+  "edited_declarations": [
+   "Sources/RopeModule/Rope/Conformances/Rope+Collection.swift:223: public func distance(from start: Index, to end: Index, in metric: some  [inlinable]",
+   "Sources/RopeModule/Rope/Conformances/Rope+Index.swift:106: internal mutating func _clear(below height: UInt8) {  [inlinable]",
+   "Sources/RopeModule/Rope/Conformances/Rope+Index.swift:113: internal func _isInSameLeaf(as other: Self) -> Bool {  [inlinable]"
+  ],
+  "applies_in_reverse": true
+ },
+ {
+  "id": 847,
+  "title": "[BitCollections] Don't trap on BitSet[members:] closed ranges ending at Int.max",
+  "base": "88754449ab766a739610b660e117762115fabc9c",
+  "head": "e4bf8eeccb4434404f2bcddf49cd5619a8956a21",
+  "paths": [
+   "Sources/BitCollections/BitSet/BitSet+Extras.swift"
+  ],
+  "edited_targets": [
+   "BitCollections"
+  ],
+  "test_targets": [
+   "BitCollectionsTests"
+  ],
+  "phase0_witnesses": [
+   "BitCollectionsTests.BitSetCountedTests/test_member_range_subscript",
+   "BitCollectionsTests.BitSetTest/test_member_range_subscript"
+  ],
+  "inlinable_attributes": [],
+  "edited_declarations": [
+   "Sources/BitCollections/BitSet/BitSet+Extras.swift:145: public subscript(members bounds: some RangeExpression<Int>) -> Slice<B",
+   "Sources/BitCollections/BitSet/BitSet+Extras.swift:156: internal var startIndex: Int { Int.min }",
+   "Sources/BitCollections/BitSet/BitSet+Extras.swift:157: internal var endIndex: Int { Int.max }",
+   "Sources/BitCollections/BitSet/BitSet+Extras.swift:159: internal subscript(position: Int) -> Int { position }",
+   "Sources/BitCollections/BitSet/BitSet+Extras.swift:161: internal func index(after i: Int) -> Int {"
+  ],
+  "applies_in_reverse": true
+ },
+ {
+  "id": 846,
+  "title": "[BitCollections] Don't keep sign extension bits in BitSet(bitPattern:)",
+  "base": "e110089b7c3fdd957388a6081b4816bd31c8fa7c",
+  "head": "86da5fc128393754b508b7e5c1e889346de563e3",
+  "paths": [
+   "Sources/BitCollections/BitSet/BitSet+Initializers.swift",
+   "Sources/BitCollections/BitSet/BitSet.Counted.swift"
+  ],
+  "edited_targets": [
+   "BitCollections"
+  ],
+  "test_targets": [
+   "BitCollectionsTests"
+  ],
+  "phase0_witnesses": [
+   "BitCollectionsTests.BitSetCountedTests/test_bitPattern_initializer",
+   "BitCollectionsTests.BitSetTest/test_bitPattern_initializer"
+  ],
+  "inlinable_attributes": [
+   "inlinable"
+  ],
+  "edited_declarations": [
+   "Sources/BitCollections/BitSet/BitSet+Initializers.swift:70: public init(bitPattern x: some BinaryInteger) {  [inlinable]",
+   "Sources/BitCollections/BitSet/BitSet.Counted.swift:62: public init(bitPattern x: some BinaryInteger) {  [inlinable]"
+  ],
+  "applies_in_reverse": true
+ },
+ {
+  "id": 845,
+  "title": "Fix ContainerIterator skip bounds",
+  "base": "78be6a1820c284503b0d9b47ea9fc1e532a5667b",
+  "head": "88754449ab766a739610b660e117762115fabc9c",
+  "paths": [
+   "Sources/ContainersPreview/Protocols/Container/ContainerIterator.swift"
+  ],
+  "edited_targets": [
+   "ContainersPreview"
+  ],
+  "test_targets": [
+   "ContainersTests"
+  ],
+  "phase0_witnesses": [
+   "ContainersTests.Container_Algorithms_Tests/test_skip_RigidArray_slices"
+  ],
+  "inlinable_attributes": [
+   "_alwaysEmitIntoClient"
+  ],
+  "edited_declarations": [
+   "Sources/ContainersPreview/Protocols/Container/ContainerIterator.swift:90: public mutating func skip(by maximumOffset: Int) -> Int {  [_alwaysEmitIntoClient]"
+  ],
+  "applies_in_reverse": true
+ },
+ {
+  "id": 817,
+  "title": "Add checkDrainableContainer and fix RigidArray's consumeLast recursion",
+  "base": "612865a2d0547fa6a70cc0b91036d9cdf80baf5a",
+  "head": "827fef06608ad5b8b8a8fff831f0beeb417a983e",
+  "paths": [
+   "Sources/ContainersPreview/Conformances/RigidArray+Container.swift"
+  ],
+  "edited_targets": [
+   "ContainersPreview"
+  ],
+  "test_targets": [
+   "BasicContainersTests"
+  ],
+  "phase0_witnesses": [
+   "BasicContainersTests.RigidArrayTests/test_validate_DrainableContainer"
+  ],
+  "inlinable_attributes": [
+   "_alwaysEmitIntoClient"
+  ],
+  "edited_declarations": [
+   "Sources/ContainersPreview/Conformances/RigidArray+Container.swift:171: public mutating func _customConsumeLast(_ n: Int) -> SubrangeConsumer?  [_alwaysEmitIntoClient]"
+  ],
+  "applies_in_reverse": true
+ }
+]

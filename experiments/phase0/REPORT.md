@@ -1,6 +1,6 @@
 # Phase 0 report: does a fix PR's test fail on the pre-fix code?
 
-Run on 2026-12-08. Swift 6.4.2 (Xcode 27.2), macOS 27.2, arm64, 12 cores.
+Run on 2026-12-08. Swift 6.4.2 (Xcode 27.2), macOS 27.2.1, arm64, 12 cores.
 
 ## Result
 
@@ -249,10 +249,11 @@ This is the finding with the widest consequences.
 `_spanwiseZip` in #888 is marked `@_alwaysEmitIntoClient`, so its body is
 compiled into each module that calls it, including the test module. The
 harness reverted the source file and ran `swift build --build-tests` in a
-build folder that had just built the merge commit. SwiftPM rebuilt the library
-module and did not recompile the test file. The tests then ran the fixed code
-that was still inside the test module, and passed. Touching the test file and
-building again made them fail.
+build folder that had just built the merge commit. The build finished and the
+tests passed, as they had with the fix in place. Touching the test file and
+building again made them fail. The likely explanation is that the test file
+was not recompiled and the test module still held the fixed body. The build
+log does not name the files it compiles, so that was not confirmed.
 
 The same thing will happen to a mutation tool that edits a line and rebuilds
 incrementally: a mutant in an inlinable function will be reported as survived
@@ -350,9 +351,11 @@ fail-before is one more build and one more test run, not three.
 4. **Compare all tests in scope**, not only added tests. A quarter of the
    proven fixes were proven by tests that already existed.
 5. **Try hunk-level revert on the 16 C cases.** The plan made this mandatory
-   only if C were the majority, and it is not. It is still the only way
-   fail-before can say anything about a feature PR, and file-level revert
-   already recovered 3 of 16.
+   only if C were the majority, and it is not. It is still the most likely
+   way to get fail-before to say something about a feature PR: 7 of 9 did not
+   build, and the file-level variants recovered 2 of those 7. Over all 16 C
+   cases they recovered 3: two by reverting one source file, one by keeping
+   one snapshot fixture.
 
 ## Reproducing
 
