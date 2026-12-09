@@ -1,0 +1,33 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "a1facb6412e9785fbf4ecaddf128c6dd750acd9e",
+  "filesKept" : [
+    {
+      "path" : "Tests/LibTests/LibTests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "834ce23056462d595bc38415bb42d193ed449ff4",
+  "reason" : "the change touches no file but tests and manifests, so there is nothing to undo",
+  "result" : "notDeterminable",
+  "schema" : "telltale.failBefore/1",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 3,
+    "withTheChange" : 3
+  }
+}
