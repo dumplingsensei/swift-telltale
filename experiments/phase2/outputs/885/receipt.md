@@ -22,7 +22,7 @@ Files of the change undone for this: 3 of 4. The others are tests and manifests,
 - on 11 of 34 nothing was tried, which says nothing about their tests;
 - on 10 of 34 a small change was made, to see whether a test fails.
 
-| Of those 10 lines | Lines | Changes tried |
+| Of those 10 of 34 lines | Lines | Changes tried |
 |---|---|---|
 | a test failed for every change | 2 of 10 | 15 of 27 |
 | no test noticed a change | 8 of 10 | 12 of 27 |

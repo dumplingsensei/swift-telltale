@@ -16,7 +16,7 @@ Not run.
 - on 27 of 33 nothing was tried, which says nothing about their tests;
 - on 1 of 33 a small change was made, to see whether a test fails.
 
-| Of those 1 lines | Lines | Changes tried |
+| Of those 1 of 33 lines | Lines | Changes tried |
 |---|---|---|
 | a test failed for every change | 0 of 1 | 0 of 1 |
 | no test noticed a change | 0 of 1 | 0 of 1 |

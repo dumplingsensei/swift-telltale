@@ -12,12 +12,8 @@
   "evidence": "lines (33, 5, 20, 8, 2, 4, 2); not determinable with reasons ['doesNotCompile', 'leftOutWithItsLine', 'timedOut']"
  },
  "R4. Every count has its denominator": {
-  "result": "fail",
-  "evidence": [
-   "885: | Of those 10 lines | Lines | Changes tried |",
-   "888: | Of those 2 lines | Lines | Changes tried |",
-   "fixture: | Of those 8 lines | Lines | Changes tried |"
-  ]
+  "result": "pass",
+  "evidence": "every count in the mutation section is given as a part of a whole"
  },
  "R5. One screen": {
   "result": "pass",
@@ -49,7 +45,7 @@
   "evidence": "the same bytes twice; no time, host name or absolute path"
  },
  "made with": {
-  "commit": "b3cdc9e53d2171629393263ec4dd4d0470a0bc54",
+  "commit": "e2400de8264e0ef651f4ab97aa8432dd6fb1e876",
   "code_uncommitted": false
  }
 }

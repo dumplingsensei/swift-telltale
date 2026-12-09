@@ -22,7 +22,7 @@ Files of the change undone for this: 1 of 2. The others are tests and manifests,
 - on 0 of 2 nothing was tried, which says nothing about their tests;
 - on 2 of 2 a small change was made, to see whether a test fails.
 
-| Of those 2 lines | Lines | Changes tried |
+| Of those 2 of 2 lines | Lines | Changes tried |
 |---|---|---|
 | a test failed for every change | 2 of 2 | 4 of 4 |
 | no test noticed a change | 0 of 2 | 0 of 4 |
