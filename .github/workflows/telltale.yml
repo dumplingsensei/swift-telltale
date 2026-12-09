@@ -17,11 +17,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # For now: the first run got no macOS runner in two tries of fifteen minutes. This shows whether the
+  # account gets a hosted runner at all. To be taken out when the runs are made.
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "A hosted runner was acquired."
+
   receipt:
     # A pull request from a fork has no token that can write a comment. Posting for one takes a second
     # workflow, which is a later step.
     if: github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 45
     env:
       # The commit of Joseph-Cursio/SwiftMutator that the trial pinned (experiments/phase1-step2/REPORT.md).
