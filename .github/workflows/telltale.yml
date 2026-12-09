@@ -28,6 +28,8 @@ jobs:
     env:
       # The commit of Joseph-Cursio/SwiftMutator that the trial pinned (experiments/phase1-step2/REPORT.md).
       MUTATOR_COMMIT: 29ed9407
+      # The release of Swift the checks were made and tried with.
+      SWIFT_RELEASE: 6.4.2
       BASE_SHA: ${{ github.event.pull_request.base.sha }}
       HEAD_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
@@ -46,13 +48,36 @@ jobs:
           path: base
           persist-credentials: false
 
-      - name: Choose the newest Xcode the runner has
+      - name: Choose the newest Xcode the runner has, for its SDK
         run: |
-          # The mutation tool's dependencies need a newer Swift than the runner's default.
-          ls -d /Applications/Xcode*.app
           newest=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1)
           sudo xcode-select -s "$newest"
           echo "Chosen: $newest"
+
+      # The runner's newest Swift is 6.2.4, which does not compile the mutation tool at its pinned commit:
+      # "unable to type-check this expression in reasonable time". And the checks were made with 6.4.2,
+      # and read what that toolchain's `swift test` writes. So that toolchain is installed, in the
+      # runner's home, and kept in the cache.
+      - name: Look for the Swift toolchain in the cache
+        id: swift
+        uses: actions/cache@v4
+        with:
+          path: ~/Library/Developer/Toolchains
+          key: swift-${{ env.SWIFT_RELEASE }}-${{ runner.os }}-${{ runner.arch }}
+
+      - name: Install the Swift toolchain
+        if: steps.swift.outputs.cache-hit != 'true'
+        run: |
+          curl --fail --silent --show-error --location --output "$RUNNER_TEMP/swift.pkg" \
+            "https://download.swift.org/swift-$SWIFT_RELEASE-release/xcode/swift-$SWIFT_RELEASE-RELEASE/swift-$SWIFT_RELEASE-RELEASE-osx.pkg"
+          pkgutil --check-signature "$RUNNER_TEMP/swift.pkg" | head -4
+          installer -pkg "$RUNNER_TEMP/swift.pkg" -target CurrentUserHomeDirectory
+          rm "$RUNNER_TEMP/swift.pkg"
+
+      - name: Use that toolchain in every step that follows
+        run: |
+          toolchain="$HOME/Library/Developer/Toolchains/swift-$SWIFT_RELEASE-RELEASE.xctoolchain"
+          echo "TOOLCHAINS=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$toolchain/Info.plist")" >> "$GITHUB_ENV"
 
       - name: Say which toolchain this is
         id: toolchain
