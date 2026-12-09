@@ -788,3 +788,8 @@ Triage, for the later stage:
 18. The rework after the review of step 7 gets a review too. And the
     missing report of Swift Testing's tests was to be written up for
     upstream: a search found it reported already, so nothing was filed.
+19. Which tests a touched test target has is to be asked of `swift test
+    list`, and no longer read from the text of its files (step 8). And a
+    test case class nested in a type, which `swift test --parallel` does
+    not run and reports as passed, is to be written up for upstream, for
+    the owner to read.
