@@ -1,0 +1,30 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "bb589af68af6adfa1de11c120226d15982146612",
+  "filesKept" : [
+
+  ],
+  "filesPutBack" : [
+
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "b01bfbe7a296e46a9072d4d64dcb3d2474bfeb0c",
+  "reason" : "with the change, the project does not build or its tests do not pass (swift test ended with status 1)",
+  "result" : "notDeterminable",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 1,
+    "withTheChange" : 2
+  }
+}

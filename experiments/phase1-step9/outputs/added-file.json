@@ -1,0 +1,32 @@
+{
+  "buildErrors" : [
+    "Tests/LibTests/LibTests.swift:5: cannot find 'neu' in scope"
+  ],
+  "commit" : "1d5542593d0d83fc661631540727461a63ff4c6f",
+  "filesKept" : [
+    {
+      "path" : "Tests/LibTests/LibTests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+
+  ],
+  "filesRemoved" : [
+    "Sources/Lib/New.swift"
+  ],
+  "mergeBase" : "5972b7ffc5bfb9185109c6725f750be7842cdbbb",
+  "result" : "doesNotBuildWithoutIt",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 3,
+    "passedWithTheChange" : 3,
+    "withTheChange" : 3
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "6cd197f45126a30c0ec7bf6a10ca47c551b0f18b",
+  "filesKept" : [
+
+  ],
+  "filesPutBack" : [
+
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "cab1fb4496c56508619daef783b7ef3e3e3556dc",
+  "reason" : "the change touches Sources/Checks/Shared.swift, which is no test target's, and Base, a target that its target Checks depends on, has a file that names XCTest or Testing, as test code does (Sources/Base/Root.swift), which this file can be part of (1 of the 1 files to undo are such). Undone, it could make other tests of those that are kept, so the two runs would not be known to be of the same tests",
+  "result" : "notDeterminable",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 8,
+    "withTheChange" : 8
+  }
+}

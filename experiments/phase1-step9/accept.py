@@ -81,6 +81,18 @@ step6.CHANGES.update({
     "root-tests": {"notes.txt": "second\n", "Sources/Lib/Lib.swift": step6.UNUSED},
 })
 summed = step6.summed
+undone_as_step5_has_it = step5.undone
+
+
+def undone(case, report, ran):
+    """Step 5's check of what was undone, which knows two kinds of kept file. A file kept as no target's is
+    held to what they are: it is not among the files undone, and what was built does not differ from the
+    commit in it."""
+    files = [{**file, "why": "test"} if file["why"] == "noTarget" else file for file in report["filesKept"]]
+    return undone_as_step5_has_it(case, {**report, "filesKept": files}, ran)
+
+
+step5.undone = undone
 
 
 def old():

@@ -1,10 +1,11 @@
 # swift-telltale: plan
 
 **Status (2026-12-09):** Phase 0 is done and fail-before passed its decision
-rule. Phase 1 is done in eight steps: the rebuild rule, a trial of
+rule. Phase 1 is done in nine steps: the rebuild rule, a trial of
 SwiftMutator, the wrapper, line coverage for the wrapper, fail-before
-in the tool, two reworks of how it reads the tests' outcomes, and one of
-how it knows the tests of a touched test target. The trial's rule, as written, said not to
+in the tool, two reworks of how it reads the tests' outcomes, one of how
+it knows the tests of a touched test target, and one of which files it
+undoes. The trial's rule, as written, said not to
 wrap the tool; the owner decided that one of its five checks was wrong,
 amended it, and chose to wrap (see "Step 2" under "Phase 1" below). The
 wrapper, `telltale mutants`, is the first code of the tool and passed its
@@ -38,10 +39,10 @@ expectations pass. Two reviews of it made thirteen findings, which are
 dealt with in its report but for one that is put to the owner: above all,
 the target of an undone file is looked at for test code with every target
 it depends on, and the list is of every test whatever test library is
-switched off. Open for the owner: what to do with a changed file that is
-no target's, such as a fixture a test reads from outside its folder. A report for upstream of a nested test case class that
-`swift test --parallel` does not run is written and waits for the owner.
-Update this line whenever the state changes, so the file stays the place to start from.
+switched off. Step 9 is the owner's answer to the one that was put to
+them: a changed file that is no target's, such as a fixture a test reads
+from outside its folder, is kept and named, and all ten of its
+expectations pass. Both reports for upstream are filed. Update this line whenever the state changes, so the file stays the place to start from.
 
 This file is the brief for whoever picks the project up, agent or human, with no
 other context. It records what we are building, why, what is already known, and
@@ -529,7 +530,22 @@ its expectations in `ACCEPTANCE.md` there.
   inherited from a support library need not be in the file, or the
   target, that imports XCTest. Objective-C files are looked at too.
 
-Open after steps 3 to 8:
+Step 9, a changed file that is no target's is kept, is done
+(2026-12-10). Full report: `experiments/phase1-step9/REPORT.md`, with its
+expectations in `ACCEPTANCE.md` there.
+
+- A changed file that is no target's source or resource and in no
+  target's folder is kept as the change has it, and the output lists it
+  as `noTarget`. The receipt names such files and says that they were not
+  undone.
+- A test that reads such a file as its fixture is no longer a witness of a
+  change to the fixture. And a file of that kind which the code reads is
+  not tried: the reader is told which files those are.
+- A package with a test target at its root is no longer stopped by a file
+  that is nobody's.
+- The schemas are `telltale.failBefore/2` and `telltale.receipt/2`.
+
+Open after steps 3 to 9:
 
 - The mutation check still reads the console, its own baseline and the
   mutation tool's logs, so a test that prints can move a mutant's verdict.
@@ -540,19 +556,13 @@ Open after steps 3 to 8:
   Swift Testing's doing and is known there: swiftlang/swift-testing issue
   1917, open. Nothing more is reported. When it is closed, try the case
   `escape-in-message` of step 7 again.
-- **For the owner.** A changed file that is no target's is undone like
-  any file that is no test's. Where a test reads such a file as a fixture,
-  from outside its target's folder, the test fails without the change and
-  is reported as noticing it, which says nothing of the code. Three ways:
-  leave it and say so; keep such files and say which were kept; or give
-  "not determinable" where a change touches one that is not known to be
-  inert, such as documentation.
 - The tests of a touched test target are held to have passed target by
   target. By file would give more results, and needs to know which file a
   test is in: a parser, or the list's longer form for Swift Testing.
 - A test case class nested in a type is not run by `swift test
   --parallel`, though the report has it as passed. Such a package gets
-  "not determinable". The report for upstream is written, not filed.
+  "not determinable". Reported upstream as swiftlang/swift-package-manager
+  issue 10904.
 - Two runs' consoles with each the other's lines printed into them still
   read alike.
 - Fail-before refuses `--parallel` and `--num-workers`: it runs one test

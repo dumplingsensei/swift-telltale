@@ -1,0 +1,37 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "02363b16ba0682d8bb063a811a7e114f382cc67b",
+  "filesKept" : [
+    {
+      "path" : "Tests/BitCollectionsTests/BitSet.Counted Tests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/BitCollections/BitSet/BitSet.Counted.swift",
+    "Sources/InternalCollectionsUtilities/CMakeLists.txt"
+  ],
+  "filesRemoved" : [
+    "Sources/InternalCollectionsUtilities/Range+Extras.swift"
+  ],
+  "mergeBase" : "aaba16c8c1798eaf491e0573bb8eac394bbfc19c",
+  "result" : "testsNotice",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections",
+    "--filter",
+    "^(BitCollectionsTests)\\."
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+      "-[BitCollectionsTests.BitSetCountedTests test_isEqual]",
+      "-[BitCollectionsTests.BitSetCountedTests test_isStrictSubset]"
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 129,
+    "withTheChange" : 129
+  }
+}
