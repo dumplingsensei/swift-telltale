@@ -42,40 +42,83 @@ func fail(_ message: String) -> Never {
 
 var arguments = Array(CommandLine.arguments.dropFirst())
 
+/// Makes a file and writes all of the data to it. If anything is at the
+/// path, a link included, nothing is written. If the write fails part of the
+/// way, what was made is removed. Returns why it failed, or nil.
+func createExclusively(_ file: URL, _ data: Data) -> String? {
+  let descriptor = open(file.path, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW, 0o644)
+  guard descriptor >= 0 else { return String(cString: strerror(errno)) }
+  var failure: String?
+  data.withUnsafeBytes { bytes in
+    var written = 0
+    while written < bytes.count {
+      let count = write(descriptor, bytes.baseAddress! + written, bytes.count - written)
+      if count < 0 && errno == EINTR { continue }
+      guard count > 0 else {
+        failure = String(cString: strerror(errno))
+        return
+      }
+      written += count
+    }
+  }
+  close(descriptor)
+  if failure != nil { unlink(file.path) }
+  return failure
+}
+
 if arguments.first == "receipt" {
   var given: [String: String] = [:]
   var at = 1
   while at < arguments.count {
-    guard ["--mutants", "--fail-before", "--out-dir"].contains(arguments[at]), at + 1 < arguments.count else {
-      fail("Unknown option \(arguments[at]) for receipt, or no value for it.\n\n\(usage)")
+    let name = arguments[at]
+    if name == "--help" || name == "-h" {
+      print(usage)
+      exit(0)
     }
-    given[arguments[at]] = arguments[at + 1]
+    guard ["--mutants", "--fail-before", "--out-dir"].contains(name) else { fail("Unknown option \(name) for receipt.\n\n\(usage)") }
+    guard at + 1 < arguments.count, !arguments[at + 1].isEmpty, !arguments[at + 1].hasPrefix("--") else {
+      fail("\(name) needs a value.")
+    }
+    guard given[name] == nil else { fail("\(name) is given twice.") }
+    given[name] = arguments[at + 1]
     at += 2
   }
-  guard let folder = given["--out-dir"].map({ URL(fileURLWithPath: $0) }) else { fail("--out-dir is needed.\n\n\(usage)") }
+  guard let folder = given["--out-dir"].map({ URL(fileURLWithPath: $0).standardizedFileURL }) else {
+    fail("--out-dir is needed.\n\n\(usage)")
+  }
   func read<T: Decodable>(_ option: String, as type: T.Type) -> T? {
     guard let path = given[option] else { return nil }
-    guard let data = FileManager.default.contents(atPath: path), let value = try? JSONDecoder().decode(type, from: data) else {
-      fail("\(path) is not the output of telltale \(option.dropFirst(2)).")
+    guard let data = FileManager.default.contents(atPath: path) else { fail("\(path) could not be read.") }
+    do {
+      return try JSONDecoder().decode(type, from: data)
+    } catch {
+      fail("\(path) is not an output of telltale \(option.dropFirst(2)) that this version reads.")
     }
-    return value
   }
   do {
     let receipt = try Receipt(
       mutants: read("--mutants", as: MutantsReport.self), failBefore: read("--fail-before", as: FailBeforeReport.self))
     let files = [("receipt.json", try receipt.json()), ("receipt.md", Data(receipt.markdown().utf8)), ("receipt.sarif", try receipt.sarif())]
-    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-    // Nothing is written over. All three are checked before any is made.
-    for (name, _) in files {
-      var status = stat()
-      guard lstat(folder.appendingPathComponent(name).path, &status) != 0 else {
-        fail("\(folder.appendingPathComponent(name).path) is there already. Remove it, or name another folder.")
-      }
+    // The folder is the one named, not what a link of that name points to.
+    var status = stat()
+    if lstat(folder.path, &status) == 0 {
+      guard status.st_mode & S_IFMT == S_IFDIR else { fail("\(folder.path) is not a folder, or is a link to one.") }
+    } else {
+      try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
     }
+    // Nothing is written over. All three are looked for before any is made.
+    for (name, _) in files where lstat(folder.appendingPathComponent(name).path, &status) == 0 {
+      fail("\(folder.appendingPathComponent(name).path) is there already. Remove it, or name another folder.")
+    }
+    // All three or none: if one cannot be written, those already made are removed.
+    var made: [URL] = []
     for (name, data) in files {
-      let descriptor = open(folder.appendingPathComponent(name).path, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW, 0o644)
-      guard descriptor >= 0 else { fail("\(name) could not be written: \(String(cString: strerror(errno))).") }
-      FileHandle(fileDescriptor: descriptor, closeOnDealloc: true).write(data)
+      let file = folder.appendingPathComponent(name)
+      if let why = createExclusively(file, data) {
+        made.forEach { unlink($0.path) }
+        fail("\(name) could not be written: \(why). No receipt was left in \(folder.path).")
+      }
+      made.append(file)
     }
     print(receipt.markdown())
     exit(0)
@@ -146,21 +189,10 @@ if values["--out"] != nil {
   else { fail("\(parent) is not a folder that can be written to, so \(out.lastPathComponent) cannot be made there.") }
 }
 
-/// Writes the result to a file that this call creates. If anything is at
-/// the path by now, a link included, nothing is written there. Returns why
-/// not, or nil if it was written.
-func writeNew(_ data: Data, to file: URL) -> String? {
-  let descriptor = open(file.path, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW, 0o644)
-  guard descriptor >= 0 else { return String(cString: strerror(errno)) }
-  let handle = FileHandle(fileDescriptor: descriptor, closeOnDealloc: true)
-  handle.write(data)
-  return nil
-}
-
 /// Prints the summary, writes the result, and ends with 0 if the check gave one.
 func finish(summary: String, json: Data, gaveAResult: Bool) -> Never {
   print(summary)
-  if let why = writeNew(json, to: out) {
+  if let why = createExclusively(out, json) {
     fail("The result was not written to \(out.path): \(why). The summary above is all of it.")
   }
   print("Result: \(out.path)")

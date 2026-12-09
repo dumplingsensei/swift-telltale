@@ -25,6 +25,7 @@ import Testing
     // A line with a survivor lists the survivor, not the changes a test caught.
     #expect(check.unnoticed[0].changes.map(\.verdict) == [.survived])
     #expect(check.unnoticed[2].changes.map(\.verdict) == [.notReached, .notReached])
+    #expect(check.proven == [.init(path: "Sources/Lib/Lib.swift", line: 19), .init(path: "Sources/Lib/Lib.swift", line: 28)])
     #expect(receipt.withoutTheChange == nil)
     #expect(receipt.markdown().contains("## Without the change\n\nNot run."))
   }
@@ -55,10 +56,117 @@ import Testing
     #expect(receipt.withEachLineChanged?.lines.proven == 0)
     #expect(receipt.withEachLineChanged?.lines.unnoticed == 0)
     #expect(receipt.withEachLineChanged?.lines.notDeterminable == 1)
-    #expect(receipt.markdown().contains("**Nothing was judged.** the build with the switches in it failed"))
+    #expect(receipt.markdown().contains("**Nothing was judged.** `the build with the switches in it failed"))
     let other = try Receipt(mutants: nil, failBefore: Self.failBefore("tests-only"))
-    #expect(other.markdown().contains("**Not determinable.** the change touches no file but tests and manifests"))
+    #expect(other.markdown().contains("**Not determinable.** `the change touches no file but tests and manifests"))
     #expect(other.markdown().contains("## With each changed line changed\n\nNot run."))
+  }
+
+  /// The fixture's report with one of its mutants replaced, and its counts made to agree.
+  private func fixture(line: Int, mutant index: Int, _ edit: (inout MutantsReport.Mutant) -> Void) throws -> MutantsReport {
+    var report = try Self.mutants("fixture")
+    let at = try #require(report.files[0].lines.firstIndex { $0.line == line })
+    let before = report.files[0].lines[at].mutants[index].verdict
+    edit(&report.files[0].lines[at].mutants[index])
+    let after = report.files[0].lines[at].mutants[index].verdict
+    func count(_ verdict: Verdict, _ by: Int) {
+      switch verdict {
+      case .killed: report.counts.mutants.killed += by
+      case .survived: report.counts.mutants.survived += by
+      case .notReached: report.counts.mutants.notReached += by
+      case .notDeterminable: report.counts.mutants.notDeterminable += by
+      }
+    }
+    count(before, -1)
+    count(after, 1)
+    return report
+  }
+
+  @Test func aChangeThatIsNotDeterminableOnALineWithASurvivorIsStillListed() throws {
+    // Line 5 has a survivor and two changes a test caught. One of the two is made a timeout.
+    let report = try fixture(line: 5, mutant: 1) {
+      $0.verdict = .notDeterminable
+      $0.reason = .timedOut
+      $0.detail = "its test run was stopped at the time limit of 20 s"
+    }
+    let receipt = try Receipt(mutants: report, failBefore: nil)
+    let line = try #require(receipt.withEachLineChanged?.unnoticed.first { $0.line == 5 })
+    #expect(Set(line.changes.map(\.verdict)) == [.survived, .notDeterminable])
+    #expect(receipt.withEachLineChanged?.lines.unnoticed == 4)
+    // The three files agree on how many changes are not determinable.
+    let listed = (receipt.withEachLineChanged!.unnoticed + receipt.withEachLineChanged!.notDeterminable).flatMap(\.changes)
+    #expect(listed.filter { $0.verdict == .notDeterminable }.count == receipt.withEachLineChanged?.mutants.notDeterminable)
+    let sarif = try JSONSerialization.jsonObject(with: receipt.sarif()) as? [String: Any]
+    let results = ((sarif?["runs"] as? [[String: Any]])?.first?["results"] as? [[String: Any]]) ?? []
+    #expect(results.filter { $0["level"] as? String == "note" }.count == 6)
+    #expect(receipt.markdown().contains("not determinable: `its test run was stopped at the time limit of 20 s`"))
+  }
+
+  @Test func anOutputThisVersionDoesNotReadOrThatDisagreesWithItselfIsRefused() throws {
+    var other = try Self.mutants("fixture")
+    other.schema = "telltale.mutants/99"
+    #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: other, failBefore: nil) }
+    var failBefore = try Self.failBefore("885")
+    failBefore.schema = "something/else"
+    #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: nil, failBefore: failBefore) }
+    // A verdict changed and the counts left as they were.
+    var disagrees = try Self.mutants("fixture")
+    disagrees.files[0].lines[0].mutants[0].verdict = .killed
+    #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: disagrees, failBefore: nil) }
+    // A line listed with no mutant on it, which would count as one where a test caught every change.
+    var empty = try Self.mutants("fixture")
+    empty.files[0].lines.append(.init(line: 99, text: "x", mutants: []))
+    #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: empty, failBefore: nil) }
+  }
+
+  @Test func textOfTheProjectCannotBeReadAsMarkdown() throws {
+    #expect(Receipt.code("plain") == "`plain`")
+    #expect(Receipt.code("a `quoted` name") == "``a `quoted` name``")
+    #expect(Receipt.code("`x`") == "`` `x` ``")
+    #expect(Receipt.code("one\n## heading\n![image](x.png)") == "`one ## heading ![image](x.png)`")
+    #expect(Receipt.code("   ") == "(nothing)")
+    #expect(Receipt.code(String(repeating: "x", count: 200)).count == 92)
+
+    var report = try Self.mutants("fixture")
+    report.files[0].path = "Sources/Lib/[review](https://example.invalid).swift"
+    report.files[0].lines[0].text = "</details> @someone | a | b |"
+    report.files[0].lines[0].mutants[0].before = "x\n\n## Synthetic heading"
+    report.files[0].lines[0].mutants[0].after = "![marker](image.png) `tick"
+    let markdown = try Receipt(mutants: report, failBefore: nil).markdown()
+    // Nothing of it stands outside a code span: with the spans taken out, none of it is left.
+    var outside = ""
+    for line in markdown.lines {
+      var rest = Substring(line)
+      while let start = rest.firstIndex(of: "`") {
+        outside += rest[..<start]
+        let fence = rest[start...].prefix { $0 == "`" }
+        let body = rest[start...].dropFirst(fence.count)
+        guard let end = body.range(of: String(fence)) else { rest = ""; break }
+        rest = body[end.upperBound...]
+      }
+      outside += rest + "\n"
+    }
+    for unsafe in ["](", "## Synthetic", "</details>", "@someone", "![", "| a |"] { #expect(!outside.contains(unsafe)) }
+    #expect(!markdown.lines.contains { $0.hasPrefix("## Synthetic") })
+  }
+
+  @Test func aLineIsNeverBrokenInsideACodeSpan() {
+    let span = "`" + Array(repeating: "word", count: 20).joined(separator: " ") + "`"
+    let line = "  - " + span + " to " + span + ": no test fails; with nothing changed, code on this line ran"
+    let rows = Receipt.wrapped(line, width: 120)
+    #expect(rows.count > 1)
+    #expect(rows.allSatisfy { $0.filter { $0 == "`" }.count % 2 == 0 })
+    #expect(rows.dropFirst().allSatisfy { $0.hasPrefix("    ") })
+    #expect(rows.joined(separator: " ").replacingOccurrences(of: "     ", with: " ") == line.replacingOccurrences(of: "  - ", with: "  - "))
+    #expect(Receipt.wrapped("| a table | row |" + String(repeating: " x", count: 100)).count == 1)
+  }
+
+  @Test func aLongChangeShowsWhereItDiffers() {
+    let common = String(repeating: "veryLongCall(argument, ", count: 6)
+    let shown = Receipt.change(common + "value + 1)", common + "value - 1)")
+    #expect(shown.contains("value + 1)"))
+    #expect(shown.contains("value - 1)"))
+    #expect(Receipt.change("a + b", "a - b") == "`a + b` to `a - b`")
   }
 
   @Test func aLongLineIsBrokenAndALongListCutShort() throws {
@@ -72,8 +180,12 @@ import Testing
       copy.mutants[0].detail = String(repeating: "a reason that goes on ", count: 12)
       return copy
     }
+    report.files.removeLast(report.files.count - 1)
+    report.counts.mutants = .init(total: 25, killed: 0, survived: 0, notReached: 0, notDeterminable: 25, testedButNotReported: 0)
+    report.counts.lines = .init(changedInSourceFiles: 25, blankOrComment: 0, withMutants: 25, withoutMutants: 0, changedInTestFiles: 0, changedInOtherSwiftFiles: 0)
     let markdown = try Receipt(mutants: report, failBefore: nil).markdown()
-    #expect(markdown.contains("- and 5 more lines, in `receipt.json`"))
+    #expect(markdown.contains("- and 5 more of these 25 lines, in `receipt.json`"))
+    #expect(markdown.lines.filter { $0.hasPrefix("- `Sources/") }.count == 20)
     #expect(markdown.lines.allSatisfy { $0.count <= 160 })
   }
 
@@ -90,5 +202,13 @@ import Testing
     let location = ((results[0]["locations"] as? [[String: Any]])?.first?["physicalLocation"] as? [String: Any])
     #expect((location?["artifactLocation"] as? [String: Any])?["uri"] as? String == "Sources/Lib/Lib.swift")
     #expect((location?["region"] as? [String: Any])?["startLine"] as? Int == 5)
+    #expect((location?["region"] as? [String: Any])?["startColumn"] == nil)  // the tool's columns are bytes, which SARIF's are not
+  }
+
+  @Test func sarifKeepsItsOwnSyntaxFromTheProjectsText() {
+    #expect(Receipt.sarifText("a[i] = {0}\nnext \\ end") == "a\\[i\\] = {{0}} next \\\\ end")
+    #expect(Receipt.sarifPath("Sources/Lib/A B#C.swift") == "Sources/Lib/A%20B%23C.swift")
+    #expect(Receipt.sarifPath("Sources/Lib/é.swift") == "Sources/Lib/%C3%A9.swift")
+    #expect(Receipt.sarifPath("Sources/Lib/Lib.swift") == "Sources/Lib/Lib.swift")
   }
 }
