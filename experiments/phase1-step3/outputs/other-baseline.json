@@ -92,7 +92,7 @@
 
   ],
   "tool" : {
-    "executableSHA256" : "ebf9bd6a63a25cdfbdc8cb8c6f1aeef8d3f01197b760ee8690558df42eb0ccbd",
+    "executableSHA256" : "5e8fd44cc5e8ba7c645300fbf23ae0607012f5c49213895acddcec94c41a837a",
     "name" : "SwiftMutator",
     "triedAgainstCommit" : "29ed9407",
     "version" : "stand-in"

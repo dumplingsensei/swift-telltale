@@ -263,6 +263,12 @@ each says what it rests on:
      before running because a coverage step called its line uncovered, until
      the coverage data is shown to be right for bodies compiled into other
      modules. The survey could not establish that.
+
+   Step 3 found what SwiftMutator's record is a record of: the block its
+   switch wraps was entered, which is often a whole function body. So with
+   that tool "its code ran" means "its block was entered". "Not reached"
+   stands as written. "Survived" also holds mutants below a return that
+   every test takes, which no test ran.
 3. **Any step that edits source and rebuilds deletes the build folder
    first.** That covers the fail-before revert and a mutant that cannot sit
    behind a switch. It is the conservative choice, not a proof. It holds only
@@ -332,7 +338,9 @@ package at the root with no dependencies.
   none, blank or comment.
 - On the two swift-collections PRs it gives the trial's answer for each of
   the 31 mutants. On the fixture it gives 7 killed, 3 survived, 2 not
-  reached and 5 not determinable of 17, as its source dictates.
+  reached and 5 not determinable of 17, as its source dictates. That is
+  what the acceptance runs show: these outcomes on this sample. The rules
+  below are the design's, and the unit tests hold them case by case.
 - It uses the tool's plan path (`mutate-without-running`, then
   `run-without-mutating`), which stops at a compile error, and refuses to
   judge when a build is not in the folder it made for it. So no verdict
@@ -345,14 +353,19 @@ package at the root with no dependencies.
 - It takes the tool's word for nothing it can check: a kill needs a baseline
   test that failed or was cut short in the mutant's own log, and a pass
   needs every baseline test by name and outcome.
-- Two reviews found ways to a wrong verdict in the first version, one of
-  them by an ordinary `--scratch-path`, and two ways to lose a file in the
-  second. The report lists the findings and what changed.
+- Three reviews found ways to a wrong verdict in the first version, one of
+  them by an ordinary `--scratch-path`, two ways to lose a file in the
+  second, and in the third that the tool's record of running is of a block
+  and not of the changed line. The report lists the findings and what
+  changed.
 - One expectation was too broad as written: the output cannot be free of
   every absolute path while it records the test arguments the user gave.
 
 Open after step 3:
 
+- Survivors are of two kinds the output cannot tell apart: a test ran the
+  change and did not mind, or no test got as far as it. Line coverage from
+  the baseline run would split them. This is the first thing to add.
 - A line is the unit of leaving out, so mutants that compile are lost with
   one on their line that does not.
 - Flaky tests are not handled.

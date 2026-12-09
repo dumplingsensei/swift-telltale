@@ -8,8 +8,16 @@ clone at `29ed9407`. What the wrapper had to reproduce was fixed in
 ## Result
 
 **A1 to A6 pass, and A7 passes on the outputs recorded here**, with the
-wrapper as it stands after two reviews. Three things have to be said with
+wrapper as it stands after three reviews. Four things have to be said with
 that:
+
+- **"Survived" says less than rule 2 of the plan asks for.** The tool
+  records that the block its switch wraps was entered, which is often a
+  whole function body. It does not record that the changed expression ran.
+  A mutant below an early return that every test takes is reported as
+  survived, where "not reached" would be the truth. The third review showed
+  it on a made case, and the tool's own source says the same. Nothing in
+  the tool's output can tell the two apart. See "What a verdict rests on".
 
 - The wrapper that first met the expectations was wrong in ways they did
   not look at. See "What the first review found".
@@ -28,7 +36,7 @@ that:
 | A3. swift-collections #885 | pass | 27 mutants, 15 killed and 12 survived, each as in step 2's run E |
 | A4. Lines | pass | #885: 34 changed source lines (12 and 22 by file), mutants on 10, 13 blank or comment, 11 code with no mutant; the 15 test-file lines not counted. #888: 2 |
 | A5. The baseline check | pass | 5, 58 and 129 tests, the same names in the wrapper's own log and in the tool's baseline log, all passed |
-| A6. It refuses when it should | pass | Three runs end with nothing judged and say why; the four demotions are among 64 unit tests, each seen to pass by name. Two more refusals were added after review: `--scratch-path`, and an `--out` that is there already |
+| A6. It refuses when it should | pass | Three runs end with nothing judged and say why; the four demotions are among 70 unit tests, each seen to pass by name. Two more refusals were added after review: `--scratch-path`, and an `--out` that is there already |
 | A7. Nothing private in the output | pass on these outputs | The six outputs hold none of this machine's folders or names, and nothing that reads as an absolute path. Not true of every input: see above |
 
 `acceptance.json` holds the evidence for each, and `outputs/` the wrapper's
@@ -99,14 +107,32 @@ run took 89 seconds where the first version of the wrapper took 76.
 
 | Verdict | Needs |
 |---|---|
-| killed | The tool reports a failed run and `activated: true`; the run ended in a way that fits a failure (not at the time limit, not by itself with status 0); and the mutant's own log names a test that here failed, or started and has no outcome, where every baseline test of that name passed |
-| survived | The tool reports a pass, a run that ended by itself with status 0 and `activated: true`, and the mutant's log names every test of the baseline with the outcome it had, with totals that agree at every level and no test left unfinished |
+| killed | The tool reports a failed run and `activated: true`; the run ended in a way that fits a failure (stopped at a failed test or a crash, or by itself with a status that is not 0); and the mutant's own log names a test that here failed, or started and has no outcome, where every baseline test of that name passed |
+| survived | The tool reports a pass, a run that ended by itself with status 0 and `activated: true`, and the mutant's log names every test of the baseline with the outcome it had, with totals that agree suite by suite and no test left unfinished |
 | not reached | As survived, with `activated: false`, and some mutant of the same run that is itself judged killed or survived has `activated: true` |
 | not determinable | Everything else, with one of 13 reasons |
 
 Before any of that, a result has to be the plan's: one result for the
-mutant, naming the plan's switch, with a log no other result names, in a
-results file of one named session.
+mutant, naming the plan's switch, in a results file of one named session,
+with a log that no other result names and that starts with that mutant's
+place and operator.
+
+**What `activated` means.** The tool writes a marker when the statement
+list its switch wraps is entered. For most mutants that list is the body of
+the function they are in. So:
+
+- `activated: false` is a strong signal: no test entered the block, so
+  none ran the change. "Not reached" rests on it.
+- `activated: true` says the block was entered. It does not say the changed
+  expression ran. "Survived" therefore covers two cases the reviewer would
+  want apart: a test ran the changed code and did not mind, and no test got
+  as far as the changed code.
+- For a kill it matters less. A baseline test that fails only with the
+  mutant selected is evidence in itself.
+
+Telling the two kinds of survivor apart needs line coverage from the
+baseline run, which the wrapper does not gather. That is the first thing to
+add after this step.
 
 How a mutant was killed is not reported, as the owner decided in step 2.
 
@@ -119,7 +145,7 @@ sets a verbosity, so the wrapper adds `--verbose` to the test arguments.
 |---|---|---|
 | Fixture | 51 s | Two attempts, and one mutant that runs into the tool's 20-second limit |
 | #888 | 89 s | 8 mutants tested for 4 reported |
-| #885 | 364 s | 27 mutants. Step 2's run E took 321 s without the wrapper's own baseline build |
+| #885 | 366 s | 27 mutants. Step 2's run E took 321 s without the wrapper's own baseline build |
 
 ## What the first review found
 
@@ -236,13 +262,67 @@ Not acted on, with the reason: paths the tool itself could make into
 links (its copy, its logs). The tool is a program the wrapper runs, so
 there is nothing to defend there that running it has not already given up.
 
+## What the third review found
+
+A third review looked at the second rework. Its first run was stopped by the
+reviewing model's own content filter before it reported anything; the brief
+had used the word "attack" for what to try on the new code. Sent again in
+plainer words, it ran to the end.
+
+1. **`activated` is not "its code ran".** See "Result" and "What a verdict
+   rests on". The wrapper's words for survived and not reached were changed
+   to say what is known, in the code, the summary and here. Rule 2 of the
+   plan has a note. This is the finding that changes what the output means.
+2. **A variable in the user's environment widened the change.** With
+   `GIT_DIFF_OPTS=--unified=1`, git added context lines to the diff, the
+   wrapper counted them as changed, and two kills were reported on a line
+   that had not changed. The reviewer ran it. The self-check passed,
+   because the base was built from the wrong lines and so agreed with them.
+   Now no command the wrapper starts inherits the variables that move git
+   or the build, and the diff is read line by line, so context is never
+   counted.
+3. **`--out` through a link to nowhere.** A path that is a link with no
+   target passed the test for "is there" and was written through. The file
+   is now created at the end in a way that fails if anything is at the
+   path, a link included.
+4. **Writes outside the work folder.** `git status` refreshed the project's
+   index; it no longer does. `SWIFTPM_BUILD_DIR` moved the baseline build
+   before the wrapper refused; it is no longer inherited. Not changed: the
+   wrapper keeps short-lived files for the output of git in the system's
+   temporary folder.
+5. **The graft, in two cases.** Past a tag, `git describe` counts one more
+   commit, and `HEAD^` is the base and not the real parent; both follow
+   from the design and are a limit. And a repository that already replaces
+   commits showed the wrapper another tree than its clone built, since a
+   clone does not carry replacements; such a repository is now refused.
+6. **A result could borrow evidence.** A result with no switch named, or
+   one that named the baseline's log as its own, was judged. A "failed" run
+   that ended by itself with no status given was a kill. All three are now
+   not determinable.
+7. **XCTest totals that are wrong in ways that cancel out** passed: two
+   bundles whose outer suites said 0 and 2 for one test each. Totals are
+   now checked suite by suite.
+8. **Scrubbing is a best effort.** A path with a space in it, or of one
+   part, is not cut from a compiler's message. The text here said "any
+   other absolute path"; it now says what is done.
+
+And three that cost mutants or checks, not verdicts: a target at the
+package's root lost all its lines, because `swift package describe` gives
+its path as "." and git does not (mended); the report said mutants starting
+on an unchanged line are always tested and counted, where the tool is not
+run at all if no mutant starts on a changed line (the text is corrected);
+and the checker passed a report whose counts contradicted its own list of
+mutants (it now adds them up, and compares the git state of the copy that
+was built, not only of the clone).
+
 ### What the wrapper keeps out of its output
 
 - Never written by the wrapper: the host name, the work folder, the project
   folder, the home folder. Where a message or an argument holds one, that
   part is replaced.
-- In messages of the compiler and the tool: any other absolute path is cut
-  to its last part.
+- In messages of the compiler and the tool: another absolute path is cut to
+  its last part where it has two parts or more and no space. This is a best
+  effort on free text. A path the pattern does not see stays.
 - Kept: the test arguments as the user gave them, but for the four above.
   A path the user puts there is in the report.
 - Kept: the project's own text, as the changed lines and what a mutant
@@ -250,6 +330,8 @@ there is nothing to defend there that running it has not already given up.
 
 ## Limits
 
+- **"Survived" includes mutants no test ran**, where a test entered the
+  block and left before the change. See "What a verdict rests on".
 - **A line is the unit of leaving out.** On the fixture, two mutants that
   would compile are lost with the two on their line that do not. The tool
   has no way to leave out one mutant.
@@ -265,11 +347,19 @@ there is nothing to defend there that running it has not already given up.
   A parameterised test is one name, and its arguments are not compared. The
   sample has one Swift Testing test.
 - **A mutant is reported under the line it starts on.** One whose code
-  starts above the changed line it covers is tested, counted in
-  `testedButNotReported`, and not reported.
+  starts above the changed line it covers is not reported. It is tested and
+  counted in `testedButNotReported` if the run has a mutant that starts on
+  a changed line; if it has none, the tool is not run.
 - **A timeout stops a process group.** A child that starts a session of its
   own is not stopped.
-- **The commit has one more ancestor in the clone**, as above.
+- **The commit has one more ancestor in the clone**, and its first parent
+  there is the base and not its real parent. Past a tag, `git describe`
+  counts one more commit.
+- **A repository that replaces commits (`git replace`) is refused**, as is
+  a project that tracks `muter-mappings.json` or `.build`.
+- **The wrapper uses the system's temporary folder** for the output of
+  short commands. Everything else it writes is in the work folder or is the
+  `--out` file.
 - **Which lines hold code is a text test**: blank, or starting with `//`.
 - **Nothing ties the tool's executable to a commit.** The report gives its
   SHA-256 and the commit the wrapper was tried against.
