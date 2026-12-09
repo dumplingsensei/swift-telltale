@@ -30,7 +30,6 @@ jobs:
       MUTATOR_COMMIT: 29ed9407
       # The release of Swift the checks were made and tried with.
       SWIFT_RELEASE: 6.4.2
-      BASE_SHA: ${{ github.event.pull_request.base.sha }}
       HEAD_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
       - name: Check out the pull request's head commit
@@ -41,10 +40,13 @@ jobs:
           path: project
           persist-credentials: false
 
+      # The base branch as it is now, by its name. The commit the event names as the base is the one the
+      # pull request was opened against, and does not move when the base branch does: a run would use a
+      # tool and a configuration that the base branch has since changed.
       - name: Check out the base branch, for the tool and the configuration
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          ref: ${{ github.event.pull_request.base.ref }}
           path: base
           persist-credentials: false
 
@@ -111,7 +113,7 @@ jobs:
 
       - name: Run the two checks and make the receipt
         run: |
-          bash base/action/checks.sh "$TELLTALE" "$PWD/mutator/swift-mutator" "$PWD/project" "$BASE_SHA" \
+          bash base/action/checks.sh "$TELLTALE" "$PWD/mutator/swift-mutator" "$PWD/project" "$(git -C base rev-parse HEAD)" \
             base/.github/telltale.json "$PWD/out" "$RUNNER_TEMP/telltale-work"
 
       - name: Show the receipt
