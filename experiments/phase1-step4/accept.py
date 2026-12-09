@@ -103,10 +103,10 @@ final class LibTests: XCTestCase {
 
 # Code that runs at another time than the code it is written in. Added after the second review: the closure
 # is never called, so its region has a count of 0, and its capture list is evaluated when the closure is made.
-CAPTURE_LIB = """public func record(_ n: Int) -> Int { n }
+CAPTURE_LIB = """public func keep(_ n: Int) -> Int { n }
 public func make(_ n: Int) -> () -> Int {
   return { [
-    x = record(n + 10)
+    x = keep(n + 10)
   ] in
     x
   }
@@ -116,7 +116,7 @@ CAPTURE_TESTS = """import XCTest
 import Lib
 final class LibTests: XCTestCase {
   func testMake() { _ = make(2) }
-  func testRecord() { XCTAssertEqual(record(1), 1) }
+  func testKeep() { XCTAssertEqual(keep(1), 1) }
 }
 """
 
@@ -367,7 +367,7 @@ def check_capture():
     if report is None:
         return "unknown", "the capture case was not run"
     wrong = coverage_read("capture", report) + step3.counts_disagree("capture", report)
-    found = [m for _key, m, line in step3.listed(report) if line["text"] == "x = record(n + 10)"]
+    found = [m for _key, m, line in step3.listed(report) if line["text"] == "x = keep(n + 10)"]
     if not found:
         wrong.append("no mutant on the line of the capture list")
     for m in found:
