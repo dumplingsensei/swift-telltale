@@ -153,8 +153,10 @@ public struct MutantsRun {
     _ = try git.clone(to: baselineClone, at: head)
     progress("Building and testing the unchanged project")
     let baselineLog = work.appendingPathComponent("baseline.log")
+    // The same run gives line coverage, which is what can tell a survivor a test ran from one no test got to.
+    let withCoverage = options.testArguments.contains("--enable-code-coverage") ? [] : ["--enable-code-coverage"]
     let baselineRun = try Shell.run(
-      options.swift, ["test"] + testArguments, in: baselineClone, output: baselineLog,
+      options.swift, ["test"] + testArguments + withCoverage, in: baselineClone, output: baselineLog,
       timeout: options.baselineTimeout)
     let ownBaseline = TestLog.parse((try? String(contentsOf: baselineLog, encoding: .utf8)) ?? "")
     let layout = try PackageLayout(
@@ -169,11 +171,12 @@ public struct MutantsRun {
     }
     let changedSource = changed.filter { kinds[$0.key] == .source }.mapValues { Set($0) }
 
+    var ranInBaseline: [MutantKey: Bool] = [:]
     func finish(_ judgements: [MutantKey: Judgement]) -> MutantsReport {
       Compose.fill(
         &report, changed: changed, kind: { kinds[$0] ?? .other },
         source: { try? String(contentsOf: baselineClone.appendingPathComponent($0), encoding: .utf8) },
-        judgements: judgements)
+        judgements: judgements, ranInBaseline: ranInBaseline)
       report.scrub(with: scrubber)
       return report
     }
@@ -271,8 +274,7 @@ public struct MutantsRun {
         report.baseline?.sameInInstrumentedBuild = true
         report.counts.mutants.testedButNotReported = ran.onOtherLines
         report.status = .judged
-        return finish(
-          Compose.judgements(
+        let judged = Compose.judgements(
             listed: listed ?? ran.tested, tested: ran.tested, results: ran.results.mutants,
             log: { result in
               // The log a result names has to be that mutant's own, by what its first lines say.
@@ -282,7 +284,28 @@ public struct MutantsRun {
               else { return nil }
               return TestLog.parse(text)
             }, baseline: ran.baseline, blamed: blamed, sharedSwitch: ran.sharedSwitch, switchIDs: ran.switchIDs,
-            timeoutSeconds: ran.results.timeoutSeconds))
+            timeoutSeconds: ran.results.timeoutSeconds)
+
+        // Line coverage of the unchanged project's run, checked against what the mutants themselves show.
+        var note = MutantsReport.CoverageNote(read: false)
+        do {
+          let file = try Shell.capture(
+            options.swift, ["test", "--show-codecov-path"] + options.testArguments, in: baselineClone
+          ).trimmingCharacters(in: .whitespacesAndNewlines)
+          let coverage = try Coverage(exportJSON: try Data(contentsOf: URL(fileURLWithPath: file)))
+          var names: [String: String?] = [:]
+          let checked = CoverageCheck.ranInBaseline(judgements: judged) { key in
+            if names[key.path] == nil { names[key.path] = .some(coverage.name(of: key.path, builtIn: baselineClone)) }
+            return names[key.path]!.flatMap { coverage.count(line: key.line, inFile: $0) }
+          }
+          note.read = true
+          note.filesNotUsed = checked.notUsed.sorted { $0.key < $1.key }.map { .init(path: $0.key, why: $0.value) }
+          ranInBaseline = checked.ran
+        } catch {
+          note.whyNot = scrubber.message("\(error)")
+        }
+        report.coverage = note
+        return finish(CoverageCheck.applying(ranInBaseline, to: judged))
       }
     }
     return refuse(

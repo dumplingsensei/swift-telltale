@@ -83,6 +83,23 @@ public struct MutantsReport: Codable, Sendable, Equatable {
     public var verdict: Verdict
     public var reason: Reason?
     public var detail: String?
+    /// Whether any part of the line it starts on ran in the unchanged
+    /// project's test run, by line coverage. Absent if coverage was not
+    /// read, does not hold the line, or was not used for this file.
+    public var ranInBaseline: Bool?
+  }
+
+  /// What became of the line coverage of the unchanged project's test run.
+  public struct CoverageNote: Codable, Sendable, Equatable {
+    public struct NotUsed: Codable, Sendable, Equatable {
+      public var path: String
+      public var why: String
+    }
+    /// Whether the coverage file was found and read.
+    public var read: Bool
+    public var whyNot: String?
+    /// Files whose coverage contradicted what their mutants showed, and so was not used.
+    public var filesNotUsed: [NotUsed] = []
   }
 
   public struct Line: Codable, Sendable, Equatable {
@@ -107,6 +124,7 @@ public struct MutantsReport: Codable, Sendable, Equatable {
   public var testArguments: [String]
   public var tool = Tool()
   public var baseline: Baseline?
+  public var coverage: CoverageNote?
   public var attempts: [Attempt] = []
   public var counts = Counts()
   public var files: [File] = []
@@ -141,8 +159,14 @@ public struct MutantsReport: Codable, Sendable, Equatable {
     out.append("Mutants on those lines: \(mutants.total)")
     out.append("  killed            \(mutants.killed)  a test failed when the code was changed")
     out.append("  survived          \(mutants.survived)  a test entered the block it is in, and every test still passed")
-    out.append("  not reached       \(mutants.notReached)  no test entered the block it is in")
+    out.append("  not reached       \(mutants.notReached)  no test entered the block it is in, or none ran its line")
     out.append("  not determinable  \(mutants.notDeterminable)")
+    if let coverage, !coverage.read {
+      out.append("  Coverage was not read (\(coverage.whyNot ?? "no reason recorded")), so a survivor may be a change no test ran.")
+    }
+    for file in coverage?.filesNotUsed ?? [] {
+      out.append("  Coverage of \(file.path) was not used: \(file.why).")
+    }
     if mutants.testedButNotReported > 0 {
       out.append(
         "  (\(mutants.testedButNotReported) more were tested that start on a line that did not change, and are not reported)"
@@ -167,15 +191,17 @@ public struct MutantsReport: Codable, Sendable, Equatable {
     }
     if status == .judged {
       list("Changes no test noticed:", .survived)
-      list("Changes in a block no test entered:", .notReached)
+      list("Changes no test ran:", .notReached)
       list("Not determinable:", .notDeterminable)
       if mutants.survived > 0 {
         out.append("")
         out.append(
           "A change that no test noticed is not proof of a missing test: some changes cannot alter what the code does."
         )
-        out.append(
-          "Nor does it say a test ran the changed line: what is recorded is that the block around it was entered.")
+        if !(coverage?.read ?? false) {
+          out.append(
+            "Nor does it say a test ran the changed line: what is recorded is that the block around it was entered.")
+        }
       }
     }
     for (index, attempt) in attempts.enumerated() where attempt.ended != "ran" && attempt.ended != "noMutants" {
