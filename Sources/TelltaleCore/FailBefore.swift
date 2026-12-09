@@ -1,0 +1,400 @@
+import Foundation
+
+/// What `telltale fail-before` found. Like `MutantsReport`, this is the
+/// engine's output and not a receipt format.
+public struct FailBeforeReport: Codable, Sendable, Equatable {
+  public enum Result: String, Codable, Sendable {
+    /// At least one test that passes with the change fails, or is cut short, without it.
+    case testsNotice
+    /// Without the change, every test ran and had the outcome it has with it.
+    case noTestNotices
+    /// Without the change the tests do not build, so none can say anything.
+    case doesNotBuildWithoutIt
+    /// Anything else. `reason` says what.
+    case notDeterminable
+  }
+
+  public struct Kept: Codable, Sendable, Equatable {
+    public var path: String
+    /// `test` or `manifest`.
+    public var why: String
+  }
+
+  public struct Tests: Codable, Sendable, Equatable {
+    /// Tests named with an outcome in the run with the change, and how many of them passed.
+    public var withTheChange = 0
+    public var passedWithTheChange = 0
+    /// Of those that passed: named with a failed outcome in the run without the change.
+    public var failWithoutIt: [String] = []
+    /// Of those that passed: started without the change and have no outcome, as when the process dies in one.
+    public var cutShortWithoutIt: [String] = []
+    /// Of those that passed: not named at all without the change. After a
+    /// test is cut short the rest of its process's tests do not run. These
+    /// show nothing either way.
+    public var notRunWithoutIt = 0
+  }
+
+  public var schema = "telltale.failBefore/0"
+  public var result: Result
+  public var reason: String?
+  public var commit: String
+  public var mergeBase: String
+  public var testArguments: [String]
+  /// Files the change touched, put back to what they were at the merge base.
+  public var filesPutBack: [String] = []
+  /// Files the change added, removed.
+  public var filesRemoved: [String] = []
+  /// Files the change touched that were left as the change has them.
+  public var filesKept: [Kept] = []
+  public var tests = Tests()
+  /// The compiler's first errors, if the run without the change did not build.
+  public var buildErrors: [String] = []
+
+  public func json() throws -> Data {
+    let encoder = JSONEncoder()
+    encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
+    return try encoder.encode(self) + Data("\n".utf8)
+  }
+
+  public func summary() -> String {
+    var out = ["Fail-before at \(commit.prefix(9)), against merge base \(mergeBase.prefix(9))", ""]
+    out.append(
+      "Undone: \(filesPutBack.count) file(s) put back, \(filesRemoved.count) removed. "
+        + "Kept: \(filesKept.count) (tests and manifests).")
+    out.append("Tests with the change: \(tests.withTheChange), of which \(tests.passedWithTheChange) passed.")
+    out.append("")
+    switch result {
+    case .testsNotice:
+      out.append("The tests notice the change. Without it:")
+      out.append("  \(tests.failWithoutIt.count) fail")
+      for name in tests.failWithoutIt.prefix(20) { out.append("    \(name)") }
+      out.append("  \(tests.cutShortWithoutIt.count) are cut short, as by a crash")
+      for name in tests.cutShortWithoutIt.prefix(20) { out.append("    \(name)") }
+      out.append("  \(tests.notRunWithoutIt) did not run, which shows nothing either way")
+    case .noTestNotices:
+      out.append("No test notices the change: without it, every test ran and had the outcome it has with it.")
+    case .doesNotBuildWithoutIt:
+      out.append("Without the change the tests do not build, so this check can say nothing:")
+      for error in buildErrors { out.append("  \(error)") }
+    case .notDeterminable:
+      out.append("Not determinable: \(reason ?? "no reason recorded").")
+    }
+    return out.joined(separator: "\n") + "\n"
+  }
+
+  mutating func scrub(with scrubber: Scrubber) {
+    reason = reason.map { scrubber.message($0) }
+    testArguments = testArguments.map { scrubber($0) }
+    buildErrors = buildErrors.map { scrubber.message($0) }
+  }
+}
+
+public struct FailBeforeOptions: Sendable {
+  public var project: URL
+  public var base: String
+  public var swift: String
+  public var testArguments: [String]
+  public var jobs: Int
+  public var work: URL
+  public var timeout: TimeInterval = 3600
+
+  public init(project: URL, base: String, swift: String, testArguments: [String], jobs: Int, work: URL) {
+    self.project = project
+    self.base = base
+    self.swift = swift
+    self.testArguments = testArguments
+    self.jobs = jobs
+    self.work = work
+  }
+}
+
+/// The second check of the plan: undo the change's non-test files, keep its
+/// tests, and see whether a test fails.
+///
+/// 1. A clone at the commit, built from nothing and tested. If its tests do
+///    not pass, nothing is judged.
+/// 2. A second clone at the commit, with every file the change touched put
+///    back to what it was at the merge base, except test targets' files and
+///    package manifests. Built from nothing and tested.
+/// 3. The two runs are compared test by test, by name.
+public struct FailBeforeRun {
+  public let options: FailBeforeOptions
+  public let progress: @Sendable (String) -> Void
+
+  public init(options: FailBeforeOptions, progress: @escaping @Sendable (String) -> Void = { _ in }) {
+    self.options = options
+    self.progress = progress
+  }
+
+  /// Whether a path is a package manifest or its lock file, at the project's root.
+  static func isManifest(_ path: String) -> Bool {
+    path.wholeMatch(of: #/Package(@swift-[\d.]+)?\.swift|Package\.resolved/#) != nil
+  }
+
+  public func run() throws -> FailBeforeReport {
+    let setup = try RunSetup(
+      project: options.project, base: options.base, work: options.work, testArguments: options.testArguments,
+      jobs: options.jobs, reserved: [".build"])
+    let (git, head, mergeBase, work) = (setup.git, setup.head, setup.mergeBase, setup.work)
+    var report = FailBeforeReport(
+      result: .notDeterminable, commit: head, mergeBase: mergeBase, testArguments: options.testArguments)
+    func finish(_ result: FailBeforeReport.Result, _ reason: String? = nil) -> FailBeforeReport {
+      report.result = result
+      report.reason = reason
+      report.scrub(with: setup.scrubber)
+      return report
+    }
+
+    // 1. With the change.
+    let name = setup.project.lastPathComponent
+    let withClone = work.appendingPathComponent("with").appendingPathComponent(name)
+    _ = try git.clone(to: withClone, at: head)
+    progress("Building and testing with the change")
+    // The tests' lines go to standard output, and the build's and SwiftPM's own messages to standard error.
+    // They are kept apart: in one file, a message can land in the middle of a test's line and hide its outcome.
+    let withLog = work.appendingPathComponent("with.log")
+    let withRun = try Shell.run(
+      options.swift, ["test"] + setup.testArguments, in: withClone, output: withLog,
+      errors: work.appendingPathComponent("with.err"), timeout: options.timeout)
+    let with = TestLog.parse((try? String(contentsOf: withLog, encoding: .utf8)) ?? "")
+    report.tests.withTheChange = with.cases.count
+    report.tests.passedWithTheChange = with.cases.filter { $0.outcome == .passed }.count
+    if withRun.timedOut { return finish(.notDeterminable, "with the change, the tests did not finish in \(Int(options.timeout)) s") }
+    guard withRun.status == 0, !with.anyFailure else {
+      return finish(
+        .notDeterminable,
+        "with the change, the project does not build or its tests do not pass (swift test ended with status \(withRun.status))")
+    }
+    guard !with.cases.isEmpty, with.countsMatchCases, with.unfinished.isEmpty else {
+      return finish(.notDeterminable, "with the change, the test run names no test, or its totals do not fit its tests")
+    }
+    guard RunSetup.holdsBuildProducts(withClone.appendingPathComponent(".build")) else {
+      return finish(.notDeterminable, "the project was not built in the folder this run made for it")
+    }
+
+    // 2. What to undo: everything the change touched but its tests and the manifests.
+    let layout = try PackageLayout(
+      describeJSON: Data(try Shell.capture(options.swift, ["package", "describe", "--type", "json"], in: withClone).utf8))
+    var undo: [String] = []
+    var touched: [TouchedTests] = []
+    for change in try git.changedPaths(from: mergeBase, to: head) {
+      // A submodule is a commit of another repository, and which of its files a build would use is not in this one.
+      for commit in [mergeBase, head] where try git.entry(change.path, at: commit)?.type == "commit" {
+        return finish(.notDeterminable, "the change touches a submodule, \(change.path), which is not supported")
+      }
+      if Self.isManifest(change.path) {
+        report.filesKept.append(.init(path: change.path, why: "manifest"))
+        continue
+      }
+      switch layout.ownership(of: change.path) {
+      case .tests(let target):
+        report.filesKept.append(.init(path: change.path, why: "test"))
+        let text = try? String(contentsOf: withClone.appendingPathComponent(change.path), encoding: .utf8)
+        touched.append(TouchedTests(module: target.module, file: change.path, text: change.status == "D" ? nil : text))
+      case .unclear:
+        return finish(
+          .notDeterminable,
+          "the package has a test target at its root, and \(change.path) is no target's source or resource, so whether "
+            + "it is the tests' cannot be told")
+      case .notTests:
+        undo.append(change.path)
+        if change.status == "A" { report.filesRemoved.append(change.path) } else { report.filesPutBack.append(change.path) }
+      }
+    }
+    guard !undo.isEmpty else {
+      return finish(.notDeterminable, "the change touches no file but tests and manifests, so there is nothing to undo")
+    }
+
+    // The commit without its change is made from git's objects and then checked out into an empty folder
+    // by git. So no path is written through a link, and every file is written as that commit's own
+    // settings say, which a file put back into a checkout of the other commit would not be.
+    let withoutClone = work.appendingPathComponent("without").appendingPathComponent(name)
+    let without = try git.cloneWithoutCheckout(to: withoutClone)
+    let undone = try without.commit(of: head, withPaths: undo, asAt: mergeBase)
+    guard try without.pathsDiffering(from: head, to: undone) == undo.sorted() else {
+      return finish(.notDeterminable, "the commit made without the change does not differ from the commit in exactly the files that were to be undone")
+    }
+    for path in undo {
+      let (now, before) = (try without.entry(path, at: undone), try without.entry(path, at: mergeBase))
+      guard now?.mode == before?.mode, now?.object == before?.object else {
+        return finish(.notDeterminable, "\(path) is not, without the change, what it was at the merge base")
+      }
+    }
+    guard try !without.holdsAtRoot(".build", at: undone) else {
+      return finish(.notDeterminable, "without the change the project tracks .build, by some spelling, which the build writes")
+    }
+    try without.checkOut(undone)
+    guard try without.uncommitted().isEmpty else {
+      return finish(.notDeterminable, "git does not check the commit without the change out as it stores it (a line-ending or filter setting)")
+    }
+
+    progress("Building and testing without the change")
+    let withoutLog = work.appendingPathComponent("without.log")
+    let withoutErrors = work.appendingPathComponent("without.err")
+    let withoutRun = try Shell.run(
+      options.swift, ["test"] + setup.testArguments, in: withoutClone, output: withoutLog, errors: withoutErrors,
+      timeout: options.timeout)
+    let withoutText = (try? String(contentsOf: withoutLog, encoding: .utf8)) ?? ""
+    let withoutMessages = (try? String(contentsOf: withoutErrors, encoding: .utf8)) ?? ""
+    let log = TestLog.parse(withoutText)
+    if withoutRun.timedOut {
+      return finish(.notDeterminable, "without the change, the tests did not finish in \(Int(options.timeout)) s")
+    }
+
+    // No test started. The build says on standard error, on a line of its own, when it is complete. If it
+    // did not, the build is what failed, whatever stopped it: a compiler, a plugin, the manifest.
+    if log.cases.isEmpty && log.started.isEmpty && withoutRun.status != 0 {
+      report.tests.notRunWithoutIt = Set(with.cases.filter { $0.outcome == .passed }.map(\.name)).count
+      let messages = withoutMessages.withoutColour.lines
+      guard !messages.contains(where: { $0.hasPrefix("Build complete!") }) else {
+        return finish(.notDeterminable, "without the change, the build completed and the run failed before any test started")
+      }
+      let prefix = withoutClone.path + "/"
+      let placed = Blame.errors(inBuildLog: withoutMessages + "\n" + withoutText, swiftOnly: false)
+      if placed.isEmpty {
+        // An error with no place the pattern knows: `#error`, a plugin that failed, a manifest that does not load.
+        report.buildErrors = Array(messages.filter { $0.hasPrefix("error: ") }.prefix(5)).map { String($0.dropFirst(7)) }
+      } else {
+        report.buildErrors = placed.prefix(5).map { error in
+          // A file of the project by its path in it. Any other by its name alone: where it is, is this machine's business.
+          let path = URL(fileURLWithPath: error.path).standardizedFileURL.path
+          let shown = path.hasPrefix(prefix) ? String(path.dropFirst(prefix.count)) : URL(fileURLWithPath: path).lastPathComponent
+          return "\(shown):\(error.line): \(error.message)"
+        }
+      }
+      guard !report.buildErrors.isEmpty else {
+        return finish(.notDeterminable, "without the change, the build did not complete and its log holds no error")
+      }
+      return finish(.doesNotBuildWithoutIt)
+    }
+
+    let compared = Self.compare(with: with, without: log, withoutStatus: withoutRun.status, touched: touched)
+    report.tests.failWithoutIt = compared.failed
+    report.tests.cutShortWithoutIt = compared.cutShort
+    report.tests.notRunWithoutIt = compared.notRun
+    return finish(compared.result, compared.reason)
+  }
+
+  /// A test file the change touched, and what it says of the tests in it.
+  struct TouchedTests {
+    /// The module of the test target the file is in, which an XCTest test's name starts with.
+    let module: String
+    let file: String
+    /// The XCTest test methods the file defines, each with the type it is written in, by a test on the
+    /// file's text: `func test…(` on a line that is not a comment, under the nearest `class` or `extension`
+    /// line above it. The type is nil if no such line is above.
+    let functions: [(type: String?, name: String)]
+    /// Whether the file holds a Swift Testing test.
+    let usesSwiftTesting: Bool
+
+    /// - Parameter text: the file at the commit under test, or nil if the change removed it or it cannot be read.
+    init(module: String, file: String, text: String?) {
+      self.module = module
+      self.file = file
+      var functions: [(type: String?, name: String)] = []
+      var usesSwiftTesting = false
+      var type: String?
+      for line in (text ?? "").lines where !line.drop(while: { $0 == " " || $0 == "\t" }).hasPrefix("//") {
+        if let match = line.firstMatch(of: #/\b(?:class|extension)\s+(?:\w+\.)*(\w+)/#) { type = String(match.1) }
+        for match in line.matches(of: #/\bfunc\s+(test\w*)\s*[(<]/#) { functions.append((type, String(match.1))) }
+        if line.contains("@Test") || line.contains("@Suite") { usesSwiftTesting = true }
+      }
+      self.functions = functions
+      self.usesSwiftTesting = usesSwiftTesting
+    }
+
+    /// What XCTest names a test of this file, where the type it is written in is known.
+    func names(of function: (type: String?, name: String)) -> (exact: String?, ending: String) {
+      (function.type.map { "-[\(module).\($0) \(function.name)]" }, " \(function.name)]")
+    }
+  }
+
+  /// The two runs, test by test.
+  ///
+  /// - Parameters:
+  ///   - with: the run with the change, which passed.
+  ///   - without: the run without it, in which at least one test started or the run ended well.
+  ///   - touched: the test files the change touched.
+  static func compare(
+    with: TestLog, without log: TestLog, withoutStatus: Int32, touched: [TouchedTests]
+  ) -> (result: FailBeforeReport.Result, reason: String?, failed: [String], cutShort: [String], notRun: Int) {
+    // A name counts only if every test of that name passed with the change: Swift Testing does not print
+    // the suite, so a name can stand for more than one test.
+    let notPassed = Set(with.cases.filter { $0.outcome != .passed }.map(\.name))
+    let passed = Set(with.cases.map(\.name)).subtracting(notPassed)
+    let named = Set(log.cases.map(\.name)).union(log.started)
+    // A failed outcome counts for a name that has no other outcome in this run, and no more outcomes than it
+    // had with the change. A test can print a line that reads like the runner's; a name that both passed
+    // and failed here is such a case.
+    var outcomesWithout: [String: [TestLog.Outcome]] = [:]
+    for testCase in log.cases { outcomesWithout[testCase.name, default: []].append(testCase.outcome) }
+    var countWith: [String: Int] = [:]
+    for testCase in with.cases { countWith[testCase.name, default: 0] += 1 }
+    let failed = outcomesWithout.filter { name, outcomes in
+      passed.contains(name) && outcomes.allSatisfy { $0 == .failed } && outcomes.count <= countWith[name, default: 0]
+    }.keys.sorted()
+    let cutShort = Set(log.unfinished).intersection(passed).sorted()
+    let notRun = passed.subtracting(named).count
+    func answer(_ result: FailBeforeReport.Result, _ reason: String? = nil)
+      -> (result: FailBeforeReport.Result, reason: String?, failed: [String], cutShort: [String], notRun: Int)
+    { (result, reason, failed, cutShort, notRun) }
+
+    if !failed.isEmpty || !cutShort.isEmpty {
+      // A test command that ends well had no failed test. If the log names one, the log is not to be believed:
+      // a test can print a line that reads like the runner's.
+      guard withoutStatus != 0 else {
+        return answer(
+          .notDeterminable,
+          "without the change a test reads as failed or cut short, and the test command ended with status 0")
+      }
+      return answer(.testsNotice)
+    }
+
+    guard withoutStatus == 0, log.isWholeRun(of: with) else {
+      return answer(
+        .notDeterminable,
+        "without the change no test is seen to fail or to be cut short, and the run is not the whole of the run with it "
+          + "(status \(withoutStatus), \(log.cases.count) tests named where the run with the change names \(with.cases.count))")
+    }
+    // Two tests of one name with different outcomes: one could have taken the other's, and the log would read the same.
+    var outcomes: [String: Set<TestLog.Outcome>] = [:]
+    for testCase in with.cases { outcomes[testCase.name, default: []].insert(testCase.outcome) }
+    if let name = outcomes.filter({ $0.value.count > 1 }).keys.sorted().first {
+      return answer(
+        .notDeterminable,
+        "two tests named \(name) had different outcomes with the change, and the console cannot tell them apart")
+    }
+    guard !passed.isEmpty else {
+      return answer(.notDeterminable, "no test passed with the change, so that none fails without it says nothing")
+    }
+    // A change to tests that did not run is never "no test notices". Every test a touched file defines has
+    // to have passed with the change.
+    for file in touched {
+      if file.usesSwiftTesting {
+        return answer(
+          .notDeterminable,
+          "the change touches Swift Testing tests in \(file.file), and the console does not say which of them ran")
+      }
+      let ofModule = with.cases.filter { $0.outcome == .passed && $0.name.hasPrefix("-[\(file.module).") }
+      guard !ofModule.isEmpty else {
+        return answer(
+          .notDeterminable,
+          "the change touches \(file.file), and no XCTest test of its target passed with the change, so that "
+            + "every test passes without the change says nothing of it")
+      }
+      for function in file.functions {
+        // By its full name where the file says which type it is in. A test of the same name in another
+        // type does not stand in for it.
+        let names = file.names(of: function)
+        let ran = ofModule.contains { names.exact.map($0.name.elementsEqual) ?? $0.name.hasSuffix(names.ending) }
+        guard ran else {
+          return answer(
+            .notDeterminable,
+            "the change touches \(file.file), and its test \(function.name) did not pass with the change (it did "
+              + "not run, or was skipped), so that every test passes without the change says nothing of it")
+        }
+      }
+    }
+    return answer(.noTestNotices)
+  }
+}

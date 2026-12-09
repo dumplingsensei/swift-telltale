@@ -10,6 +10,8 @@ public struct Git {
     "-c", "core.quotePath=false", "-c", "diff.noprefix=false", "-c", "diff.mnemonicPrefix=false",
     "-c", "user.name=telltale", "-c", "user.email=telltale@example.invalid", "-c", "advice.detachedHead=false",
     "-c", "core.useReplaceRefs=true",
+    // No hook runs in a repository this makes or reads, whatever the user's settings or templates install.
+    "-c", "core.hooksPath=/dev/null",
   ]
 
   public init(directory: URL, executable: String = Shell.find("git") ?? "/usr/bin/git") {
@@ -57,6 +59,17 @@ public struct Git {
     _ = try text("config", "core.useReplaceRefs", "true")
   }
 
+  /// The names at the root of a commit's tree: files, folders, links.
+  public func rootNames(at commit: String) throws -> [String] {
+    try raw(["ls-tree", "--name-only", "-z", commit]).split(separator: "\0", omittingEmptySubsequences: true).map(String.init)
+  }
+
+  /// Whether a commit holds, at its root, a name that the file system may
+  /// take for `name`: the same but for the case of its letters.
+  public func holdsAtRoot(_ name: String, at commit: String) throws -> Bool {
+    try rootNames(at: commit).contains { $0.lowercased() == name.lowercased() }
+  }
+
   /// Whether a path is a file the commit holds.
   public func tracks(_ path: String, at commit: String) throws -> Bool {
     !(try text("ls-tree", commit, "--", path)).isEmpty
@@ -65,13 +78,13 @@ public struct Git {
   /// A file as a commit holds it: its mode, and its bytes with no filter
   /// applied. Nil if the path is not an ordinary file there: a symbolic
   /// link, a submodule, a folder, or nothing.
-  public func file(_ path: String, at commit: String) throws -> (mode: String, bytes: Data)? {
+  public func file(_ path: String, at commit: String) throws -> (mode: String, object: String, bytes: Data)? {
     // "<mode> <type> <object>\t<path>"
     let entry = try text("ls-tree", commit, "--", path)
     let fields = entry.prefix { $0 != "\t" }.split(separator: " ")
     guard fields.count == 3, fields[1] == "blob", fields[0] == "100644" || fields[0] == "100755" else { return nil }
     return (
-      String(fields[0]),
+      String(fields[0]), String(fields[2]),
       try Shell.captureData(executable, Self.fixed + ["cat-file", "blob", String(fields[2])], in: directory)
     )
   }
@@ -95,12 +108,78 @@ public struct Git {
     try Diff.changedSwiftLines(inUnifiedDiff: try raw(Self.diffOptions + [base, "--"]))
   }
 
+  /// Every path that differs between two commits, with how: `A` added, `M`
+  /// changed, `D` deleted, and so on. A rename is a deletion and an
+  /// addition, and a submodule that moved is listed whatever its settings say.
+  public func changedPaths(from base: String, to head: String) throws -> [(status: String, path: String)] {
+    let fields = try raw(["diff", "--no-renames", "--ignore-submodules=none", "--name-status", "-z", base, head, "--"])
+      .split(separator: "\0", omittingEmptySubsequences: true).map(String.init)
+    return stride(from: 0, to: fields.count - 1, by: 2).map { (fields[$0], fields[$0 + 1]) }
+  }
+
+  /// What a commit holds at a path: a file, a symbolic link or a submodule,
+  /// with its mode and object. Nil for a folder or for nothing.
+  public func entry(_ path: String, at commit: String) throws -> (mode: String, type: String, object: String)? {
+    // "<mode> <type> <object>\t<path>", for the path itself and not for what a pattern would match.
+    let listed = try raw(["--literal-pathspecs", "ls-tree", commit, "--", path]).lines.first { !$0.isEmpty } ?? ""
+    let fields = listed.prefix { $0 != "\t" }.split(separator: " ")
+    guard fields.count == 3, fields[1] != "tree" else { return nil }
+    return (String(fields[0]), String(fields[1]), String(fields[2]))
+  }
+
+  /// A commit on top of `head` whose tree is `head`'s, but for `paths`,
+  /// which are as `base` has them: a path `base` does not hold is not there.
+  ///
+  /// It is made from git's objects. Nothing in the folder is read or
+  /// written, so no path can lead anywhere but into the tree.
+  public func commit(of head: String, withPaths paths: [String], asAt base: String) throws -> String {
+    let gitFolder = URL(fileURLWithPath: try text("rev-parse", "--absolute-git-dir"))
+    let index = gitFolder.appendingPathComponent("telltale-undo-index")
+    defer { try? FileManager.default.removeItem(at: index) }
+    let withIndex = ["GIT_INDEX_FILE": index.path]
+
+    _ = try raw(["read-tree", head], environment: withIndex)
+    // Every path goes first, so that a file may take the place of a folder, or the other way round.
+    for path in paths {
+      _ = try raw(["--literal-pathspecs", "update-index", "--force-remove", "--", path], environment: withIndex)
+    }
+    for path in paths {
+      guard let entry = try entry(path, at: base) else { continue }
+      _ = try raw(
+        ["update-index", "--add", "--replace", "--cacheinfo", "\(entry.mode),\(entry.object),\(path)"],
+        environment: withIndex)
+    }
+    let tree = try raw(["write-tree"], environment: withIndex).trimmingCharacters(in: .whitespacesAndNewlines)
+    return try text("commit-tree", tree, "-p", head, "-m", "telltale: the commit without its change")
+  }
+
+  /// The paths at which two commits differ.
+  public func pathsDiffering(from one: String, to other: String) throws -> [String] {
+    try changedPaths(from: one, to: other).map(\.path).sorted()
+  }
+
+  /// A clone of this repository with nothing checked out.
+  public func cloneWithoutCheckout(to destination: URL) throws -> Git {
+    let parent = destination.deletingLastPathComponent()
+    try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: true)
+    _ = try Shell.capture(
+      executable, Self.fixed + ["clone", "--quiet", "--no-hardlinks", "--no-checkout", directory.path, destination.path],
+      in: parent)
+    return Git(directory: destination, executable: executable)
+  }
+
+  /// Checks a commit out into a folder where nothing is checked out yet, so
+  /// that every file is written as that commit's own settings say.
+  public func checkOut(_ commit: String) throws {
+    _ = try text("checkout", "--quiet", "--detach", commit)
+  }
+
   /// A clone of this repository at one commit, in a folder of its own.
   public func clone(to destination: URL, at commit: String) throws -> Git {
     let parent = destination.deletingLastPathComponent()
     try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: true)
     _ = try Shell.capture(
-      executable, ["clone", "--quiet", "--no-hardlinks", directory.path, destination.path], in: parent)
+      executable, Self.fixed + ["clone", "--quiet", "--no-hardlinks", directory.path, destination.path], in: parent)
     let clone = Git(directory: destination, executable: executable)
     _ = try clone.text("checkout", "--quiet", "--detach", commit)
     return clone
@@ -139,6 +218,14 @@ public struct Git {
     for (path, numbers) in offered where !numbers.isEmpty {
       guard let file = try file(path, at: head) else {
         throw CommandFailure(description: "\(path) is not an ordinary file in the commit, so its lines cannot be offered")
+      }
+      // Git has to store the file in the folder as the commit stores it. Where it would not, as for a file
+      // kept with CRLF that an attribute says to convert, git compares another text than the commit's, and
+      // which one it compares depends on whether it reads the file again. So that is settled here.
+      guard try text("hash-object", "--", path) == file.object else {
+        throw CommandFailure(
+          description: "git would store \(path) otherwise than the commit does (a line-ending or filter setting), "
+            + "so its lines cannot be offered")
       }
       try Offer.without(numbers, in: file.bytes).write(to: scratch)
       let blob = try text("hash-object", "-w", "--no-filters", scratch.path)
@@ -273,20 +360,53 @@ public enum FileKind: String, Codable, Sendable {
 public struct PackageLayout: Sendable {
   struct Description: Decodable {
     struct Target: Decodable {
+      struct Resource: Decodable {
+        let path: String
+      }
       let name: String
+      let c99name: String?
       let type: String
       let path: String
       let sources: [String]?
+      let resources: [Resource]?
     }
+    let path: String?
     let targets: [Target]
   }
 
+  public struct Target: Sendable, Equatable {
+    public let name: String
+    /// The name of the target's module, which is what a test's name carries.
+    public let module: String
+    public let isTest: Bool
+    public let path: String
+  }
+
+  /// Whose a file is, as far as a tool that undoes a change needs to know.
+  public enum Ownership: Sendable, Equatable {
+    /// A test target's: a source, a resource, or a file in its folder.
+    case tests(Target)
+    /// Another target's, or no target's.
+    case notTests
+    /// Not to be told. A test target at the package's root has no folder of
+    /// its own, so a file that is nobody's source or resource may be its
+    /// fixture or may be anything.
+    case unclear
+  }
+
   private let kinds: [String: FileKind]
+  private let owners: [String: Int]
+  /// Folders named as resources, with the target that names them.
+  private let resourceFolders: [(path: String, target: Int)]
+  public let targets: [Target]
 
   public init(describeJSON: Data) throws {
     let description = try JSONDecoder().decode(Description.self, from: describeJSON)
+    let root = description.path.map { URL(fileURLWithPath: $0).resolvingSymlinksInPath().path + "/" }
     var kinds: [String: FileKind] = [:]
-    for target in description.targets {
+    var owners: [String: Int] = [:]
+    var resourceFolders: [(path: String, target: Int)] = []
+    for (index, target) in description.targets.enumerated() {
       let kind: FileKind
       switch target.type {
       case "test": kind = .test
@@ -295,14 +415,47 @@ public struct PackageLayout: Sendable {
       }
       for source in target.sources ?? [] {
         // A target at the package's root has the path ".", and git names its files without it.
-        kinds[target.path == "." ? source : "\(target.path)/\(source)"] = kind
+        let path = target.path == "." ? source : "\(target.path)/\(source)"
+        kinds[path] = kind
+        owners[path] = index
+      }
+      // A resource is given by its place on this machine. It is a file, or a folder with all that is in it.
+      for resource in target.resources ?? [] {
+        let full = URL(fileURLWithPath: resource.path).resolvingSymlinksInPath().path
+        guard let root, full.hasPrefix(root) else { continue }
+        let path = String(full.dropFirst(root.count))
+        owners[path] = index
+        resourceFolders.append((path, index))
       }
     }
     self.kinds = kinds
+    self.owners = owners
+    self.resourceFolders = resourceFolders
+    targets = description.targets.map {
+      Target(name: $0.name, module: $0.c99name ?? $0.name, isTest: $0.type == "test", path: $0.path)
+    }
   }
 
   /// A file that belongs to no target, such as `Package.swift`, is `other`.
   public func kind(of path: String) -> FileKind {
     kinds[path] ?? .other
+  }
+
+  /// Whose a path is. A target's source or resource is that target's. Any
+  /// other path belongs to the target whose folder it is in, the innermost
+  /// if folders nest, so a fixture beside the tests is the tests'.
+  public func ownership(of path: String) -> Ownership {
+    func of(_ index: Int) -> Ownership { targets[index].isTest ? .tests(targets[index]) : .notTests }
+    if let index = owners[path] { return of(index) }
+    if let resource = resourceFolders.first(where: { path.hasPrefix($0.path + "/") }) { return of(resource.target) }
+    let inside = targets.indices.filter { targets[$0].path != "." && path.hasPrefix(targets[$0].path + "/") }
+    if let owner = inside.max(by: { targets[$0].path.count < targets[$1].path.count }) { return of(owner) }
+    return targets.contains { $0.isTest && $0.path == "." } ? .unclear : .notTests
+  }
+
+  /// The test target a path is known to belong to.
+  public func testTarget(of path: String) -> Target? {
+    if case .tests(let target) = ownership(of: path) { return target }
+    return nil
   }
 }

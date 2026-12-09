@@ -1,15 +1,17 @@
 # swift-telltale: plan
 
 **Status (2026-12-09):** Phase 0 is done and fail-before passed its decision
-rule. Phase 1 is done in four steps: the rebuild rule, a trial of
-SwiftMutator, the wrapper, and line coverage for the wrapper. The trial's rule, as written, said not to
+rule. Phase 1 is done in five steps: the rebuild rule, a trial of
+SwiftMutator, the wrapper, line coverage for the wrapper, and fail-before
+in the tool. The trial's rule, as written, said not to
 wrap the tool; the owner decided that one of its five checks was wrong,
 amended it, and chose to wrap (see "Step 2" under "Phase 1" below). The
 wrapper, `telltale mutants`, is the first code of the tool and passed its
 acceptance checks (see "Step 3"). With line coverage it tells a survivor a
-test ran from one no test got to (see "Step 4"). Next, as the owner agreed
-on 2026-12-09: fail-before moves from the Phase 0 harness into the tool,
-and then Phase 2, the receipt.
+test ran from one no test got to (see "Step 4"). `telltale fail-before` is
+the plan's second check, and gives Phase 0's answer for one pull request of
+each kind (see "Step 5"). Both checks are now in the tool. Next is Phase 2,
+the receipt.
 Update this line whenever the state changes, so the file stays the place to start from.
 
 This file is the brief for whoever picks the project up, agent or human, with no
@@ -391,7 +393,40 @@ Step 4, line coverage, is done (2026-12-09). Full report:
 - The coverage file `swift test` writes holds one test bundle's sources
   only. The wrapper makes the export itself over every bundle.
 
-Open after steps 3 and 4:
+Step 5, fail-before in the tool, is done (2026-12-09). Full report:
+`experiments/phase1-step5/REPORT.md`, with its expectations in
+`ACCEPTANCE.md` there.
+
+- `telltale fail-before` undoes the change's files but for its tests and
+  the manifests, and compares the test run with the run that has the
+  change, test by test. The commit without the change is made from git's
+  objects and checked out by git. A first version put files back by hand,
+  and a review made it remove a file outside the clone through a link.
+- It gives one of four results: the tests notice the change, no test
+  notices it, it does not build without the change, or not determinable.
+  On four swift-collections pull requests, one of each kind, it gives what
+  Phase 0 recorded. For the one that does not build, the expectation also
+  named the test file with the error, and a later run named another file
+  of the same target: that part of the expectation was too narrow.
+- "No test notices" needs a whole run, and needs every test that a touched
+  test file defines to have passed with the change. That is Phase 0's
+  requirement 2, read from the file's text.
+- It does less than Phase 0's harness: it does not go on after a crash, run
+  a witness again, try a narrower revert, or build the base.
+- The tests' output and the build's messages are now kept in files of
+  their own. In one file, a message landed in the middle of a test's line
+  and a test that passed was read as cut short.
+
+Open after steps 3 to 5:
+
+- Fail-before reads the console, and a test can print what reads like the
+  test runner's line. Reading the report the runner writes itself
+  (`--xunit-output`), as the Phase 0 harness did, is the first thing to
+  change in that check.
+
+- Fail-before stops at the first crash of a test process. The tests behind
+  it are counted as not run.
+- When the change does not build without itself, nothing narrower is tried.
 
 - On a line where only part ran, a mutant in the other part is still
   "survived".
@@ -586,3 +621,11 @@ Triage, for the later stage:
 4. Wrap SwiftMutator. Check M4 of the trial is amended from six classes to
    the four of rule 2, against the trial's rule as written. The wrapper never
    reports how a mutant was killed.
+5. Merge with merge commits, not squashes: the order of commits is the
+   record that expectations were written before code.
+6. After the wrapper: line coverage, then fail-before in the tool, then
+   Phase 2.
+7. Coverage keeps changing a verdict, from survived to not reached, as step
+   4 built it. The alternative, verdicts from the tool's record alone with
+   coverage as a note, was offered and not taken. The output carries both
+   observations, so the other reading can be made from it.

@@ -514,6 +514,19 @@ import Testing
     #expect(try String(contentsOf: log, encoding: .utf8) == "out\nerr\n")
   }
 
+  @Test func keepsErrorsApartWhenAskedTo() throws {
+    let (log, errors) = (scratch(), scratch())
+    defer {
+      try? FileManager.default.removeItem(at: log)
+      try? FileManager.default.removeItem(at: errors)
+    }
+    _ = try Shell.run(
+      "/bin/sh", ["-c", "printf 'Test Case one'; echo ' in the middle' 1>&2; echo ' passed'"],
+      in: URL(fileURLWithPath: "/"), output: log, errors: errors, timeout: 10)
+    #expect(try String(contentsOf: log, encoding: .utf8) == "Test Case one passed\n")
+    #expect(try String(contentsOf: errors, encoding: .utf8) == " in the middle\n")
+  }
+
   @Test func capturesOutputAndThrowsOnFailure() throws {
     #expect(try Shell.capture("/bin/sh", ["-c", "pwd"], in: URL(fileURLWithPath: "/usr")) == "/usr\n")
     #expect(throws: CommandFailure.self) {
