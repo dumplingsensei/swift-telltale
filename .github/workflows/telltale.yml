@@ -1,8 +1,13 @@
 # Runs telltale's two checks on a pull request and posts the receipt as one comment.
 #
-# The tool, its scripts and the configuration come from the pull request's base branch, so a pull request
-# cannot change how it is checked. This file is the pull request's own: GitHub runs a workflow as the
-# pull request has it.
+# The tool, its scripts and the configuration come from the pull request's base branch, so that a pull
+# request does not change how it is checked by changing them.
+#
+# What this does not keep out: whoever can push a branch to the repository. This file is the pull
+# request's own, since GitHub runs a workflow as the pull request has it. And the pull request's code is
+# built and tested on the runner that then posts the comment, so it can change what is on that runner.
+# Both are within what someone who can push to the repository can do anyway. They are why pull requests
+# from forks are not run here: those take a workflow of the base branch that posts for them.
 name: telltale
 
 on:
@@ -32,22 +37,24 @@ jobs:
       SWIFT_RELEASE: 6.4.2
       HEAD_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
-      - name: Check out the pull request's head commit
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 0
-          path: project
-          persist-credentials: false
-
       # The base branch as it is now, by its name. The commit the event names as the base is the one the
       # pull request was opened against, and does not move when the base branch does: a run would use a
       # tool and a configuration that the base branch has since changed.
       - name: Check out the base branch, for the tool and the configuration
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.ref }}
+          ref: refs/heads/${{ github.event.pull_request.base.ref }}
           path: base
+          persist-credentials: false
+
+      # After the base branch, and with all of the history: the commit of the base branch that was just
+      # checked out has to be in this one's history, for the checks to find where the two part.
+      - name: Check out the pull request's head commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          path: project
           persist-credentials: false
 
       - name: Choose the newest Xcode the runner has, for its SDK
@@ -72,7 +79,10 @@ jobs:
         run: |
           curl --fail --silent --show-error --location --output "$RUNNER_TEMP/swift.pkg" \
             "https://download.swift.org/swift-$SWIFT_RELEASE-release/xcode/swift-$SWIFT_RELEASE-RELEASE/swift-$SWIFT_RELEASE-RELEASE-osx.pkg"
-          pkgutil --check-signature "$RUNNER_TEMP/swift.pkg" | head -4
+          # Signed by the Swift project, or it is not installed.
+          pkgutil --check-signature "$RUNNER_TEMP/swift.pkg" > "$RUNNER_TEMP/signature.txt"
+          grep -q "Developer ID Installer: Swift Open Source (V9AUD2URP3)" "$RUNNER_TEMP/signature.txt"
+          head -4 "$RUNNER_TEMP/signature.txt"
           installer -pkg "$RUNNER_TEMP/swift.pkg" -target CurrentUserHomeDirectory
           rm "$RUNNER_TEMP/swift.pkg"
 
@@ -85,7 +95,8 @@ jobs:
         id: toolchain
         run: |
           swift --version
-          echo "key=$(swift --version 2>&1 | shasum | cut -c1-12)" >> "$GITHUB_OUTPUT"
+          xcodebuild -version
+          echo "key=$( (swift --version; xcodebuild -version) 2>&1 | shasum | cut -c1-12)" >> "$GITHUB_OUTPUT"
 
       - name: Build telltale from the base branch
         working-directory: base

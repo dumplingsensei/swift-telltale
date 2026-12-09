@@ -215,6 +215,12 @@ import Testing
     #expect(FailBeforeRun.holdsTestCode("@testable @preconcurrency import Testing"))
     #expect(FailBeforeRun.holdsTestCode("import class XCTest.XCTestCase"))
     #expect(FailBeforeRun.holdsTestCode("#if canImport(XCTest)\nimport XCTest\n#endif"))
+    // Wherever the language lets an import be: behind another on its line, with a comment or a line end
+    // between its words, in backticks, with a word of access before it.
+    for text in [
+      "import Foundation; import XCTest", "import /* the framework */ XCTest", "import\n  XCTest", "import `XCTest`",
+      "public import class XCTest.XCTestCase", "internal import Testing", "import class\n  XCTest.XCTestCase",
+    ] { #expect(FailBeforeRun.holdsTestCode(text), "\(text)") }
     // An Objective-C file imports XCTest in its own ways.
     #expect(FailBeforeRun.holdsTestCode("@import XCTest;\n@implementation RootChecks\n@end"))
     #expect(FailBeforeRun.holdsTestCode("#import <XCTest/XCTest.h>"))
@@ -226,7 +232,10 @@ import Testing
     #expect(!FailBeforeRun.holdsTestCode("import Foundation\npublic func testing() -> Bool { true }\nlet importXCTestLater = 1"))
     #expect(!FailBeforeRun.holdsTestCode("import TestingSupport\nimport XCTestExtras\nstruct Suite {}"))
     #expect(!FailBeforeRun.holdsTestCode("// import XCTest\n/** See `XCTestCase` and `@Test`. */\npublic let limit = 3"))
-    #expect(!FailBeforeRun.holdsTestCode("let pattern = \"import XCTest\"\nlet said = \"it imports XCTest or Testing\"\nif canImport(XCTest) {}"))
+    #expect(!FailBeforeRun.holdsTestCode("let said = \"it names XCTest or Testing in an import\"\nif canImport(XCTest) {}\nlet reimportXCTest = 1"))
+    #expect(!FailBeforeRun.holdsTestCode("important XCTest\nlet x = module.import XCTest"))
+    // Taken for an import, though it is none: a file is rather taken for test code than missed.
+    #expect(FailBeforeRun.holdsTestCode("let template = \"\"\"\n  import XCTest\n  \"\"\""))
     #expect(!FailBeforeRun.holdsTestCode("line.contains(#/\\bXCTestCase\\b|@Test\\b|@Suite\\b/#)"))
   }
 

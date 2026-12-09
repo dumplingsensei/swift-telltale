@@ -45,8 +45,10 @@ from outside its folder, is kept and named, and all ten of its
 expectations pass. Both reports for upstream are filed. Phase 3 has
 begun: a workflow runs the two checks on a pull request of this
 repository and posts the receipt as one comment, which later runs change
-(see "Phase 3"). All ten of its expectations pass after nine runs on
-GitHub, two of which showed faults that only a run there could. Update this line whenever the state changes, so the file stays the place to start from.
+(see "Phase 3"). All ten of its expectations pass for the workflow as
+it stood after nine runs on GitHub, two of them after a fault was put
+right. A review then changed the workflow again, and that has not been
+run. Update this line whenever the state changes, so the file stays the place to start from.
 
 This file is the brief for whoever picks the project up, agent or human, with no
 other context. It records what we are building, why, what is already known, and
@@ -728,7 +730,7 @@ there and the record of its runs in `runs/`.
   installs the release the checks were made with, 6.4.2.
 - Fail-before judged no change to this repository until test code was
   told by an import: the tool's own code names XCTest in strings.
-- Two faults showed only on GitHub. A second run made a second comment,
+- Two faults showed on GitHub. A second run made a second comment,
   since a workflow's token may not ask who it is. And the commit a pull
   request's event names as its base is the one it was opened against,
   which the base branch leaves behind.
