@@ -85,21 +85,31 @@ guard lstat(out.path, &outStatus) != 0 else {
   fail("\(out.path) is there already. Remove it, or name another file with --out.")
 }
 
+// The folder it is to go in has to be there before two builds are spent. The work folder is made later.
+if values["--out"] != nil {
+  var isFolder: ObjCBool = false
+  let parent = out.deletingLastPathComponent().path
+  guard FileManager.default.fileExists(atPath: parent, isDirectory: &isFolder), isFolder.boolValue,
+    FileManager.default.isWritableFile(atPath: parent)
+  else { fail("\(parent) is not a folder that can be written to, so \(out.lastPathComponent) cannot be made there.") }
+}
+
 /// Writes the result to a file that this call creates. If anything is at
-/// the path by now, a link included, nothing is written there.
-func writeNew(_ data: Data, to file: URL) -> Bool {
+/// the path by now, a link included, nothing is written there. Returns why
+/// not, or nil if it was written.
+func writeNew(_ data: Data, to file: URL) -> String? {
   let descriptor = open(file.path, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW, 0o644)
-  guard descriptor >= 0 else { return false }
+  guard descriptor >= 0 else { return String(cString: strerror(errno)) }
   let handle = FileHandle(fileDescriptor: descriptor, closeOnDealloc: true)
   handle.write(data)
-  return true
+  return nil
 }
 
 /// Prints the summary, writes the result, and ends with 0 if the check gave one.
 func finish(summary: String, json: Data, gaveAResult: Bool) -> Never {
   print(summary)
-  guard writeNew(json, to: out) else {
-    fail("\(out.path) appeared while this ran, so the result was not written. The summary above is all of it.")
+  if let why = writeNew(json, to: out) {
+    fail("The result was not written to \(out.path): \(why). The summary above is all of it.")
   }
   print("Result: \(out.path)")
   print("Logs:   \(work.path)")

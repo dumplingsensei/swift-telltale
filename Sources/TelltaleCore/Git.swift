@@ -10,6 +10,8 @@ public struct Git {
     "-c", "core.quotePath=false", "-c", "diff.noprefix=false", "-c", "diff.mnemonicPrefix=false",
     "-c", "user.name=telltale", "-c", "user.email=telltale@example.invalid", "-c", "advice.detachedHead=false",
     "-c", "core.useReplaceRefs=true",
+    // No hook runs in a repository this makes or reads, whatever the user's settings or templates install.
+    "-c", "core.hooksPath=/dev/null",
   ]
 
   public init(directory: URL, executable: String = Shell.find("git") ?? "/usr/bin/git") {
@@ -55,6 +57,17 @@ public struct Git {
   /// made here too.
   public func followReplacements() throws {
     _ = try text("config", "core.useReplaceRefs", "true")
+  }
+
+  /// The names at the root of a commit's tree: files, folders, links.
+  public func rootNames(at commit: String) throws -> [String] {
+    try raw(["ls-tree", "--name-only", "-z", commit]).split(separator: "\0", omittingEmptySubsequences: true).map(String.init)
+  }
+
+  /// Whether a commit holds, at its root, a name that the file system may
+  /// take for `name`: the same but for the case of its letters.
+  public func holdsAtRoot(_ name: String, at commit: String) throws -> Bool {
+    try rootNames(at: commit).contains { $0.lowercased() == name.lowercased() }
   }
 
   /// Whether a path is a file the commit holds.
@@ -150,7 +163,8 @@ public struct Git {
     let parent = destination.deletingLastPathComponent()
     try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: true)
     _ = try Shell.capture(
-      executable, ["clone", "--quiet", "--no-hardlinks", "--no-checkout", directory.path, destination.path], in: parent)
+      executable, Self.fixed + ["clone", "--quiet", "--no-hardlinks", "--no-checkout", directory.path, destination.path],
+      in: parent)
     return Git(directory: destination, executable: executable)
   }
 
@@ -165,7 +179,7 @@ public struct Git {
     let parent = destination.deletingLastPathComponent()
     try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: true)
     _ = try Shell.capture(
-      executable, ["clone", "--quiet", "--no-hardlinks", directory.path, destination.path], in: parent)
+      executable, Self.fixed + ["clone", "--quiet", "--no-hardlinks", directory.path, destination.path], in: parent)
     let clone = Git(directory: destination, executable: executable)
     _ = try clone.text("checkout", "--quiet", "--detach", commit)
     return clone
@@ -346,12 +360,17 @@ public enum FileKind: String, Codable, Sendable {
 public struct PackageLayout: Sendable {
   struct Description: Decodable {
     struct Target: Decodable {
+      struct Resource: Decodable {
+        let path: String
+      }
       let name: String
       let c99name: String?
       let type: String
       let path: String
       let sources: [String]?
+      let resources: [Resource]?
     }
+    let path: String?
     let targets: [Target]
   }
 
@@ -363,14 +382,30 @@ public struct PackageLayout: Sendable {
     public let path: String
   }
 
+  /// Whose a file is, as far as a tool that undoes a change needs to know.
+  public enum Ownership: Sendable, Equatable {
+    /// A test target's: a source, a resource, or a file in its folder.
+    case tests(Target)
+    /// Another target's, or no target's.
+    case notTests
+    /// Not to be told. A test target at the package's root has no folder of
+    /// its own, so a file that is nobody's source or resource may be its
+    /// fixture or may be anything.
+    case unclear
+  }
+
   private let kinds: [String: FileKind]
   private let owners: [String: Int]
+  /// Folders named as resources, with the target that names them.
+  private let resourceFolders: [(path: String, target: Int)]
   public let targets: [Target]
 
   public init(describeJSON: Data) throws {
     let description = try JSONDecoder().decode(Description.self, from: describeJSON)
+    let root = description.path.map { URL(fileURLWithPath: $0).resolvingSymlinksInPath().path + "/" }
     var kinds: [String: FileKind] = [:]
     var owners: [String: Int] = [:]
+    var resourceFolders: [(path: String, target: Int)] = []
     for (index, target) in description.targets.enumerated() {
       let kind: FileKind
       switch target.type {
@@ -384,9 +419,18 @@ public struct PackageLayout: Sendable {
         kinds[path] = kind
         owners[path] = index
       }
+      // A resource is given by its place on this machine. It is a file, or a folder with all that is in it.
+      for resource in target.resources ?? [] {
+        let full = URL(fileURLWithPath: resource.path).resolvingSymlinksInPath().path
+        guard let root, full.hasPrefix(root) else { continue }
+        let path = String(full.dropFirst(root.count))
+        owners[path] = index
+        resourceFolders.append((path, index))
+      }
     }
     self.kinds = kinds
     self.owners = owners
+    self.resourceFolders = resourceFolders
     targets = description.targets.map {
       Target(name: $0.name, module: $0.c99name ?? $0.name, isTest: $0.type == "test", path: $0.path)
     }
@@ -397,15 +441,21 @@ public struct PackageLayout: Sendable {
     kinds[path] ?? .other
   }
 
-  /// The test target a path belongs to, if it belongs to one. A path that is
-  /// a target's source belongs to that target. Any other belongs to the
-  /// target whose folder it is in, the innermost if folders nest, so a
-  /// fixture beside the tests is the tests'. A target at the package's root
-  /// owns only its sources.
+  /// Whose a path is. A target's source or resource is that target's. Any
+  /// other path belongs to the target whose folder it is in, the innermost
+  /// if folders nest, so a fixture beside the tests is the tests'.
+  public func ownership(of path: String) -> Ownership {
+    func of(_ index: Int) -> Ownership { targets[index].isTest ? .tests(targets[index]) : .notTests }
+    if let index = owners[path] { return of(index) }
+    if let resource = resourceFolders.first(where: { path.hasPrefix($0.path + "/") }) { return of(resource.target) }
+    let inside = targets.indices.filter { targets[$0].path != "." && path.hasPrefix(targets[$0].path + "/") }
+    if let owner = inside.max(by: { targets[$0].path.count < targets[$1].path.count }) { return of(owner) }
+    return targets.contains { $0.isTest && $0.path == "." } ? .unclear : .notTests
+  }
+
+  /// The test target a path is known to belong to.
   public func testTarget(of path: String) -> Target? {
-    if let index = owners[path] { return targets[index].isTest ? targets[index] : nil }
-    let inside = targets.filter { $0.path != "." && path.hasPrefix($0.path + "/") }
-    guard let owner = inside.max(by: { $0.path.count < $1.path.count }) else { return nil }
-    return owner.isTest ? owner : nil
+    if case .tests(let target) = ownership(of: path) { return target }
+    return nil
   }
 }

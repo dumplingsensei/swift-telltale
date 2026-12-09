@@ -405,7 +405,9 @@ Step 5, fail-before in the tool, is done (2026-12-09). Full report:
 - It gives one of four results: the tests notice the change, no test
   notices it, it does not build without the change, or not determinable.
   On four swift-collections pull requests, one of each kind, it gives what
-  Phase 0 recorded.
+  Phase 0 recorded. For the one that does not build, the expectation also
+  named the test file with the error, and a later run named another file
+  of the same target: that part of the expectation was too narrow.
 - "No test notices" needs a whole run, and needs every test that a touched
   test file defines to have passed with the change. That is Phase 0's
   requirement 2, read from the file's text.
@@ -416,6 +418,11 @@ Step 5, fail-before in the tool, is done (2026-12-09). Full report:
   and a test that passed was read as cut short.
 
 Open after steps 3 to 5:
+
+- Fail-before reads the console, and a test can print what reads like the
+  test runner's line. Reading the report the runner writes itself
+  (`--xunit-output`), as the Phase 0 harness did, is the first thing to
+  change in that check.
 
 - Fail-before stops at the first crash of a test process. The tests behind
   it are counted as not run.

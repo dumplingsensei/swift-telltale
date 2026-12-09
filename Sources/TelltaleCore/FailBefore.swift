@@ -72,7 +72,7 @@ public struct FailBeforeReport: Codable, Sendable, Equatable {
       for name in tests.cutShortWithoutIt.prefix(20) { out.append("    \(name)") }
       out.append("  \(tests.notRunWithoutIt) did not run, which shows nothing either way")
     case .noTestNotices:
-      out.append("No test notices the change: without it, every test ran and passed as it does with it.")
+      out.append("No test notices the change: without it, every test ran and had the outcome it has with it.")
     case .doesNotBuildWithoutIt:
       out.append("Without the change the tests do not build, so this check can say nothing:")
       for error in buildErrors { out.append("  \(error)") }
@@ -184,11 +184,19 @@ public struct FailBeforeRun {
       }
       if Self.isManifest(change.path) {
         report.filesKept.append(.init(path: change.path, why: "manifest"))
-      } else if let target = layout.testTarget(of: change.path) {
+        continue
+      }
+      switch layout.ownership(of: change.path) {
+      case .tests(let target):
         report.filesKept.append(.init(path: change.path, why: "test"))
         let text = try? String(contentsOf: withClone.appendingPathComponent(change.path), encoding: .utf8)
         touched.append(TouchedTests(module: target.module, file: change.path, text: change.status == "D" ? nil : text))
-      } else {
+      case .unclear:
+        return finish(
+          .notDeterminable,
+          "the package has a test target at its root, and \(change.path) is no target's source or resource, so whether "
+            + "it is the tests' cannot be told")
+      case .notTests:
         undo.append(change.path)
         if change.status == "A" { report.filesRemoved.append(change.path) } else { report.filesPutBack.append(change.path) }
       }
@@ -212,8 +220,8 @@ public struct FailBeforeRun {
         return finish(.notDeterminable, "\(path) is not, without the change, what it was at the merge base")
       }
     }
-    guard try without.entry(".build", at: undone) == nil, try !without.tracks(".build", at: undone) else {
-      return finish(.notDeterminable, "without the change the project tracks .build, which the build writes")
+    guard try !without.holdsAtRoot(".build", at: undone) else {
+      return finish(.notDeterminable, "without the change the project tracks .build, by some spelling, which the build writes")
     }
     try without.checkOut(undone)
     guard try without.uncommitted().isEmpty else {
@@ -233,22 +241,29 @@ public struct FailBeforeRun {
       return finish(.notDeterminable, "without the change, the tests did not finish in \(Int(options.timeout)) s")
     }
 
-    // No test started. The build says on standard error when it is complete; if it did not, it failed.
+    // No test started. The build says on standard error, on a line of its own, when it is complete. If it
+    // did not, the build is what failed, whatever stopped it: a compiler, a plugin, the manifest.
     if log.cases.isEmpty && log.started.isEmpty && withoutRun.status != 0 {
       report.tests.notRunWithoutIt = Set(with.cases.filter { $0.outcome == .passed }.map(\.name)).count
-      guard !withoutMessages.contains("Build complete!") else {
+      let messages = withoutMessages.withoutColour.lines
+      guard !messages.contains(where: { $0.hasPrefix("Build complete!") }) else {
         return finish(.notDeterminable, "without the change, the build completed and the run failed before any test started")
       }
       let prefix = withoutClone.path + "/"
-      let errors = Blame.errors(inBuildLog: withoutMessages + "\n" + withoutText, swiftOnly: false)
-      guard !errors.isEmpty else {
-        return finish(.notDeterminable, "without the change, the build did not complete and the log holds no compiler error with a place")
+      let placed = Blame.errors(inBuildLog: withoutMessages + "\n" + withoutText, swiftOnly: false)
+      if placed.isEmpty {
+        // An error with no place the pattern knows: `#error`, a plugin that failed, a manifest that does not load.
+        report.buildErrors = Array(messages.filter { $0.hasPrefix("error: ") }.prefix(5)).map { String($0.dropFirst(7)) }
+      } else {
+        report.buildErrors = placed.prefix(5).map { error in
+          // A file of the project by its path in it. Any other by its name alone: where it is, is this machine's business.
+          let path = URL(fileURLWithPath: error.path).standardizedFileURL.path
+          let shown = path.hasPrefix(prefix) ? String(path.dropFirst(prefix.count)) : URL(fileURLWithPath: path).lastPathComponent
+          return "\(shown):\(error.line): \(error.message)"
+        }
       }
-      report.buildErrors = errors.prefix(5).map { error in
-        // A file of the project by its path in it. Any other by its name alone: where it is, is this machine's business.
-        let path = URL(fileURLWithPath: error.path).standardizedFileURL.path
-        let shown = path.hasPrefix(prefix) ? String(path.dropFirst(prefix.count)) : URL(fileURLWithPath: path).lastPathComponent
-        return "\(shown):\(error.line): \(error.message)"
+      guard !report.buildErrors.isEmpty else {
+        return finish(.notDeterminable, "without the change, the build did not complete and its log holds no error")
       }
       return finish(.doesNotBuildWithoutIt)
     }
@@ -265,8 +280,10 @@ public struct FailBeforeRun {
     /// The module of the test target the file is in, which an XCTest test's name starts with.
     let module: String
     let file: String
-    /// The XCTest test methods the file defines, by a test on its text: `func test…(` on a line that is not a comment.
-    let functions: [String]
+    /// The XCTest test methods the file defines, each with the type it is written in, by a test on the
+    /// file's text: `func test…(` on a line that is not a comment, under the nearest `class` or `extension`
+    /// line above it. The type is nil if no such line is above.
+    let functions: [(type: String?, name: String)]
     /// Whether the file holds a Swift Testing test.
     let usesSwiftTesting: Bool
 
@@ -274,14 +291,21 @@ public struct FailBeforeRun {
     init(module: String, file: String, text: String?) {
       self.module = module
       self.file = file
-      var functions: [String] = []
+      var functions: [(type: String?, name: String)] = []
       var usesSwiftTesting = false
+      var type: String?
       for line in (text ?? "").lines where !line.drop(while: { $0 == " " || $0 == "\t" }).hasPrefix("//") {
-        if let match = line.firstMatch(of: #/\bfunc\s+(test\w*)\s*[(<]/#) { functions.append(String(match.1)) }
+        if let match = line.firstMatch(of: #/\b(?:class|extension)\s+(?:\w+\.)*(\w+)/#) { type = String(match.1) }
+        for match in line.matches(of: #/\bfunc\s+(test\w*)\s*[(<]/#) { functions.append((type, String(match.1))) }
         if line.contains("@Test") || line.contains("@Suite") { usesSwiftTesting = true }
       }
       self.functions = functions
       self.usesSwiftTesting = usesSwiftTesting
+    }
+
+    /// What XCTest names a test of this file, where the type it is written in is known.
+    func names(of function: (type: String?, name: String)) -> (exact: String?, ending: String) {
+      (function.type.map { "-[\(module).\($0) \(function.name)]" }, " \(function.name)]")
     }
   }
 
@@ -299,7 +323,16 @@ public struct FailBeforeRun {
     let notPassed = Set(with.cases.filter { $0.outcome != .passed }.map(\.name))
     let passed = Set(with.cases.map(\.name)).subtracting(notPassed)
     let named = Set(log.cases.map(\.name)).union(log.started)
-    let failed = Set(log.cases.filter { $0.outcome == .failed }.map(\.name)).intersection(passed).sorted()
+    // A failed outcome counts for a name that has no other outcome in this run, and no more outcomes than it
+    // had with the change. A test can print a line that reads like the runner's; a name that both passed
+    // and failed here is such a case.
+    var outcomesWithout: [String: [TestLog.Outcome]] = [:]
+    for testCase in log.cases { outcomesWithout[testCase.name, default: []].append(testCase.outcome) }
+    var countWith: [String: Int] = [:]
+    for testCase in with.cases { countWith[testCase.name, default: 0] += 1 }
+    let failed = outcomesWithout.filter { name, outcomes in
+      passed.contains(name) && outcomes.allSatisfy { $0 == .failed } && outcomes.count <= countWith[name, default: 0]
+    }.keys.sorted()
     let cutShort = Set(log.unfinished).intersection(passed).sorted()
     let notRun = passed.subtracting(named).count
     func answer(_ result: FailBeforeReport.Result, _ reason: String? = nil)
@@ -349,11 +382,17 @@ public struct FailBeforeRun {
           "the change touches \(file.file), and no XCTest test of its target passed with the change, so that "
             + "every test passes without the change says nothing of it")
       }
-      for function in file.functions where !ofModule.contains(where: { $0.name.hasSuffix(" \(function)]") }) {
-        return answer(
-          .notDeterminable,
-          "the change touches \(file.file), and its test \(function) did not pass with the change (it did not run, "
-            + "or was skipped), so that every test passes without the change says nothing of it")
+      for function in file.functions {
+        // By its full name where the file says which type it is in. A test of the same name in another
+        // type does not stand in for it.
+        let names = file.names(of: function)
+        let ran = ofModule.contains { names.exact.map($0.name.elementsEqual) ?? $0.name.hasSuffix(names.ending) }
+        guard ran else {
+          return answer(
+            .notDeterminable,
+            "the change touches \(file.file), and its test \(function.name) did not pass with the change (it did "
+              + "not run, or was skipped), so that every test passes without the change says nothing of it")
+        }
       }
     }
     return answer(.noTestNotices)

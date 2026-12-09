@@ -90,6 +90,26 @@ import Testing
     #expect(compare(TestLogTests.run(), touched: [file("LibTests", "@Test func totals() {}")]).result == .notDeterminable)
   }
 
+  @Test func aTestOfTheSameNameInAnotherTypeDoesNotStandIn() {
+    // The file changes LibTests.testLower. Only Other.testLower ran, of the same module.
+    let other = TestLog.parse(TestLogTests.run().replacingOccurrences(of: "LibTests.LibTests testLower", with: "LibTests.Other testLower"))
+    let touched = [file("LibTests", "final class LibTests: XCTestCase {\n  func testLower() {}\n}")]
+    let found = FailBeforeRun.compare(with: other, without: other, withoutStatus: 0, touched: touched)
+    #expect(found.result == .notDeterminable)
+    #expect(found.reason?.contains("testLower") == true)
+    #expect(FailBeforeRun.compare(with: with, without: with, withoutStatus: 0, touched: touched).result == .noTestNotices)
+  }
+
+  @Test func aNameThatBothPassedAndFailedWithoutTheChangeIsNoWitness() {
+    // testLower fails. It also prints a line that says testCountUp failed, and testCountUp passed.
+    let printed = TestLogTests.run(lower: "failed").replacingOccurrences(
+      of: "Test Case '-[LibTests.LibTests testLower]' started.",
+      with: "Test Case '-[LibTests.LibTests testLower]' started.\nTest Case '-[LibTests.LibTests testCountUp]' failed (0.000 seconds).")
+    let found = compare(printed, status: 1)
+    #expect(found.result == .testsNotice)
+    #expect(found.failed == ["-[LibTests.LibTests testLower]"])
+  }
+
   @Test func aTestThatWasSkippedDidNotRun() {
     let skipped = TestLogTests.run().replacingOccurrences(
       of: "Test Case '-[LibTests.LibTests testLower]' passed (0.000 seconds).",
@@ -119,8 +139,14 @@ import Testing
     let touched = FailBeforeRun.TouchedTests(
       module: "M", file: "Tests/M/T.swift",
       text: "  func testOne() {}\n\tfunc testTwo<T>(_ x: T) {}\n  // func testCommented() {}\n  func helper() {}\n  func test() async throws {}")
-    #expect(touched.functions == ["testOne", "testTwo", "test"])
+    #expect(touched.functions.map(\.name) == ["testOne", "testTwo", "test"])
+    #expect(touched.functions.allSatisfy { $0.type == nil })
     #expect(!touched.usesSwiftTesting)
+    let typed = FailBeforeRun.TouchedTests(
+      module: "M", file: "Tests/M/T.swift",
+      text: "final class First: XCTestCase {\n  func testA() {}; func testB() {}\n}\nextension Outer.Second {\n  func testA() {}\n}")
+    #expect(typed.functions.map { "\($0.type ?? "-").\($0.name)" } == ["First.testA", "First.testB", "Second.testA"])
+    #expect(typed.names(of: typed.functions[0]).exact == "-[M.First testA]")
     #expect(FailBeforeRun.TouchedTests(module: "M", file: "f", text: "@Suite struct S {}").usesSwiftTesting)
     #expect(FailBeforeRun.TouchedTests(module: "M", file: "f", text: nil).functions.isEmpty)
   }
@@ -171,6 +197,27 @@ import Testing
     #expect(layout.testTarget(of: "Tests/LibTestsExtra/X.swift") == nil)
     #expect(layout.testTarget(of: "Sources/Lib/Lib.swift") == nil)  // not the root target's, which owns only its sources
     #expect(layout.testTarget(of: "Root/RootTests.swift")?.name == "RootTests")
+    // With a test target at the root, a file that is nobody's source or resource and in nobody's folder may be its fixture.
+    #expect(layout.ownership(of: "fixture.txt") == .unclear)
+    #expect(layout.ownership(of: "Sources/Lib/Lib.swift") == .notTests)
+  }
+
+  @Test func aResourceIsItsTargets() throws {
+    let layout = try PackageLayout(
+      describeJSON: Data(
+        #"""
+        {"path":"/p/Pkg","targets":[
+        {"name":"Lib","c99name":"Lib","type":"library","path":"Sources/Lib","sources":["Lib.swift"]},
+        {"name":"RootTests","c99name":"RootTests","type":"test","path":".","sources":["Root/RootTests.swift"],
+         "resources":[{"path":"/p/Pkg/fixture.txt","rule":{"copy":{}}},{"path":"/p/Pkg/Fixtures","rule":{"copy":{}}}]}]}
+        """#.utf8))
+    #expect(layout.testTarget(of: "fixture.txt")?.name == "RootTests")
+    #expect(layout.testTarget(of: "Fixtures/deep/input.json")?.name == "RootTests")
+    #expect(layout.ownership(of: "other.txt") == .unclear)
+    // Without a test target at the root, a file that is nobody's is not the tests'.
+    let plain = try PackageLayout(
+      describeJSON: Data(#"{"targets":[{"name":"Lib","type":"library","path":"Sources/Lib","sources":["Lib.swift"]}]}"#.utf8))
+    #expect(plain.ownership(of: "other.txt") == .notTests)
   }
 
   /// A repository with two commits: `base`, and a change that edits one file, adds one and renames one.
@@ -214,6 +261,10 @@ import Testing
     #expect(try git.entry("Sources/New Name.swift", at: undone) == nil)
     #expect(try git.entry("Sources/Added.swift", at: undone) != nil)  // not asked for, so as the change has it
     #expect(try git.entry("Sources", at: undone) == nil)  // a folder is not an entry
+    // A name at the root, by any case of its letters.
+    #expect(try git.holdsAtRoot("sources", at: undone))
+    #expect(try git.holdsAtRoot("SOURCES", at: undone))
+    #expect(try !git.holdsAtRoot(".build", at: undone))
     // The folder the repository is checked out in was not touched.
     #expect(try git.commit("HEAD") == head)
     #expect(try git.uncommitted().isEmpty)

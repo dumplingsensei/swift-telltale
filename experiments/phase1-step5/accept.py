@@ -171,8 +171,9 @@ def undone(case, report, ran):
         return sorted(p for p in step3.git(clone, "diff", "--no-renames", "--name-only", *args).split("\n") if p)
 
     def held(commit, path):
-        done = subprocess.run(["git", "rev-parse", "--verify", "--quiet", f"{commit}:{path}"], cwd=clone, capture_output=True, text=True)
-        return done.stdout.strip() if done.returncode == 0 else None
+        """What a commit holds at a path: its mode, kind and object, or None."""
+        listed = subprocess.run(["git", "--literal-pathspecs", "ls-tree", commit, "--", path], cwd=clone, capture_output=True, text=True).stdout
+        return listed.split("\t")[0] if listed.strip() else None
 
     said = sorted(report["filesPutBack"] + report["filesRemoved"])
     kept = {k["path"] for k in report["filesKept"]}

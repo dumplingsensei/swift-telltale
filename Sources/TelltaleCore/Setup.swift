@@ -48,7 +48,8 @@ public struct RunSetup {
         "The repository replaces commits with others (git replace). A clone does not carry that, so it would "
           + "not build what this repository shows. That is not supported.")
     }
-    for name in reserved where try git.tracks(name, at: head) {
+    // By any spelling the file system would take for it: `.BUILD` is `.build` where case does not count.
+    for name in reserved where try git.holdsAtRoot(name, at: head) {
       throw UsageError(
         "The project tracks \(name), which the tool or the build writes in every clone. That is not supported.")
     }
