@@ -1,0 +1,34 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "b2b8b0692f82c08f70f078d660eafcdec8b5a6f4",
+  "filesKept" : [
+    {
+      "path" : "Tests/LibTests/LibTests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/Lib/Lib.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "c17bf3f980fe89b926b7bc581e750d073f45f771",
+  "reason" : "the change touches Tests/LibTests/LibTests.swift, and 5 of the 8 tests swift test lists for its target LibTests did not pass with the change (the first is -[LibTests.LibTests testLegacy]): they did not run, or were skipped, so that every test passes without the change says nothing of them",
+  "result" : "notDeterminable",
+  "schema" : "telltale.failBefore/1",
+  "testArguments" : [
+    "--filter",
+    "LibTests\\.(LibTests/test(Twice|Other)|PrintingTests/testPrints)$"
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 3,
+    "withTheChange" : 3
+  }
+}

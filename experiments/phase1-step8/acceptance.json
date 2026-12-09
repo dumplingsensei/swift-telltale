@@ -1,0 +1,449 @@
+{
+ "L1. The four pull requests give what they gave": {
+  "result": "pass",
+  "evidence": [
+   "Phase 0: A. Here: testsNotice; 58 of 58 tests passed with the change; without it 2 fail, 0 in no report; 69.1 s",
+   "Phase 0: A2. Here: testsNotice; 129 of 129 tests passed with the change; without it 2 fail, 0 in no report; 99.8 s",
+   "Phase 0: B. Here: noTestNotices; 36 of 36 tests passed with the change; without it 0 fail, 0 in no report; 71.5 s",
+   "Phase 0: C. Here: doesNotBuildWithoutIt; 180 of 180 tests passed with the change; without it 0 fail, 180 in no report; first error: Tests/BasicContainersTests/RigidDictionaryTests.swift:562: referencing instance method 'hash(into:)' on 'Rigid; 79.4 s",
+   "#825 touches a test file, and the 36 tests the list has of HeapTests are the 36 of the report"
+  ]
+ },
+ "L2. A touched file of Swift Testing tests can be judged": {
+  "result": "pass",
+  "evidence": [
+   "st-touched: noTestNotices; 7 of 7 tests passed with the change; without it 0 fail, 0 in no report",
+   "step 7's tool on that commit: notDeterminable (the change touches Swift Testing tests in Tests/NewTests/NewTests.swift, and which tests that file defines is not worked out)"
+  ]
+ },
+ "L3. A Swift Testing test that a filter leaves out": {
+  "result": "pass",
+  "evidence": [
+   "st-left-out: notDeterminable; 2 of 2 tests passed with the change; without it 0 fail, 0 in no report (the change touches Tests/NewTests/NewTests.swift, and 2 of the 4 tests swift test lists for its target NewTests did not pass with the change (the first is NewTests.Second/prints()): they did not run, or were skipped, so that every test passes without the change says nothing of them)"
+  ]
+ },
+ "L4. Declarations the reading of text missed": {
+  "result": "pass",
+  "evidence": [
+   "odd-declarations: notDeterminable; 3 of 3 tests passed with the change; without it 0 fail, 0 in no report (the change touches Tests/LibTests/LibTests.swift, and 5 of the 8 tests swift test lists for its target LibTests did not pass with the change (the first is -[LibTests.LibTests testLegacy]): they did not run, or were skipped, so that every test passes without the change says nothing of them)",
+   "the list has each of the five, and the report of the run with the change has none of them"
+  ]
+ },
+ "L5. A test case class nested in a type": {
+  "result": "pass",
+  "evidence": [
+   "nested-class: notDeterminable; 6 of 7 tests passed with the change; without it 0 fail, 0 in no report (1 XCTest test(s) are in the report as passed, and XCTest does not say on the console that they passed or were skipped (the first is -[LibTests.Outer.Inner testNested]), as when a test is not run at all)"
+  ]
+ },
+ "L6. Step 7's made cases give their results": {
+  "result": "pass",
+  "evidence": [
+   "printed-noticed: testsNotice; 8 of 8 tests passed with the change; without it 2 fail, 0 in no report",
+   "printed-skip: notDeterminable; 6 of 7 tests passed with the change; without it 0 fail, 0 in no report (without the change no test that passed with it is reported as failed, and the reports are not those of the run with it (status 1, 7 tests where the run with the change has 7))",
+   "crash-xctest: testsNotice; 7 of 7 tests passed with the change; without it 1 fail, 0 in no report",
+   "crash-swift-testing: notDeterminable; 7 of 7 tests passed with the change; without it 0 fail, 4 in no report (without the change no test that passed with it is reported as failed, and the report of Swift Testing's tests was not written, as when the process the tests run in dies, or when swift test cannot read what that process wrote; which test it was in is not in a report)",
+   "same-name: testsNotice; 6 of 6 tests passed with the change; without it 1 fail, 0 in no report",
+   "skips-itself: notDeterminable; 6 of 7 tests passed with the change; without it 0 fail, 0 in no report (the change touches Tests/LibTests/LibTests.swift, and 1 of the 4 tests swift test lists for its target LibTests did not pass with the change (the first is -[LibTests.LibTests testLater]): they did not run, or were skipped, so that every test passes without the change says nothing of them)",
+   "split-declaration: notDeterminable; 2 of 2 tests passed with the change; without it 0 fail, 0 in no report (the change touches Tests/LibTests/LibTests.swift, and 2 of the 4 tests swift test lists for its target LibTests did not pass with the change (the first is -[LibTests.LibTests testSplit]): they did not run, or were skipped, so that every test passes without the change says nothing of them)",
+   "tests-not-run: notDeterminable; 1 of 1 tests passed with the change; without it 0 fail, 0 in no report (the change touches Tests/OtherTests/OtherTests.swift, and 1 of the 1 tests swift test lists for its target OtherTests did not pass with the change (the first is -[OtherTests.OtherTests testTwiceOfNothing]): they did not run, or were skipped, so that every test passes without the change says nothing of them)",
+   "one-left-out: notDeterminable; 1 of 1 tests passed with the change; without it 0 fail, 0 in no report (the change touches Tests/LibTests/LibTests.swift, and 1 of the 2 tests swift test lists for its target LibTests did not pass with the change (the first is -[LibTests.LibTests testTwiceAgain]): they did not run, or were skipped, so that every test passes without the change says nothing of them)",
+   "tests-in-library: notDeterminable; 8 of 8 tests passed with the change; without it 0 fail, 0 in no report (the change touches Sources/Lib/Lib.swift, which is no test target's, and it names XCTest or Testing in its code, as a file with test code does (1 such file(s)). Undone, it could make other tests of those that are kept, so the two runs would not be known to be of the same tests)",
+   "failing-with: notDeterminable; 1 of 2 tests passed with the change; without it 0 fail, 0 in no report (with the change, the project does not build or its tests do not pass (swift test ended with status 1))",
+   "added-file: doesNotBuildWithoutIt; 3 of 3 tests passed with the change; without it 0 fail, 3 in no report",
+   "tests-only: notDeterminable; 3 of 3 tests passed with the change; without it 0 fail, 0 in no report (the change touches no file but tests and manifests, so there is nothing to undo)",
+   "skips-without: notDeterminable; 7 of 7 tests passed with the change; without it 0 fail, 0 in no report (without the change no test is reported as failed, and of 1 XCTest test(s) the console does not say what it says with the change, that the test passed or that it was skipped (the first is -[LibTests.LibTests testWhenReady]): as when a test skips itself, or its process ends before the test does, in one run and not in the other)",
+   "skips-without-printed: notDeterminable; 6 of 7 tests passed with the change; without it 0 fail, 0 in no report (without the change no test is reported as failed, and of 1 XCTest test(s) the console does not say what it says with the change, that the test passed or that it was skipped (the first is -[LibTests.LibTests testWhenReady]): as when a test skips itself, or its process ends before the test does, in one run and not in the other)",
+   "exits-early: notDeterminable; 7 of 7 tests passed with the change; without it 0 fail, 0 in no report (without the change no test is reported as failed, and of 1 XCTest test(s) the console does not say what it says with the change, that the test passed or that it was skipped (the first is -[LibTests.LibTests testLeaves]): as when a test skips itself, or its process ends before the test does, in one run and not in the other)",
+   "printed-quiet: noTestNotices; 6 of 6 tests passed with the change; without it 0 fail, 0 in no report",
+   "in the three, both report files have the test as passed, and XCTest says that it passed with the change only"
+  ]
+ },
+ "Added after review: a library switched off, and a test inherited from a support library": {
+  "result": "pass",
+  "evidence": [
+   "st-switched-off: notDeterminable; 3 of 3 tests passed with the change; without it 0 fail, 0 in no report (the change touches Tests/NewTests/NewTests.swift, and 4 of the 4 tests swift test lists for its target NewTests did not pass with the change (the first is NewTests.First/extra()): they did not run, or were skipped, so that every test passes without the change says nothing of them)",
+   "inherited-in-support: notDeterminable; 8 of 8 tests passed with the change; without it 0 fail, 0 in no report (the change touches Sources/Support/Shared.swift, which is no test target's, and its target Support has test code in it (Sources/Support/Root.swift names XCTest or Testing), which this file can be part of (1 such file(s)). Undone, it could make other tests of those that are kept, so the two runs would not be known to be of the same tests)",
+   "the inherited test passed with the change, and no second build was made"
+  ]
+ },
+ "L7. What is undone is what is said": {
+  "result": "pass",
+  "evidence": "23 of 27 cases undid something, each exactly what it says"
+ },
+ "L7. Nothing private in the outputs": {
+  "result": "pass",
+  "evidence": "27 outputs hold none of this machine's folders or names, and nothing that reads as an absolute path"
+ },
+ "L8. The other check still holds": {
+  "result": "pass",
+  "evidence": [
+   "mutants-fixture: 17 mutants as step 4 recorded them",
+   "mutants-early: 20 mutants as step 4 recorded them",
+   "unit tests: 135 passed"
+  ]
+ },
+ "L10. The unit tests pass": {
+  "result": "pass",
+  "evidence": "135 tests passed"
+ },
+ "The runs are of this code": {
+  "result": "pass",
+  "evidence": "all 30 cases ran with the code of the commit checked out"
+ },
+ "L9. The receipt's checks": {
+  "result": "pass",
+  "evidence": "W1, W2, W3 and W5 pass"
+ },
+ "runs": {
+  "unit": {
+   "exit_status": 0,
+   "wall_s": 3.1,
+   "test_runs": [
+    [
+     "135",
+     "17",
+     "passed"
+    ]
+   ],
+   "commit": "c07ae19778963fd2d9976c613c511afb36a37f81",
+   "code_uncommitted": false
+  },
+  "888": {
+   "exit_status": 0,
+   "wall_s": 69.1,
+   "command": "fail-before",
+   "arguments_after_swift_test": [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections",
+    "--filter",
+    "^(ContainersTests)\\."
+   ],
+   "base": "187c38b16",
+   "head": "172e2d0efe7f24a099bc96b3b43d163eb0552e88",
+   "commit": "c07ae19778963fd2d9976c613c511afb36a37f81",
+   "code_uncommitted": false
+  },
+  "885": {
+   "exit_status": 0,
+   "wall_s": 99.8,
+   "command": "fail-before",
+   "arguments_after_swift_test": [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections",
+    "--filter",
+    "^(BitCollectionsTests)\\."
+   ],
+   "base": "aaba16c8c",
+   "head": "02363b16ba0682d8bb063a811a7e114f382cc67b",
+   "commit": "c07ae19778963fd2d9976c613c511afb36a37f81",
+   "code_uncommitted": false
+  },
+  "825": {
+   "exit_status": 0,
+   "wall_s": 71.5,
+   "command": "fail-before",
+   "arguments_after_swift_test": [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections",
+    "--filter",
+    "^(HeapTests)\\."
+   ],
+   "base": "24b919a5b",
+   "head": "13045ef84c29b40560dbf854a84d83ac25076204",
+   "commit": "c07ae19778963fd2d9976c613c511afb36a37f81",
+   "code_uncommitted": false
+  },
+  "827": {
+   "exit_status": 0,
+   "wall_s": 79.4,
+   "command": "fail-before",
+   "arguments_after_swift_test": [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections",
+    "--filter",
+    "^(BasicContainersTests)\\."
+   ],
+   "base": "ed857ee87",
+   "head": "5bfbff491382944fa96ddfcb7c23cecd623c5ec8",
+   "commit": "c07ae19778963fd2d9976c613c511afb36a37f81",
+   "code_uncommitted": false
+  },
+  "printed-quiet": {
+   "exit_status": 0,
+   "wall_s": 16.0,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "6679b46b02587a0f5f9442b1ceb925d7188220b7",
+   "commit": "c07ae19778963fd2d9976c613c511afb36a37f81",
+   "code_uncommitted": false
+  },
+  "printed-noticed": {
+   "exit_status": 0,
+   "wall_s": 16.5,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "5b972dd0ce8850665c31f23c70e4beda1b19b0d4",
+   "commit": "c07ae19778963fd2d9976c613c511afb36a37f81",
+   "code_uncommitted": false
+  },
+  "printed-skip": {
+   "exit_status": 1,
+   "wall_s": 16.6,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "21f155ebbb9cf518b18d17dd0cc957a4aede75f2",
+   "commit": "c07ae19778963fd2d9976c613c511afb36a37f81",
+   "code_uncommitted": false
+  },
+  "crash-xctest": {
+   "exit_status": 0,
+   "wall_s": 16.6,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "fd8a989e5d9c7e72673cf6ec2e87890f4c5c44ff",
+   "commit": "c07ae19778963fd2d9976c613c511afb36a37f81",
+   "code_uncommitted": false
+  },
+  "crash-swift-testing": {
+   "exit_status": 1,
+   "wall_s": 16.6,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "63e416e3a5a1d3bde8f8d2ca5517f3dd54a6f8a1",
+   "commit": "c07ae19778963fd2d9976c613c511afb36a37f81",
+   "code_uncommitted": false
+  },
+  "same-name": {
+   "exit_status": 0,
+   "wall_s": 16.7,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "7733d9abc00a8b1f182dd52d32f5e8eef6989da8",
+   "commit": "c07ae19778963fd2d9976c613c511afb36a37f81",
+   "code_uncommitted": false
+  },
+  "skips-itself": {
+   "exit_status": 1,
+   "wall_s": 18.1,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "401282711f12aaafdc6119d4164e476703a94b64",
+   "commit": "c07ae19778963fd2d9976c613c511afb36a37f81",
+   "code_uncommitted": false
+  },
+  "skips-without": {
+   "exit_status": 1,
+   "wall_s": 18.0,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "8e731bb8827421e95060bc034fe0b61c8eea86b5",
+   "commit": "c07ae19778963fd2d9976c613c511afb36a37f81",
+   "code_uncommitted": false
+  },
+  "skips-without-printed": {
+   "exit_status": 1,
+   "wall_s": 17.3,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "ab024e2fd3c03efec323534750e44fed18d23bfd",
+   "commit": "c07ae19778963fd2d9976c613c511afb36a37f81",
+   "code_uncommitted": false
+  },
+  "exits-early": {
+   "exit_status": 1,
+   "wall_s": 18.7,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "5094a1af307f184d7c5ac7e53003b1d979a74c64",
+   "commit": "c07ae19778963fd2d9976c613c511afb36a37f81",
+   "code_uncommitted": false
+  },
+  "split-declaration": {
+   "exit_status": 1,
+   "wall_s": 16.6,
+   "command": "fail-before",
+   "arguments_after_swift_test": [
+    "--filter",
+    "LibTests\\.LibTests/test(Twice|Other)$"
+   ],
+   "base": "HEAD^",
+   "head": "4bede5e5a5562965395039439828af9a57509678",
+   "commit": "c07ae19778963fd2d9976c613c511afb36a37f81",
+   "code_uncommitted": false
+  },
+  "tests-in-library": {
+   "exit_status": 1,
+   "wall_s": 8.9,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "9999da711312e47f3153a31f3419fce1d29fe313",
+   "commit": "c07ae19778963fd2d9976c613c511afb36a37f81",
+   "code_uncommitted": false
+  },
+  "st-touched": {
+   "exit_status": 0,
+   "wall_s": 16.9,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "65c0d2f0799ccdec51d470e5e797af91a00b86d5",
+   "commit": "c07ae19778963fd2d9976c613c511afb36a37f81",
+   "code_uncommitted": false
+  },
+  "st-left-out": {
+   "exit_status": 1,
+   "wall_s": 16.5,
+   "command": "fail-before",
+   "arguments_after_swift_test": [
+    "--filter",
+    "NewTests\\.First"
+   ],
+   "base": "HEAD^",
+   "head": "6f992cfcf1ac04e80b97c81d01d5c4dc0ebfede5",
+   "commit": "c07ae19778963fd2d9976c613c511afb36a37f81",
+   "code_uncommitted": false
+  },
+  "odd-declarations": {
+   "exit_status": 1,
+   "wall_s": 16.8,
+   "command": "fail-before",
+   "arguments_after_swift_test": [
+    "--filter",
+    "LibTests\\.(LibTests/test(Twice|Other)|PrintingTests/testPrints)$"
+   ],
+   "base": "HEAD^",
+   "head": "b2b8b0692f82c08f70f078d660eafcdec8b5a6f4",
+   "commit": "c07ae19778963fd2d9976c613c511afb36a37f81",
+   "code_uncommitted": false
+  },
+  "nested-class": {
+   "exit_status": 1,
+   "wall_s": 16.7,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "cfd69cc80e6824828d9c0df4da5cc3f1d09e7f41",
+   "commit": "c07ae19778963fd2d9976c613c511afb36a37f81",
+   "code_uncommitted": false
+  },
+  "st-switched-off": {
+   "exit_status": 1,
+   "wall_s": 16.6,
+   "command": "fail-before",
+   "arguments_after_swift_test": [
+    "--disable-swift-testing"
+   ],
+   "base": "HEAD^",
+   "head": "c11754a1b2084b8ed04365adf29f9ad8747062c4",
+   "commit": "c07ae19778963fd2d9976c613c511afb36a37f81",
+   "code_uncommitted": false
+  },
+  "inherited-in-support": {
+   "exit_status": 1,
+   "wall_s": 9.3,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "9277ff7c0e350c633672c4dbd2a5e94ad6e57702",
+   "commit": "c07ae19778963fd2d9976c613c511afb36a37f81",
+   "code_uncommitted": false
+  },
+  "failing-with": {
+   "exit_status": 1,
+   "wall_s": 8.2,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "d1a35ec24e9e0cb84f5accf2fe1c603c74bbbd5a",
+   "commit": "c07ae19778963fd2d9976c613c511afb36a37f81",
+   "code_uncommitted": false
+  },
+  "tests-not-run": {
+   "exit_status": 1,
+   "wall_s": 17.7,
+   "command": "fail-before",
+   "arguments_after_swift_test": [
+    "--filter",
+    "^LibTests\\."
+   ],
+   "base": "HEAD^",
+   "head": "18ef2bc7f6bd9cb19b1abe201272a8ae4aef8db9",
+   "commit": "c07ae19778963fd2d9976c613c511afb36a37f81",
+   "code_uncommitted": false
+  },
+  "added-file": {
+   "exit_status": 0,
+   "wall_s": 16.5,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "f27244aef16969dbfe795fb8524c6625bd3ba98a",
+   "commit": "c07ae19778963fd2d9976c613c511afb36a37f81",
+   "code_uncommitted": false
+  },
+  "tests-only": {
+   "exit_status": 1,
+   "wall_s": 8.7,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "a1facb6412e9785fbf4ecaddf128c6dd750acd9e",
+   "commit": "c07ae19778963fd2d9976c613c511afb36a37f81",
+   "code_uncommitted": false
+  },
+  "one-left-out": {
+   "exit_status": 1,
+   "wall_s": 18.0,
+   "command": "fail-before",
+   "arguments_after_swift_test": [
+    "--filter",
+    "^LibTests\\.LibTests/testTwice$"
+   ],
+   "base": "HEAD^",
+   "head": "b4b71b345dea3d3ebf3d2cee62fed3b5247234b2",
+   "commit": "c07ae19778963fd2d9976c613c511afb36a37f81",
+   "code_uncommitted": false
+  },
+  "mutants-fixture": {
+   "exit_status": 0,
+   "wall_s": 52.1,
+   "command": "mutants",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "b4b7a517c0ded0cded4a391340f57f161dbd831d",
+   "commit": "c07ae19778963fd2d9976c613c511afb36a37f81",
+   "code_uncommitted": false
+  },
+  "mutants-early": {
+   "exit_status": 0,
+   "wall_s": 22.8,
+   "command": "mutants",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "97c87accab8ab1d9a65778c3a86170ac8bb4c610",
+   "commit": "c07ae19778963fd2d9976c613c511afb36a37f81",
+   "code_uncommitted": false
+  },
+  "old-st-touched": {
+   "exit_status": 1,
+   "wall_s": 16.4,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "65c0d2f0799ccdec51d470e5e797af91a00b86d5",
+   "commit": "688621d29c3d488e814fd8fb5f9815c5452feeb4",
+   "code_uncommitted": false
+  }
+ }
+}

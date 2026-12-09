@@ -30,8 +30,12 @@ import Testing
   {
     FailBeforeRun.compare(with: with, without: without, withoutStatus: status, touched: touched)
   }
-  private func file(_ module: String, _ text: String?) -> FailBeforeRun.TouchedTests {
-    .init(module: module, file: "Tests/\(module)/Some.swift", text: text)
+  private func file(_ module: String) -> FailBeforeRun.TouchedTests {
+    .init(module: module, file: "Tests/\(module)/Some.swift")
+  }
+  /// The four tests of the small package, as `swift test list` would give them, and more if asked.
+  private func listed(_ more: [String] = []) -> FailBeforeRun.Listed {
+    .tests([Self.lower, Self.countUp, Self.pick, Self.totals] + more)
   }
 
   @Test func aTestThatFailsWithoutTheChangeNoticesIt() {
@@ -99,41 +103,38 @@ import Testing
   }
 
   @Test func aChangeToTestsThatDidNotRunIsNeverNoTestNotices() {
-    let lower = "final class LibTests: XCTestCase {\n  func testLower() {}\n  // func testOld() {}\n}"
-    #expect(compare(Self.report(), touched: [file("LibTests", lower)]).result == .noTestNotices)
+    func found(_ module: String, _ listed: FailBeforeRun.Listed) -> (result: FailBeforeReport.Result, reason: String?) {
+      let found = FailBeforeRun.compare(with: with, without: with, withoutStatus: 0, touched: [file(module)], listed: listed)
+      return (found.result, found.reason)
+    }
+    // Every test `swift test` lists for the touched target passed.
+    #expect(found("LibTests", listed()).result == .noTestNotices)
+    // Swift Testing's too: which tests a target has is not read from its files.
+    #expect(found("NewTests", listed()).result == .noTestNotices)
 
-    // Another test of the file ran, and the one the file also defines did not: a filter left it out.
-    let more = lower + "\nextension LibTests {\n  func testLeftOut() {}\n  func testGeneric<T>(_ x: T) {}\n}"
-    let leftOut = compare(Self.report(), touched: [file("LibTests", more)])
+    // The target has a test more, which did not run: a filter left it out.
+    let leftOut = found("LibTests", listed(["-[LibTests.LibTests testLeftOut]", "-[OtherTests.OtherTests testElsewhere]"]))
     #expect(leftOut.result == .notDeterminable)
-    #expect(leftOut.reason?.contains("testLeftOut") == true)
+    #expect(leftOut.reason?.contains("1 of the 3 tests") == true)
+    #expect(leftOut.reason?.contains("-[LibTests.LibTests testLeftOut]") == true)
+    // A test of another target that did not run says nothing of this one.
+    #expect(found("NewTests", listed(["-[LibTests.LibTests testLeftOut]"])).result == .noTestNotices)
+    // A test of the same name in another type does not stand in.
+    #expect(found("LibTests", listed(["-[LibTests.Other testLower]"])).reason?.contains("-[LibTests.Other testLower]") == true)
+    // Listed twice and passed once: one did not pass.
+    #expect(found("NewTests", listed([Self.totals])).reason?.contains("1 of the 2 tests") == true)
 
-    // No test of the target ran at all.
-    let other = compare(Self.report(), touched: [file("OtherTests", "func testOther() {}")])
-    #expect(other.result == .notDeterminable)
-    // A file of the target that defines no test, such as a fixture: some test of the target has to have passed.
-    #expect(compare(Self.report(), touched: [file("LibTests", nil)]).result == .noTestNotices)
-    #expect(compare(Self.report(), touched: [file("OtherTests", nil)]).result == .notDeterminable)
-    // Swift Testing: which tests the file defines is not worked out.
-    #expect(compare(Self.report(), touched: [file("NewTests", "@Test func totals() {}")]).result == .notDeterminable)
-  }
-
-  @Test func aTestOfTheSameNameInAnotherTypeDoesNotStandIn() {
-    // The file changes LibTests.testLower. Only Other.testLower ran, of the same module.
-    var other = Self.report(without: [Self.lower])
-    other.cases.append(.init(name: "-[LibTests.Other testLower]", outcome: .passed))
-    other.cases.sort()
-    let touched = [file("LibTests", "final class LibTests: XCTestCase {\n  func testLower() {}\n}")]
-    let found = FailBeforeRun.compare(with: other, without: other, withoutStatus: 0, touched: touched)
-    #expect(found.result == .notDeterminable)
-    #expect(found.reason?.contains("testLower") == true)
-    #expect(FailBeforeRun.compare(with: with, without: with, withoutStatus: 0, touched: touched).result == .noTestNotices)
+    // No test of the target is listed, the list could not be had, or it was not asked for.
+    #expect(found("OtherTests", listed()).result == .notDeterminable)
+    #expect(found("LibTests", .failed("swift test list ended with status 1")).reason?.contains("could not be listed") == true)
+    #expect(found("LibTests", .notAsked).result == .notDeterminable)
+    // With no test file touched, the list is not asked about.
+    #expect(compare(Self.report()).result == .noTestNotices)
   }
 
   @Test func aTestThatWasSkippedDidNotRun() {
     let skipped = Self.report([Self.lower: .skipped])
-    let found = FailBeforeRun.compare(
-      with: skipped, without: skipped, withoutStatus: 0, touched: [file("LibTests", "func testLower() {}")])
+    let found = FailBeforeRun.compare(with: skipped, without: skipped, withoutStatus: 0, touched: [file("LibTests")], listed: listed())
     #expect(found.result == .notDeterminable)
     #expect(found.reason?.contains("testLower") == true)
     // And it is no witness if it fails without the change: it did not pass with it.
@@ -152,9 +153,9 @@ import Testing
     #expect(fails.failed.isEmpty)
     // A touched file's test that did not run is still caught. The console says the same in both runs
     // here, so that it is this check that answers.
-    let touched = FailBeforeRun.compare(with: said, without: said, withoutStatus: 0, touched: [file("LibTests", "func testLower() {}")])
+    let touched = FailBeforeRun.compare(with: said, without: said, withoutStatus: 0, touched: [file("LibTests")], listed: listed())
     #expect(touched.result == .notDeterminable)
-    #expect(touched.reason?.contains("its test testLower did not pass") == true)
+    #expect(touched.reason?.contains("did not pass with the change (the first is -[LibTests.LibTests testLower])") == true)
     // Another witness still counts, and the test taken out is not counted as missing.
     let other = FailBeforeRun.compare(
       with: said, without: Self.report([Self.lower: .failed, Self.pick: .failed]), withoutStatus: 1, touched: [])
@@ -214,6 +215,8 @@ import Testing
     #expect(FailBeforeRun.holdsTestCode("@Suite struct Checks {}"))
     #expect(!FailBeforeRun.holdsTestCode("import Foundation\npublic func testing() -> Bool { true }\nlet importXCTestLater = 1"))
     #expect(!FailBeforeRun.holdsTestCode("import TestingSupport\nstruct Suite {}"))
+    // A comment that names one of them is no test code.
+    #expect(!FailBeforeRun.holdsTestCode("// This constant is covered by XCTestCase assertions.\n  /// See `@Test`.\npublic let limit = 3"))
   }
 
   @Test func aTestXCTestSaidNothingOfIsNotKnownToHaveRun() {
@@ -288,29 +291,41 @@ import Testing
     #expect(compare(both, status: 1).failed.isEmpty)
   }
 
-  @Test func readsTheTestsATouchedFileDefines() {
-    let touched = FailBeforeRun.TouchedTests(
-      module: "M", file: "Tests/M/T.swift",
-      text: "  func testOne() {}\n\tfunc testTwo<T>(_ x: T) {}\n  // func testCommented() {}\n  func helper() {}\n  func test() async throws {}")
-    #expect(touched.functions.map(\.name) == ["testOne", "testTwo", "test"])
-    #expect(touched.functions.allSatisfy { $0.type == nil })
-    #expect(!touched.usesSwiftTesting)
-    let typed = FailBeforeRun.TouchedTests(
-      module: "M", file: "Tests/M/T.swift",
-      text: "final class First: XCTestCase {\n  func testA() {}; func testB() {}\n}\nextension Outer.Second {\n  func testA() {}\n}")
-    #expect(typed.functions.map { "\($0.type ?? "-").\($0.name)" } == ["First.testA", "First.testB", "Second.testA"])
-    #expect(typed.names(of: typed.functions[0]).exact == "-[M.First testA]")
-    #expect(FailBeforeRun.TouchedTests(module: "M", file: "f", text: "@Suite struct S {}").usesSwiftTesting)
-    // `func` and the name on two lines are one declaration, with a comment line between or not.
-    let split = FailBeforeRun.TouchedTests(
-      module: "M", file: "f",
-      text: "final class Split: XCTestCase {\n  func\n    testChanged() {}\n  func\n  // why\n  testOther() {}\n  func `testQuoted`() {}\n"
-        + "  func /* note */ testNoted() {}\n  func test🚀() {}\n  @objc(testLegacy) func checkLegacy() {}\n}")
+  @Test func readsTheTestsSwiftTestLists() throws {
+    // As Swift 6.4.2 prints them, with a line that is no test's.
+    let output = """
+      ReproTests.PlainTests/testPlain
+      ReproTests.EndToEnd.Checks/testNested
+      OtherTests.OtherTests/test🚀
+      ReproTests.Sums/Inner/deep()
+      ReproTests.Sums/adds()
+      ReproTests.Sums/each(_:)
+      ReproTests.free()
+      NewTests.First/extra()/NewTests.swift:5:4
+      Only_Testing.`path/name`()
+      Only_Testing.`Suite 1.0`/`a.b`(_:)/Only.swift:9:4
+      warning: something else
+      """
     #expect(
-      split.functions.map { "\($0.type ?? "-").\($0.name)" } == [
-        "Split.testChanged", "Split.testOther", "Split.testQuoted", "Split.testNoted", "Split.test🚀", "Split.testLegacy",
+      FailBeforeRun.tests(inList: output) == [
+        "-[ReproTests.PlainTests testPlain]", "-[ReproTests.EndToEnd.Checks testNested]", "-[OtherTests.OtherTests test🚀]",
+        "ReproTests.Sums.Inner/deep()", "ReproTests.Sums/adds()", "ReproTests.Sums/each(_:)", "ReproTests/free()",
+        "NewTests.First/extra()", "Only_Testing/`path/name`()", "Only_Testing.`Suite 1.0`/`a.b`(_:)",
       ])
-    #expect(FailBeforeRun.TouchedTests(module: "M", file: "f", text: nil).functions.isEmpty)
+    // The names are those a report gives: the list and the report of one run have to meet.
+    let swiftTesting = "<testsuites><testsuite tests=\"2\" failures=\"0\" skipped=\"0\">"
+      + "<testcase classname=\"ReproTests.Sums.Inner\" name=\"deep()\"/><testcase classname=\"ReproTests\" name=\"free()\"/></testsuite></testsuites>"
+    #expect(try TestReport.cases(inXUnit: Data(swiftTesting.utf8), of: .swiftTesting).map(\.name) == ["ReproTests.Sums.Inner/deep()", "ReproTests/free()"])
+  }
+
+  @Test func theListIsOfEveryTest() {
+    #expect(
+      FailBeforeRun.listArguments(["--traits", "A,B", "--filter", "^(HeapTests)\\.", "--skip=Slow", "--skip", "X", "--verbose", "--filter=Y", "-j", "4"])
+        == ["--traits", "A,B", "-j", "4"])
+    // A switch that turns a test library off would take its tests out of the list.
+    #expect(FailBeforeRun.listArguments(["--disable-swift-testing", "--enable-xctest", "--no-enable-swift-testing", "-c", "release"]) == ["-c", "release"])
+    // A flag for the compiler is kept, whatever it reads like.
+    #expect(FailBeforeRun.listArguments(["-Xswiftc", "-v", "-v", "-Xswiftc", "--filter"]) == ["-Xswiftc", "-v", "-Xswiftc", "--filter"])
   }
 
   @Test func theTestsAreRunOneProcessAtATimeWithAReport() {
@@ -369,6 +384,10 @@ import Testing
     // With a test target at the root, a file that is nobody's source or resource and in nobody's folder may be its fixture.
     #expect(layout.ownership(of: "fixture.txt") == .unclear)
     #expect(layout.ownership(of: "Sources/Lib/Lib.swift") == .notTests)
+    // A file's target, with the target's sources: where test code that the file is part of can be.
+    #expect(layout.target(of: "Tests/LibTests/Support/S.swift")?.target.name == "Support")
+    #expect(layout.target(of: "Tests/LibTests/Support/New.swift")?.sources == ["Tests/LibTests/Support/S.swift"])
+    #expect(layout.target(of: "README.md") == nil)
   }
 
   @Test func aResourceIsItsTargets() throws {

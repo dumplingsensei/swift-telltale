@@ -453,6 +453,13 @@ public struct PackageLayout: Sendable {
     return targets.contains { $0.isTest && $0.path == "." } ? .unclear : .notTests
   }
 
+  /// The target a path belongs to, with that target's source files, or nil if it is no target's.
+  public func target(of path: String) -> (target: Target, sources: [String])? {
+    let inside = targets.indices.filter { targets[$0].path != "." && path.hasPrefix(targets[$0].path + "/") }
+    guard let index = owners[path] ?? inside.max(by: { targets[$0].path.count < targets[$1].path.count }) else { return nil }
+    return (targets[index], kinds.keys.filter { owners[$0] == index }.sorted())
+  }
+
   /// The test target a path is known to belong to.
   public func testTarget(of path: String) -> Target? {
     if case .tests(let target) = ownership(of: path) { return target }

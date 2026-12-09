@@ -1,9 +1,10 @@
 # swift-telltale: plan
 
 **Status (2026-12-09):** Phase 0 is done and fail-before passed its decision
-rule. Phase 1 is done in seven steps: the rebuild rule, a trial of
+rule. Phase 1 is done in eight steps: the rebuild rule, a trial of
 SwiftMutator, the wrapper, line coverage for the wrapper, fail-before
-in the tool, and two reworks of how it reads the tests' outcomes. The trial's rule, as written, said not to
+in the tool, two reworks of how it reads the tests' outcomes, and one of
+how it knows the tests of a touched test target. The trial's rule, as written, said not to
 wrap the tool; the owner decided that one of its five checks was wrong,
 amended it, and chose to wrap (see "Step 2" under "Phase 1" below). The
 wrapper, `telltale mutants`, is the first code of the tool and passed its
@@ -31,7 +32,13 @@ read, and one of ordinary packages only, with eight findings. What they
 showed is dealt with (see "After the step was merged" in step 7's
 report): above all, a change that undoes a file with test code in it is
 not judged, and an XCTest test that XCTest never ran stops "no test
-notices".
+notices". Step 8 stops reading the text of test files: the tests of a
+touched test target are asked of `swift test list`, and all ten of its
+expectations pass. A review of it made seven findings, which are dealt
+with in its report: above all, the whole target of an undone file is
+looked at for test code, and the list is of every test whatever test
+library is switched off. A report for upstream of a nested test case class that
+`swift test --parallel` does not run is written and waits for the owner.
 Update this line whenever the state changes, so the file stays the place to start from.
 
 This file is the brief for whoever picks the project up, agent or human, with no
@@ -498,12 +505,31 @@ report: `experiments/phase1-step7/REPORT.md`, with its expectations in
   run, and the package is of another commit each time it is made. One
   named unit tests for the two additions that were taken out.
 
-Open after steps 3 to 7:
+Step 8, the tests of a touched test target from `swift test list`, is
+done (2026-12-09). Full report: `experiments/phase1-step8/REPORT.md`, with
+its expectations in `ACCEPTANCE.md` there.
+
+- Where a change touches a file of a test target, every test `swift test
+  list` has for that target has to have passed with the change. The text
+  of test files is no longer read: three reviews had each found a
+  declaration that reading missed.
+- That is by target and not by file, so a filter that leaves out part of
+  a touched target, or a test there that skips itself, stops "no test
+  notices" wherever in the target it is.
+- A change that touches a file of Swift Testing tests can now give "no
+  test notices".
+- With a verbosity the list has another form, which the first runs of the
+  step found out. It is asked for without one.
+- A review found that a switch which turns a test library off took that
+  library's tests out of the list. It is asked for without that too.
+- A change that undoes a file of a target with test code anywhere in it
+  is not judged: a test method inherited from a support library need not
+  be in the file that imports XCTest.
+
+Open after steps 3 to 8:
 
 - The mutation check still reads the console, its own baseline and the
   mutation tool's logs, so a test that prints can move a mutant's verdict.
-- A change that touches a file of Swift Testing tests cannot give "no test
-  notices". With the suite in the report it could be worked out.
 - The report has one entry for a test function. How many arguments a
   Swift Testing test ran with is not compared.
 - A failing Swift Testing test whose message holds an escape character
@@ -511,13 +537,12 @@ Open after steps 3 to 7:
   Swift Testing's doing and is known there: swiftlang/swift-testing issue
   1917, open. Nothing more is reported. When it is closed, try the case
   `escape-in-message` of step 7 again.
-- Which tests a touched test file defines is read from its text, and
-  three reviews each found a declaration the scan missed. `swift test
-  list` gives the tests of a target without reading any text: hold every
-  test of a touched test target to have passed with the change.
+- The tests of a touched test target are held to have passed target by
+  target. By file would give more results, and needs to know which file a
+  test is in: a parser, or the list's longer form for Swift Testing.
 - A test case class nested in a type is not run by `swift test
   --parallel`, though the report has it as passed. Such a package gets
-  "not determinable". That may be worth a report upstream.
+  "not determinable". The report for upstream is written, not filed.
 - Two runs' consoles with each the other's lines printed into them still
   read alike.
 - Fail-before refuses `--parallel` and `--num-workers`: it runs one test
@@ -788,3 +813,8 @@ Triage, for the later stage:
 18. The rework after the review of step 7 gets a review too. And the
     missing report of Swift Testing's tests was to be written up for
     upstream: a search found it reported already, so nothing was filed.
+19. Which tests a touched test target has is to be asked of `swift test
+    list`, and no longer read from the text of its files (step 8). And a
+    test case class nested in a type, which `swift test --parallel` does
+    not run and reports as passed, is to be written up for upstream, for
+    the owner to read.
