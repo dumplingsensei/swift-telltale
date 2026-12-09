@@ -399,19 +399,27 @@ public struct FailBeforeRun {
     ["swift", "m", "mm", "h", "c", "cc", "cpp", "hpp"].contains((path as NSString).pathExtension.lowercased())
   }
 
-  /// Whether a source file holds test code, by a test on its text: it has a line that imports XCTest
-  /// or Testing. In Swift that is `import XCTest`, with attributes before it or a kind after `import`.
-  /// In the C family it is `#import` or `#include` of a header of XCTest, or `@import XCTest`.
+  /// Whether a source file holds test code, by a test on its text: it imports XCTest or Testing. In
+  /// Swift that is `import`, a kind of declaration perhaps, and the module's name, with white space,
+  /// line ends and block comments between them as the language lets them be, and whatever is before
+  /// `import` on its line. In the C family it is `#import` or `#include` of a header of XCTest, or
+  /// `@import XCTest`. Lines that are `//` comments are left out.
   ///
   /// A file cannot use either without importing it, unless another file of its target, or of a target
-  /// that one depends on, lets the whole module see it. Those are looked at too. A file that names XCTest
-  /// in a string, a pattern or a comment is no test code: this file is one.
+  /// of this package that one depends on, lets the whole module see it. Those are looked at too. What
+  /// this cannot see: a module of another package that passes XCTest on, and a header that is not
+  /// among a target's sources.
+  ///
+  /// A file that names XCTest in a string or a pattern without the word `import` before it is no test
+  /// code: this file is one. An import inside a string of several lines, or in a block comment, is
+  /// taken for one: a file is rather taken for test code than missed.
   static func holdsTestCode(_ text: String) -> Bool {
-    text.lines.contains { line in
-      // Not `\b` behind the name: by the rules it follows, `XCTest.XCTestCase` is one word.
-      line.contains(#/^\s*(@\w+(\([^)]*\))?\s+)*import\s+(\w+\s+)?(XCTest|Testing)(?!\w)/#)
-        || line.contains(#/^\s*#\s*(import|include)\s*[<"]XCTest\//#) || line.contains(#/^\s*@import\s+XCTest(?!\w)/#)
-    }
+    let code = text.lines.filter { !$0.drop(while: { $0 == " " || $0 == "\t" }).hasPrefix("//") }.joined(separator: "\n")
+    // Not `\b` behind the name: by the rules it follows, `XCTest.XCTestCase` is one word. Between two
+    // words there is white space, a line end or a block comment.
+    let swift =
+      #/(?:^|[^\w.`])import(?:\s|\/\*[\s\S]*?\*\/)+(?:(?:class|struct|enum|protocol|typealias|func|let|var)(?:\s|\/\*[\s\S]*?\*\/)+)?`?(?:XCTest|Testing)`?(?![\w`])/#
+    return code.contains(swift) || code.contains(#/#\s*(?:import|include)\s*[<"]XCTest\//#)
   }
 
   static let notCleared =

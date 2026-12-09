@@ -1,0 +1,29 @@
+$ checks.sh with a tool that writes no output and ends with status 1
+telltale mutants ended with status 1
+telltale fail-before ended with status 1
+telltale mutants wrote no output. Its log is mutants.log, in the logs the run keeps when it fails.
+status 1
+
+$ checks.sh with a tool that is used wrongly and ends with status 2
+telltale mutants ended with status 2
+telltale fail-before ended with status 2
+telltale mutants could not be run. Its log is mutants.log, in the logs the run keeps when it fails.
+status 1
+
+$ checks.sh with a configuration whose testArguments is no list
+The configuration could not be read: AssertionError: testArguments is not a list of strings
+status 1
+
+$ checks.sh with a folder where the configuration should be
+The configuration is not a file: confdir
+status 1
+
+$ checks.sh on the trial's first commit, which has a line no test noticed, into the folder out
+telltale mutants ended with status 0
+telltale fail-before ended with status 0
+The receipt is made.
+status 0
+
+$ checks.sh again into the same folder, which has the results of the run before
+out/mutants.json is there already, from an earlier run. Give a folder without it.
+status 1

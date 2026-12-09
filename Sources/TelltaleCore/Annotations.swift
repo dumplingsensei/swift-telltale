@@ -17,18 +17,28 @@ extension Receipt {
 
   /// One warning for each line no test noticed, `limit` at most, and a notice of how many more there are.
   /// GitHub shows ten annotations of a kind for a step.
+  ///
+  /// A warning names the changes on its line that no test noticed, three at most, each cut short. A
+  /// change that is not determinable is counted and not named: it is not what the warning is for.
   public func githubAnnotations(limit: Int = 10) -> [String] {
     let lines = withEachLineChanged?.unnoticed ?? []
-    var out = lines.prefix(limit).map { line in
-      let changes = line.changes.prefix(3).map { "'\($0.before)' to '\($0.after)': \(Self.said(of: $0))" }
-      let more = line.changes.count > 3 ? "; and \(line.changes.count - 3) more of the \(line.changes.count) on this line" : ""
+    let shown = max(0, limit)
+    func short(_ text: String) -> String { text.count > 80 ? text.prefix(79) + "…" : text }
+    var out = lines.prefix(shown).map { line in
+      let noticed = line.changes.filter { $0.verdict != .notDeterminable }
+      let named = noticed.prefix(3).map { "'\(short($0.before))' to '\(short($0.after))': \(Self.said(of: $0))" }
+      var message = "With a small change to this line, no test fails. " + named.joined(separator: "; ")
+      if noticed.count > 3 { message += "; and \(noticed.count - 3) more of the \(noticed.count) such changes on this line" }
+      if noticed.count < line.changes.count {
+        message += ". \(line.changes.count - noticed.count) of the \(line.changes.count) changes listed for this line are not determinable"
+      }
       return "::warning file=\(Self.escaped(line.path, property: true)),line=\(line.line),title=No test noticed a change to this line::"
-        + Self.escaped("With a small change to this line, no test fails. " + changes.joined(separator: "; ") + more)
+        + Self.escaped(message)
     }
-    if lines.count > limit {
+    if lines.count > shown {
       out.append(
         "::notice title=More lines no test noticed::"
-          + "\(lines.count - limit) of the \(lines.count) lines no test noticed are not shown on the diff. The receipt has all of them.")
+          + "\(lines.count - shown) of the \(lines.count) lines no test noticed are not shown on the diff. receipt.json has all of them.")
     }
     return out
   }

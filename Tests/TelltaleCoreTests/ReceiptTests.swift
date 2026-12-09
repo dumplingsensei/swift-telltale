@@ -94,6 +94,17 @@ import Testing
     // More than the runner shows: so many, and a notice of the rest.
     #expect(receipt.githubAnnotations(limit: 3).count == 4)
     #expect(receipt.githubAnnotations(limit: 3).last?.hasPrefix("::notice title=More lines no test noticed::5 of the 8 lines") == true)
+    #expect(receipt.githubAnnotations(limit: 3).last?.hasSuffix("receipt.json has all of them.") == true)
+    #expect(receipt.githubAnnotations(limit: -1).count == 1)
+    // A change that is not determinable, listed before the one no test noticed: the warning names the
+    // one it is for, and counts the other.
+    var mixed = receipt
+    var unknown = lines[0].changes[0]
+    (unknown.verdict, unknown.before) = (.notDeterminable, "NOT THIS")
+    mixed.withEachLineChanged?.unnoticed[0].changes = [unknown, unknown, unknown] + lines[0].changes
+    let first = try #require(mixed.githubAnnotations().first)
+    #expect(first.contains("'\(lines[0].changes[0].before)' to") && !first.contains("NOT THIS"))
+    #expect(first.contains("3 of the \(lines[0].changes.count + 3) changes listed for this line are not determinable"))
     // A receipt with no such line, and one of the other check alone, give none.
     #expect(try Receipt(mutants: nil, failBefore: Self.failBefore("885")).githubAnnotations().isEmpty)
   }
