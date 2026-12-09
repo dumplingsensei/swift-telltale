@@ -2,7 +2,7 @@
 """Phase 1, step 4: run the wrapper on the acceptance cases and check ACCEPTANCE.md.
 
     swift build -j 4
-    python3 experiments/phase1-step4/accept.py run unit early resumed no-coverage fixture 888 885
+    python3 experiments/phase1-step4/accept.py run unit early resumed capture no-coverage fixture 888 885
     python3 experiments/phase1-step4/accept.py run failing unblamable other-baseline scratch-path existing-out
     python3 experiments/phase1-step4/accept.py run early-step3     # the same package with step 3's wrapper
     python3 experiments/phase1-step4/accept.py check               # writes acceptance.json and outputs/
@@ -24,7 +24,7 @@ import accept as step3  # noqa: E402
 
 WORK = ROOT / ".work" / "step4" / "accept"
 step3.WORK, step3.HERE = WORK, HERE
-step3.REPORTS = ["early", "resumed", "no-coverage", *step3.REPORTS]
+step3.REPORTS = ["early", "resumed", "capture", "no-coverage", *step3.REPORTS]
 step3.CASES = ["unit", *step3.REPORTS, "scratch-path", "existing-out"]
 # Step 3's wrapper, built from its last commit in a checkout of its own:
 #   git worktree add .work/step4/old 5925100 && (cd .work/step4/old && swift build -j 4)
@@ -101,6 +101,26 @@ final class LibTests: XCTestCase {
 """
 
 
+# Code that runs at another time than the code it is written in. Added after the second review: the closure
+# is never called, so its region has a count of 0, and its capture list is evaluated when the closure is made.
+CAPTURE_LIB = """public func record(_ n: Int) -> Int { n }
+public func make(_ n: Int) -> () -> Int {
+  return { [
+    x = record(n + 10)
+  ] in
+    x
+  }
+}
+"""
+CAPTURE_TESTS = """import XCTest
+import Lib
+final class LibTests: XCTestCase {
+  func testMake() { _ = make(2) }
+  func testRecord() { XCTAssertEqual(record(1), 1) }
+}
+"""
+
+
 def package(name, lib, tests):
     """A package with one commit `base` and one commit `change` that adds all of its code."""
     project = WORK / name
@@ -135,6 +155,8 @@ def prepare(case):
         return early_project(), "HEAD^", step3.TOOL, ["--disable-code-coverage"], {}
     if case == "resumed":
         return package("Resumed", RESUMED_LIB, RESUMED_TESTS), "HEAD^", step3.TOOL, [], {}
+    if case == "capture":
+        return package("Capture", CAPTURE_LIB, CAPTURE_TESTS), "HEAD^", step3.TOOL, [], {}
     return _prepare(case)
 
 
@@ -175,27 +197,34 @@ def check_early():
         return "unknown", "the early or the early-step3 case was not run"
     wrong = coverage_read("early", report) + step3.counts_disagree("early", report)
     groups = by_group(report)
-    want = {BELOW_THE_RETURN: ({"notReached"}, False), RAN: ({"killed", "survived"}, True), NEVER_CALLED: ({"notReached"}, False)}
+    # For each group: the verdicts it may have, ranInBaseline, and blockEntered (what the tool recorded).
+    want = {BELOW_THE_RETURN: ({"notReached"}, False, True), RAN: ({"killed", "survived"}, True, True),
+            NEVER_CALLED: ({"notReached"}, False, False)}
     for group in groups:
         if group not in want:
             wrong.append(group)
     said = []
-    for group, (verdicts, ran_in_baseline) in want.items():
+    for group, (verdicts, ran_in_baseline, block_entered) in want.items():
         found = groups.get(group, [])
         if not found:
             wrong.append(f"no mutant {group}")
         for line, m in found:
-            if m["verdict"] not in verdicts or m.get("ranInBaseline") is not ran_in_baseline:
-                wrong.append(f"line {line}, {m['before']} to {m['after']}: {m['verdict']}, ranInBaseline {m.get('ranInBaseline')}")
-        said.append(f"{len(found)} {group}: {sorted({m['verdict'] for _l, m in found})}, ranInBaseline {ran_in_baseline}")
+            if (m["verdict"] not in verdicts or m.get("ranInBaseline") is not ran_in_baseline
+                    or m.get("blockEntered") is not block_entered):
+                wrong.append(f"line {line}, {m['before']} to {m['after']}: {m['verdict']}, ranInBaseline "
+                             f"{m.get('ranInBaseline')}, blockEntered {m.get('blockEntered')}")
+        said.append(f"{len(found)} {group}: {sorted({m['verdict'] for _l, m in found})}, ranInBaseline {ran_in_baseline}, "
+                    f"blockEntered {block_entered}")
     if report["status"] != "judged" or ran["exit_status"] != 0:
         wrong.append(f"status {report['status']}, exit status {ran['exit_status']}")
     # The same package, at the same commit, with step 3's wrapper: the same mutants, the first group "survived".
     before = by_group(old).get(BELOW_THE_RETURN, [])
     if not old_ran.get("wrapper_commit", "").startswith(OLD_COMMIT):
         wrong.append(f"early-step3 was run with the wrapper at {old_ran.get('wrapper_commit')}, not {OLD_COMMIT}")
-    if old_ran["exit_status"] != 0 or old["status"] != "judged" or old_ran["head"] != ran["head"] or old["commit"] != report["commit"]:
-        wrong.append("the run with step 3's wrapper did not judge, or was of another commit")
+    if (old_ran["exit_status"] != 0 or old["status"] != "judged"
+            or len({old_ran["head"], ran["head"], old["commit"], report["commit"]}) != 1
+            or report["testArguments"] or old["testArguments"]):
+        wrong.append("the run with step 3's wrapper did not judge, or the two runs are not of one commit with no arguments")
     if sorted(key for key, _m, _l in step3.listed(old)) != sorted(key for key, _m, _l in step3.listed(report)):
         wrong.append("the two wrappers did not report the same mutants")
     if len(before) != len(groups.get(BELOW_THE_RETURN, [])) or any(m["verdict"] != "survived" for _l, m in before):
@@ -249,8 +278,9 @@ def check_885():
         wrong.append("the mutants are not those of step 2")
     if not (report["commit"].startswith(head) and ran["head"].startswith(head) and report["mergeBase"].startswith(base)):
         wrong.append(f"commit {report['commit'][:9]} and merge base {report['mergeBase'][:9]}, expected {head} and {base}")
-    if report["testArguments"] != [*step3.TRAITS, "--filter", pattern] or step2["test_filter"] != pattern:
-        wrong.append(f"test arguments {report['testArguments']}")
+    arguments = [*step3.TRAITS, "--filter", pattern]
+    if report["testArguments"] != arguments or ran["arguments_after_swift_test"] != arguments or step2["test_filter"] != pattern:
+        wrong.append(f"test arguments {report['testArguments']}, given as {ran['arguments_after_swift_test']}")
     measured = []
     for key, m, _line in found:
         was = theirs.get(key)
@@ -331,6 +361,26 @@ def check_resumed():
         f"{len(on['seed() == 0'])} on the line that did not run: not reached, false" if not wrong else wrong)
 
 
+def check_capture():
+    """Added after the second review: code that runs when the code it is written in does not."""
+    report, ran = step3.load("capture")
+    if report is None:
+        return "unknown", "the capture case was not run"
+    wrong = coverage_read("capture", report) + step3.counts_disagree("capture", report)
+    found = [m for _key, m, line in step3.listed(report) if line["text"] == "x = record(n + 10)"]
+    if not found:
+        wrong.append("no mutant on the line of the capture list")
+    for m in found:
+        if (m["verdict"], m.get("blockEntered"), m.get("ranInBaseline")) != ("survived", True, None):
+            wrong.append(f"{m['before']} to {m['after']}: {m['verdict']}, blockEntered {m.get('blockEntered')}, "
+                         f"ranInBaseline {m.get('ranInBaseline')}")
+    if report["status"] != "judged" or ran["exit_status"] != 0:
+        wrong.append(f"status {report['status']}, exit status {ran['exit_status']}")
+    return ("pass" if not wrong else "fail"), (
+        f"{len(found)} mutants in the capture list of a closure that is never called: survived, with no answer from coverage"
+        if not wrong else wrong)
+
+
 def check():
     checks = {
         "C1. The early-return package": check_early(),
@@ -340,6 +390,7 @@ def check():
         "C5. Coverage that contradicts a killed mutant is not used (unit tests; half of C5 was wrong, see the report)": check_contradiction(),
         "C6. No coverage, no change": check_no_coverage(),
         "Added after review. A line that starts in code that did not run and goes on with code that did": check_resumed(),
+        "Added after the second review. Code that runs at another time than it is written in": check_capture(),
         "C7. Step 3: lines": step3.check_lines(),
         "C7. Step 3: the baseline check": step3.check_baselines(),
         "C7. Step 3: refusals": step3.check_refusals(),

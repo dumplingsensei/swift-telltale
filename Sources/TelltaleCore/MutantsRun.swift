@@ -174,11 +174,12 @@ public struct MutantsRun {
     let changedSource = changed.filter { kinds[$0.key] == .source }.mapValues { Set($0) }
 
     var ranInBaseline: [MutantKey: Bool] = [:]
+    var blockEntered: [MutantKey: Bool] = [:]
     func finish(_ judgements: [MutantKey: Judgement]) -> MutantsReport {
       Compose.fill(
         &report, changed: changed, kind: { kinds[$0] ?? .other },
         source: { try? String(contentsOf: baselineClone.appendingPathComponent($0), encoding: .utf8) },
-        judgements: judgements, ranInBaseline: ranInBaseline)
+        judgements: judgements, ranInBaseline: ranInBaseline, blockEntered: blockEntered)
       report.scrub(with: scrubber)
       return report
     }
@@ -288,6 +289,13 @@ public struct MutantsRun {
             }, baseline: ran.baseline, blamed: blamed, sharedSwitch: ran.sharedSwitch, switchIDs: ran.switchIDs,
             timeoutSeconds: ran.results.timeoutSeconds)
 
+        // What the tool recorded of each mutant that has one result: whether the block it is in was entered.
+        var resultCounts: [MutantKey: Int] = [:]
+        for result in ran.results.mutants { resultCounts[result.key, default: 0] += 1 }
+        for result in ran.results.mutants where resultCounts[result.key] == 1 {
+          blockEntered[result.key] = result.activated
+        }
+
         // Line coverage of the unchanged project's run, checked against what the mutants themselves show.
         var note = MutantsReport.CoverageNote(read: false)
         do {
@@ -301,8 +309,8 @@ public struct MutantsRun {
               let name = coverage.name(of: key.path, builtIn: baselineClone)
               known[key.path] = .some(name.flatMap { name in text.map { (name, $0.lines) } })
             }
-            guard let file = known[key.path]!, key.line >= 1, key.line <= file.lines.count else { return nil }
-            return coverage.lineRan(key.line, inFile: file.name, text: file.lines[key.line - 1])
+            guard let file = known[key.path]! else { return nil }
+            return coverage.lineRan(key.line, inFile: file.name, lines: file.lines)
           }
           note.read = true
           note.filesNotUsed = checked.notUsed.sorted { $0.key < $1.key }.map { .init(path: $0.key, why: $0.value) }

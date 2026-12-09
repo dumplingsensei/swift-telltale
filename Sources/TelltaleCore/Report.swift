@@ -83,11 +83,19 @@ public struct MutantsReport: Codable, Sendable, Equatable {
     public var verdict: Verdict
     public var reason: Reason?
     public var detail: String?
+    /// What the tool recorded in the mutant's own test run: whether the
+    /// block its switch wraps was entered. Absent if the tool recorded
+    /// nothing or the mutant has no one result. A "not reached" with this
+    /// false rests on the tool's record. One with this true rests on
+    /// coverage, which is the weaker of the two: see `ranInBaseline`.
+    public var blockEntered: Bool?
     /// Whether code on the line it starts on ran in the unchanged project's
     /// test run, by coverage: true if any did, false if none did. Absent if
     /// coverage was not read, has no count for part of the line, or was not
     /// used for this file. True says something on the line ran, not that
-    /// the mutant's own code did.
+    /// the mutant's own code did. False is not given where the code
+    /// around the line may run at another time than it is written in, as
+    /// far as a test on the text can tell (see `Coverage.lineRan`).
     public var ranInBaseline: Bool?
   }
 
