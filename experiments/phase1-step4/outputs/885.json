@@ -49,6 +49,7 @@
               "before" : "self.count == c",
               "column" : 33,
               "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
               "verdict" : "survived"
             },
             {
@@ -56,6 +57,7 @@
               "before" : "self.count == c",
               "column" : 48,
               "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
               "verdict" : "killed"
             },
             {
@@ -63,6 +65,7 @@
               "before" : "false",
               "column" : 63,
               "mutationOperator" : "FlipBooleanLiteral",
+              "ranInBaseline" : true,
               "verdict" : "killed"
             }
           ],
@@ -76,6 +79,7 @@
               "before" : "self.count <= c",
               "column" : 13,
               "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
               "verdict" : "survived"
             },
             {
@@ -83,6 +87,7 @@
               "before" : "<=",
               "column" : 24,
               "mutationOperator" : "RelationalBoundary",
+              "ranInBaseline" : true,
               "verdict" : "survived"
             },
             {
@@ -90,6 +95,7 @@
               "before" : "<=",
               "column" : 24,
               "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
               "verdict" : "killed"
             },
             {
@@ -97,6 +103,7 @@
               "before" : "false",
               "column" : 43,
               "mutationOperator" : "FlipBooleanLiteral",
+              "ranInBaseline" : true,
               "verdict" : "killed"
             }
           ],
@@ -110,6 +117,7 @@
               "before" : "_bits.isSubset(of: other)",
               "column" : 12,
               "mutationOperator" : "ReplaceBooleanValue",
+              "ranInBaseline" : true,
               "verdict" : "survived"
             },
             {
@@ -117,6 +125,7 @@
               "before" : "_bits.isSubset(of: other)",
               "column" : 37,
               "mutationOperator" : "ReplaceBooleanValue",
+              "ranInBaseline" : true,
               "verdict" : "killed"
             }
           ],
@@ -130,6 +139,7 @@
               "before" : "self.count >= c",
               "column" : 33,
               "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
               "verdict" : "survived"
             },
             {
@@ -137,6 +147,7 @@
               "before" : ">=",
               "column" : 44,
               "mutationOperator" : "RelationalBoundary",
+              "ranInBaseline" : true,
               "verdict" : "survived"
             },
             {
@@ -144,6 +155,7 @@
               "before" : ">=",
               "column" : 44,
               "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
               "verdict" : "killed"
             },
             {
@@ -151,6 +163,7 @@
               "before" : "false",
               "column" : 63,
               "mutationOperator" : "FlipBooleanLiteral",
+              "ranInBaseline" : true,
               "verdict" : "killed"
             }
           ],
@@ -164,6 +177,7 @@
               "before" : "_bits.isSuperset(of: other)",
               "column" : 12,
               "mutationOperator" : "ReplaceBooleanValue",
+              "ranInBaseline" : true,
               "verdict" : "survived"
             },
             {
@@ -171,6 +185,7 @@
               "before" : "_bits.isSuperset(of: other)",
               "column" : 39,
               "mutationOperator" : "ReplaceBooleanValue",
+              "ranInBaseline" : true,
               "verdict" : "killed"
             }
           ],
@@ -184,6 +199,7 @@
               "before" : "<",
               "column" : 24,
               "mutationOperator" : "RelationalBoundary",
+              "ranInBaseline" : true,
               "verdict" : "survived"
             },
             {
@@ -191,6 +207,7 @@
               "before" : "<",
               "column" : 24,
               "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
               "verdict" : "survived"
             },
             {
@@ -198,6 +215,7 @@
               "before" : "self.count < c",
               "column" : 27,
               "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
               "verdict" : "killed"
             },
             {
@@ -205,6 +223,7 @@
               "before" : "false",
               "column" : 42,
               "mutationOperator" : "FlipBooleanLiteral",
+              "ranInBaseline" : true,
               "verdict" : "killed"
             }
           ],
@@ -218,6 +237,7 @@
               "before" : ">",
               "column" : 44,
               "mutationOperator" : "RelationalBoundary",
+              "ranInBaseline" : true,
               "verdict" : "survived"
             },
             {
@@ -225,6 +245,7 @@
               "before" : ">",
               "column" : 44,
               "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
               "verdict" : "survived"
             },
             {
@@ -232,6 +253,7 @@
               "before" : "self.count > c",
               "column" : 47,
               "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
               "verdict" : "killed"
             },
             {
@@ -239,6 +261,7 @@
               "before" : "false",
               "column" : 62,
               "mutationOperator" : "FlipBooleanLiteral",
+              "ranInBaseline" : true,
               "verdict" : "killed"
             }
           ],
@@ -252,6 +275,7 @@
               "before" : "_bits.isStrictSuperset(of: other)",
               "column" : 12,
               "mutationOperator" : "ReplaceBooleanValue",
+              "ranInBaseline" : true,
               "verdict" : "survived"
             },
             {
@@ -259,6 +283,7 @@
               "before" : "_bits.isStrictSuperset(of: other)",
               "column" : 45,
               "mutationOperator" : "ReplaceBooleanValue",
+              "ranInBaseline" : true,
               "verdict" : "killed"
             }
           ],

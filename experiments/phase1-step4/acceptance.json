@@ -18,38 +18,27 @@
  "C3. swift-collections #888": {
   "result": "pass",
   "evidence": [
-   "4 mutants at 172e2d0ef, each as in run G of step 2: {'killed': 4, 'survived': 0, 'notReached': 0, 'notDeterminable': 0}; 89.0 s",
+   "4 mutants at 172e2d0ef, each as in run G of step 2: {'killed': 4, 'survived': 0, 'notReached': 0, 'notDeterminable': 0}; 88.0 s",
    "4 killed with ranInBaseline True"
   ]
  },
  "C4. swift-collections #885": {
-  "result": "fail",
+  "result": "pass",
   "evidence": [
-   "Sources/BitCollections/BitSet/BitSet.Counted.swift:925: survived in step 2, here survived with ranInBaseline None",
-   "Sources/BitCollections/BitSet/BitSet.Counted.swift:925: killed in step 2, here killed with ranInBaseline None",
-   "Sources/BitCollections/BitSet/BitSet.Counted.swift:925: killed in step 2, here killed with ranInBaseline None",
-   "Sources/BitCollections/BitSet/BitSet.Counted.swift:1004: survived in step 2, here survived with ranInBaseline None",
-   "Sources/BitCollections/BitSet/BitSet.Counted.swift:1004: survived in step 2, here survived with ranInBaseline None",
-   "Sources/BitCollections/BitSet/BitSet.Counted.swift:1004: killed in step 2, here killed with ranInBaseline None",
-   "Sources/BitCollections/BitSet/BitSet.Counted.swift:1004: killed in step 2, here killed with ranInBaseline None",
-   "Sources/BitCollections/BitSet/BitSet.Counted.swift:1006: survived in step 2, here survived with ranInBaseline None",
-   "Sources/BitCollections/BitSet/BitSet.Counted.swift:1006: killed in step 2, here killed with ranInBaseline None",
-   "Sources/BitCollections/BitSet/BitSet.Counted.swift:1087: survived in step 2, here survived with ranInBaseline None",
-   "Sources/BitCollections/BitSet/BitSet.Counted.swift:1087: survived in step 2, here survived with ranInBaseline None",
-   "Sources/BitCollections/BitSet/BitSet.Counted.swift:1087: killed in step 2, here killed with ranInBaseline None",
-   "Sources/BitCollections/BitSet/BitSet.Counted.swift:1087: killed in step 2, here killed with ranInBaseline None",
-   "Sources/BitCollections/BitSet/BitSet.Counted.swift:1088: survived in step 2, here survived with ranInBaseline None",
-   "Sources/BitCollections/BitSet/BitSet.Counted.swift:1088: killed in step 2, here killed with ranInBaseline None",
-   "Sources/BitCollections/BitSet/BitSet.Counted.swift:1179: survived in step 2, here survived with ranInBaseline None",
-   "Sources/BitCollections/BitSet/BitSet.Counted.swift:1179: survived in step 2, here survived with ranInBaseline None",
-   "Sources/BitCollections/BitSet/BitSet.Counted.swift:1179: killed in step 2, here killed with ranInBaseline None",
-   "Sources/BitCollections/BitSet/BitSet.Counted.swift:1179: killed in step 2, here killed with ranInBaseline None",
-   "Sources/BitCollections/BitSet/BitSet.Counted.swift:1270: survived in step 2, here survived with ranInBaseline None",
-   "Sources/BitCollections/BitSet/BitSet.Counted.swift:1270: survived in step 2, here survived with ranInBaseline None",
-   "Sources/BitCollections/BitSet/BitSet.Counted.swift:1270: killed in step 2, here killed with ranInBaseline None",
-   "Sources/BitCollections/BitSet/BitSet.Counted.swift:1270: killed in step 2, here killed with ranInBaseline None",
-   "Sources/BitCollections/BitSet/BitSet.Counted.swift:1271: survived in step 2, here survived with ranInBaseline None",
-   "Sources/BitCollections/BitSet/BitSet.Counted.swift:1271: killed in step 2, here killed with ranInBaseline None"
+   "15 killed, each with ranInBaseline true; the 12 that step 3 called survived, by coverage:",
+   "BitSet.Counted.swift:925:33 self.count == c to true: survived",
+   "BitSet.Counted.swift:1004:13 self.count <= c to true: survived",
+   "BitSet.Counted.swift:1004:24 <= to <: survived",
+   "BitSet.Counted.swift:1006:12 _bits.isSubset(of: other) to true: survived",
+   "BitSet.Counted.swift:1087:33 self.count >= c to true: survived",
+   "BitSet.Counted.swift:1087:44 >= to >: survived",
+   "BitSet.Counted.swift:1088:12 _bits.isSuperset(of: other) to true: survived",
+   "BitSet.Counted.swift:1179:24 < to <=: survived",
+   "BitSet.Counted.swift:1179:24 < to !=: survived",
+   "BitSet.Counted.swift:1270:44 > to >=: survived",
+   "BitSet.Counted.swift:1270:44 > to !=: survived",
+   "BitSet.Counted.swift:1271:12 _bits.isStrictSuperset(of: other) to true: survived",
+   "365.8 s"
   ]
  },
  "C5 and C6. Coverage that contradicts its mutants, or is not there (unit tests)": {
@@ -93,7 +82,7 @@
  "runs": {
   "unit": {
    "exit_status": 0,
-   "wall_s": 2.7,
+   "wall_s": 2.4,
    "test_runs": [
     [
      "79",
@@ -101,32 +90,32 @@
      "passed"
     ]
    ],
-   "commit": "4c5df353171715cc2d9b758eba6c768eaa34ced2",
+   "commit": "14ae61ad223d69bfd24a149b5a88d7dc432eb4e8",
    "code_uncommitted": false
   },
   "early": {
    "exit_status": 0,
-   "wall_s": 22.1,
+   "wall_s": 21.2,
    "arguments_after_swift_test": [],
    "base": "HEAD^",
    "head": "97c87accab8ab1d9a65778c3a86170ac8bb4c610",
    "tool": "SwiftMutator",
-   "commit": "4c5df353171715cc2d9b758eba6c768eaa34ced2",
+   "commit": "14ae61ad223d69bfd24a149b5a88d7dc432eb4e8",
    "code_uncommitted": false
   },
   "fixture": {
    "exit_status": 0,
-   "wall_s": 50.8,
+   "wall_s": 49.3,
    "arguments_after_swift_test": [],
    "base": "HEAD^",
    "head": "b4b7a517c0ded0cded4a391340f57f161dbd831d",
    "tool": "SwiftMutator",
-   "commit": "4c5df353171715cc2d9b758eba6c768eaa34ced2",
+   "commit": "14ae61ad223d69bfd24a149b5a88d7dc432eb4e8",
    "code_uncommitted": false
   },
   "888": {
    "exit_status": 0,
-   "wall_s": 89.0,
+   "wall_s": 88.0,
    "arguments_after_swift_test": [
     "--traits",
     "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections",
@@ -136,12 +125,12 @@
    "base": "187c38b16",
    "head": "172e2d0efe7f24a099bc96b3b43d163eb0552e88",
    "tool": "SwiftMutator",
-   "commit": "4c5df353171715cc2d9b758eba6c768eaa34ced2",
+   "commit": "14ae61ad223d69bfd24a149b5a88d7dc432eb4e8",
    "code_uncommitted": false
   },
   "885": {
    "exit_status": 0,
-   "wall_s": 366.7,
+   "wall_s": 365.8,
    "arguments_after_swift_test": [
     "--traits",
     "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections",
@@ -151,37 +140,37 @@
    "base": "aaba16c8c",
    "head": "02363b16ba0682d8bb063a811a7e114f382cc67b",
    "tool": "SwiftMutator",
-   "commit": "4c5df353171715cc2d9b758eba6c768eaa34ced2",
+   "commit": "14ae61ad223d69bfd24a149b5a88d7dc432eb4e8",
    "code_uncommitted": false
   },
   "failing": {
    "exit_status": 1,
-   "wall_s": 9.4,
+   "wall_s": 9.0,
    "arguments_after_swift_test": [],
    "base": "HEAD~2",
    "head": "4c121312f735b2d276c2cb9eec45e3c434caa9b2",
    "tool": "SwiftMutator",
-   "commit": "4c5df353171715cc2d9b758eba6c768eaa34ced2",
+   "commit": "14ae61ad223d69bfd24a149b5a88d7dc432eb4e8",
    "code_uncommitted": false
   },
   "unblamable": {
    "exit_status": 1,
-   "wall_s": 10.6,
+   "wall_s": 10.1,
    "arguments_after_swift_test": [],
    "base": "HEAD^",
    "head": "b4b7a517c0ded0cded4a391340f57f161dbd831d",
    "tool": "the stand-in",
-   "commit": "4c5df353171715cc2d9b758eba6c768eaa34ced2",
+   "commit": "14ae61ad223d69bfd24a149b5a88d7dc432eb4e8",
    "code_uncommitted": false
   },
   "other-baseline": {
    "exit_status": 1,
-   "wall_s": 10.3,
+   "wall_s": 10.0,
    "arguments_after_swift_test": [],
    "base": "HEAD^",
    "head": "b4b7a517c0ded0cded4a391340f57f161dbd831d",
    "tool": "the stand-in",
-   "commit": "4c5df353171715cc2d9b758eba6c768eaa34ced2",
+   "commit": "14ae61ad223d69bfd24a149b5a88d7dc432eb4e8",
    "code_uncommitted": false
   },
   "scratch-path": {
@@ -194,7 +183,7 @@
    "base": "HEAD^",
    "head": "b4b7a517c0ded0cded4a391340f57f161dbd831d",
    "tool": "SwiftMutator",
-   "commit": "4c5df353171715cc2d9b758eba6c768eaa34ced2",
+   "commit": "14ae61ad223d69bfd24a149b5a88d7dc432eb4e8",
    "code_uncommitted": false
   },
   "existing-out": {
@@ -204,7 +193,7 @@
    "base": "HEAD^",
    "head": "b4b7a517c0ded0cded4a391340f57f161dbd831d",
    "tool": "SwiftMutator",
-   "commit": "4c5df353171715cc2d9b758eba6c768eaa34ced2",
+   "commit": "14ae61ad223d69bfd24a149b5a88d7dc432eb4e8",
    "code_uncommitted": false
   },
   "early-step3": {
