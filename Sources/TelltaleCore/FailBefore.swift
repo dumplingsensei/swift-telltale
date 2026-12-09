@@ -374,16 +374,21 @@ public struct FailBeforeRun {
   }
 
   /// The user's arguments for `swift test list`: all but those that narrow which tests are run, with
-  /// their values. The list is to be of every test.
+  /// their values, and but a verbosity. The list is to be of every test, and with a verbosity a Swift
+  /// Testing test's line has the place it is written at behind it.
   static func listArguments(_ arguments: [String]) -> [String] {
     var out: [String] = []
-    var isValue = false
+    var (isValue, isForAnotherTool) = (false, false)
     for argument in arguments {
-      if isValue {
+      if isForAnotherTool {
+        isForAnotherTool = false
+        out.append(argument)
+      } else if isValue {
         isValue = false
       } else if ["--filter", "--skip"].contains(argument) {
         isValue = true
-      } else if !argument.hasPrefix("--filter=") && !argument.hasPrefix("--skip=") {
+      } else if !argument.hasPrefix("--filter=") && !argument.hasPrefix("--skip=") && !MutantsOptions.verbosity.contains(argument) {
+        isForAnotherTool = MutantsOptions.passedOn.contains(argument)
         out.append(argument)
       }
     }
@@ -395,10 +400,12 @@ public struct FailBeforeRun {
   /// A line of the list is `Module.Class/method` for an XCTest test, which a report has as
   /// `-[Module.Class method]`. A Swift Testing test's line ends with its parameters in brackets:
   /// `Module.Suite/function()`, with `/` between nested suites, and `Module.function()` in no suite.
-  /// A report has it as `Module.Suite.Inner/function()` and `Module/function()`. A line that is neither
-  /// is not a test's.
+  /// A report has it as `Module.Suite.Inner/function()` and `Module/function()`. With a verbosity the
+  /// line has `/File.swift:line:column` behind it, which is taken off. A line that is neither is not a
+  /// test's.
   static func tests(inList output: String) -> [String] {
-    output.lines.compactMap { line in
+    output.lines.compactMap { whole in
+      let line = whole.replacing(#/\/[^\/]+:\d+:\d+$/#, with: "")
       if let match = line.wholeMatch(of: #/(\w+(?:\.[^\s\/]+)+)\/([^\s\/()]+)/#) { return "-[\(match.1) \(match.2)]" }
       guard let match = line.wholeMatch(of: #/(\w+)([.\/].*)?[.\/]([^.\/]+\(.*\))/#) else { return nil }
       let suites = (match.2.map(String.init) ?? "").replacing("/", with: ".")

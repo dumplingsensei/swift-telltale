@@ -299,12 +299,14 @@ import Testing
       ReproTests.Sums/adds()
       ReproTests.Sums/each(_:)
       ReproTests.free()
+      NewTests.First/extra()/NewTests.swift:5:4
       warning: something else
       """
     #expect(
       FailBeforeRun.tests(inList: output) == [
         "-[ReproTests.PlainTests testPlain]", "-[ReproTests.EndToEnd.Checks testNested]", "-[OtherTests.OtherTests test🚀]",
         "ReproTests.Sums.Inner/deep()", "ReproTests.Sums/adds()", "ReproTests.Sums/each(_:)", "ReproTests/free()",
+        "NewTests.First/extra()",
       ])
     // The names are those a report gives: the list and the report of one run have to meet.
     let swiftTesting = "<testsuites><testsuite tests=\"2\" failures=\"0\" skipped=\"0\">"
@@ -315,7 +317,9 @@ import Testing
   @Test func theListIsOfEveryTest() {
     #expect(
       FailBeforeRun.listArguments(["--traits", "A,B", "--filter", "^(HeapTests)\\.", "--skip=Slow", "--skip", "X", "--verbose", "--filter=Y", "-j", "4"])
-        == ["--traits", "A,B", "--verbose", "-j", "4"])
+        == ["--traits", "A,B", "-j", "4"])
+    // A flag for the compiler is kept, whatever it reads like.
+    #expect(FailBeforeRun.listArguments(["-Xswiftc", "-v", "-v", "-Xswiftc", "--filter"]) == ["-Xswiftc", "-v", "-Xswiftc", "--filter"])
   }
 
   @Test func theTestsAreRunOneProcessAtATimeWithAReport() {
