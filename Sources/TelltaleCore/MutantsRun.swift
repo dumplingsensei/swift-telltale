@@ -1,0 +1,486 @@
+import CryptoKit
+import Foundation
+
+public struct UsageError: Error, CustomStringConvertible {
+  public let description: String
+  public init(_ description: String) { self.description = description }
+}
+
+public struct MutantsOptions: Sendable {
+  /// The root of the project's git repository, with the commit under test checked out and nothing uncommitted.
+  public var project: URL
+  /// The ref the change is measured from. Its merge base with HEAD is used.
+  public var base: String
+  /// The SwiftMutator executable.
+  public var tool: URL
+  public var swift: String
+  /// What follows `swift test`: traits, a filter, and so on. `-j` and `--verbose` are added.
+  public var testArguments: [String]
+  public var jobs: Int
+  /// A folder for clones, builds and logs. It is created, and has to be empty or absent.
+  public var work: URL
+  /// How many times the build with the switches in it may be tried, leaving out lines after each failure.
+  public var maxAttempts = 4
+  public var baselineTimeout: TimeInterval = 3600
+  public var toolTimeout: TimeInterval = 6 * 3600
+
+  public init(project: URL, base: String, tool: URL, swift: String, testArguments: [String], jobs: Int, work: URL) {
+    self.project = project
+    self.base = base
+    self.tool = tool
+    self.swift = swift
+    self.testArguments = testArguments
+    self.jobs = jobs
+    self.work = work
+  }
+
+  /// Arguments that would move the build out of the folder this run checks,
+  /// skip the build, or take the test names out of the output.
+  static let refused = [
+    "--scratch-path", "--build-path", "--package-path", "--chdir", "-C", "--skip-build", "--parallel",
+    "--num-workers", "--quiet", "-q", "--list-tests", "-l",
+  ]
+  static let verbosity = ["-v", "--verbose", "--very-verbose", "--vv"]
+
+  /// The first argument that is refused, if any. `--name=value` is read as `--name`.
+  public static func refusedArgument(in arguments: [String]) -> String? {
+    arguments.first { argument in
+      refused.contains { argument == $0 || ($0.hasPrefix("--") && argument.hasPrefix($0 + "=")) }
+    }
+  }
+}
+
+/// Runs SwiftMutator on the lines a change added or changed, and judges each
+/// mutant by rule 2 of the plan.
+///
+/// The order of work, and what each step rests on:
+///
+/// 1. The unchanged project is cloned, built from nothing and tested. If its
+///    tests do not pass, nothing is judged.
+/// 2. A second clone is made. In it the tool is offered the changed lines of
+///    source files as "the lines changed since" a base made for the purpose
+///    (`Git.offer`), lists the mutants on them, and writes a copy with every
+///    switch in it (`mutate-without-running`). The code under test is not
+///    edited at any point.
+/// 3. The tool builds that copy once and tests it as it is
+///    (`run-without-mutating`). This path stops at a compile error. It does
+///    not take the mutant out and build again in the same folder, as the
+///    tool's `run` does, because a build on top of an instrumented build
+///    folder is what rule 4 forbids.
+/// 4. If the build fails, the error is traced to a mutant, that mutant's line
+///    is no longer offered, and steps 2 and 3 start again from a new clone.
+/// 5. The tool's baseline, in the build with the switches in it, has to hold
+///    the tests of step 1 with the same outcomes. If not, nothing is judged.
+/// 6. Each mutant is judged from its result line and its own test log.
+public struct MutantsRun {
+  public let options: MutantsOptions
+  public let progress: @Sendable (String) -> Void
+
+  public init(options: MutantsOptions, progress: @escaping @Sendable (String) -> Void = { _ in }) {
+    self.options = options
+    self.progress = progress
+  }
+
+  private struct Ran {
+    /// The plan's mutants on changed lines, and how many it held on other lines.
+    let tested: [MutantKey]
+    let onOtherLines: Int
+    let sharedSwitch: Set<MutantKey>
+    let switchIDs: [MutantKey: String]
+    let results: ToolResults
+    let logs: URL
+    let baseline: TestLog
+  }
+
+  private enum AttemptEnd {
+    case noMutants
+    case ran(Ran)
+    case buildFailed(blamed: [MutantKey: String])
+    case failed(String)
+  }
+
+  public func run() throws -> MutantsReport {
+    let files = FileManager.default
+    let project = options.project.resolvingSymlinksInPath()
+    let git = Git(directory: project)
+
+    guard try git.topLevel().path == project.path else {
+      throw UsageError("\(project.path) is not the root of a git repository. A project in a subfolder is not supported.")
+    }
+    let uncommitted = try git.uncommitted()
+    guard uncommitted.isEmpty else {
+      throw UsageError(
+        "The project has uncommitted or untracked files, and the result is for a commit. Commit or remove them first:\n"
+          + uncommitted.prefix(10).joined(separator: "\n"))
+    }
+    if let refused = MutantsOptions.refusedArgument(in: options.testArguments) {
+      throw UsageError(
+        "\(refused) is not supported as a test argument: the build has to be in the folder this run makes, "
+          + "it has to be built here, and the output has to name each test.")
+    }
+    if files.fileExists(atPath: options.work.path),
+      !(try files.contentsOfDirectory(atPath: options.work.path)).isEmpty
+    {
+      throw UsageError("The work folder \(options.work.path) is not empty.")
+    }
+    let head = try git.commit("HEAD")
+    // Two names this run needs for itself in the clones. A project that tracks either would not be built as it is.
+    guard try git.replacements().isEmpty else {
+      throw UsageError(
+        "The repository replaces commits with others (git replace). A clone does not carry that, so it would "
+          + "not build what this repository shows. That is not supported.")
+    }
+    for name in ["muter-mappings.json", ".build"] where try git.tracks(name, at: head) {
+      throw UsageError(
+        "The project tracks \(name), which the tool or the build writes in every clone. That is not supported.")
+    }
+    try files.createDirectory(at: options.work, withIntermediateDirectories: true)
+    let work = options.work.resolvingSymlinksInPath()
+    let scrubber = Scrubber(work: work, project: project)
+
+    let mergeBase = try git.mergeBase(try git.commit(options.base), head)
+    let changed = try git.changedSwiftLines(from: mergeBase, to: head)
+    // Without a verbosity of its own, the tool runs each mutant's tests quietly and its log names no test.
+    let verbose = options.testArguments.contains(where: MutantsOptions.verbosity.contains) ? [] : ["--verbose"]
+    let testArguments = options.testArguments + verbose + ["-j", String(options.jobs)]
+    var report = MutantsReport(
+      status: .nothingJudged, commit: head, mergeBase: mergeBase, testArguments: options.testArguments)
+    report.tool.executableSHA256 = try Self.sha256(of: options.tool)
+
+    // 1. The unchanged project, built from nothing.
+    let name = project.lastPathComponent
+    let baselineClone = work.appendingPathComponent("baseline").appendingPathComponent(name)
+    _ = try git.clone(to: baselineClone, at: head)
+    progress("Building and testing the unchanged project")
+    let baselineLog = work.appendingPathComponent("baseline.log")
+    let baselineRun = try Shell.run(
+      options.swift, ["test"] + testArguments, in: baselineClone, output: baselineLog,
+      timeout: options.baselineTimeout)
+    let ownBaseline = TestLog.parse((try? String(contentsOf: baselineLog, encoding: .utf8)) ?? "")
+    let layout = try PackageLayout(
+      describeJSON: Data(
+        try Shell.capture(options.swift, ["package", "describe", "--type", "json"], in: baselineClone).utf8))
+    // A source file that the commit holds as a symbolic link, or as anything but a file, is not mutated.
+    var kinds: [String: FileKind] = [:]
+    for path in changed.keys {
+      let kind = layout.kind(of: path)
+      let ordinary = try git.file(path, at: head) != nil
+      kinds[path] = kind == .source && !ordinary ? .other : kind
+    }
+    let changedSource = changed.filter { kinds[$0.key] == .source }.mapValues { Set($0) }
+
+    func finish(_ judgements: [MutantKey: Judgement]) -> MutantsReport {
+      Compose.fill(
+        &report, changed: changed, kind: { kinds[$0] ?? .other },
+        source: { try? String(contentsOf: baselineClone.appendingPathComponent($0), encoding: .utf8) },
+        judgements: judgements)
+      report.scrub(with: scrubber)
+      return report
+    }
+    func refuse(_ why: String, _ mutants: [MutantKey] = []) -> MutantsReport {
+      report.status = .nothingJudged
+      report.reason = why
+      return finish(Dictionary(uniqueKeysWithValues: Set(mutants).map { ($0, Judgement.unknown(.runNotUsable, why)) }))
+    }
+
+    if baselineRun.timedOut {
+      return refuse("the unchanged project's tests did not finish in \(Int(options.baselineTimeout)) s")
+    }
+    guard baselineRun.status == 0, !ownBaseline.anyFailure else {
+      return refuse(
+        "the unchanged project does not build or its tests do not pass (swift test ended with status \(baselineRun.status))"
+      )
+    }
+    guard !ownBaseline.cases.isEmpty else { return refuse("the unchanged project's test run names no test") }
+    guard ownBaseline.countsMatchCases, ownBaseline.unfinished.isEmpty else {
+      return refuse("the unchanged project's test log names other tests than its totals count")
+    }
+    guard Self.holdsBuildProducts(baselineClone.appendingPathComponent(".build")) else {
+      return refuse("the unchanged project was not built in the folder this run made for it")
+    }
+    report.baseline = MutantsReport.Baseline(
+      tests: ownBaseline.cases.count, skipped: ownBaseline.cases.filter { $0.outcome == .skipped }.count,
+      sameInInstrumentedBuild: nil)
+
+    // 2 to 4. The tool, from a new clone each time.
+    let configuration = work.appendingPathComponent("swift-mutator.yml")
+    try toolConfiguration(testArguments: testArguments).write(to: configuration, atomically: true, encoding: .utf8)
+
+    var leftOut: [String: Set<Int>] = [:]
+    var listed: [MutantKey]?
+    var blamed: [MutantKey: String] = [:]
+
+    for attempt in 1...max(1, options.maxAttempts) {
+      let leftOutCount = leftOut.values.map(\.count).reduce(0, +)
+      progress(attempt == 1 ? "Listing and testing mutants" : "Trying again without \(leftOutCount) line(s)")
+      let leftOutList = leftOut.flatMap { path, lines in
+        lines.map { MutantsReport.Attempt.LeftOut(path: path, line: $0) }
+      }.sorted { ($0.path, $0.line) < ($1.path, $1.line) }
+      func record(_ ended: String, _ detail: String? = nil) {
+        report.attempts.append(.init(linesLeftOut: leftOutList, ended: ended, detail: detail))
+      }
+
+      let end: AttemptEnd
+      do {
+        end = try self.attempt(
+          folder: work.appendingPathComponent("attempt-\(attempt)"), name: name, git: git, head: head,
+          configuration: configuration, changedSource: changedSource, leftOut: leftOut, listed: &listed)
+      } catch {
+        end = .failed("\(error)")
+      }
+
+      switch end {
+      case .noMutants:
+        record("noMutants")
+        report.status = .judged
+        // With lines left out, what is known of the mutants listed before is what the failed builds showed.
+        return finish(
+          Compose.judgements(
+            listed: listed ?? [], tested: [], results: [], log: { _ in nil }, baseline: ownBaseline,
+            blamed: blamed, timeoutSeconds: nil))
+
+      case .failed(let why):
+        record("failed", why)
+        return refuse(why, listed ?? [])
+
+      case .buildFailed(let newlyBlamed):
+        record(
+          "buildFailed",
+          newlyBlamed.sorted { $0.key < $1.key }.map { "\($0.key.path):\($0.key.line): \($0.value)" }
+            .joined(separator: "; "))
+        var progressMade = false
+        for (key, error) in newlyBlamed {
+          blamed[key] = error
+          if leftOut[key.path, default: []].insert(key.line).inserted { progressMade = true }
+        }
+        guard progressMade else {
+          return refuse(
+            "the build with the switches in it failed again at a line that was already left out", listed ?? [])
+        }
+
+      case .ran(let ran):
+        record("ran")
+        report.tool.version = ran.results.toolVersion
+        guard ran.results.toolSHA256 == nil || ran.results.toolSHA256 == report.tool.executableSHA256 else {
+          return refuse("the tool reports another executable than the one this run started", listed ?? ran.tested)
+        }
+        if let difference = Compose.difference(ownBaseline: ownBaseline, toolBaseline: ran.baseline) {
+          report.baseline?.sameInInstrumentedBuild = false
+          return refuse(difference, listed ?? ran.tested)
+        }
+        report.baseline?.sameInInstrumentedBuild = true
+        report.counts.mutants.testedButNotReported = ran.onOtherLines
+        report.status = .judged
+        return finish(
+          Compose.judgements(
+            listed: listed ?? ran.tested, tested: ran.tested, results: ran.results.mutants,
+            log: { result in
+              // The log a result names has to be that mutant's own, by what its first lines say.
+              guard let name = result.log,
+                let text = try? String(contentsOf: ran.logs.appendingPathComponent(name), encoding: .utf8),
+                TestLog.isLog(of: result.key, text)
+              else { return nil }
+              return TestLog.parse(text)
+            }, baseline: ran.baseline, blamed: blamed, sharedSwitch: ran.sharedSwitch, switchIDs: ran.switchIDs,
+            timeoutSeconds: ran.results.timeoutSeconds))
+      }
+    }
+    return refuse(
+      "the build with the switches in it still failed after \(options.maxAttempts) attempts", listed ?? [])
+  }
+
+  /// One clone, one plan, one build, one run of the plan.
+  private func attempt(
+    folder: URL, name: String, git: Git, head: String, configuration: URL, changedSource: [String: Set<Int>],
+    leftOut: [String: Set<Int>], listed: inout [MutantKey]?
+  ) throws -> AttemptEnd {
+    let files = FileManager.default
+    let cloneFolder = folder.appendingPathComponent(name)
+    let clone = try git.clone(to: cloneFolder, at: head)
+    try clone.followReplacements()
+
+    var offered: [String: Set<Int>] = [:]
+    for (path, lines) in changedSource {
+      guard let file = try clone.file(path, at: head) else { return .failed("\(path) is not an ordinary file") }
+      offered[path] = Offer.lines(in: file.bytes, changed: lines, leftOut: leftOut[path] ?? [])
+    }
+    let since = try clone.offer(lines: offered)
+
+    // The tool leaves an old plan alone when it finds no mutant, so a plan here has to be this run's.
+    let planFile = cloneFolder.appendingPathComponent("muter-mappings.json")
+    guard !files.fileExists(atPath: planFile.path), !files.fileExists(atPath: cloneFolder.appendingPathComponent(".build").path)
+    else { return .failed("the clone holds a plan or a build folder before the tool has run") }
+
+    let common = ["--skip-update-check", "-c", configuration.path]
+    let planned = try Shell.run(
+      options.tool.path, ["mutate-without-running", "--since", since, "--changed-lines", "--skip-coverage"] + common,
+      in: cloneFolder, output: folder.appendingPathComponent("plan.log"), timeout: options.baselineTimeout)
+    guard planned.succeeded else {
+      return .failed("the tool could not list the mutants (status \(planned.status)); see plan.log in the work folder")
+    }
+    guard files.fileExists(atPath: planFile.path) else { return .noMutants }
+    let plan = try ToolPlan(json: Data(contentsOf: planFile))
+
+    let keys = plan.mutants.map(\.key)
+    guard Set(keys).count == keys.count else {
+      return .failed("the tool listed two mutants with the same place, operator and text")
+    }
+    // A mutant is reported under the line it starts on. One that starts on a line that did not change is
+    // tested and counted, and not reported: it is on a line that only reads the same as a changed one, or
+    // its code starts above the changed line it covers.
+    let tested = keys.filter { changedSource[$0.path]?.contains($0.line) ?? false }
+    var idCounts: [String: Int] = [:]
+    for mutant in plan.mutants { idCounts[mutant.id, default: 0] += 1 }
+    let sharedSwitch = Set(plan.mutants.filter { idCounts[$0.id]! > 1 }.map(\.key))
+    if let listed {
+      guard Set(tested).isSubset(of: listed) else {
+        return .failed("with lines left out, the tool listed a mutant it had not listed before")
+      }
+    } else {
+      listed = tested
+    }
+    if tested.isEmpty { return .noMutants }
+
+    let copy = folder.appendingPathComponent("\(name)_plan.noindex")
+    guard cloneFolder.appendingPathComponent(plan.mutatedProject).standardizedFileURL.path == copy.path,
+      files.fileExists(atPath: copy.path)
+    else { return .failed("the plan does not name the copy this run expects beside the clone, or it is not there") }
+    // The tool leaves a build folder with a lock file in the copy. The one build is to start from nothing.
+    let build = copy.appendingPathComponent(".build")
+    if files.fileExists(atPath: build.path) { try files.removeItem(at: build) }
+
+    let ran = try Shell.run(
+      options.tool.path, ["run-without-mutating", planFile.path, "--workers", "1", "--keep-all-logs"] + common,
+      in: cloneFolder, output: folder.appendingPathComponent("run.log"), timeout: options.toolTimeout)
+    if ran.timedOut { return .failed("the tool did not finish in \(Int(options.toolTimeout)) s") }
+
+    let logsRoot = folder.appendingPathComponent("\(name)_muter_logs")
+    let sessions = try files.contentsOfDirectory(at: logsRoot, includingPropertiesForKeys: nil)
+      .filter { $0.hasDirectoryPath }
+    guard sessions.count == 1, let logs = sessions.first else {
+      return .failed("the tool left \(sessions.count) log folders where one was expected (status \(ran.status))")
+    }
+    guard !(try files.contentsOfDirectory(atPath: logs.path)).contains(where: { $0.hasPrefix("failed build") }) else {
+      return .failed("the tool built more than once in the same folder, so its results are not used")
+    }
+    let results = ToolResults(
+      jsonLines: try String(contentsOf: logs.appendingPathComponent("results.jsonl"), encoding: .utf8))
+    let baselineText =
+      (try? String(contentsOf: logs.appendingPathComponent("baseline run.log"), encoding: .utf8)) ?? ""
+
+    switch results.shape {
+    case .stoppedBeforeMutants(let step, let detail, let reason):
+      guard ran.status == 3, step == "baseline", reason == "failed" else {
+        return .failed("the tool stopped at its \(step) step (\(detail), \(reason), status \(ran.status))")
+      }
+      let errors = Blame.errors(inBuildLog: baselineText).filter {
+        URL(fileURLWithPath: $0.path).standardizedFileURL.path.hasPrefix(copy.path + "/")
+      }
+      guard !errors.isEmpty else {
+        return .failed(
+          "the tool's baseline failed (\(detail)) with no compiler error in the copy; "
+            + "see the tool's baseline log in the work folder")
+      }
+      var idToKey: [String: MutantKey] = [:]
+      for mutant in plan.mutants where idCounts[mutant.id] == 1 { idToKey[mutant.id] = mutant.key }
+      var blamed: [MutantKey: String] = [:]
+      for error in errors {
+        guard let rewritten = try? String(contentsOfFile: error.path, encoding: .utf8),
+          let id = Blame.switchID(above: error.line, inRewritten: rewritten), let key = idToKey[id]
+        else { continue }
+        if blamed[key] == nil { blamed[key] = error.message }
+      }
+      guard !blamed.isEmpty else {
+        return .failed(
+          "the build with the switches in it failed, and no mutant could be blamed: \(errors[0].message)")
+      }
+      return .buildFailed(blamed: blamed)
+
+    case .unusable(let why):
+      return .failed("the tool's results file is not usable: \(why) (status \(ran.status))")
+
+    case .finished:
+      guard ran.status == 0 else { return .failed("the tool ended with status \(ran.status)") }
+      guard results.usedTestPlan else { return .failed("the tool's results are not from a run of the plan") }
+      guard Self.holdsBuildProducts(build) else {
+        return .failed("the copy with the switches in it was not built in its own build folder")
+      }
+      guard !results.mutants.isEmpty, Set(results.mutants.map(\.key)).isSubset(of: keys) else {
+        return .failed("the tool gave no results, or results for mutants its plan does not list")
+      }
+      return .ran(
+        Ran(
+          tested: tested, onOtherLines: keys.count - tested.count, sharedSwitch: sharedSwitch,
+          switchIDs: Dictionary(uniqueKeysWithValues: plan.mutants.map { ($0.key, $0.id) }), results: results,
+          logs: logs, baseline: TestLog.parse(baselineText)))
+    }
+  }
+
+  /// SwiftMutator's configuration file. Each argument is written as a JSON
+  /// string, which YAML reads as a double-quoted scalar.
+  func toolConfiguration(testArguments: [String]) throws -> String {
+    func quoted(_ text: String) throws -> String {
+      String(decoding: try JSONEncoder().encode(text), as: UTF8.self).replacingOccurrences(of: "\\/", with: "/")
+    }
+    var lines = ["executable: \(try quoted(options.swift))", "arguments:"]
+    for argument in ["test"] + testArguments { lines.append("- \(try quoted(argument))") }
+    return lines.joined(separator: "\n") + "\n"
+  }
+
+  /// Whether a build folder holds a compiled Swift module, which it does only if a build wrote to it.
+  static func holdsBuildProducts(_ build: URL) -> Bool {
+    guard let walker = FileManager.default.enumerator(at: build, includingPropertiesForKeys: nil) else { return false }
+    for case let file as URL in walker where file.pathExtension == "swiftmodule" { return true }
+    return false
+  }
+
+  static func sha256(of file: URL) throws -> String {
+    SHA256.hash(data: try Data(contentsOf: file)).map { String(format: "%02x", $0) }.joined()
+  }
+}
+
+/// Takes this machine's folders and name out of text that goes into the report.
+public struct Scrubber: Sendable {
+  let replacements: [(String, String)]
+
+  public init(work: URL, project: URL) {
+    var replacements = [(work.path, "<work>"), (project.path, "<project>"), (NSHomeDirectory(), "<home>")]
+    let host = ProcessInfo.processInfo.hostName
+    for name in Set([host, String(host.split(separator: ".").first ?? "")]) where name.count > 3 {
+      replacements.append((name, "<host>"))
+    }
+    self.replacements = replacements.filter { $0.0.count > 1 }.sorted { $0.0.count > $1.0.count }
+  }
+
+  /// For text the user gave, such as a test argument: this machine's folders and name are replaced.
+  public func callAsFunction(_ text: String) -> String {
+    replacements.reduce(text) { $0.replacingOccurrences(of: $1.0, with: $1.1) }
+  }
+
+  /// For text the wrapper wrote around a message of the compiler or the
+  /// tool: the same, and another absolute path is cut down to its last part
+  /// where it can be told to be one, which is when it has two parts or more
+  /// and no space. This is a best effort on free text, not a guarantee.
+  public func message(_ text: String) -> String {
+    self(text).replacing(#/(^|[^\w<>.])/(?:[^\s/:'"]+/)+/#) { String($0.1) }
+  }
+}
+
+extension MutantsReport {
+  /// Applies the scrubber to every text that did not come from the project's sources.
+  mutating func scrub(with scrubber: Scrubber) {
+    reason = reason.map { scrubber.message($0) }
+    tool.version = tool.version.map { scrubber.message($0) }
+    testArguments = testArguments.map { scrubber($0) }
+    for index in attempts.indices { attempts[index].detail = attempts[index].detail.map { scrubber.message($0) } }
+    for file in files.indices {
+      for line in files[file].lines.indices {
+        for mutant in files[file].lines[line].mutants.indices {
+          files[file].lines[line].mutants[mutant].detail = files[file].lines[line].mutants[mutant].detail.map {
+            scrubber.message($0)
+          }
+        }
+      }
+    }
+  }
+}

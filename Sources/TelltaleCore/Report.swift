@@ -1,0 +1,187 @@
+import Foundation
+
+/// What `telltale mutants` found. This is the engine's output, not a receipt
+/// format: Phase 2 decides what a reviewer is shown.
+///
+/// The wrapper puts no path of this machine and no host name into it: where
+/// a message from the compiler or an argument of the user's holds the work
+/// folder, the project folder, the home folder or the host name, that part is
+/// replaced. A path elsewhere that the user passes as a test argument is kept.
+public struct MutantsReport: Codable, Sendable, Equatable {
+  public enum Status: String, Codable, Sendable {
+    /// Mutants were judged. Some may still be not determinable, one by one.
+    case judged
+    /// No mutant was judged. `reason` says why.
+    case nothingJudged
+  }
+
+  public struct Tool: Codable, Sendable, Equatable {
+    public var name = "SwiftMutator"
+    /// The commit of the tool this wrapper was tried against. Nothing checks
+    /// that the executable that ran was built from it.
+    public var triedAgainstCommit = "29ed9407"
+    /// The version the executable reports for itself.
+    public var version: String?
+    /// The SHA-256 of the executable that ran, computed by the wrapper.
+    public var executableSHA256: String?
+  }
+
+  public struct Baseline: Codable, Sendable, Equatable {
+    /// Tests named with an outcome in the run of the unchanged project.
+    public var tests: Int
+    public var skipped: Int
+    /// Whether the build with every switch in it, and no mutant selected, ran the same tests with the same outcomes.
+    public var sameInInstrumentedBuild: Bool?
+  }
+
+  public struct Attempt: Codable, Sendable, Equatable {
+    public struct LeftOut: Codable, Sendable, Equatable {
+      public var path: String
+      public var line: Int
+    }
+    /// Lines left out of this attempt because an earlier build failed at a mutant on them.
+    public var linesLeftOut: [LeftOut]
+    /// `ran`, `noMutants`, `buildFailed` or `failed`.
+    public var ended: String
+    public var detail: String?
+  }
+
+  public struct Counts: Codable, Sendable, Equatable {
+    public struct Lines: Codable, Sendable, Equatable {
+      /// Lines the change added or changed in Swift files of library, executable and macro targets.
+      public var changedInSourceFiles = 0
+      /// Of those, lines that are blank or hold only a `//` comment.
+      public var blankOrComment = 0
+      public var withMutants = 0
+      /// Code lines no mutant was made for. This says nothing about their tests.
+      public var withoutMutants = 0
+      public var changedInTestFiles = 0
+      public var changedInOtherSwiftFiles = 0
+    }
+    public struct Mutants: Codable, Sendable, Equatable {
+      public var total = 0
+      public var killed = 0
+      public var survived = 0
+      public var notReached = 0
+      public var notDeterminable = 0
+      /// Mutants the tool tested that are not in `total`, because the line
+      /// they start on did not change: it reads the same as a line that did
+      /// (see `Offer`), or the mutant's code starts above the changed line
+      /// it covers. They are tested only if some mutant starts on a changed
+      /// line; if none does, the tool is not run and this is 0.
+      public var testedButNotReported = 0
+    }
+    public var lines = Lines()
+    public var mutants = Mutants()
+  }
+
+  public struct Mutant: Codable, Sendable, Equatable {
+    public var column: Int
+    public var mutationOperator: String
+    public var before: String
+    public var after: String
+    public var verdict: Verdict
+    public var reason: Reason?
+    public var detail: String?
+  }
+
+  public struct Line: Codable, Sendable, Equatable {
+    public var line: Int
+    public var text: String
+    public var mutants: [Mutant]
+  }
+
+  public struct File: Codable, Sendable, Equatable {
+    public var path: String
+    public var changedLines: Int
+    public var lines: [Line]
+    /// Changed code lines with no mutant, as inclusive ranges.
+    public var linesWithoutMutants: [[Int]]
+  }
+
+  public var schema = "telltale.mutants/0"
+  public var status: Status
+  public var reason: String?
+  public var commit: String
+  public var mergeBase: String
+  public var testArguments: [String]
+  public var tool = Tool()
+  public var baseline: Baseline?
+  public var attempts: [Attempt] = []
+  public var counts = Counts()
+  public var files: [File] = []
+
+  public func json() throws -> Data {
+    let encoder = JSONEncoder()
+    encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
+    return try encoder.encode(self) + Data("\n".utf8)
+  }
+
+  /// A summary for a terminal. Every count is given with what it is a count of.
+  public func summary() -> String {
+    var out: [String] = []
+    out.append("Changed-line mutation at \(commit.prefix(9)), against merge base \(mergeBase.prefix(9))")
+    out.append("")
+    if status == .nothingJudged {
+      out.append("No mutant was judged: \(reason ?? "no reason recorded").")
+      out.append("")
+    }
+    let lines = counts.lines
+    out.append("Lines added or changed in source files: \(lines.changedInSourceFiles)")
+    out.append("  blank or comment only:     \(lines.blankOrComment)")
+    out.append("  with at least one mutant:  \(lines.withMutants)")
+    out.append("  code, but no mutant made:  \(lines.withoutMutants)  (says nothing about their tests)")
+    if lines.changedInTestFiles + lines.changedInOtherSwiftFiles > 0 {
+      out.append(
+        "  not counted: \(lines.changedInTestFiles) in test files, \(lines.changedInOtherSwiftFiles) in other Swift files"
+      )
+    }
+    out.append("")
+    let mutants = counts.mutants
+    out.append("Mutants on those lines: \(mutants.total)")
+    out.append("  killed            \(mutants.killed)  a test failed when the code was changed")
+    out.append("  survived          \(mutants.survived)  a test entered the block it is in, and every test still passed")
+    out.append("  not reached       \(mutants.notReached)  no test entered the block it is in")
+    out.append("  not determinable  \(mutants.notDeterminable)")
+    if mutants.testedButNotReported > 0 {
+      out.append(
+        "  (\(mutants.testedButNotReported) more were tested that start on a line that did not change, and are not reported)"
+      )
+    }
+
+    func list(_ title: String, _ verdict: Verdict) {
+      var rows: [String] = []
+      for file in files {
+        for line in file.lines {
+          for mutant in line.mutants where mutant.verdict == verdict {
+            var row = "  \(file.path):\(line.line):\(mutant.column)  \(mutant.before) → \(mutant.after)"
+            if let detail = mutant.detail { row += "\n      \(detail)" }
+            rows.append(row)
+          }
+        }
+      }
+      guard !rows.isEmpty else { return }
+      out.append("")
+      out.append(title)
+      out.append(contentsOf: rows)
+    }
+    if status == .judged {
+      list("Changes no test noticed:", .survived)
+      list("Changes in a block no test entered:", .notReached)
+      list("Not determinable:", .notDeterminable)
+      if mutants.survived > 0 {
+        out.append("")
+        out.append(
+          "A change that no test noticed is not proof of a missing test: some changes cannot alter what the code does."
+        )
+        out.append(
+          "Nor does it say a test ran the changed line: what is recorded is that the block around it was entered.")
+      }
+    }
+    for (index, attempt) in attempts.enumerated() where attempt.ended != "ran" && attempt.ended != "noMutants" {
+      out.append("")
+      out.append("Attempt \(index + 1) ended with \(attempt.ended): \(attempt.detail ?? "")")
+    }
+    return out.joined(separator: "\n") + "\n"
+  }
+}

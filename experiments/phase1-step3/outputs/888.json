@@ -1,0 +1,100 @@
+{
+  "attempts" : [
+    {
+      "ended" : "ran",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "sameInInstrumentedBuild" : true,
+    "skipped" : 0,
+    "tests" : 58
+  },
+  "commit" : "172e2d0efe7f24a099bc96b3b43d163eb0552e88",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 0,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 2,
+      "changedInTestFiles" : 102,
+      "withMutants" : 2,
+      "withoutMutants" : 0
+    },
+    "mutants" : {
+      "killed" : 4,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 4,
+      "total" : 4
+    }
+  },
+  "files" : [
+    {
+      "changedLines" : 2,
+      "lines" : [
+        {
+          "line" : 61,
+          "mutants" : [
+            {
+              "after" : "+",
+              "before" : "-",
+              "column" : 56,
+              "mutationOperator" : "ChangeArithmeticOperator",
+              "verdict" : "killed"
+            },
+            {
+              "after" : "a.isEmpty ? self.index(pi, offsetBy: ca - a.count) :  i",
+              "before" : "a.isEmpty ? i : self.index(pi, offsetBy: ca - a.count)",
+              "column" : 66,
+              "mutationOperator" : "SwapTernary",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "(a.isEmpty ? i : self.index(pi, offsetBy: ca - a.count)),"
+        },
+        {
+          "line" : 62,
+          "mutants" : [
+            {
+              "after" : "+",
+              "before" : "-",
+              "column" : 57,
+              "mutationOperator" : "ChangeArithmeticOperator",
+              "verdict" : "killed"
+            },
+            {
+              "after" : "b.isEmpty ? other.index(pj, offsetBy: cb - b.count) :  j",
+              "before" : "b.isEmpty ? j : other.index(pj, offsetBy: cb - b.count)",
+              "column" : 67,
+              "mutationOperator" : "SwapTernary",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "(b.isEmpty ? j : other.index(pj, offsetBy: cb - b.count)))"
+        }
+      ],
+      "linesWithoutMutants" : [
+
+      ],
+      "path" : "Sources/ContainersPreview/Protocols/Container/Container+SpanwiseZip.swift"
+    }
+  ],
+  "mergeBase" : "187c38b16987e1ac85afff1603fcead9edfbb707",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections",
+    "--filter",
+    "^(ContainersTests)\\."
+  ],
+  "tool" : {
+    "executableSHA256" : "6fa643f53b31eeace9384a9ffbed99f268b128ea6248f463c5d77e392faf9eaa",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407",
+    "version" : "0.1.0"
+  }
+}

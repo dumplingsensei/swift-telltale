@@ -1,11 +1,14 @@
 # swift-telltale: plan
 
 **Status (2026-12-09):** Phase 0 is done and fail-before passed its decision
-rule. Phase 1's first two steps are done: the rebuild rule, and a trial of
-SwiftMutator. The trial's rule, as written, said not to wrap the tool; the
-owner decided that one of its five checks was wrong, amended it, and chose
-to wrap (see "Step 2" under "Phase 1" below). Nothing of the tool itself is
-built. Next is step 3, the wrapper.
+rule. Phase 1 is done in three steps: the rebuild rule, a trial of
+SwiftMutator, and the wrapper. The trial's rule, as written, said not to
+wrap the tool; the owner decided that one of its five checks was wrong,
+amended it, and chose to wrap (see "Step 2" under "Phase 1" below). The
+wrapper, `telltale mutants`, is the first code of the tool and passed its
+acceptance checks (see "Step 3"). Next is Phase 2, the receipt. The
+fail-before check exists only as the Phase 0 harness; when it moves into the
+tool is the owner's to place.
 Update this line whenever the state changes, so the file stays the place to start from.
 
 This file is the brief for whoever picks the project up, agent or human, with no
@@ -260,6 +263,12 @@ each says what it rests on:
      before running because a coverage step called its line uncovered, until
      the coverage data is shown to be right for bodies compiled into other
      modules. The survey could not establish that.
+
+   Step 3 found what SwiftMutator's record is a record of: the block its
+   switch wraps was entered, which is often a whole function body. So with
+   that tool "its code ran" means "its block was entered". "Not reached"
+   stands as written. "Survived" also holds mutants below a return that
+   every test takes, which no test ran.
 3. **Any step that edits source and rebuilds deletes the build folder
    first.** That covers the fail-before revert and a mutant that cannot sit
    behind a switch. It is the conservative choice, not a proof. It holds only
@@ -319,8 +328,56 @@ open, by the owner, after the result was known; `PROTOCOL.md` stays as it
 was written, and the report keeps both the rule's answer and the reason it
 was not followed.
 
-Step 3: the wrapper. It is the first code of the tool itself. Its terms,
-from the trial:
+Step 3, the wrapper, is done (2026-12-09). Full report:
+`experiments/phase1-step3/REPORT.md`. What it had to reproduce was written
+first (`ACCEPTANCE.md` in that folder). `telltale mutants` is a Swift
+package at the root with no dependencies.
+
+- It reports each mutant on a changed line as killed, survived, not reached
+  or not determinable, and counts the changed lines: with mutants, code with
+  none, blank or comment.
+- On the two swift-collections PRs it gives the trial's answer for each of
+  the 31 mutants. On the fixture it gives 7 killed, 3 survived, 2 not
+  reached and 5 not determinable of 17, as its source dictates. That is
+  what the acceptance runs show: these outcomes on this sample. The rules
+  below are the design's, and the unit tests hold them case by case.
+- It uses the tool's plan path (`mutate-without-running`, then
+  `run-without-mutating`), which stops at a compile error, and refuses to
+  judge when a build is not in the folder it made for it. So no verdict
+  comes from a build on top of another (rule 4). When the build fails, the
+  line of the mutant at fault is left out and everything starts again from
+  a new clone.
+- The code under test is never edited, and the commit keeps its name. The
+  tool is told which lines to mutate through a base commit the wrapper
+  makes in the clone and grafts under the commit.
+- It takes the tool's word for nothing it can check: a kill needs a baseline
+  test that failed or was cut short in the mutant's own log, and a pass
+  needs every baseline test by name and outcome.
+- Three reviews found ways to a wrong verdict in the first version, one of
+  them by an ordinary `--scratch-path`, two ways to lose a file in the
+  second, and in the third that the tool's record of running is of a block
+  and not of the changed line. The report lists the findings and what
+  changed.
+- One expectation was too broad as written: the output cannot be free of
+  every absolute path while it records the test arguments the user gave.
+
+Open after step 3:
+
+- Survivors are of two kinds the output cannot tell apart: a test ran the
+  change and did not mind, or no test got as far as it. Line coverage from
+  the baseline run would split them. This is the first thing to add.
+- A line is the unit of leaving out, so mutants that compile are lost with
+  one on their line that does not.
+- Flaky tests are not handled.
+- Swift Testing's log gives a test's name without its suite, so tests of one
+  name are told apart only by how often the name occurs.
+- How a survivor is worded in a receipt. 12 of 27 mutants survive on the
+  lines of one merged fix, and some may sit in a guard that only saves work.
+  The command-line summary says "no test noticed" and that this is not
+  proof of a missing test.
+- The work folder is left behind, about 1 GB for swift-collections.
+
+The terms the wrapper was built to, from the trial, kept for reference:
 
 - Never report how a mutant was killed. The tool's two labels for a kill
   are one class.

@@ -1,0 +1,119 @@
+import Foundation
+import TelltaleCore
+
+let usage = """
+  telltale mutants --base <ref> --tool <path> [options] [-- <swift test arguments>]
+
+  Makes a small change on each line that HEAD added or changed since its
+  merge base with <ref>, and reports which changes no test noticed.
+
+    --base <ref>          The branch or commit the change is measured from.
+    --tool <path>         The SwiftMutator executable. Or set TELLTALE_SWIFT_MUTATOR.
+    --project <folder>    The project, the root of its git repository. Default: the current folder.
+    --work <folder>       Where clones, builds and logs go. It has to be empty or absent.
+                          Default: a new folder in the temporary directory.
+    --out <file>          Where the JSON result is written. It must not be there yet.
+                          Default: mutants.json in the work folder.
+    --jobs <n>            Build jobs. Default: TELLTALE_JOBS, or 4.
+    --max-attempts <n>    How often to start again without a line whose mutant does not compile. Default: 4.
+    -- <arguments>        What follows `swift test`, such as --traits or --filter.
+
+  Exit status: 0 if mutants were judged, 1 if none could be, 2 for a mistake in the command.
+  """
+
+func fail(_ message: String) -> Never {
+  FileHandle.standardError.write(Data((message + "\n").utf8))
+  exit(2)
+}
+
+var arguments = Array(CommandLine.arguments.dropFirst())
+guard arguments.first == "mutants" else {
+  print(usage)
+  exit(arguments.isEmpty || arguments.first == "--help" || arguments.first == "-h" ? 0 : 2)
+}
+arguments.removeFirst()
+
+var testArguments: [String] = []
+if let separator = arguments.firstIndex(of: "--") {
+  testArguments = Array(arguments[(separator + 1)...])
+  arguments = Array(arguments[..<separator])
+}
+
+var values: [String: String] = [:]
+var index = 0
+while index < arguments.count {
+  let name = arguments[index]
+  if name == "--help" || name == "-h" {
+    print(usage)
+    exit(0)
+  }
+  guard ["--base", "--tool", "--project", "--work", "--out", "--jobs", "--max-attempts"].contains(name) else {
+    fail("Unknown option \(name).\n\n\(usage)")
+  }
+  guard index + 1 < arguments.count else { fail("\(name) needs a value.") }
+  values[name] = arguments[index + 1]
+  index += 2
+}
+
+let environment = ProcessInfo.processInfo.environment
+let current = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
+func url(_ path: String) -> URL { URL(fileURLWithPath: path, relativeTo: current).standardizedFileURL }
+
+guard let base = values["--base"] else { fail("--base is needed.\n\n\(usage)") }
+guard let toolPath = values["--tool"] ?? environment["TELLTALE_SWIFT_MUTATOR"] else {
+  fail("--tool is needed, or TELLTALE_SWIFT_MUTATOR.\n\n\(usage)")
+}
+guard FileManager.default.isExecutableFile(atPath: url(toolPath).path) else {
+  fail("\(toolPath) is not an executable file.")
+}
+guard let jobs = Int(values["--jobs"] ?? environment["TELLTALE_JOBS"] ?? "4"), jobs >= 1 else {
+  fail("--jobs needs a number of 1 or more.")
+}
+guard let maxAttempts = Int(values["--max-attempts"] ?? "4"), maxAttempts >= 1 else {
+  fail("--max-attempts needs a number of 1 or more.")
+}
+guard let swift = Shell.find("swift") else { fail("No swift was found in PATH.") }
+
+let work =
+  values["--work"].map(url)
+  ?? FileManager.default.temporaryDirectory.appendingPathComponent("telltale-\(UUID().uuidString.prefix(8))")
+var options = MutantsOptions(
+  project: values["--project"].map(url) ?? current, base: base, tool: url(toolPath), swift: swift,
+  testArguments: testArguments, jobs: jobs, work: work)
+options.maxAttempts = maxAttempts
+
+let out = values["--out"].map(url) ?? work.appendingPathComponent("mutants.json")
+// A result left by an earlier run must not be taken for this one's if this one stops early. The file is
+// the user's, so it is not removed here either.
+// `lstat` and not a test that follows links: a link to nowhere is something at that path too.
+var outStatus = stat()
+guard lstat(out.path, &outStatus) != 0 else {
+  fail("\(out.path) is there already. Remove it, or name another file with --out.")
+}
+
+/// Writes the result to a file that this call creates. If anything is at
+/// the path by now, a link included, nothing is written there.
+func writeNew(_ data: Data, to file: URL) -> Bool {
+  let descriptor = open(file.path, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW, 0o644)
+  guard descriptor >= 0 else { return false }
+  let handle = FileHandle(fileDescriptor: descriptor, closeOnDealloc: true)
+  handle.write(data)
+  return true
+}
+
+do {
+  let report = try MutantsRun(options: options) { message in
+    FileHandle.standardError.write(Data("telltale: \(message)\n".utf8))
+  }.run()
+  print(report.summary())
+  guard writeNew(try report.json(), to: out) else {
+    fail("\(out.path) appeared while this ran, so the result was not written. The summary above is all of it.")
+  }
+  print("Result: \(out.path)")
+  print("Logs:   \(work.path)")
+  exit(report.status == .judged ? 0 : 1)
+} catch let error as UsageError {
+  fail(error.description)
+} catch {
+  fail("telltale stopped: \(error)")
+}
