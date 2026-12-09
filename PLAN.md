@@ -828,3 +828,9 @@ Triage, for the later stage:
     test case class nested in a type, which `swift test --parallel` does
     not run and reports as passed, is to be written up for upstream, for
     the owner to read.
+20. A changed file that is no target's is kept as the change has it, and
+    the output and the receipt say which files those are (step 9). Of the
+    three ways put to the owner this is the second: what such a file is
+    for is put before the reader and not decided for them. And the report
+    of the nested test case class is filed:
+    https://github.com/swiftlang/swift-package-manager/issues/10904
