@@ -211,6 +211,7 @@ public struct FailBeforeRun {
     let layout = try PackageLayout(
       describeJSON: Data(try Shell.capture(options.swift, ["package", "describe", "--type", "json"], in: withClone).utf8))
     var undo: [String] = []
+    var testCode: [String] = []
     var touched: [TouchedTests] = []
     for change in try git.changedPaths(from: mergeBase, to: head) {
       // A submodule is a commit of another repository, and which of its files a build would use is not in this one.
@@ -232,12 +233,25 @@ public struct FailBeforeRun {
           "the package has a test target at its root, and \(change.path) is no target's source or resource, so whether "
             + "it is the tests' cannot be told")
       case .notTests:
+        // A file with test code in it that is not a test target's: a class that tests inherit from, a
+        // test declared beside the code. Undone, it makes other tests of the ones that are kept.
+        let before = try git.file(change.path, at: mergeBase).map { String(decoding: $0.bytes, as: UTF8.self) }
+        let now = try git.file(change.path, at: head).map { String(decoding: $0.bytes, as: UTF8.self) }
+        if [before, now].contains(where: { $0.map(Self.holdsTestCode) == true }) { testCode.append(change.path) }
         undo.append(change.path)
         if change.status == "A" { report.filesRemoved.append(change.path) } else { report.filesPutBack.append(change.path) }
       }
     }
     guard !undo.isEmpty else {
       return finish(.notDeterminable, "the change touches no file but tests and manifests, so there is nothing to undo")
+    }
+    if let path = testCode.first {
+      // Nothing is undone for this, so nothing is said to have been.
+      (report.filesPutBack, report.filesRemoved) = ([], [])
+      return finish(
+        .notDeterminable,
+        "the change touches \(path), which is no test target's and holds test code (it names XCTest or Testing; \(testCode.count) such "
+          + "file(s)). Undone, it would make other tests of those that are kept, so the two runs would not be of the same tests")
     }
 
     // The commit without its change is made from git's objects and then checked out into an empty folder
@@ -318,11 +332,16 @@ public struct FailBeforeRun {
     }
 
     let compared = Self.compare(
-      with: with, without: withoutReport, withoutStatus: withoutRun.status, touched: touched,
-      testModules: Set(layout.targets.filter(\.isTest).map(\.module)))
+      with: with, without: withoutReport, withoutStatus: withoutRun.status, touched: touched)
     report.tests.failWithoutIt = compared.failed
     report.tests.notReportedWithoutIt = compared.notReported
     return finish(compared.result, compared.reason)
+  }
+
+  /// Whether a Swift file holds test code, by a test on its text: it imports XCTest or Testing, or
+  /// names a test case class, a test or a suite. A comment that does counts too.
+  static func holdsTestCode(_ text: String) -> Bool {
+    text.contains(#/\bimport\s+(XCTest|Testing)\b|\bXCTestCase\b|@Test\b|@Suite\b/#)
   }
 
   static let notCleared =
@@ -336,9 +355,9 @@ public struct FailBeforeRun {
     let file: String
     /// The XCTest test methods the file defines, each with the type it is written in, by a test on the
     /// file's text: `func test…(` outside the lines that are comments, under the nearest `class` or
-    /// `extension` before it. `func` and the name may be on two lines, and the name may be in backticks.
-    /// The type is nil if none is before it. A comment between `func` and the name hides a test from
-    /// this, and a test in a block comment is found.
+    /// `extension` before it. `func` and the name may be on two lines or have a block comment between
+    /// them, the name may be in backticks, and a name given with `@objc(test…)` counts. The type is nil if
+    /// none is before it. A test in a block comment is found, and then has to have run.
     let functions: [(type: String?, name: String)]
     /// Whether the file holds a Swift Testing test.
     let usesSwiftTesting: Bool
@@ -353,9 +372,10 @@ public struct FailBeforeRun {
       let code = (text ?? "").lines.filter { !$0.drop(while: { $0 == " " || $0 == "\t" }).hasPrefix("//") }
       for line in code where line.contains("@Test") || line.contains("@Suite") { usesSwiftTesting = true }
       // Over the whole text, since white space in a declaration can be a line end.
-      for match in code.joined(separator: "\n").matches(of: #/\b(?:class|extension)\s+(?:\w+\.)*(\w+)|\bfunc\s+`?(test\w*)`?\s*[(<]/#) {
+      for match in code.joined(separator: "\n").matches(of: #/\b(?:class|extension)\s+(?:\w+\.)*(\w+)|\bfunc(?:\s|\/\*.*?\*\/)+`?(test[^\s`(<]*)`?\s*[(<]|@objc\s*\(\s*(test\w*)\s*\)/#) {
         if let name = match.1 { type = String(name) }
-        if let name = match.2 { functions.append((type, String(name))) }
+        // A method is a test by the name XCTest knows it by, which `@objc(...)` can give it.
+        if let name = match.2 ?? match.3 { functions.append((type, String(name))) }
       }
       self.functions = functions
       self.usesSwiftTesting = usesSwiftTesting
@@ -387,26 +407,17 @@ public struct FailBeforeRun {
   /// before the test does, is in SwiftPM's file as one that passed.
   ///
   /// All of this takes the tests to be the same in both runs. That holds
-  /// for the tests of test targets, whose files are kept. A test declared
-  /// in another target is in code this check undoes: it can be another test
-  /// without the change, by the same name. So a test whose module is not a
-  /// test target's is no witness, and with one in either run "no test
-  /// notices" is not given.
+  /// for the tests of test targets, whose files are kept, as long as the
+  /// change undoes no file with test code in it: `run()` stops before this
+  /// if it does.
   ///
   /// - Parameters:
   ///   - with: the reports of the run with the change, which passed.
   ///   - without: the reports of the run without it, of which at least one file was there.
   ///   - touched: the test files the change touched.
-  ///   - testModules: the modules of the package's test targets, or nil if they are not asked about.
   static func compare(
-    with: TestReport, without: TestReport, withoutStatus: Int32, touched: [TouchedTests], testModules: Set<String>? = nil
+    with: TestReport, without: TestReport, withoutStatus: Int32, touched: [TouchedTests]
   ) -> (result: FailBeforeReport.Result, reason: String?, failed: [String], notReported: Int) {
-    // The module a test's name starts with: `-[Module.Class method]`, `Module.Suite/function()`, `Module/function()`.
-    func isKept(_ name: String) -> Bool {
-      guard let testModules else { return true }
-      return testModules.contains(String((name.hasPrefix("-[") ? name.dropFirst(2) : Substring(name)).prefix { $0 != "." && $0 != "/" }))
-    }
-    let notKept = Set((with.cases + without.cases).map(\.name)).filter { !isKept($0) }.sorted()
     var entriesWith: [String: Int] = [:]
     for testCase in with.cases { entriesWith[testCase.name, default: 0] += 1 }
     var passedWith: [String: Int] = [:]
@@ -415,7 +426,7 @@ public struct FailBeforeRun {
     for testCase in without.cases { outcomesWithout[testCase.name, default: []].append(testCase.outcome) }
     let failed = passedWith.filter { name, passed in
       let outcomes = outcomesWithout[name] ?? []
-      return isKept(name) && passed == entriesWith[name] && outcomes.count == passed && outcomes.contains(.failed)
+      return passed == entriesWith[name] && outcomes.count == passed && outcomes.contains(.failed)
     }.keys.sorted()
     let notReported = passedWith.reduce(0) { sum, name in
       sum + min(name.value, max(0, (entriesWith[name.key] ?? 0) - (outcomesWithout[name.key]?.count ?? 0)))
@@ -434,13 +445,6 @@ public struct FailBeforeRun {
       return answer(.testsNotice)
     }
 
-    // No kept test is a witness. Whatever else the runs show, these tests are not known to be the same in both.
-    if let name = notKept.first {
-      return answer(
-        .notDeterminable,
-        "\(notKept.count) test(s) are declared outside the test targets (the first is \(name)), in code this check undoes, so "
-          + "they are not known to be the same tests in both runs")
-    }
     // A file that was there with the change and is not now, or cannot be read. Swift Testing writes its
     // own from the process its tests run in, and writes none, or a part of one, if that process dies.
     // `swift test` reads what that process wrote before the file is where it was asked for, and leaves
@@ -460,6 +464,18 @@ public struct FailBeforeRun {
         .notDeterminable,
         "without the change no test that passed with it is reported as failed, and the reports are not those of the run with it "
           + "(status \(withoutStatus), \(without.cases.count) tests where the run with the change has \(with.cases.count))")
+    }
+    // An XCTest test its file has as passed, of which XCTest said nothing: it is not known to have run.
+    // SwiftPM writes such an entry for a test it asked for and XCTest did not find.
+    if with.consoleRead {
+      let unsaid = Set(with.cases.filter { $0.outcome == .passed && $0.name.hasPrefix("-[") }.map(\.name))
+        .subtracting(with.saidPassed).subtracting(with.saidSkipped).sorted()
+      if let name = unsaid.first {
+        return answer(
+          .notDeterminable,
+          "\(unsaid.count) XCTest test(s) are in the report as passed, and XCTest does not say on the console that they passed "
+            + "or were skipped (the first is \(name)), as when a test is not run at all")
+      }
     }
     // The files read alike. What the console says of an XCTest test both have as passed has to be alike too.
     let differing = Set(with.cases.filter { $0.outcome == .passed }.map(\.name)).filter { name in

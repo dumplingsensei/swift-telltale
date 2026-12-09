@@ -141,20 +141,20 @@ def check_ends_differently():
 
 
 def check_in_library():
-    """Not in ACCEPTANCE.md: a case of the review of this step."""
+    """Not in ACCEPTANCE.md: a case of the reviews after this step was merged."""
     # The test is in the report twice: each of the two test targets links the code under test, and Swift
     # Testing finds it in both.
-    result, evidence = summed([("tests-in-library", dict(result="notDeterminable", exit_status=1, passed=(8, 8),
-                                                         phrases=["declared outside the test targets", "Lib/inLibrary()"]))])
+    result, evidence = summed([("tests-in-library", dict(result="notDeterminable", exit_status=1, passed=(8, 8), undoes=False,
+                                                         phrases=["Sources/Lib/Lib.swift", "holds test code"]))])
     if result != "pass":
         return result, evidence
-    # The case shows something only if the test is reported as passed with the change and as failed without it.
-    entry = r'<testcase classname="Lib" name="inLibrary\(\)"[^>]*{}'
-    work = WORK / "tests-in-library-work"
-    if not re.search(entry.format("/>"), (work / "with-swift-testing.xml").read_text()) \
-            or not re.search(entry.format(r">\s*<failure"), (work / "without-swift-testing.xml").read_text()):
-        return "fail", ["the reports do not have Lib/inLibrary() as passed with the change and failed without it"]
-    return "pass", evidence + ["the report files have the test as passed with the change and as failed without it"]
+    report, work = step3.load("tests-in-library")[0], WORK / "tests-in-library-work"
+    # Nothing is built without the change, and nothing is said to have been undone.
+    if (work / "without").exists() or report["filesPutBack"] or report["filesRemoved"]:
+        return "fail", ["a second clone was made, or the output says that something was undone"]
+    if len(re.findall(r'<testcase classname="Lib" name="inLibrary\(\)"', (work / "with-swift-testing.xml").read_text())) != 2:
+        return "fail", ["the report of the run with the change does not have Lib/inLibrary() twice"]
+    return "pass", evidence + ["no second build is made; the test is in the report of the run with the change twice"]
 
 
 def check_split():
@@ -334,7 +334,7 @@ def check():
         "Y5. Arguments refused": check_refused(),
         "Y6. The receipt and counts that do not fit": check_receipt_refuses(),
         "Y7. Step 6's other made cases give what they gave": check_step6_made(),
-        "Added after the review of this step: a test declared in the code under test": check_in_library(),
+        "Added after the step was merged: a test declared in the code under test": check_in_library(),
         "Y8. What is undone is what is said": step6.check_undone(),
         "Y8. Nothing private in the outputs": step3.check_private(),
         "Y9. The other check still holds": step5.check_mutants(),

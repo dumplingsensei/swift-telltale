@@ -206,32 +206,32 @@ import Testing
     #expect(found.failed == [Self.lower])
   }
 
-  @Test func aTestDeclaredOutsideTheTestTargetsIsNotKnownToBeTheSameTest() {
-    // `Lib/inLibrary()` is a Swift Testing test in the code under test, which is undone.
-    let modules: Set<String> = ["LibTests", "LibCrashTests", "NewTests"]
-    func report(_ outcome: Outcome, _ others: [String: Outcome] = [:]) -> TestReport {
-      var report = Self.report(others)
-      report.cases.append(.init(name: "Lib/inLibrary()", outcome: outcome))
-      report.cases.sort()
-      return report
-    }
-    func compare(_ without: TestReport, status: Int32) -> (result: FailBeforeReport.Result, reason: String?, failed: [String], notReported: Int) {
-      FailBeforeRun.compare(with: report(.passed), without: without, withoutStatus: status, touched: [], testModules: modules)
-    }
-    // It fails without the change: that is another test's failure, perhaps, and no witness.
-    let fails = compare(report(.failed), status: 1)
-    #expect(fails.result == .notDeterminable)
-    #expect(fails.failed.isEmpty)
-    // Alike in both runs, it still keeps "no test notices" from being given.
-    let alike = compare(report(.passed), status: 0)
-    #expect(alike.result == .notDeterminable)
-    #expect(alike.reason?.contains("Lib/inLibrary()") == true)
-    // A kept test that fails is a witness beside it.
-    let other = compare(report(.passed, [Self.lower: .failed, Self.totals: .failed]), status: 1)
-    #expect(other.result == .testsNotice)
-    #expect(other.failed == [Self.lower, Self.totals].sorted())
-    // With every test in a test target, nothing changes.
-    #expect(FailBeforeRun.compare(with: Self.report(), without: Self.report(), withoutStatus: 0, touched: [], testModules: modules).result == .noTestNotices)
+  @Test func knowsAFileWithTestCodeInIt() {
+    // A class that tests inherit from, in a support library. A test declared beside the code.
+    #expect(FailBeforeRun.holdsTestCode("import XCTest\nopen class SharedChecks: XCTestCase {\n  func testShared() {}\n}"))
+    #expect(FailBeforeRun.holdsTestCode("import Testing\npublic func value() -> Int { 1 }\n@Test func inLibrary() {}"))
+    #expect(FailBeforeRun.holdsTestCode("@_exported import  XCTest"))
+    #expect(FailBeforeRun.holdsTestCode("@Suite struct Checks {}"))
+    #expect(!FailBeforeRun.holdsTestCode("import Foundation\npublic func testing() -> Bool { true }\nlet importXCTestLater = 1"))
+    #expect(!FailBeforeRun.holdsTestCode("import TestingSupport\nstruct Suite {}"))
+  }
+
+  @Test func aTestXCTestSaidNothingOfIsNotKnownToHaveRun() {
+    // SwiftPM writes a passing entry for a test it asked XCTest for and XCTest did not find: a test case
+    // class nested in a type. The console of neither run has a line for it.
+    var report = Self.report()
+    (report.consoleRead, report.saidPassed) = (true, [Self.countUp, Self.pick])
+    let found = FailBeforeRun.compare(with: report, without: report, withoutStatus: 0, touched: [])
+    #expect(found.result == .notDeterminable)
+    #expect(found.reason?.contains("testLower") == true)
+    // Said to have passed or to have been skipped, in both runs alike, it is as any other test.
+    report.saidSkipped = [Self.lower]
+    #expect(FailBeforeRun.compare(with: report, without: report, withoutStatus: 0, touched: []).result == .noTestNotices)
+    // It does not unmake a witness.
+    var fails = Self.report([Self.pick: .failed])
+    (fails.consoleRead, fails.saidPassed) = (true, [Self.countUp])
+    report.saidSkipped = []
+    #expect(FailBeforeRun.compare(with: report, without: fails, withoutStatus: 1, touched: []).result == .testsNotice)
   }
 
   @Test func twoEntriesOfOneNameAreCountedAsTwo() {
@@ -304,8 +304,12 @@ import Testing
     // `func` and the name on two lines are one declaration, with a comment line between or not.
     let split = FailBeforeRun.TouchedTests(
       module: "M", file: "f",
-      text: "final class Split: XCTestCase {\n  func\n    testChanged() {}\n  func\n  // why\n  testOther() {}\n  func `testQuoted`() {}\n}")
-    #expect(split.functions.map { "\($0.type ?? "-").\($0.name)" } == ["Split.testChanged", "Split.testOther", "Split.testQuoted"])
+      text: "final class Split: XCTestCase {\n  func\n    testChanged() {}\n  func\n  // why\n  testOther() {}\n  func `testQuoted`() {}\n"
+        + "  func /* note */ testNoted() {}\n  func test🚀() {}\n  @objc(testLegacy) func checkLegacy() {}\n}")
+    #expect(
+      split.functions.map { "\($0.type ?? "-").\($0.name)" } == [
+        "Split.testChanged", "Split.testOther", "Split.testQuoted", "Split.testNoted", "Split.test🚀", "Split.testLegacy",
+      ])
     #expect(FailBeforeRun.TouchedTests(module: "M", file: "f", text: nil).functions.isEmpty)
   }
 
@@ -320,7 +324,7 @@ import Testing
     #expect(MutantsOptions.refusedArgument(in: ["-qq"]) == "-qq")
     #expect(MutantsOptions.refusedArgument(in: ["-vq"]) == "-vq")
     // `l` lists the tests and runs none, alone or in a run of short flags.
-    for flags in ["-l", "-vl", "-ql", "-lv", "-vls", "--show-codecov-path"] { #expect(MutantsOptions.refusedArgument(in: [flags]) == flags) }
+    for flags in ["-l", "-vl", "-ql", "-lv", "-vls", "--show-codecov-path", "--show-code-coverage-path"] { #expect(MutantsOptions.refusedArgument(in: [flags]) == flags) }
     // A flag for the linker or the compiler is not one of `swift test`'s, whatever it reads like.
     #expect(MutantsOptions.refusedArgument(in: ["-Xlinker", "-l", "-Xlinker", "c", "-Xswiftc", "-q"]) == nil)
     #expect(MutantsOptions.refusedArgument(in: ["-Xlinker", "-lz", "--filter=@Suite|Other", "--disable-swift-testing"]) == nil)
@@ -329,6 +333,8 @@ import Testing
     #expect(MutantsOptions.refusedArgument(in: ["-Xswiftc", "-Xfrontend", "--show-codecov-path"]) == "--show-codecov-path")
     #expect(MutantsOptions.refusedArgument(in: ["-Xswiftc", "-Xfrontend", "--no-parallel"]) == "--no-parallel")
     #expect(MutantsOptions.refusedArgument(in: ["-Xfake", "-l"]) == "-l")
+    // A `-v` for the compiler is not a verbosity of `swift test`, which is then still asked to name each test.
+    #expect(MutantsOptions.own(["-Xswiftc", "-v", "--filter", "X", "-Xswiftc", "-Xfrontend", "-v"]) == ["-Xswiftc", "--filter", "X", "-Xswiftc", "-v"])
     // Refused by fail-before alone, which runs the tests in a way `swift test` has for XCTest only.
     #expect(MutantsOptions.refusedArgument(in: ["--disable-xctest"]) == nil)
     #expect(MutantsOptions.refusedArgument(in: ["-v", "-Xswiftc", "-require-explicit-sendable", "-c", "release"]) == nil)

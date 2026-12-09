@@ -40,11 +40,23 @@ public struct MutantsOptions: Sendable {
   static let refused = [
     "--scratch-path", "--build-path", "--package-path", "--chdir", "-C", "--skip-build", "--parallel",
     "--no-parallel", "--num-workers", "--xunit-output", "--quiet", "-q", "--list-tests", "-l", "--show-codecov-path",
-    "--show-coverage-path",
+    "--show-coverage-path", "--show-code-coverage-path",
   ]
   static let verbosity = ["-v", "--verbose", "--very-verbose", "--vv"]
   /// The options of `swift test` whose value is a flag for another tool.
   static let passedOn = ["-Xcc", "-Xswiftc", "-Xlinker", "-Xcxx", "-Xbuild-tools-swiftc", "-Xmanifest", "-Xxcbuild"]
+
+  /// The arguments that are `swift test`'s own: all but those that follow an option whose value is a
+  /// flag for another tool.
+  static func own(_ arguments: [String]) -> [String] {
+    var out: [String] = []
+    var isForAnotherTool = false
+    for argument in arguments {
+      if !isForAnotherTool { out.append(argument) }
+      isForAnotherTool = !isForAnotherTool && passedOn.contains(argument)
+    }
+    return out
+  }
 
   /// The first argument that is refused, if any. `--name=value` is read as `--name`.
   ///
