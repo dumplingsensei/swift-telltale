@@ -21,6 +21,13 @@ let usage = """
     --jobs <n>            Build jobs. Default: TELLTALE_JOBS, or 4.
     -- <arguments>        What follows `swift test`, such as --traits or --filter.
 
+  telltale receipt [--mutants <file>] [--fail-before <file>] --out-dir <folder>
+
+    Puts the two checks' results for one commit together: receipt.json,
+    receipt.md for a reviewer, and receipt.sarif for annotations in a diff.
+    It builds nothing. The folder is made if it is not there, and must not
+    hold a receipt yet.
+
   For mutants only:
     --tool <path>         The SwiftMutator executable. Or set TELLTALE_SWIFT_MUTATOR.
     --max-attempts <n>    How often to start again without a line whose mutant does not compile. Default: 4.
@@ -34,6 +41,51 @@ func fail(_ message: String) -> Never {
 }
 
 var arguments = Array(CommandLine.arguments.dropFirst())
+
+if arguments.first == "receipt" {
+  var given: [String: String] = [:]
+  var at = 1
+  while at < arguments.count {
+    guard ["--mutants", "--fail-before", "--out-dir"].contains(arguments[at]), at + 1 < arguments.count else {
+      fail("Unknown option \(arguments[at]) for receipt, or no value for it.\n\n\(usage)")
+    }
+    given[arguments[at]] = arguments[at + 1]
+    at += 2
+  }
+  guard let folder = given["--out-dir"].map({ URL(fileURLWithPath: $0) }) else { fail("--out-dir is needed.\n\n\(usage)") }
+  func read<T: Decodable>(_ option: String, as type: T.Type) -> T? {
+    guard let path = given[option] else { return nil }
+    guard let data = FileManager.default.contents(atPath: path), let value = try? JSONDecoder().decode(type, from: data) else {
+      fail("\(path) is not the output of telltale \(option.dropFirst(2)).")
+    }
+    return value
+  }
+  do {
+    let receipt = try Receipt(
+      mutants: read("--mutants", as: MutantsReport.self), failBefore: read("--fail-before", as: FailBeforeReport.self))
+    let files = [("receipt.json", try receipt.json()), ("receipt.md", Data(receipt.markdown().utf8)), ("receipt.sarif", try receipt.sarif())]
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    // Nothing is written over. All three are checked before any is made.
+    for (name, _) in files {
+      var status = stat()
+      guard lstat(folder.appendingPathComponent(name).path, &status) != 0 else {
+        fail("\(folder.appendingPathComponent(name).path) is there already. Remove it, or name another folder.")
+      }
+    }
+    for (name, data) in files {
+      let descriptor = open(folder.appendingPathComponent(name).path, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW, 0o644)
+      guard descriptor >= 0 else { fail("\(name) could not be written: \(String(cString: strerror(errno))).") }
+      FileHandle(fileDescriptor: descriptor, closeOnDealloc: true).write(data)
+    }
+    print(receipt.markdown())
+    exit(0)
+  } catch let error as Receipt.Mismatch {
+    fail(error.description)
+  } catch {
+    fail("telltale stopped: \(error)")
+  }
+}
+
 guard let command = arguments.first, ["mutants", "fail-before"].contains(command) else {
   print(usage)
   exit(arguments.isEmpty || arguments.first == "--help" || arguments.first == "-h" ? 0 : 2)
