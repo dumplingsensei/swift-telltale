@@ -100,49 +100,12 @@ public struct MutantsRun {
   }
 
   public func run() throws -> MutantsReport {
-    let files = FileManager.default
-    let project = options.project.resolvingSymlinksInPath()
-    let git = Git(directory: project)
-
-    guard try git.topLevel().path == project.path else {
-      throw UsageError("\(project.path) is not the root of a git repository. A project in a subfolder is not supported.")
-    }
-    let uncommitted = try git.uncommitted()
-    guard uncommitted.isEmpty else {
-      throw UsageError(
-        "The project has uncommitted or untracked files, and the result is for a commit. Commit or remove them first:\n"
-          + uncommitted.prefix(10).joined(separator: "\n"))
-    }
-    if let refused = MutantsOptions.refusedArgument(in: options.testArguments) {
-      throw UsageError(
-        "\(refused) is not supported as a test argument: the build has to be in the folder this run makes, "
-          + "it has to be built here, and the output has to name each test.")
-    }
-    if files.fileExists(atPath: options.work.path),
-      !(try files.contentsOfDirectory(atPath: options.work.path)).isEmpty
-    {
-      throw UsageError("The work folder \(options.work.path) is not empty.")
-    }
-    let head = try git.commit("HEAD")
-    // Two names this run needs for itself in the clones. A project that tracks either would not be built as it is.
-    guard try git.replacements().isEmpty else {
-      throw UsageError(
-        "The repository replaces commits with others (git replace). A clone does not carry that, so it would "
-          + "not build what this repository shows. That is not supported.")
-    }
-    for name in ["muter-mappings.json", ".build"] where try git.tracks(name, at: head) {
-      throw UsageError(
-        "The project tracks \(name), which the tool or the build writes in every clone. That is not supported.")
-    }
-    try files.createDirectory(at: options.work, withIntermediateDirectories: true)
-    let work = options.work.resolvingSymlinksInPath()
-    let scrubber = Scrubber(work: work, project: project)
-
-    let mergeBase = try git.mergeBase(try git.commit(options.base), head)
+    let setup = try RunSetup(
+      project: options.project, base: options.base, work: options.work, testArguments: options.testArguments,
+      jobs: options.jobs, reserved: ["muter-mappings.json", ".build"])
+    let (project, git, head, mergeBase) = (setup.project, setup.git, setup.head, setup.mergeBase)
+    let (work, scrubber, testArguments) = (setup.work, setup.scrubber, setup.testArguments)
     let changed = try git.changedSwiftLines(from: mergeBase, to: head)
-    // Without a verbosity of its own, the tool runs each mutant's tests quietly and its log names no test.
-    let verbose = options.testArguments.contains(where: MutantsOptions.verbosity.contains) ? [] : ["--verbose"]
-    let testArguments = options.testArguments + verbose + ["-j", String(options.jobs)]
     var report = MutantsReport(
       status: .nothingJudged, commit: head, mergeBase: mergeBase, testArguments: options.testArguments)
     report.tool.executableSHA256 = try Self.sha256(of: options.tool)

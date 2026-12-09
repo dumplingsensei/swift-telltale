@@ -95,6 +95,33 @@ public struct Git {
     try Diff.changedSwiftLines(inUnifiedDiff: try raw(Self.diffOptions + [base, "--"]))
   }
 
+  /// Every path that differs between two commits, with how: `A` added, `M`
+  /// changed, `D` deleted, and so on. A rename is a deletion and an addition.
+  public func changedPaths(from base: String, to head: String) throws -> [(status: String, path: String)] {
+    let fields = try raw(["diff", "--no-renames", "--name-status", "-z", base, head, "--"])
+      .split(separator: "\0", omittingEmptySubsequences: true).map(String.init)
+    return stride(from: 0, to: fields.count - 1, by: 2).map { (fields[$0], fields[$0 + 1]) }
+  }
+
+  /// Puts paths of the working tree back to what they were at a commit:
+  /// one that the commit does not hold is removed, any other is checked out
+  /// from it.
+  public func putBack(_ changes: [(status: String, path: String)], to base: String) throws {
+    for change in changes {
+      if change.status == "A" {
+        try FileManager.default.removeItem(at: directory.appendingPathComponent(change.path))
+      } else {
+        _ = try raw(["checkout", "--quiet", base, "--", change.path])
+      }
+    }
+  }
+
+  /// The paths at which the working tree and the index differ from a commit.
+  public func pathsDiffering(from commit: String) throws -> [String] {
+    try raw(["diff", "--no-renames", "--name-only", "-z", commit, "--"])
+      .split(separator: "\0", omittingEmptySubsequences: true).map(String.init).sorted()
+  }
+
   /// A clone of this repository at one commit, in a folder of its own.
   public func clone(to destination: URL, at commit: String) throws -> Git {
     let parent = destination.deletingLastPathComponent()
@@ -282,6 +309,8 @@ public struct PackageLayout: Sendable {
   }
 
   private let kinds: [String: FileKind]
+  /// The test targets: name and folder.
+  public let testTargets: [(name: String, path: String)]
 
   public init(describeJSON: Data) throws {
     let description = try JSONDecoder().decode(Description.self, from: describeJSON)
@@ -299,6 +328,13 @@ public struct PackageLayout: Sendable {
       }
     }
     self.kinds = kinds
+    testTargets = description.targets.filter { $0.type == "test" }.map { ($0.name, $0.path) }
+  }
+
+  /// The test target a path belongs to: one whose folder it is in, whether or
+  /// not it is one of the target's sources. A fixture beside the tests is the tests'.
+  public func testTarget(of path: String) -> String? {
+    testTargets.first { $0.path == "." || path.hasPrefix($0.path + "/") }?.name
   }
 
   /// A file that belongs to no target, such as `Package.swift`, is `other`.
