@@ -44,9 +44,13 @@ public struct MutantsOptions: Sendable {
   static let verbosity = ["-v", "--verbose", "--very-verbose", "--vv"]
 
   /// The first argument that is refused, if any. `--name=value` is read as `--name`.
+  ///
+  /// `@file` is refused too: `swift test` reads more arguments from that file, after this has looked,
+  /// and the file can be one the change touched. So is a run of short flags with `q` in it.
   public static func refusedArgument(in arguments: [String]) -> String? {
     arguments.first { argument in
-      refused.contains { argument == $0 || ($0.hasPrefix("--") && argument.hasPrefix($0 + "=")) }
+      argument.hasPrefix("@") || argument.wholeMatch(of: #/-[qv]*q[qv]*/#) != nil
+        || refused.contains { argument == $0 || ($0.hasPrefix("--") && argument.hasPrefix($0 + "=")) }
     }
   }
 }

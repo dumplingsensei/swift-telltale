@@ -142,6 +142,63 @@ import Testing
     #expect(fails.failed.isEmpty)
   }
 
+  @Test func aSkipTheConsoleTellsOfOnlyTakesATestOut() {
+    // The files have testLower as passed. The console of the run with the change says it was skipped.
+    var said = Self.report()
+    said.saidSkipped = [Self.lower]
+    // It is no witness.
+    let fails = FailBeforeRun.compare(with: said, without: Self.report([Self.lower: .failed]), withoutStatus: 1, touched: [])
+    #expect(fails.result == .notDeterminable)
+    #expect(fails.failed.isEmpty)
+    // A touched file's test that did not run is still caught.
+    let touched = FailBeforeRun.compare(
+      with: said, without: Self.report(), withoutStatus: 0, touched: [file("LibTests", "func testLower() {}")])
+    #expect(touched.result == .notDeterminable)
+    // Another witness still counts, and the test taken out is not counted as missing.
+    let other = FailBeforeRun.compare(
+      with: said, without: Self.report([Self.lower: .failed, Self.pick: .failed]), withoutStatus: 1, touched: [])
+    #expect(other.result == .testsNotice)
+    #expect(other.failed == [Self.pick])
+    // Whether two runs are the same is a matter of their files. What is printed in either does not
+    // make two runs alike that are not, or unlike that are: here the files are alike.
+    #expect(FailBeforeRun.compare(with: said, without: Self.report(), withoutStatus: 0, touched: []).result == .noTestNotices)
+    var saidWithout = Self.report([Self.lower: .failed])
+    saidWithout.saidSkipped = [Self.lower]  // never set by the tool for this run, and it would change nothing
+    #expect(compare(saidWithout, status: 1).result == .testsNotice)
+    // With every test taken out there is nothing that says anything.
+    var all = Self.report()
+    all.saidSkipped = [Self.lower, Self.countUp, Self.pick, Self.totals]
+    #expect(FailBeforeRun.compare(with: all, without: Self.report(), withoutStatus: 0, touched: []).result == .notDeterminable)
+  }
+
+  @Test func twoEntriesOfOneNameAreCountedAsTwo() {
+    // Swift Testing gives two functions that differ in their parameters' types one name.
+    let twice = "NewTests.Sums/same(_:)"
+    func report(_ outcomes: [Outcome]) -> TestReport {
+      var report = Self.report()
+      report.cases += outcomes.map { .init(name: twice, outcome: $0) }
+      report.cases.sort()
+      return report
+    }
+    // Both passed with the change and one fails without it: some test of that name notices it.
+    let one = FailBeforeRun.compare(with: report([.passed, .passed]), without: report([.failed, .passed]), withoutStatus: 1, touched: [])
+    #expect(one.result == .testsNotice)
+    #expect(one.failed == [twice])
+    // One entry with the change and two without it, both failed: which is the one that passed is not known.
+    let more = FailBeforeRun.compare(with: report([.passed]), without: report([.failed, .failed]), withoutStatus: 1, touched: [])
+    #expect(more.result == .notDeterminable)
+    #expect(more.failed.isEmpty)
+    // Two with the change and one without it: one is missing, and the other's failure is no witness.
+    let fewer = FailBeforeRun.compare(with: report([.passed, .passed]), without: report([.failed]), withoutStatus: 1, touched: [])
+    #expect(fewer.failed.isEmpty)
+    #expect(fewer.notReported == 1)
+    // Both missing are two missing.
+    #expect(FailBeforeRun.compare(with: report([.passed, .passed]), without: Self.report(), withoutStatus: 0, touched: []).notReported == 2)
+    // One of the two did not pass with the change: the name is no witness.
+    let mixed = FailBeforeRun.compare(with: report([.passed, .skipped]), without: report([.failed, .skipped]), withoutStatus: 1, touched: [])
+    #expect(mixed.failed.isEmpty)
+  }
+
   @Test func twoTestsOfOneNameWithDifferentOutcomesAreNeverNoTestNotices() {
     var twice = Self.report()
     twice.cases.append(.init(name: Self.totals, outcome: .skipped))
@@ -150,10 +207,11 @@ import Testing
     #expect(found.result == .notDeterminable)
     #expect(found.reason?.contains("totals()") == true)
 
-    // Such a name is no witness either, and a name that both failed and passed without the change is not.
+    // Such a name is no witness either: one of its two did not pass with the change.
     var without = Self.report([Self.totals: .failed])
     without.cases.append(.init(name: Self.totals, outcome: .skipped))
     #expect(FailBeforeRun.compare(with: twice, without: without, withoutStatus: 1, touched: []).failed.isEmpty)
+    // Nor is a name that has more entries without the change than with it.
     var both = Self.report([Self.lower: .failed])
     both.cases.append(.init(name: Self.lower, outcome: .passed))
     #expect(compare(both, status: 1).failed.isEmpty)
@@ -181,6 +239,11 @@ import Testing
     #expect(MutantsOptions.refusedArgument(in: ["--no-parallel"]) == "--no-parallel")
     #expect(MutantsOptions.refusedArgument(in: ["--filter", "X", "--xunit-output=/x.xml"]) == "--xunit-output=/x.xml")
     #expect(MutantsOptions.refusedArgument(in: ["--num-workers", "8"]) == "--num-workers")
+    // `swift test` reads more arguments from a file named so, after these have been looked at.
+    #expect(MutantsOptions.refusedArgument(in: ["--filter", "X", "@flags.args"]) == "@flags.args")
+    #expect(MutantsOptions.refusedArgument(in: ["-qq"]) == "-qq")
+    #expect(MutantsOptions.refusedArgument(in: ["-vq"]) == "-vq")
+    #expect(MutantsOptions.refusedArgument(in: ["-v", "-Xswiftc", "-require-explicit-sendable", "-c", "release"]) == nil)
   }
 }
 

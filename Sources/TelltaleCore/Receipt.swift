@@ -75,7 +75,8 @@ public struct Receipt: Codable, Sendable, Equatable {
     public var notDeterminable: [Line]
   }
 
-  public var schema = "telltale.receipt/0"
+  /// `/0` had, of the check without the change, the tests cut short and the tests not run.
+  public var schema = "telltale.receipt/1"
   public var commit: String
   public var mergeBase: String
   public var testArguments: [String]
@@ -94,6 +95,24 @@ public struct Receipt: Codable, Sendable, Equatable {
     }
     if let failBefore, failBefore.schema != FailBeforeReport.currentSchema {
       throw Mismatch(description: "the fail-before output is of \(failBefore.schema), which this version does not read")
+    }
+    if let failBefore {
+      // What the check never writes. A receipt made of it would give counts that do not add up.
+      let tests = failBefore.tests
+      let fits: Bool
+      switch failBefore.result {
+      case .testsNotice: fits = !tests.failWithoutIt.isEmpty
+      case .noTestNotices: fits = tests.failWithoutIt.isEmpty && tests.notReportedWithoutIt == 0 && tests.passedWithTheChange > 0
+      case .doesNotBuildWithoutIt: fits = tests.failWithoutIt.isEmpty && !failBefore.buildErrors.isEmpty
+      case .notDeterminable: fits = failBefore.reason?.isEmpty == false
+      }
+      guard fits, tests.withTheChange >= 0, tests.notReportedWithoutIt >= 0, tests.passedWithTheChange >= 0,
+        tests.passedWithTheChange <= tests.withTheChange,
+        tests.failWithoutIt.count <= tests.passedWithTheChange - tests.notReportedWithoutIt
+          || failBefore.result == .notDeterminable && tests.notReportedWithoutIt <= tests.passedWithTheChange
+      else {
+        throw Mismatch(description: "the fail-before output's result and its counts of tests do not fit each other")
+      }
     }
     if let mutants, let failBefore {
       guard mutants.commit == failBefore.commit, mutants.mergeBase == failBefore.mergeBase else {

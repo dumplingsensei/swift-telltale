@@ -127,6 +127,23 @@ import Testing
     var failBefore = try Self.failBefore("885")
     failBefore.schema = "something/else"
     #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: nil, failBefore: failBefore) }
+    // A result and counts that the check never writes together.
+    var odd = try Self.failBefore("885")
+    odd.tests.passedWithTheChange = 130
+    #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: nil, failBefore: odd) }
+    odd = try Self.failBefore("885")
+    odd.result = .noTestNotices
+    #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: nil, failBefore: odd) }
+    odd = try Self.failBefore("885")
+    odd.tests.failWithoutIt = []
+    #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: nil, failBefore: odd) }
+    odd = try Self.failBefore("885")
+    odd.tests.notReportedWithoutIt = 128
+    #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: nil, failBefore: odd) }
+    odd = try Self.failBefore("tests-only")
+    odd.reason = nil
+    #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: nil, failBefore: odd) }
+    #expect(try Receipt(mutants: nil, failBefore: Self.failBefore("885")).schema == "telltale.receipt/1")
     // The schema before this one read the console, and is not read any more.
     failBefore.schema = "telltale.failBefore/0"
     #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: nil, failBefore: failBefore) }
