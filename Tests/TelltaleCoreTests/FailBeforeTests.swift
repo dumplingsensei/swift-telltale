@@ -211,17 +211,23 @@ import Testing
     // A class that tests inherit from, in a support library. A test declared beside the code.
     #expect(FailBeforeRun.holdsTestCode("import XCTest\nopen class SharedChecks: XCTestCase {\n  func testShared() {}\n}"))
     #expect(FailBeforeRun.holdsTestCode("import Testing\npublic func value() -> Int { 1 }\n@Test func inLibrary() {}"))
-    #expect(FailBeforeRun.holdsTestCode("@_exported import  XCTest"))
-    #expect(FailBeforeRun.holdsTestCode("@Suite struct Checks {}"))
-    #expect(!FailBeforeRun.holdsTestCode("import Foundation\npublic func testing() -> Bool { true }\nlet importXCTestLater = 1"))
-    #expect(!FailBeforeRun.holdsTestCode("import TestingSupport\nstruct Suite {}"))
+    #expect(FailBeforeRun.holdsTestCode("  @_exported import  XCTest"))
+    #expect(FailBeforeRun.holdsTestCode("@testable @preconcurrency import Testing"))
+    #expect(FailBeforeRun.holdsTestCode("import class XCTest.XCTestCase"))
+    #expect(FailBeforeRun.holdsTestCode("#if canImport(XCTest)\nimport XCTest\n#endif"))
     // An Objective-C file imports XCTest in its own ways.
     #expect(FailBeforeRun.holdsTestCode("@import XCTest;\n@implementation RootChecks\n@end"))
     #expect(FailBeforeRun.holdsTestCode("#import <XCTest/XCTest.h>"))
+    #expect(FailBeforeRun.holdsTestCode("#include \"XCTest/XCTest.h\""))
     #expect(FailBeforeRun.isSourceCode("Sources/ObjCSupport/ObjCSupport.m") && FailBeforeRun.isSourceCode("Sources/Lib/Lib.swift"))
     #expect(!FailBeforeRun.isSourceCode("README.md") && !FailBeforeRun.isSourceCode("Fixtures/expected.txt"))
-    // A comment that names one of them is no test code.
-    #expect(!FailBeforeRun.holdsTestCode("// This constant is covered by XCTestCase assertions.\n  /// See `@Test`.\npublic let limit = 3"))
+    // A file that only names one of them imports neither: in another word, a comment, a string or a
+    // pattern, as the file that looks for test code has them.
+    #expect(!FailBeforeRun.holdsTestCode("import Foundation\npublic func testing() -> Bool { true }\nlet importXCTestLater = 1"))
+    #expect(!FailBeforeRun.holdsTestCode("import TestingSupport\nimport XCTestExtras\nstruct Suite {}"))
+    #expect(!FailBeforeRun.holdsTestCode("// import XCTest\n/** See `XCTestCase` and `@Test`. */\npublic let limit = 3"))
+    #expect(!FailBeforeRun.holdsTestCode("let pattern = \"import XCTest\"\nlet said = \"it imports XCTest or Testing\"\nif canImport(XCTest) {}"))
+    #expect(!FailBeforeRun.holdsTestCode("line.contains(#/\\bXCTestCase\\b|@Test\\b|@Suite\\b/#)"))
   }
 
   @Test func aTestXCTestSaidNothingOfIsNotKnownToHaveRun() {

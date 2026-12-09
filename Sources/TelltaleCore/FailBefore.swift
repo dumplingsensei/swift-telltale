@@ -255,7 +255,7 @@ public struct FailBeforeRun {
         if Self.isSourceCode(change.path) {
           let versions = try [mergeBase, head].compactMap { try git.file(change.path, at: $0) }
           if versions.contains(where: { Self.holdsTestCode(String(decoding: $0.bytes, as: UTF8.self)) }) {
-            testCode.append((change.path, "it names XCTest or Testing in its code, as test code does"))
+            testCode.append((change.path, "it names XCTest or Testing in an import, as test code does"))
           } else if let target = layout.target(of: change.path) {
             if testCodeIn[target.name] == nil {
               var found: (target: String, file: String)?
@@ -270,7 +270,7 @@ public struct FailBeforeRun {
             }
             if let (holder, file) = testCodeIn[target.name] ?? nil {
               let whose = holder == target.name ? "its target \(holder)" : "\(holder), a target that its target \(target.name) depends on,"
-              testCode.append((change.path, "\(whose) has a file that names XCTest or Testing, as test code does (\(file)), which this file can be part of"))
+              testCode.append((change.path, "\(whose) has a file that names XCTest or Testing in an import, as test code does (\(file)), which this file can be part of"))
             }
           }
         }
@@ -399,14 +399,18 @@ public struct FailBeforeRun {
     ["swift", "m", "mm", "h", "c", "cc", "cpp", "hpp"].contains((path as NSString).pathExtension.lowercased())
   }
 
-  /// Whether a source file holds test code, by a test on its text: it names XCTest, imports Testing, or
-  /// names a test or a suite, on a line that is not a `//` comment. That is how a Swift file and an
-  /// Objective-C file import XCTest and name its test case class. A block comment or a string that
-  /// names one of them counts too: a file is rather taken for test code than missed.
+  /// Whether a source file holds test code, by a test on its text: it has a line that imports XCTest
+  /// or Testing. In Swift that is `import XCTest`, with attributes before it or a kind after `import`.
+  /// In the C family it is `#import` or `#include` of a header of XCTest, or `@import XCTest`.
+  ///
+  /// A file cannot use either without importing it, unless another file of its target, or of a target
+  /// that one depends on, lets the whole module see it. Those are looked at too. A file that names XCTest
+  /// in a string, a pattern or a comment is no test code: this file is one.
   static func holdsTestCode(_ text: String) -> Bool {
     text.lines.contains { line in
-      !line.drop(while: { $0 == " " || $0 == "\t" }).hasPrefix("//")
-        && line.contains(#/\bXCTest\b|\bXCTestCase\b|\bimport\s+Testing\b|@Test\b|@Suite\b/#)
+      // Not `\b` behind the name: by the rules it follows, `XCTest.XCTestCase` is one word.
+      line.contains(#/^\s*(@\w+(\([^)]*\))?\s+)*import\s+(\w+\s+)?(XCTest|Testing)(?!\w)/#)
+        || line.contains(#/^\s*#\s*(import|include)\s*[<"]XCTest\//#) || line.contains(#/^\s*@import\s+XCTest(?!\w)/#)
     }
   }
 
