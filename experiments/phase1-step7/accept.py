@@ -261,6 +261,17 @@ def check_words():
         if result != "pass":
             wrong.append(f"{name}: {result}, {evidence}")
         shown.append(f"{name}: {result}")
+    if wrong:
+        # What is there in place of what Y10 expects, for the report. The receipt of the change of tests
+        # only is of a package that is made anew by each runner, and so of another commit.
+        case = "fail-before-unknown"
+        was, now = (json.loads((folder / case / "receipt.json").read_text()) for folder in (words.BEFORE, out))
+        ids = {key: (was.pop(key), now.pop(key)) for key in ("commit", "mergeBase")}
+        summary = (words.BEFORE / case / "receipt.md").read_text().replace(words.OLD_HEADING, words.HEADING)
+        for before, after in ids.values():
+            summary = summary.replace(before[:9], after[:9])
+        wrong.append(f"{case}: but for the commit and the merge base, receipt.json is what it was: {was == now}; and receipt.md: "
+                     f"{summary == (out / case / 'receipt.md').read_text()}")
     return ("pass" if not wrong else "fail"), (shown if not wrong else wrong)
 
 

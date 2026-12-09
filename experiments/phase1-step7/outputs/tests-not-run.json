@@ -1,0 +1,34 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "202de31826052cfe3904b80205b2e4041a94c93a",
+  "filesKept" : [
+    {
+      "path" : "Tests/OtherTests/OtherTests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/Lib/Lib.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "c0d63768d041e28691ad8ca48dc4bc406da6bde5",
+  "reason" : "the change touches Tests/OtherTests/OtherTests.swift, and no XCTest test of its target passed with the change, so that every test passes without the change says nothing of it",
+  "result" : "notDeterminable",
+  "schema" : "telltale.failBefore/1",
+  "testArguments" : [
+    "--filter",
+    "^LibTests\\."
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 1,
+    "withTheChange" : 1
+  }
+}
