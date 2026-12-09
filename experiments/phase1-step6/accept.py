@@ -13,6 +13,10 @@
 It uses helpers of the earlier steps' runners and a work folder of its own, .work/step6/accept/. It needs
 the clone of swift-collections that step 2 made under .work/trial/, and for the two mutants cases the
 SwiftMutator binary. `old` makes a worktree of this repository at the commit step 5's tool was merged at.
+
+X13 runs Phase 2's checks of the receipt as step 1 wrote them. Step 2 of Phase 2 changed a heading and a
+word of the receipt, so X13 passes only with the tool of the commit `acceptance.json` names for its runs. Step
+2's runner runs those checks again.
 """
 import importlib.util
 import json

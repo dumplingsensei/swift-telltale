@@ -586,8 +586,19 @@ there and three receipts in `outputs/`.
   result is placed on its line only. To give the column, `telltale mutants`
   would have to record it in SARIF's unit.
 - Not done: the in-toto statement, whose predicate has to say passed,
-  warned or failed and has no place for "not determinable"; and one command
-  that runs both checks and writes the receipt.
+  warned or failed and has no place for "not determinable" (it waits for
+  Phase 3, decision 14); and one command that runs both checks and writes
+  the receipt.
+
+Step 2 (2026-12-09) is the owner's two decisions on the words, 11 and 12.
+Report: `experiments/phase2-step2/REPORT.md`.
+
+- The second section of the summary is headed "With a small change on
+  each changed line".
+- A test passes in a receipt: "With the change, 129 of 129 tests pass."
+  Nothing else does. The rule that checks it looks at which thing the word
+  comes after in its sentence, and is a rule about words only.
+- `receipt.json` and `receipt.sarif` are as they were, byte for byte.
 
 The brief for the phase, as first written: One JSON file plus a Markdown
 summary that fits on one screen. Also emit SARIF, so GitHub shows survivors as annotations in the

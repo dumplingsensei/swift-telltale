@@ -144,7 +144,8 @@ def check_step1():
     tests, mutants = receipt["withoutTheChange"]["tests"], receipt["withEachLineChanged"]["mutants"]
     names = ["-[BitCollectionsTests.BitSetCountedTests test_isEqual]", "-[BitCollectionsTests.BitSetCountedTests test_isStrictSubset]"]
     listed = receipt["withEachLineChanged"]["unnoticed"]
-    if (receipt["withoutTheChange"]["result"], tests["failWithoutIt"], tests["notReportedWithoutIt"], tests["passedWithTheChange"]) != ("testsNotice", names, 0, 129):
+    if (receipt["withoutTheChange"]["result"], tests["failWithoutIt"], tests["notReportedWithoutIt"], tests["passedWithTheChange"],
+            tests["withTheChange"]) != ("testsNotice", names, 0, 129, 129):
         wrong.append(f"R1: fail-before {receipt['withoutTheChange']['result']}, {tests}")
     if "**Tests fail without the change.**" not in markdown or any(f"  - `{n}`" not in markdown for n in names) \
             or "- 0 are in no report of the tests" not in markdown:
@@ -169,9 +170,16 @@ def check_step1():
             # Recorded as failed, for the column SARIF does not have. It has to fail for that and nothing else.
             if (result, evidence) != ("fail", step1[name]["evidence"]):
                 wrong.append(f"R9: {result}, {evidence}")
+            # Step 1's check says that no result has a column as soon as one has none. Here none may have one.
+            sarif = phase2.read("885")[2]
+            if any("startColumn" in r["locations"][0]["physicalLocation"]["region"] for r in sarif["runs"][0]["results"]):
+                wrong.append("R9: some result has a column")
         elif result != "pass":
             wrong.append(f"{name}: {result}, {evidence}")
         shown.append(f"{name.split('.')[0]}: {result}")
+    # Not an expectation: R6 as step 1 wrote it, which this step was to stop meeting.
+    result, evidence = phase2.check_no_verdict()
+    shown.append(f"R6 as step 1 wrote it: {result}, {evidence}")
     return ("pass" if not wrong else "fail"), (shown if not wrong else wrong)
 
 
