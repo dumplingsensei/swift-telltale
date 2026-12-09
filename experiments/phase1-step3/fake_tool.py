@@ -45,7 +45,7 @@ def test_log(renamed):
     pick = "testPicked" if renamed else "testPick"
     lines = xctest(["LibTests.LibTests testCountUp", "LibTests.LibTests testLower", f"LibTests.LibTests {pick}"])
     lines += xctest(["LibCrashTests.LibCrashTests testPickAsIndex"])
-    lines += ["Test totals() started.", "Test totals() passed after 0.001 seconds.",
+    lines += ["Test run started.", "Test totals() started.", "Test totals() passed after 0.001 seconds.",
               "Test run with 1 test in 0 suites passed after 0.001 seconds."]
     return "\n".join(lines) + "\n"
 
@@ -76,14 +76,15 @@ def main():
         (copy / ".build").mkdir()
         (copy / ".build" / "Lib.swiftmodule").write_text("")  # what a build would leave
         (logs / "baseline run.log").write_text(test_log(renamed=True))
-        (logs / "mutant.log").write_text(test_log(renamed=True))
+        (logs / "mutant.log").write_text(
+            f"Mutant:    {MUTANT['filePath']}:28:3\nOperator:  ReplaceReturnValue\n" + test_log(renamed=True))
         lines = [
             {"kind": "header", "session": 1, "usingTestPlan": True, "timeoutSeconds": 20,
              "provenance": {"swiftMutator": {
                  "version": "stand-in", "executableSHA256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}}},
             {"kind": "mutant", "session": 1, "path": MUTANT["filePath"], "line": 28, "column": 3,
              "mutationOperatorId": "ReplaceReturnValue", "snapshot": MUTANT["snapshot"], "outcome": "passed",
-             "activated": True, "endedBy": "exited", "exitStatus": 0, "log": "mutant.log"},
+             "activated": True, "endedBy": "exited", "exitStatus": 0, "log": "mutant.log", "switchID": MUTANT["id"]},
             {"kind": "end", "session": 1, "reason": "finished", "recorded": 1},
         ]
         (logs / "results.jsonl").write_text("".join(json.dumps(line) + "\n" for line in lines))

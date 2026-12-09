@@ -15,6 +15,17 @@ public struct CommandFailure: Error, CustomStringConvertible {
 }
 
 public enum Shell {
+  /// Variables of the user's environment that no command started here gets,
+  /// because each would move what git or the build reads or writes to
+  /// somewhere this run does not look: another repository, index or object
+  /// store, a diff with other options, history without its replacements, or
+  /// a build folder of the user's choosing.
+  static let notInherited: Set<String> = [
+    "GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+    "GIT_NAMESPACE", "GIT_DIFF_OPTS", "GIT_EXTERNAL_DIFF", "GIT_NO_REPLACE_OBJECTS", "GIT_REPLACE_REF_BASE",
+    "GIT_CONFIG_COUNT", "GIT_CONFIG_PARAMETERS", "SWIFTPM_BUILD_DIR",
+  ]
+
   /// Runs a command to its end, with what it prints written to files.
   ///
   /// The command gets a process group of its own. After `timeout` seconds
@@ -57,7 +68,8 @@ public enum Shell {
     var argv: [UnsafeMutablePointer<CChar>?] = ([executable] + arguments).map { strdup($0) }
     argv.append(nil)
     defer { argv.forEach { free($0) } }
-    let inherited = ProcessInfo.processInfo.environment.merging(environment) { _, given in given }
+    let inherited = ProcessInfo.processInfo.environment.filter { !Self.notInherited.contains($0.key) }
+      .merging(environment) { _, given in given }
     var envp: [UnsafeMutablePointer<CChar>?] = inherited.map { strdup("\($0)=\($1)") }
     envp.append(nil)
     defer { envp.forEach { free($0) } }

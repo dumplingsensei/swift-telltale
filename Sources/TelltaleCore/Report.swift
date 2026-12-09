@@ -64,8 +64,11 @@ public struct MutantsReport: Codable, Sendable, Equatable {
       public var survived = 0
       public var notReached = 0
       public var notDeterminable = 0
-      /// Mutants the tool tested that are not in `total`, because their line
-      /// did not change: it only reads the same as a line that did (see `Offer`).
+      /// Mutants the tool tested that are not in `total`, because the line
+      /// they start on did not change: it reads the same as a line that did
+      /// (see `Offer`), or the mutant's code starts above the changed line
+      /// it covers. They are tested only if some mutant starts on a changed
+      /// line; if none does, the tool is not run and this is 0.
       public var testedButNotReported = 0
     }
     public var lines = Lines()
@@ -137,12 +140,12 @@ public struct MutantsReport: Codable, Sendable, Equatable {
     let mutants = counts.mutants
     out.append("Mutants on those lines: \(mutants.total)")
     out.append("  killed            \(mutants.killed)  a test failed when the code was changed")
-    out.append("  survived          \(mutants.survived)  the changed code ran, and every test still passed")
-    out.append("  not reached       \(mutants.notReached)  no test ran the changed code")
+    out.append("  survived          \(mutants.survived)  a test entered the block it is in, and every test still passed")
+    out.append("  not reached       \(mutants.notReached)  no test entered the block it is in")
     out.append("  not determinable  \(mutants.notDeterminable)")
     if mutants.testedButNotReported > 0 {
       out.append(
-        "  (\(mutants.testedButNotReported) more were tested on lines that did not change and read the same as one that did)"
+        "  (\(mutants.testedButNotReported) more were tested that start on a line that did not change, and are not reported)"
       )
     }
 
@@ -164,13 +167,15 @@ public struct MutantsReport: Codable, Sendable, Equatable {
     }
     if status == .judged {
       list("Changes no test noticed:", .survived)
-      list("Changed code no test ran:", .notReached)
+      list("Changes in a block no test entered:", .notReached)
       list("Not determinable:", .notDeterminable)
       if mutants.survived > 0 {
         out.append("")
         out.append(
           "A change that no test noticed is not proof of a missing test: some changes cannot alter what the code does."
         )
+        out.append(
+          "Nor does it say a test ran the changed line: what is recorded is that the block around it was entered.")
       }
     }
     for (index, attempt) in attempts.enumerated() where attempt.ended != "ran" && attempt.ended != "noMutants" {

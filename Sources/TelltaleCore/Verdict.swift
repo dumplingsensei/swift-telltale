@@ -5,11 +5,16 @@ import Foundation
 /// crash changed with its settings in the trial, so they are read as one.
 /// What a kill does need is in `Judge`.
 public enum Verdict: String, Codable, Sendable, CaseIterable {
-  /// Its code ran, and a test failed that passes without it.
+  /// The block it is in was entered, and a test failed that passes without it.
   case killed
-  /// Its code ran, and every test of the baseline ran and passed.
+  /// The block it is in was entered, and every test of the baseline ran and
+  /// passed. The tool's record is of the statement list its switch wraps,
+  /// often a whole function body, so this does not say the changed
+  /// expression itself ran: a return above it can leave it unrun.
   case survived
-  /// Its code did not run, in a run that was whole, in a build where the record of that works.
+  /// The block it is in was not entered, in a run that was whole, in a
+  /// build where the record of that works. This is the tool's one strong
+  /// signal about what ran.
   case notReached
   /// Anything else. The reason says what.
   case notDeterminable
@@ -79,8 +84,8 @@ public enum Judge {
       }
       // How the run ended has to fit a failure: not at the time limit, and not by itself with status 0.
       let endings = ["exited", "stoppedAtFailedTest", "stoppedAtCrash"]
-      guard let endedBy = result.endedBy, endings.contains(endedBy), !(endedBy == "exited" && result.exitStatus == 0)
-      else {
+      let exitedBadly = result.exitStatus.map { $0 != 0 } ?? false
+      guard let endedBy = result.endedBy, endings.contains(endedBy), endedBy != "exited" || exitedBadly else {
         return .unknown(
           .unexpectedResult,
           "the tool reports a failed run that ended by \(result.endedBy ?? "nothing it names"), which does not fit")

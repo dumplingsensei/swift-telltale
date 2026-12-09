@@ -9,12 +9,12 @@ public enum Compose {
   ///   - listed: every mutant of the first plan that is on a changed line.
   ///   - tested: the mutants of the plan that ran.
   ///   - results: the mutant lines of that run's results file.
-  ///   - log: a mutant's test log, by the file name its result gives.
+  ///   - log: the test log of a result's mutant, or nil if the log it names is not that mutant's.
   ///   - blamed: mutants a failed build's error was found in, with the error.
   ///   - sharedSwitch: mutants whose switch in the built copy is another mutant's too.
   ///   - switchIDs: the switch the plan gives each mutant. A result that names another is not used.
   public static func judgements(
-    listed: [MutantKey], tested: [MutantKey], results: [ToolResult], log: (String) -> TestLog?,
+    listed: [MutantKey], tested: [MutantKey], results: [ToolResult], log: (ToolResult) -> TestLog?,
     baseline: TestLog, blamed: [MutantKey: String], sharedSwitch: Set<MutantKey> = [],
     switchIDs: [MutantKey: String] = [:], timeoutSeconds: Double?
   ) -> [MutantKey: Judgement] {
@@ -39,8 +39,8 @@ public enum Compose {
       if found.count > 1 {
         return (nil, .unknown(.moreThanOneResult, "the tool gave \(found.count) results for it"))
       }
-      if let planned = switchIDs[key], let named = found[0].switchID, planned != named {
-        return (nil, .unknown(.unexpectedResult, "its result names another switch than the plan gives it"))
+      if let planned = switchIDs[key], found[0].switchID != planned {
+        return (nil, .unknown(.unexpectedResult, "its result does not name the switch the plan gives it"))
       }
       if let log = found[0].log, usesOfLog[log, default: 0] > 1 {
         return (nil, .unknown(.unexpectedResult, "its result names a log that another result names too"))
@@ -49,7 +49,7 @@ public enum Compose {
     }
     func judge(_ result: ToolResult, someMutantRan: Bool) -> Judgement {
       Judge.judge(
-        result, log: result.log.flatMap(log), baseline: baseline, someMutantRan: someMutantRan,
+        result, log: log(result), baseline: baseline, someMutantRan: someMutantRan,
         timeoutSeconds: timeoutSeconds)
     }
 

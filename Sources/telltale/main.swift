@@ -85,16 +85,30 @@ options.maxAttempts = maxAttempts
 let out = values["--out"].map(url) ?? work.appendingPathComponent("mutants.json")
 // A result left by an earlier run must not be taken for this one's if this one stops early. The file is
 // the user's, so it is not removed here either.
-guard !FileManager.default.fileExists(atPath: out.path) else {
+// `lstat` and not a test that follows links: a link to nowhere is something at that path too.
+var outStatus = stat()
+guard lstat(out.path, &outStatus) != 0 else {
   fail("\(out.path) is there already. Remove it, or name another file with --out.")
+}
+
+/// Writes the result to a file that this call creates. If anything is at
+/// the path by now, a link included, nothing is written there.
+func writeNew(_ data: Data, to file: URL) -> Bool {
+  let descriptor = open(file.path, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW, 0o644)
+  guard descriptor >= 0 else { return false }
+  let handle = FileHandle(fileDescriptor: descriptor, closeOnDealloc: true)
+  handle.write(data)
+  return true
 }
 
 do {
   let report = try MutantsRun(options: options) { message in
     FileHandle.standardError.write(Data("telltale: \(message)\n".utf8))
   }.run()
-  try report.json().write(to: out)
   print(report.summary())
+  guard writeNew(try report.json(), to: out) else {
+    fail("\(out.path) appeared while this ran, so the result was not written. The summary above is all of it.")
+  }
   print("Result: \(out.path)")
   print("Logs:   \(work.path)")
   exit(report.status == .judged ? 0 : 1)

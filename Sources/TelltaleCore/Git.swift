@@ -9,6 +9,7 @@ public struct Git {
   private static let fixed = [
     "-c", "core.quotePath=false", "-c", "diff.noprefix=false", "-c", "diff.mnemonicPrefix=false",
     "-c", "user.name=telltale", "-c", "user.email=telltale@example.invalid", "-c", "advice.detachedHead=false",
+    "-c", "core.useReplaceRefs=true",
   ]
 
   public init(directory: URL, executable: String = Shell.find("git") ?? "/usr/bin/git") {
@@ -37,9 +38,23 @@ public struct Git {
     URL(fileURLWithPath: try text("rev-parse", "--show-toplevel")).resolvingSymlinksInPath()
   }
 
-  /// What `git status` lists: changed, staged and untracked files. Ignored files are not listed.
+  /// What `git status` lists: changed, staged and untracked files. Ignored
+  /// files are not listed. The repository's index is not refreshed on disk,
+  /// which plain `git status` does.
   public func uncommitted() throws -> [String] {
-    try raw(["status", "--porcelain"]).lines.filter { !$0.isEmpty }
+    try raw(["--no-optional-locks", "status", "--porcelain"]).lines.filter { !$0.isEmpty }
+  }
+
+  /// The commits this repository replaces with others (`git replace`).
+  public func replacements() throws -> [String] {
+    try raw(["replace", "--list"]).lines.filter { !$0.isEmpty }
+  }
+
+  /// Makes every git command in this repository follow replacements,
+  /// whatever the user's own configuration says. The tool's git calls are
+  /// made here too.
+  public func followReplacements() throws {
+    _ = try text("config", "core.useReplaceRefs", "true")
   }
 
   /// Whether a path is a file the commit holds.
@@ -209,13 +224,28 @@ public enum Diff {
     let hunk = #/^@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/#
     var result: [String: [Int]] = [:]
     var file: String?
-    var contentLinesLeft = 0  // lines of the current hunk still to come; they may look like headers
+    // Lines of the current hunk still to come, on each side. They may look like headers.
+    var oldLeft = 0
+    var newLeft = 0
+    var newLine = 0
 
     // Cut at line feeds only: a line of a file with CRLF endings keeps its carriage return here.
     for bytes in text.utf8.split(separator: UInt8(ascii: "\n"), omittingEmptySubsequences: false) {
       let line = String(decoding: bytes, as: UTF8.self)
-      if contentLinesLeft > 0 {
-        if line.hasPrefix("+") || line.hasPrefix("-") { contentLinesLeft -= 1 }
+      if oldLeft > 0 || newLeft > 0 {
+        // Only a line that starts with `+` was added. A hunk with context lines, which
+        // `-U0` does not ask for, is still read line by line.
+        if line.hasPrefix("+") {
+          if let file { result[file, default: []].append(newLine) }
+          newLine += 1
+          newLeft -= 1
+        } else if line.hasPrefix("-") {
+          oldLeft -= 1
+        } else if line.hasPrefix(" ") {
+          newLine += 1
+          newLeft -= 1
+          oldLeft -= 1
+        }
         continue
       }
       if line.hasPrefix("+++ ") {
@@ -226,13 +256,9 @@ public enum Diff {
         }
         file = path.hasPrefix("b/") && path.hasSuffix(".swift") ? String(path.dropFirst(2)) : nil
       } else if let match = line.prefixMatch(of: hunk) {
-        let removed = match.1.flatMap { Int($0) } ?? 1
-        let start = Int(match.2) ?? 0
-        let added = match.3.flatMap { Int($0) } ?? 1
-        contentLinesLeft = removed + added
-        if let file, added > 0 {
-          result[file, default: []].append(contentsOf: start..<(start + added))
-        }
+        oldLeft = match.1.flatMap { Int($0) } ?? 1
+        newLine = Int(match.2) ?? 0
+        newLeft = match.3.flatMap { Int($0) } ?? 1
       }
     }
     return result
@@ -268,7 +294,8 @@ public struct PackageLayout: Sendable {
       default: kind = .other
       }
       for source in target.sources ?? [] {
-        kinds["\(target.path)/\(source)"] = kind
+        // A target at the package's root has the path ".", and git names its files without it.
+        kinds[target.path == "." ? source : "\(target.path)/\(source)"] = kind
       }
     }
     self.kinds = kinds

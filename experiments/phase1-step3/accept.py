@@ -145,6 +145,22 @@ def load(case):
     return json.loads(out.read_text()), json.loads(ran.read_text())
 
 
+def counts_disagree(case, report):
+    """Where a report's counts are not what its own list of mutants and lines adds up to."""
+    found = listed(report)
+    counts, lines = report["counts"]["mutants"], report["counts"]["lines"]
+    tally = {v: sum(1 for _k, m, _l in found if m["verdict"] == v)
+             for v in ("killed", "survived", "notReached", "notDeterminable")}
+    wrong = [f"{case}: counts {name} as {counts[name]}, and lists {tally[name]}" for name in tally if counts[name] != tally[name]]
+    if counts["total"] != len(found):
+        wrong.append(f"{case}: counts {counts['total']} mutants, and lists {len(found)}")
+    if lines["withMutants"] != sum(len(f["lines"]) for f in report["files"]):
+        wrong.append(f"{case}: counts {lines['withMutants']} lines with mutants, and lists another number")
+    if lines["changedInSourceFiles"] != sum(f["changedLines"] for f in report["files"]):
+        wrong.append(f"{case}: counts {lines['changedInSourceFiles']} changed source lines, and its files add up to another number")
+    return wrong
+
+
 def plain(path):
     return re.sub(r"\x1b\[[0-9;]*[A-Za-z]", "", path.read_text(errors="replace"))
 
@@ -183,6 +199,10 @@ def untouched(case, head):
                 problems.append(f"{folder.name}: `git {' '.join(what)}` differs from the unchanged clone's")
         if logs is None or list(logs.glob("failed build*")):
             problems.append(f"{folder.name}: not one log folder, or the tool built again in the same folder")
+        copy = folder / f"{clone.name}_plan.noindex"  # what was built: the tool's copy, which holds the .git folder too
+        for what in (["rev-parse", "HEAD"], ["describe", "--always"], ["log", "-1", "--format=%H %ct %s"]):
+            if not (copy / ".git").exists() or git(copy, *what) != git(baseline, *what):
+                problems.append(f"{folder.name}: in the copy that was built, `git {' '.join(what)}` differs from the unchanged clone's")
         builds = sorted(str(p.parent.relative_to(folder)) for p in folder.glob("*/.build"))
         if builds != [f"{clone.name}_plan.noindex"]:
             problems.append(f"{folder.name}: build folders in {builds}, expected one, in the copy")
@@ -240,7 +260,7 @@ def check_fixture():
         second_results = [json.loads(line) for line in (second_logs / "results.jsonl").read_text().splitlines()]
         if sum(line["kind"] == "mutant" for line in second_results) != 13:
             wrong.append("the second attempt did not test 13 mutants")
-    wrong += untouched("fixture", ran["head"])
+    wrong += untouched("fixture", ran["head"]) + counts_disagree("fixture", report)
     return ("pass" if not wrong else "fail"), (
         f"{len(found)} mutants, totals {totals}, attempts {ended}, one build folder per attempt, "
         "and every clone is still the commit" if not wrong else wrong)
@@ -271,7 +291,7 @@ def check_pr(case):
         wrong.append(f"commit {report['commit'][:9]} and merge base {report['mergeBase'][:9]}, expected {head} and {base}")
     if report["testArguments"] != [*TRAITS, "--filter", pattern] or step2["test_filter"] != pattern:
         wrong.append(f"test arguments {report['testArguments']}")
-    wrong += untouched(case, ran["head"])
+    wrong += untouched(case, ran["head"]) + counts_disagree(case, report)
     tally = {v: sum(1 for _k, x in ours if x == v) for v in ("killed", "survived", "notReached", "notDeterminable")}
     return ("pass" if not wrong else "fail"), (
         f"{len(ours)} mutants at {head}, each as in run {step2_run} of step 2: {tally}; {ran['wall_s']} s" if not wrong else wrong)
@@ -331,6 +351,7 @@ def check_refusals():
             return "unknown", f"the {case} case was not run"
         counts = report["counts"]["mutants"]
         judged = counts["killed"] + counts["survived"] + counts["notReached"]
+        wrong += counts_disagree(case, report)
         if report["status"] != "nothingJudged" or ran["exit_status"] != 1 or judged or phrase not in (report.get("reason") or ""):
             wrong.append(f"{case}: status {report['status']}, exit status {ran['exit_status']}, {judged} judged, "
                          f"reason {report.get('reason')!r}")

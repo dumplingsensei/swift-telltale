@@ -40,17 +40,14 @@ public struct TestLog: Equatable, Sendable {
   /// How many of `cases` are XCTest's, and how many Swift Testing's.
   public var xctestCases = 0
   public var swiftTestingCases = 0
-  /// The sum of XCTest's `Executed N tests` under each test class.
-  public var xctestExecuted = 0
-  /// The same sums one and two levels up, under each bundle and under each
-  /// `All tests` or `Selected tests`. Nil if the log holds no suite of that
-  /// level. They repeat the classes' numbers, and have to.
-  public var xctestExecutedInBundles: Int?
-  public var xctestExecutedInAll: Int?
-  /// The sum of Swift Testing's `Test run with N tests`.
-  public var swiftTestingTests = 0
   /// A suite or a run at any level said it failed, or counted a failure.
   public var totalsReportFailure = false
+  /// The totals do not fit the tests. Any of: an XCTest suite, at any level,
+  /// that counts another number of tests than finished inside it; a suite
+  /// that started and printed no total; a test outside every suite; a Swift
+  /// Testing run that counts another number than finished inside it; a
+  /// Swift Testing test outside every run.
+  public var totalsDisagree = false
 
   public init() {}
 
@@ -58,12 +55,10 @@ public struct TestLog: Equatable, Sendable {
     totalsReportFailure || cases.contains { $0.outcome == .failed }
   }
 
-  /// The tests' own lines and the libraries' totals count the same tests.
-  /// A log where they do not is not one to rely on.
-  public var countsMatchCases: Bool {
-    xctestCases == xctestExecuted && (xctestExecutedInBundles ?? xctestCases) == xctestCases
-      && (xctestExecutedInAll ?? xctestCases) == xctestCases && swiftTestingCases == swiftTestingTests
-  }
+  /// The tests' own lines and the libraries' totals count the same tests,
+  /// suite by suite and run by run. A log where they do not is not one to
+  /// rely on.
+  public var countsMatchCases: Bool { !totalsDisagree }
 
   /// Tests that started and have no outcome, as when the process died in one.
   public var unfinished: [String] {
@@ -89,6 +84,7 @@ public struct TestLog: Equatable, Sendable {
   public static func parse(_ raw: String) -> TestLog {
     let caseFinished = #/Test Case '(.+?)' (passed|failed|skipped) \(/#
     let caseStarted = #/Test Case '(.+?)' started\./#
+    let suiteStarted = #/Test Suite '(.+?)' started at /#
     let suiteFinished = #/Test Suite '(.+?)' (passed|failed) at /#
     let executedLine =
       #/Executed (\d+) tests?, with (?:(\d+) tests? skipped and )?(\d+) failures? \((\d+) unexpected\)/#
@@ -99,49 +95,71 @@ public struct TestLog: Equatable, Sendable {
     let caseCount = #/ with \d+ test cases?$/#  // what Swift Testing adds to a parameterised test's name when it ends
 
     var log = TestLog()
-    var openSuite: (name: String, failed: Bool)?
+    // XCTest's suites nest: all tests, a bundle, a class. Each prints a total when it ends.
+    var openSuites: [(name: String, casesBefore: Int)] = []
+    var suiteEnding: String?
+    var runOpenWithCasesBefore: Int?
 
     for line in raw.withoutColour.lines {
       if let match = line.firstMatch(of: caseFinished) {
         log.cases.append(Case(name: String(match.1), outcome: Outcome(rawValue: String(match.2))!))
         log.xctestCases += 1
+        if openSuites.isEmpty { log.totalsDisagree = true }
       } else if let match = line.firstMatch(of: caseStarted) {
         log.started.append(String(match.1))
+      } else if let match = line.firstMatch(of: suiteStarted) {
+        openSuites.append((String(match.1), log.xctestCases))
       } else if let match = line.firstMatch(of: suiteFinished) {
-        openSuite = (String(match.1), match.2 == "failed")
+        suiteEnding = String(match.1)
         if match.2 == "failed" { log.totalsReportFailure = true }
       } else if let match = line.firstMatch(of: executedLine) {
-        defer { openSuite = nil }
         if (Int(match.3) ?? 0) > 0 { log.totalsReportFailure = true }
-        guard let suite = openSuite else { continue }
-        let executed = Int(match.1) ?? 0
-        if suite.name == "All tests" || suite.name == "Selected tests" {
-          log.xctestExecutedInAll = (log.xctestExecutedInAll ?? 0) + executed
-        } else if suite.name.hasSuffix(".xctest") {
-          log.xctestExecutedInBundles = (log.xctestExecutedInBundles ?? 0) + executed
+        if let suite = openSuites.last, suite.name == suiteEnding {
+          openSuites.removeLast()
+          if Int(match.1) != log.xctestCases - suite.casesBefore { log.totalsDisagree = true }
         } else {
-          log.xctestExecuted += executed
+          log.totalsDisagree = true  // a total that belongs to no suite that is open
         }
+        suiteEnding = nil
       } else if line.contains("Test Suite '") || line.contains("Test Case '") {
         continue  // other XCTest lines, which Swift Testing's patterns must not read
+      } else if line.contains("Test run started.") {
+        if runOpenWithCasesBefore != nil { log.totalsDisagree = true }
+        runOpenWithCasesBefore = log.swiftTestingCases
       } else if let match = line.firstMatch(of: runFinished) {
-        log.swiftTestingTests += Int(match.1) ?? 0
         if match.2 == "failed" { log.totalsReportFailure = true }
+        if let before = runOpenWithCasesBefore, Int(match.1) == log.swiftTestingCases - before {
+          runOpenWithCasesBefore = nil
+        } else {
+          log.totalsDisagree = true
+        }
       } else if line.contains("Test run ") || line.contains("Test case ") {
-        continue  // "Test run started.", and the lines for one argument of a parameterised test
+        continue  // other lines about a run, and the lines for one argument of a parameterised test
       } else if let match = line.firstMatch(of: testFinished) {
         let name = String(match.1).replacing(caseCount, with: "")
         log.cases.append(Case(name: name, outcome: Outcome(rawValue: String(match.2))!))
         log.swiftTestingCases += 1
+        if runOpenWithCasesBefore == nil { log.totalsDisagree = true }
       } else if let match = line.firstMatch(of: testSkipped) {
         log.cases.append(Case(name: String(match.1), outcome: .skipped))
         log.swiftTestingCases += 1
+        if runOpenWithCasesBefore == nil { log.totalsDisagree = true }
       } else if let match = line.firstMatch(of: testStarted) {
         log.started.append(String(match.1))
       }
     }
+    if !openSuites.isEmpty || runOpenWithCasesBefore != nil { log.totalsDisagree = true }
     log.cases.sort()
     log.started.sort()
     return log
+  }
+
+  /// Whether a log is the tool's log of one mutant's test run: it starts
+  /// with that mutant's place and operator. The log of another mutant, or of
+  /// the baseline, does not.
+  public static func isLog(of key: MutantKey, _ raw: String) -> Bool {
+    let head = raw.withoutColour.lines.prefix(8)
+    return head.contains { $0.wholeMatch(of: #/Mutant:\s+(.+)/#).map { $0.1 == "\(key.path):\(key.line):\(key.column)" } ?? false }
+      && head.contains { $0.wholeMatch(of: #/Operator:\s+(\S+)/#).map { $0.1 == key.mutationOperator } ?? false }
   }
 }

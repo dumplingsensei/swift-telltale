@@ -66,6 +66,24 @@ import Testing
 }
 
 @Suite struct DiffScopeTests {
+  @Test func aHunkWithContextLinesGivesOnlyTheAddedLines() throws {
+    // What `GIT_DIFF_OPTS=--unified=1` would make of a change to line 2 of three.
+    let diff = "--- a/A.swift\n+++ b/A.swift\n@@ -1,3 +1,3 @@\n one\n-two\n+2\n three\n@@ -9,0 +10 @@\n+ten\n"
+    #expect(try Diff.changedSwiftLines(inUnifiedDiff: diff) == ["A.swift": [2, 10]])
+  }
+
+  @Test func aTargetAtThePackagesRootIsFoundByGitsPath() throws {
+    let layout = try PackageLayout(
+      describeJSON: Data(
+        #"""
+        {"targets":[{"name":"Lib","type":"library","path":".","sources":["Sources/Lib/Top.swift"]},
+        {"name":"T","type":"test","path":"Tests/T","sources":["T.swift"]}]}
+        """#.utf8))
+    #expect(layout.kind(of: "Sources/Lib/Top.swift") == .source)
+    #expect(layout.kind(of: "Tests/T/T.swift") == .test)
+    #expect(layout.kind(of: "Package.swift") == .other)
+  }
+
   @Test func aFileThatIsNotSwiftIsLeftOut() throws {
     let diff = "--- a/CMakeLists.txt\n+++ b/CMakeLists.txt\n@@ -1,0 +2 @@\n+  A.swift\n--- a/A.swift\n+++ b/A.swift\n@@ -1 +1 @@\n-a\n+b\n"
     #expect(try Diff.changedSwiftLines(inUnifiedDiff: diff) == ["A.swift": [1]])
@@ -171,11 +189,7 @@ import Testing
       ])
     #expect(log.started.count == 4)
     #expect(log.xctestCases == 3)
-    #expect(log.xctestExecuted == 3)
-    #expect(log.xctestExecutedInBundles == 3)
-    #expect(log.xctestExecutedInAll == 3)
     #expect(log.swiftTestingCases == 1)
-    #expect(log.swiftTestingTests == 1)
     #expect(log.countsMatchCases)
     #expect(log.unfinished.isEmpty)
     #expect(!log.anyFailure)
@@ -197,7 +211,7 @@ import Testing
     let quiet = Self.run().lines.filter { !$0.contains("Test Case '") && !$0.contains("Test totals()") }
     let log = TestLog.parse(quiet.joined(separator: "\n"))
     #expect(log.cases.isEmpty)
-    #expect(log.xctestExecuted == 3)
+    #expect(!log.countsMatchCases)
     #expect(!log.isWholeRun(of: Self.baseline))
   }
 
@@ -246,19 +260,62 @@ import Testing
     #expect(!enclosingClaimsMore.isWholeRun(of: Self.baseline))
   }
 
-  @Test func aLogWithoutEnclosingSuitesIsCountedByItsClasses() {
-    let log = TestLog.parse(Self.run().lines.filter { !$0.contains("All tests") && !$0.contains(".xctest'") }.joined(separator: "\n"))
-    #expect(log.xctestExecutedInAll == nil)
-    #expect(log.xctestExecutedInBundles == nil)
-    #expect(log.cases == Self.baseline.cases)
+  @Test func totalsThatAreWrongInWaysThatCancelOutAreSeen() {
+    // Two bundles with one test each. Their outer suites say 0 and 2, which add up to the right number.
+    func bundle(_ name: String, outer: Int) -> [String] {
+      [
+        "Test Suite 'All tests' started at 2026-12-09 12:00:00.000.",
+        "Test Suite '\(name)' started at 2026-12-09 12:00:00.000.",
+        "Test Case '-[M.\(name) test]' started.",
+        "Test Case '-[M.\(name) test]' passed (0.001 seconds).",
+        "Test Suite '\(name)' passed at 2026-12-09 12:00:00.001.",
+        "\t Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.001) seconds",
+        "Test Suite 'All tests' passed at 2026-12-09 12:00:00.001.",
+        "\t Executed \(outer) tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds",
+      ]
+    }
+    let right = TestLog.parse((bundle("A", outer: 1) + bundle("B", outer: 1)).joined(separator: "\n"))
+    #expect(right.countsMatchCases)
+    let cancelling = TestLog.parse((bundle("A", outer: 0) + bundle("B", outer: 2)).joined(separator: "\n"))
+    #expect(cancelling.cases == right.cases)
+    #expect(!cancelling.countsMatchCases)
+    #expect(!cancelling.isWholeRun(of: right))
+  }
+
+  @Test func aSuiteLeftOpenOrATestOutsideEverySuiteIsSeen() {
+    let noTotal = TestLog.parse(
+      Self.run().replacingOccurrences(
+        of: "Test Suite 'All tests' passed at 2026-12-09 12:01:48.250.\n\t Executed 1 test, with 0 failures (0 unexpected) in 0.000 (0.002) seconds\n",
+        with: ""))
+    #expect(noTotal.cases == Self.baseline.cases)
+    #expect(!noTotal.countsMatchCases)
+    #expect(!TestLog.parse("Test Case '-[M.C a]' passed (0.001 seconds).").countsMatchCases)
+    #expect(!TestLog.parse("Test alone() passed after 0.001 seconds.").countsMatchCases)
+  }
+
+  @Test func aLogIsTiedToItsMutantByItsFirstLines() {
+    let key = MutantKey(
+      path: "Sources/Lib/Lib.swift", line: 33, column: 3, mutationOperator: "ReplaceReturnValue", before: "n - 1",
+      after: "0")
+    let log = "Mutant:    Sources/Lib/Lib.swift:33:3\nOperator:  ReplaceReturnValue\nChange:    n - 1 → 0\n────\n" + Self.run()
+    #expect(TestLog.isLog(of: key, log))
+    var other = key
+    other.line = 34
+    #expect(!TestLog.isLog(of: other, log))
+    other = key
+    other.mutationOperator = "ChangeArithmeticOperator"
+    #expect(!TestLog.isLog(of: other, log))
+    #expect(!TestLog.isLog(of: key, Self.run()))  // the baseline's log names no mutant
   }
 
   @Test func readsSkipsAndLeavesOutLinesForOneArgument() {
     let log = TestLog.parse(
       """
+      Test Suite 'C' started at 2026-12-09 03:55:44.000.
       Test Case '-[M.C b]' skipped (0.001 seconds).
       Test Suite 'C' passed at 2026-12-09 03:55:44.514.
       \t Executed 1 test, with 1 test skipped and 0 failures (0 unexpected) in 6.321 (6.324) seconds
+      􀟈  Test run started.
       􀟈  Test each(value:) started.
       􀟈  Test case passing 1 argument value → 1 to each(value:) started.
       􁁛  Test case passing 1 argument value → 1 to each(value:) passed after 0.001 seconds.
@@ -280,7 +337,7 @@ import Testing
 
 @Suite struct ToolFilesTests {
   static let mutantLine = """
-    {"activated":true,"column":33,"endedBy":"exited","exitStatus":0,"kind":"mutant","line":925,\
+    {"activated":true,"column":33,"endedBy":"exited","exitStatus":0,"kind":"mutant","line":925,"switchID":"C_1_925_33",\
     "log":"a.log","mutationOperatorId":"RelationalOperatorReplacement","outcome":"passed","session":1,\
     "path":"Sources/B/C.swift","snapshot":{"after":"true","before":"self.count == c"}}
     """
@@ -313,7 +370,7 @@ import Testing
           key: MutantKey(
             path: "Sources/B/C.swift", line: 925, column: 33, mutationOperator: "RelationalOperatorReplacement",
             before: "self.count == c", after: "true"),
-          outcome: "passed", activated: true, endedBy: "exited", exitStatus: 0, log: "a.log")
+          outcome: "passed", activated: true, endedBy: "exited", exitStatus: 0, log: "a.log", switchID: "C_1_925_33")
       ])
   }
 
@@ -468,6 +525,21 @@ import Testing
     #expect(throws: CommandFailure.self) {
       try Shell.capture("/no/such/command", [], in: URL(fileURLWithPath: "/"))
     }
+  }
+
+  @Test func doesNotHandOnTheVariablesThatMoveGitOrTheBuild() throws {
+    setenv("GIT_DIFF_OPTS", "--unified=1", 1)
+    setenv("SWIFTPM_BUILD_DIR", "/elsewhere", 1)
+    setenv("TELLTALE_TEST_KEPT", "kept", 1)
+    defer {
+      unsetenv("GIT_DIFF_OPTS")
+      unsetenv("SWIFTPM_BUILD_DIR")
+      unsetenv("TELLTALE_TEST_KEPT")
+    }
+    let said = try Shell.capture(
+      "/bin/sh", ["-c", "echo ${GIT_DIFF_OPTS:-none} ${SWIFTPM_BUILD_DIR:-none} $TELLTALE_TEST_KEPT ${GIT_INDEX_FILE:-none}"],
+      in: URL(fileURLWithPath: "/"), environment: ["GIT_INDEX_FILE": "given"])
+    #expect(said == "none none kept given\n")
   }
 
   @Test func reportsTheSignalThatEndedACommand() throws {

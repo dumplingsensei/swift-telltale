@@ -64,6 +64,8 @@ private let logs: [String: TestLog] = [
     #expect(judge(result(key(1), "runtimeError", endedBy: "timedOut", exitStatus: nil, log: "crashed")).reason == .unexpectedResult)
     #expect(judge(result(key(1), "failed", endedBy: "exited", exitStatus: 0, log: "failed")).reason == .unexpectedResult)
     #expect(judge(result(key(1), "failed", endedBy: nil, exitStatus: 1, log: "failed")).reason == .unexpectedResult)
+    // Ended by itself, with no status given.
+    #expect(judge(result(key(1), "runtimeError", endedBy: "exited", exitStatus: nil, log: "crashed")).reason == .unexpectedResult)
   }
 
   @Test func aNameThatAlsoStandsForATestThatDidNotPassIsNoEvidence() {
@@ -150,7 +152,8 @@ private let logs: [String: TestLog] = [
     sharedSwitch: Set<MutantKey> = [], switchIDs: [MutantKey: String] = [:]
   ) -> [MutantKey: Judgement] {
     Compose.judgements(
-      listed: listed, tested: tested ?? listed, results: results, log: log(named:), baseline: baseline,
+      listed: listed, tested: tested ?? listed, results: results, log: { $0.log.flatMap(log(named:)) },
+      baseline: baseline,
       blamed: blamed, sharedSwitch: sharedSwitch, switchIDs: switchIDs, timeoutSeconds: 20)
   }
   private func killed(_ key: MutantKey) -> ToolResult { result(key, "failed", exitStatus: 1, log: "failed") }
@@ -176,6 +179,8 @@ private let logs: [String: TestLog] = [
     other.switchID = "another"
     let mismatch = judgements(listed: [key(1)], results: [other], switchIDs: [key(1): "planned"])
     #expect(mismatch[key(1)]?.reason == .unexpectedResult)
+    other.switchID = nil
+    #expect(judgements(listed: [key(1)], results: [other], switchIDs: [key(1): "planned"])[key(1)]?.reason == .unexpectedResult)
     other.switchID = "planned"
     #expect(judgements(listed: [key(1)], results: [other], switchIDs: [key(1): "planned"])[key(1)]?.verdict == .killed)
 
@@ -382,6 +387,19 @@ private let logs: [String: TestLog] = [
     _ = try git.text("add", ".gitattributes")
     _ = try git.text("commit", "--quiet", "--no-gpg-sign", "-m", "attributes")
     #expect(throws: CommandFailure.self) { try git.offer(lines: ["A.swift": [2]]) }
+  }
+
+  @Test func offersEvenWhereTheUsersSettingsTurnReplacementsOff() throws {
+    let git = try repository(["A.swift": "a\nb\n"])
+    defer { try? FileManager.default.removeItem(at: git.directory) }
+    _ = try git.text("config", "core.useReplaceRefs", "false")
+    #expect(try git.replacements().isEmpty)
+    try git.followReplacements()
+    let base = try git.offer(lines: ["A.swift": [2]])
+    #expect(try git.replacements().count == 1)
+    // A plain git call in the folder, as the tool makes them, sees the base under the commit.
+    let plain = try Shell.capture(git.executable, ["merge-base", base, "HEAD"], in: git.directory)
+    #expect(plain.trimmingCharacters(in: .whitespacesAndNewlines) == base)
   }
 
   @Test func knowsWhatACommitTracks() throws {

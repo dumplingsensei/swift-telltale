@@ -125,6 +125,11 @@ public struct MutantsRun {
     }
     let head = try git.commit("HEAD")
     // Two names this run needs for itself in the clones. A project that tracks either would not be built as it is.
+    guard try git.replacements().isEmpty else {
+      throw UsageError(
+        "The repository replaces commits with others (git replace). A clone does not carry that, so it would "
+          + "not build what this repository shows. That is not supported.")
+    }
     for name in ["muter-mappings.json", ".build"] where try git.tracks(name, at: head) {
       throw UsageError(
         "The project tracks \(name), which the tool or the build writes in every clone. That is not supported.")
@@ -269,8 +274,13 @@ public struct MutantsRun {
         return finish(
           Compose.judgements(
             listed: listed ?? ran.tested, tested: ran.tested, results: ran.results.mutants,
-            log: { name in
-              (try? String(contentsOf: ran.logs.appendingPathComponent(name), encoding: .utf8)).map(TestLog.parse)
+            log: { result in
+              // The log a result names has to be that mutant's own, by what its first lines say.
+              guard let name = result.log,
+                let text = try? String(contentsOf: ran.logs.appendingPathComponent(name), encoding: .utf8),
+                TestLog.isLog(of: result.key, text)
+              else { return nil }
+              return TestLog.parse(text)
             }, baseline: ran.baseline, blamed: blamed, sharedSwitch: ran.sharedSwitch, switchIDs: ran.switchIDs,
             timeoutSeconds: ran.results.timeoutSeconds))
       }
@@ -287,6 +297,7 @@ public struct MutantsRun {
     let files = FileManager.default
     let cloneFolder = folder.appendingPathComponent(name)
     let clone = try git.clone(to: cloneFolder, at: head)
+    try clone.followReplacements()
 
     var offered: [String: Set<Int>] = [:]
     for (path, lines) in changedSource {
@@ -447,7 +458,9 @@ public struct Scrubber: Sendable {
   }
 
   /// For text the wrapper wrote around a message of the compiler or the
-  /// tool: the same, and any other absolute path is cut down to its last part.
+  /// tool: the same, and another absolute path is cut down to its last part
+  /// where it can be told to be one, which is when it has two parts or more
+  /// and no space. This is a best effort on free text, not a guarantee.
   public func message(_ text: String) -> String {
     self(text).replacing(#/(^|[^\w<>.])/(?:[^\s/:'"]+/)+/#) { String($0.1) }
   }
