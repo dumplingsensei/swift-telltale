@@ -369,13 +369,16 @@ Step 4, line coverage, is done (2026-12-09). Full report:
 `ACCEPTANCE.md` there.
 
 - The wrapper's run of the unchanged project gathers coverage. A mutant
-  that would be "survived" is "not reached" if no part of its line ran.
+  that would be "survived" is "not reached" if no code on its line ran.
+- A line is read stretch by stretch, from the points where the count
+  changes. The count `llvm-cov` shows beside a line is 0 for some lines
+  that ran, and a review showed mutants called "not reached" because of it.
 - Coverage is checked against the mutants before it is used: a killed
   mutant's line has to have run. Where a file's coverage says otherwise it
-  is not used.
+  is not used. The check is narrow, and a file can pass it and be wrong.
 - In a package made for it, 6 mutants below a return that every test takes
   moved from survived to not reached. On #885 all 12 survivors are on lines
-  that ran, so there the tests run the changed code and do not mind.
+  of which some code ran.
 - Coverage sees `@_alwaysEmitIntoClient` bodies: the four mutants of #888
   that tests kill are on lines it has as run. The plan was unsure of that.
 - The coverage file `swift test` writes holds one test bundle's sources
@@ -385,6 +388,9 @@ Open after steps 3 and 4:
 
 - On a line where only part ran, a mutant in the other part is still
   "survived".
+- Coverage is of another build and another run than the mutants'. Code
+  that behaves differently when coverage is gathered can be called "not
+  reached" when it ran.
 - A line is the unit of leaving out, so mutants that compile are lost with
   one on their line that does not.
 - Flaky tests are not handled.

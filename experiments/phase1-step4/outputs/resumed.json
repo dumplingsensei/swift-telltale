@@ -1,0 +1,152 @@
+{
+  "attempts" : [
+    {
+      "ended" : "ran",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "sameInInstrumentedBuild" : true,
+    "skipped" : 0,
+    "tests" : 2
+  },
+  "commit" : "cb5c2d357f15ca629b193a362cf2dd9e7c58d8d7",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 0,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 6,
+      "changedInTestFiles" : 5,
+      "withMutants" : 4,
+      "withoutMutants" : 2
+    },
+    "mutants" : {
+      "killed" : 1,
+      "notDeterminable" : 0,
+      "notReached" : 2,
+      "survived" : 4,
+      "testedButNotReported" : 0,
+      "total" : 7
+    }
+  },
+  "coverage" : {
+    "filesNotUsed" : [
+
+    ],
+    "read" : true
+  },
+  "files" : [
+    {
+      "changedLines" : 6,
+      "lines" : [
+        {
+          "line" : 1,
+          "mutants" : [
+            {
+              "after" : "0",
+              "before" : "3",
+              "column" : 29,
+              "mutationOperator" : "ReplaceReturnValue",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "public func seed() -> Int { 3 }"
+        },
+        {
+          "line" : 3,
+          "mutants" : [
+            {
+              "after" : "||",
+              "before" : "&&",
+              "column" : 12,
+              "mutationOperator" : "ChangeLogicalConnector",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            }
+          ],
+          "text" : "_ = left && ("
+        },
+        {
+          "line" : 4,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "seed() == 0",
+              "column" : 5,
+              "detail" : "a test entered the block it is in, and no code on its line ran in the unchanged project's test run",
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : false,
+              "verdict" : "notReached"
+            },
+            {
+              "after" : "false",
+              "before" : "seed() == 0",
+              "column" : 16,
+              "detail" : "a test entered the block it is in, and no code on its line ran in the unchanged project's test run",
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : false,
+              "verdict" : "notReached"
+            }
+          ],
+          "text" : "seed() == 0"
+        },
+        {
+          "line" : 5,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "_ = left && ( seed() == 0 );",
+              "column" : 6,
+              "mutationOperator" : "RemoveSideEffects",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "0",
+              "before" : "n + 45",
+              "column" : 13,
+              "mutationOperator" : "ReplaceReturnValue",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "-",
+              "before" : "+",
+              "column" : 15,
+              "mutationOperator" : "ChangeArithmeticOperator",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            }
+          ],
+          "text" : "); return n + 45"
+        }
+      ],
+      "linesWithoutMutants" : [
+        [
+          2,
+          2
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "path" : "Sources/Lib/Lib.swift"
+    }
+  ],
+  "mergeBase" : "66dc3968dad29935944f7d99b7e62b271ea3d632",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+
+  ],
+  "tool" : {
+    "executableSHA256" : "6fa643f53b31eeace9384a9ffbed99f268b128ea6248f463c5d77e392faf9eaa",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407",
+    "version" : "0.1.0"
+  }
+}

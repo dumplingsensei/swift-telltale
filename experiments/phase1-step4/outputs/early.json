@@ -78,7 +78,7 @@
               "after" : "0",
               "before" : "value + 1",
               "column" : 10,
-              "detail" : "a test entered the block it is in, and no part of its line ran in the unchanged project's test run",
+              "detail" : "a test entered the block it is in, and no code on its line ran in the unchanged project's test run",
               "mutationOperator" : "ReplaceReturnValue",
               "ranInBaseline" : false,
               "verdict" : "notReached"
@@ -87,7 +87,7 @@
               "after" : "-",
               "before" : "+",
               "column" : 16,
-              "detail" : "a test entered the block it is in, and no part of its line ran in the unchanged project's test run",
+              "detail" : "a test entered the block it is in, and no code on its line ran in the unchanged project's test run",
               "mutationOperator" : "ChangeArithmeticOperator",
               "ranInBaseline" : false,
               "verdict" : "notReached"
@@ -132,7 +132,7 @@
               "after" : "0",
               "before" : "value + 1",
               "column" : 10,
-              "detail" : "a test entered the block it is in, and no part of its line ran in the unchanged project's test run",
+              "detail" : "a test entered the block it is in, and no code on its line ran in the unchanged project's test run",
               "mutationOperator" : "ReplaceReturnValue",
               "ranInBaseline" : false,
               "verdict" : "notReached"
@@ -141,7 +141,7 @@
               "after" : "-",
               "before" : "+",
               "column" : 16,
-              "detail" : "a test entered the block it is in, and no part of its line ran in the unchanged project's test run",
+              "detail" : "a test entered the block it is in, and no code on its line ran in the unchanged project's test run",
               "mutationOperator" : "ChangeArithmeticOperator",
               "ranInBaseline" : false,
               "verdict" : "notReached"
@@ -200,7 +200,7 @@
               "after" : "0",
               "before" : "value + 1",
               "column" : 10,
-              "detail" : "a test entered the block it is in, and no part of its line ran in the unchanged project's test run",
+              "detail" : "a test entered the block it is in, and no code on its line ran in the unchanged project's test run",
               "mutationOperator" : "ReplaceReturnValue",
               "ranInBaseline" : false,
               "verdict" : "notReached"
@@ -209,7 +209,7 @@
               "after" : "-",
               "before" : "+",
               "column" : 16,
-              "detail" : "a test entered the block it is in, and no part of its line ran in the unchanged project's test run",
+              "detail" : "a test entered the block it is in, and no code on its line ran in the unchanged project's test run",
               "mutationOperator" : "ChangeArithmeticOperator",
               "ranInBaseline" : false,
               "verdict" : "notReached"

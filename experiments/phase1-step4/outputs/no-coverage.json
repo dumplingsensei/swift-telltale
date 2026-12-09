@@ -1,0 +1,305 @@
+{
+  "attempts" : [
+    {
+      "ended" : "ran",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "sameInInstrumentedBuild" : true,
+    "skipped" : 0,
+    "tests" : 4
+  },
+  "commit" : "97c87accab8ab1d9a65778c3a86170ac8bb4c610",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 5,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 30,
+      "changedInTestFiles" : 7,
+      "withMutants" : 9,
+      "withoutMutants" : 16
+    },
+    "mutants" : {
+      "killed" : 7,
+      "notDeterminable" : 0,
+      "notReached" : 4,
+      "survived" : 9,
+      "testedButNotReported" : 0,
+      "total" : 20
+    }
+  },
+  "coverage" : {
+    "filesNotUsed" : [
+
+    ],
+    "read" : false,
+    "whyNot" : "the test run left no profile data"
+  },
+  "files" : [
+    {
+      "changedLines" : 30,
+      "lines" : [
+        {
+          "line" : 2,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "value == 0",
+              "column" : 6,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "verdict" : "survived"
+            },
+            {
+              "after" : "false",
+              "before" : "value == 0",
+              "column" : 16,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "verdict" : "killed"
+            },
+            {
+              "after" : "0",
+              "before" : "42",
+              "column" : 26,
+              "mutationOperator" : "ReplaceReturnValue",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "if value == 0 { return 42 }"
+        },
+        {
+          "line" : 3,
+          "mutants" : [
+            {
+              "after" : "0",
+              "before" : "value + 1",
+              "column" : 10,
+              "mutationOperator" : "ReplaceReturnValue",
+              "verdict" : "survived"
+            },
+            {
+              "after" : "-",
+              "before" : "+",
+              "column" : 16,
+              "mutationOperator" : "ChangeArithmeticOperator",
+              "verdict" : "survived"
+            }
+          ],
+          "text" : "return value + 1"
+        },
+        {
+          "line" : 8,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "value == 0",
+              "column" : 6,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "verdict" : "survived"
+            },
+            {
+              "after" : "false",
+              "before" : "value == 0",
+              "column" : 16,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "verdict" : "killed"
+            },
+            {
+              "after" : "0",
+              "before" : "42",
+              "column" : 26,
+              "mutationOperator" : "ReplaceReturnValue",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "if value == 0 { return 42 }"
+        },
+        {
+          "line" : 9,
+          "mutants" : [
+            {
+              "after" : "0",
+              "before" : "value + 1",
+              "column" : 10,
+              "mutationOperator" : "ReplaceReturnValue",
+              "verdict" : "survived"
+            },
+            {
+              "after" : "-",
+              "before" : "+",
+              "column" : 16,
+              "mutationOperator" : "ChangeArithmeticOperator",
+              "verdict" : "survived"
+            }
+          ],
+          "text" : "return value + 1"
+        },
+        {
+          "line" : 14,
+          "mutants" : [
+            {
+              "after" : "0",
+              "before" : "a + b",
+              "column" : 3,
+              "mutationOperator" : "ReplaceReturnValue",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "a + b"
+        },
+        {
+          "line" : 19,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "value == 0",
+              "column" : 6,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "verdict" : "survived"
+            },
+            {
+              "after" : "false",
+              "before" : "value == 0",
+              "column" : 16,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "verdict" : "killed"
+            },
+            {
+              "after" : "0",
+              "before" : "42",
+              "column" : 26,
+              "mutationOperator" : "ReplaceReturnValue",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "if value == 0 { return 42 }"
+        },
+        {
+          "line" : 20,
+          "mutants" : [
+            {
+              "after" : "0",
+              "before" : "value + 1",
+              "column" : 10,
+              "mutationOperator" : "ReplaceReturnValue",
+              "verdict" : "survived"
+            },
+            {
+              "after" : "-",
+              "before" : "+",
+              "column" : 16,
+              "mutationOperator" : "ChangeArithmeticOperator",
+              "verdict" : "survived"
+            }
+          ],
+          "text" : "return value + 1"
+        },
+        {
+          "line" : 24,
+          "mutants" : [
+            {
+              "after" : "0",
+              "before" : "x + 1",
+              "column" : 3,
+              "mutationOperator" : "ReplaceReturnValue",
+              "verdict" : "notReached"
+            },
+            {
+              "after" : "-",
+              "before" : "+",
+              "column" : 5,
+              "mutationOperator" : "ChangeArithmeticOperator",
+              "verdict" : "notReached"
+            }
+          ],
+          "text" : "x + 1"
+        },
+        {
+          "line" : 29,
+          "mutants" : [
+            {
+              "after" : "0",
+              "before" : "x + 1",
+              "column" : 3,
+              "mutationOperator" : "ReplaceReturnValue",
+              "verdict" : "notReached"
+            },
+            {
+              "after" : "-",
+              "before" : "+",
+              "column" : 5,
+              "mutationOperator" : "ChangeArithmeticOperator",
+              "verdict" : "notReached"
+            }
+          ],
+          "text" : "x + 1"
+        }
+      ],
+      "linesWithoutMutants" : [
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          21,
+          21
+        ],
+        [
+          23,
+          23
+        ],
+        [
+          25,
+          25
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          30,
+          30
+        ]
+      ],
+      "path" : "Sources/Lib/Lib.swift"
+    }
+  ],
+  "mergeBase" : "cd087945a486d5b2a9f6edb5e21f79bd75767ba0",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+    "--disable-code-coverage"
+  ],
+  "tool" : {
+    "executableSHA256" : "6fa643f53b31eeace9384a9ffbed99f268b128ea6248f463c5d77e392faf9eaa",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407",
+    "version" : "0.1.0"
+  }
+}
