@@ -23,8 +23,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE.parent / "phase1-step3"))
-sys.path.insert(0, str(HERE.parent / "phase1-step4"))
-import accept as step3  # noqa: E402
+import accept as step3  # noqa: E402  (step 3's runner; step 4's, loaded below by its path, imports the same module)
 import importlib.util  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("step4", HERE.parent / "phase1-step4" / "accept.py")
