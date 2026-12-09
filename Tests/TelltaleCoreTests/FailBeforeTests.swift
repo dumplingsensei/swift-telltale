@@ -215,6 +215,11 @@ import Testing
     #expect(FailBeforeRun.holdsTestCode("@Suite struct Checks {}"))
     #expect(!FailBeforeRun.holdsTestCode("import Foundation\npublic func testing() -> Bool { true }\nlet importXCTestLater = 1"))
     #expect(!FailBeforeRun.holdsTestCode("import TestingSupport\nstruct Suite {}"))
+    // An Objective-C file imports XCTest in its own ways.
+    #expect(FailBeforeRun.holdsTestCode("@import XCTest;\n@implementation RootChecks\n@end"))
+    #expect(FailBeforeRun.holdsTestCode("#import <XCTest/XCTest.h>"))
+    #expect(FailBeforeRun.isSourceCode("Sources/ObjCSupport/ObjCSupport.m") && FailBeforeRun.isSourceCode("Sources/Lib/Lib.swift"))
+    #expect(!FailBeforeRun.isSourceCode("README.md") && !FailBeforeRun.isSourceCode("Fixtures/expected.txt"))
     // A comment that names one of them is no test code.
     #expect(!FailBeforeRun.holdsTestCode("// This constant is covered by XCTestCase assertions.\n  /// See `@Test`.\npublic let limit = 3"))
   }
@@ -322,6 +327,8 @@ import Testing
     #expect(
       FailBeforeRun.listArguments(["--traits", "A,B", "--filter", "^(HeapTests)\\.", "--skip=Slow", "--skip", "X", "--verbose", "--filter=Y", "-j", "4"])
         == ["--traits", "A,B", "-j", "4"])
+    // So would naming one test product of several.
+    #expect(FailBeforeRun.listArguments(["--test-product", "LibTests", "--test-product=NewTests", "-c", "debug"]) == ["-c", "debug"])
     // A switch that turns a test library off would take its tests out of the list.
     #expect(FailBeforeRun.listArguments(["--disable-swift-testing", "--enable-xctest", "--no-enable-swift-testing", "-c", "release"]) == ["-c", "release"])
     // A flag for the compiler is kept, whatever it reads like.
@@ -385,9 +392,30 @@ import Testing
     #expect(layout.ownership(of: "fixture.txt") == .unclear)
     #expect(layout.ownership(of: "Sources/Lib/Lib.swift") == .notTests)
     // A file's target, with the target's sources: where test code that the file is part of can be.
-    #expect(layout.target(of: "Tests/LibTests/Support/S.swift")?.target.name == "Support")
-    #expect(layout.target(of: "Tests/LibTests/Support/New.swift")?.sources == ["Tests/LibTests/Support/S.swift"])
+    #expect(layout.target(of: "Tests/LibTests/Support/S.swift")?.name == "Support")
+    #expect(layout.target(of: "Sources/Lib/New.swift")?.name == "Lib")  // in the folder of one target only
+    // In the folder of two targets and a source of neither: whose it is, is not known.
+    #expect(layout.target(of: "Tests/LibTests/Support/New.swift") == nil)
     #expect(layout.target(of: "README.md") == nil)
+  }
+
+  @Test func aTargetIsLookedAtWithWhatItDependsOn() throws {
+    // `Checks` has a class that inherits from one of `Base`, which imports XCTest. Two targets share a folder.
+    let layout = try PackageLayout(
+      describeJSON: Data(
+        #"""
+        {"targets":[{"name":"Lib","type":"library","path":"Sources/Lib","sources":["Lib.swift"]},
+        {"name":"Base","type":"library","path":"Sources/Base","sources":["Root.swift"],"target_dependencies":["Lib"]},
+        {"name":"Checks","type":"library","path":"Sources/Checks","sources":["Shared.swift"],"target_dependencies":["Base"]},
+        {"name":"One","type":"library","path":"Shared","sources":["One.swift"]},
+        {"name":"Other","type":"library","path":"Shared","sources":["Other.swift"]}]}
+        """#.utf8))
+    let checks = try #require(layout.target(of: "Sources/Checks/Shared.swift"))
+    #expect(layout.withDependencies(checks).map(\.target) == ["Base", "Checks", "Lib"])
+    #expect(layout.withDependencies(checks).first?.sources == ["Sources/Base/Root.swift"])
+    #expect(layout.withDependencies(try #require(layout.target(of: "Sources/Lib/Lib.swift"))).map(\.target) == ["Lib"])
+    #expect(layout.target(of: "Shared/One.swift")?.name == "One")
+    #expect(layout.target(of: "Shared/Example.swift") == nil)
   }
 
   @Test func aResourceIsItsTargets() throws {
