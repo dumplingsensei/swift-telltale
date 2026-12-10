@@ -68,8 +68,13 @@ done: a check's reason is one code span where its line fits, a backtick
 with a combining mark no longer ends a code span early, a telltale from
 the cache checked a change with source lines, and a change to
 `Sources/` alone started the run that makes the caches. All ten of its
-expectations pass (`experiments/phase3-step5/REPORT.md`). The next step
-is not chosen. Update this line whenever the state changes, so the file stays the place to start from.
+expectations pass (`experiments/phase3-step5/REPORT.md`). Step 6 of
+Phase 3 is done: on GitHub, with telltale from the cache, 99.5 % of
+what the first pass of the two checks took over a pass after a build
+was in `swift package describe`, 7.2 and 4.4 seconds where four later
+ones took 0.5. Whether it is paid once in a job, and what a build does,
+its rules do not say (`experiments/phase3-step6/REPORT.md`). The next
+step is not chosen. Update this line whenever the state changes, so the file stays the place to start from.
 
 This file is the brief for whoever picks the project up, agent or human, with no
 other context. It records what we are building, why, what is already known, and
@@ -731,6 +736,45 @@ Report: `experiments/phase2-step2/REPORT.md`.
   comes after in its sentence, and is a rule about words only.
 - `receipt.json` and `receipt.sarif` are as they were, byte for byte.
 
+Step 6 is done (2026-12-11). Full report:
+`experiments/phase3-step6/REPORT.md`. It changes neither the tool nor
+the default branch's workflows.
+
+- Wrappers of `git`, `swift` and `telltale` logged each call, and a
+  sampler the process list. On this machine each check took about 1.5
+  seconds, with `HOME` set to a new empty folder too: the slowdown did
+  not show.
+- One run on GitHub, of pull request 27, which is not for merging: its
+  own workflow ran the checks three times, with telltale from the
+  cache. Pass A, as the workflow runs them: 8.456 and 7.165 seconds.
+  Pass B, right after: 1.693 and 3.626. Pass C, after a build of
+  telltale: 1.507 and 3.451.
+- Of A − C, 10.663 seconds summed over the two checks, 10.611 were in
+  `swift package describe`: 7.215 and 4.376 in A, 0.474 to 0.515 in the
+  four after.
+- In the slow describes the sampler saw `xcrun` start `xcodebuild` for
+  each of five tools it looked up, and in the first a compile of the
+  manifest of about 3.5 seconds. Given as seen, not as causes.
+- The rule of "once or every time" says neither: fail-before in B was
+  3.626, between its bounds, which were set on the whole check before
+  the pull request's shape was known. Pass C's rule is not read, since B
+  was not slow.
+
+Open after step 6:
+
+- Why `xcrun` started `xcodebuild` in the first two describes of a job
+  and not in the later ones, and why the manifest's compile took 3.5
+  seconds in the first. Not known. A describe in the setup before the
+  checks would move the time, and the run does not show that one is
+  enough.
+- telltale looks whether a command has ended every 50 ms. The gaps
+  between its calls came to 2.3 to 2.6 seconds of fail-before on a
+  change of 11 files; how much of that is the wait is not measured.
+- The setup took 106 seconds in step 6's run: 88.3 fetching the
+  toolchain's cache, where steps 4 and 5 took 14.2 to 37.3, and about
+  16 in `swift --version; xcodebuild -version`, where step 5's first run
+  took about 4.
+
 The brief for the phase, as first written: One JSON file plus a Markdown
 summary that fits on one screen. Also emit SARIF, so GitHub shows survivors as annotations in the
 diff, and an in-toto test-result statement. Sections: commands run and their
@@ -920,6 +964,45 @@ Open after step 5:
   done once on a runner. Not looked into.
 - Fetching the toolchain's cache took 37.3 seconds in one run, and 14.2
   to 20.4 in five others.
+
+Step 6 is done (2026-12-11). Full report:
+`experiments/phase3-step6/REPORT.md`. It changes neither the tool nor
+the default branch's workflows.
+
+- Wrappers of `git`, `swift` and `telltale` logged each call, and a
+  sampler the process list. On this machine each check took about 1.5
+  seconds, with `HOME` set to a new empty folder too: the slowdown did
+  not show.
+- One run on GitHub, of pull request 27, which is not for merging: its
+  own workflow ran the checks three times, with telltale from the
+  cache. Pass A, as the workflow runs them: 8.456 and 7.165 seconds.
+  Pass B, right after: 1.693 and 3.626. Pass C, after a build of
+  telltale: 1.507 and 3.451.
+- Of A − C, 10.663 seconds summed over the two checks, 10.611 were in
+  `swift package describe`: 7.215 and 4.376 in A, 0.474 to 0.515 in the
+  four after.
+- In the slow describes the sampler saw `xcrun` start `xcodebuild` for
+  each of five tools it looked up, and in the first a compile of the
+  manifest of about 3.5 seconds. Given as seen, not as causes.
+- The rule of "once or every time" says neither: fail-before in B was
+  3.626, between its bounds, which were set on the whole check before
+  the pull request's shape was known. Pass C's rule is not read, since B
+  was not slow.
+
+Open after step 6:
+
+- Why `xcrun` started `xcodebuild` in the first two describes of a job
+  and not in the later ones, and why the manifest's compile took 3.5
+  seconds in the first. Not known. A describe in the setup before the
+  checks would move the time, and the run does not show that one is
+  enough.
+- telltale looks whether a command has ended every 50 ms. The gaps
+  between its calls came to 2.3 to 2.6 seconds of fail-before on a
+  change of 11 files; how much of that is the wait is not measured.
+- The setup took 106 seconds in step 6's run: 88.3 fetching the
+  toolchain's cache, where steps 4 and 5 took 14.2 to 37.3, and about
+  16 in `swift --version; xcodebuild -version`, where step 5's first run
+  took about 4.
 
 The brief for the phase, as first written: Run on pull requests, read
 configuration from the base branch, post one comment that updates in place.

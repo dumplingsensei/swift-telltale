@@ -1,0 +1,1410 @@
+@ 1796934635.466
+86 1 17.0 11472 02:31 fseventsd
+97     1   2.0  11408 02:31 /usr/libexec/amfid
+109     1   1.6  56112 02:31 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6448 02:31 /usr/libexec/sandboxd
+161     1   0.0  19920 02:31 /usr/libexec/trustd
+191     1   0.0   8480 02:31 /usr/libexec/trustdFileHelper
+224     1   0.0  57008 02:30 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:29 /usr/libexec/trustd --agent
+311     1   0.0  78672 02:28 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.9  20720 02:28 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:19 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:19 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1010 1008 37.2 137632 01:50 Runner.Worker
+1567     1  67.6  10224 01:30 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2371  2367   0.0   4672 00:00 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+@ 1796934635.762
+86 1 17.4 11456 02:31 fseventsd
+97     1   0.7  11408 02:31 /usr/libexec/amfid
+109     1  16.9  56112 02:31 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6448 02:31 /usr/libexec/sandboxd
+161     1   0.0  19920 02:31 /usr/libexec/trustd
+191     1   0.0   8480 02:31 /usr/libexec/trustdFileHelper
+224     1   0.0  57008 02:30 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:29 /usr/libexec/trustd --agent
+311     1   0.3  78976 02:28 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.3  20720 02:28 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:19 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:19 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1010 1008 31.4 137952 01:50 Runner.Worker
+1567     1  82.1  10288 01:30 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2371  2367   1.0   5312 00:00 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+@ 1796934636.015
+86 1 14.7 11472 02:32 fseventsd
+97     1   0.2  11408 02:32 /usr/libexec/amfid
+109     1  16.7  56112 02:32 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6448 02:32 /usr/libexec/sandboxd
+161     1   0.0  19920 02:32 /usr/libexec/trustd
+191     1   0.0   8480 02:32 /usr/libexec/trustdFileHelper
+224     1   0.0  57008 02:31 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:30 /usr/libexec/trustd --agent
+311     1   0.3  79024 02:29 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.1  20720 02:29 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:20 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:20 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1010 1008 11.8 137952 01:51 Runner.Worker
+1567     1  73.7  10224 01:31 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2371  2367   0.8   5344 00:01 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+@ 1796934636.270
+97     1   0.0  11408 02:32 /usr/libexec/amfid
+109     1  14.4  59680 02:32 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6448 02:32 /usr/libexec/sandboxd
+161     1   0.0  19920 02:32 /usr/libexec/trustd
+191     1   0.0   8480 02:32 /usr/libexec/trustdFileHelper
+224     1   0.0  57008 02:31 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:30 /usr/libexec/trustd --agent
+311     1   2.1  81024 02:29 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   1.2  20720 02:29 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:20 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:20 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1010 1008 8.7 137984 01:51 Runner.Worker
+1567     1  34.3  10112 01:31 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2371  2367   0.9   5376 00:01 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+2452 1 7.7 10864 00:00 mdworker_shared
+2453 1 6.6 9488 00:00 mdworker_shared
+2456 1 7.5 10864 00:00 mdworker_shared
+2458 1 6.8 8784 00:00 mdworker_shared
+2460 1 7.7 8784 00:00 mdworker_shared
+2462 1 7.3 10832 00:00 mdworker_shared
+2465 1 8.1 10864 00:00 mdworker_shared
+2466 1 7.9 8896 00:00 mdworker_shared
+2467 1 8.0 10816 00:00 mdworker_shared
+@ 1796934636.553
+97     1   0.0  11408 02:32 /usr/libexec/amfid
+109     1   8.8  59696 02:32 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6448 02:32 /usr/libexec/sandboxd
+161     1   0.0  19920 02:32 /usr/libexec/trustd
+191     1   0.0   8480 02:32 /usr/libexec/trustdFileHelper
+224     1   0.0  57008 02:31 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:30 /usr/libexec/trustd --agent
+311     1  11.8  86336 02:29 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.4  20720 02:29 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:20 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:20 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1010 1008 23.0 138688 01:51 Runner.Worker
+1567     1  12.9  10112 01:31 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2371  2367   8.4  40128 00:01 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+@ 1796934636.780
+97     1   1.2  11408 02:32 /usr/libexec/amfid
+109     1   3.3  59696 02:32 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6352 02:32 /usr/libexec/sandboxd
+161     1   0.3  19920 02:32 /usr/libexec/trustd
+191     1   0.0   8480 02:32 /usr/libexec/trustdFileHelper
+224     1   0.0  57008 02:31 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:30 /usr/libexec/trustd --agent
+311     1   4.7  86480 02:29 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.1  20720 02:29 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:20 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:20 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1010 1008 13.7 138688 01:51 Runner.Worker
+1567     1   4.8  10112 01:31 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2371  2367   3.7  40160 00:01 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+2511  2507  13.8  13504 00:00 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+2512  2511   1.2   4848 00:00 /usr/bin/xcrun --sdk macosx --show-sdk-platform-path
+2513  2512   6.6  23296 00:00 /Applications/Xcode_26.3.0.app/Contents/Developer/usr/bin/xcodebuild -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -version PlatformPath
+@ 1796934637.039
+97     1   0.4  11408 02:33 /usr/libexec/amfid
+109     1   7.5  62800 02:33 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6352 02:33 /usr/libexec/sandboxd
+161     1   0.1  19920 02:33 /usr/libexec/trustd
+191     1   0.0   8480 02:33 /usr/libexec/trustdFileHelper
+224     1   0.0  57008 02:32 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:31 /usr/libexec/trustd --agent
+311     1   2.5  87120 02:30 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.7  20720 02:30 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:21 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:21 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1010 1008 5.1 138688 01:52 Runner.Worker
+1567     1   1.8  10112 01:32 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2371  2367   1.4  40160 00:02 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+2450 1 6.8 25424 00:01 mdworker_shared
+2453 1 6.9 24976 00:01 mdworker_shared
+2459 1 6.6 25792 00:01 mdworker_shared
+2460 1 5.6 26688 00:01 mdworker_shared
+2464 1 6.4 25344 00:01 mdworker_shared
+2465 1 5.5 26640 00:01 mdworker_shared
+2466 1 6.1 25280 00:01 mdworker_shared
+2511  2507   5.1  13504 00:01 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+2512  2511   0.4   4848 00:01 /usr/bin/xcrun --sdk macosx --show-sdk-platform-path
+2513  2512  60.8  92480 00:01 /Applications/Xcode_26.3.0.app/Contents/Developer/usr/bin/xcodebuild -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -version PlatformPath
+@ 1796934637.265
+97     1   0.1  11408 02:33 /usr/libexec/amfid
+109     1  13.3  64384 02:33 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6352 02:33 /usr/libexec/sandboxd
+161     1   0.0  19920 02:33 /usr/libexec/trustd
+191     1   0.0   8480 02:33 /usr/libexec/trustdFileHelper
+224     1   0.0  57008 02:32 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:31 /usr/libexec/trustd --agent
+311     1   1.3  87504 02:30 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.3  20720 02:30 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:21 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:21 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.6  10112 01:32 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2371  2367   0.5  40160 00:02 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+2450 1 6.1 25632 00:01 mdworker_shared
+2454 1 15.1 28160 00:01 mdworker_shared
+2456 1 12.2 28528 00:01 mdworker_shared
+2458 1 15.5 28736 00:01 mdworker_shared
+2459 1 6.6 25824 00:01 mdworker_shared
+2460 1 13.7 28432 00:01 mdworker_shared
+2462 1 12.2 28000 00:01 mdworker_shared
+2465 1 13.4 26800 00:01 mdworker_shared
+2511  2507   2.5  13888 00:01 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+2519  2511   0.0   4320 00:00 (swift-frontend)
+@ 1796934637.564
+97     1   0.0  11408 02:33 /usr/libexec/amfid
+109     1  19.4  72208 02:33 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6352 02:33 /usr/libexec/sandboxd
+161     1   0.0  19920 02:33 /usr/libexec/trustd
+191     1   0.0   8480 02:33 /usr/libexec/trustdFileHelper
+224     1   0.0  57008 02:32 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:31 /usr/libexec/trustd --agent
+311     1   0.7  86704 02:30 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20720 02:30 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:21 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:21 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.2  10112 01:32 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2371  2367   0.1  40160 00:02 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+2450 1 6.5 25792 00:01 mdworker_shared
+2453 1 6.3 25984 00:01 mdworker_shared
+2454 1 21.8 28432 00:01 mdworker_shared
+2456 1 32.2 29664 00:01 mdworker_shared
+2458 1 19.9 30048 00:01 mdworker_shared
+2459 1 5.6 27200 00:01 mdworker_shared
+2460 1 12.9 28592 00:01 mdworker_shared
+2462 1 35.5 29456 00:01 mdworker_shared
+2465 1 36.4 28560 00:01 mdworker_shared
+2467 1 6.9 26400 00:01 mdworker_shared
+2511  2507   1.2  14368 00:01 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+2521  2511   0.7   5024 00:00 /usr/bin/xcrun --find libtool
+2523  2522  48.1  90672 00:00 /Applications/Xcode_26.3.0.app/Contents/Developer/usr/bin/xcodebuild -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -find libtool
+@ 1796934637.803
+97     1   0.0  11408 02:33 /usr/libexec/amfid
+109     1  12.6  64400 02:33 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6352 02:33 /usr/libexec/sandboxd
+161     1   0.0  19920 02:33 /usr/libexec/trustd
+191     1   0.0   8480 02:33 /usr/libexec/trustdFileHelper
+224     1   0.0  57008 02:32 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:31 /usr/libexec/trustd --agent
+311     1   0.5  90384 02:30 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.3  20720 02:30 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:21 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:21 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10112 01:32 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2371  2367   0.0  40160 00:02 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+2454 1 12.6 28448 00:01 mdworker_shared
+2456 1 16.5 29696 00:01 mdworker_shared
+2458 1 11.8 30064 00:01 mdworker_shared
+2460 1 11.5 28800 00:01 mdworker_shared
+2462 1 20.5 29648 00:01 mdworker_shared
+2465 1 23.2 28576 00:01 mdworker_shared
+2467 1 5.2 26416 00:01 mdworker_shared
+2511  2507   0.4  14512 00:01 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+2525 1 9.4 26256 00:00 mdworker_shared
+2526 1 11.3 26352 00:00 mdworker_shared
+2527 1 9.8 26288 00:00 mdworker_shared
+2528 1 9.1 27600 00:00 mdworker_shared
+2532  2511   0.0   5072 00:00 /usr/bin/xcrun vtool -show-build <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/lib/swift/pm/ManifestAPI/libPackageDescription.dylib
+2535  2534   0.0    160 00:00 /Applications/Xcode_26.3.0.app/Contents/Developer/usr/bin/xcodebuild -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -find vtool
+@ 1796934638.089
+97     1   0.0  11408 02:34 /usr/libexec/amfid
+109     1  17.2  64384 02:34 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6352 02:34 /usr/libexec/sandboxd
+161     1   0.0  19920 02:34 /usr/libexec/trustd
+191     1   0.0   8480 02:34 /usr/libexec/trustdFileHelper
+224     1   0.0  57008 02:33 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:32 /usr/libexec/trustd --agent
+311     1   3.0  91872 02:31 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.1  20720 02:31 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:22 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:22 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10112 01:33 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2371  2367   0.0  40160 00:03 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+2454 1 10.5 28736 00:02 mdworker_shared
+2456 1 17.1 29808 00:02 mdworker_shared
+2458 1 9.4 30192 00:02 mdworker_shared
+2460 1 8.4 28944 00:02 mdworker_shared
+2462 1 15.9 29712 00:02 mdworker_shared
+2465 1 16.3 29440 00:02 mdworker_shared
+2511  2507   0.3  14512 00:02 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+2525 1 17.5 28384 00:01 mdworker_shared
+2526 1 19.8 27344 00:01 mdworker_shared
+2527 1 18.6 28816 00:01 mdworker_shared
+2528 1 15.7 28240 00:01 mdworker_shared
+2532  2511   0.7   5072 00:01 /usr/bin/xcrun vtool -show-build <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/lib/swift/pm/ManifestAPI/libPackageDescription.dylib
+2535  2534  47.0  90592 00:01 /Applications/Xcode_26.3.0.app/Contents/Developer/usr/bin/xcodebuild -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -find vtool
+@ 1796934638.315
+97     1   0.0  11408 02:34 /usr/libexec/amfid
+109     1  24.2  64912 02:34 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6352 02:34 /usr/libexec/sandboxd
+161     1   0.0  19920 02:34 /usr/libexec/trustd
+191     1   0.0   8480 02:34 /usr/libexec/trustdFileHelper
+224     1   0.0  57008 02:33 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:32 /usr/libexec/trustd --agent
+311     1   3.2  92944 02:31 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.4  20720 02:31 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:22 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:22 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10112 01:33 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2371  2367   0.0  40160 00:03 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+2454 1 16.2 28784 00:02 mdworker_shared
+2456 1 17.0 29840 00:02 mdworker_shared
+2458 1 14.2 30224 00:02 mdworker_shared
+2460 1 13.2 29104 00:02 mdworker_shared
+2462 1 21.7 29728 00:02 mdworker_shared
+2465 1 12.6 29408 00:02 mdworker_shared
+2511  2507   0.1  14512 00:02 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+2525 1 24.9 28512 00:01 mdworker_shared
+2526 1 22.4 27904 00:01 mdworker_shared
+2527 1 21.8 29072 00:01 mdworker_shared
+2528 1 17.9 28480 00:01 mdworker_shared
+2532  2511   0.2   5152 00:01 /usr/bin/xcrun vtool -show-build <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/lib/swift/pm/ManifestAPI/libPackageDescription.dylib
+@ 1796934638.609
+97     1   0.0  11408 02:34 /usr/libexec/amfid
+109     1  14.7  65392 02:34 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6352 02:34 /usr/libexec/sandboxd
+161     1   0.0  19920 02:34 /usr/libexec/trustd
+191     1   0.0   8480 02:34 /usr/libexec/trustdFileHelper
+224     1   0.0  57008 02:33 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:32 /usr/libexec/trustd --agent
+311     1   2.0  93360 02:31 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.7  20720 02:31 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:22 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:22 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10112 01:33 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2371  2367   0.0  40160 00:03 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+2454 1 11.2 28816 00:02 mdworker_shared
+2456 1 12.3 29872 00:02 mdworker_shared
+2458 1 10.8 30224 00:02 mdworker_shared
+2460 1 9.1 29136 00:02 mdworker_shared
+2462 1 11.4 29744 00:02 mdworker_shared
+2465 1 7.4 29424 00:02 mdworker_shared
+2511  2507   0.1  14656 00:02 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+2525 1 14.2 28544 00:01 mdworker_shared
+2526 1 12.3 27936 00:01 mdworker_shared
+2527 1 10.6 29136 00:01 mdworker_shared
+2528 1 12.1 28512 00:01 mdworker_shared
+2539  2511   0.6   4976 00:00 /usr/bin/xcrun --sdk macosx --find xctest
+2541  2540  57.8  90624 00:00 /Applications/Xcode_26.3.0.app/Contents/Developer/usr/bin/xcodebuild -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -find xctest
+@ 1796934638.904
+97     1   0.0  11408 02:34 /usr/libexec/amfid
+109     1  18.4  66016 02:34 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6352 02:34 /usr/libexec/sandboxd
+161     1   0.0  19920 02:34 /usr/libexec/trustd
+191     1   0.0   8480 02:34 /usr/libexec/trustdFileHelper
+224     1   0.0  57008 02:33 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:32 /usr/libexec/trustd --agent
+311     1   2.1  94064 02:31 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.2  20720 02:31 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:22 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:22 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10112 01:33 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2371  2367   0.0  40160 00:03 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+2454 1 16.3 28880 00:02 mdworker_shared
+2456 1 13.3 29904 00:02 mdworker_shared
+2458 1 16.6 30240 00:02 mdworker_shared
+2460 1 18.2 29184 00:02 mdworker_shared
+2462 1 11.7 29776 00:02 mdworker_shared
+2465 1 6.3 29456 00:02 mdworker_shared
+2511  2507   0.0  14656 00:02 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+2525 1 14.5 28624 00:01 mdworker_shared
+2526 1 15.8 28000 00:01 mdworker_shared
+2527 1 14.6 29152 00:01 mdworker_shared
+2528 1 14.9 28576 00:01 mdworker_shared
+2546  2511   0.0   5008 00:00 /usr/bin/xcrun --find metal
+2548  2547   0.0   1504 00:00 /Applications/Xcode_26.3.0.app/Contents/Developer/usr/bin/xcodebuild -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -find metal
+@ 1796934639.179
+97     1   0.0  11408 02:35 /usr/libexec/amfid
+109     1  22.9  67216 02:35 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6352 02:35 /usr/libexec/sandboxd
+161     1   0.0  19920 02:35 /usr/libexec/trustd
+191     1   0.0   8480 02:35 /usr/libexec/trustdFileHelper
+224     1   0.0  57008 02:34 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:33 /usr/libexec/trustd --agent
+311     1   2.1  95344 02:32 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.8  20720 02:32 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:23 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:23 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10112 01:34 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2371  2367   0.0  40160 00:04 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+2454 1 23.1 29792 00:03 mdworker_shared
+2456 1 22.5 29952 00:03 mdworker_shared
+2458 1 22.6 30736 00:03 mdworker_shared
+2460 1 26.7 29328 00:03 mdworker_shared
+2462 1 17.8 29808 00:03 mdworker_shared
+2465 1 23.2 29600 00:03 mdworker_shared
+2511  2507   0.0  14656 00:03 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+2525 1 8.4 28624 00:02 mdworker_shared
+2526 1 18.5 28160 00:02 mdworker_shared
+2527 1 17.6 29312 00:02 mdworker_shared
+2528 1 17.5 28640 00:02 mdworker_shared
+2546  2511   0.7   5008 00:01 /usr/bin/xcrun --find metal
+2548  2547  57.4  92176 00:01 /Applications/Xcode_26.3.0.app/Contents/Developer/usr/bin/xcodebuild -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -find metal
+@ 1796934639.477
+97     1   0.0  11408 02:35 /usr/libexec/amfid
+109     1  15.5  66928 02:35 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6352 02:35 /usr/libexec/sandboxd
+161     1   0.0  19920 02:35 /usr/libexec/trustd
+191     1   0.0   8480 02:35 /usr/libexec/trustdFileHelper
+200 1 7.1 61648 02:34 mobileassetd
+224     1   0.0  57008 02:34 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:33 /usr/libexec/trustd --agent
+311     1   2.1  96288 02:32 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.1  20720 02:32 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:23 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:23 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10112 01:34 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2371  2367   0.0  40160 00:04 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+2454 1 19.0 29792 00:03 mdworker_shared
+2456 1 21.3 29968 00:03 mdworker_shared
+2458 1 19.6 30864 00:03 mdworker_shared
+2460 1 17.9 29344 00:03 mdworker_shared
+2462 1 13.9 29808 00:03 mdworker_shared
+2465 1 17.0 29648 00:03 mdworker_shared
+2511  2507   0.0  14656 00:03 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+2525 1 13.8 28944 00:02 mdworker_shared
+2526 1 15.0 28208 00:02 mdworker_shared
+2527 1 16.6 29360 00:02 mdworker_shared
+2528 1 14.4 28720 00:02 mdworker_shared
+2546  2511   0.2   5008 00:01 /usr/bin/xcrun --find metal
+2548  2547 104.7 116336 00:01 /Applications/Xcode_26.3.0.app/Contents/Developer/usr/bin/xcodebuild -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -find metal
+@ 1796934639.755
+97     1   0.0  11408 02:35 /usr/libexec/amfid
+109     1   6.3  67072 02:35 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 02:35 /usr/libexec/sandboxd
+161     1   0.0  19920 02:35 /usr/libexec/trustd
+191     1   0.0   8480 02:35 /usr/libexec/trustdFileHelper
+224     1   0.0  57008 02:34 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:33 /usr/libexec/trustd --agent
+311     1   1.1  96416 02:32 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20720 02:32 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:23 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:23 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+993 991 5.2 40048 02:04 provjobd144501003
+1567     1   0.0  10112 01:34 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2371  2367   0.0  40160 00:04 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+2454 1 7.2 29792 00:03 mdworker_shared
+2456 1 6.4 29968 00:03 mdworker_shared
+2458 1 6.3 30864 00:03 mdworker_shared
+2460 1 6.7 29360 00:03 mdworker_shared
+2465 1 6.8 29648 00:03 mdworker_shared
+2511  2507   0.0  14656 00:03 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+2546  2511   0.0   5008 00:01 /usr/bin/xcrun --find metal
+2548  2547  30.3 116944 00:01 /Applications/Xcode_26.3.0.app/Contents/Developer/usr/bin/xcodebuild -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -find metal
+2551 1 10.9 10656 00:00 com.apple.CoreSimulator.CoreSimulatorService
+2553 1 12.2 14640 00:00 simdiskimaged
+2554 1 13.6 9056 00:00 diskimagescontroller
+2560 1 8.1 17360 00:00 fskitd
+2575 1 5.2 16288 00:00 fskit_agent
+@ 1796934640.029
+97     1   0.0  11408 02:36 /usr/libexec/amfid
+109     1   6.3  67280 02:36 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+112 1 13.9 8864 02:36 diskarbitrationd
+142     1   0.0   6368 02:36 /usr/libexec/sandboxd
+161     1   0.0  19920 02:36 /usr/libexec/trustd
+191     1   0.0   8480 02:36 /usr/libexec/trustdFileHelper
+200 1 6.8 61648 02:35 mobileassetd
+224     1   0.0  57008 02:35 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:34 /usr/libexec/trustd --agent
+311     1   0.4  96448 02:33 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+352 1 9.3 61120 02:33 Finder
+372     1   0.0  20720 02:33 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:24 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:24 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+993 991 13.6 40048 02:05 provjobd144501003
+1567     1   0.0  10112 01:35 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2371  2367   0.0  40160 00:05 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+2511  2507   3.7  19344 00:04 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+2553 1 6.5 21664 00:01 simdiskimaged
+2554 1 5.5 9360 00:01 diskimagescontroller
+2560 1 5.0 17744 00:01 fskitd
+2573 1 13.1 30000 00:01 diskimagesiod
+2635     1   1.9   5248 00:01 /usr/bin/xcrun --kill-cache
+2636     1   1.7   5056 00:01 (xcrun)
+2639 1 16.9 10832 00:01 diskimagesiod
+2645     1   2.3   5200 00:01 /usr/bin/xcrun --kill-cache
+2647     1   1.5   5104 00:01 /usr/bin/xcrun --kill-cache
+2648  2636  17.3  22608 00:01 (xcodebuild)
+2649  2635  16.2  22640 00:01 (xcodebuild)
+2651  2647  15.9  22624 00:01 (xcodebuild)
+2652  2645  14.6  22560 00:01 (xcodebuild)
+2669  2511   0.0    512 00:00 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swiftc -vfsoverlay <temp> -L <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/li
+@ 1796934640.270
+97     1   0.0  11408 02:36 /usr/libexec/amfid
+109     1   4.3  67472 02:36 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+112 1 20.0 8960 02:36 diskarbitrationd
+142     1   0.0   6368 02:36 /usr/libexec/sandboxd
+161     1   0.0  19920 02:36 /usr/libexec/trustd
+191     1   0.0   8480 02:36 /usr/libexec/trustdFileHelper
+210 1 13.5 24032 02:35 storagekitd
+224     1   0.0  57008 02:35 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:34 /usr/libexec/trustd --agent
+311     1   0.5  96608 02:33 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+352 1 12.6 61184 02:33 Finder
+372     1   0.0  20704 02:33 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:24 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:24 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+993 991 12.1 40048 02:05 provjobd144501003
+1567     1   0.0  10112 01:35 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2371  2367   0.0  40160 00:05 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+2511  2507   2.0  19344 00:04 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+2639 1 7.5 15088 00:01 diskimagesiod
+2665 1 13.6 29632 00:01 diskimagesiod
+2669  2511   9.2  36528 00:00 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swiftc -vfsoverlay <temp> -L <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/li
+2681  2669  12.4  48224 00:00 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file <runner temp>/telltale-work/mutants/baseline/project/Package.swift -target arm64-apple-macosx14.0 -Xllvm -aarch64-use-tbi -enable-objc
+2705 1 14.3 25984 00:00 homeenergyd
+2706 1 13.2 10768 00:00 diskimagesiod
+@ 1796934640.568
+97     1   0.0  11408 02:36 /usr/libexec/amfid
+109     1   2.1  67008 02:36 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+112 1 22.5 8976 02:36 diskarbitrationd
+142     1   0.0   6368 02:36 /usr/libexec/sandboxd
+161     1   0.0  19920 02:36 /usr/libexec/trustd
+191     1   0.0   8480 02:36 /usr/libexec/trustdFileHelper
+210 1 14.0 24064 02:35 storagekitd
+224     1   0.0  57008 02:35 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:34 /usr/libexec/trustd --agent
+311     1   0.7  96880 02:33 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+352 1 19.9 61248 02:33 Finder
+372     1   0.9  20704 02:33 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:24 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:24 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10112 01:35 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2371  2367   0.0  40160 00:05 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+2511  2507   0.7  19344 00:04 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+2669  2511   3.3  36528 00:00 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swiftc -vfsoverlay <temp> -L <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/li
+2681  2669   5.9  48336 00:00 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file <runner temp>/telltale-work/mutants/baseline/project/Package.swift -target arm64-apple-macosx14.0 -Xllvm -aarch64-use-tbi -enable-objc
+2705 1 5.2 26064 00:00 homeenergyd
+2706 1 5.5 14608 00:00 diskimagesiod
+2711 1 12.7 29712 00:00 diskimagesiod
+2717 1 15.9 29648 00:00 diskimagesiod
+@ 1796934640.829
+97     1   0.0  11408 02:36 /usr/libexec/amfid
+109     1   2.2  67120 02:36 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+112 1 20.9 9120 02:36 diskarbitrationd
+142     1   0.0   6368 02:36 /usr/libexec/sandboxd
+161     1   0.0  19920 02:36 /usr/libexec/trustd
+191     1   0.0   8480 02:36 /usr/libexec/trustdFileHelper
+210 1 14.2 24064 02:35 storagekitd
+224     1   0.0  57008 02:35 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:34 /usr/libexec/trustd --agent
+311     1   0.4  96992 02:33 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+352 1 16.9 61280 02:33 Finder
+372     1   0.8  20704 02:33 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:24 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:24 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10112 01:35 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2371  2367   0.0  40016 00:05 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+2511  2507   0.2  19344 00:04 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+2669  2511   1.2  36528 00:00 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swiftc -vfsoverlay <temp> -L <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/li
+2681  2669   3.3  48384 00:00 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file <runner temp>/telltale-work/mutants/baseline/project/Package.swift -target arm64-apple-macosx14.0 -Xllvm -aarch64-use-tbi -enable-objc
+2717 1 5.9 29648 00:00 diskimagesiod
+2722 1 11.2 29568 00:00 diskimagesiod
+2728 1 19.4 29904 00:00 diskimagesiod
+@ 1796934641.073
+97     1   0.0  11408 02:37 /usr/libexec/amfid
+109     1   3.1  67312 02:37 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+112 1 22.1 9184 02:37 diskarbitrationd
+142     1   0.0   6368 02:37 /usr/libexec/sandboxd
+161     1   0.0  19920 02:37 /usr/libexec/trustd
+191     1   0.0   8480 02:37 /usr/libexec/trustdFileHelper
+210 1 19.2 24096 02:36 storagekitd
+224     1   0.0  57008 02:36 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:35 /usr/libexec/trustd --agent
+311     1   0.3  97040 02:34 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+352 1 16.4 61296 02:34 Finder
+372     1   0.7  20704 02:34 /usr/libexec/trustd --agent
+492 1 36.4 82224 02:30 networkserviceproxy
+612     1   0.0   8640 02:25 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:25 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10112 01:36 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2371  2367   0.0  39984 00:06 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+2511  2507   0.0  19344 00:05 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+2669  2511   0.4  36528 00:01 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swiftc -vfsoverlay <temp> -L <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/li
+2681  2669   2.2  48432 00:01 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file <runner temp>/telltale-work/mutants/baseline/project/Package.swift -target arm64-apple-macosx14.0 -Xllvm -aarch64-use-tbi -enable-objc
+2728 1 7.9 29904 00:01 diskimagesiod
+2733 1 10.9 29648 00:01 diskimagesiod
+2742 1 13.0 11920 00:01 diskimagesiod
+2747 1 5.4 19520 00:01 diskimagesiod
+@ 1796934641.370
+97     1   0.0  11408 02:37 /usr/libexec/amfid
+109     1   6.7  67616 02:37 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+112 1 20.4 9216 02:37 diskarbitrationd
+142     1   0.0   6368 02:37 /usr/libexec/sandboxd
+161     1   0.0  19920 02:37 /usr/libexec/trustd
+191     1   0.0   8480 02:37 /usr/libexec/trustdFileHelper
+210 1 12.5 24080 02:36 storagekitd
+224     1   0.0  57008 02:36 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:35 /usr/libexec/trustd --agent
+311     1   0.4  97120 02:34 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+352 1 16.1 61312 02:34 Finder
+372     1   0.2  20704 02:34 /usr/libexec/trustd --agent
+492 1 12.3 82224 02:30 networkserviceproxy
+612     1   0.0   8640 02:25 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:25 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:36 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2371  2367   0.0  39840 00:06 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+2511  2507   0.0  19344 00:05 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+2669  2511   0.1  36528 00:01 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swiftc -vfsoverlay <temp> -L <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/li
+2681  2669   1.4  48464 00:01 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file <runner temp>/telltale-work/mutants/baseline/project/Package.swift -target arm64-apple-macosx14.0 -Xllvm -aarch64-use-tbi -enable-objc
+2705 1 5.4 33344 00:01 homeenergyd
+2742 1 5.8 15488 00:01 diskimagesiod
+2747 1 10.8 29680 00:01 diskimagesiod
+2753 1 14.1 29088 00:00 diskimagesiod
+@ 1796934641.618
+97     1   0.0  11408 02:37 /usr/libexec/amfid
+109     1  12.0  68768 02:37 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+112 1 24.0 9248 02:37 diskarbitrationd
+142     1   0.0   6368 02:37 /usr/libexec/sandboxd
+161     1   0.0  19920 02:37 /usr/libexec/trustd
+191     1   0.0   8480 02:37 /usr/libexec/trustdFileHelper
+210 1 21.1 24080 02:36 storagekitd
+224     1   0.0  57008 02:36 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:35 /usr/libexec/trustd --agent
+311     1  22.6  92976 02:34 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+352 1 18.3 61328 02:34 Finder
+372     1   0.0  20704 02:34 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:25 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:25 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:36 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2371  2367   0.0  39840 00:06 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+2511  2507   0.0  19344 00:05 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+2553 1 6.5 32768 00:02 simdiskimaged
+2669  2511   0.0  36528 00:01 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swiftc -vfsoverlay <temp> -L <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/li
+2681  2669   3.3  49344 00:01 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file <runner temp>/telltale-work/mutants/baseline/project/Package.swift -target arm64-apple-macosx14.0 -Xllvm -aarch64-use-tbi -enable-objc
+2753 1 8.2 29088 00:00 diskimagesiod
+2758 1 15.5 29552 00:00 diskimagesiod
+2764 1 8.3 29568 00:00 diskimagesiod
+@ 1796934641.883
+97     1   0.0  11392 02:37 /usr/libexec/amfid
+109     1  42.6  71792 02:37 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+112 1 23.1 9312 02:37 diskarbitrationd
+142     1   0.0   6368 02:37 /usr/libexec/sandboxd
+161     1   0.0  19920 02:37 /usr/libexec/trustd
+191     1   0.0   8480 02:37 /usr/libexec/trustdFileHelper
+210 1 17.9 24080 02:36 storagekitd
+224     1   0.0  56960 02:36 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:35 /usr/libexec/trustd --agent
+311     1  31.1 105984 02:34 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+352 1 15.3 61344 02:34 Finder
+372     1   0.0  20704 02:34 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:25 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:25 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:36 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2371  2367   0.0  39840 00:06 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+2456 1 41.2 29984 00:05 mdworker_shared
+2511  2507   0.0  19344 00:05 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+2669  2511   0.0  36528 00:01 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swiftc -vfsoverlay <temp> -L <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/li
+2681  2669  10.9  51536 00:01 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file <runner temp>/telltale-work/mutants/baseline/project/Package.swift -target arm64-apple-macosx14.0 -Xllvm -aarch64-use-tbi -enable-objc
+2764 1 8.7 29872 00:00 diskimagesiod
+2770 1 8.3 13168 00:00 diskimagesiod
+2775 1 18.0 24128 00:00 diskimagesiod
+@ 1796934642.177
+97     1   0.0  11392 02:38 /usr/libexec/amfid
+109     1  45.1  68752 02:38 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+112 1 25.8 9360 02:38 diskarbitrationd
+142     1   0.0   6368 02:38 /usr/libexec/sandboxd
+161     1   0.0  19920 02:38 /usr/libexec/trustd
+191     1   0.0   8480 02:38 /usr/libexec/trustdFileHelper
+210 1 13.8 24080 02:37 storagekitd
+224     1   0.0  56960 02:37 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:36 /usr/libexec/trustd --agent
+311     1  29.6 121296 02:35 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+352 1 23.1 61360 02:35 Finder
+372     1   0.0  20704 02:35 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:26 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:26 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:37 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2371  2367   0.0  39840 00:07 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+2456 1 43.1 29984 00:06 mdworker_shared
+2511  2507   0.0  19344 00:06 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+2669  2511   0.0  36528 00:02 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swiftc -vfsoverlay <temp> -L <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/li
+2681  2669   4.0  67776 00:02 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file <runner temp>/telltale-work/mutants/baseline/project/Package.swift -target arm64-apple-macosx14.0 -Xllvm -aarch64-use-tbi -enable-objc
+2775 1 10.4 29680 00:01 diskimagesiod
+2784 1 11.5 11616 00:01 diskimagesiod
+2786 1 14.2 25696 00:01 mdworker_shared
+2790 1 8.9 26976 00:00 mdworker_shared
+2791 1 10.6 25728 00:00 mdworker_shared
+2792 1 12.3 19360 00:00 diskimagesiod
+2793 1 7.6 25872 00:00 mdworker_shared
+2794 1 6.5 25808 00:00 mdworker_shared
+@ 1796934642.470
+97     1   0.0  11408 02:38 /usr/libexec/amfid
+109     1  48.0  70288 02:38 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+112 1 26.4 9504 02:38 diskarbitrationd
+142     1   0.0   6368 02:38 /usr/libexec/sandboxd
+161     1   0.0  19920 02:38 /usr/libexec/trustd
+191     1   0.0   8480 02:38 /usr/libexec/trustdFileHelper
+210 1 18.4 24080 02:37 storagekitd
+224     1   0.0  56992 02:37 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:36 /usr/libexec/trustd --agent
+311     1  32.5 133280 02:35 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+352 1 21.3 61536 02:35 Finder
+372     1   0.0  20704 02:35 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:26 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:26 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:37 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2371  2367   0.0  39840 00:07 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+2511  2507   0.0  19344 00:06 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+2669  2511   0.0  36656 00:02 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swiftc -vfsoverlay <temp> -L <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/li
+2784 1 5.0 14320 00:01 diskimagesiod
+2786 1 9.7 26528 00:01 mdworker_shared
+2791 1 8.4 26432 00:00 mdworker_shared
+2792 1 9.7 30496 00:00 diskimagesiod
+2793 1 6.0 25872 00:00 mdworker_shared
+2794 1 9.4 27840 00:00 mdworker_shared
+2795 1 12.4 26768 00:00 mdworker_shared
+2801 1 14.0 11808 00:00 diskimagesiod
+2806 1 6.7 20352 00:00 diskimagesiod
+2807 1 5.0 23904 00:00 mdworker_shared
+2810  2669   0.0   2272 00:00 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/clang <temp> -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library
+@ 1796934642.746
+97     1   0.7  11408 02:38 /usr/libexec/amfid
+109     1  57.4  74240 02:38 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+112 1 24.7 9600 02:38 diskarbitrationd
+142     1   0.0   6368 02:38 /usr/libexec/sandboxd
+161     1   0.1  19920 02:38 /usr/libexec/trustd
+191     1   0.0   8480 02:38 /usr/libexec/trustdFileHelper
+210 1 16.3 24128 02:37 storagekitd
+224     1   0.0  56992 02:37 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:36 /usr/libexec/trustd --agent
+311     1  22.0 151056 02:35 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+352 1 22.8 61552 02:35 Finder
+372     1   0.0  20704 02:35 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:26 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:26 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:37 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2371  2367   0.0  39840 00:07 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+2511  2507   0.0  19344 00:06 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+2553 1 5.9 42592 00:03 simdiskimaged
+2669  2511   0.4  36656 00:02 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swiftc -vfsoverlay <temp> -L <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/li
+2801 1 6.5 15648 00:00 diskimagesiod
+2806 1 12.6 29536 00:00 diskimagesiod
+2807 1 7.4 23904 00:00 mdworker_shared
+2809 1 37.1 29040 00:00 mdworker_shared
+2810  2669   9.1  19520 00:00 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/clang <temp> -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library
+2816 1 15.9 29056 00:00 diskimagesiod
+2822  2810   0.0   5104 00:00 /usr/bin/ld -demangle -lto_library <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/lib/libLTO.dylib -dynamic -arch arm64 -platform_version macos 14.0.0 26.2 -syslibroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platf
+2824  2823   0.0   1088 00:00 /Applications/Xcode_26.3.0.app/Contents/Developer/usr/bin/xcodebuild -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -find ld
+@ 1796934643.004
+97     1   0.3  11408 02:38 /usr/libexec/amfid
+109     1  30.2  71232 02:38 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+112 1 25.7 9632 02:38 diskarbitrationd
+142     1   0.0   6368 02:38 /usr/libexec/sandboxd
+161     1   0.4  19920 02:38 /usr/libexec/trustd
+191     1   0.0   8480 02:38 /usr/libexec/trustdFileHelper
+210 1 18.0 24144 02:37 storagekitd
+224     1   0.0  56992 02:37 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:36 /usr/libexec/trustd --agent
+311     1  46.9 154432 02:35 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+352 1 30.7 61584 02:35 Finder
+372     1   0.7  20704 02:35 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:27 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:27 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:38 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2371  2367   0.0  39840 00:08 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+2511  2507   0.0  19344 00:07 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+2553 1 27.6 44816 00:04 simdiskimaged
+2669  2511   0.0  36656 00:03 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swiftc -vfsoverlay <temp> -L <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/li
+2809 1 34.0 29136 00:01 mdworker_shared
+2810  2669   3.4  19520 00:01 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/clang <temp> -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library
+2816 1 5.6 29056 00:01 diskimagesiod
+2821 1 7.0 15600 00:01 diskimagesiod
+2822  2810   0.5   5104 00:01 /usr/bin/ld -demangle -lto_library <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/lib/libLTO.dylib -dynamic -arch arm64 -platform_version macos 14.0.0 26.2 -syslibroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platf
+2824  2823  60.8  90960 00:01 /Applications/Xcode_26.3.0.app/Contents/Developer/usr/bin/xcodebuild -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -find ld
+2830 1 15.0 29696 00:01 diskimagesiod
+2838 1 15.9 26816 00:01 mdworker_shared
+2839 1 5.1 4928 00:01 SimLaunchHost.arm64
+2840 1 10.9 23824 00:01 mdworker_shared
+@ 1796934643.248
+1 0 5.8 24304 02:42 launchd
+97     1   0.0  11408 02:39 /usr/libexec/amfid
+109     1  23.1  67648 02:39 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+112 1 10.5 9696 02:39 diskarbitrationd
+120 1 7.0 27984 02:39 opendirectoryd
+142     1   0.0   6368 02:39 /usr/libexec/sandboxd
+148 1 6.8 22928 02:39 tccd
+161     1   2.5  19920 02:39 /usr/libexec/trustd
+191     1   0.0   8480 02:39 /usr/libexec/trustdFileHelper
+210 1 6.8 24144 02:38 storagekitd
+224     1   0.0  56992 02:38 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:37 /usr/libexec/trustd --agent
+311     1  53.7 130608 02:36 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+352 1 11.7 61584 02:36 Finder
+372     1   0.1  20704 02:36 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:27 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:27 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:38 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2371  2367   0.0  39840 00:08 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+2511  2507   0.0  19344 00:07 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+2551 1 31.0 13936 00:04 com.apple.CoreSimulator.CoreSimulatorService
+2553 1 21.3 45344 00:04 simdiskimaged
+2669  2511   0.0  36656 00:03 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swiftc -vfsoverlay <temp> -L <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/li
+2810  2669   2.1  19520 00:01 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/clang <temp> -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library
+2822  2810   0.3   5104 00:01 /usr/bin/ld -demangle -lto_library <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/lib/libLTO.dylib -dynamic -arch arm64 -platform_version macos 14.0.0 26.2 -syslibroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platf
+2824  2823  71.7 101248 00:01 /Applications/Xcode_26.3.0.app/Contents/Developer/usr/bin/xcodebuild -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -find ld
+2830 1 10.4 29696 00:01 diskimagesiod
+2838 1 16.6 27216 00:01 mdworker_shared
+2839 1 7.7 5600 00:01 SimLaunchHost.arm64
+2843 1 10.1 24512 00:00 mdworker_shared
+@ 1796934643.496
+1 0 5.1 24304 02:42 launchd
+97     1   0.0  11408 02:39 /usr/libexec/amfid
+109     1  20.8  68592 02:39 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 02:39 /usr/libexec/sandboxd
+148 1 7.3 22928 02:39 tccd
+161     1   2.5  19920 02:39 /usr/libexec/trustd
+191     1   0.0   8480 02:39 /usr/libexec/trustdFileHelper
+224     1   0.0  56992 02:38 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:37 /usr/libexec/trustd --agent
+311     1 109.3 136864 02:36 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20704 02:36 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:27 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:27 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:38 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2371  2367   0.0  39840 00:08 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+2511  2507   0.0  19344 00:07 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+2551 1 44.2 25296 00:04 com.apple.CoreSimulator.CoreSimulatorService
+2553 1 7.9 45344 00:04 simdiskimaged
+2669  2511   0.0  36656 00:03 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swiftc -vfsoverlay <temp> -L <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/li
+2810  2669   0.4  19520 00:01 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/clang <temp> -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library
+2822  2810  17.1   9936 00:01 /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -demangle -lto_library <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/lib/libLTO.dylib -dynamic -arch arm64 -platform_version macos 14.0.0 26.2
+2838 1 28.9 28944 00:01 mdworker_shared
+2845 1 37.4 28304 00:00 mdworker_shared
+@ 1796934643.788
+97     1   0.6  11408 02:39 /usr/libexec/amfid
+109     1  15.6  68592 02:39 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 02:39 /usr/libexec/sandboxd
+161     1   1.1  19920 02:39 /usr/libexec/trustd
+191     1   0.0   8480 02:39 /usr/libexec/trustdFileHelper
+224     1   0.0  56992 02:38 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:37 /usr/libexec/trustd --agent
+311     1 151.6 142928 02:36 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20704 02:36 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:27 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:27 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:38 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2371  2367   0.0  39840 00:08 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+2462 1 24.9 29808 00:07 mdworker_shared
+2511  2507   1.3  19808 00:07 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+2527 1 21.0 29632 00:06 mdworker_shared
+2551 1 16.1 25296 00:04 com.apple.CoreSimulator.CoreSimulatorService
+2838 1 23.9 29040 00:01 mdworker_shared
+2845 1 27.1 28400 00:00 mdworker_shared
+2874 1 11.3 27744 00:00 mdworker_shared
+2875 1 11.1 28240 00:00 mdworker_shared
+2876 1 11.7 27584 00:00 mdworker_shared
+@ 1796934644.023
+97     1   0.4  11408 02:40 /usr/libexec/amfid
+109     1  26.3  71872 02:40 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 02:40 /usr/libexec/sandboxd
+161     1   0.6  19920 02:40 /usr/libexec/trustd
+191     1   0.0   8480 02:40 /usr/libexec/trustdFileHelper
+224     1   0.0  56992 02:39 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:38 /usr/libexec/trustd --agent
+311     1 127.3 144864 02:37 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20704 02:37 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:28 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:28 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:39 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2458 1 24.7 30864 00:08 mdworker_shared
+2462 1 34.0 29872 00:08 mdworker_shared
+2551 1 5.6 25296 00:05 com.apple.CoreSimulator.CoreSimulatorService
+2838 1 13.0 29088 00:02 mdworker_shared
+2845 1 13.8 28672 00:01 mdworker_shared
+2874 1 36.8 28624 00:01 mdworker_shared
+2875 1 36.4 28896 00:01 mdworker_shared
+2876 1 37.8 28576 00:01 mdworker_shared
+2902  2898   1.8   4784 00:01 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/telltale-work/fail-before --out <cut off>
+@ 1796934644.276
+97     1   0.1  11408 02:40 /usr/libexec/amfid
+109     1  27.1  73376 02:40 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 02:40 /usr/libexec/sandboxd
+161     1   0.2  19920 02:40 /usr/libexec/trustd
+191     1   0.0   8480 02:40 /usr/libexec/trustdFileHelper
+224     1   0.0  56992 02:39 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:38 /usr/libexec/trustd --agent
+311     1  80.4 148048 02:37 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20704 02:37 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:28 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:28 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:39 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2458 1 24.6 31408 00:08 mdworker_shared
+2462 1 15.5 29872 00:08 mdworker_shared
+2838 1 8.7 29152 00:02 mdworker_shared
+2845 1 8.8 28736 00:01 mdworker_shared
+2874 1 19.2 28656 00:01 mdworker_shared
+2875 1 20.5 29008 00:01 mdworker_shared
+2876 1 22.1 28704 00:01 mdworker_shared
+2902  2898   1.3   5104 00:01 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/telltale-work/fail-before --out <cut off>
+2913 1 32.7 28384 00:01 mdworker_shared
+2915 1 30.5 27008 00:01 mdworker_shared
+2916 1 29.5 28800 00:01 mdworker_shared
+2927 1 5.7 24288 00:00 mdworker_shared
+2942 1 11.2 24208 00:00 mdworker_shared
+@ 1796934644.558
+97     1   0.0  11408 02:40 /usr/libexec/amfid
+109     1  21.0  66480 02:40 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 02:40 /usr/libexec/sandboxd
+161     1   0.0  19920 02:40 /usr/libexec/trustd
+191     1   0.0   8480 02:40 /usr/libexec/trustdFileHelper
+224     1   0.0  56992 02:39 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:38 /usr/libexec/trustd --agent
+311     1 149.6 150960 02:37 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20704 02:37 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:28 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:28 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:39 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2458 1 21.0 31600 00:08 mdworker_shared
+2462 1 11.9 30048 00:08 mdworker_shared
+2874 1 13.6 28992 00:01 mdworker_shared
+2875 1 13.9 29200 00:01 mdworker_shared
+2876 1 11.2 28896 00:01 mdworker_shared
+2902  2898   1.2   6176 00:01 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/telltale-work/fail-before --out <cut off>
+2913 1 26.5 28800 00:01 mdworker_shared
+2915 1 22.9 30352 00:01 mdworker_shared
+2916 1 23.6 29088 00:01 mdworker_shared
+2980 1 9.4 23744 00:00 (mdworker_shared)
+2986 1 7.8 23808 00:00 (mdworker_shared)
+2987 1 8.3 23792 00:00 mdworker_shared
+@ 1796934644.786
+97     1   0.0  11408 02:40 /usr/libexec/amfid
+109     1  27.6  71120 02:40 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 02:40 /usr/libexec/sandboxd
+161     1   0.0  19920 02:40 /usr/libexec/trustd
+191     1   0.0   8480 02:40 /usr/libexec/trustdFileHelper
+224     1   0.0  56992 02:39 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:38 /usr/libexec/trustd --agent
+311     1  77.2 155984 02:37 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20704 02:37 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:28 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:28 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:39 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2458 1 9.7 31600 00:08 mdworker_shared
+2462 1 51.1 30064 00:08 mdworker_shared
+2838 1 28.4 29696 00:02 mdworker_shared
+2845 1 8.5 28960 00:01 mdworker_shared
+2874 1 42.8 30544 00:01 mdworker_shared
+2875 1 35.7 29856 00:01 mdworker_shared
+2876 1 7.7 28880 00:01 mdworker_shared
+2902  2898   0.7   6192 00:01 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/telltale-work/fail-before --out <cut off>
+2913 1 42.0 29456 00:01 mdworker_shared
+2915 1 13.6 30336 00:01 mdworker_shared
+2916 1 13.1 29104 00:01 mdworker_shared
+3009  3005   1.2   5168 00:00 /usr/bin/swift package describe --type json
+3010  3009  30.1  45328 00:00 /Applications/Xcode_26.3.0.app/Contents/Developer/usr/bin/xcodebuild -sdk macosx -version Path
+@ 1796934645.064
+97     1   0.0  11408 02:41 /usr/libexec/amfid
+109     1  19.9  73120 02:41 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 02:41 /usr/libexec/sandboxd
+161     1   0.0  19920 02:41 /usr/libexec/trustd
+191     1   0.0   8480 02:41 /usr/libexec/trustdFileHelper
+224     1   0.0  56992 02:40 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:39 /usr/libexec/trustd --agent
+311     1 147.4 145520 02:38 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.4  20704 02:38 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:29 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:29 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:40 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2462 1 39.6 30048 00:09 mdworker_shared
+2838 1 29.9 29712 00:03 mdworker_shared
+2845 1 8.6 28976 00:02 mdworker_shared
+2874 1 38.9 30560 00:02 mdworker_shared
+2875 1 25.9 29856 00:02 mdworker_shared
+2902  2898   0.3   6192 00:02 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/telltale-work/fail-before --out <cut off>
+2913 1 28.3 29472 00:02 mdworker_shared
+2915 1 5.0 30336 00:02 mdworker_shared
+3009  3005   0.4   5168 00:01 /usr/bin/swift package describe --type json
+3010  3009  70.0 100608 00:01 /Applications/Xcode_26.3.0.app/Contents/Developer/usr/bin/xcodebuild -sdk macosx -version Path
+@ 1796934645.307
+97     1   0.0  11408 02:41 /usr/libexec/amfid
+109     1  20.6  67056 02:41 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 02:41 /usr/libexec/sandboxd
+161     1   0.0  19920 02:41 /usr/libexec/trustd
+191     1   0.0   8480 02:41 /usr/libexec/trustdFileHelper
+224     1   0.0  56992 02:40 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:39 /usr/libexec/trustd --agent
+311     1 137.0 142448 02:38 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.1  20704 02:38 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:29 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:29 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:40 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2462 1 26.6 30064 00:09 mdworker_shared
+2838 1 11.6 29728 00:03 mdworker_shared
+2874 1 15.0 30576 00:02 mdworker_shared
+2875 1 11.0 29888 00:02 mdworker_shared
+2902  2898   0.1   6192 00:02 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/telltale-work/fail-before --out <cut off>
+2913 1 11.8 29472 00:02 mdworker_shared
+3009  3005   0.3   5328 00:01 /usr/bin/swift package describe --type json
+3016 1 13.9 26608 00:00 mdworker_shared
+3017 1 23.3 27968 00:00 mdworker_shared
+3018 1 20.4 26944 00:00 mdworker_shared
+3020  3019  23.8  35184 00:00 /Applications/Xcode_26.3.0.app/Contents/Developer/usr/bin/xcodebuild -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -find swift
+3021 1 16.0 28688 00:00 mdworker_shared
+@ 1796934645.597
+97     1   0.0  11408 02:41 /usr/libexec/amfid
+109     1  25.3  72368 02:41 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 02:41 /usr/libexec/sandboxd
+161     1   0.0  19920 02:41 /usr/libexec/trustd
+191     1   0.0   8480 02:41 /usr/libexec/trustdFileHelper
+224     1   0.0  56992 02:40 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:39 /usr/libexec/trustd --agent
+311     1  70.4 143632 02:38 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.9  20704 02:38 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:29 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:29 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:40 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2845 1 12.9 29536 00:02 mdworker_shared
+2875 1 14.2 29904 00:02 mdworker_shared
+2902  2898   0.0   6192 00:02 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/telltale-work/fail-before --out <cut off>
+2913 1 15.4 29504 00:02 mdworker_shared
+2987 1 30.0 26384 00:01 mdworker_shared
+3009  3005   0.1   5328 00:01 /usr/bin/swift package describe --type json
+3016 1 23.0 29264 00:00 mdworker_shared
+3017 1 26.7 29488 00:00 mdworker_shared
+3018 1 42.1 29840 00:00 mdworker_shared
+3020  3019  70.7 100656 00:00 /Applications/Xcode_26.3.0.app/Contents/Developer/usr/bin/xcodebuild -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -find swift
+3021 1 17.7 28896 00:00 mdworker_shared
+@ 1796934645.901
+1 0 6.1 24304 02:44 launchd
+97     1   0.0  11408 02:41 /usr/libexec/amfid
+109     1  20.3  71072 02:41 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 02:41 /usr/libexec/sandboxd
+161     1   0.0  19920 02:41 /usr/libexec/trustd
+191     1   0.0   8480 02:41 /usr/libexec/trustdFileHelper
+224     1   0.0  56992 02:40 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:39 /usr/libexec/trustd --agent
+311     1 113.2 161648 02:38 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.7  20704 02:38 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:29 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:29 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:40 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2902  2898   0.0   6192 00:02 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/telltale-work/fail-before --out <cut off>
+3009  3005  12.4  14048 00:01 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+3026 1 24.5 28800 00:00 mdworker_shared
+3029  3009   1.2   4976 00:00 /usr/bin/xcrun --sdk macosx --show-sdk-platform-path
+3030  3029  16.5  22288 00:00 /Applications/Xcode_26.3.0.app/Contents/Developer/usr/bin/xcodebuild -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -version PlatformPath
+@ 1796934646.198
+97     1   0.0  11408 02:42 /usr/libexec/amfid
+109     1  13.7  66448 02:42 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 02:42 /usr/libexec/sandboxd
+161     1   0.0  19920 02:42 /usr/libexec/trustd
+191     1   0.0   8480 02:42 /usr/libexec/trustdFileHelper
+224     1   0.0  56992 02:41 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:40 /usr/libexec/trustd --agent
+311     1 160.2 160400 02:39 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   1.1  20704 02:39 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:30 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:30 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:41 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2902  2898   0.0   6192 00:03 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/telltale-work/fail-before --out <cut off>
+3009  3005   4.5  14048 00:02 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+3026 1 44.6 30496 00:01 mdworker_shared
+3029  3009   0.4   4976 00:01 /usr/bin/xcrun --sdk macosx --show-sdk-platform-path
+3030  3029  66.4  93632 00:01 /Applications/Xcode_26.3.0.app/Contents/Developer/usr/bin/xcodebuild -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -version PlatformPath
+@ 1796934646.488
+97     1   0.0  11408 02:42 /usr/libexec/amfid
+109     1  16.0  67440 02:42 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 02:42 /usr/libexec/sandboxd
+161     1   0.0  19920 02:42 /usr/libexec/trustd
+191     1   0.0   8480 02:42 /usr/libexec/trustdFileHelper
+224     1   0.0  56992 02:41 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:40 /usr/libexec/trustd --agent
+311     1  49.6 164432 02:39 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.2  20704 02:39 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:30 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:30 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:41 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2902  2898   0.0   6192 00:03 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/telltale-work/fail-before --out <cut off>
+3009  3005   2.2  14752 00:02 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+3026 1 19.2 30752 00:01 mdworker_shared
+3040 1 7.7 14992 00:00 mdworker_shared
+3041 1 7.6 15584 00:00 mdworker_shared
+3043 1 5.9 15648 00:00 mdworker_shared
+3046 1 7.3 15488 00:00 mdworker_shared
+3048 1 5.3 15744 00:00 mdworker_shared
+3052  3009   0.0   5184 00:00 /usr/bin/xcrun --find libtool
+3054  3053   0.0    624 00:00 /Applications/Xcode_26.3.0.app/Contents/Developer/usr/bin/xcodebuild -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -find libtool
+@ 1796934646.780
+97     1   0.0  11408 02:42 /usr/libexec/amfid
+109     1  21.5  72000 02:42 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 02:42 /usr/libexec/sandboxd
+161     1   0.0  19920 02:42 /usr/libexec/trustd
+191     1   0.0   8480 02:42 /usr/libexec/trustdFileHelper
+224     1   0.0  56992 02:41 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:40 /usr/libexec/trustd --agent
+311     1  47.3 178464 02:39 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.7  20704 02:39 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:30 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:30 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:41 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2902  2898   0.0   6192 00:03 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/telltale-work/fail-before --out <cut off>
+3009  3005   0.7  14752 00:02 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+3026 1 42.6 32016 00:01 mdworker_shared
+3047 1 57.7 32240 00:00 mdworker_shared
+3050 1 50.3 29376 00:00 mdworker_shared
+3051 1 49.2 29536 00:00 mdworker_shared
+3052  3009   0.4   5184 00:00 /usr/bin/xcrun --find libtool
+3054  3053  62.2  92336 00:00 /Applications/Xcode_26.3.0.app/Contents/Developer/usr/bin/xcodebuild -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -find libtool
+3056 1 5.8 15056 00:00 mdworker_shared
+@ 1796934647.059
+1 0 5.8 24336 02:46 launchd
+97     1   0.0  11408 02:43 /usr/libexec/amfid
+109     1  17.3  65648 02:43 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 02:43 /usr/libexec/sandboxd
+161     1   0.0  19920 02:43 /usr/libexec/trustd
+191     1   0.0   8480 02:43 /usr/libexec/trustdFileHelper
+224     1   0.0  56992 02:42 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:41 /usr/libexec/trustd --agent
+311     1  28.8 186176 02:40 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.3  20704 02:40 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:31 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:31 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:42 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2902  2898   0.0   6192 00:04 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/telltale-work/fail-before --out <cut off>
+3009  3005   0.4  14896 00:03 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+3026 1 29.5 32080 00:02 mdworker_shared
+3047 1 40.1 32304 00:01 mdworker_shared
+3050 1 34.7 29472 00:01 mdworker_shared
+3051 1 33.5 29632 00:01 mdworker_shared
+3058 1 12.1 26288 00:01 mdworker_shared
+3059 1 13.8 26752 00:01 mdworker_shared
+3060 1 10.0 25824 00:01 mdworker_shared
+3064  3009   1.2   5184 00:01 /usr/bin/xcrun vtool -show-build <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/lib/swift/pm/ManifestAPI/libPackageDescription.dylib
+3066  3065   1.8  22656 00:01 /Applications/Xcode_26.3.0.app/Contents/Developer/usr/bin/xcodebuild -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -find vtool
+@ 1796934647.314
+97     1   0.0  11408 02:43 /usr/libexec/amfid
+109     1  25.5  71552 02:43 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 02:43 /usr/libexec/sandboxd
+161     1   0.0  19920 02:43 /usr/libexec/trustd
+191     1   0.0   8480 02:43 /usr/libexec/trustdFileHelper
+224     1   0.0  56992 02:42 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:41 /usr/libexec/trustd --agent
+311     1  21.1 190240 02:40 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.8  20704 02:40 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:31 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:31 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:42 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2902  2898   0.0   6192 00:04 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/telltale-work/fail-before --out <cut off>
+3009  3005   0.1  14896 00:03 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+3026 1 18.6 32112 00:02 mdworker_shared
+3047 1 60.7 32384 00:01 mdworker_shared
+3050 1 18.8 29488 00:01 mdworker_shared
+3051 1 16.6 29680 00:01 mdworker_shared
+3058 1 7.7 26512 00:01 mdworker_shared
+3059 1 37.2 29168 00:01 mdworker_shared
+3064  3009   0.4   5184 00:01 /usr/bin/xcrun vtool -show-build <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/lib/swift/pm/ManifestAPI/libPackageDescription.dylib
+3066  3065  60.7  91968 00:01 /Applications/Xcode_26.3.0.app/Contents/Developer/usr/bin/xcodebuild -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -find vtool
+3067 1 36.4 29120 00:01 mdworker_shared
+3068 1 36.2 29184 00:01 mdworker_shared
+3069 1 33.7 28720 00:01 mdworker_shared
+@ 1796934647.614
+97     1   0.0  11408 02:43 /usr/libexec/amfid
+109     1  18.1  67888 02:43 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 02:43 /usr/libexec/sandboxd
+161     1   0.0  19920 02:43 /usr/libexec/trustd
+191     1   0.0   8480 02:43 /usr/libexec/trustdFileHelper
+224     1   0.0  56992 02:42 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:41 /usr/libexec/trustd --agent
+311     1  56.3 172832 02:40 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.2  20704 02:40 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:31 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:31 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:42 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2902  2898   0.0   6192 00:04 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/telltale-work/fail-before --out <cut off>
+3009  3005   0.0  14912 00:03 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+3026 1 16.8 32112 00:02 mdworker_shared
+3047 1 23.0 32384 00:01 mdworker_shared
+3050 1 21.0 29552 00:01 mdworker_shared
+3051 1 21.0 29728 00:01 mdworker_shared
+3058 1 9.0 26752 00:01 mdworker_shared
+3059 1 14.8 29168 00:01 mdworker_shared
+3067 1 45.9 29296 00:01 mdworker_shared
+3068 1 41.1 29376 00:01 (mdworker_shared)
+3069 1 42.1 28832 00:01 mdworker_shared
+3073  3009   0.0   5056 00:00 /usr/bin/xcrun --sdk macosx --find xctest
+3075  3074   0.0  22080 00:00 /Applications/Xcode_26.3.0.app/Contents/Developer/usr/bin/xcodebuild -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -find xctest
+@ 1796934647.905
+97     1   0.0  11408 02:43 /usr/libexec/amfid
+109     1  23.3  70976 02:43 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 02:43 /usr/libexec/sandboxd
+161     1   0.0  19920 02:43 /usr/libexec/trustd
+191     1   0.0   8480 02:43 /usr/libexec/trustdFileHelper
+224     1   0.0  56992 02:42 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:41 /usr/libexec/trustd --agent
+311     1  78.0 177776 02:40 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.7  20704 02:40 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:31 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:31 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:42 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2902  2898   0.0   6192 00:04 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/telltale-work/fail-before --out <cut off>
+3009  3005   0.0  14912 00:03 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+3047 1 34.2 32448 00:01 mdworker_shared
+3058 1 12.7 28928 00:01 mdworker_shared
+3067 1 26.9 29472 00:01 mdworker_shared
+3069 1 10.2 28832 00:01 mdworker_shared
+3073  3009   0.4   5056 00:00 /usr/bin/xcrun --sdk macosx --find xctest
+3075  3074  67.0  92912 00:00 /Applications/Xcode_26.3.0.app/Contents/Developer/usr/bin/xcodebuild -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -find xctest
+3078 1 26.2 28688 00:00 (mdworker_shared)
+3079 1 26.5 28752 00:00 mdworker_shared
+@ 1796934648.196
+97     1   0.0  11408 02:44 /usr/libexec/amfid
+109     1  21.7  73520 02:44 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 02:44 /usr/libexec/sandboxd
+161     1   0.0  19920 02:44 /usr/libexec/trustd
+191     1   0.0   8480 02:44 /usr/libexec/trustdFileHelper
+224     1   0.0  56992 02:43 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:42 /usr/libexec/trustd --agent
+311     1  68.3 177760 02:41 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.3  20704 02:41 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:32 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:32 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:43 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2902  2898   0.0   6192 00:05 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/telltale-work/fail-before --out <cut off>
+3009  3005   0.1  14912 00:04 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+3047 1 44.6 32928 00:02 mdworker_shared
+3058 1 19.8 29056 00:02 mdworker_shared
+3079 1 56.2 29424 00:01 mdworker_shared
+3086  3009   1.2   5168 00:00 /usr/bin/xcrun --find metal
+3088  3087  18.5  35504 00:00 /Applications/Xcode_26.3.0.app/Contents/Developer/usr/bin/xcodebuild -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -find metal
+@ 1796934648.488
+97     1   0.0  11408 02:44 /usr/libexec/amfid
+109     1  22.6  73552 02:44 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 02:44 /usr/libexec/sandboxd
+161     1   0.0  19920 02:44 /usr/libexec/trustd
+191     1   0.0   8480 02:44 /usr/libexec/trustdFileHelper
+224     1   0.0  56992 02:43 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:42 /usr/libexec/trustd --agent
+311     1  61.2 179856 02:41 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.8  20704 02:41 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:32 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:32 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:43 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2902  2898   0.0   6192 00:05 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/telltale-work/fail-before --out <cut off>
+3009  3005   0.0  14912 00:04 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+3047 1 30.2 32944 00:02 mdworker_shared
+3058 1 16.3 29472 00:02 mdworker_shared
+3079 1 50.6 29568 00:01 mdworker_shared
+3086  3009   0.4   5168 00:00 /usr/bin/xcrun --find metal
+3088  3087  67.1 102560 00:00 /Applications/Xcode_26.3.0.app/Contents/Developer/usr/bin/xcodebuild -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -find metal
+3089 1 36.5 29056 00:00 mdworker_shared
+3090 1 28.4 29440 00:00 mdworker_shared
+3095 1 14.3 24672 00:00 mdworker_shared
+3096 1 13.8 25040 00:00 mdworker_shared
+@ 1796934648.783
+97     1   0.0  11408 02:44 /usr/libexec/amfid
+109     1  25.8  74464 02:44 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 02:44 /usr/libexec/sandboxd
+161     1   0.0  19920 02:44 /usr/libexec/trustd
+191     1   0.0   8480 02:44 /usr/libexec/trustdFileHelper
+224     1   0.0  56992 02:43 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:42 /usr/libexec/trustd --agent
+311     1  26.1 183040 02:41 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.1  20704 02:41 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:32 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:32 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:43 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2902  2898   0.0   6192 00:05 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/telltale-work/fail-before --out <cut off>
+3009  3005   1.9  19456 00:04 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+3047 1 29.7 32960 00:02 mdworker_shared
+3058 1 20.6 29520 00:02 mdworker_shared
+3079 1 27.5 29664 00:01 mdworker_shared
+3089 1 53.3 30080 00:00 mdworker_shared
+3090 1 64.2 30704 00:00 mdworker_shared
+3095 1 5.9 25552 00:00 mdworker_shared
+3096 1 8.3 27168 00:00 mdworker_shared
+3097 1 5.9 25168 00:00 mdworker_shared
+3098 1 7.1 25264 00:00 mdworker_shared
+3100 1 35.4 29680 00:00 mdworker_shared
+3101 1 8.9 24208 00:00 mdworker_shared
+3102 1 10.6 24784 00:00 mdworker_shared
+3103  3009  11.1  36672 00:00 (swift-driver)
+3105  3103   4.9  18688 00:00 (clang-21)
+@ 1796934649.085
+97     1   0.0  11392 02:45 /usr/libexec/amfid
+109     1  32.2  68192 02:45 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 02:45 /usr/libexec/sandboxd
+161     1   0.0  19920 02:45 /usr/libexec/trustd
+191     1   0.0   8480 02:45 /usr/libexec/trustdFileHelper
+224     1   0.0  56992 02:44 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:43 /usr/libexec/trustd --agent
+311     1  59.8 197728 02:42 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20704 02:42 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:33 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:33 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:44 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2902  2898   0.0   6208 00:06 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/telltale-work/fail-before --out <cut off>
+3047 1 22.9 32960 00:03 mdworker_shared
+3058 1 10.0 29520 00:03 mdworker_shared
+3079 1 18.6 29776 00:02 mdworker_shared
+3089 1 28.1 30224 00:01 mdworker_shared
+3090 1 40.3 30784 00:01 mdworker_shared
+3100 1 33.2 30160 00:01 mdworker_shared
+3102 1 6.6 26560 00:01 mdworker_shared
+3112 1 29.1 28976 00:01 mdworker_shared
+3113 1 29.6 29088 00:01 mdworker_shared
+3115 1 17.6 29216 00:01 mdworker_shared
+@ 1796934649.308
+97     1   0.0  11392 02:45 /usr/libexec/amfid
+109     1  36.3  73568 02:45 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 02:45 /usr/libexec/sandboxd
+161     1   0.2  19920 02:45 /usr/libexec/trustd
+191     1   0.0   8480 02:45 /usr/libexec/trustdFileHelper
+224     1   0.0  56992 02:44 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:43 /usr/libexec/trustd --agent
+311     1 161.6 189856 02:42 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20704 02:42 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:33 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:33 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:44 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2902  2898   0.8   6160 00:06 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/telltale-work/fail-before --out <cut off>
+3047 1 30.5 33216 00:03 mdworker_shared
+3058 1 25.6 30112 00:03 mdworker_shared
+3069 1 18.9 29872 00:03 mdworker_shared
+3079 1 6.9 29776 00:02 mdworker_shared
+3090 1 14.9 30784 00:01 mdworker_shared
+3100 1 26.2 30528 00:01 mdworker_shared
+3112 1 10.8 28976 00:01 mdworker_shared
+3115 1 35.8 30416 00:01 mdworker_shared
+@ 1796934649.601
+97     1   0.0  11392 02:45 /usr/libexec/amfid
+109     1  24.6  73616 02:45 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 02:45 /usr/libexec/sandboxd
+161     1   0.0  19920 02:45 /usr/libexec/trustd
+191     1   0.0   8480 02:45 /usr/libexec/trustdFileHelper
+224     1   0.0  56992 02:44 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:43 /usr/libexec/trustd --agent
+311     1 136.4 292112 02:42 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20704 02:42 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:33 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:33 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:44 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2902  2898   0.9   6288 00:06 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/telltale-work/fail-before --out <cut off>
+3047 1 17.6 33216 00:03 mdworker_shared
+3058 1 17.4 30144 00:03 mdworker_shared
+3069 1 14.3 29920 00:03 mdworker_shared
+3090 1 5.5 30784 00:01 mdworker_shared
+3100 1 13.8 30576 00:01 mdworker_shared
+3115 1 16.3 30448 00:01 mdworker_shared
+3192 1 10.8 26448 00:00 mdworker_shared
+@ 1796934649.882
+97     1   0.0  11392 02:45 /usr/libexec/amfid
+109     1  49.6  72960 02:45 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 02:45 /usr/libexec/sandboxd
+151 1 5.9 20288 02:45 contextstored
+161     1   0.0  19920 02:45 /usr/libexec/trustd
+191     1   0.0   8480 02:45 /usr/libexec/trustdFileHelper
+224     1   0.0  56992 02:44 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:43 /usr/libexec/trustd --agent
+311     1  65.2 320368 02:42 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20704 02:42 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:33 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:33 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:44 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2902  2898   1.0   6288 00:06 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/telltale-work/fail-before --out <cut off>
+3047 1 18.9 33232 00:03 mdworker_shared
+3058 1 18.4 30256 00:03 mdworker_shared
+3069 1 16.2 29968 00:03 mdworker_shared
+3100 1 12.5 30608 00:01 mdworker_shared
+3115 1 8.4 30480 00:01 mdworker_shared
+3192 1 13.2 26800 00:00 mdworker_shared
+3203 1 13.7 27248 00:00 mdworker_shared
+3205 1 13.1 26464 00:00 mdworker_shared
+3206 1 13.4 26512 00:00 mdworker_shared
+3217 1 15.8 26480 00:00 mdworker_shared
+3218 1 12.4 19520 00:00 mdworker_shared
+3219 1 10.3 19536 00:00 mdworker_shared
+@ 1796934650.114
+97     1   0.0  11392 02:46 /usr/libexec/amfid
+109     1  33.1  65552 02:46 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 02:46 /usr/libexec/sandboxd
+161     1   0.0  19904 02:46 /usr/libexec/trustd
+191     1   0.0   8480 02:46 /usr/libexec/trustdFileHelper
+224     1   0.0  56992 02:45 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:44 /usr/libexec/trustd --agent
+311     1 163.0 330512 02:43 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20704 02:43 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:34 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:34 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1567     1   0.0  10096 01:45 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2902  2898   1.1   6288 00:07 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/telltale-work/fail-before --out <cut off>
+3047 1 13.8 33216 00:04 mdworker_shared
+3058 1 19.4 30240 00:04 mdworker_shared
+3069 1 10.8 29952 00:04 mdworker_shared
+3100 1 10.6 30592 00:02 mdworker_shared
+3115 1 5.2 30464 00:02 mdworker_shared
+3192 1 24.1 26784 00:01 mdworker_shared
+3203 1 21.9 27248 00:01 mdworker_shared
+3205 1 16.0 26464 00:01 mdworker_shared
+3206 1 21.1 26512 00:01 mdworker_shared
+3217 1 8.9 26480 00:01 mdworker_shared
+@ 1796934650.367
+97     1   0.0  11392 02:46 /usr/libexec/amfid
+109     1  43.5  72752 02:46 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 02:46 /usr/libexec/sandboxd
+151 1 5.1 20288 02:46 contextstored
+161     1   0.0  19904 02:46 /usr/libexec/trustd
+191     1   0.0   8480 02:46 /usr/libexec/trustdFileHelper
+224     1   0.0  56992 02:45 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:44 /usr/libexec/trustd --agent
+311     1 137.8 328048 02:43 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20704 02:43 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:34 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:34 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+993 991 8.0 40048 02:15 provjobd144501003
+1567     1   0.0  10096 01:45 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2902  2898   1.1   6304 00:07 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/telltale-work/fail-before --out <cut off>
+3047 1 12.7 33216 00:04 mdworker_shared
+3058 1 11.8 30288 00:04 mdworker_shared
+3069 1 6.8 29984 00:04 mdworker_shared
+3090 1 21.7 30848 00:02 mdworker_shared
+3100 1 9.8 30592 00:02 mdworker_shared
+3192 1 28.9 27072 00:01 mdworker_shared
+3203 1 28.2 27616 00:01 mdworker_shared
+3205 1 25.9 26944 00:01 mdworker_shared
+3206 1 9.2 26512 00:01 mdworker_shared
+3217 1 10.3 26928 00:01 mdworker_shared
+@ 1796934650.614
+97     1   0.0  11392 02:46 /usr/libexec/amfid
+109     1  29.2  73040 02:46 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 02:46 /usr/libexec/sandboxd
+161     1   0.0  19904 02:46 /usr/libexec/trustd
+191     1   0.0   8480 02:46 /usr/libexec/trustdFileHelper
+224     1   0.0  56992 02:45 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:44 /usr/libexec/trustd --agent
+311     1 137.3 327808 02:43 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20704 02:43 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:34 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:34 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+993 991 19.4 40048 02:15 provjobd144501003
+1567     1   0.0  10096 01:45 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2902  2898   1.2   6320 00:07 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/telltale-work/fail-before --out <cut off>
+3069 1 5.3 29984 00:04 mdworker_shared
+3090 1 31.2 30832 00:02 mdworker_shared
+3115 1 5.2 30544 00:02 mdworker_shared
+3192 1 23.0 27104 00:01 mdworker_shared
+3203 1 25.6 27680 00:01 mdworker_shared
+3205 1 28.4 26976 00:01 mdworker_shared
+@ 1796934650.875
+97     1   0.0  11392 02:46 /usr/libexec/amfid
+109     1  28.7  69248 02:46 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 02:46 /usr/libexec/sandboxd
+161     1   0.0  19904 02:46 /usr/libexec/trustd
+191     1   0.0   8480 02:46 /usr/libexec/trustdFileHelper
+224     1   0.0  56992 02:45 /usr/libexec/syspolicyd
+290     1   0.0  17488 02:44 /usr/libexec/trustd --agent
+311     1 125.7 318832 02:43 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20704 02:43 /usr/libexec/trustd --agent
+612     1   0.0   8640 02:34 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 02:34 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+993 991 8.3 40048 02:15 provjobd144501003
+1567     1   0.0  10096 01:45 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mdsync -s mdworker-scan -c MDSSyncScanWorker -m com.apple.metadata.mds.scan
+2902  2898   1.5   6336 00:07 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/telltale-work/fail-before --out <cut off>
+3192 1 8.5 27264 00:01 mdworker_shared
+3203 1 9.5 28112 00:01 mdworker_shared
+3205 1 10.5 28288 00:01 mdworker_shared
+3485 1 9.5 26640 00:00 mdworker_shared
+3486 1 11.4 27296 00:00 mdworker_shared
+3487 1 9.5 26256 00:00 mdworker_shared
+3488 1 9.0 27136 00:00 mdworker_shared

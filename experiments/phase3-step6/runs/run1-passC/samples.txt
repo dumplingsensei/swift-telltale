@@ -1,0 +1,398 @@
+@ 1796934693.670
+97     1   0.8  11408 03:29 /usr/libexec/amfid
+109     1  57.3  66160 03:29 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 03:29 /usr/libexec/sandboxd
+151 1 29.2 20048 03:29 contextstored
+161     1   0.2  19136 03:29 /usr/libexec/trustd
+191     1   0.0   8480 03:29 /usr/libexec/trustdFileHelper
+224     1   0.0  56656 03:28 /usr/libexec/syspolicyd
+290     1   0.0  17248 03:27 /usr/libexec/trustd --agent
+311     1  97.8 301232 03:26 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20400 03:26 /usr/libexec/trustd --agent
+612     1   0.0   8640 03:17 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 03:17 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1010 1008 17.2 139120 02:48 Runner.Worker
+5144 1 5.2 14416 00:00 mdworker_shared
+@ 1796934693.908
+97     1   0.3  11408 03:29 /usr/libexec/amfid
+109     1  75.2  66320 03:29 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 03:29 /usr/libexec/sandboxd
+151 1 43.9 20048 03:29 contextstored
+161     1   0.0  19136 03:29 /usr/libexec/trustd
+191     1   0.0   8480 03:29 /usr/libexec/trustdFileHelper
+224     1   0.0  56656 03:28 /usr/libexec/syspolicyd
+290     1   0.0  17248 03:27 /usr/libexec/trustd --agent
+311     1  76.9 301248 03:26 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20400 03:26 /usr/libexec/trustd --agent
+612     1   0.0   8640 03:17 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 03:17 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1010 1008 8.5 139168 02:48 Runner.Worker
+5168  5164   1.7   4832 00:00 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+@ 1796934694.203
+97     1   0.1  11408 03:30 /usr/libexec/amfid
+109     1  85.8  66320 03:30 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 03:30 /usr/libexec/sandboxd
+151 1 48.1 20048 03:30 contextstored
+161     1   0.0  19136 03:30 /usr/libexec/trustd
+191     1   0.0   8480 03:30 /usr/libexec/trustdFileHelper
+224     1   0.0  56656 03:29 /usr/libexec/syspolicyd
+290     1   0.0  17248 03:28 /usr/libexec/trustd --agent
+311     1  77.0 295248 03:27 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.5  20416 03:27 /usr/libexec/trustd --agent
+612     1   0.0   8640 03:18 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 03:18 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+1010 1008 9.6 139264 02:49 Runner.Worker
+5168  5164   1.5   5232 00:01 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+@ 1796934694.428
+97     1   0.0  11408 03:30 /usr/libexec/amfid
+109     1  92.5  66448 03:30 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 03:30 /usr/libexec/sandboxd
+151 1 49.8 20048 03:30 contextstored
+161     1   0.0  19136 03:30 /usr/libexec/trustd
+191     1   0.0   8480 03:30 /usr/libexec/trustdFileHelper
+224     1   0.0  56656 03:29 /usr/libexec/syspolicyd
+290     1   0.0  17248 03:28 /usr/libexec/trustd --agent
+311     1  89.3 295808 03:27 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.1  20416 03:27 /usr/libexec/trustd --agent
+612     1   0.0   8640 03:18 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 03:18 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+5168  5164   1.6   6176 00:01 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+@ 1796934694.664
+97     1   0.0  11408 03:30 /usr/libexec/amfid
+109     1  95.0  66208 03:30 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 03:30 /usr/libexec/sandboxd
+151 1 49.9 20048 03:30 contextstored
+161     1   0.0  19136 03:30 /usr/libexec/trustd
+191     1   0.0   8480 03:30 /usr/libexec/trustdFileHelper
+224     1   0.0  56656 03:29 /usr/libexec/syspolicyd
+290     1   0.0  17248 03:28 /usr/libexec/trustd --agent
+311     1  74.8 296096 03:27 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20416 03:27 /usr/libexec/trustd --agent
+612     1   0.0   8640 03:18 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 03:18 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+5168  5164   5.3  40176 00:01 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+5290  5286   0.0    656 00:00 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+@ 1796934694.938
+97     1   0.0  11408 03:30 /usr/libexec/amfid
+109     1  90.3  66432 03:30 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 03:30 /usr/libexec/sandboxd
+151 1 51.0 20048 03:30 contextstored
+161     1   0.0  19136 03:30 /usr/libexec/trustd
+191     1   0.0   8480 03:30 /usr/libexec/trustdFileHelper
+224     1   0.0  56656 03:29 /usr/libexec/syspolicyd
+290     1   0.0  17248 03:28 /usr/libexec/trustd --agent
+311     1  69.0 296512 03:27 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20416 03:27 /usr/libexec/trustd --agent
+612     1   0.0   8640 03:18 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 03:18 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+5168  5164   2.1  40176 00:01 <workspace>/telltale-tool/telltale mutants --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --tool <workspace>/mutator/swift-mutator --project <workspace>/proje
+5290  5286  12.4  19488 00:00 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+5299  5290  12.3  36464 00:00 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swiftc -vfsoverlay <temp> -L <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/li
+5300  5299   9.9  69712 00:00 (swift-frontend)
+@ 1796934695.215
+97     1   0.0  11408 03:31 /usr/libexec/amfid
+109     1  87.9  69088 03:31 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 03:31 /usr/libexec/sandboxd
+151 1 49.8 20048 03:31 contextstored
+161     1   0.0  19136 03:31 /usr/libexec/trustd
+191     1   0.0   8480 03:31 /usr/libexec/trustdFileHelper
+224     1   0.0  56656 03:30 /usr/libexec/syspolicyd
+290     1   0.0  17248 03:29 /usr/libexec/trustd --agent
+311     1  71.3 298672 03:28 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20416 03:28 /usr/libexec/trustd --agent
+612     1   0.0   8640 03:19 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 03:19 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+5349  5345   0.0   4976 00:00 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/measure/C/work/fail-before --out /Users
+5355  5350   0.0    192 00:00 (git)
+@ 1796934695.455
+97     1   0.0  11408 03:31 /usr/libexec/amfid
+109     1 112.7  72928 03:31 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 03:31 /usr/libexec/sandboxd
+151 1 46.2 20048 03:31 contextstored
+161     1   0.0  19136 03:31 /usr/libexec/trustd
+191     1   0.0   8480 03:31 /usr/libexec/trustdFileHelper
+224     1   0.0  56656 03:30 /usr/libexec/syspolicyd
+290     1   0.0  17248 03:29 /usr/libexec/trustd --agent
+311     1 143.0 299664 03:28 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20416 03:28 /usr/libexec/trustd --agent
+612     1   0.0   8640 03:19 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 03:19 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+5349  5345   1.6   5088 00:00 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/measure/C/work/fail-before --out /Users
+@ 1796934695.681
+97     1   0.0  11408 03:31 /usr/libexec/amfid
+109     1  68.7  71440 03:31 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 03:31 /usr/libexec/sandboxd
+151 1 24.3 20048 03:31 contextstored
+161     1   0.0  19136 03:31 /usr/libexec/trustd
+191     1   0.0   8480 03:31 /usr/libexec/trustdFileHelper
+224     1   0.0  56656 03:30 /usr/libexec/syspolicyd
+290     1   0.0  17248 03:29 /usr/libexec/trustd --agent
+311     1 126.3 298832 03:28 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20416 03:28 /usr/libexec/trustd --agent
+612     1   0.0   8640 03:19 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 03:19 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+5111 1 45.5 26080 00:05 mdworker_shared
+5112 1 44.0 27248 00:05 mdworker_shared
+5136 1 46.3 28368 00:03 mdworker_shared
+5349  5345   1.0   5280 00:00 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/measure/C/work/fail-before --out /Users
+@ 1796934695.951
+97     1   0.0  11408 03:31 /usr/libexec/amfid
+109     1  33.1  74272 03:31 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 03:31 /usr/libexec/sandboxd
+151 1 9.9 20048 03:31 contextstored
+161     1   0.0  19136 03:31 /usr/libexec/trustd
+191     1   0.0   8480 03:31 /usr/libexec/trustdFileHelper
+224     1   0.0  56656 03:30 /usr/libexec/syspolicyd
+290     1   0.0  17248 03:29 /usr/libexec/trustd --agent
+311     1  48.0 298832 03:28 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20416 03:28 /usr/libexec/trustd --agent
+612     1   0.0   8640 03:19 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 03:19 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+5111 1 55.6 26800 00:05 mdworker_shared
+5112 1 55.6 28720 00:05 mdworker_shared
+5136 1 56.9 28640 00:03 mdworker_shared
+5349  5345   1.1   6288 00:00 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/measure/C/work/fail-before --out /Users
+@ 1796934696.249
+97     1   0.0  11408 03:32 /usr/libexec/amfid
+109     1  15.0  69184 03:32 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 03:32 /usr/libexec/sandboxd
+161     1   0.5  19264 03:32 /usr/libexec/trustd
+191     1   0.0   8480 03:32 /usr/libexec/trustdFileHelper
+224     1   0.0  56656 03:31 /usr/libexec/syspolicyd
+290     1   0.0  17248 03:30 /usr/libexec/trustd --agent
+311     1  18.3 302848 03:29 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20416 03:29 /usr/libexec/trustd --agent
+612     1   0.0   8640 03:20 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 03:20 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+5111 1 20.8 26800 00:06 mdworker_shared
+5112 1 20.7 28720 00:06 mdworker_shared
+5136 1 21.3 28640 00:04 mdworker_shared
+5349  5345   0.9   6352 00:01 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/measure/C/work/fail-before --out /Users
+5443 1 11.1 27296 00:00 mdworker_shared
+5444 1 10.6 26080 00:00 mdworker_shared
+5445 1 13.3 20960 00:00 mdworker_shared
+5446 1 13.2 20976 00:00 mdworker_shared
+5447 1 10.0 27008 00:00 mdworker_shared
+5448 1 10.3 26816 00:00 mdworker_shared
+5449 1 11.5 27088 00:00 mdworker_shared
+5450 1 10.8 26032 00:00 mdworker_shared
+5451 1 10.3 26000 00:00 mdworker_shared
+5461  5457   0.0  14416 00:00 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+5463  5461   0.0  14496 00:00 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-frontend -frontend -print-target-info -target arm64-apple-macosx15.0
+@ 1796934696.523
+97     1   0.0  11408 03:32 /usr/libexec/amfid
+109     1  26.1  72592 03:32 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 03:32 /usr/libexec/sandboxd
+151 1 5.4 20048 03:32 contextstored
+161     1   0.1  19264 03:32 /usr/libexec/trustd
+191     1   0.0   8480 03:32 /usr/libexec/trustdFileHelper
+224     1   0.0  56656 03:31 /usr/libexec/syspolicyd
+290     1   0.0  17248 03:30 /usr/libexec/trustd --agent
+311     1  33.0 311568 03:29 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20416 03:29 /usr/libexec/trustd --agent
+612     1   0.0   8640 03:20 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 03:20 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+5111 1 10.5 26752 00:06 mdworker_shared
+5112 1 11.4 28704 00:06 mdworker_shared
+5136 1 9.8 29088 00:04 mdworker_shared
+5349  5345   0.3   6352 00:01 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/measure/C/work/fail-before --out /Users
+5443 1 20.2 28960 00:00 mdworker_shared
+5444 1 18.5 26656 00:00 mdworker_shared
+5447 1 29.8 28352 00:00 mdworker_shared
+5448 1 19.6 28896 00:00 mdworker_shared
+5450 1 33.4 28736 00:00 mdworker_shared
+5461  5457  12.0  19520 00:00 <home>/Library/Developer/Toolchains/swift-6.4.2-RELEASE.xctoolchain/usr/bin/swift-package describe --type json
+@ 1796934696.769
+97     1   0.0  11408 03:32 /usr/libexec/amfid
+109     1  22.8  74544 03:32 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 03:32 /usr/libexec/sandboxd
+161     1   0.0  19264 03:32 /usr/libexec/trustd
+191     1   0.0   8480 03:32 /usr/libexec/trustdFileHelper
+224     1   0.0  56656 03:31 /usr/libexec/syspolicyd
+290     1   0.0  17248 03:30 /usr/libexec/trustd --agent
+311     1  99.3 309264 03:29 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20416 03:29 /usr/libexec/trustd --agent
+612     1   0.0   8640 03:20 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 03:20 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+5077 1 8.9 28784 00:09 mdworker_shared
+5106 1 27.2 30624 00:06 mdworker_shared
+5111 1 6.1 26752 00:06 mdworker_shared
+5112 1 8.7 28688 00:06 mdworker_shared
+5136 1 22.5 29136 00:04 mdworker_shared
+5349  5345   0.4   6544 00:01 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/measure/C/work/fail-before --out /Users
+5443 1 8.7 28976 00:00 mdworker_shared
+5444 1 8.1 26656 00:00 mdworker_shared
+5447 1 34.0 28336 00:00 mdworker_shared
+5450 1 33.8 28736 00:00 mdworker_shared
+@ 1796934697.062
+97     1   0.0  11408 03:33 /usr/libexec/amfid
+109     1  16.4  71024 03:33 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 03:33 /usr/libexec/sandboxd
+161     1   0.0  19264 03:33 /usr/libexec/trustd
+191     1   0.0   8480 03:33 /usr/libexec/trustdFileHelper
+224     1   0.0  56656 03:32 /usr/libexec/syspolicyd
+290     1   0.0  17248 03:31 /usr/libexec/trustd --agent
+311     1  55.2 312848 03:30 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20416 03:30 /usr/libexec/trustd --agent
+612     1   0.0   8640 03:21 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 03:21 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+5077 1 12.4 29200 00:10 mdworker_shared
+5106 1 12.2 30704 00:07 mdworker_shared
+5112 1 13.3 29104 00:07 mdworker_shared
+5136 1 13.2 29152 00:05 mdworker_shared
+5349  5345   0.7   6752 00:02 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/measure/C/work/fail-before --out /Users
+5443 1 21.4 29632 00:01 mdworker_shared
+5444 1 23.2 28448 00:01 mdworker_shared
+5447 1 11.0 28336 00:01 mdworker_shared
+5450 1 9.9 28752 00:01 mdworker_shared
+5545 1 6.0 13824 00:01 mdworker_shared
+5546 1 5.6 19872 00:01 mdworker_shared
+5554 1 11.3 26064 00:01 mdworker_shared
+5556 1 10.9 25872 00:01 mdworker_shared
+5557 1 8.5 27664 00:01 mdworker_shared
+5566  5562   0.0    672 00:00 (git)
+@ 1796934697.302
+97     1   0.0  11408 03:33 /usr/libexec/amfid
+109     1  28.1  75280 03:33 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 03:33 /usr/libexec/sandboxd
+161     1   0.0  19264 03:33 /usr/libexec/trustd
+191     1   0.0   8480 03:33 /usr/libexec/trustdFileHelper
+224     1   0.0  56656 03:32 /usr/libexec/syspolicyd
+290     1   0.0  17248 03:31 /usr/libexec/trustd --agent
+311     1  42.3 315216 03:30 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20416 03:30 /usr/libexec/trustd --agent
+612     1   0.0   8640 03:21 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 03:21 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+5077 1 27.9 30528 00:10 mdworker_shared
+5106 1 21.2 30848 00:07 mdworker_shared
+5111 1 8.4 26800 00:07 mdworker_shared
+5112 1 50.9 29376 00:07 mdworker_shared
+5136 1 23.7 29344 00:05 mdworker_shared
+5349  5345   1.3   6768 00:02 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/measure/C/work/fail-before --out /Users
+5443 1 27.8 30128 00:01 mdworker_shared
+5444 1 27.2 28464 00:01 mdworker_shared
+5447 1 22.2 28416 00:01 mdworker_shared
+5450 1 20.1 30096 00:01 mdworker_shared
+5554 1 6.2 26384 00:01 mdworker_shared
+5556 1 28.5 28000 00:01 mdworker_shared
+5557 1 6.1 28000 00:01 mdworker_shared
+5572 1 6.7 13840 00:00 mdworker_shared
+@ 1796934697.616
+97     1   0.0  11408 03:33 /usr/libexec/amfid
+109     1  11.7  75264 03:33 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 03:33 /usr/libexec/sandboxd
+161     1   0.0  19264 03:33 /usr/libexec/trustd
+191     1   0.0   8480 03:33 /usr/libexec/trustdFileHelper
+224     1   0.0  56656 03:32 /usr/libexec/syspolicyd
+290     1   0.0  17248 03:31 /usr/libexec/trustd --agent
+311     1  37.7 313440 03:30 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20416 03:30 /usr/libexec/trustd --agent
+612     1   0.0   8640 03:21 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 03:21 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+5077 1 11.8 30528 00:10 mdworker_shared
+5106 1 9.3 30848 00:07 mdworker_shared
+5112 1 20.3 29376 00:07 mdworker_shared
+5136 1 9.7 29344 00:05 mdworker_shared
+5349  5345   1.0   6784 00:02 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/measure/C/work/fail-before --out /Users
+5443 1 11.7 30128 00:01 mdworker_shared
+5444 1 11.2 28464 00:01 mdworker_shared
+5447 1 8.9 28416 00:01 mdworker_shared
+5450 1 8.6 30096 00:01 mdworker_shared
+5556 1 11.6 28000 00:01 mdworker_shared
+@ 1796934697.916
+97     1   0.0  11408 03:33 /usr/libexec/amfid
+109     1  32.4  69360 03:33 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 03:33 /usr/libexec/sandboxd
+161     1   0.0  19264 03:33 /usr/libexec/trustd
+191     1   0.0   8480 03:33 /usr/libexec/trustdFileHelper
+224     1   0.0  56656 03:32 /usr/libexec/syspolicyd
+290     1   0.0  17248 03:31 /usr/libexec/trustd --agent
+311     1  38.0 318480 03:30 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20416 03:30 /usr/libexec/trustd --agent
+612     1   0.0   8640 03:21 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 03:21 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+5077 1 17.7 30640 00:10 mdworker_shared
+5106 1 16.3 31040 00:07 mdworker_shared
+5111 1 19.5 27056 00:07 mdworker_shared
+5112 1 27.5 29392 00:07 mdworker_shared
+5136 1 20.7 29520 00:05 mdworker_shared
+5349  5345   1.6   6784 00:02 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/measure/C/work/fail-before --out /Users
+5443 1 25.8 30160 00:01 mdworker_shared
+5444 1 18.0 28576 00:01 mdworker_shared
+5447 1 23.3 28512 00:01 mdworker_shared
+5450 1 17.2 30144 00:01 mdworker_shared
+5556 1 13.8 28160 00:01 mdworker_shared
+5626 1 8.1 25792 00:00 mdworker_shared
+@ 1796934698.152
+97     1   0.0  11408 03:34 /usr/libexec/amfid
+109     1  40.3  69360 03:34 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 03:34 /usr/libexec/sandboxd
+151 1 5.6 20048 03:34 contextstored
+161     1   0.0  19264 03:34 /usr/libexec/trustd
+191     1   0.0   8480 03:34 /usr/libexec/trustdFileHelper
+224     1   0.0  56656 03:33 /usr/libexec/syspolicyd
+290     1   0.0  17248 03:32 /usr/libexec/trustd --agent
+311     1  32.5 320576 03:31 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20416 03:31 /usr/libexec/trustd --agent
+612     1   0.0   8640 03:22 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 03:22 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+5077 1 43.6 30992 00:11 mdworker_shared
+5106 1 31.8 31072 00:08 mdworker_shared
+5111 1 15.7 27056 00:08 mdworker_shared
+5112 1 34.7 29392 00:08 mdworker_shared
+5136 1 29.4 29952 00:06 mdworker_shared
+5349  5345   1.7   6784 00:03 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/measure/C/work/fail-before --out /Users
+5443 1 31.2 30656 00:02 mdworker_shared
+5444 1 30.2 28832 00:02 mdworker_shared
+5447 1 36.6 29872 00:02 mdworker_shared
+5450 1 22.0 30208 00:02 mdworker_shared
+5556 1 22.2 29520 00:02 mdworker_shared
+@ 1796934698.376
+97     1   0.0  11408 03:34 /usr/libexec/amfid
+109     1  36.1  69008 03:34 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 03:34 /usr/libexec/sandboxd
+151 1 5.7 20048 03:34 contextstored
+161     1   0.0  19264 03:34 /usr/libexec/trustd
+191     1   0.0   8480 03:34 /usr/libexec/trustdFileHelper
+224     1   0.0  56656 03:33 /usr/libexec/syspolicyd
+290     1   0.0  17248 03:32 /usr/libexec/trustd --agent
+311     1  38.9 332976 03:31 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20368 03:31 /usr/libexec/trustd --agent
+612     1   0.0   8640 03:22 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 03:22 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+5077 1 43.4 31040 00:11 mdworker_shared
+5106 1 28.4 31120 00:08 mdworker_shared
+5111 1 26.9 27104 00:08 mdworker_shared
+5112 1 46.1 29520 00:08 mdworker_shared
+5136 1 34.1 30032 00:06 mdworker_shared
+5349  5345   1.3   6784 00:03 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/measure/C/work/fail-before --out /Users
+5443 1 36.0 30704 00:02 mdworker_shared
+5444 1 30.3 30560 00:02 mdworker_shared
+5447 1 34.8 30304 00:02 mdworker_shared
+5450 1 26.0 30320 00:02 mdworker_shared
+5556 1 27.6 30096 00:02 mdworker_shared
+@ 1796934698.602
+97     1   0.0  11408 03:34 /usr/libexec/amfid
+109     1  39.4  70032 03:34 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Support/mds
+142     1   0.0   6368 03:34 /usr/libexec/sandboxd
+151 1 6.7 20048 03:34 contextstored
+161     1   0.0  19264 03:34 /usr/libexec/trustd
+191     1   0.0   8480 03:34 /usr/libexec/trustdFileHelper
+224     1   0.0  56656 03:33 /usr/libexec/syspolicyd
+290     1   0.0  17248 03:32 /usr/libexec/trustd --agent
+311     1  27.5 336640 03:31 /System/Library/Frameworks/CoreServices.framework/Frameworks/Metadata.framework/Versions/A/Support/mds_stores
+372     1   0.0  20368 03:31 /usr/libexec/trustd --agent
+612     1   0.0   8640 03:22 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+613     1   0.0   8768 03:22 /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService
+5077 1 28.2 31120 00:11 mdworker_shared
+5106 1 38.2 31136 00:08 mdworker_shared
+5111 1 16.8 27136 00:08 mdworker_shared
+5112 1 46.6 29520 00:08 mdworker_shared
+5136 1 49.0 30016 00:06 mdworker_shared
+5349  5345   1.2   6800 00:03 <workspace>/telltale-tool/telltale fail-before --base 437f27eb506b8da92407519a1567b3d7d9ba11fb --project <workspace>/project --work <runner temp>/measure/C/work/fail-before --out /Users
+5443 1 47.7 30784 00:02 mdworker_shared
+5444 1 44.3 30624 00:02 mdworker_shared
+5447 1 40.0 30304 00:02 mdworker_shared
+5450 1 27.2 30352 00:02 mdworker_shared
+5556 1 19.2 30128 00:02 mdworker_shared
+5757  5752   0.0    192 00:00 (git)

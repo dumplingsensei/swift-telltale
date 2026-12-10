@@ -1,0 +1,76 @@
+diff --git a/.github/workflows/telltale.yml b/.github/workflows/telltale.yml
+index 77df72d..1b9fe18 100644
+--- a/.github/workflows/telltale.yml
++++ b/.github/workflows/telltale.yml
+@@ -96,13 +96,69 @@ jobs:
+           echo "TELLTALE=$(swift build -c release --show-bin-path)/telltale" >> "$GITHUB_ENV"
+           echo "telltale is built in this step, from $(git rev-parse HEAD), the base of the pull request."
+ 
+-      - name: Run the two checks and make the receipt
++      # Phase 3, step 6 (experiments/phase3-step6/ACCEPTANCE.md): the checks are run three times, with the
++      # wrappers of git, swift and telltale first on PATH and the sampler of the process list going, each
++      # time with new folders for the outputs and the work. Pass A is the one the rest of this job uses.
++      # This file is for that step's pull request only, which is not for merging. Passes B and C, and the
++      # build between them, run whatever an earlier pass did, and what they do does not stop the steps
++      # after them, which use pass A's outputs.
++      - name: Run the two checks and make the receipt (pass A, as before, measured)
+         env:
+           MUTATOR: ${{ steps.setup.outputs.swift-mutator }}
+         run: |
+-          bash base/action/checks.sh "$TELLTALE" "$MUTATOR" "$PWD/project" "$(git -C base rev-parse HEAD)" \
++          bash project/experiments/phase3-step6/pass.sh A "$RUNNER_TEMP/measure/A" base/action/checks.sh \
++            "$TELLTALE" "$MUTATOR" "$PWD/project" "$(git -C base rev-parse HEAD)" \
+             base/.github/telltale.json "$PWD/out" "$RUNNER_TEMP/telltale-work"
+ 
++      - name: Run the two checks again, right after (pass B, measured)
++        if: ${{ !cancelled() }}
++        continue-on-error: true
++        env:
++          MUTATOR: ${{ steps.setup.outputs.swift-mutator }}
++        run: |
++          bash project/experiments/phase3-step6/pass.sh B "$RUNNER_TEMP/measure/B" base/action/checks.sh \
++            "$TELLTALE" "$MUTATOR" "$PWD/project" "$(git -C base rev-parse HEAD)" \
++            base/.github/telltale.json "$RUNNER_TEMP/measure/B/out" "$RUNNER_TEMP/measure/B/work"
++
++      # The build the workflow made before step 4. The checks are then run with the same telltale as in
++      # passes A and B, the one from the cache, so that the build is all that differs.
++      - name: Build telltale in the base branch's checkout, as before step 4
++        if: ${{ !cancelled() }}
++        continue-on-error: true
++        working-directory: base
++        run: |
++          swift build -c release -j 4 --product telltale
++
++      - name: Run the two checks after that build (pass C, measured)
++        if: ${{ !cancelled() }}
++        continue-on-error: true
++        env:
++          MUTATOR: ${{ steps.setup.outputs.swift-mutator }}
++        run: |
++          bash project/experiments/phase3-step6/pass.sh C "$RUNNER_TEMP/measure/C" base/action/checks.sh \
++            "$TELLTALE" "$MUTATOR" "$PWD/project" "$(git -C base rev-parse HEAD)" \
++            base/.github/telltale.json "$RUNNER_TEMP/measure/C/out" "$RUNNER_TEMP/measure/C/work"
++
++      - name: Put pass A's logs with what it measured
++        if: always()
++        run: |
++          if [ -d out/logs ] && [ -d "$RUNNER_TEMP/measure/A" ]; then
++            mkdir -p "$RUNNER_TEMP/measure/A/out"
++            cp -R out/logs "$RUNNER_TEMP/measure/A/out/logs"
++          fi
++
++      - name: Keep what the three passes measured
++        if: always()
++        uses: actions/upload-artifact@v4
++        with:
++          name: telltale-measure
++          path: |
++            ${{ runner.temp }}/measure/*/*.txt
++            ${{ runner.temp }}/measure/*/*.json
++            ${{ runner.temp }}/measure/*/wrap.log
++            ${{ runner.temp }}/measure/*/out/logs
++          if-no-files-found: warn
++
+       - name: Show the receipt
+         run: |
+           # The receipt quotes the project. The runner is told not to take a line of it for a command.

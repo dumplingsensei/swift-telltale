@@ -1,0 +1,84 @@
+{
+ "label": "C",
+ "checks": [
+  {
+   "check": "mutants",
+   "status": 0,
+   "seconds": 1.507,
+   "byKind": {
+    "other git": {
+     "calls": 10,
+     "seconds": 0.156
+    },
+    "git clone": {
+     "calls": 1,
+     "seconds": 0.072
+    },
+    "swift package describe": {
+     "calls": 1,
+     "seconds": 0.506
+    }
+   },
+   "rest": 0.773,
+   "overlapping": 0,
+   "slowest": [
+    {
+     "call": "swift package describe --type json",
+     "seconds": 0.506
+    },
+    {
+     "call": "git -c core.quotePath=false -c diff.noprefix=false -c diff.mnemonicPrefix=false -c u",
+     "seconds": 0.072
+    },
+    {
+     "call": "git -c core.quotePath=false -c diff.noprefix=false -c diff.mnemonicPrefix=false -c u",
+     "seconds": 0.036
+    }
+   ]
+  },
+  {
+   "check": "fail-before",
+   "status": 1,
+   "seconds": 3.451,
+   "byKind": {
+    "other git": {
+     "calls": 31,
+     "seconds": 0.448
+    },
+    "git clone": {
+     "calls": 1,
+     "seconds": 0.054
+    },
+    "swift package describe": {
+     "calls": 1,
+     "seconds": 0.474
+    }
+   },
+   "rest": 2.475,
+   "overlapping": 0,
+   "slowest": [
+    {
+     "call": "swift package describe --type json",
+     "seconds": 0.474
+    },
+    {
+     "call": "git -c core.quotePath=false -c diff.noprefix=false -c diff.mnemonicPrefix=false -c u",
+     "seconds": 0.066
+    },
+    {
+     "call": "git -c core.quotePath=false -c diff.noprefix=false -c diff.mnemonicPrefix=false -c u",
+     "seconds": 0.054
+    }
+   ]
+  },
+  {
+   "check": "receipt",
+   "status": 0,
+   "seconds": 0.012,
+   "byKind": {},
+   "rest": 0.012,
+   "overlapping": 0,
+   "slowest": []
+  }
+ ]
+}

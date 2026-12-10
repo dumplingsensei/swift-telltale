@@ -86,7 +86,8 @@ Added after M3, as the addendum to `ACCEPTANCE.md` says. The commit of
 M1 to M3 changes one file. This step's pull request changes 11, none a
 target's, and fail-before makes two calls of `git` for each. A commit
 with this step's workflow and scripts as they were before the review,
-2d7b1cc, was cloned anew and checked three times against main at
+2d7b1cc (rewritten when the review's findings were folded in, and kept
+by no branch), was cloned anew and checked three times against main at
 437f27e with that commit's own `pass.sh`, the way the run on GitHub
 does it. The review changed what `pass.sh` and the sampler write, and
 not how the checks are run. Each ended as on GitHub it should: mutants with status 0,

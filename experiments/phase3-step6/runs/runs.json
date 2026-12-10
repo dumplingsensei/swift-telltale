@@ -1,0 +1,135 @@
+[
+ {
+  "n": 1,
+  "run": 48640386945,
+  "workflow": "telltale",
+  "event": "pull_request",
+  "branch": "phase3-step6-slow-checks",
+  "commit": "6bf00fc",
+  "conclusion": "success",
+  "attempt": 1,
+  "run_created": "2026-12-10T20:28:42Z",
+  "job_started": "2026-12-10T20:28:45Z",
+  "job_ended": "2026-12-10T20:31:46Z",
+  "job_seconds": 181,
+  "steps": [
+   {
+    "name": "Set up job",
+    "conclusion": "success",
+    "seconds": 1
+   },
+   {
+    "name": "Check out the base branch, for the tool and the configuration",
+    "conclusion": "success",
+    "seconds": 2
+   },
+   {
+    "name": "Check out the pull request's head commit",
+    "conclusion": "success",
+    "seconds": 1
+   },
+   {
+    "name": "Look for the setup in the base branch",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Set up, from the base branch",
+    "conclusion": "success",
+    "seconds": 106
+   },
+   {
+    "name": "Say what no cache had",
+    "conclusion": "skipped",
+    "seconds": 0
+   },
+   {
+    "name": "Use the telltale of the setup",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Build telltale from the base branch, since its setup does not",
+    "conclusion": "skipped",
+    "seconds": 0
+   },
+   {
+    "name": "Run the two checks and make the receipt (pass A, as before, measured)",
+    "conclusion": "success",
+    "seconds": 16
+   },
+   {
+    "name": "Run the two checks again, right after (pass B, measured)",
+    "conclusion": "success",
+    "seconds": 5
+   },
+   {
+    "name": "Build telltale in the base branch's checkout, as before step 4",
+    "conclusion": "success",
+    "seconds": 37
+   },
+   {
+    "name": "Run the two checks after that build (pass C, measured)",
+    "conclusion": "success",
+    "seconds": 5
+   },
+   {
+    "name": "Put pass A's logs with what it measured",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Keep what the three passes measured",
+    "conclusion": "success",
+    "seconds": 1
+   },
+   {
+    "name": "Show the receipt",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Mark the lines no test noticed",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Post the receipt on the pull request",
+    "conclusion": "success",
+    "seconds": 2
+   },
+   {
+    "name": "Keep the receipt and the checks' outputs",
+    "conclusion": "success",
+    "seconds": 1
+   },
+   {
+    "name": "Keep the logs of a run that failed",
+    "conclusion": "skipped",
+    "seconds": 0
+   },
+   {
+    "name": "Post Set up, from the base branch",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Post Check out the pull request's head commit",
+    "conclusion": "success",
+    "seconds": 1
+   },
+   {
+    "name": "Post Check out the base branch, for the tool and the configuration",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Complete job",
+    "conclusion": "success",
+    "seconds": 1
+   }
+  ],
+  "pull_request": 27,
+  "pull_request_opened": "2026-12-10T20:28:38Z"
+ }
+]
