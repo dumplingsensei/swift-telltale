@@ -1,0 +1,26 @@
+18:23:40 | Set up job | Cache mode: write
+18:23:43 | Set up, which makes what the cache does not have | Cache hit for: swift-6.4.2-macOS-ARM64
+18:23:52 | Set up, which makes what the cache does not have | Cache Size: ~1324 MB (1388008355 B)
+18:24:03 | Set up, which makes what the cache does not have | Cache restored successfully
+18:24:03 | Set up, which makes what the cache does not have | Cache restored from key: swift-6.4.2-macOS-ARM64
+18:24:07 | Set up, which makes what the cache does not have | Apple Swift version 6.4.2 (swift-6.4.2-RELEASE)
+18:24:07 | Set up, which makes what the cache does not have | Xcode 26.3
+18:24:07 | Set up, which makes what the cache does not have | Build version 17C529
+18:24:07 | Set up, which makes what the cache does not have | Cache hit for: swift-mutator-29ed9407-macOS-ARM64-775126a7c505
+18:24:08 | Set up, which makes what the cache does not have | Cache Size: ~8 MB (7869834 B)
+18:24:08 | Set up, which makes what the cache does not have | Cache restored successfully
+18:24:08 | Set up, which makes what the cache does not have | Cache restored from key: swift-mutator-29ed9407-macOS-ARM64-775126a7c505
+18:24:08 | Set up, which makes what the cache does not have | ##[start-action display=Say what telltale is built from;id=setup.telltale-source]
+18:24:08 | Set up, which makes what the cache does not have | At 7a1be4a99ddf80e91f25842b7a4c04138a6b1b18, telltale is built from:
+18:24:08 | Set up, which makes what the cache does not have | 100644 blob a60ee4b3ac44f0b8c11c8f9a37a86f86125b68b1	Package.swift
+18:24:08 | Set up, which makes what the cache does not have | Sources 5542e332f61252e996d87c0580b5b0bd625e17b2
+18:24:08 | Set up, which makes what the cache does not have | Cache not found for input keys: telltale-9a0cdc6e2c8da843-macOS-ARM64-775126a7c505
+18:24:53 | Set up, which makes what the cache does not have | Build complete! (33.00 sec)
+18:24:56 | Set up, which makes what the cache does not have | Made in this run: telltale.
+18:24:56 | Set up, which makes what the cache does not have | telltale is from 7a1be4a99ddf80e91f25842b7a4c04138a6b1b18, built in this run.
+18:24:56 | Say what the caches are of | Of 7a1be4a99ddf80e91f25842b7a4c04138a6b1b18, on refs/heads/main.
+18:24:56 | Say what the caches are of | Made in this run: telltale.
+18:24:57 | Post Set up, which makes what the cache does not have | Cache saved with key: telltale-9a0cdc6e2c8da843-macOS-ARM64-775126a7c505
+18:24:57 | Post Set up, which makes what the cache does not have | Cache hit occurred on the primary key swift-mutator-29ed9407-macOS-ARM64-775126a7c505, not saving cache.
+18:24:57 | Post Set up, which makes what the cache does not have | Cache hit occurred on the primary key swift-6.4.2-macOS-ARM64, not saving cache.
+18:24:58 | Complete job | ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
