@@ -57,12 +57,16 @@ runs:
       env:
         SWIFT_RELEASE: ${{ steps.pins.outputs.swift }}
       run: |
-        # 1.6 GB, which a runner had in twenty seconds in one run and in twenty minutes in the next. A
-        # try that is slower than 5 MB a second for half a minute, or not done in five minutes, is given
-        # up and made again, twice at most: a run that waits is paid for by the minute.
+        # 1.6 GB, which a runner had in twenty seconds in one run and in twenty minutes in the next: a
+        # run that waits is paid for by the minute. A try that is slower than 5 MB a second for half a
+        # minute is given up, and so is one that is not done in six minutes, which a steady 5 MB a
+        # second is. It is then made once more, if no more than six minutes have gone by: twelve
+        # minutes at most, and about one for a connection that stays slow. A failure that another try
+        # cannot help, such as a package that is not there, is tried again too, which costs seconds: a
+        # connection that breaks in the middle is not among the failures curl tries again by itself.
         curl --fail --silent --show-error --location --output "$RUNNER_TEMP/swift.pkg" \
-          --connect-timeout 30 --speed-limit 5000000 --speed-time 30 --max-time 300 \
-          --retry 2 --retry-delay 5 --retry-all-errors \
+          --connect-timeout 30 --speed-limit 5000000 --speed-time 30 --max-time 360 \
+          --retry 1 --retry-delay 5 --retry-max-time 360 --retry-all-errors \
           "https://download.swift.org/swift-$SWIFT_RELEASE-release/xcode/swift-$SWIFT_RELEASE-RELEASE/swift-$SWIFT_RELEASE-RELEASE-osx.pkg"
         # Signed by the Swift project, or it is not installed. The line that names the signer is printed.
         pkgutil --check-signature "$RUNNER_TEMP/swift.pkg" > "$RUNNER_TEMP/signature.txt"
