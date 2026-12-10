@@ -240,14 +240,18 @@ extension Receipt {
     var plain = String(text.map { $0.isNewline || $0.unicodeScalars.contains { $0.properties.generalCategory == .control } ? " " : $0 })
     if plain.count > limit { plain = plain.prefix(limit - 1) + "…" }
     if plain.allSatisfy({ $0 == " " }) { return "(nothing)" }
+    // Backticks are counted as Markdown reads them, one Unicode scalar each. A Swift character is not one: a
+    // backtick with a combining mark after it is one character that is not "`", and Markdown still reads the
+    // backtick, which would end a fence of one where the text has it.
     var longest = 0
     var run = 0
-    for character in plain {
-      run = character == "`" ? run + 1 : 0
+    for scalar in plain.unicodeScalars {
+      run = scalar == "`" ? run + 1 : 0
       longest = max(longest, run)
     }
     let fence = String(repeating: "`", count: longest + 1)
-    let pad = plain.hasPrefix("`") || plain.hasSuffix("`") || plain.hasPrefix(" ") || plain.hasSuffix(" ") ? " " : ""
+    let ends = [plain.unicodeScalars.first, plain.unicodeScalars.last]
+    let pad = ends.contains("`") || ends.contains(" ") ? " " : ""
     return fence + pad + plain + pad + fence
   }
 
@@ -274,7 +278,10 @@ extension Receipt {
   /// span where the whole line fits in `lineWidth`, and is cut into several
   /// by `quoted` where it does not, so that the line can be broken.
   static func reasonLine(_ lead: String, _ reason: String) -> String {
-    let whole = lead + code(reason, atMost: lineWidth)
+    // Its spaces as `quoted` leaves them: a line break is a space, and spaces in a row, at its start or at its end
+    // are not kept, so that a reason reads the same whether it is cut or not.
+    let words = String(reason.map { $0.isNewline ? " " : $0 }).split(separator: " ").joined(separator: " ")
+    let whole = lead + code(words, atMost: lineWidth)
     return whole.count <= lineWidth ? whole : lead + quoted(reason)
   }
 

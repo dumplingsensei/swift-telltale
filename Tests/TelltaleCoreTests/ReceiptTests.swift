@@ -178,6 +178,19 @@ import Testing
     #expect(judgedNothing.reason!.count == 109)
     let markdown = try Receipt(mutants: judgedNothing, failBefore: nil).markdown()
     #expect(markdown.split(separator: "\n").contains { $0 == "**Nothing was judged.** `\(judgedNothing.reason!)`" })
+
+    // Its spaces are kept as when it is cut: a line break is a space, and spaces in a row, at the start or at the end are not kept.
+    #expect(try summary(" with the change,  the project\ndoes not build ").contains("**Not determinable.** `with the change, the project does not build`"))
+  }
+
+  @Test func aBacktickWithACombiningMarkIsStillABacktickToMarkdown() throws {
+    // To Swift, a backtick with a combining mark after it is one character, which is not "`". To Markdown it is a
+    // backtick, and a fence of one would end at it, leaving what follows to be read as Markdown.
+    let text = "a `\u{301} *marked* `\u{301} b"
+    #expect(Receipt.code(text) == "``" + text + "``")
+    #expect(Receipt.code("`\u{301}x") == "`` `\u{301}x ``")
+    let check = FailBeforeReport(result: .notDeterminable, reason: text, commit: "c", mergeBase: "b", testArguments: [])
+    #expect(try Receipt(mutants: nil, failBefore: check).markdown().contains("**Not determinable.** ``" + text + "``"))
   }
 
   @Test func aChangeWithNoSourceLineIsOneSentenceAndNoTable() throws {

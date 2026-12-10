@@ -10,6 +10,7 @@ repository, made by main's tool and by this step's, compared.
 Each output is made into a receipt alone, and each pair kept together is made into one receipt. An
 output is found by the schema it names.
 """
+import difflib
 import json
 import shutil
 import subprocess
@@ -22,18 +23,21 @@ OLD = WORK / "main" / ".build" / "debug" / "telltale"
 NEW = ROOT / ".build" / "debug" / "telltale"
 WIDTH = 150
 LEADS = ("**Not determinable.** ", "**Nothing was judged.** ")
+NOT_TAKEN = {}  # JSON files under experiments/ that are not outputs of the two checks, with why
 
 
 def kind(path):
+    """"mutants" or "fail-before" for an output of the two checks, and otherwise why the file is not one."""
     try:
-        schema = json.loads(path.read_text()).get("schema", "")
-    except (ValueError, UnicodeDecodeError, AttributeError):
-        return None
+        data = json.loads(path.read_text())
+    except (ValueError, UnicodeDecodeError) as error:
+        return f"not read: {type(error).__name__}"
+    schema = data.get("schema", "") if isinstance(data, dict) else ""
     if schema.startswith("telltale.mutants/"):
         return "mutants"
     if schema.startswith("telltale.failBefore/"):
         return "fail-before"
-    return None
+    return f"schema {schema or 'none'}"
 
 
 def cases():
@@ -41,11 +45,11 @@ def cases():
     <name>.fail-before.json, or as mutants.json and fail-before.json."""
     found = {}
     for path in sorted((ROOT / "experiments").rglob("*.json")):
-        if WORK in path.parents:
-            continue
         what = kind(path)
-        if what:
+        if what in ("mutants", "fail-before"):
             found[path] = what
+        else:
+            NOT_TAKEN[str(path.relative_to(ROOT))] = what
     out = [({what: path}, str(path.relative_to(ROOT))) for path, what in found.items()]
     for path, what in found.items():
         if what != "mutants":
@@ -65,9 +69,49 @@ def receipt(tool, inputs, folder):
     return done.returncode, done.stderr.strip().replace(str(ROOT) + "/", "")
 
 
+def spans(text):
+    """The contents of the code spans `text` is made of, one space between each two, as Markdown reads
+    them; None if it is not only that."""
+    contents, at = [], 0
+    while True:
+        fence = len(text[at:]) - len(text[at:].lstrip("`"))
+        if fence == 0:
+            return None
+        end = at + fence
+        while True:
+            close = text.find("`" * fence, end)
+            if close < 0:
+                return None
+            # The closing run must be of exactly that many backticks.
+            if text[close + fence:close + fence + 1] != "`":
+                break
+            end = close + len(text[close:]) - len(text[close:].lstrip("`"))
+        content = text[at + fence:close]
+        if len(content) > 1 and content[0] == " " and content[-1] == " " and content.strip(" "):
+            content = content[1:-1]
+        contents.append(content)
+        at = close + fence
+        if at == len(text):
+            return contents
+        if text[at] != " ":
+            return None
+        at += 1
+
+
+def code_span(content):
+    """A code span of `content` as `Receipt.code` makes one of a text it does not cut."""
+    longest = run = 0
+    for character in content:
+        run = run + 1 if character == "`" else 0
+        longest = max(longest, run)
+    fence = "`" * (longest + 1)
+    pad = " " if content[:1] in ("`", " ") or content[-1:] in ("`", " ") else ""
+    return fence + pad + content + pad + fence
+
+
 def expected(old):
     """What this step is to make of main's summary: a reason after one of the two leads that main cut
-    into spans is one span, where the whole line then fits."""
+    into several spans is one span, where the whole line then fits. Nothing else changes."""
     lines, out, index = old.split("\n"), [], 0
     while index < len(lines):
         line = lines[index]
@@ -75,9 +119,11 @@ def expected(old):
             end = index + 1
             while end < len(lines) and lines[end] != "":
                 end += 1
+            lead = next(one for one in LEADS if line.startswith(one))
             # A line is broken at a space, which the break takes out; these lines have no indent to add.
-            whole = " ".join(lines[index:end]).replace("` `", " ")
-            if whole != "\n".join(lines[index:end]) and len(whole) <= WIDTH:
+            parts = spans(" ".join(lines[index:end])[len(lead):])
+            whole = lead + code_span(" ".join(parts)) if parts and len(parts) > 1 else None
+            if whole is not None and len(whole) <= WIDTH:
                 out.append(whole)
             else:
                 out += lines[index:end]
@@ -106,7 +152,10 @@ def main():
             (folders["old"] / f).read_bytes() == (folders["new"] / f).read_bytes() for f in ("receipt.json", "receipt.sarif"))
         result["mdSame"] = old == new
         result["mdAsExpected"] = new == expected(old)
-        changed = [line for line in new.split("\n") if line not in old.split("\n")]
+        # The lines of the new summary that are not where main's has them. A line's length is counted in code
+        # points, of which a line has at least as many as the characters `wrapped` counts.
+        matcher = difflib.SequenceMatcher(a=old.split("\n"), b=new.split("\n"), autojunk=False)
+        changed = [line for tag, _, _, start, end in matcher.get_opcodes() if tag != "equal" for line in new.split("\n")[start:end]]
         result["changedLines"] = len(changed)
         result["longestChangedLine"] = max((len(line) for line in changed), default=0)
         result["lines"] = [old.count("\n"), new.count("\n")]
@@ -115,6 +164,8 @@ def main():
     read = [r for r in results if "mdSame" in r]
     refused = [r for r in results if "refused" in r]
     summary = {
+        "JSON files under experiments/ that are no output of the two checks": len(NOT_TAKEN),
+        "of them not read as JSON": [path for path, why in NOT_TAKEN.items() if why.startswith("not read")],
         "receipts": len(results),
         "made by both": len(read),
         "refused by both alike": sum(r["same"] for r in refused),
@@ -126,7 +177,7 @@ def main():
         "changed lines longer than the width": [r["case"] for r in read if r["longestChangedLine"] > WIDTH],
         "summaries with more lines than main's": [r["case"] for r in read if r["lines"][1] > r["lines"][0]],
     }
-    (HERE / "comparison.json").write_text(json.dumps({"summary": summary, "results": results}, indent=1) + "\n")
+    (HERE / "comparison.json").write_text(json.dumps({"summary": summary, "results": results, "notTaken": NOT_TAKEN}, indent=1) + "\n")
     print(json.dumps(summary, indent=1))
 
 

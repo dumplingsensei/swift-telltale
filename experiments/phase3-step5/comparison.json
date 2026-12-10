@@ -1,12 +1,14 @@
 {
  "summary": {
-  "receipts": 145,
-  "made by both": 69,
+  "JSON files under experiments/ that are no output of the two checks": 69,
+  "of them not read as JSON": [],
+  "receipts": 148,
+  "made by both": 72,
   "refused by both alike": 76,
   "refused otherwise": [],
-  "receipt.json and receipt.sarif the same": 69,
-  "receipt.md the same": 62,
-  "receipt.md as Q2 allows": 69,
+  "receipt.json and receipt.sarif the same": 72,
+  "receipt.md the same": 65,
+  "receipt.md as Q2 allows": 72,
   "receipt.md not as Q2 allows": [],
   "changed lines longer than the width": [],
   "summaries with more lines than main's": []
@@ -1689,6 +1691,38 @@
    ]
   },
   {
+   "case": "experiments/phase3-step5/by-hand/fail-before.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    19,
+    19
+   ]
+  },
+  {
+   "case": "experiments/phase3-step5/by-hand/mutants.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    27,
+    27
+   ]
+  },
+  {
    "case": "experiments/phase3/by-hand/mutants.json with fail-before.json",
    "status": [
     0,
@@ -1799,6 +1833,93 @@
     15,
     15
    ]
+  },
+  {
+   "case": "experiments/phase3-step5/by-hand/mutants.json with fail-before.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    35,
+    35
+   ]
   }
- ]
+ ],
+ "notTaken": {
+  "experiments/phase0/sample.json": "schema none",
+  "experiments/phase1/control.json": "schema none",
+  "experiments/phase1/edits.json": "schema none",
+  "experiments/phase1/minimal-repro.json": "schema none",
+  "experiments/phase1/run-manifest.json": "schema none",
+  "experiments/phase1/switch-probe.json": "schema none",
+  "experiments/phase1-step2/fixture-run.json": "schema none",
+  "experiments/phase1-step2/hand-baselines.json": "schema none",
+  "experiments/phase1-step2/runs.json": "schema none",
+  "experiments/phase1-step3/acceptance.json": "schema none",
+  "experiments/phase1-step4/acceptance.json": "schema none",
+  "experiments/phase1-step5/acceptance.json": "schema none",
+  "experiments/phase1-step6/acceptance.json": "schema none",
+  "experiments/phase1-step7/acceptance.json": "schema none",
+  "experiments/phase1-step8/acceptance.json": "schema none",
+  "experiments/phase1-step9/acceptance.json": "schema none",
+  "experiments/phase2/acceptance.json": "schema none",
+  "experiments/phase2/outputs/885/receipt.json": "schema telltale.receipt/0",
+  "experiments/phase2/outputs/888/receipt.json": "schema telltale.receipt/0",
+  "experiments/phase2/outputs/fail-before-unknown/receipt.json": "schema telltale.receipt/0",
+  "experiments/phase2/outputs/fixture/receipt.json": "schema telltale.receipt/0",
+  "experiments/phase2/outputs/nothing-judged/receipt.json": "schema telltale.receipt/0",
+  "experiments/phase2-step2/acceptance.json": "schema none",
+  "experiments/phase2-step2/before/825/receipt.json": "schema telltale.receipt/1",
+  "experiments/phase2-step2/before/885/receipt.json": "schema telltale.receipt/1",
+  "experiments/phase2-step2/before/888/receipt.json": "schema telltale.receipt/1",
+  "experiments/phase2-step2/before/fail-before-unknown/receipt.json": "schema telltale.receipt/1",
+  "experiments/phase2-step2/before/fixture/receipt.json": "schema telltale.receipt/1",
+  "experiments/phase2-step2/before/made-with.json": "schema none",
+  "experiments/phase2-step2/before/nothing-judged/receipt.json": "schema telltale.receipt/1",
+  "experiments/phase2-step2/outputs/825/receipt.json": "schema telltale.receipt/1",
+  "experiments/phase2-step2/outputs/885/receipt.json": "schema telltale.receipt/1",
+  "experiments/phase2-step2/outputs/888/receipt.json": "schema telltale.receipt/1",
+  "experiments/phase2-step2/outputs/fail-before-unknown/receipt.json": "schema telltale.receipt/1",
+  "experiments/phase2-step2/outputs/fixture/receipt.json": "schema telltale.receipt/1",
+  "experiments/phase2-step2/outputs/nothing-judged/receipt.json": "schema telltale.receipt/1",
+  "experiments/phase3/runs/pr14-comments-after-run7.json": "schema none",
+  "experiments/phase3/runs/pr16-comments-after-run5.json": "schema none",
+  "experiments/phase3/runs/pr16-comments-after-run6.json": "schema none",
+  "experiments/phase3/runs/pr16-comments-after-run8.json": "schema none",
+  "experiments/phase3/runs/pr16-comments-after-run9.json": "schema none",
+  "experiments/phase3/runs/run5-annotations.json": "schema none",
+  "experiments/phase3/runs/run5-artifact/receipt/receipt.json": "schema telltale.receipt/2",
+  "experiments/phase3/runs/run9-artifact/receipt/receipt.json": "schema telltale.receipt/2",
+  "experiments/phase3/runs/runs.json": "schema none",
+  "experiments/phase3/step9-again.json": "schema none",
+  "experiments/phase3-step2/runs/caches-after-run3.json": "schema none",
+  "experiments/phase3-step2/runs/caches-after-run4.json": "schema none",
+  "experiments/phase3-step2/runs/pr18-comments-after-run1.json": "schema none",
+  "experiments/phase3-step2/runs/pr20-comments-after-run4.json": "schema none",
+  "experiments/phase3-step2/runs/run1-annotations.json": "schema none",
+  "experiments/phase3-step2/runs/run4-annotations.json": "schema none",
+  "experiments/phase3-step2/runs/runs.json": "schema none",
+  "experiments/phase3-step3/acceptance.json": "schema none",
+  "experiments/phase3-step3/runs/pr21-comments-after-run1.json": "schema none",
+  "experiments/phase3-step3/runs/pr22-comments-after-run2.json": "schema none",
+  "experiments/phase3-step3/runs/run1-annotations.json": "schema none",
+  "experiments/phase3-step3/runs/run1-receipt.json": "schema telltale.receipt/2",
+  "experiments/phase3-step3/runs/run2-annotations.json": "schema none",
+  "experiments/phase3-step3/runs/runs.json": "schema none",
+  "experiments/phase3-step3/step9-again.json": "schema none",
+  "experiments/phase3-step4/runs/caches-after-run2.json": "schema none",
+  "experiments/phase3-step4/runs/caches-after-run3.json": "schema none",
+  "experiments/phase3-step4/runs/pr23-comments-after-run1.json": "schema none",
+  "experiments/phase3-step4/runs/pr24-comments-after-run3.json": "schema none",
+  "experiments/phase3-step4/runs/run1-annotations.json": "schema none",
+  "experiments/phase3-step4/runs/run3-annotations.json": "schema none",
+  "experiments/phase3-step4/runs/runs.json": "schema none",
+  "experiments/phase3-step5/comparison.json": "schema none"
+ }
 }
