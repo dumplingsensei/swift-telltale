@@ -1,0 +1,469 @@
+{
+ "F1. The four pull requests give what they gave": {
+  "result": "pass",
+  "evidence": [
+   "Phase 0: A. Here: testsNotice; 58 of 58 tests passed with the change; without it 2 fail, 0 in no report; 72.3 s",
+   "Phase 0: A2. Here: testsNotice; 129 of 129 tests passed with the change; without it 2 fail, 0 in no report; 102.4 s",
+   "Phase 0: B. Here: noTestNotices; 36 of 36 tests passed with the change; without it 0 fail, 0 in no report; 74.9 s",
+   "Phase 0: C. Here: doesNotBuildWithoutIt; 180 of 180 tests passed with the change; without it 0 fail, 180 in no report; first error: Tests/BasicContainersTests/UniqueDictionaryTests.swift:429: referencing instance method 'isTriviallyIdentical(; 81.8 s",
+   "#825 touches a test file, and the 36 tests the list has of HeapTests are the 36 of the report",
+   "files of no target that were kept: {'888': [], '885': [], '825': [], '827': []}"
+  ]
+ },
+ "F2. A fixture outside the test target's folder": {
+  "result": "pass",
+  "evidence": [
+   "fixture-outside: noTestNotices; 7 of 7 tests passed with the change; without it 0 fail, 0 in no report",
+   "Fixtures/expected.txt is kept as no target's, and one file is put back",
+   "step 8's tool on that commit: testsNotice, ['-[LibTests.LibTests testSnapshot]'], with the fixture put back"
+  ]
+ },
+ "F3. A change of such a file alone": {
+  "result": "fail",
+  "evidence": [
+   "fixture-alone: 0 of 0 passed with the change, expected 7 of 7"
+  ]
+ },
+ "F4. A package with a test target at its root": {
+  "result": "pass",
+  "evidence": [
+   "root-tests: noTestNotices; 1 of 1 tests passed with the change; without it 0 fail, 0 in no report",
+   "notes.txt is kept as no target's, beside a test target at the root"
+  ]
+ },
+ "F5. The receipt says what was kept": {
+  "result": "pass",
+  "evidence": "the fixture is named in the summary and in receipt.json, of a result that is not determinable too; a receipt of an output with no such file says nothing of them; an output of telltale.failBefore/1 is refused"
+ },
+ "F6. Step 8's cases give their results": {
+  "result": "pass",
+  "evidence": [
+   "L2: pass",
+   "L3: pass",
+   "L4: pass",
+   "L5: pass",
+   "L6: pass",
+   "added after review: pass"
+  ]
+ },
+ "F7. What is undone is what is said": {
+  "result": "pass",
+  "evidence": "25 of 31 cases undid something, each exactly what it says"
+ },
+ "F7. Nothing private in the outputs": {
+  "result": "pass",
+  "evidence": "31 outputs hold none of this machine's folders or names, and nothing that reads as an absolute path"
+ },
+ "F8. The other check still holds": {
+  "result": "pass",
+  "evidence": [
+   "mutants-fixture: 17 mutants as step 4 recorded them",
+   "mutants-early: 20 mutants as step 4 recorded them",
+   "unit tests: 140 passed"
+  ]
+ },
+ "F10. The unit tests pass": {
+  "result": "pass",
+  "evidence": "140 tests passed"
+ },
+ "The runs are of this code": {
+  "result": "pass",
+  "evidence": "all 34 cases ran with the code of the commit checked out"
+ },
+ "F9. The receipt's checks": {
+  "result": "pass",
+  "evidence": "W1, W2, W3 and W5 pass"
+ },
+ "runs": {
+  "unit": {
+   "exit_status": 0,
+   "wall_s": 2.8,
+   "test_runs": [
+    [
+     "140",
+     "17",
+     "passed"
+    ]
+   ],
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "888": {
+   "exit_status": 0,
+   "wall_s": 72.3,
+   "command": "fail-before",
+   "arguments_after_swift_test": [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections",
+    "--filter",
+    "^(ContainersTests)\\."
+   ],
+   "base": "187c38b16",
+   "head": "172e2d0efe7f24a099bc96b3b43d163eb0552e88",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "885": {
+   "exit_status": 0,
+   "wall_s": 102.4,
+   "command": "fail-before",
+   "arguments_after_swift_test": [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections",
+    "--filter",
+    "^(BitCollectionsTests)\\."
+   ],
+   "base": "aaba16c8c",
+   "head": "02363b16ba0682d8bb063a811a7e114f382cc67b",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "825": {
+   "exit_status": 0,
+   "wall_s": 74.9,
+   "command": "fail-before",
+   "arguments_after_swift_test": [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections",
+    "--filter",
+    "^(HeapTests)\\."
+   ],
+   "base": "24b919a5b",
+   "head": "13045ef84c29b40560dbf854a84d83ac25076204",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "827": {
+   "exit_status": 0,
+   "wall_s": 81.8,
+   "command": "fail-before",
+   "arguments_after_swift_test": [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections",
+    "--filter",
+    "^(BasicContainersTests)\\."
+   ],
+   "base": "ed857ee87",
+   "head": "5bfbff491382944fa96ddfcb7c23cecd623c5ec8",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "printed-quiet": {
+   "exit_status": 0,
+   "wall_s": 18.0,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "90c8f29411e0e7ac10bbdbf80a869e73c1e69084",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "printed-noticed": {
+   "exit_status": 0,
+   "wall_s": 18.4,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "aeea35b47f23d4ea181b965b1a552d4c5ed941d7",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "printed-skip": {
+   "exit_status": 1,
+   "wall_s": 18.2,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "7b913a3f7c977e2ab52061d71085e6a833375a70",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "crash-xctest": {
+   "exit_status": 0,
+   "wall_s": 18.8,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "3c4bd79675a85e8dcecbc2d71d8a43f554676002",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "crash-swift-testing": {
+   "exit_status": 1,
+   "wall_s": 17.9,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "bf4da918342756a8ffbb4d57a8e10133747dfb48",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "same-name": {
+   "exit_status": 0,
+   "wall_s": 18.1,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "ffbef5180357106a2cab3d9410bb4621649af5bc",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "skips-itself": {
+   "exit_status": 1,
+   "wall_s": 17.9,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "3488cc2097190ebbbbd22cdba84fbe028937018a",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "skips-without": {
+   "exit_status": 1,
+   "wall_s": 17.8,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "a9240039f26a594c6db6d30fccb7d89cd20bed12",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "skips-without-printed": {
+   "exit_status": 1,
+   "wall_s": 18.1,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "95b935d0f6148b2f909cb4bce7d5629bc0b819a3",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "exits-early": {
+   "exit_status": 1,
+   "wall_s": 19.6,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "e4daf2829003d6073972337847d818e64d7af26a",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "split-declaration": {
+   "exit_status": 1,
+   "wall_s": 17.5,
+   "command": "fail-before",
+   "arguments_after_swift_test": [
+    "--filter",
+    "LibTests\\.LibTests/test(Twice|Other)$"
+   ],
+   "base": "HEAD^",
+   "head": "e78c0ff62da57e959fba28503e10c131b5b182c5",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "tests-in-library": {
+   "exit_status": 1,
+   "wall_s": 9.4,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "596d1f99e7b219745403bb19106eba2d1776dd48",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "st-touched": {
+   "exit_status": 0,
+   "wall_s": 17.8,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "75a5ecb7a152d870f9353363d948eaa263718cde",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "st-left-out": {
+   "exit_status": 1,
+   "wall_s": 17.0,
+   "command": "fail-before",
+   "arguments_after_swift_test": [
+    "--filter",
+    "NewTests\\.First"
+   ],
+   "base": "HEAD^",
+   "head": "735f166e265ad43eb7b57b4b51d18e9a2a3f297e",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "odd-declarations": {
+   "exit_status": 1,
+   "wall_s": 17.3,
+   "command": "fail-before",
+   "arguments_after_swift_test": [
+    "--filter",
+    "LibTests\\.(LibTests/test(Twice|Other)|PrintingTests/testPrints)$"
+   ],
+   "base": "HEAD^",
+   "head": "084e5a73614a7b831a3df0d043f7c34fe4e22f89",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "nested-class": {
+   "exit_status": 1,
+   "wall_s": 20.6,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "cfdc2e0217e208b2dc0818ad7975d448e04f15be",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "st-switched-off": {
+   "exit_status": 1,
+   "wall_s": 18.1,
+   "command": "fail-before",
+   "arguments_after_swift_test": [
+    "--disable-swift-testing"
+   ],
+   "base": "HEAD^",
+   "head": "ec6362369a6ac95349ef6db783084bf57ba2b175",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "inherited-in-support": {
+   "exit_status": 1,
+   "wall_s": 10.2,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "105a3e714d10ee7d8a181090303625ca74224e1b",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "inherited-across-targets": {
+   "exit_status": 1,
+   "wall_s": 10.0,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "6cd197f45126a30c0ec7bf6a10ca47c551b0f18b",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "fixture-outside": {
+   "exit_status": 0,
+   "wall_s": 17.2,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "e659df08a956994bd2320a398c8efb6278162f34",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "fixture-alone": {
+   "exit_status": 1,
+   "wall_s": 1.4,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "be34a68557c29d5dca6e16dd02679dff6b9b0f74",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "root-tests": {
+   "exit_status": 0,
+   "wall_s": 16.9,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "bc8cfb7cfc64afe50cc1fded61f92a74d9a29f2b",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "failing-with": {
+   "exit_status": 1,
+   "wall_s": 9.3,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "bb589af68af6adfa1de11c120226d15982146612",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "tests-not-run": {
+   "exit_status": 1,
+   "wall_s": 18.3,
+   "command": "fail-before",
+   "arguments_after_swift_test": [
+    "--filter",
+    "^LibTests\\."
+   ],
+   "base": "HEAD^",
+   "head": "cf135be64e768e97c8fe39bbced559e4730c2a31",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "added-file": {
+   "exit_status": 0,
+   "wall_s": 17.5,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "1d5542593d0d83fc661631540727461a63ff4c6f",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "tests-only": {
+   "exit_status": 1,
+   "wall_s": 1.1,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "46c71a9525a2bed03794056247f4694262e18f61",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "one-left-out": {
+   "exit_status": 1,
+   "wall_s": 18.6,
+   "command": "fail-before",
+   "arguments_after_swift_test": [
+    "--filter",
+    "^LibTests\\.LibTests/testTwice$"
+   ],
+   "base": "HEAD^",
+   "head": "b00fbe1f793b59cda1028aadbf08d76b59b2e415",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "mutants-fixture": {
+   "exit_status": 0,
+   "wall_s": 52.6,
+   "command": "mutants",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "b4b7a517c0ded0cded4a391340f57f161dbd831d",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "mutants-early": {
+   "exit_status": 0,
+   "wall_s": 23.0,
+   "command": "mutants",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "97c87accab8ab1d9a65778c3a86170ac8bb4c610",
+   "commit": "89218720bcacc65eb72598c82ef0af143778aa44",
+   "code_uncommitted": false
+  },
+  "old-fixture-outside": {
+   "exit_status": 0,
+   "wall_s": 16.9,
+   "command": "fail-before",
+   "arguments_after_swift_test": [],
+   "base": "HEAD^",
+   "head": "e659df08a956994bd2320a398c8efb6278162f34",
+   "commit": "231daa9c438d48b6a41a06c073606a60250d48da",
+   "code_uncommitted": false
+  }
+ }
+}

@@ -1,0 +1,33 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "9633a254aabb18a2fa2ff2c18631b6c61a2e322a",
+  "filesKept" : [
+    {
+      "path" : "notes.txt",
+      "why" : "noTarget"
+    }
+  ],
+  "filesPutBack" : [
+
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "353a99cae20883522c2689b79765c27f28b1db3c",
+  "reason" : "the change touches no file but tests, manifests and files that are no target's, so there is nothing to undo",
+  "result" : "notDeterminable",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 0,
+    "withTheChange" : 0
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "buildErrors" : [
+    "Tests/LibTests/LibTests.swift:5: cannot find 'half' in scope"
+  ],
+  "commit" : "6f52a175d1c3526c7da03f7cc797969993914b6b",
+  "filesKept" : [
+    {
+      "path" : "Tests/LibTests/LibTests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/Lib/Lib.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "f6f52fc3ad2ded71653831d552cfcc02c9101266",
+  "result" : "doesNotBuildWithoutIt",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 2,
+    "passedWithTheChange" : 2,
+    "withTheChange" : 2
+  }
+}

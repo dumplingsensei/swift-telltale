@@ -53,7 +53,10 @@ makes its caches on the default branch. One pull request's first run
 with them took two and a quarter minutes, where one without took nine.
 Five of its six expectations pass. The third fails: the first run that
 was to make the caches kept none, and a second one, after a change, did
-(`experiments/phase3-step2/REPORT.md`). Update this line whenever the state changes, so the file stays the place to start from.
+(`experiments/phase3-step2/REPORT.md`). Step 3 is built and tried on
+this machine, and waits for its run on GitHub: a change with nothing for
+the checks to look at is no longer built, and its receipt says so in a
+sentence (`experiments/phase3-step3/ACCEPTANCE.md`). Update this line whenever the state changes, so the file stays the place to start from.
 
 This file is the brief for whoever picks the project up, agent or human, with no
 other context. It records what we are building, why, what is already known, and
@@ -937,3 +940,9 @@ Triage, for the later stage:
 23. The first step is for pull requests of the repository's own branches.
     One from a fork gets no comment until a second, trusted workflow posts
     it.
+24. No run on a schedule makes the caches (owner, 2026-12-10). A pull
+    request's run that finds none builds and says so, and the workflow
+    that makes them is then started by hand.
+25. After the caches, the next step is the change with nothing for the
+    checks to look at: one sentence in the receipt, and no build (owner,
+    2026-12-10).

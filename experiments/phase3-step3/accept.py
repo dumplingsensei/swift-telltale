@@ -104,6 +104,15 @@ def old():
         git(ROOT, "worktree", "add", "--detach", str(OLD), OLD_COMMIT)
     subprocess.run(["swift", "build", "-j", "4"], cwd=OLD, check=True, capture_output=True)
     print("the tool before this step is built, at", git(OLD, "rev-parse", "--short", "HEAD").strip())
+    # What that tool does where the manifest does not compile, to hold S6's "as before" against.
+    work, out = WORK / "old-broken-manifest.mutants-work", WORK / "old-broken-manifest.mutants.json"
+    shutil.rmtree(work, ignore_errors=True)
+    out.unlink(missing_ok=True)
+    done = subprocess.run([str(OLD_TELLTALE), "mutants", "--base", "HEAD^", "--project", str(project("broken-manifest")), "--work", str(work),
+                           "--out", str(out), "--tool", str(TOOL)], capture_output=True, text=True)
+    (WORK / "old-broken-manifest.mutants.run.json").write_text(json.dumps(
+        {"exit_status": done.returncode, "wrote_output": out.exists(), "commit": git(OLD, "rev-parse", "HEAD").strip()}))
+    print("on the broken manifest it ends with status", done.returncode)
     return 0
 
 
@@ -214,9 +223,15 @@ def check_broken():
                                                                  f"no output; it said: {said[-1][:200] if said else ''!r}"))
     if ran_undo["exit_status"] != 1 or undone is None or undone["result"] != "notDeterminable" or "does not build" not in (undone.get("reason") or ""):
         wrong.append(f"fail-before: exit {ran_undo['exit_status']}, {undone and undone['result']}, {undone and undone.get('reason')!r}")
+    before = WORK / "old-broken-manifest.mutants.run.json"
+    if not before.exists():
+        return "unknown", "the tool before this step was not run on the broken manifest"
+    before = json.loads(before.read_text())
+    as_before = f"the tool before this step, at {before['commit'][:9]}: mutants ends with status {before['exit_status']}" \
+        + ("" if before["wrote_output"] else " and writes no output")
     if wrong:
-        return "fail", wrong
-    return "pass", f"mutants: nothing judged, {mutants['reason']!r}; fail-before: not determinable, {undone['reason']!r}; both exit 1"
+        return "fail", [*wrong, as_before]
+    return "pass", f"mutants: nothing judged, {mutants['reason']!r}; fail-before: not determinable, {undone['reason']!r}; both exit 1; {as_before}"
 
 
 def check_private():
