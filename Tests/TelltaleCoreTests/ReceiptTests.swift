@@ -155,7 +155,9 @@ import Testing
     #expect(
       markdown.replacingOccurrences(of: "\n", with: " ").hasSuffix(
         "## With a small change on each changed line  No line was added or changed in a source file, so there was no line to try a "
-          + "small change on. This check looks at source lines only, and says nothing of the other files of the change. "))
+          + "small change on, and this check, which looks at source lines only, says nothing of the other files of the change. "))
+    // One sentence, as the step's expectations have it: one full stop, at its end.
+    #expect(Receipt.noSourceLine.filter { $0 == "." }.count == 1 && Receipt.noSourceLine.hasSuffix("."))
     #expect(!markdown.contains("0 of 0") && !markdown.contains("|"))
     #expect(markdown.contains("**Not determinable.** `the change touches no file but tests and manifests"))
     #expect(try JSONDecoder().decode(Receipt.self, from: receipt.json()) == receipt)

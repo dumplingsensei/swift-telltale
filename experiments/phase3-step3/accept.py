@@ -27,8 +27,8 @@ TOOL = ROOT / ".work" / "tools" / "SwiftMutator" / ".build" / "out" / "Products"
 OLD_COMMIT = "7da0dbe"  # main before this step
 OLD = WORK / "old"
 OLD_TELLTALE = OLD / ".build" / "out" / "Products" / "Debug" / "telltale"
-SENTENCE = ("No line was added or changed in a source file, so there was no line to try a small change on. This check looks at "
-            "source lines only, and says nothing of the other files of the change.")
+SENTENCE = ("No line was added or changed in a source file, so there was no line to try a small change on, and this check, which "
+            "looks at source lines only, says nothing of the other files of the change.")
 
 MANIFEST = """// swift-tools-version:6.0
 import PackageDescription
@@ -175,7 +175,7 @@ def check_receipt():
         part = summary.split("## With a small change on each changed line", 1)[-1].strip().replace("\n", " ")
         if part != SENTENCE or "0 of 0" in summary or "|" in summary:
             wrong.append(f"{case}: the part of the check that changes lines is {part[:160]!r}")
-        shown.append(f"{case}: the sentence, no table, {len(summary.splitlines())} lines in all")
+        shown.append(f"{case}: the one sentence, no table, {len(summary.splitlines())} lines in all")
     if not OLD_TELLTALE.exists():
         return "unknown", "the tool before this step is not built"
     pairs = {"source": (WORK / "source.mutants.json", WORK / "source.fail-before.json"),
@@ -234,20 +234,27 @@ def check_broken():
     return "pass", f"mutants: nothing judged, {mutants['reason']!r}; fail-before: not determinable, {undone['reason']!r}; both exit 1; {as_before}"
 
 
+def kept():
+    """What `check` copies to outputs/, as (file, its name there): the checks' outputs of the made packages, of
+    which each holds the made package's files and no other project's, and the two receipts. Nothing else that
+    happens to lie in the work folder."""
+    files = [(WORK / f"{case}.{check}.json", f"{case}.{check}.json") for case in CASES for check in CHECKS]
+    files += [(WORK / "receipts" / case / "receipt.md", f"{case}.receipt.md") for case in ("text-only", "tests-only")]
+    return [(path, name) for path, name in files if path.is_file()]
+
+
 def check_private():
     """S9. No path or name of this machine in what is kept."""
     host = socket.gethostname()
     values = [str(WORK), str(ROOT), str(Path.home()), host, host.split(".")[0]]
-    patterns = [r"/Users/", r"/Volumes/", r"/private/", r"/tmp/", r"/var/folders"]
-    wrong, files = [], 0
-    for path in [*WORK.glob("*.json"), *(WORK / "receipts").rglob("*")]:
-        if path.is_file() and not path.name.endswith(".run.json"):
-            files += 1
-            text = path.read_text()
-            found = [v for v in values if v and v in text] + [p for p in patterns if re.search(p, text)]
-            if found:
-                wrong.append(f"{path.name}: {found}")
-    return ("pass" if not wrong and files else "fail"), (f"{files} outputs and receipts hold none" if not wrong else wrong)
+    patterns = [r"/Users/", r"/Volumes/", r"/private/", r"/tmp/", r"/var/folders", r"/home/"]
+    wrong, files = [], kept()
+    for path, name in files:
+        text = path.read_text()
+        found = [v for v in values if v and v in text] + [p for p in patterns if re.search(p, text)]
+        if found:
+            wrong.append(f"{name}: {found}")
+    return ("pass" if not wrong and files else "fail"), (f"the {len(files)} outputs and receipts that are kept hold none" if not wrong else wrong)
 
 
 def check_code():
@@ -275,11 +282,8 @@ def check():
     shutil.rmtree(outputs, ignore_errors=True)
     if checks["S9. Nothing private in the outputs"][0] == "pass":
         outputs.mkdir()
-        for path in sorted(WORK.glob("*.json")):
-            if not path.name.endswith(".run.json"):
-                shutil.copy(path, outputs / path.name)
-        for case in ("text-only", "tests-only"):
-            shutil.copy(WORK / "receipts" / case / "receipt.md", outputs / f"{case}.receipt.md")
+        for path, name in kept():
+            shutil.copy(path, outputs / name)
     record = {name: {"result": result, "evidence": evidence} for name, (result, evidence) in checks.items()}
     record["runs"] = {f"{case}.{check}": load(case, check)[1] for case in CASES for check in CHECKS}
     (HERE / "acceptance.json").write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n")

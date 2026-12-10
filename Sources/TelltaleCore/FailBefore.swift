@@ -269,8 +269,9 @@ public struct FailBeforeRun {
         + "nothing to undo"
     }
     // A change with nothing to undo has nothing for this check, whatever a build would show. So nothing is
-    // built for it. If the files cannot be sorted before a build, or one of them stands in the way, the
-    // run goes on, and says below what a build says.
+    // built for it. The files are sorted by the package as the commit has it: what a run of the tests might
+    // write over the manifest is not seen here. If the files cannot be sorted before a build, or one of
+    // them stands in the way, the run goes on, and says below what a build says.
     if let early = try? plan(), early.stop == nil, early.undo.isEmpty {
       report.filesKept = early.kept
       return finish(.notDeterminable, nothingToUndo(early))

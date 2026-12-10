@@ -1,6 +1,8 @@
 swift-collections pull request 827, `telltale fail-before`, four runs on 2026-12-10 with the arguments step 9's runner gives it.
-The result is doesNotBuildWithoutIt in all four. The list of the build's errors differs from run to run, with one tool
-as with the other: of one test file in two runs, of two in the other two. Why was not looked into.
+The result is doesNotBuildWithoutIt in all four. The list of the build's errors is not the same in all: of one test file
+in two runs, of two in the other two. The three runs of this step's tool gave both lists, so the list differs from run to run
+of one tool, and one of the three gave all that the tool before this step gave. That tool was run once: whether its list
+differs from run to run too was not tried. Why the list differs was not looked into.
 
 the tool before this step (7da0dbe), one run: doesNotBuildWithoutIt, 5 errors, in Tests/BasicContainersTests/RigidDictionaryTests.swift, Tests/BasicContainersTests/UniqueDictionaryTests.swift; the whole output is what the tool before this step gave
 this step's tool, the run of step 9's runner: doesNotBuildWithoutIt, 4 errors, in Tests/BasicContainersTests/UniqueDictionaryTests.swift; all but that list is what the tool before this step gave

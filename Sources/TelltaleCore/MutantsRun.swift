@@ -180,8 +180,9 @@ public struct MutantsRun {
     }
 
     // A change with no line in a source file has no line for this check, whatever a build would show. So
-    // nothing is built for it. If the files cannot be sorted before a build, the run goes on, and says
-    // below what a build says.
+    // nothing is built for it, and the mutation tool is not run. The files are sorted by the package as
+    // the commit has it: what a run of the tests might write over the manifest is not seen here. If the
+    // files cannot be sorted before a build, the run goes on, and says below what a build says.
     if let early = try? kindsOfChangedFiles(), !early.values.contains(.source) {
       kinds = early
       report.status = .judged

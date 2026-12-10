@@ -225,8 +225,8 @@ extension Receipt {
 
   /// What the summary says of the check that changes lines, for a change with no line in a source file.
   static let noSourceLine =
-    "No line was added or changed in a source file, so there was no line to try a small change on. This check looks at "
-    + "source lines only, and says nothing of the other files of the change."
+    "No line was added or changed in a source file, so there was no line to try a small change on, and this check, which "
+    + "looks at source lines only, says nothing of the other files of the change."
 
   /// Text that is not the receipt's own, as a Markdown code span: a line of
   /// the project, a file's name, a test's name, a message of the compiler or

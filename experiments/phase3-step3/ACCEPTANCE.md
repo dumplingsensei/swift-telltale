@@ -115,3 +115,24 @@ S8 fails on the time: say what the time went to.
   receipt does.
 - **The two checks are still two commands**, and each makes its own
   clone and reads the package's description.
+
+## Added after a review of the code, before any run on GitHub
+
+Nothing above is changed. A review of the code on 2026-12-10 showed
+three things the list above does not say.
+
+- **The sorting before a build reads the package as the commit has it.**
+  Until now the files were sorted after the tests had run, in the same
+  clone. A run of the tests that writes over the manifest could so
+  change which files count as source: the review made a package whose
+  manifest leaves a file out and whose test puts it back in, and the
+  tool before this step counted that file's lines as source lines and
+  undid it, where this step's ends early with none. Such a change gets
+  the early end now. What the tests do to their own clone no longer
+  decides it.
+- **A mutation tool that cannot run is not found out for such a
+  change.** With no line to try, the tool is not started. Before this
+  step it was, and a tool that failed gave "nothing judged".
+- **S4 says "one sentence", and the code under review had two.** That
+  was a fault of the code, and it was made one sentence before any run
+  on GitHub.
