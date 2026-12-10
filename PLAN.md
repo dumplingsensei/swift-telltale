@@ -1,6 +1,6 @@
 # swift-telltale: plan
 
-**Status (2026-12-09):** Phase 0 is done and fail-before passed its decision
+**Status (2026-12-10):** Phase 0 is done and fail-before passed its decision
 rule. Phase 1 is done in nine steps: the rebuild rule, a trial of
 SwiftMutator, the wrapper, line coverage for the wrapper, fail-before
 in the tool, two reworks of how it reads the tests' outcomes, one of how
@@ -48,7 +48,9 @@ repository and posts the receipt as one comment, which later runs change
 (see "Phase 3"). All ten of its expectations pass for the workflow as
 it stood after nine runs on GitHub, two of them after a fault was put
 right. A review then changed the workflow again, and that has not been
-run. Update this line whenever the state changes, so the file stays the place to start from.
+run. Step 2 of Phase 3 is under way: the setup in one place, and a
+workflow that makes its caches on the default branch for every pull
+request (`experiments/phase3-step2/ACCEPTANCE.md`). Update this line whenever the state changes, so the file stays the place to start from.
 
 This file is the brief for whoever picks the project up, agent or human, with no
 other context. It records what we are building, why, what is already known, and
@@ -740,6 +742,7 @@ Open after step 1:
 - Pull requests from forks: a second workflow that is trusted to post.
 - A run on the default branch that makes the caches, so that the first
   run of a pull request does not build the mutation tool for six minutes.
+  This is step 2, under way.
 - A receipt of a change to no source file should say so in a sentence.
 - Using the workflow from another repository, which needs this one to be
   public or a token to read it.
