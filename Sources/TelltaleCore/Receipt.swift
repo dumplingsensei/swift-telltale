@@ -240,14 +240,18 @@ extension Receipt {
     var plain = String(text.map { $0.isNewline || $0.unicodeScalars.contains { $0.properties.generalCategory == .control } ? " " : $0 })
     if plain.count > limit { plain = plain.prefix(limit - 1) + "…" }
     if plain.allSatisfy({ $0 == " " }) { return "(nothing)" }
+    // Backticks are counted as Markdown reads them, one Unicode scalar each. A Swift character is not one: a
+    // backtick with a combining mark after it is one character that is not "`", and Markdown still reads the
+    // backtick, which would end a fence of one where the text has it.
     var longest = 0
     var run = 0
-    for character in plain {
-      run = character == "`" ? run + 1 : 0
+    for scalar in plain.unicodeScalars {
+      run = scalar == "`" ? run + 1 : 0
       longest = max(longest, run)
     }
     let fence = String(repeating: "`", count: longest + 1)
-    let pad = plain.hasPrefix("`") || plain.hasSuffix("`") || plain.hasPrefix(" ") || plain.hasSuffix(" ") ? " " : ""
+    let ends = [plain.unicodeScalars.first, plain.unicodeScalars.last]
+    let pad = ends.contains("`") || ends.contains(" ") ? " " : ""
     return fence + pad + plain + pad + fence
   }
 
@@ -270,6 +274,17 @@ extension Receipt {
     return (spans + [code(current, atMost: 140)]).joined(separator: " ")
   }
 
+  /// A line that gives a check's reason after `lead`. The reason is one code
+  /// span where the whole line fits in `lineWidth`, and is cut into several
+  /// by `quoted` where it does not, so that the line can be broken.
+  static func reasonLine(_ lead: String, _ reason: String) -> String {
+    // Its spaces as `quoted` leaves them: a line break is a space, and spaces in a row, at its start or at its end
+    // are not kept, so that a reason reads the same whether it is cut or not.
+    let words = String(reason.map { $0.isNewline ? " " : $0 }).split(separator: " ").joined(separator: " ")
+    let whole = lead + code(words, atMost: lineWidth)
+    return whole.count <= lineWidth ? whole : lead + quoted(reason)
+  }
+
   /// A change as two code spans. Where both are too long to show whole, what
   /// they begin with in common is left out, so that what differs is shown.
   static func change(_ before: String, _ after: String, atMost limit: Int = 60) -> String {
@@ -285,11 +300,14 @@ extension Receipt {
     return code(shownBefore, atMost: limit) + " to " + code(shownAfter, atMost: limit)
   }
 
+  /// How long a line of the summary may be before it is broken: about as wide as a screen.
+  static let lineWidth = 150
+
   /// A line of the summary, broken where it is longer than a screen is wide.
   /// It is broken at a space that is not inside a code span, and what
   /// follows the break is indented to stay in its list item. A table's row
   /// is left whole.
-  static func wrapped(_ line: String, width: Int = 150) -> [String] {
+  static func wrapped(_ line: String, width: Int = lineWidth) -> [String] {
     guard line.count > width, !line.hasPrefix("|") else { return [line] }
     // The pieces a line may be broken between: words, and code spans whole.
     var pieces: [String] = []
@@ -378,7 +396,7 @@ extension Receipt {
         out.append("")
         out += check.buildErrors.prefix(3).map { "- " + Self.code($0, atMost: 140) }
       case .notDeterminable:
-        out.append("**Not determinable.** " + Self.quoted(check.reason ?? "no reason was recorded"))
+        out.append(Self.reasonLine("**Not determinable.** ", check.reason ?? "no reason was recorded"))
       }
       // Files that are no target's are kept and named, whatever the result: two at most, each cut short.
       let apart = check.filesKeptOfNoTarget
@@ -413,7 +431,7 @@ extension Receipt {
       return out.flatMap { Self.wrapped($0) }.joined(separator: "\n") + "\n"
     }
     if !check.judged {
-      out.append("**Nothing was judged.** " + Self.quoted(check.reason ?? "no reason was recorded"))
+      out.append(Self.reasonLine("**Nothing was judged.** ", check.reason ?? "no reason was recorded"))
       out.append("")
     }
     let (lines, mutants) = (check.lines, check.mutants)

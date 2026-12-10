@@ -1,0 +1,1925 @@
+{
+ "summary": {
+  "JSON files under experiments/ that are no output of the two checks": 69,
+  "of them not read as JSON": [],
+  "receipts": 148,
+  "made by both": 72,
+  "refused by both alike": 76,
+  "refused otherwise": [],
+  "receipt.json and receipt.sarif the same": 72,
+  "receipt.md the same": 65,
+  "receipt.md as Q2 allows": 72,
+  "receipt.md not as Q2 allows": [],
+  "changed lines longer than the width": [],
+  "summaries with more lines than main's": []
+ },
+ "results": [
+  {
+   "case": "experiments/phase1-step3/outputs/885.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    52,
+    52
+   ]
+  },
+  {
+   "case": "experiments/phase1-step3/outputs/888.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    29,
+    29
+   ]
+  },
+  {
+   "case": "experiments/phase1-step3/outputs/failing.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    29,
+    29
+   ]
+  },
+  {
+   "case": "experiments/phase1-step3/outputs/fixture.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    53,
+    53
+   ]
+  },
+  {
+   "case": "experiments/phase1-step3/outputs/other-baseline.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    36,
+    36
+   ]
+  },
+  {
+   "case": "experiments/phase1-step3/outputs/unblamable.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": false,
+   "mdAsExpected": true,
+   "changedLines": 1,
+   "longestChangedLine": 134,
+   "lines": [
+    34,
+    34
+   ]
+  },
+  {
+   "case": "experiments/phase1-step4/outputs/885.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    52,
+    52
+   ]
+  },
+  {
+   "case": "experiments/phase1-step4/outputs/888.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    29,
+    29
+   ]
+  },
+  {
+   "case": "experiments/phase1-step4/outputs/capture.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    34,
+    34
+   ]
+  },
+  {
+   "case": "experiments/phase1-step4/outputs/early.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    53,
+    53
+   ]
+  },
+  {
+   "case": "experiments/phase1-step4/outputs/failing.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    29,
+    29
+   ]
+  },
+  {
+   "case": "experiments/phase1-step4/outputs/fixture.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    53,
+    53
+   ]
+  },
+  {
+   "case": "experiments/phase1-step4/outputs/no-coverage.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    53,
+    53
+   ]
+  },
+  {
+   "case": "experiments/phase1-step4/outputs/other-baseline.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    36,
+    36
+   ]
+  },
+  {
+   "case": "experiments/phase1-step4/outputs/resumed.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    41,
+    41
+   ]
+  },
+  {
+   "case": "experiments/phase1-step4/outputs/unblamable.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": false,
+   "mdAsExpected": true,
+   "changedLines": 1,
+   "longestChangedLine": 134,
+   "lines": [
+    34,
+    34
+   ]
+  },
+  {
+   "case": "experiments/phase1-step5/outputs/825.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "experiments/phase1-step5/outputs/825.json is not an output of telltale fail-before that this version reads."
+  },
+  {
+   "case": "experiments/phase1-step5/outputs/827.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "experiments/phase1-step5/outputs/827.json is not an output of telltale fail-before that this version reads."
+  },
+  {
+   "case": "experiments/phase1-step5/outputs/885.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "experiments/phase1-step5/outputs/885.json is not an output of telltale fail-before that this version reads."
+  },
+  {
+   "case": "experiments/phase1-step5/outputs/888.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "experiments/phase1-step5/outputs/888.json is not an output of telltale fail-before that this version reads."
+  },
+  {
+   "case": "experiments/phase1-step5/outputs/added-file.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "experiments/phase1-step5/outputs/added-file.json is not an output of telltale fail-before that this version reads."
+  },
+  {
+   "case": "experiments/phase1-step5/outputs/failing-with.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "experiments/phase1-step5/outputs/failing-with.json is not an output of telltale fail-before that this version reads."
+  },
+  {
+   "case": "experiments/phase1-step5/outputs/one-left-out.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "experiments/phase1-step5/outputs/one-left-out.json is not an output of telltale fail-before that this version reads."
+  },
+  {
+   "case": "experiments/phase1-step5/outputs/tests-not-run.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "experiments/phase1-step5/outputs/tests-not-run.json is not an output of telltale fail-before that this version reads."
+  },
+  {
+   "case": "experiments/phase1-step5/outputs/tests-only.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "experiments/phase1-step5/outputs/tests-only.json is not an output of telltale fail-before that this version reads."
+  },
+  {
+   "case": "experiments/phase1-step6/outputs/825.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step6/outputs/827.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step6/outputs/885.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step6/outputs/888.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step6/outputs/added-file.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step6/outputs/crash-swift-testing.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step6/outputs/crash-xctest.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step6/outputs/failing-with.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step6/outputs/one-left-out.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step6/outputs/printed-noticed.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step6/outputs/printed-quiet.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step6/outputs/printed-skip.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step6/outputs/same-name.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step6/outputs/skips-itself.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step6/outputs/skips-without.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step6/outputs/tests-not-run.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step6/outputs/tests-only.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step7/outputs/825.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step7/outputs/827.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step7/outputs/885.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step7/outputs/888.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step7/outputs/added-file.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step7/outputs/crash-swift-testing.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step7/outputs/crash-xctest.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step7/outputs/escape-in-message.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step7/outputs/exits-early.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step7/outputs/failing-with.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step7/outputs/one-left-out.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step7/outputs/printed-noticed.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step7/outputs/printed-quiet.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step7/outputs/printed-skip.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step7/outputs/same-name.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step7/outputs/skips-itself.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step7/outputs/skips-without-printed.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step7/outputs/skips-without.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step7/outputs/split-declaration.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step7/outputs/tests-in-library.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step7/outputs/tests-not-run.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step7/outputs/tests-only.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step8/outputs/825.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step8/outputs/827.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step8/outputs/885.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step8/outputs/888.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step8/outputs/added-file.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step8/outputs/crash-swift-testing.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step8/outputs/crash-xctest.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step8/outputs/exits-early.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step8/outputs/failing-with.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step8/outputs/inherited-across-targets.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step8/outputs/inherited-in-support.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step8/outputs/nested-class.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step8/outputs/odd-declarations.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step8/outputs/one-left-out.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step8/outputs/printed-noticed.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step8/outputs/printed-quiet.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step8/outputs/printed-skip.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step8/outputs/same-name.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step8/outputs/skips-itself.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step8/outputs/skips-without-printed.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step8/outputs/skips-without.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step8/outputs/split-declaration.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step8/outputs/st-left-out.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step8/outputs/st-switched-off.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step8/outputs/st-touched.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step8/outputs/tests-in-library.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step8/outputs/tests-not-run.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step8/outputs/tests-only.json",
+   "status": [
+    2,
+    2
+   ],
+   "same": true,
+   "refused": "the fail-before output is of telltale.failBefore/1, which this version does not read: it reads telltale.failBefore/2. Make the output again with this version of telltale fail-before"
+  },
+  {
+   "case": "experiments/phase1-step9/outputs/825.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    13,
+    13
+   ]
+  },
+  {
+   "case": "experiments/phase1-step9/outputs/827.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    17,
+    17
+   ]
+  },
+  {
+   "case": "experiments/phase1-step9/outputs/885.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    18,
+    18
+   ]
+  },
+  {
+   "case": "experiments/phase1-step9/outputs/888.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    18,
+    18
+   ]
+  },
+  {
+   "case": "experiments/phase1-step9/outputs/added-file.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    15,
+    15
+   ]
+  },
+  {
+   "case": "experiments/phase1-step9/outputs/crash-swift-testing.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    13,
+    13
+   ]
+  },
+  {
+   "case": "experiments/phase1-step9/outputs/crash-xctest.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    17,
+    17
+   ]
+  },
+  {
+   "case": "experiments/phase1-step9/outputs/exits-early.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    13,
+    13
+   ]
+  },
+  {
+   "case": "experiments/phase1-step9/outputs/failing-with.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": false,
+   "mdAsExpected": true,
+   "changedLines": 1,
+   "longestChangedLine": 125,
+   "lines": [
+    11,
+    11
+   ]
+  },
+  {
+   "case": "experiments/phase1-step9/outputs/fixture-alone.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": false,
+   "mdAsExpected": true,
+   "changedLines": 1,
+   "longestChangedLine": 131,
+   "lines": [
+    14,
+    14
+   ]
+  },
+  {
+   "case": "experiments/phase1-step9/outputs/fixture-outside.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    14,
+    14
+   ]
+  },
+  {
+   "case": "experiments/phase1-step9/outputs/inherited-across-targets.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    14,
+    14
+   ]
+  },
+  {
+   "case": "experiments/phase1-step9/outputs/inherited-in-support.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    14,
+    14
+   ]
+  },
+  {
+   "case": "experiments/phase1-step9/outputs/nested-class.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    12,
+    12
+   ]
+  },
+  {
+   "case": "experiments/phase1-step9/outputs/odd-declarations.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    13,
+    13
+   ]
+  },
+  {
+   "case": "experiments/phase1-step9/outputs/one-left-out.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    13,
+    13
+   ]
+  },
+  {
+   "case": "experiments/phase1-step9/outputs/printed-noticed.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    18,
+    18
+   ]
+  },
+  {
+   "case": "experiments/phase1-step9/outputs/printed-quiet.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    13,
+    13
+   ]
+  },
+  {
+   "case": "experiments/phase1-step9/outputs/printed-skip.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    12,
+    12
+   ]
+  },
+  {
+   "case": "experiments/phase1-step9/outputs/root-tests.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    14,
+    14
+   ]
+  },
+  {
+   "case": "experiments/phase1-step9/outputs/same-name.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    17,
+    17
+   ]
+  },
+  {
+   "case": "experiments/phase1-step9/outputs/skips-itself.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    13,
+    13
+   ]
+  },
+  {
+   "case": "experiments/phase1-step9/outputs/skips-without-printed.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    13,
+    13
+   ]
+  },
+  {
+   "case": "experiments/phase1-step9/outputs/skips-without.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    13,
+    13
+   ]
+  },
+  {
+   "case": "experiments/phase1-step9/outputs/split-declaration.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    13,
+    13
+   ]
+  },
+  {
+   "case": "experiments/phase1-step9/outputs/st-left-out.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    13,
+    13
+   ]
+  },
+  {
+   "case": "experiments/phase1-step9/outputs/st-switched-off.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    13,
+    13
+   ]
+  },
+  {
+   "case": "experiments/phase1-step9/outputs/st-touched.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    13,
+    13
+   ]
+  },
+  {
+   "case": "experiments/phase1-step9/outputs/tests-in-library.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    13,
+    13
+   ]
+  },
+  {
+   "case": "experiments/phase1-step9/outputs/tests-not-run.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    13,
+    13
+   ]
+  },
+  {
+   "case": "experiments/phase1-step9/outputs/tests-only.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    11,
+    11
+   ]
+  },
+  {
+   "case": "experiments/phase3/by-hand/fail-before.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    18,
+    18
+   ]
+  },
+  {
+   "case": "experiments/phase3/by-hand/mutants.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    29,
+    29
+   ]
+  },
+  {
+   "case": "experiments/phase3/runs/run5-artifact/fail-before.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    17,
+    17
+   ]
+  },
+  {
+   "case": "experiments/phase3/runs/run5-artifact/mutants.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    35,
+    35
+   ]
+  },
+  {
+   "case": "experiments/phase3/runs/run9-artifact/fail-before.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    18,
+    18
+   ]
+  },
+  {
+   "case": "experiments/phase3/runs/run9-artifact/mutants.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    27,
+    27
+   ]
+  },
+  {
+   "case": "experiments/phase3-step3/outputs/broken-manifest.fail-before.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": false,
+   "mdAsExpected": true,
+   "changedLines": 1,
+   "longestChangedLine": 125,
+   "lines": [
+    11,
+    11
+   ]
+  },
+  {
+   "case": "experiments/phase3-step3/outputs/comment-only.fail-before.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    13,
+    13
+   ]
+  },
+  {
+   "case": "experiments/phase3-step3/outputs/comment-only.mutants.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    27,
+    27
+   ]
+  },
+  {
+   "case": "experiments/phase3-step3/outputs/source.fail-before.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    15,
+    15
+   ]
+  },
+  {
+   "case": "experiments/phase3-step3/outputs/source.mutants.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    27,
+    27
+   ]
+  },
+  {
+   "case": "experiments/phase3-step3/outputs/tests-only.fail-before.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    11,
+    11
+   ]
+  },
+  {
+   "case": "experiments/phase3-step3/outputs/tests-only.mutants.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    12,
+    12
+   ]
+  },
+  {
+   "case": "experiments/phase3-step3/outputs/text-only.fail-before.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": false,
+   "mdAsExpected": true,
+   "changedLines": 1,
+   "longestChangedLine": 131,
+   "lines": [
+    14,
+    14
+   ]
+  },
+  {
+   "case": "experiments/phase3-step3/outputs/text-only.mutants.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    12,
+    12
+   ]
+  },
+  {
+   "case": "experiments/phase3-step5/by-hand/fail-before.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    20,
+    20
+   ]
+  },
+  {
+   "case": "experiments/phase3-step5/by-hand/mutants.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    27,
+    27
+   ]
+  },
+  {
+   "case": "experiments/phase3/by-hand/mutants.json with fail-before.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    36,
+    36
+   ]
+  },
+  {
+   "case": "experiments/phase3/runs/run5-artifact/mutants.json with fail-before.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    41,
+    41
+   ]
+  },
+  {
+   "case": "experiments/phase3/runs/run9-artifact/mutants.json with fail-before.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    34,
+    34
+   ]
+  },
+  {
+   "case": "experiments/phase3-step3/outputs/comment-only.mutants.json with comment-only.fail-before.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    29,
+    29
+   ]
+  },
+  {
+   "case": "experiments/phase3-step3/outputs/source.mutants.json with source.fail-before.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    31,
+    31
+   ]
+  },
+  {
+   "case": "experiments/phase3-step3/outputs/tests-only.mutants.json with tests-only.fail-before.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    12,
+    12
+   ]
+  },
+  {
+   "case": "experiments/phase3-step3/outputs/text-only.mutants.json with text-only.fail-before.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": false,
+   "mdAsExpected": true,
+   "changedLines": 1,
+   "longestChangedLine": 131,
+   "lines": [
+    15,
+    15
+   ]
+  },
+  {
+   "case": "experiments/phase3-step5/by-hand/mutants.json with fail-before.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    36,
+    36
+   ]
+  }
+ ],
+ "notTaken": {
+  "experiments/phase0/sample.json": "schema none",
+  "experiments/phase1/control.json": "schema none",
+  "experiments/phase1/edits.json": "schema none",
+  "experiments/phase1/minimal-repro.json": "schema none",
+  "experiments/phase1/run-manifest.json": "schema none",
+  "experiments/phase1/switch-probe.json": "schema none",
+  "experiments/phase1-step2/fixture-run.json": "schema none",
+  "experiments/phase1-step2/hand-baselines.json": "schema none",
+  "experiments/phase1-step2/runs.json": "schema none",
+  "experiments/phase1-step3/acceptance.json": "schema none",
+  "experiments/phase1-step4/acceptance.json": "schema none",
+  "experiments/phase1-step5/acceptance.json": "schema none",
+  "experiments/phase1-step6/acceptance.json": "schema none",
+  "experiments/phase1-step7/acceptance.json": "schema none",
+  "experiments/phase1-step8/acceptance.json": "schema none",
+  "experiments/phase1-step9/acceptance.json": "schema none",
+  "experiments/phase2/acceptance.json": "schema none",
+  "experiments/phase2/outputs/885/receipt.json": "schema telltale.receipt/0",
+  "experiments/phase2/outputs/888/receipt.json": "schema telltale.receipt/0",
+  "experiments/phase2/outputs/fail-before-unknown/receipt.json": "schema telltale.receipt/0",
+  "experiments/phase2/outputs/fixture/receipt.json": "schema telltale.receipt/0",
+  "experiments/phase2/outputs/nothing-judged/receipt.json": "schema telltale.receipt/0",
+  "experiments/phase2-step2/acceptance.json": "schema none",
+  "experiments/phase2-step2/before/825/receipt.json": "schema telltale.receipt/1",
+  "experiments/phase2-step2/before/885/receipt.json": "schema telltale.receipt/1",
+  "experiments/phase2-step2/before/888/receipt.json": "schema telltale.receipt/1",
+  "experiments/phase2-step2/before/fail-before-unknown/receipt.json": "schema telltale.receipt/1",
+  "experiments/phase2-step2/before/fixture/receipt.json": "schema telltale.receipt/1",
+  "experiments/phase2-step2/before/made-with.json": "schema none",
+  "experiments/phase2-step2/before/nothing-judged/receipt.json": "schema telltale.receipt/1",
+  "experiments/phase2-step2/outputs/825/receipt.json": "schema telltale.receipt/1",
+  "experiments/phase2-step2/outputs/885/receipt.json": "schema telltale.receipt/1",
+  "experiments/phase2-step2/outputs/888/receipt.json": "schema telltale.receipt/1",
+  "experiments/phase2-step2/outputs/fail-before-unknown/receipt.json": "schema telltale.receipt/1",
+  "experiments/phase2-step2/outputs/fixture/receipt.json": "schema telltale.receipt/1",
+  "experiments/phase2-step2/outputs/nothing-judged/receipt.json": "schema telltale.receipt/1",
+  "experiments/phase3/runs/pr14-comments-after-run7.json": "schema none",
+  "experiments/phase3/runs/pr16-comments-after-run5.json": "schema none",
+  "experiments/phase3/runs/pr16-comments-after-run6.json": "schema none",
+  "experiments/phase3/runs/pr16-comments-after-run8.json": "schema none",
+  "experiments/phase3/runs/pr16-comments-after-run9.json": "schema none",
+  "experiments/phase3/runs/run5-annotations.json": "schema none",
+  "experiments/phase3/runs/run5-artifact/receipt/receipt.json": "schema telltale.receipt/2",
+  "experiments/phase3/runs/run9-artifact/receipt/receipt.json": "schema telltale.receipt/2",
+  "experiments/phase3/runs/runs.json": "schema none",
+  "experiments/phase3/step9-again.json": "schema none",
+  "experiments/phase3-step2/runs/caches-after-run3.json": "schema none",
+  "experiments/phase3-step2/runs/caches-after-run4.json": "schema none",
+  "experiments/phase3-step2/runs/pr18-comments-after-run1.json": "schema none",
+  "experiments/phase3-step2/runs/pr20-comments-after-run4.json": "schema none",
+  "experiments/phase3-step2/runs/run1-annotations.json": "schema none",
+  "experiments/phase3-step2/runs/run4-annotations.json": "schema none",
+  "experiments/phase3-step2/runs/runs.json": "schema none",
+  "experiments/phase3-step3/acceptance.json": "schema none",
+  "experiments/phase3-step3/runs/pr21-comments-after-run1.json": "schema none",
+  "experiments/phase3-step3/runs/pr22-comments-after-run2.json": "schema none",
+  "experiments/phase3-step3/runs/run1-annotations.json": "schema none",
+  "experiments/phase3-step3/runs/run1-receipt.json": "schema telltale.receipt/2",
+  "experiments/phase3-step3/runs/run2-annotations.json": "schema none",
+  "experiments/phase3-step3/runs/runs.json": "schema none",
+  "experiments/phase3-step3/step9-again.json": "schema none",
+  "experiments/phase3-step4/runs/caches-after-run2.json": "schema none",
+  "experiments/phase3-step4/runs/caches-after-run3.json": "schema none",
+  "experiments/phase3-step4/runs/pr23-comments-after-run1.json": "schema none",
+  "experiments/phase3-step4/runs/pr24-comments-after-run3.json": "schema none",
+  "experiments/phase3-step4/runs/run1-annotations.json": "schema none",
+  "experiments/phase3-step4/runs/run3-annotations.json": "schema none",
+  "experiments/phase3-step4/runs/runs.json": "schema none",
+  "experiments/phase3-step5/comparison.json": "schema none"
+ }
+}

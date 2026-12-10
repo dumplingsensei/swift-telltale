@@ -1,0 +1,86 @@
+{
+  "commit" : "5e8d4ecaad2bba743dfd36c10dea8667a511a388",
+  "mergeBase" : "c599940e1e62a81e1bab2ae3294cd3609a2168be",
+  "schema" : "telltale.receipt/2",
+  "testArguments" : [
+
+  ],
+  "withEachLineChanged" : {
+    "coverageRead" : true,
+    "judged" : true,
+    "lines" : {
+      "blankOrComment" : 11,
+      "changed" : 24,
+      "notDeterminable" : 0,
+      "proven" : 6,
+      "unnoticed" : 0,
+      "withMutants" : 6,
+      "withoutMutants" : 7
+    },
+    "mutants" : {
+      "killed" : 16,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 16
+    },
+    "notDeterminable" : [
+
+    ],
+    "proven" : [
+      {
+        "line" : 249,
+        "path" : "Sources/TelltaleCore/Receipt.swift"
+      },
+      {
+        "line" : 254,
+        "path" : "Sources/TelltaleCore/Receipt.swift"
+      },
+      {
+        "line" : 283,
+        "path" : "Sources/TelltaleCore/Receipt.swift"
+      },
+      {
+        "line" : 285,
+        "path" : "Sources/TelltaleCore/Receipt.swift"
+      },
+      {
+        "line" : 399,
+        "path" : "Sources/TelltaleCore/Receipt.swift"
+      },
+      {
+        "line" : 434,
+        "path" : "Sources/TelltaleCore/Receipt.swift"
+      }
+    ],
+    "unnoticed" : [
+
+    ]
+  },
+  "withoutTheChange" : {
+    "buildErrors" : [
+
+    ],
+    "filesKept" : 1,
+    "filesKeptOfNoTarget" : [
+      "experiments/phase3-step5/ACCEPTANCE.md",
+      "experiments/phase3-step5/by-hand/fail-before.json",
+      "experiments/phase3-step5/by-hand/local-checks.md",
+      "experiments/phase3-step5/by-hand/mutants.json",
+      "experiments/phase3-step5/compare.py",
+      "experiments/phase3-step5/comparison.json"
+    ],
+    "filesUndone" : 1,
+    "result" : "testsNotice",
+    "tests" : {
+      "failWithoutIt" : [
+        "TelltaleCoreTests.ReceiptTests/aBacktickWithACombiningMarkIsStillABacktickToMarkdown()",
+        "TelltaleCoreTests.ReceiptTests/aReasonThatFitsOnItsLineIsOneCodeSpan()"
+      ],
+      "notReportedWithoutIt" : 0,
+      "passedWithTheChange" : 143,
+      "withTheChange" : 143
+    }
+  }
+}
