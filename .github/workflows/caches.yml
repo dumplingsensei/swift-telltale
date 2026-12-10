@@ -1,0 +1,48 @@
+# Makes the caches that telltale's checks read, on the default branch, where every pull request's run
+# finds them. A run for a pull request keeps what it makes for that pull request alone, so without this
+# the first run of every pull request installs the Swift toolchain and builds the mutation tool.
+#
+# It runs when a push to the default branch changes the setup or this file, and when it is started by
+# hand. Start it by hand when a run for a pull request says that it built what no cache had: a cache
+# that was not read for seven days is removed, and a new Xcode on the runner changes the key of one.
+name: telltale caches
+
+on:
+  push:
+    # The default branch, by its name: a cache of another branch is not read by pull requests.
+    branches: [main]
+    paths:
+      - action/setup/**
+      - .github/workflows/caches.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: telltale-caches-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  caches:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      # Into the folder the workflow for pull requests has it in. The setup keeps the mutation tool
+      # beside that folder, and not in it.
+      - name: Check out the branch
+        uses: actions/checkout@v4
+        with:
+          path: base
+          persist-credentials: false
+
+      - name: Set up, which makes what the cache does not have
+        id: setup
+        uses: ./base/action/setup
+
+      - name: Say what the caches are of
+        env:
+          BUILT: ${{ steps.setup.outputs.built }}
+        run: |
+          echo "Of $(git -C base rev-parse HEAD), on $GITHUB_REF."
+          echo "Made in this run: ${BUILT:-nothing, the cache had both}."

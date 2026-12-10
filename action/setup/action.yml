@@ -1,0 +1,121 @@
+# What telltale's two checks need on a macOS runner, and the one place that says how it is kept in the
+# cache. A cache is found by its key and by the path it was kept with: a workflow that spelled either
+# out for itself would in time make caches that another does not find, and nothing would say so.
+#
+# The workflow for pull requests uses this from the base branch, and the workflow that makes the
+# caches from the default branch. A cache made on the default branch is read by every pull request.
+# One made in a pull request's run is that pull request's alone.
+name: Set up for telltale
+description: >-
+  Chooses the runner's newest Xcode, installs the Swift release telltale's checks were made with, and
+  builds the mutation tool at its pinned commit. The toolchain and the mutation tool are kept in the
+  cache.
+
+outputs:
+  swift-mutator:
+    description: The path of the mutation tool.
+    value: ${{ steps.made.outputs.mutator }}
+  built:
+    description: >-
+      What had to be made, since no cache had it: "the Swift toolchain", "the mutation tool", the two
+      with "and" between them, or nothing.
+    value: ${{ steps.made.outputs.built }}
+
+runs:
+  using: composite
+  steps:
+    - name: Say what is pinned
+      id: pins
+      shell: bash
+      run: |
+        # The release of Swift the checks were made and tried with.
+        echo "swift=6.4.2" >> "$GITHUB_OUTPUT"
+        # The commit of Joseph-Cursio/SwiftMutator that the trial pinned (experiments/phase1-step2/REPORT.md).
+        echo "mutator=29ed9407" >> "$GITHUB_OUTPUT"
+
+    - name: Choose the newest Xcode the runner has, for its SDK
+      shell: bash
+      run: |
+        newest=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1)
+        sudo xcode-select -s "$newest"
+        echo "Chosen: $newest"
+
+    # The runner's newest Swift is 6.2.4, which does not compile the mutation tool at its pinned commit:
+    # "unable to type-check this expression in reasonable time". And the checks were made with 6.4.2,
+    # and read what that toolchain's `swift test` writes. So that toolchain is installed, in the
+    # runner's home, and kept in the cache.
+    - name: Look for the Swift toolchain in the cache
+      id: swift
+      uses: actions/cache@v4
+      with:
+        path: ~/Library/Developer/Toolchains
+        key: swift-${{ steps.pins.outputs.swift }}-${{ runner.os }}-${{ runner.arch }}
+
+    - name: Install the Swift toolchain
+      if: steps.swift.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        SWIFT_RELEASE: ${{ steps.pins.outputs.swift }}
+      run: |
+        curl --fail --silent --show-error --location --output "$RUNNER_TEMP/swift.pkg" \
+          "https://download.swift.org/swift-$SWIFT_RELEASE-release/xcode/swift-$SWIFT_RELEASE-RELEASE/swift-$SWIFT_RELEASE-RELEASE-osx.pkg"
+        # Signed by the Swift project, or it is not installed.
+        pkgutil --check-signature "$RUNNER_TEMP/swift.pkg" > "$RUNNER_TEMP/signature.txt"
+        grep -q "Developer ID Installer: Swift Open Source (V9AUD2URP3)" "$RUNNER_TEMP/signature.txt"
+        head -4 "$RUNNER_TEMP/signature.txt"
+        installer -pkg "$RUNNER_TEMP/swift.pkg" -target CurrentUserHomeDirectory
+        rm "$RUNNER_TEMP/swift.pkg"
+
+    - name: Use that toolchain in every step that follows
+      shell: bash
+      env:
+        SWIFT_RELEASE: ${{ steps.pins.outputs.swift }}
+      run: |
+        toolchain="$HOME/Library/Developer/Toolchains/swift-$SWIFT_RELEASE-RELEASE.xctoolchain"
+        echo "TOOLCHAINS=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$toolchain/Info.plist")" >> "$GITHUB_ENV"
+
+    - name: Say which toolchain this is
+      id: toolchain
+      shell: bash
+      run: |
+        swift --version
+        xcodebuild -version
+        echo "key=$( (swift --version; xcodebuild -version) 2>&1 | shasum | cut -c1-12)" >> "$GITHUB_OUTPUT"
+
+    # The key has the toolchain in it: the Swift that built the tool, and the Xcode whose SDK it was
+    # built with.
+    - name: Look for the mutation tool in the cache
+      id: mutator
+      uses: actions/cache@v4
+      with:
+        path: mutator
+        key: swift-mutator-${{ steps.pins.outputs.mutator }}-${{ runner.os }}-${{ runner.arch }}-${{ steps.toolchain.outputs.key }}
+
+    - name: Build the mutation tool
+      if: steps.mutator.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        MUTATOR_COMMIT: ${{ steps.pins.outputs.mutator }}
+      run: |
+        cd "$GITHUB_WORKSPACE"
+        git clone --quiet https://github.com/Joseph-Cursio/SwiftMutator.git mutator-source
+        cd mutator-source
+        git checkout --quiet "$MUTATOR_COMMIT"
+        swift build -c release -j 4 --product swift-mutator
+        mkdir -p ../mutator
+        cp "$(swift build -c release --show-bin-path)/swift-mutator" ../mutator/
+
+    - name: Say what was made
+      id: made
+      shell: bash
+      env:
+        SWIFT_FOUND: ${{ steps.swift.outputs.cache-hit }}
+        MUTATOR_FOUND: ${{ steps.mutator.outputs.cache-hit }}
+      run: |
+        test -x "$GITHUB_WORKSPACE/mutator/swift-mutator"
+        echo "mutator=$GITHUB_WORKSPACE/mutator/swift-mutator" >> "$GITHUB_OUTPUT"
+        built=""
+        if [ "$SWIFT_FOUND" != true ]; then built="the Swift toolchain"; fi
+        if [ "$MUTATOR_FOUND" != true ]; then built="${built:+$built and }the mutation tool"; fi
+        echo "built=$built" >> "$GITHUB_OUTPUT"
+        echo "Made in this run: ${built:-nothing, the cache had both}."
