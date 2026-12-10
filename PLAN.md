@@ -840,8 +840,8 @@ Open after step 3:
   request: 42 of the 79 seconds of the one run with nothing to check.
   Done in step 4, below.
 - A change to tests only was tried on this machine and not on GitHub.
-  Step 4's own pull request was one, and its run gave the sentence and
-  "nothing to undo".
+  Step 4's own pull request changed a test file and no source file, and
+  its run gave the sentence and "nothing to undo".
 - The list of build errors that `telltale fail-before` gives for
   `apple/swift-collections` pull request 827 differs from run to run,
   with this step's tool and with the one before it. A shorter list came

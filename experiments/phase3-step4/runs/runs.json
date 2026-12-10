@@ -7,6 +7,8 @@
   "branch": "phase3-step4-telltale-cache",
   "commit": "46124ed",
   "conclusion": "success",
+  "attempt": 1,
+  "run_created": "2026-12-10T18:07:49Z",
   "job_started": "2026-12-10T18:07:52Z",
   "job_ended": "2026-12-10T18:09:04Z",
   "job_seconds": 72,
@@ -101,7 +103,9 @@
     "conclusion": "success",
     "seconds": 1
    }
-  ]
+  ],
+  "pull_request": 23,
+  "pull_request_opened": "2026-12-10T18:07:44Z"
  },
  {
   "n": 2,
@@ -111,6 +115,8 @@
   "branch": "main",
   "commit": "7a1be4a",
   "conclusion": "success",
+  "attempt": 1,
+  "run_created": "2026-12-10T18:23:37Z",
   "job_started": "2026-12-10T18:23:40Z",
   "job_ended": "2026-12-10T18:25:00Z",
   "job_seconds": 80,
@@ -160,6 +166,8 @@
   "branch": "phase3-step4-report",
   "commit": "8ce2bfa",
   "conclusion": "success",
+  "attempt": 1,
+  "run_created": "2026-12-10T18:25:48Z",
   "job_started": "2026-12-10T18:25:51Z",
   "job_ended": "2026-12-10T18:26:35Z",
   "job_seconds": 44,
@@ -254,6 +262,8 @@
     "conclusion": "success",
     "seconds": 0
    }
-  ]
+  ],
+  "pull_request": 24,
+  "pull_request_opened": "2026-12-10T18:25:44Z"
  }
 ]

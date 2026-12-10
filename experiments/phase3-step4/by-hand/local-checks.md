@@ -58,6 +58,16 @@ since they have its sources. The commits before its change, 8921872 and
 b30c623, have another key. The code before the review gave the same
 grouping, with other values (`8e1cb0770599b0b2` and `04cd6da38c76a312`).
 
+The commits above that are not of the default branch are 8921872,
+b30c623, def1763 and 288c205: they are of step 3's branch. Of the
+default branch itself, the commit before step 3's merge, its first
+parent 7da0dbe (the merge of step 2's report), was added after a review
+of this report:
+
+| commit | part of the key | what the commit is |
+| --- | --- | --- |
+| 7da0dbe | `977cb9f42d032b35` | the default branch before step 3's merge, which changed `Sources/` |
+
 Three commits made on top of e09355f, in the clone only:
 
 | on top of e09355f | part of the key |
