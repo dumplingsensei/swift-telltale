@@ -223,6 +223,11 @@ extension Receipt {
   /// How many lines of a list the summary shows before it says how many more there are.
   static let shown = 20
 
+  /// What the summary says of the check that changes lines, for a change with no line in a source file.
+  static let noSourceLine =
+    "No line was added or changed in a source file, so there was no line to try a small change on, and this check, which "
+    + "looks at source lines only, says nothing of the other files of the change."
+
   /// Text that is not the receipt's own, as a Markdown code span: a line of
   /// the project, a file's name, a test's name, a message of the compiler or
   /// of a check. The summary is to be posted where the code under review was
@@ -412,6 +417,11 @@ extension Receipt {
       out.append("")
     }
     let (lines, mutants) = (check.lines, check.mutants)
+    // With no such line there is nothing to count, and a list and two tables of noughts say less than this.
+    guard lines.changed > 0 else {
+      out.append(Self.noSourceLine)
+      return out.flatMap { Self.wrapped($0) }.joined(separator: "\n") + "\n"
+    }
     out.append("\(lines.changed) lines were added or changed in source files:")
     out.append("")
     out.append("- \(lines.blankOrComment) of \(lines.changed) are blank or a comment;")

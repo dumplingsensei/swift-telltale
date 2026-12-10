@@ -144,34 +144,11 @@ public struct MutantsRun {
       status: .nothingJudged, commit: head, mergeBase: mergeBase, testArguments: options.testArguments)
     report.tool.executableSHA256 = try Self.sha256(of: options.tool)
 
-    // 1. The unchanged project, built from nothing.
     let name = project.lastPathComponent
     let baselineClone = work.appendingPathComponent("baseline").appendingPathComponent(name)
     _ = try git.clone(to: baselineClone, at: head)
-    progress("Building and testing the unchanged project")
-    let baselineLog = work.appendingPathComponent("baseline.log")
-    // The same run gives line coverage, which is what can tell a survivor a test ran from one no test got to.
-    // If the user's arguments say either way, they stand.
-    let saysEitherWay = options.testArguments.contains { $0 == "--enable-code-coverage" || $0 == "--disable-code-coverage" }
-    let withCoverage = saysEitherWay ? [] : ["--enable-code-coverage"]
-    // The tests' lines go to standard output. The build's and SwiftPM's own messages go to standard error,
-    // and are kept in a file of their own, so that none can land in the middle of a test's line.
-    let baselineRun = try Shell.run(
-      options.swift, ["test"] + testArguments + withCoverage, in: baselineClone, output: baselineLog,
-      errors: work.appendingPathComponent("baseline.err"), timeout: options.baselineTimeout)
-    let ownBaseline = TestLog.parse((try? String(contentsOf: baselineLog, encoding: .utf8)) ?? "")
-    let layout = try PackageLayout(
-      describeJSON: Data(
-        try Shell.capture(options.swift, ["package", "describe", "--type", "json"], in: baselineClone).utf8))
-    // A source file that the commit holds as a symbolic link, or as anything but a file, is not mutated.
-    var kinds: [String: FileKind] = [:]
-    for path in changed.keys {
-      let kind = layout.kind(of: path)
-      let ordinary = try git.file(path, at: head) != nil
-      kinds[path] = kind == .source && !ordinary ? .other : kind
-    }
-    let changedSource = changed.filter { kinds[$0.key] == .source }.mapValues { Set($0) }
 
+    var kinds: [String: FileKind] = [:]
     var ranInBaseline: [MutantKey: Bool] = [:]
     var blockEntered: [MutantKey: Bool] = [:]
     func finish(_ judgements: [MutantKey: Judgement]) -> MutantsReport {
@@ -187,6 +164,46 @@ public struct MutantsRun {
       report.reason = why
       return finish(Dictionary(uniqueKeysWithValues: Set(mutants).map { ($0, Judgement.unknown(.runNotUsable, why)) }))
     }
+    /// Each changed Swift file's kind, by the package's description, which takes no build. A source file
+    /// that the commit holds as a symbolic link, or as anything but a file, is not mutated.
+    func kindsOfChangedFiles() throws -> [String: FileKind] {
+      let layout = try PackageLayout(
+        describeJSON: Data(
+          try Shell.capture(options.swift, ["package", "describe", "--type", "json"], in: baselineClone).utf8))
+      var kinds: [String: FileKind] = [:]
+      for path in changed.keys {
+        let kind = layout.kind(of: path)
+        let ordinary = try git.file(path, at: head) != nil
+        kinds[path] = kind == .source && !ordinary ? .other : kind
+      }
+      return kinds
+    }
+
+    // A change with no line in a source file has no line for this check, whatever a build would show. So
+    // nothing is built for it, and the mutation tool is not run. The files are sorted by the package as
+    // the commit has it: what a run of the tests might write over the manifest is not seen here. If the
+    // files cannot be sorted before a build, the run goes on, and says below what a build says.
+    if let early = try? kindsOfChangedFiles(), !early.values.contains(.source) {
+      kinds = early
+      report.status = .judged
+      return finish([:])
+    }
+
+    // 1. The unchanged project, built from nothing.
+    progress("Building and testing the unchanged project")
+    let baselineLog = work.appendingPathComponent("baseline.log")
+    // The same run gives line coverage, which is what can tell a survivor a test ran from one no test got to.
+    // If the user's arguments say either way, they stand.
+    let saysEitherWay = options.testArguments.contains { $0 == "--enable-code-coverage" || $0 == "--disable-code-coverage" }
+    let withCoverage = saysEitherWay ? [] : ["--enable-code-coverage"]
+    // The tests' lines go to standard output. The build's and SwiftPM's own messages go to standard error,
+    // and are kept in a file of their own, so that none can land in the middle of a test's line.
+    let baselineRun = try Shell.run(
+      options.swift, ["test"] + testArguments + withCoverage, in: baselineClone, output: baselineLog,
+      errors: work.appendingPathComponent("baseline.err"), timeout: options.baselineTimeout)
+    let ownBaseline = TestLog.parse((try? String(contentsOf: baselineLog, encoding: .utf8)) ?? "")
+    kinds = try kindsOfChangedFiles()
+    let changedSource = changed.filter { kinds[$0.key] == .source }.mapValues { Set($0) }
 
     if baselineRun.timedOut {
       return refuse("the unchanged project's tests did not finish in \(Int(options.baselineTimeout)) s")
