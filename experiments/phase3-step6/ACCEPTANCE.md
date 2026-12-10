@@ -114,3 +114,28 @@ failed. No more than two.
   call, a few milliseconds each. M2 gives their number of calls.
 - **The rest of the workflow is as it is**: the pull request posts a
   comment of pass A, as any pull request does.
+
+## Addendum, before the run on GitHub
+
+Written on 2026-12-11 after M1 to M3 on this machine and before the run
+on GitHub. It adds to the rules above and changes none of them.
+
+- **Pass C's rule is read only if pass B is slow** (either check at
+  least 5 seconds). If B is not slow, C comes after a pass that was
+  already fast, and whether it is fast says nothing of the build: the
+  report then says nothing of what a build does, and the only run that
+  built first is still step 4's first.
+- **Pass C runs the checks with the same telltale as A and B**, the one
+  from the cache, so that the build is all that differs. The workflow
+  before step 4 ran the telltale it had just built. This is a choice of
+  this step, and the report says so.
+- **If the setup builds telltale** and does not take it from the cache,
+  pass A is the case that was fast before, and the run does not measure
+  the slowdown. The report then says so, and a second run is allowed,
+  once the cache is there, within the limit of two runs.
+- **The diff of the pull request is this step's**: 11 files, none a
+  target's. Fail-before makes two calls of `git` for each file of the
+  change, so it makes 31 calls of `git` other than its clone, where the commit
+  of M1 to M3, with one file, made 11. Three runs of this shape on this
+  machine are recorded with M1 to M3, as a reference for the run on
+  GitHub. They are not M2.

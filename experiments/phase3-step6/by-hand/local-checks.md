@@ -48,8 +48,9 @@ The medians of the three runs:
 `swift` call was made. `checks.sh` as a whole took 4.111, 3.092 and
 3.168 seconds.
 
-The first run's mutants check was the slowest, by 0.7 seconds over the
-other two, in its clone and its describe. It is one run of three; this
+The first run's mutants check was the slowest, by 0.7 to 0.8 seconds
+over the other two: 0.2 to 0.24 of it in its clone, 0.18 to 0.21 in its
+describe, and 0.32 to 0.36 in the rest. It is one run of three; this
 step says nothing of it.
 
 ## M3. One try at a cold start on this machine
@@ -78,6 +79,44 @@ GitHub, and not tested:
   swift.org. Here it is Xcode's.
 - On the runner, telltale is a file the cache step has just written.
   Here it was built on this machine and had been run before.
+
+## The shape of the pull request
+
+Added after M3, as the addendum to `ACCEPTANCE.md` says. The commit of
+M1 to M3 changes one file. This step's pull request changes 11, none a
+target's, and fail-before makes two calls of `git` for each. A commit
+with its workflow and scripts as they are pushed, 2d7b1cc, was cloned anew and checked three times against main
+at 437f27e with that commit's own `pass.sh`, the way the run on GitHub
+does it. Each ended as on GitHub it should: mutants with status 0,
+fail-before with 1, a receipt made, and the clone left with nothing
+that git does not track.
+
+| Run | Check | Whole | `git clone` | other `git` | `swift package describe` | The rest |
+|---|---|---|---|---|---|---|
+| 1 | mutants | 1.969 | 0.529 | 0.155 (10 calls) | 0.694 | 0.591 |
+| 1 | fail-before | 2.676 | 0.287 | 0.397 (31 calls) | 0.485 | 1.507 |
+| 2 | mutants | 1.775 | 0.560 | 0.139 (10 calls) | 0.492 | 0.584 |
+| 2 | fail-before | 2.644 | 0.292 | 0.406 (31 calls) | 0.471 | 1.475 |
+| 3 | mutants | 1.567 | 0.312 | 0.135 (10 calls) | 0.509 | 0.611 |
+| 3 | fail-before | 2.689 | 0.302 | 0.366 (31 calls) | 0.493 | 1.528 |
+
+`checks.sh` as a whole took 4.744, 4.514 and 4.351 seconds.
+
+Fail-before's rest is over 1 second here, where M1 allows at most 1.
+It is not one long stretch that a call the wrappers miss could fill: it
+is 34 gaps, before, between and after fail-before's 33 logged calls,
+of 14 to 100 ms, 42 to 44 ms at the median. Mutants has 13 such gaps,
+of 13 to 101 ms, 40 to 48 at the median, which make its 0.58 to 0.61.
+Each gap holds a wrapper's clock read and its log line, a shell and a
+clock read of the next wrapper, and telltale's own work between the two
+calls, its start of the next among it. The runs here do not split these.
+
+Three runs of the same without the wrappers, `checks.sh` alone, took
+3.974, 4.050 and 3.971 seconds, where with them it took 4.351 to 4.744:
+the wrappers added 0.3 to 0.8 seconds to a pass in which they logged 54
+calls. A pass on GitHub logs as many, so the wrappers' share is about
+the same in each pass, and A − C, which decides, does not hold most of
+it.
 
 ## A test of `pass.sh`
 
