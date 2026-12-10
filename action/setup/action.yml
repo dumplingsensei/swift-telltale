@@ -24,7 +24,7 @@ outputs:
   telltale-from:
     description: >-
       What telltale is of: the commit it was built from in this run, or, if it came from the cache, the
-      commit this action is at, whose Package.swift and Sources it was built from.
+      commit this action is at, whose manifests and Sources it was built from.
     value: ${{ steps.made.outputs.telltale-from }}
   built:
     description: >-
@@ -133,11 +133,14 @@ runs:
         mkdir -p ../mutator
         cp "$(swift build -c release --show-bin-path)/swift-mutator" ../mutator/
 
-    # The key is of what the build reads, and not of the commit: git's names for the contents of
-    # Package.swift and of Sources, as the commit this action is at has them. A commit that changes
-    # neither, such as a report, has the key of the one before it. The package has no dependencies, so
-    # the build reads nothing else of the repository. The key also has the toolchain's, as the mutation
-    # tool's does. No key is matched by its beginning: a build of other sources is never taken.
+    # The key is of what the build reads, and not of the commit: git's names for the contents of every
+    # manifest SwiftPM may choose (Package.swift, or a Package@swift-<version>.swift beside it), of
+    # Package.resolved if there is one, and of Sources, as the commit this action is at has them. A
+    # commit that changes none of them, such as a report, has the key of the one before it. Tests is
+    # left out: the executable is not built from it. A change there can make the build fail, and a run
+    # that takes the executable from the cache does not find that out. The key also has the
+    # toolchain's, as the mutation tool's does. No key is matched by its beginning: a build of other
+    # sources is never taken.
     - name: Say what telltale is built from
       id: telltale-source
       shell: bash
@@ -145,14 +148,15 @@ runs:
         root=$(cd "$GITHUB_ACTION_PATH/../.." && pwd)
         # Each on a line of its own: a command that fails inside the line that writes it to the outputs
         # would not end the step.
-        package=$(git -C "$root" rev-parse HEAD:Package.swift)
+        manifests=$(git -C "$root" ls-tree HEAD | awk -F '\t' '$2 ~ /^Package(@swift-[^\/]*)?\.swift$/ || $2 == "Package.resolved"')
         sources=$(git -C "$root" rev-parse HEAD:Sources)
         commit=$(git -C "$root" rev-parse HEAD)
-        contents=$(printf '%s\n%s\n' "$package" "$sources" | shasum | cut -c1-16)
+        contents=$(printf '%s\nSources %s\n' "$manifests" "$sources" | shasum | cut -c1-16)
         echo "root=$root" >> "$GITHUB_OUTPUT"
         echo "commit=$commit" >> "$GITHUB_OUTPUT"
         echo "contents=$contents" >> "$GITHUB_OUTPUT"
-        echo "Package.swift is $package and Sources is $sources, at $commit."
+        echo "At $commit, telltale is built from:"
+        printf '%s\nSources %s\n' "$manifests" "$sources"
 
     - name: Look for telltale in the cache
       id: telltale
@@ -187,7 +191,7 @@ runs:
         echo "mutator=$GITHUB_WORKSPACE/mutator/swift-mutator" >> "$GITHUB_OUTPUT"
         echo "telltale=$GITHUB_WORKSPACE/telltale-tool/telltale" >> "$GITHUB_OUTPUT"
         if [ "$TELLTALE_FOUND" = true ]; then
-          from="the cache: a build of the Package.swift and Sources that $TELLTALE_COMMIT has"
+          from="the cache: a build of the manifests and Sources that $TELLTALE_COMMIT has"
         else
           from="$TELLTALE_COMMIT, built in this run"
         fi

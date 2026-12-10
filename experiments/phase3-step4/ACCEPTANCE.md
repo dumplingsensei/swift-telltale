@@ -114,3 +114,30 @@ fault. Find out why before another run.
   can do already (see the head of `telltale.yml`).
 - **The function that runs a whole check still has no unit test**, in
   either check. This step adds the test of one sentence only.
+
+## Added after a review of the code, before any run on GitHub
+
+Nothing above is changed. A review of the code on 2026-12-11 showed
+four things the list above does not say.
+
+- **`Package.swift` is not the only manifest SwiftPM may read.** A
+  `Package@swift-6.swift` beside it is chosen over it by a toolchain of
+  that version, and the code under review left it out of the key and out
+  of what starts `caches.yml`. The key is now made of every file at the
+  root named `Package.swift`, `Package@swift-<version>.swift` or
+  `Package.resolved`, and of `Sources/`, and `caches.yml` starts for a
+  push that changes any of those. "`Package.swift`" in K3 and above
+  reads as those files. `Tests/` stays out of the key: the executable is
+  not built from it, but a change there can make the build fail, and a
+  run that takes the executable from the cache does not find that out.
+- **K6 is started only once K5's run has ended** and the list of caches
+  has telltale's. A pull request opened while K5 still runs builds
+  telltale itself, as "Known beforehand" says, and that would say
+  nothing of the cache. If it happens anyway, it is not counted as a
+  failure of K6, and it is not run again within K8's three.
+- **A run started again by hand, of a run from before the merge, builds
+  telltale twice over.** It keeps its workflow, which builds telltale,
+  and takes the setup of the base branch as it is now, which has taken
+  it from the cache. It still gives the right receipt.
+- **K4 needs a head commit without the mark that starts no run.** The
+  commits of the code have it. The commit pushed last does not.

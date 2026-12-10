@@ -22,7 +22,8 @@ on:
       - action/setup/**
       - .github/workflows/caches.yml
       # What telltale's build reads, and what its key is made of (action/setup/action.yml).
-      - Package.swift
+      - Package*.swift
+      - Package.resolved
       - Sources/**
   workflow_dispatch:
 
