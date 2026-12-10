@@ -1,0 +1,12 @@
+What F3 of step 9's runner checks after the count of tests, looked at by hand on 2026-12-10.
+
+The runner's check of F3 ends at the count, 0 of 0 where it expects 7 of 7, and so does not get to the rest: that the
+fixture is the one kept file, that no file is said to be undone, and that no second clone was made. In the run of step
+9's runner with this step's tool as merged, the output of the case fixture-alone and its work folder have:
+
+  result: notDeterminable, "the change touches no file but tests, manifests and files that are no target's, so there is nothing to undo"
+  filesKept: Fixtures/expected.txt, as noTarget, and no other
+  filesPutBack: none
+  filesRemoved: none
+  the work folder: the one clone, `with`, and no `without`
+  files a build leaves (.o, .swiftmodule, .xctest) in the work folder: none

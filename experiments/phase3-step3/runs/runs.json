@@ -1,0 +1,204 @@
+[
+ {
+  "n": 1,
+  "run": 48499340941,
+  "workflow": "telltale",
+  "event": "pull_request",
+  "branch": "phase3-nothing-to-check",
+  "commit": "288c205",
+  "conclusion": "success",
+  "job_started": "2026-12-10T07:51:57Z",
+  "job_ended": "2026-12-10T08:01:30Z",
+  "job_seconds": 573,
+  "steps": [
+   {
+    "name": "Set up job",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Check out the base branch, for the tool and the configuration",
+    "conclusion": "success",
+    "seconds": 2
+   },
+   {
+    "name": "Check out the pull request's head commit",
+    "conclusion": "success",
+    "seconds": 2
+   },
+   {
+    "name": "Look for the setup in the base branch",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Set up, from the base branch",
+    "conclusion": "success",
+    "seconds": 19
+   },
+   {
+    "name": "Say what no cache had",
+    "conclusion": "skipped",
+    "seconds": 0
+   },
+   {
+    "name": "Build telltale from the base branch",
+    "conclusion": "success",
+    "seconds": 36
+   },
+   {
+    "name": "Run the two checks and make the receipt",
+    "conclusion": "success",
+    "seconds": 507
+   },
+   {
+    "name": "Show the receipt",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Mark the lines no test noticed",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Post the receipt on the pull request",
+    "conclusion": "success",
+    "seconds": 1
+   },
+   {
+    "name": "Keep the receipt and the checks' outputs",
+    "conclusion": "success",
+    "seconds": 1
+   },
+   {
+    "name": "Keep the logs of a run that failed",
+    "conclusion": "skipped",
+    "seconds": 0
+   },
+   {
+    "name": "Post Set up, from the base branch",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Post Check out the pull request's head commit",
+    "conclusion": "success",
+    "seconds": 1
+   },
+   {
+    "name": "Post Check out the base branch, for the tool and the configuration",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Complete job",
+    "conclusion": "success",
+    "seconds": 2
+   }
+  ],
+  "what": "The workflow for pull requests, for pull request 21, this step's own. It changes source files, so the two checks built and tested it, with the tool as the base branch had it then, which is the tool before this step. Both caches were read.",
+  "minutes_rounded_up": 10
+ },
+ {
+  "n": 2,
+  "run": 48501413777,
+  "workflow": "telltale",
+  "event": "pull_request",
+  "branch": "phase3-step3-report",
+  "commit": "19650a7",
+  "conclusion": "success",
+  "job_started": "2026-12-10T08:05:53Z",
+  "job_ended": "2026-12-10T08:07:12Z",
+  "job_seconds": 79,
+  "steps": [
+   {
+    "name": "Set up job",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Check out the base branch, for the tool and the configuration",
+    "conclusion": "success",
+    "seconds": 2
+   },
+   {
+    "name": "Check out the pull request's head commit",
+    "conclusion": "success",
+    "seconds": 2
+   },
+   {
+    "name": "Look for the setup in the base branch",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Set up, from the base branch",
+    "conclusion": "success",
+    "seconds": 22
+   },
+   {
+    "name": "Say what no cache had",
+    "conclusion": "skipped",
+    "seconds": 0
+   },
+   {
+    "name": "Build telltale from the base branch",
+    "conclusion": "success",
+    "seconds": 42
+   },
+   {
+    "name": "Run the two checks and make the receipt",
+    "conclusion": "success",
+    "seconds": 5
+   },
+   {
+    "name": "Show the receipt",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Mark the lines no test noticed",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Post the receipt on the pull request",
+    "conclusion": "success",
+    "seconds": 2
+   },
+   {
+    "name": "Keep the receipt and the checks' outputs",
+    "conclusion": "success",
+    "seconds": 1
+   },
+   {
+    "name": "Keep the logs of a run that failed",
+    "conclusion": "skipped",
+    "seconds": 0
+   },
+   {
+    "name": "Post Set up, from the base branch",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Post Check out the pull request's head commit",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Post Check out the base branch, for the tool and the configuration",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Complete job",
+    "conclusion": "success",
+    "seconds": 1
+   }
+  ],
+  "what": "The workflow for pull requests, for pull request 22, which changes no source file: the first run with this step's tool. Both caches were read, neither check built anything, and the comment has the one sentence and no table.",
+  "minutes_rounded_up": 2
+ }
+]

@@ -2,7 +2,7 @@
 """Phase 3, step 3: run the two checks on changes with nothing for them to look at, and check ACCEPTANCE.md.
 
     swift build -j 4
-    python3 experiments/phase3-step3/accept.py run        # five made packages, both checks on each: about 3 min
+    python3 experiments/phase3-step3/accept.py run        # five made packages, both checks on each: over a minute
     python3 experiments/phase3-step3/accept.py old        # builds the tool before this step, for its receipts
     python3 experiments/phase3-step3/accept.py check      # writes acceptance.json and outputs/
 

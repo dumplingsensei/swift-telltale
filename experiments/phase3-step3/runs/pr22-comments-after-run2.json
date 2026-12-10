@@ -1,0 +1,9 @@
+[
+ {
+  "id": 7579501362,
+  "by": "github-actions[bot]",
+  "created": "2026-12-10T08:07:08Z",
+  "updated": "2026-12-10T08:07:08Z",
+  "body": "<!-- telltale-receipt -->\n# Receipt for `19650a7ae`, against `a3b3cf1d6`\n\nNo test arguments were given.\n\n## Without the change\n\n**Not determinable.** `the change touches no file but tests, manifests and files that are no target's, so there is nothing` `to undo`\n\n5 of the files of the change are no target's: `PLAN.md` `experiments/phase3-step3/runs/pr21-comments-after-run1.json` and 3 more of these 5. A file\nthat is no target's is not undone, since what it is for is not known. If the code reads it, that part of the change was not tried.\n\n## With a small change on each changed line\n\nNo line was added or changed in a source file, so there was no line to try a small change on, and this check, which looks at source lines only, says\nnothing of the other files of the change.\n\n<sub>Made by telltale for commit 19650a7ae, with the tool as it is at a3b3cf1d6 of the base branch. Each run changes this comment.</sub>\n"
+ }
+]

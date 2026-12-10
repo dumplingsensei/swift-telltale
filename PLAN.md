@@ -53,10 +53,12 @@ makes its caches on the default branch. One pull request's first run
 with them took two and a quarter minutes, where one without took nine.
 Five of its six expectations pass. The third fails: the first run that
 was to make the caches kept none, and a second one, after a change, did
-(`experiments/phase3-step2/REPORT.md`). Step 3 is built and tried on
-this machine, and waits for its run on GitHub: a change with nothing for
-the checks to look at is no longer built, and its receipt says so in a
-sentence (`experiments/phase3-step3/ACCEPTANCE.md`). Update this line whenever the state changes, so the file stays the place to start from.
+(`experiments/phase3-step2/REPORT.md`). Step 3 of Phase 3 is done: a change with nothing for the checks to
+look at is no longer built, and its receipt says so in a sentence. On
+GitHub the two checks took 5 seconds for one such pull request, where
+they took 67 for the one before it. Nine of its ten expectations pass. The sixth fails, and was
+wrong about what the tool did before
+(`experiments/phase3-step3/REPORT.md`). The next step is not chosen. Update this line whenever the state changes, so the file stays the place to start from.
 
 This file is the brief for whoever picks the project up, agent or human, with no
 other context. It records what we are building, why, what is already known, and
@@ -788,7 +790,55 @@ Open after step 2:
   about.
 - The two checks take a minute to say that a change to no source file
   has nothing to check. With the sentence the receipt should say that in,
-  above, this is one step.
+  above, this is one step. Done in step 3, below.
+
+Step 3 is done (2026-12-10). Full report:
+`experiments/phase3-step3/REPORT.md`.
+
+- Both checks sort the files of the change before they build, by the
+  package's description, which takes a second. `telltale mutants` ends
+  there if no changed line is in a source file, and
+  `telltale fail-before` if nothing would be undone. The two ask
+  different things, and a change can end one early and not the other.
+  Where no source line changed, the receipt's part for the check that
+  changes lines is one sentence, with no list and no table.
+- On GitHub, a pull request that changes no source file: 5 seconds for
+  the two checks, and 1 minute 19 seconds for the job. The last such run
+  before this step, of another pull request, took 67 seconds and 2
+  minutes 15. One run of each.
+- Nine of ten expectations pass. The sixth says that `telltale mutants`
+  ends with status 1 on a manifest that does not compile, as before. It
+  ends with 2 and no output, before this step and after it.
+- For a change that ends early, telltale no longer says whether the
+  project builds, whether its tests pass, or whether the mutation tool
+  fails when started. And the files are sorted by the manifest the commit has: what a
+  run of the tests writes over it is no longer seen.
+- This step's own pull request, of 152 changed source lines, took nine
+  and a half minutes, eight and a half of them the two checks, with 66
+  small changes tried. The guess before it, from runs of changes to no
+  source file, was three to five.
+
+Open after step 3:
+
+- A manifest that does not compile: `telltale mutants` ends with status
+  2, and by the script a workflow's run then fails with no receipt.
+  "Nothing judged, the unchanged project does not build" would be the
+  receipt's to say. Not tried on GitHub.
+- The function that runs a whole check has no unit test, in either
+  check: no test file makes a `MutantsRun` or a `FailBeforeRun` and runs
+  it. In the receipt of this step's own pull request, 31 of the 34 lines
+  no test noticed are in those two functions. And no unit test asks for
+  the sentence that `telltale mutants` prints for a change with no
+  source line.
+- telltale is built from the base branch in every run for a pull
+  request: 42 of the 79 seconds of the one run with nothing to check.
+- A change to tests only was tried on this machine and not on GitHub.
+- The list of build errors that `telltale fail-before` gives for
+  `apple/swift-collections` pull request 827 differs from run to run,
+  with this step's tool and with the one before it. A shorter list came
+  in 4 of 8 runs of this step's and in 1 of 8 of the other, which does
+  not say whether the step has a part in it. The result was the same in
+  all sixteen.
 
 The brief for the phase, as first written: Run on pull requests, read
 configuration from the base branch, post one comment that updates in place.
