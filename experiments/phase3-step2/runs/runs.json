@@ -10,7 +10,6 @@
   "job_started": "2026-12-10T02:33:38Z",
   "job_ended": "2026-12-10T02:42:29Z",
   "job_seconds": 531,
-  "minutes_paid_for": 9,
   "steps": [
    {
     "name": "Set up job",
@@ -98,7 +97,8 @@
     "seconds": 1
    }
   ],
-  "what": "The workflow for pull requests, for pull request 18, whose base branch had the setup. No cache could be read. It installed the toolchain and built the mutation tool, said so in a notice, and posted one comment."
+  "what": "The workflow for pull requests, for pull request 18, whose base branch had the setup. No cache could be read. It installed the toolchain and built the mutation tool, said so in a notice, and posted one comment.",
+  "minutes_rounded_up": 9
  },
  {
   "n": 2,
@@ -111,7 +111,6 @@
   "job_started": "2026-12-10T02:45:23Z",
   "job_ended": "2026-12-10T03:11:33Z",
   "job_seconds": 1570,
-  "minutes_paid_for": 27,
   "steps": [
    {
     "name": "Set up job",
@@ -149,7 +148,8 @@
     "seconds": 1
    }
   ],
-  "what": "The workflow that makes the caches, started by the push of pull request 17's merge. The download of the toolchain took twenty and a half minutes. Cancelled from outside in the twenty-seventh minute, as a run that hung, with the mutation tool's build at 518 of 530. No cache was kept."
+  "what": "The workflow that makes the caches, started by the push of pull request 17's merge. The download of the toolchain took twenty and a half minutes. Cancelled from outside in the twenty-seventh minute, as a run that hung, with the mutation tool's build at 518 of 530. No cache was kept.",
+  "minutes_rounded_up": 27
  },
  {
   "n": 3,
@@ -162,7 +162,6 @@
   "job_started": "2026-12-10T03:26:25Z",
   "job_ended": "2026-12-10T03:33:41Z",
   "job_seconds": 436,
-  "minutes_paid_for": 8,
   "steps": [
    {
     "name": "Set up job",
@@ -200,7 +199,8 @@
     "seconds": 2
    }
   ],
-  "what": "The workflow that makes the caches, started by the push of pull request 19's merge, which limits the download. The download took twenty seconds. Both caches were kept for the default branch."
+  "what": "The workflow that makes the caches, started by the push of pull request 19's merge, which limits the download. The download took twenty seconds. Both caches were kept for the default branch.",
+  "minutes_rounded_up": 8
  },
  {
   "n": 4,
@@ -213,7 +213,6 @@
   "job_started": "2026-12-10T03:34:37Z",
   "job_ended": "2026-12-10T03:36:52Z",
   "job_seconds": 135,
-  "minutes_paid_for": 3,
   "steps": [
    {
     "name": "Set up job",
@@ -301,6 +300,7 @@
     "seconds": 1
    }
   ],
-  "what": "The workflow for pull requests, for pull request 20, the first opened since the default branch has the two caches. Both were read, nothing was installed or built, there is no notice, and no cache was kept for the pull request."
+  "what": "The workflow for pull requests, for pull request 20, the first opened since the default branch has the two caches. Both were read, nothing was installed or built, there is no notice, and no cache was kept for the pull request.",
+  "minutes_rounded_up": 3
  }
 ]

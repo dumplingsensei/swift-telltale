@@ -1,5 +1,4 @@
 02:45:24 | Set up job | Image: macos-15-arm64
-02:45:26 | Set up, which makes what the cache does not have | Chosen: /Applications/Xcode_26.3.0.app
 02:45:27 | Set up, which makes what the cache does not have | Cache not found for input keys: swift-6.4.2-macOS-ARM64
 03:05:58 | Set up, which makes what the cache does not have | Status: signed by a developer certificate issued by Apple for distribution
 03:05:58 | Set up, which makes what the cache does not have | 1. Developer ID Installer: Swift Open Source (V9AUD2URP3)

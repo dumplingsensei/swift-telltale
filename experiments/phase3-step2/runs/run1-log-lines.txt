@@ -1,15 +1,14 @@
-Set up job | Image: macos-15-arm64
-Set up, from the base branch | Chosen: /Applications/Xcode_26.3.0.app
-Set up, from the base branch | Cache not found for input keys: swift-6.4.2-macOS-ARM64
-Set up, from the base branch | Status: signed by a developer certificate issued by Apple for distribution
-Set up, from the base branch | Notarization: trusted by the Apple notary service
-Set up, from the base branch | 1. Developer ID Installer: Swift Open Source (V9AUD2URP3)
-Set up, from the base branch | Apple Swift version 6.4.2 (swift-6.4.2-RELEASE)
-Set up, from the base branch | Target: arm64-apple-macosx15.0
-Set up, from the base branch | Xcode 26.3
-Set up, from the base branch | Build version 17C529
-Set up, from the base branch | Cache not found for input keys: swift-mutator-29ed9407-macOS-ARM64-775126a7c505
-Set up, from the base branch | Made in this run: the Swift toolchain and the mutation tool.
-Build telltale from the base branch | The tool is built from 8a43c4c7a5871d1c530d928532c92fed2dfc70b4, the base of the pull request.
-Post Set up, from the base branch | Cache saved with key: swift-mutator-29ed9407-macOS-ARM64-775126a7c505
-Post Set up, from the base branch | Cache saved with key: swift-6.4.2-macOS-ARM64
+02:33:38 | Set up job | Image: macos-15-arm64
+02:33:43 | Set up, from the base branch | Cache not found for input keys: swift-6.4.2-macOS-ARM64
+02:34:03 | Set up, from the base branch | Status: signed by a developer certificate issued by Apple for distribution
+02:34:03 | Set up, from the base branch | Notarization: trusted by the Apple notary service
+02:34:03 | Set up, from the base branch | 1. Developer ID Installer: Swift Open Source (V9AUD2URP3)
+02:34:34 | Set up, from the base branch | Apple Swift version 6.4.2 (swift-6.4.2-RELEASE)
+02:34:34 | Set up, from the base branch | Target: arm64-apple-macosx15.0
+02:34:34 | Set up, from the base branch | Xcode 26.3
+02:34:34 | Set up, from the base branch | Build version 17C529
+02:34:35 | Set up, from the base branch | Cache not found for input keys: swift-mutator-29ed9407-macOS-ARM64-775126a7c505
+02:40:30 | Set up, from the base branch | Made in this run: the Swift toolchain and the mutation tool.
+02:40:57 | Build telltale from the base branch | The tool is built from 8a43c4c7a5871d1c530d928532c92fed2dfc70b4, the base of the pull request.
+02:42:08 | Post Set up, from the base branch | Cache saved with key: swift-mutator-29ed9407-macOS-ARM64-775126a7c505
+02:42:25 | Post Set up, from the base branch | Cache saved with key: swift-6.4.2-macOS-ARM64
