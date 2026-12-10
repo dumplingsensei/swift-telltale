@@ -1,0 +1,30 @@
+18:25:50 | Set up job | Cache mode: write
+18:25:55 | Set up, from the base branch | Cache hit for: swift-6.4.2-macOS-ARM64
+18:26:02 | Set up, from the base branch | Cache Size: ~1324 MB (1388008355 B)
+18:26:12 | Set up, from the base branch | Cache restored successfully
+18:26:12 | Set up, from the base branch | Cache restored from key: swift-6.4.2-macOS-ARM64
+18:26:15 | Set up, from the base branch | Apple Swift version 6.4.2 (swift-6.4.2-RELEASE)
+18:26:15 | Set up, from the base branch | Xcode 26.3
+18:26:15 | Set up, from the base branch | Build version 17C529
+18:26:15 | Set up, from the base branch | Cache hit for: swift-mutator-29ed9407-macOS-ARM64-775126a7c505
+18:26:16 | Set up, from the base branch | Cache Size: ~8 MB (7869834 B)
+18:26:16 | Set up, from the base branch | Cache restored successfully
+18:26:16 | Set up, from the base branch | Cache restored from key: swift-mutator-29ed9407-macOS-ARM64-775126a7c505
+18:26:16 | Set up, from the base branch | ##[start-action display=Say what telltale is built from;id=setup.telltale-source]
+18:26:16 | Set up, from the base branch | At 7a1be4a99ddf80e91f25842b7a4c04138a6b1b18, telltale is built from:
+18:26:16 | Set up, from the base branch | 100644 blob a60ee4b3ac44f0b8c11c8f9a37a86f86125b68b1	Package.swift
+18:26:16 | Set up, from the base branch | Sources 5542e332f61252e996d87c0580b5b0bd625e17b2
+18:26:16 | Set up, from the base branch | Cache hit for: telltale-9a0cdc6e2c8da843-macOS-ARM64-775126a7c505
+18:26:16 | Set up, from the base branch | Cache Size: ~0 MB (510372 B)
+18:26:16 | Set up, from the base branch | Cache restored successfully
+18:26:16 | Set up, from the base branch | Cache restored from key: telltale-9a0cdc6e2c8da843-macOS-ARM64-775126a7c505
+18:26:16 | Set up, from the base branch | Made in this run: nothing, the cache had all three.
+18:26:16 | Set up, from the base branch | telltale is from the cache: a build of the manifests and Sources that 7a1be4a99ddf80e91f25842b7a4c04138a6b1b18 has.
+18:26:16 | Use the telltale of the setup | telltale is from the cache: a build of the manifests and Sources that 7a1be4a99ddf80e91f25842b7a4c04138a6b1b18 has. The base of the pull request is 7a1be4a99ddf80e91f25842b7a4c04138a6b1b18.
+18:26:23 | Run the two checks and make the receipt | telltale mutants ended with status 0
+18:26:29 | Run the two checks and make the receipt | telltale fail-before ended with status 1
+18:26:29 | Run the two checks and make the receipt | The receipt is made.
+18:26:32 | Post Set up, from the base branch | Cache hit occurred on the primary key telltale-9a0cdc6e2c8da843-macOS-ARM64-775126a7c505, not saving cache.
+18:26:32 | Post Set up, from the base branch | Cache hit occurred on the primary key swift-mutator-29ed9407-macOS-ARM64-775126a7c505, not saving cache.
+18:26:32 | Post Set up, from the base branch | Cache hit occurred on the primary key swift-6.4.2-macOS-ARM64, not saving cache.
+18:26:33 | Complete job | ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

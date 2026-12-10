@@ -151,5 +151,109 @@
     "seconds": 1
    }
   ]
+ },
+ {
+  "n": 3,
+  "run": 48616086743,
+  "workflow": "telltale",
+  "event": "pull_request",
+  "branch": "phase3-step4-report",
+  "commit": "8ce2bfa",
+  "conclusion": "success",
+  "job_started": "2026-12-10T18:25:51Z",
+  "job_ended": "2026-12-10T18:26:35Z",
+  "job_seconds": 44,
+  "steps": [
+   {
+    "name": "Set up job",
+    "conclusion": "success",
+    "seconds": 1
+   },
+   {
+    "name": "Check out the base branch, for the tool and the configuration",
+    "conclusion": "success",
+    "seconds": 2
+   },
+   {
+    "name": "Check out the pull request's head commit",
+    "conclusion": "success",
+    "seconds": 1
+   },
+   {
+    "name": "Look for the setup in the base branch",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Set up, from the base branch",
+    "conclusion": "success",
+    "seconds": 22
+   },
+   {
+    "name": "Say what no cache had",
+    "conclusion": "skipped",
+    "seconds": 0
+   },
+   {
+    "name": "Use the telltale of the setup",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Build telltale from the base branch, since its setup does not",
+    "conclusion": "skipped",
+    "seconds": 0
+   },
+   {
+    "name": "Run the two checks and make the receipt",
+    "conclusion": "success",
+    "seconds": 13
+   },
+   {
+    "name": "Show the receipt",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Mark the lines no test noticed",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Post the receipt on the pull request",
+    "conclusion": "success",
+    "seconds": 2
+   },
+   {
+    "name": "Keep the receipt and the checks' outputs",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Keep the logs of a run that failed",
+    "conclusion": "skipped",
+    "seconds": 0
+   },
+   {
+    "name": "Post Set up, from the base branch",
+    "conclusion": "success",
+    "seconds": 1
+   },
+   {
+    "name": "Post Check out the pull request's head commit",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Post Check out the base branch, for the tool and the configuration",
+    "conclusion": "success",
+    "seconds": 1
+   },
+   {
+    "name": "Complete job",
+    "conclusion": "success",
+    "seconds": 0
+   }
+  ]
  }
 ]

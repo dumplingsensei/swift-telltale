@@ -1,6 +1,6 @@
 # swift-telltale: plan
 
-**Status (2026-12-10):** Phase 0 is done and fail-before passed its decision
+**Status (2026-12-11):** Phase 0 is done and fail-before passed its decision
 rule. Phase 1 is done in nine steps: the rebuild rule, a trial of
 SwiftMutator, the wrapper, line coverage for the wrapper, fail-before
 in the tool, two reworks of how it reads the tests' outcomes, one of how
@@ -58,7 +58,13 @@ look at is no longer built, and its receipt says so in a sentence. On
 GitHub the two checks took 5 seconds for one such pull request, where
 they took 67 for the one before it. Nine of its ten expectations pass. The sixth fails, and was
 wrong about what the tool did before
-(`experiments/phase3-step3/REPORT.md`). The next step is not chosen. Update this line whenever the state changes, so the file stays the place to start from.
+(`experiments/phase3-step3/REPORT.md`). Step 4 of Phase 3 is done:
+telltale is kept in the cache, by the contents of what its build reads,
+and the run on the default branch that makes the caches makes it too.
+One pull request with nothing to check took 44 seconds for its job,
+where the last one before it took 79. All eight of its expectations
+pass (`experiments/phase3-step4/REPORT.md`). The next step is not
+chosen. Update this line whenever the state changes, so the file stays the place to start from.
 
 This file is the brief for whoever picks the project up, agent or human, with no
 other context. It records what we are building, why, what is already known, and
@@ -829,16 +835,49 @@ Open after step 3:
   it. In the receipt of this step's own pull request, 31 of the 34 lines
   no test noticed are in those two functions. And no unit test asks for
   the sentence that `telltale mutants` prints for a change with no
-  source line.
+  source line: that test is added in step 4, below.
 - telltale is built from the base branch in every run for a pull
   request: 42 of the 79 seconds of the one run with nothing to check.
+  Done in step 4, below.
 - A change to tests only was tried on this machine and not on GitHub.
+  Step 4's own pull request was one, and its run gave the sentence and
+  "nothing to undo".
 - The list of build errors that `telltale fail-before` gives for
   `apple/swift-collections` pull request 827 differs from run to run,
   with this step's tool and with the one before it. A shorter list came
   in 4 of 8 runs of this step's and in 1 of 8 of the other, which does
   not say whether the step has a part in it. The result was the same in
   all sixteen.
+
+Step 4 is done (2026-12-11). Full report:
+`experiments/phase3-step4/REPORT.md`.
+
+- `action/setup/action.yml` builds telltale from the repository it is
+  in, or takes it from the cache, and gives its path. The key is made
+  of git's names for every manifest SwiftPM may choose,
+  `Package.resolved` and `Sources/`, with the toolchain's: a report
+  keeps it, a change to the tool does not. `caches.yml` also starts
+  when a push to the default branch changes those files.
+- `telltale.yml` keeps the step that builds telltale, for a base branch
+  whose setup does not: the workflow is the pull request's own and the
+  setup is the base branch's.
+- On GitHub, a pull request that changes no source file: 44 seconds for
+  the job, with telltale from the cache, where step 3's run took 79 and
+  built it. One run of each. All eight expectations pass.
+- A unit test asks for the sentence of a change with no source line,
+  written out.
+
+Open after step 4:
+
+- The two checks took 13 seconds in the run with telltale from the
+  cache, and 4 and 5 in two runs that built it first. A guess, not
+  tried: the first compile of a manifest on a fresh runner.
+- The receipt cuts a long reason into two code spans.
+- A run with nothing to check now spends half its time on the setup,
+  most of it fetching the toolchain's cache of 1.3 GB.
+- A telltale from the cache has not yet checked a change with source
+  lines, and the start of `caches.yml` by a change to `Sources/` alone
+  has not been seen.
 
 The brief for the phase, as first written: Run on pull requests, read
 configuration from the base branch, post one comment that updates in place.
