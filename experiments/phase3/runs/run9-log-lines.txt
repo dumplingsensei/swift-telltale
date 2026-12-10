@@ -1,0 +1,6 @@
+Chosen: /Applications/Xcode_26.3.0.app
+Apple Swift version 6.4.2 (swift-6.4.2-RELEASE)
+The tool is built from 58c2bf944897c910108a295257ff3cf1d6de841f, the base of the pull request.
+Changed comment 7562610956
+Removed comment 7562768899, which an earlier run should not have made
+Removed comment 7562956123, which an earlier run should not have made

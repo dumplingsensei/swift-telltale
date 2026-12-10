@@ -42,7 +42,13 @@ it depends on, and the list is of every test whatever test library is
 switched off. Step 9 is the owner's answer to the one that was put to
 them: a changed file that is no target's, such as a fixture a test reads
 from outside its folder, is kept and named, and all ten of its
-expectations pass. Both reports for upstream are filed. Update this line whenever the state changes, so the file stays the place to start from.
+expectations pass. Both reports for upstream are filed. Phase 3 has
+begun: a workflow runs the two checks on a pull request of this
+repository and posts the receipt as one comment, which later runs change
+(see "Phase 3"). All ten of its expectations pass for the workflow as
+it stood after nine runs on GitHub, two of them after a fault was put
+right. A review then changed the workflow again, and that has not been
+run. Update this line whenever the state changes, so the file stays the place to start from.
 
 This file is the brief for whoever picks the project up, agent or human, with no
 other context. It records what we are building, why, what is already known, and
@@ -709,8 +715,38 @@ summary that fits on one screen. Also emit SARIF, so GitHub shows survivors as a
 diff, and an in-toto test-result statement. Sections: commands run and their
 results, lines proven, lines unnoticed, not determinable (with reasons).
 
-**Phase 3: GitHub Action.** Run on pull requests, read configuration from the
-base branch, post one comment that updates in place.
+**Phase 3: GitHub Action.** Step 1 is done (2026-12-10). Full report:
+`experiments/phase3/REPORT.md`, with its expectations in `ACCEPTANCE.md`
+there and the record of its runs in `runs/`.
+
+- `.github/workflows/telltale.yml` runs for pull requests of the
+  repository's own branches. The tool, the two scripts in `action/` and
+  the configuration, `.github/telltale.json`, are the base branch's, taken
+  by its name, so a pull request cannot change how it is checked.
+- It posts the receipt's summary as one comment and changes that comment
+  on later runs. It marks the lines no test noticed on the diff, ten at
+  most. A finding never fails the run.
+- The runner's own Swift does not build the mutation tool. The workflow
+  installs the release the checks were made with, 6.4.2.
+- Fail-before judged no change to this repository until test code was
+  told by an import: the tool's own code names XCTest in strings.
+- Two faults showed on GitHub. A second run made a second comment,
+  since a workflow's token may not ask who it is. And the commit a pull
+  request's event names as its base is the one it was opened against,
+  which the base branch leaves behind.
+
+Open after step 1:
+
+- Pull requests from forks: a second workflow that is trusted to post.
+- A run on the default branch that makes the caches, so that the first
+  run of a pull request does not build the mutation tool for six minutes.
+- A receipt of a change to no source file should say so in a sentence.
+- Using the workflow from another repository, which needs this one to be
+  public or a token to read it.
+- A policy in the base branch, and with it the in-toto statement.
+
+The brief for the phase, as first written: Run on pull requests, read
+configuration from the base branch, post one comment that updates in place.
 
 **Later, not now.**
 
