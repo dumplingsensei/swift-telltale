@@ -1,0 +1,16 @@
+03:34:41 | Set up, from the base branch | Chosen: /Applications/Xcode_26.3.0.app
+03:34:41 | Set up, from the base branch | Cache hit for: swift-6.4.2-macOS-ARM64
+03:34:49 | Set up, from the base branch | Cache Size: ~1324 MB (1388008355 B)
+03:34:57 | Set up, from the base branch | Cache restored successfully
+03:34:57 | Set up, from the base branch | Cache restored from key: swift-6.4.2-macOS-ARM64
+03:35:00 | Set up, from the base branch | Apple Swift version 6.4.2 (swift-6.4.2-RELEASE)
+03:35:00 | Set up, from the base branch | Xcode 26.3
+03:35:00 | Set up, from the base branch | Build version 17C529
+03:35:00 | Set up, from the base branch | Cache hit for: swift-mutator-29ed9407-macOS-ARM64-775126a7c505
+03:35:01 | Set up, from the base branch | Cache Size: ~8 MB (7869834 B)
+03:35:01 | Set up, from the base branch | Cache restored successfully
+03:35:01 | Set up, from the base branch | Cache restored from key: swift-mutator-29ed9407-macOS-ARM64-775126a7c505
+03:35:01 | Set up, from the base branch | Made in this run: nothing, the cache had both.
+03:35:38 | Build telltale from the base branch | The tool is built from 8ae1a4487ee2f1eae1246eb6be552f0ea5cb07c3, the base of the pull request.
+03:36:48 | Post Set up, from the base branch | Cache hit occurred on the primary key swift-mutator-29ed9407-macOS-ARM64-775126a7c505, not saving cache.
+03:36:48 | Post Set up, from the base branch | Cache hit occurred on the primary key swift-6.4.2-macOS-ARM64, not saving cache.

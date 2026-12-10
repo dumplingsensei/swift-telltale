@@ -48,9 +48,13 @@ repository and posts the receipt as one comment, which later runs change
 (see "Phase 3"). All ten of its expectations pass for the workflow as
 it stood after nine runs on GitHub, two of them after a fault was put
 right. A review then changed the workflow again, and that has not been
-run. Step 2 of Phase 3 is under way: the setup in one place, and a
-workflow that makes its caches on the default branch for every pull
-request (`experiments/phase3-step2/ACCEPTANCE.md`). Update this line whenever the state changes, so the file stays the place to start from.
+run. Step 2 of Phase 3 is done: the setup is in one place, and a
+workflow makes its caches on the default branch for every pull request,
+whose first run now takes two and a quarter minutes where it took nine.
+Five of its six expectations pass; the third failed as written, for a
+run that kept nothing, and passes for the run made after it
+(`experiments/phase3-step2/REPORT.md`). The reworked workflow of step 1
+ran in it. Update this line whenever the state changes, so the file stays the place to start from.
 
 This file is the brief for whoever picks the project up, agent or human, with no
 other context. It records what we are building, why, what is already known, and
@@ -742,11 +746,42 @@ Open after step 1:
 - Pull requests from forks: a second workflow that is trusted to post.
 - A run on the default branch that makes the caches, so that the first
   run of a pull request does not build the mutation tool for six minutes.
-  This is step 2, under way.
+  Done in step 2, below.
 - A receipt of a change to no source file should say so in a sentence.
 - Using the workflow from another repository, which needs this one to be
   public or a token to read it.
 - A policy in the base branch, and with it the in-toto statement.
+
+Step 2 is done (2026-12-10). Full report:
+`experiments/phase3-step2/REPORT.md`.
+
+- `action/setup/action.yml` is the one place for what a runner needs: the
+  Xcode, the pinned Swift release, the mutation tool at its pinned
+  commit, and the keys and paths of the two caches. Both workflows use
+  it, the one for pull requests from the base branch.
+- `.github/workflows/caches.yml` runs it on the default branch when a
+  push there changes it, and when started by hand. A pull request's first
+  run then reads both caches: 2 minutes 15 seconds, against 8 minutes 51
+  seconds without them.
+- The first run that was to make the caches kept nothing. A download
+  with no limit took twenty minutes, and the run was cancelled from
+  outside as one that hung, which it was not. The download has limits
+  now, and a run is left to end by itself.
+- A commit message's mark that starts no run counts only for the last
+  commit of a push: a merge commit with marked commits inside it starts
+  one.
+
+Open after step 2:
+
+- A cache not read for seven days is removed, and a new Xcode on the
+  runner changes the key of one. `caches.yml` starts for neither. A run
+  on a schedule would close both for the price of a run a week: the
+  owner's to decide.
+- The three actions the workflows use are of a version GitHub warns
+  about.
+- The two checks take a minute to say that a change to no source file
+  has nothing to check. With the sentence the receipt should say that in,
+  above, this is one step.
 
 The brief for the phase, as first written: Run on pull requests, read
 configuration from the base branch, post one comment that updates in place.
