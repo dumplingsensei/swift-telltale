@@ -63,11 +63,11 @@ The same once more, with `HOME` set to a new empty folder: mutants
 Neither check took 5 seconds. By the rule, the slowdown is not
 reproduced here, and this machine is not used further for it.
 
-What this try did not do: the folder given as `HOME` was still empty
-after it. Nothing the checks ran wrote under it, so what they keep in
-the user's folders, if anything, was found some other way than by
-`HOME`, and was there as before. The try was colder than the runs
-before it by nothing that this record can name.
+What this try shows less of than its name: the folder given as `HOME`
+was still empty after it, so nothing was left under it. Whether the
+checks read anything that earlier runs had kept, under the home folder
+or anywhere else, this record does not say. That the try was colder
+than the runs before it is not shown.
 
 ## What differs on the runner
 
@@ -85,9 +85,11 @@ GitHub, and not tested:
 Added after M3, as the addendum to `ACCEPTANCE.md` says. The commit of
 M1 to M3 changes one file. This step's pull request changes 11, none a
 target's, and fail-before makes two calls of `git` for each. A commit
-with its workflow and scripts as they are pushed, 2d7b1cc, was cloned anew and checked three times against main
-at 437f27e with that commit's own `pass.sh`, the way the run on GitHub
-does it. Each ended as on GitHub it should: mutants with status 0,
+with this step's workflow and scripts as they were before the review,
+2d7b1cc, was cloned anew and checked three times against main at
+437f27e with that commit's own `pass.sh`, the way the run on GitHub
+does it. The review changed what `pass.sh` and the sampler write, and
+not how the checks are run. Each ended as on GitHub it should: mutants with status 0,
 fail-before with 1, a receipt made, and the clone left with nothing
 that git does not track.
 
@@ -109,14 +111,17 @@ of 14 to 100 ms, 42 to 44 ms at the median. Mutants has 13 such gaps,
 of 13 to 101 ms, 40 to 48 at the median, which make its 0.58 to 0.61.
 Each gap holds a wrapper's clock read and its log line, a shell and a
 clock read of the next wrapper, and telltale's own work between the two
-calls, its start of the next among it. The runs here do not split these.
+calls. Telltale's work includes a wait: it looks whether a command has
+ended every 50 ms (`Shell.swift`), so it sees each end up to 50 ms
+late. The runs here do not split these.
 
 Three runs of the same without the wrappers, `checks.sh` alone, took
 3.974, 4.050 and 3.971 seconds, where with them it took 4.351 to 4.744:
 the wrappers added 0.3 to 0.8 seconds to a pass in which they logged 54
-calls. A pass on GitHub logs as many, so the wrappers' share is about
-the same in each pass, and A − C, which decides, does not hold most of
-it.
+calls. A pass on GitHub logs as many calls, but that the wrappers cost
+as much in each pass is not shown: one that ends a little later can
+cost a whole wait of 50 ms more. The report gives the gaps of each pass
+on GitHub, so that what of A − C is in them can be seen.
 
 ## A test of `pass.sh`
 

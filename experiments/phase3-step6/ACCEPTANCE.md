@@ -139,3 +139,26 @@ on GitHub. It adds to the rules above and changes none of them.
   of M1 to M3, with one file, made 11. Three runs of this shape on this
   machine are recorded with M1 to M3, as a reference for the run on
   GitHub. They are not M2.
+
+## Second addendum, before the run on GitHub
+
+Written on 2026-12-11 after a review of the branch, and still before the
+run on GitHub. It narrows what the rules above can let the report say,
+and changes no threshold.
+
+- **What pass C can show** is that the checks were fast or slow after
+  the build. C also comes after four checks and the time of the build,
+  and a cause that ends by itself in that time would make C fast without
+  the build. So where the rule says "a build before them takes it
+  away", the report says the checks were fast after the build, and that
+  the run cannot tell the build from the time it took.
+- **Where the time goes** is named only if pass A takes longer than
+  pass C, summed over the two checks. If A takes no longer, the share
+  has nothing to be a share of, and nothing is named.
+- **Calls that overlap** are counted once in the time the calls cover,
+  and their number is given. Telltale makes its calls one after the
+  other, so none should overlap.
+- **The passes run whatever the one before did.** B, the build and C
+  run if A fails, and do not stop the steps after them, which use pass
+  A's outputs. A pass whose wrappers or sampler logged nothing says so
+  in the run, as a warning; that is what a second run is allowed for.

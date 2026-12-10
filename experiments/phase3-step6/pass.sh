@@ -13,8 +13,11 @@ here=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$record"
 
 # The real ones, found before the wrappers are put first on PATH.
-export WRAP_REAL_GIT=$(command -v git) WRAP_REAL_SWIFT=$(command -v swift) WRAP_REAL_TELLTALE=$telltale
-export WRAP_LOG="$record/wrap.log"
+WRAP_REAL_GIT=$(command -v git)
+WRAP_REAL_SWIFT=$(command -v swift)
+WRAP_REAL_TELLTALE=$telltale
+WRAP_LOG="$record/wrap.log"
+export WRAP_REAL_GIT WRAP_REAL_SWIFT WRAP_REAL_TELLTALE WRAP_LOG
 : > "$WRAP_LOG"
 echo "pass $label: git is $WRAP_REAL_GIT, swift is $WRAP_REAL_SWIFT, telltale is $telltale"
 
@@ -34,4 +37,15 @@ for check in json.load(open(sys.argv[1]))["checks"]:
     kinds = ", ".join("%s %s s in %s" % (k, v["seconds"], v["calls"]) for k, v in check["byKind"].items())
     print("pass %s: %s %s s (%s; the rest %s s)" % (sys.argv[2], check["check"], check["seconds"], kinds, check["rest"]))' \
   "$record/summary.json" "$label"
+
+# What was measured, checked here so that a pass that measured nothing says so in the run.
+calls=$(python3 -B -c 'import json, sys; print(len(json.load(open(sys.argv[1]))["checks"]))' "$record/summary.json" 2>/dev/null || echo 0)
+listed=$(grep -c -v -e '^@ ' -e '^! ' "$record/samples.txt" 2>/dev/null || true)
+failed=$(grep -c '^! ' "$record/samples.txt" 2>/dev/null || true)
+if [ "$calls" -lt 3 ]; then
+  echo "::warning title=Pass $label measured less than it should::The wrappers' log has $calls of the 3 starts of telltale that a pass makes."
+fi
+if [ "${listed:-0}" -eq 0 ] || [ "${failed:-0}" -gt 0 ]; then
+  echo "::warning title=Pass $label sampled less than it should::The sampler listed ${listed:-0} processes, and ps failed in ${failed:-0} of its samples."
+fi
 exit $status
