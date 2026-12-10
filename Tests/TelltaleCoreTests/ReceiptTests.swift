@@ -143,6 +143,43 @@ import Testing
     #expect(other.markdown().contains("## With a small change on each changed line\n\nNot run."))
   }
 
+  @Test func aReasonThatFitsOnItsLineIsOneCodeSpan() throws {
+    // Only through what a receipt has had since before reasons were kept whole, so that this builds and fails without that.
+    func summary(_ reason: String) throws -> [String] {
+      let check = FailBeforeReport(result: .notDeterminable, reason: reason, commit: "c", mergeBase: "b", testArguments: [])
+      return try Receipt(mutants: nil, failBefore: check).markdown().split(separator: "\n").map(String.init)
+    }
+    // The reason a change with nothing to undo is given, of 104 characters: before, two spans.
+    let nothingToUndo =
+      "the change touches no file but tests, manifests and files that are no target's, so there is nothing to undo"
+    #expect(try summary(nothingToUndo).contains("**Not determinable.** `\(nothingToUndo)`"))
+
+    // The longest that fits: "**Not determinable.** " is 22 characters, and the span's two backticks make 150.
+    let words = Array(repeating: "words", count: 21).joined(separator: " ")
+    let fits = words + "s"
+    #expect(fits.count == 126)
+    #expect(try summary(fits).contains { $0 == "**Not determinable.** `\(fits)`" && $0.count == 150 })
+    // One more, and it is cut at a space into spans, as before, and the line is broken between them.
+    let longer = fits + "s"
+    let cut = try summary(longer)
+    let start = try #require(cut.firstIndex { $0.hasPrefix("**Not determinable.** `") })
+    #expect(cut[start].hasSuffix("`") && cut[start + 1].hasPrefix("`") && cut[start].count <= 150)
+    #expect("\(cut[start])\(cut[start + 1])".replacingOccurrences(of: "``", with: " ") == "**Not determinable.** `\(longer)`")
+
+    // A long one is cut, and no line of the summary is longer than 150 characters.
+    let long = Array(repeating: "word", count: 70).joined(separator: " ")
+    let lines = try summary(long)
+    #expect(lines.allSatisfy { $0.count <= 150 })
+    #expect(lines.joined(separator: " ").contains("` `"))
+
+    // The same for the check that changes lines, where it judged nothing.
+    var judgedNothing = MutantsReport(status: .nothingJudged, commit: "c", mergeBase: "b", testArguments: [])
+    judgedNothing.reason = "the unchanged project does not build: " + Array(repeating: "error", count: 12).joined(separator: " ")
+    #expect(judgedNothing.reason!.count == 109)
+    let markdown = try Receipt(mutants: judgedNothing, failBefore: nil).markdown()
+    #expect(markdown.split(separator: "\n").contains { $0 == "**Nothing was judged.** `\(judgedNothing.reason!)`" })
+  }
+
   @Test func aChangeWithNoSourceLineIsOneSentenceAndNoTable() throws {
     // What the check writes for such a change: judged, with nothing built and lines counted in other kinds of file.
     var mutants = MutantsReport(status: .judged, commit: "6dad01a6f", mergeBase: "40ea5405e", testArguments: [])
