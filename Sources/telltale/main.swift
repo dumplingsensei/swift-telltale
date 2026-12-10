@@ -30,6 +30,11 @@ let usage = """
     It builds nothing. The folder is made if it is not there, and must not
     hold a receipt yet.
 
+  telltale annotations --receipt <receipt.json>
+
+    Prints a GitHub workflow command for each line no test noticed, ten at
+    most, for a runner to show on the lines of a pull request.
+
   For mutants only:
     --tool <path>         The SwiftMutator executable. Or set TELLTALE_SWIFT_MUTATOR.
     --max-attempts <n>    How often to start again without a line whose mutant does not compile. Default: 4.
@@ -66,6 +71,17 @@ func createExclusively(_ file: URL, _ data: Data) -> String? {
   close(descriptor)
   if failure != nil { unlink(file.path) }
   return failure
+}
+
+if arguments.first == "annotations" {
+  // telltale annotations --receipt <receipt.json>: the lines no test noticed, as GitHub workflow commands.
+  guard arguments.count == 3, arguments[1] == "--receipt" else { fail("annotations takes --receipt <file>.\n\n\(usage)") }
+  guard let data = FileManager.default.contents(atPath: arguments[2]), let receipt = try? JSONDecoder().decode(Receipt.self, from: data) else {
+    fail("\(arguments[2]) is not a receipt that can be read.")
+  }
+  guard receipt.schema == "telltale.receipt/2" else { fail("the receipt is of \(receipt.schema), which this version does not read.") }
+  for line in receipt.githubAnnotations() { print(line) }
+  exit(0)
 }
 
 if arguments.first == "receipt" {

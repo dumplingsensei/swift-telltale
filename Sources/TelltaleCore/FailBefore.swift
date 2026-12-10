@@ -255,7 +255,7 @@ public struct FailBeforeRun {
         if Self.isSourceCode(change.path) {
           let versions = try [mergeBase, head].compactMap { try git.file(change.path, at: $0) }
           if versions.contains(where: { Self.holdsTestCode(String(decoding: $0.bytes, as: UTF8.self)) }) {
-            testCode.append((change.path, "it names XCTest or Testing in its code, as test code does"))
+            testCode.append((change.path, "it names XCTest or Testing in an import, as test code does"))
           } else if let target = layout.target(of: change.path) {
             if testCodeIn[target.name] == nil {
               var found: (target: String, file: String)?
@@ -270,7 +270,7 @@ public struct FailBeforeRun {
             }
             if let (holder, file) = testCodeIn[target.name] ?? nil {
               let whose = holder == target.name ? "its target \(holder)" : "\(holder), a target that its target \(target.name) depends on,"
-              testCode.append((change.path, "\(whose) has a file that names XCTest or Testing, as test code does (\(file)), which this file can be part of"))
+              testCode.append((change.path, "\(whose) has a file that names XCTest or Testing in an import, as test code does (\(file)), which this file can be part of"))
             }
           }
         }
@@ -399,15 +399,27 @@ public struct FailBeforeRun {
     ["swift", "m", "mm", "h", "c", "cc", "cpp", "hpp"].contains((path as NSString).pathExtension.lowercased())
   }
 
-  /// Whether a source file holds test code, by a test on its text: it names XCTest, imports Testing, or
-  /// names a test or a suite, on a line that is not a `//` comment. That is how a Swift file and an
-  /// Objective-C file import XCTest and name its test case class. A block comment or a string that
-  /// names one of them counts too: a file is rather taken for test code than missed.
+  /// Whether a source file holds test code, by a test on its text: it imports XCTest or Testing. In
+  /// Swift that is `import`, a kind of declaration perhaps, and the module's name, with white space,
+  /// line ends and block comments between them as the language lets them be, and whatever is before
+  /// `import` on its line. In the C family it is `#import` or `#include` of a header of XCTest, or
+  /// `@import XCTest`. Lines that are `//` comments are left out.
+  ///
+  /// A file cannot use either without importing it, unless another file of its target, or of a target
+  /// of this package that one depends on, lets the whole module see it. Those are looked at too. What
+  /// this cannot see: a module of another package that passes XCTest on, and a header that is not
+  /// among a target's sources.
+  ///
+  /// A file that names XCTest in a string or a pattern without the word `import` before it is no test
+  /// code: this file is one. An import inside a string of several lines, or in a block comment, is
+  /// taken for one: a file is rather taken for test code than missed.
   static func holdsTestCode(_ text: String) -> Bool {
-    text.lines.contains { line in
-      !line.drop(while: { $0 == " " || $0 == "\t" }).hasPrefix("//")
-        && line.contains(#/\bXCTest\b|\bXCTestCase\b|\bimport\s+Testing\b|@Test\b|@Suite\b/#)
-    }
+    let code = text.lines.filter { !$0.drop(while: { $0 == " " || $0 == "\t" }).hasPrefix("//") }.joined(separator: "\n")
+    // Not `\b` behind the name: by the rules it follows, `XCTest.XCTestCase` is one word. Between two
+    // words there is white space, a line end or a block comment.
+    let swift =
+      #/(?:^|[^\w.`])import(?:\s|\/\*[\s\S]*?\*\/)+(?:(?:class|struct|enum|protocol|typealias|func|let|var)(?:\s|\/\*[\s\S]*?\*\/)+)?`?(?:XCTest|Testing)`?(?![\w`])/#
+    return code.contains(swift) || code.contains(#/#\s*(?:import|include)\s*[<"]XCTest\//#)
   }
 
   static let notCleared =

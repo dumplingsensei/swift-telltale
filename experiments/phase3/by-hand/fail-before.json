@@ -1,0 +1,33 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "fa5d2c8d4043e13402ede6b64f7315d2eb0d4a31",
+  "filesKept" : [
+    {
+      "path" : "Tests/TelltaleCoreTests/FailBeforeTests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/TelltaleCore/FailBefore.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "e66a14d3a4b33990b1ecef958121c93b1a4bfe4c",
+  "result" : "testsNotice",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+      "TelltaleCoreTests.FailBeforeCompareTests/readsTheTestsSwiftTestLists()",
+      "TelltaleCoreTests.FailBeforeCompareTests/theListIsOfEveryTest()"
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 135,
+    "withTheChange" : 135
+  }
+}

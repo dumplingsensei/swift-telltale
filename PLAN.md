@@ -846,3 +846,16 @@ Triage, for the later stage:
     for is put before the reader and not decided for them. And the report
     of the nested test case class is filed:
     https://github.com/swiftlang/swift-package-manager/issues/10904
+
+2026-12-10:
+
+21. Phase 3 is tried on pull requests of this repository itself, on
+    GitHub's macOS runners, with few runs: the repository is private and a
+    run costs ten times its minutes. The tool may be run on this
+    repository.
+22. A finding never fails the check on a pull request. Only the tool not
+    being able to run does. A threshold is for a later step, set by the
+    project in its base branch.
+23. The first step is for pull requests of the repository's own branches.
+    One from a fork gets no comment until a second, trusted workflow posts
+    it.

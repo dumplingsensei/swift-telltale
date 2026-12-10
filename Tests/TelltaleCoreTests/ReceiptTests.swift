@@ -84,6 +84,42 @@ import Testing
     #expect(long - plain.markdown().split(separator: "\n", omittingEmptySubsequences: false).count <= 2)
   }
 
+  @Test func aLineNoTestNoticedIsACommandForTheRunner() throws {
+    let receipt = try Receipt(mutants: Self.mutants("885"), failBefore: nil)
+    let commands = receipt.githubAnnotations()
+    let lines = try #require(receipt.withEachLineChanged?.unnoticed)
+    #expect(commands.count == 8 && lines.count == 8)
+    #expect(commands.allSatisfy { $0.hasPrefix("::warning file=Sources/") && !$0.contains("\n") })
+    #expect(commands[0].contains(",line=\(lines[0].line),title=No test noticed a change to this line::With a small change to this line, no test fails."))
+    // More than the runner shows: so many, and a notice of the rest.
+    #expect(receipt.githubAnnotations(limit: 3).count == 4)
+    #expect(receipt.githubAnnotations(limit: 3).last?.hasPrefix("::notice title=More lines no test noticed::5 of the 8 lines") == true)
+    #expect(receipt.githubAnnotations(limit: 3).last?.hasSuffix("receipt.json has all of them.") == true)
+    #expect(receipt.githubAnnotations(limit: -1).count == 1)
+    // A change that is not determinable, listed before the one no test noticed: the warning names the
+    // one it is for, and counts the other.
+    var mixed = receipt
+    var unknown = lines[0].changes[0]
+    (unknown.verdict, unknown.before) = (.notDeterminable, "NOT THIS")
+    mixed.withEachLineChanged?.unnoticed[0].changes = [unknown, unknown, unknown] + lines[0].changes
+    let first = try #require(mixed.githubAnnotations().first)
+    #expect(first.contains("'\(lines[0].changes[0].before)' to") && !first.contains("NOT THIS"))
+    #expect(first.contains("3 of the \(lines[0].changes.count + 3) changes listed for this line are not determinable"))
+    // A receipt with no such line, and one of the other check alone, give none.
+    #expect(try Receipt(mutants: nil, failBefore: Self.failBefore("885")).githubAnnotations().isEmpty)
+  }
+
+  @Test func textOfTheProjectCannotEndACommandOrStartAnother() throws {
+    var receipt = try Receipt(mutants: Self.mutants("885"), failBefore: nil)
+    receipt.withEachLineChanged?.unnoticed[0].path = "Sources/a,b: 100%.swift"
+    receipt.withEachLineChanged?.unnoticed[0].changes[0].before = "x\n::error::made up\r% done"
+    let command = try #require(receipt.githubAnnotations().first)
+    #expect(command.hasPrefix("::warning file=Sources/a%2Cb%3A 100%25.swift,line="))
+    #expect(!command.contains("\n") && !command.contains("\r"))
+    #expect(command.contains("'x%0A::error::made up%0D%25 done' to"))
+    #expect(Receipt.escaped("50%", property: true) == "50%25" && Receipt.escaped("a:b,c") == "a:b,c")
+  }
+
   @Test func outputsOfTwoCommitsOrTwoSetsOfArgumentsAreRefused() throws {
     #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: Self.mutants("885"), failBefore: Self.failBefore("888")) }
     var other = try Self.failBefore("885")
