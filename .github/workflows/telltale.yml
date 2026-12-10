@@ -74,14 +74,27 @@ jobs:
         env:
           BUILT: ${{ steps.setup.outputs.built }}
         run: |
-          echo "::notice title=telltale made what no cache had::This run made $BUILT. No cache it can read had it: a run for a pull request reads its own caches, its base branch's and the default branch's. The workflow \"telltale caches\", run on the default branch, makes them for every pull request."
+          echo "::notice title=telltale made what no cache had::This run made $BUILT. No cache it can read had it: a run for a pull request reads its own caches, its base branch's and the default branch's. The workflow \"telltale caches\", run on the default branch, makes them for every pull request. It starts by itself when a push there changes the setup or telltale, and a run that starts before it has ended makes what it is making."
 
-      - name: Build telltale from the base branch
+      - name: Use the telltale of the setup
+        if: steps.setup.outputs.telltale != ''
+        env:
+          TELLTALE: ${{ steps.setup.outputs.telltale }}
+          FROM: ${{ steps.setup.outputs.telltale-from }}
+        run: |
+          echo "TELLTALE=$TELLTALE" >> "$GITHUB_ENV"
+          echo "telltale is from $FROM. The base of the pull request is $(git -C base rev-parse HEAD)."
+
+      # The setup of the base branch builds telltale, or takes it from the cache. This step is for a base
+      # branch whose setup does not: this workflow is the pull request's own, and the setup is the base
+      # branch's, so the two can be of different commits.
+      - name: Build telltale from the base branch, since its setup does not
+        if: steps.setup.outputs.telltale == ''
         working-directory: base
         run: |
           swift build -c release -j 4 --product telltale
           echo "TELLTALE=$(swift build -c release --show-bin-path)/telltale" >> "$GITHUB_ENV"
-          echo "The tool is built from $(git rev-parse HEAD), the base of the pull request."
+          echo "telltale is built in this step, from $(git rev-parse HEAD), the base of the pull request."
 
       - name: Run the two checks and make the receipt
         env:

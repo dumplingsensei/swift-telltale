@@ -5,20 +5,31 @@
 # The workflow for pull requests uses this from the base branch, and the workflow that makes the
 # caches from the default branch. A cache made on the default branch is read by every pull request.
 # One made in a pull request's run is that pull request's alone.
+#
+# telltale is built from the repository this file is in: the base branch in a run for a pull request,
+# the default branch in the run that makes the caches.
 name: Set up for telltale
 description: >-
-  Chooses the runner's newest Xcode, installs the Swift release telltale's checks were made with, and
-  builds the mutation tool at its pinned commit. The toolchain and the mutation tool are kept in the
-  cache.
+  Chooses the runner's newest Xcode, installs the Swift release telltale's checks were made with, builds
+  the mutation tool at its pinned commit, and builds telltale from the repository this action is in. The
+  toolchain and the two tools are kept in the cache.
 
 outputs:
   swift-mutator:
     description: The path of the mutation tool.
     value: ${{ steps.made.outputs.mutator }}
+  telltale:
+    description: The path of telltale, built from the repository this action is in.
+    value: ${{ steps.made.outputs.telltale }}
+  telltale-from:
+    description: >-
+      What telltale is of: the commit it was built from in this run, or, if it came from the cache, the
+      commit this action is at, whose manifests and Sources it was built from.
+    value: ${{ steps.made.outputs.telltale-from }}
   built:
     description: >-
-      What had to be made, since no cache had it: "the Swift toolchain", "the mutation tool", the two
-      with "and" between them, or nothing.
+      What had to be made, since no cache had it: "the Swift toolchain", "the mutation tool" or
+      "telltale", those that were made with "and" before the last, or nothing.
     value: ${{ steps.made.outputs.built }}
 
 runs:
@@ -122,17 +133,79 @@ runs:
         mkdir -p ../mutator
         cp "$(swift build -c release --show-bin-path)/swift-mutator" ../mutator/
 
+    # The key is of what the build reads, and not of the commit: git's names for the contents of every
+    # manifest SwiftPM may choose (Package.swift, or a Package@swift-<version>.swift beside it), of
+    # Package.resolved if there is one, and of Sources, as the commit this action is at has them. A
+    # commit that changes none of them, such as a report, has the key of the one before it. Tests is
+    # left out: the executable is not built from it. A change there can make the build fail, and a run
+    # that takes the executable from the cache does not find that out. The key also has the
+    # toolchain's, as the mutation tool's does. No key is matched by its beginning: a build of other
+    # sources is never taken.
+    - name: Say what telltale is built from
+      id: telltale-source
+      shell: bash
+      run: |
+        root=$(cd "$GITHUB_ACTION_PATH/../.." && pwd)
+        # Each on a line of its own: a command that fails inside the line that writes it to the outputs
+        # would not end the step.
+        manifests=$(git -C "$root" ls-tree HEAD | awk -F '\t' '$2 ~ /^Package(@swift-[^\/]*)?\.swift$/ || $2 == "Package.resolved"')
+        sources=$(git -C "$root" rev-parse HEAD:Sources)
+        commit=$(git -C "$root" rev-parse HEAD)
+        contents=$(printf '%s\nSources %s\n' "$manifests" "$sources" | shasum | cut -c1-16)
+        echo "root=$root" >> "$GITHUB_OUTPUT"
+        echo "commit=$commit" >> "$GITHUB_OUTPUT"
+        echo "contents=$contents" >> "$GITHUB_OUTPUT"
+        echo "At $commit, telltale is built from:"
+        printf '%s\nSources %s\n' "$manifests" "$sources"
+
+    - name: Look for telltale in the cache
+      id: telltale
+      uses: actions/cache@v4
+      with:
+        path: telltale-tool
+        key: telltale-${{ steps.telltale-source.outputs.contents }}-${{ runner.os }}-${{ runner.arch }}-${{ steps.toolchain.outputs.key }}
+
+    # The executable alone is kept, outside the build folder, as the mutation tool is.
+    - name: Build telltale
+      if: steps.telltale.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        ROOT: ${{ steps.telltale-source.outputs.root }}
+      run: |
+        cd "$ROOT"
+        swift build -c release -j 4 --product telltale
+        mkdir -p "$GITHUB_WORKSPACE/telltale-tool"
+        cp "$(swift build -c release --show-bin-path)/telltale" "$GITHUB_WORKSPACE/telltale-tool/"
+
     - name: Say what was made
       id: made
       shell: bash
       env:
         SWIFT_FOUND: ${{ steps.swift.outputs.cache-hit }}
         MUTATOR_FOUND: ${{ steps.mutator.outputs.cache-hit }}
+        TELLTALE_FOUND: ${{ steps.telltale.outputs.cache-hit }}
+        TELLTALE_COMMIT: ${{ steps.telltale-source.outputs.commit }}
       run: |
         test -x "$GITHUB_WORKSPACE/mutator/swift-mutator"
+        test -x "$GITHUB_WORKSPACE/telltale-tool/telltale"
         echo "mutator=$GITHUB_WORKSPACE/mutator/swift-mutator" >> "$GITHUB_OUTPUT"
-        built=""
-        if [ "$SWIFT_FOUND" != true ]; then built="the Swift toolchain"; fi
-        if [ "$MUTATOR_FOUND" != true ]; then built="${built:+$built and }the mutation tool"; fi
+        echo "telltale=$GITHUB_WORKSPACE/telltale-tool/telltale" >> "$GITHUB_OUTPUT"
+        if [ "$TELLTALE_FOUND" = true ]; then
+          from="the cache: a build of the manifests and Sources that $TELLTALE_COMMIT has"
+        else
+          from="$TELLTALE_COMMIT, built in this run"
+        fi
+        echo "telltale-from=$from" >> "$GITHUB_OUTPUT"
+        made=()
+        if [ "$SWIFT_FOUND" != true ]; then made+=("the Swift toolchain"); fi
+        if [ "$MUTATOR_FOUND" != true ]; then made+=("the mutation tool"); fi
+        if [ "$TELLTALE_FOUND" != true ]; then made+=("telltale"); fi
+        case ${#made[@]} in
+          0) built="" ;;
+          1) built=${made[0]} ;;
+          2) built="${made[0]} and ${made[1]}" ;;
+          *) built="${made[0]}, ${made[1]} and ${made[2]}" ;;
+        esac
         echo "built=$built" >> "$GITHUB_OUTPUT"
-        echo "Made in this run: ${built:-nothing, the cache had both}."
+        echo "Made in this run: ${built:-nothing, the cache had all three}."
+        echo "telltale is from $from."
