@@ -1,0 +1,306 @@
+[
+ {
+  "n": 1,
+  "run": 48457443972,
+  "workflow": "telltale",
+  "event": "pull_request",
+  "branch": "phase3-warm",
+  "commit": "72733a2",
+  "conclusion": "success",
+  "job_started": "2026-12-10T02:33:38Z",
+  "job_ended": "2026-12-10T02:42:29Z",
+  "job_seconds": 531,
+  "steps": [
+   {
+    "name": "Set up job",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Check out the base branch, for the tool and the configuration",
+    "conclusion": "success",
+    "seconds": 2
+   },
+   {
+    "name": "Check out the pull request's head commit",
+    "conclusion": "success",
+    "seconds": 2
+   },
+   {
+    "name": "Look for the setup in the base branch",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Set up, from the base branch",
+    "conclusion": "success",
+    "seconds": 408
+   },
+   {
+    "name": "Say what no cache had",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Build telltale from the base branch",
+    "conclusion": "success",
+    "seconds": 27
+   },
+   {
+    "name": "Run the two checks and make the receipt",
+    "conclusion": "success",
+    "seconds": 67
+   },
+   {
+    "name": "Show the receipt",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Mark the lines no test noticed",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Post the receipt on the pull request",
+    "conclusion": "success",
+    "seconds": 2
+   },
+   {
+    "name": "Keep the receipt and the checks' outputs",
+    "conclusion": "success",
+    "seconds": 1
+   },
+   {
+    "name": "Keep the logs of a run that failed",
+    "conclusion": "skipped",
+    "seconds": 0
+   },
+   {
+    "name": "Post Set up, from the base branch",
+    "conclusion": "success",
+    "seconds": 18
+   },
+   {
+    "name": "Post Check out the pull request's head commit",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Post Check out the base branch, for the tool and the configuration",
+    "conclusion": "success",
+    "seconds": 1
+   },
+   {
+    "name": "Complete job",
+    "conclusion": "success",
+    "seconds": 1
+   }
+  ],
+  "what": "The workflow for pull requests, for pull request 18, whose base branch had the setup. No cache could be read. It installed the toolchain and built the mutation tool, said so in a notice, and posted one comment.",
+  "minutes_rounded_up": 9
+ },
+ {
+  "n": 2,
+  "run": 48459027912,
+  "workflow": "telltale caches",
+  "event": "push",
+  "branch": "main",
+  "commit": "8a67eb3",
+  "conclusion": "cancelled",
+  "job_started": "2026-12-10T02:45:23Z",
+  "job_ended": "2026-12-10T03:11:33Z",
+  "job_seconds": 1570,
+  "steps": [
+   {
+    "name": "Set up job",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Check out the branch",
+    "conclusion": "success",
+    "seconds": 2
+   },
+   {
+    "name": "Set up, which makes what the cache does not have",
+    "conclusion": "cancelled",
+    "seconds": 1564
+   },
+   {
+    "name": "Say what the caches are of",
+    "conclusion": "skipped",
+    "seconds": 0
+   },
+   {
+    "name": "Post Set up, which makes what the cache does not have",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Post Check out the branch",
+    "conclusion": "success",
+    "seconds": 1
+   },
+   {
+    "name": "Complete job",
+    "conclusion": "success",
+    "seconds": 1
+   }
+  ],
+  "what": "The workflow that makes the caches, started by the push of pull request 17's merge. The download of the toolchain took twenty and a half minutes. Cancelled from outside in the twenty-seventh minute, as a run that hung, with the mutation tool's build at 518 of 530. No cache was kept.",
+  "minutes_rounded_up": 27
+ },
+ {
+  "n": 3,
+  "run": 48464358920,
+  "workflow": "telltale caches",
+  "event": "push",
+  "branch": "main",
+  "commit": "8ae1a44",
+  "conclusion": "success",
+  "job_started": "2026-12-10T03:26:25Z",
+  "job_ended": "2026-12-10T03:33:41Z",
+  "job_seconds": 436,
+  "steps": [
+   {
+    "name": "Set up job",
+    "conclusion": "success",
+    "seconds": 1
+   },
+   {
+    "name": "Check out the branch",
+    "conclusion": "success",
+    "seconds": 1
+   },
+   {
+    "name": "Set up, which makes what the cache does not have",
+    "conclusion": "success",
+    "seconds": 406
+   },
+   {
+    "name": "Say what the caches are of",
+    "conclusion": "success",
+    "seconds": 1
+   },
+   {
+    "name": "Post Set up, which makes what the cache does not have",
+    "conclusion": "success",
+    "seconds": 23
+   },
+   {
+    "name": "Post Check out the branch",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Complete job",
+    "conclusion": "success",
+    "seconds": 2
+   }
+  ],
+  "what": "The workflow that makes the caches, started by the push of pull request 19's merge, which limits the download. The download took twenty seconds. Both caches were kept for the default branch.",
+  "minutes_rounded_up": 8
+ },
+ {
+  "n": 4,
+  "run": 48465412890,
+  "workflow": "telltale",
+  "event": "pull_request",
+  "branch": "phase3-step2-report",
+  "commit": "444d969",
+  "conclusion": "success",
+  "job_started": "2026-12-10T03:34:37Z",
+  "job_ended": "2026-12-10T03:36:52Z",
+  "job_seconds": 135,
+  "steps": [
+   {
+    "name": "Set up job",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Check out the base branch, for the tool and the configuration",
+    "conclusion": "success",
+    "seconds": 2
+   },
+   {
+    "name": "Check out the pull request's head commit",
+    "conclusion": "success",
+    "seconds": 2
+   },
+   {
+    "name": "Look for the setup in the base branch",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Set up, from the base branch",
+    "conclusion": "success",
+    "seconds": 20
+   },
+   {
+    "name": "Say what no cache had",
+    "conclusion": "skipped",
+    "seconds": 0
+   },
+   {
+    "name": "Build telltale from the base branch",
+    "conclusion": "success",
+    "seconds": 37
+   },
+   {
+    "name": "Run the two checks and make the receipt",
+    "conclusion": "success",
+    "seconds": 67
+   },
+   {
+    "name": "Show the receipt",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Mark the lines no test noticed",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Post the receipt on the pull request",
+    "conclusion": "success",
+    "seconds": 1
+   },
+   {
+    "name": "Keep the receipt and the checks' outputs",
+    "conclusion": "success",
+    "seconds": 2
+   },
+   {
+    "name": "Keep the logs of a run that failed",
+    "conclusion": "skipped",
+    "seconds": 0
+   },
+   {
+    "name": "Post Set up, from the base branch",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Post Check out the pull request's head commit",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Post Check out the base branch, for the tool and the configuration",
+    "conclusion": "success",
+    "seconds": 1
+   },
+   {
+    "name": "Complete job",
+    "conclusion": "success",
+    "seconds": 1
+   }
+  ],
+  "what": "The workflow for pull requests, for pull request 20, the first opened since the default branch has the two caches. Both were read, nothing was installed or built, there is no notice, and no cache was kept for the pull request.",
+  "minutes_rounded_up": 3
+ }
+]

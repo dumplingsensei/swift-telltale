@@ -1,0 +1,12 @@
+02:45:24 | Set up job | Image: macos-15-arm64
+02:45:27 | Set up, which makes what the cache does not have | Cache not found for input keys: swift-6.4.2-macOS-ARM64
+03:05:58 | Set up, which makes what the cache does not have | Status: signed by a developer certificate issued by Apple for distribution
+03:05:58 | Set up, which makes what the cache does not have | 1. Developer ID Installer: Swift Open Source (V9AUD2URP3)
+03:06:25 | Set up, which makes what the cache does not have | installer: The install was successful.
+03:06:29 | Set up, which makes what the cache does not have | Apple Swift version 6.4.2 (swift-6.4.2-RELEASE)
+03:06:29 | Set up, which makes what the cache does not have | Xcode 26.3
+03:06:29 | Set up, which makes what the cache does not have | Build version 17C529
+03:06:29 | Set up, which makes what the cache does not have | Cache not found for input keys: swift-mutator-29ed9407-macOS-ARM64-775126a7c505
+03:11:00 | Set up, which makes what the cache does not have | the last line of the mutation tool's build: [518 / 530]
+03:11:30 | Set up, which makes what the cache does not have | ##[error]The operation was canceled.
+03:11:31 | Complete job | Terminate orphan process: pid (28017) (swift-package)

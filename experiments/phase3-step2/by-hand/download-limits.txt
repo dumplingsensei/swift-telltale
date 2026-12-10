@@ -1,0 +1,29 @@
+The limits of the toolchain's download, tried by hand on 2026-12-10, on a machine that is no runner.
+The options are those of action/setup/action.yml, but for the floor and the times, which are made such that a try fails at once.
+
+$ curl --version | head -1
+curl 8.7.1 (x86_64-apple-darwin26.0) libcurl/8.7.1 (SecureTransport) LibreSSL/3.3.6 zlib/1.2.12 nghttp2/1.69.0
+
+== The size of the package
+$ curl -fsSIL <url> | grep -i content-length
+Content-Length: 1591283484
+X-Apple-MS-Content-Length: 1591283484
+X-iCloud-Content-Length: 1591283484
+
+== A floor no connection meets: the try is given up, and made once more
+$ curl --fail --silent --show-error --location --output a.pkg --connect-timeout 30 --speed-limit 99999999999 --speed-time 3 --max-time 360 --retry 1 --retry-delay 5 --retry-max-time 360 --retry-all-errors <url>
+curl: (28) Operation too slow. Less than 99999999999 bytes/sec transferred the last 3 seconds
+curl: (28) Operation too slow. Less than 99999999999 bytes/sec transferred the last 3 seconds
+status 28, after 11 seconds
+
+== The same, with the time for a second try gone by: one try
+$ curl ... --speed-limit 99999999999 --speed-time 3 --max-time 360 --retry 1 --retry-delay 5 --retry-max-time 2 --retry-all-errors <url>
+curl: (28) Operation too slow. Less than 99999999999 bytes/sec transferred the last 3 seconds
+status 28, after 3 seconds
+
+== The floor of the setup, 5 MB a second for half a minute, with the whole cut off at eight seconds
+$ curl ... --speed-limit 5000000 --speed-time 30 --max-time 8 <url>
+curl: (28) Operation timed out after 8000 milliseconds with 900452016 out of 1591283484 bytes received
+status 28
+
+<url> is https://download.swift.org/swift-6.4.2-release/xcode/swift-6.4.2-RELEASE/swift-6.4.2-RELEASE-osx.pkg
