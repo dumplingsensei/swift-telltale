@@ -1,7 +1,7 @@
 # Runs telltale's two checks on a pull request and posts the receipt as one comment.
 #
-# The tool, its scripts and the configuration come from the pull request's base branch, so that a pull
-# request does not change how it is checked by changing them.
+# The tool, its scripts, the setup and the configuration come from the pull request's base branch, so
+# that a pull request does not change how it is checked by changing them.
 #
 # What this does not keep out: whoever can push a branch to the repository. This file is the pull
 # request's own, since GitHub runs a workflow as the pull request has it. And the pull request's code is
@@ -31,10 +31,6 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 45
     env:
-      # The commit of Joseph-Cursio/SwiftMutator that the trial pinned (experiments/phase1-step2/REPORT.md).
-      MUTATOR_COMMIT: 29ed9407
-      # The release of Swift the checks were made and tried with.
-      SWIFT_RELEASE: 6.4.2
       HEAD_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
       # The base branch as it is now, by its name. The commit the event names as the base is the one the
@@ -57,46 +53,19 @@ jobs:
           path: project
           persist-credentials: false
 
-      - name: Choose the newest Xcode the runner has, for its SDK
-        run: |
-          newest=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1)
-          sudo xcode-select -s "$newest"
-          echo "Chosen: $newest"
+      # From the base branch, like the tool: the Xcode, the Swift toolchain and the mutation tool, and
+      # how the last two are kept in the cache. A run on the default branch makes those caches for every
+      # pull request (caches.yml).
+      - name: Set up, from the base branch
+        id: setup
+        uses: ./base/action/setup
 
-      # The runner's newest Swift is 6.2.4, which does not compile the mutation tool at its pinned commit:
-      # "unable to type-check this expression in reasonable time". And the checks were made with 6.4.2,
-      # and read what that toolchain's `swift test` writes. So that toolchain is installed, in the
-      # runner's home, and kept in the cache.
-      - name: Look for the Swift toolchain in the cache
-        id: swift
-        uses: actions/cache@v4
-        with:
-          path: ~/Library/Developer/Toolchains
-          key: swift-${{ env.SWIFT_RELEASE }}-${{ runner.os }}-${{ runner.arch }}
-
-      - name: Install the Swift toolchain
-        if: steps.swift.outputs.cache-hit != 'true'
+      - name: Say what no cache had
+        if: steps.setup.outputs.built != ''
+        env:
+          BUILT: ${{ steps.setup.outputs.built }}
         run: |
-          curl --fail --silent --show-error --location --output "$RUNNER_TEMP/swift.pkg" \
-            "https://download.swift.org/swift-$SWIFT_RELEASE-release/xcode/swift-$SWIFT_RELEASE-RELEASE/swift-$SWIFT_RELEASE-RELEASE-osx.pkg"
-          # Signed by the Swift project, or it is not installed.
-          pkgutil --check-signature "$RUNNER_TEMP/swift.pkg" > "$RUNNER_TEMP/signature.txt"
-          grep -q "Developer ID Installer: Swift Open Source (V9AUD2URP3)" "$RUNNER_TEMP/signature.txt"
-          head -4 "$RUNNER_TEMP/signature.txt"
-          installer -pkg "$RUNNER_TEMP/swift.pkg" -target CurrentUserHomeDirectory
-          rm "$RUNNER_TEMP/swift.pkg"
-
-      - name: Use that toolchain in every step that follows
-        run: |
-          toolchain="$HOME/Library/Developer/Toolchains/swift-$SWIFT_RELEASE-RELEASE.xctoolchain"
-          echo "TOOLCHAINS=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$toolchain/Info.plist")" >> "$GITHUB_ENV"
-
-      - name: Say which toolchain this is
-        id: toolchain
-        run: |
-          swift --version
-          xcodebuild -version
-          echo "key=$( (swift --version; xcodebuild -version) 2>&1 | shasum | cut -c1-12)" >> "$GITHUB_OUTPUT"
+          echo "::notice title=telltale made what no cache had::This run made $BUILT. No cache it can read had it: a run for a pull request reads its own caches, its base branch's and the default branch's. The workflow \"telltale caches\", run on the default branch, makes them for every pull request."
 
       - name: Build telltale from the base branch
         working-directory: base
@@ -105,26 +74,11 @@ jobs:
           echo "TELLTALE=$(swift build -c release --show-bin-path)/telltale" >> "$GITHUB_ENV"
           echo "The tool is built from $(git rev-parse HEAD), the base of the pull request."
 
-      - name: Look for the mutation tool in the cache
-        id: mutator
-        uses: actions/cache@v4
-        with:
-          path: mutator
-          key: swift-mutator-${{ env.MUTATOR_COMMIT }}-${{ runner.os }}-${{ runner.arch }}-${{ steps.toolchain.outputs.key }}
-
-      - name: Build the mutation tool
-        if: steps.mutator.outputs.cache-hit != 'true'
-        run: |
-          git clone --quiet https://github.com/Joseph-Cursio/SwiftMutator.git mutator-source
-          cd mutator-source
-          git checkout --quiet "$MUTATOR_COMMIT"
-          swift build -c release -j 4 --product swift-mutator
-          mkdir -p ../mutator
-          cp "$(swift build -c release --show-bin-path)/swift-mutator" ../mutator/
-
       - name: Run the two checks and make the receipt
+        env:
+          MUTATOR: ${{ steps.setup.outputs.swift-mutator }}
         run: |
-          bash base/action/checks.sh "$TELLTALE" "$PWD/mutator/swift-mutator" "$PWD/project" "$(git -C base rev-parse HEAD)" \
+          bash base/action/checks.sh "$TELLTALE" "$MUTATOR" "$PWD/project" "$(git -C base rev-parse HEAD)" \
             base/.github/telltale.json "$PWD/out" "$RUNNER_TEMP/telltale-work"
 
       - name: Show the receipt
