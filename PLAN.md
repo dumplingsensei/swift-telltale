@@ -53,10 +53,10 @@ makes its caches on the default branch. One pull request's first run
 with them took two and a quarter minutes, where one without took nine.
 Five of its six expectations pass. The third fails: the first run that
 was to make the caches kept none, and a second one, after a change, did
-(`experiments/phase3-step2/REPORT.md`). Step 3 is built and tried on
-this machine, and waits for its run on GitHub: a change with nothing for
-the checks to look at is no longer built, and its receipt says so in a
-sentence (`experiments/phase3-step3/ACCEPTANCE.md`). Update this line whenever the state changes, so the file stays the place to start from.
+(`experiments/phase3-step2/REPORT.md`). Step 3 is merged, and waits for the run on GitHub that shows it: a
+change with nothing for the checks to look at is no longer built, and
+its receipt says so in a sentence
+(`experiments/phase3-step3/ACCEPTANCE.md`). Update this line whenever the state changes, so the file stays the place to start from.
 
 This file is the brief for whoever picks the project up, agent or human, with no
 other context. It records what we are building, why, what is already known, and

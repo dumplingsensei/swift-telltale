@@ -1,0 +1,29 @@
+07:52:01 | Set up, from the base branch | Cache hit for: swift-6.4.2-macOS-ARM64
+07:52:09 | Set up, from the base branch | Cache Size: ~1324 MB (1388008355 B)
+07:52:17 | Set up, from the base branch | Cache restored successfully
+07:52:17 | Set up, from the base branch | Cache restored from key: swift-6.4.2-macOS-ARM64
+07:52:20 | Set up, from the base branch | Apple Swift version 6.4.2 (swift-6.4.2-RELEASE)
+07:52:20 | Set up, from the base branch | Xcode 26.3
+07:52:20 | Set up, from the base branch | Build version 17C529
+07:52:20 | Set up, from the base branch | Cache hit for: swift-mutator-29ed9407-macOS-ARM64-775126a7c505
+07:52:20 | Set up, from the base branch | Cache Size: ~8 MB (7869834 B)
+07:52:20 | Set up, from the base branch | Cache restored successfully
+07:52:20 | Set up, from the base branch | Cache restored from key: swift-mutator-29ed9407-macOS-ARM64-775126a7c505
+07:52:20 | Set up, from the base branch | Made in this run: nothing, the cache had both.
+08:00:17 | Run the two checks and make the receipt | telltale mutants ended with status 0
+08:01:23 | Run the two checks and make the receipt | telltale fail-before ended with status 0
+08:01:23 | Run the two checks and make the receipt | The receipt is made.
+08:01:23 | Mark the lines no test noticed | ##[warning]With a small change to this line, no test fails. 'try git.entry(change.path, at: commit)?.type == "commit"' to 'true': no test enters the block this is in; 'try git.entry(change.path, at: commit)?.type == "commit"' to 'false': no test enters the block this is in
+08:01:23 | Mark the lines no test noticed | ##[warning]With a small change to this line, no test fails. 'Self.isManifest(change.path)' to '!(Self.isManifest(change.path))': no test enters the block this is in
+08:01:23 | Mark the lines no test noticed | ##[warning]With a small change to this line, no test fails. 'plan.kept.append(.init(path: change.path, why: "manifest"))' to 'removed line': no test enters the block this is in
+08:01:23 | Mark the lines no test noticed | ##[warning]With a small change to this line, no test fails. 'change.status == "D"' to 'true': no test enters the block this is in; 'change.status == "D"' to 'false': no test enters the block this is in
+08:01:23 | Mark the lines no test noticed | ##[warning]With a small change to this line, no test fails. 'plan.kept.append(.init(path: change.path, why: "test"))' to 'removed line': no test enters the block this is in
+08:01:23 | Mark the lines no test noticed | ##[warning]With a small change to this line, no test fails. 'plan.touched.append(TouchedTests(module: target.module, file: change.path))' to 'removed line': no test enters the block this is in
+08:01:23 | Mark the lines no test noticed | ##[warning]With a small change to this line, no test fails. '// What it is for is not known, so it is not undone, and the output says that i…' to 'removed line': no test enters the block this is in
+08:01:23 | Mark the lines no test noticed | ##[warning]With a small change to this line, no test fails. 'Self.isSourceCode(change.path)' to '!(Self.isSourceCode(change.path))': no test enters the block this is in
+08:01:23 | Mark the lines no test noticed | ##[warning]With a small change to this line, no test fails. 'versions.contains(where: { Self.holdsTestCode(String(decoding: $0.bytes, as: UT…' to '!(versions.contains(where: { Self.holdsTestCode(String(decoding: $0.bytes, as: …': no test enters the block this is in
+08:01:23 | Mark the lines no test noticed | ##[warning]With a small change to this line, no test fails. 'plan.testCode.append((change.path, "it names XCTest or Testing in an import, as…' to 'removed line': no test enters the block this is in
+08:01:23 | Mark the lines no test noticed | ##[notice]24 of the 34 lines no test noticed are not shown on the diff. receipt.json has all of them.
+08:01:25 | Post Set up, from the base branch | Cache hit occurred on the primary key swift-mutator-29ed9407-macOS-ARM64-775126a7c505, not saving cache.
+08:01:25 | Post Set up, from the base branch | Cache hit occurred on the primary key swift-6.4.2-macOS-ARM64, not saving cache.
+08:01:28 | Complete job | ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
