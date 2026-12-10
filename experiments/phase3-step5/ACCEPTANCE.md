@@ -138,3 +138,29 @@ not tell the second row from the third.
   checks build and test this project once for each small change.
 - **Whether the slow checks are the runner or the tool** is not found
   out in this step.
+
+## Added after a review of the code, before any run on GitHub
+
+Nothing above is changed. A review of the code on 2026-12-11 made five
+findings. They change what this step builds in two ways, and how Q2 and
+Q3 are checked.
+
+- **A backtick with a combining mark after it.** `Receipt.code` counted
+  backticks by Swift character, and such a backtick is one character
+  that is not "`". Markdown still reads it as a backtick, so a fence of
+  one ended at it, and what followed could be read as Markdown. Main
+  does this too, for a reason of any length. The step now counts them by
+  Unicode scalar. This changes `Receipt.code` for every text it quotes,
+  which "What is to be built" does not name: for a text with no such
+  backtick, nothing changes.
+- **A reason's spaces.** Kept whole, a reason kept spaces in a row and at
+  its ends, which `quoted` takes out. It now has them as `quoted` leaves
+  them, so that a reason reads the same cut or not.
+- **Q2's runner could pass a change it should not**: it took "`` ` ` ``"
+  for a gap between two spans wherever it was, inside a span too. It now
+  reads the spans as Markdown does.
+- **Q2's runner passed over a file it could not read** without saying
+  so. It now lists every JSON file under `experiments/` that it does not
+  take, with why.
+- **Q3's runner could miss a changed line** that was a copy of a line
+  elsewhere in the summary. It now finds changed lines with a diff.

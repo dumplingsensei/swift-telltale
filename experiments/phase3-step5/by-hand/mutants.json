@@ -1,0 +1,255 @@
+{
+  "attempts" : [
+    {
+      "ended" : "ran",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "sameInInstrumentedBuild" : true,
+    "skipped" : 0,
+    "tests" : 143
+  },
+  "commit" : "86b0d3d545e022d8d0d6643da7b96e7be5a0e078",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 11,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 24,
+      "changedInTestFiles" : 50,
+      "withMutants" : 6,
+      "withoutMutants" : 7
+    },
+    "mutants" : {
+      "killed" : 16,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 16
+    }
+  },
+  "coverage" : {
+    "filesNotUsed" : [
+
+    ],
+    "read" : false,
+    "whyNot" : "a segment of <work>/baseline/swift-telltale/Sources/TelltaleCore/Coverage.swift is not five or six values of the kinds expected"
+  },
+  "files" : [
+    {
+      "changedLines" : 24,
+      "lines" : [
+        {
+          "line" : 249,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "scalar == \"`\"",
+              "blockEntered" : true,
+              "column" : 13,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "verdict" : "killed"
+            },
+            {
+              "after" : "false",
+              "before" : "scalar == \"`\"",
+              "blockEntered" : true,
+              "column" : 26,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "verdict" : "killed"
+            },
+            {
+              "after" : "-",
+              "before" : "+",
+              "blockEntered" : true,
+              "column" : 33,
+              "mutationOperator" : "ChangeArithmeticOperator",
+              "verdict" : "killed"
+            },
+            {
+              "after" : "run = scalar == \"`\" ? 0 :  run + 1",
+              "before" : "run = scalar == \"`\" ? run + 1 : 0",
+              "blockEntered" : true,
+              "column" : 40,
+              "mutationOperator" : "SwapTernary",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "run = scalar == \"`\" ? run + 1 : 0"
+        },
+        {
+          "line" : 254,
+          "mutants" : [
+            {
+              "after" : "&&",
+              "before" : "||",
+              "blockEntered" : true,
+              "column" : 34,
+              "mutationOperator" : "ChangeLogicalConnector",
+              "verdict" : "killed"
+            },
+            {
+              "after" : "ends.contains(\"`\") || ends.contains(\" \") ? \"\" :  \" \"",
+              "before" : "ends.contains(\"`\") || ends.contains(\" \") ? \" \" : \"\"",
+              "blockEntered" : true,
+              "column" : 66,
+              "mutationOperator" : "SwapTernary",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "let pad = ends.contains(\"`\") || ends.contains(\" \") ? \" \" : \"\""
+        },
+        {
+          "line" : 283,
+          "mutants" : [
+            {
+              "after" : "$0.isNewline ? $0 :  \" \"",
+              "before" : "$0.isNewline ? \" \" : $0",
+              "blockEntered" : true,
+              "column" : 61,
+              "mutationOperator" : "SwapTernary",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "let words = String(reason.map { $0.isNewline ? \" \" : $0 }).split(separator: \" \").joined(separator: \" \")"
+        },
+        {
+          "line" : 285,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "whole.count <= lineWidth",
+              "blockEntered" : true,
+              "column" : 12,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "verdict" : "killed"
+            },
+            {
+              "after" : "\"\"",
+              "before" : "whole.count <= lineWidth ? whole : lead + quoted(reason)",
+              "blockEntered" : true,
+              "column" : 12,
+              "mutationOperator" : "ReplaceReturnValue",
+              "verdict" : "killed"
+            },
+            {
+              "after" : "<",
+              "before" : "<=",
+              "blockEntered" : true,
+              "column" : 24,
+              "mutationOperator" : "RelationalBoundary",
+              "verdict" : "killed"
+            },
+            {
+              "after" : "==",
+              "before" : "<=",
+              "blockEntered" : true,
+              "column" : 24,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "verdict" : "killed"
+            },
+            {
+              "after" : "whole.count <= lineWidth ? lead + quoted(reason) :  whole",
+              "before" : "whole.count <= lineWidth ? whole : lead + quoted(reason)",
+              "blockEntered" : true,
+              "column" : 68,
+              "mutationOperator" : "SwapTernary",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "return whole.count <= lineWidth ? whole : lead + quoted(reason)"
+        },
+        {
+          "line" : 399,
+          "mutants" : [
+            {
+              "after" : "\"no reason was recorded\"",
+              "before" : "check.reason ?? \"no reason was recorded\"",
+              "blockEntered" : true,
+              "column" : 62,
+              "mutationOperator" : "ReplaceNilCoalescing",
+              "verdict" : "killed"
+            },
+            {
+              "after" : "removed line",
+              "before" : "out.append(Self.reasonLine(\"**Not determinable.** \", check.reason ?? \"no reason was recorded\"))",
+              "blockEntered" : true,
+              "column" : 104,
+              "mutationOperator" : "RemoveSideEffects",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "out.append(Self.reasonLine(\"**Not determinable.** \", check.reason ?? \"no reason was recorded\"))"
+        },
+        {
+          "line" : 434,
+          "mutants" : [
+            {
+              "after" : "\"no reason was recorded\"",
+              "before" : "check.reason ?? \"no reason was recorded\"",
+              "blockEntered" : true,
+              "column" : 62,
+              "mutationOperator" : "ReplaceNilCoalescing",
+              "verdict" : "killed"
+            },
+            {
+              "after" : "removed line",
+              "before" : "out.append(Self.reasonLine(\"**Nothing was judged.** \", check.reason ?? \"no reason was recorded\"))",
+              "blockEntered" : true,
+              "column" : 104,
+              "mutationOperator" : "RemoveSideEffects",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "out.append(Self.reasonLine(\"**Nothing was judged.** \", check.reason ?? \"no reason was recorded\"))"
+        }
+      ],
+      "linesWithoutMutants" : [
+        [
+          248,
+          248
+        ],
+        [
+          253,
+          253
+        ],
+        [
+          280,
+          280
+        ],
+        [
+          284,
+          284
+        ],
+        [
+          286,
+          286
+        ],
+        [
+          304,
+          304
+        ],
+        [
+          310,
+          310
+        ]
+      ],
+      "path" : "Sources/TelltaleCore/Receipt.swift"
+    }
+  ],
+  "mergeBase" : "c599940e1e62a81e1bab2ae3294cd3609a2168be",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+
+  ],
+  "tool" : {
+    "executableSHA256" : "6fa643f53b31eeace9384a9ffbed99f268b128ea6248f463c5d77e392faf9eaa",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407",
+    "version" : "0.1.0"
+  }
+}

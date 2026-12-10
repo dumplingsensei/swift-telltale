@@ -1,0 +1,45 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "86b0d3d545e022d8d0d6643da7b96e7be5a0e078",
+  "filesKept" : [
+    {
+      "path" : "Tests/TelltaleCoreTests/ReceiptTests.swift",
+      "why" : "test"
+    },
+    {
+      "path" : "experiments/phase3-step5/ACCEPTANCE.md",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "experiments/phase3-step5/compare.py",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "experiments/phase3-step5/comparison.json",
+      "why" : "noTarget"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/TelltaleCore/Receipt.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "c599940e1e62a81e1bab2ae3294cd3609a2168be",
+  "result" : "testsNotice",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+      "TelltaleCoreTests.ReceiptTests/aBacktickWithACombiningMarkIsStillABacktickToMarkdown()",
+      "TelltaleCoreTests.ReceiptTests/aReasonThatFitsOnItsLineIsOneCodeSpan()"
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 143,
+    "withTheChange" : 143
+  }
+}
