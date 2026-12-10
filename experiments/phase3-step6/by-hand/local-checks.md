@@ -118,8 +118,9 @@ late. The runs here do not split these.
 
 Three runs of the same without the wrappers, `checks.sh` alone, took
 3.974, 4.050 and 3.971 seconds, where with them it took 4.351 to 4.744:
-the wrappers added 0.3 to 0.8 seconds to a pass in which they logged 54
-calls. A pass on GitHub logs as many calls, but that the wrappers cost
+the wrappers and the sampler together added 0.3 to 0.8 seconds to a
+pass in which the wrappers logged 54 calls. These runs do not split the
+two. A pass on GitHub logs as many calls, but that the wrappers cost
 as much in each pass is not shown: one that ends a little later can
 cost a whole wait of 50 ms more. The report gives the gaps of each pass
 on GitHub, so that what of A − C is in them can be seen.

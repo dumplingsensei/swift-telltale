@@ -22,13 +22,15 @@ the project. The rule names a kind of call that holds at least 70 %.
 - Inside the two slow describes, the sampler saw `xcrun` look up a tool
   five times each (`--show-sdk-platform-path`, `--find libtool`,
   `vtool`, `--find xctest`, `--find metal`), and each time an
-  `xcodebuild -sdk … -find …` or `-version` under it, seen for up to
-  0.8 seconds. In the first describe it also saw the manifest compiled:
-  `swiftc`, `swift-frontend` on `Package.swift`, `clang` and `ld`, for
-  about 3.5 seconds. In the four later describes it saw no
-  `xcodebuild`; in pass C's first it saw a `swiftc` with a
-  `swift-frontend`, within its 0.506 seconds. These are given as seen,
-  not as causes.
+  `xcodebuild -sdk … -find …` or `-version` under it, one of them seen
+  across 0.851 seconds of samples. In the first describe it also saw the
+  manifest compiled: `swiftc`, `swift-frontend` on `Package.swift`,
+  `clang` and `ld`, for about 3.5 seconds. In the four later describes,
+  each in 2 samples, it saw no `xcodebuild`, which does not show that
+  none ran: one shorter than the time between samples could fall
+  between them. In pass C's first it saw a `swiftc`, whose arguments as
+  kept do not name its input, with a child `swift-frontend`. These are
+  given as seen, not as causes.
 - **Whether it is paid once in a job, the rule does not say.** Pass B's
   checks took 1.693 and 3.626 seconds: fail-before was between the two
   bounds, 3.5 and 5. The bounds were set on the whole check before the
@@ -101,14 +103,15 @@ describes was made.
 
 A − C, summed over the two checks, is 10.663 seconds: `swift package
 describe` 10.611, other `git` 0.066, `git clone` 0.006, and the rest
-−0.020. So what the wrappers cost, and telltale between its calls, came
-out the same in A and C to within 20 ms, as the first addendum hoped and
-the local runs could not show.
+−0.020. The rest was 0.153 seconds more in A's mutants than in C's, and
+0.173 less in A's fail-before, so the −0.020 is a sum of two shifts that
+cancel, not a rest that stayed the same. The run does not split the rest
+into what the wrappers cost and telltale's own work.
 
 **The rest is many short gaps.** It is the time between one logged
 call's end and the next one's start, and before the first and after the
 last: 13 gaps in mutants and 34 in fail-before, in each pass. Their
-medians were 68 and 69 ms in A, 86 and 79 in B, 51 and 70 in C; the
+medians were 68 and 67.5 ms in A, 86 and 78.5 in B, 51 and 70 in C; the
 longest was 145 ms, in C's fail-before. There is no long stretch in
 which a call the wrappers miss could be hidden. On this machine the same
 gaps were 40 to 48 ms at the median.
@@ -147,14 +150,20 @@ the manifest was seen in it.
 
 In B's two describes, one sample each listed an `xcrun`, and none an
 `xcodebuild`. In C's, the samples listed neither. In C's first, one
-sample listed a `swiftc` of the manifest with its `swift-frontend`, and
+sample listed a `swiftc`, whose arguments as kept do not name its
+input, with a child `(swift-frontend)`, and
 in C's second one listed `swift-frontend -frontend -print-target-info`.
-In A's two describes, 17 and 14 lines named `xcodebuild`.
+In A's two describes, 17 of 683 listed lines, in 27 samples, and 14 of
+338, in 15 samples, named `xcodebuild`. In each of the four later
+describes, 0 of 30 to 52 lines in 2 samples did.
 
 Spotlight's processes (`mds`, `mds_stores`, `mdworker_shared`, `mdsync`)
-were busy in every pass: summed over them, 111 % and 263 % of a core per
-sample in A's two describes, 247 % and 351 % in B's, 165 % and 205 % in
-C's. They were as busy in the fast describes as in the slow ones.
+were busy in every pass: summed over those listed, 111 % and 263 % of a
+core per sample in A's two describes, over 27 and 15 samples, 247 % and
+351 % in B's and 165 % and 205 % in C's, over 2 samples each. The
+sampler lists `mdworker_shared` only at 5 % of a core or more, so these
+sums leave out its quieter processes. They were as busy in the fast
+describes as in the slow ones.
 
 `xcrun --kill-cache`, by `man xcrun`, "Removes the cache. Causes all
 values to be re-cached." Who started the three seen here is not known: their
@@ -167,7 +176,7 @@ check took about 1.5 seconds, `swift package describe` about 0.5 of it.
 With this step's own change of 11 files, mutants took 1.567 to 1.969
 seconds and fail-before 2.644 to 2.689, the describe again about 0.5.
 With `HOME` set to a new empty folder, 1.641 and 1.463. No describe here
-took more than 0.705 seconds. Here `swift` is Xcode's, where on the
+took more than 0.694 seconds. Here `swift` is Xcode's, where on the
 runner it is `/usr/bin/swift` with `TOOLCHAINS` naming the toolchain the
 setup installed.
 
@@ -200,24 +209,29 @@ what they write, not how the checks are run.
 What to do about it is a later step, as `ACCEPTANCE.md` says. Not tried:
 
 - Inside the slow describes, `xcrun` started `xcodebuild` for each tool
-  it looked up, and in the fast ones it was not seen to. Why `xcrun` did
-  so on the runner, and what made it stop, is not known. The setup runs
+  it looked up, and in the fast ones, each in 2 samples, it was not seen
+  to. Why `xcrun` did so on the runner is not known, nor whether it
+  stopped or only ran too briefly to be sampled. The setup runs
   `swift --version; xcodebuild -version` before the checks, and that
   did not make the first describe fast.
 - A compile of the manifest was seen in pass A's first describe, for
-  about 3.5 seconds, and in pass C's first, within 0.506 seconds. Why
-  it took so long in A is not known.
+  about 3.5 seconds. In pass C's first, a `swiftc` was seen within 0.506
+  seconds, whose input the kept arguments do not name. Why the compile
+  took so long in A is not known.
 - A step in the setup that runs one describe, or the same lookups,
-  before the checks would move the time and not remove it, and pass A's
-  second describe, slow after the first had ended, does not show that
-  one is enough.
+  before the checks is not tried. Pass A's second describe was slow
+  after the first had ended, so the run does not show that one would
+  be enough, nor that the time would then be paid there and not in the
+  checks.
 - telltale looks whether a command has ended every 50 ms
   (`Sources/TelltaleCore/Shell.swift`). How much of the gaps, 2.3 to 2.6
   seconds of fail-before on this change, is that wait is not measured.
 - The setup took 106 seconds in this run, where it took 18 to 43 in
-  the runs for pull requests of steps 4 and 5. Fetching and unpacking the toolchain's cache took 88.3
-  of them, from "Cache hit" to "Cache restored from key", where it took
-  14.2 to 37.3 in the runs of steps 4 and 5. After it, `swift --version;
+  the runs for pull requests of steps 4 and 5. In the step of the
+  toolchain's cache, 88.3 of them passed from "Cache hit" to "Cache
+  restored from key", where 14.2 to 37.3 did in the six runs of steps 4
+  and 5. "Cache restored successfully" came at 65.3; the log does not
+  say what of the time was fetching and what unpacking. After it, `swift --version;
   xcodebuild -version` in "Say which toolchain this is" took about 16
   seconds, where it took about 4 in step 5's first run.
 - GitHub's warning of Node.js 20, in every run, carried from step 4.
@@ -247,5 +261,7 @@ bash experiments/phase3-step6/pass.sh A <record folder> action/checks.sh \
   .github/telltale.json <out folder> <work folder>
 ```
 
-The record folder must be outside the clone. A pass of a change with
+The record folder must be an absolute path outside the clone: the
+wrappers write their log to it from the folders telltale starts them
+in. A pass of a change with
 nothing to check takes a few seconds and builds nothing.
