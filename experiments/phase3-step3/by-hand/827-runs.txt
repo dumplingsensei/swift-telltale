@@ -1,0 +1,28 @@
+apple/swift-collections pull request 827, `telltale fail-before`, sixteen runs on 2026-12-10 with the arguments step 9's
+runner gives it: eight of the tool before this step (7da0dbe) and eight of this step's tool.
+
+The result is doesNotBuildWithoutIt in all sixteen. The list of the build's errors is not the same in all. Three lists came:
+
+  5 errors, of Tests/BasicContainersTests/RigidDictionaryTests.swift and Tests/BasicContainersTests/UniqueDictionaryTests.swift
+  4 errors, of Tests/BasicContainersTests/UniqueDictionaryTests.swift: the 5 without the one of the other file
+  1 error, of Tests/BasicContainersTests/RigidDictionaryTests.swift
+
+                              5 errors   4 errors   1 error
+  the tool before this step   7 of 8     0 of 8     1 of 8
+  this step's tool            4 of 8     4 of 8     0 of 8
+
+So the list differs from run to run with either tool. This step's tool gave a shorter list in 4 of its 8 runs and the tool
+before it in 1 of its 8. Sixteen runs do not say whether that is the step's doing. The build these errors are of is made in
+a clone of its own, from nothing, and the step's code does not run in that clone. Why the list differs was not looked into
+further: the two test files are compiled side by side, and a build that fails stops.
+
+In the order they were run:
+
+this step's tool at 8921872, the run of step 9's runner: 4 errors
+the tool before this step, run 1: 5 errors
+this step's tool at 8921872, runs 2 and 3: 5 errors, 4 errors
+this step's tool as merged, the run of step 9's runner made again after the review: 5 errors
+the tool before this step, runs 2 to 4: 5 errors, 5 errors, 5 errors
+then the two in turn, this step's tool as merged first, four times: 5 and 5, 4 and 5, 4 and 1, 5 and 5
+
+Between 8921872 and the tool as merged, the tool's code differs in the receipt's sentence and in comments.

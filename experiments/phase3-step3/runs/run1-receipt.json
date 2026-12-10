@@ -1,0 +1,794 @@
+{
+  "commit" : "288c2057ba9f4e7f5f6791b65c40dc96ca74b0bc",
+  "mergeBase" : "7da0dbe51d1ade086dc5d7635f8e97325d2f610c",
+  "schema" : "telltale.receipt/2",
+  "testArguments" : [
+
+  ],
+  "withEachLineChanged" : {
+    "coverageRead" : true,
+    "judged" : true,
+    "lines" : {
+      "blankOrComment" : 37,
+      "changed" : 152,
+      "notDeterminable" : 0,
+      "proven" : 2,
+      "unnoticed" : 34,
+      "withMutants" : 36,
+      "withoutMutants" : 79
+    },
+    "mutants" : {
+      "killed" : 4,
+      "notDeterminable" : 0,
+      "notReached" : 53,
+      "survived" : 7,
+      "testedButNotReported" : 2,
+      "total" : 64
+    },
+    "notDeterminable" : [
+
+    ],
+    "proven" : [
+      {
+        "line" : 422,
+        "path" : "Sources/TelltaleCore/Receipt.swift"
+      },
+      {
+        "line" : 423,
+        "path" : "Sources/TelltaleCore/Receipt.swift"
+      }
+    ],
+    "unnoticed" : [
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "try git.entry(change.path, at: commit)?.type == \"commit\"",
+            "blockEntered" : false,
+            "column" : 47,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          },
+          {
+            "after" : "false",
+            "before" : "try git.entry(change.path, at: commit)?.type == \"commit\"",
+            "blockEntered" : false,
+            "column" : 103,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 213,
+        "path" : "Sources/TelltaleCore/FailBefore.swift",
+        "text" : "for commit in [mergeBase, head] where try git.entry(change.path, at: commit)?.type == \"commit\" {"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "!(Self.isManifest(change.path))",
+            "before" : "Self.isManifest(change.path)",
+            "blockEntered" : false,
+            "column" : 12,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 217,
+        "path" : "Sources/TelltaleCore/FailBefore.swift",
+        "text" : "if Self.isManifest(change.path) {"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "plan.kept.append(.init(path: change.path, why: \"manifest\"))",
+            "blockEntered" : false,
+            "column" : 70,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 218,
+        "path" : "Sources/TelltaleCore/FailBefore.swift",
+        "text" : "plan.kept.append(.init(path: change.path, why: \"manifest\"))"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "change.status == \"D\"",
+            "blockEntered" : false,
+            "column" : 59,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          },
+          {
+            "after" : "false",
+            "before" : "change.status == \"D\"",
+            "blockEntered" : false,
+            "column" : 79,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 221,
+        "path" : "Sources/TelltaleCore/FailBefore.swift",
+        "text" : "switch layout.ownership(of: change.path, removed: change.status == \"D\") {"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "plan.kept.append(.init(path: change.path, why: \"test\"))",
+            "blockEntered" : false,
+            "column" : 66,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 228,
+        "path" : "Sources/TelltaleCore/FailBefore.swift",
+        "text" : "plan.kept.append(.init(path: change.path, why: \"test\"))"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "plan.touched.append(TouchedTests(module: target.module, file: change.path))",
+            "blockEntered" : false,
+            "column" : 86,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 229,
+        "path" : "Sources/TelltaleCore/FailBefore.swift",
+        "text" : "plan.touched.append(TouchedTests(module: target.module, file: change.path))"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "// What it is for is not known, so it is not undone, and the output says that it was kept. plan.kept.append(.init(path: change.path, why: \"noTarget\"))",
+            "blockEntered" : false,
+            "column" : 70,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 232,
+        "path" : "Sources/TelltaleCore/FailBefore.swift",
+        "text" : "plan.kept.append(.init(path: change.path, why: \"noTarget\"))"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "!(Self.isSourceCode(change.path))",
+            "before" : "Self.isSourceCode(change.path)",
+            "blockEntered" : false,
+            "column" : 14,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 238,
+        "path" : "Sources/TelltaleCore/FailBefore.swift",
+        "text" : "if Self.isSourceCode(change.path) {"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "!(versions.contains(where: { Self.holdsTestCode(String(decoding: $0.bytes, as: UTF8.self)) }))",
+            "before" : "versions.contains(where: { Self.holdsTestCode(String(decoding: $0.bytes, as: UTF8.self)) })",
+            "blockEntered" : false,
+            "column" : 16,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 240,
+        "path" : "Sources/TelltaleCore/FailBefore.swift",
+        "text" : "if versions.contains(where: { Self.holdsTestCode(String(decoding: $0.bytes, as: UTF8.self)) }) {"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "plan.testCode.append((change.path, \"it names XCTest or Testing in an import, as test code does\"))",
+            "blockEntered" : false,
+            "column" : 112,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 241,
+        "path" : "Sources/TelltaleCore/FailBefore.swift",
+        "text" : "plan.testCode.append((change.path, \"it names XCTest or Testing in an import, as test code does\"))"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "testCodeIn[target.name] == nil",
+            "blockEntered" : false,
+            "column" : 18,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          },
+          {
+            "after" : "false",
+            "before" : "testCodeIn[target.name] == nil",
+            "blockEntered" : false,
+            "column" : 48,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 243,
+        "path" : "Sources/TelltaleCore/FailBefore.swift",
+        "text" : "if testCodeIn[target.name] == nil {"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "found == nil",
+            "blockEntered" : false,
+            "column" : 78,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          },
+          {
+            "after" : "false",
+            "before" : "found == nil",
+            "blockEntered" : false,
+            "column" : 90,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 245,
+        "path" : "Sources/TelltaleCore/FailBefore.swift",
+        "text" : "for (name, sources) in layout.withDependencies(target) where found == nil {"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "||",
+            "before" : "&&",
+            "blockEntered" : false,
+            "column" : 44,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 247,
+        "path" : "Sources/TelltaleCore/FailBefore.swift",
+        "text" : "Self.isSourceCode(path)"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "false",
+            "before" : "(try? String(contentsOf: withClone.appendingPathComponent(path), encoding: .utf8)).map(Self.holdsTestCode) ?? false",
+            "blockEntered" : false,
+            "column" : 27,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          },
+          {
+            "after" : "true",
+            "before" : "false",
+            "blockEntered" : false,
+            "column" : 137,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 248,
+        "path" : "Sources/TelltaleCore/FailBefore.swift",
+        "text" : "&& ((try? String(contentsOf: withClone.appendingPathComponent(path), encoding: .utf8)).map(Self.holdsTestCode) ?? false)"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "holder == target.name",
+            "blockEntered" : false,
+            "column" : 29,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          },
+          {
+            "after" : "false",
+            "before" : "holder == target.name",
+            "blockEntered" : false,
+            "column" : 50,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          },
+          {
+            "after" : "holder == target.name ? \"\\(holder), a target that its target \\(target.name) depends on,\" :  \"its target \\(holder)\"",
+            "before" : "holder == target.name ? \"its target \\(holder)\" : \"\\(holder), a target that its target \\(target.name) depends on,\"",
+            "blockEntered" : false,
+            "column" : 142,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 255,
+        "path" : "Sources/TelltaleCore/FailBefore.swift",
+        "text" : "let whose = holder == target.name ? \"its target \\(holder)\" : \"\\(holder), a target that its target \\(target.name) depends on,\""
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "plan.testCode.append((change.path, \"\\(whose) has a file that names XCTest or Testing in an import, as test code does (\\(file)), which this file can be part of\"))",
+            "blockEntered" : false,
+            "column" : 178,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 256,
+        "path" : "Sources/TelltaleCore/FailBefore.swift",
+        "text" : "plan.testCode.append((change.path, \"\\(whose) has a file that names XCTest or Testing in an import, as test code does (\\(file)), which this file can be part of\"))"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "plan.undo.append(change.path)",
+            "blockEntered" : false,
+            "column" : 40,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 260,
+        "path" : "Sources/TelltaleCore/FailBefore.swift",
+        "text" : "plan.undo.append(change.path)"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "change.status == \"A\"",
+            "blockEntered" : false,
+            "column" : 14,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          },
+          {
+            "after" : "false",
+            "before" : "change.status == \"A\"",
+            "blockEntered" : false,
+            "column" : 34,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          },
+          {
+            "after" : "removed line",
+            "before" : "plan.removed.append(change.path)",
+            "blockEntered" : false,
+            "column" : 70,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          },
+          {
+            "after" : "removed line",
+            "before" : "plan.putBack.append(change.path)",
+            "blockEntered" : false,
+            "column" : 112,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 261,
+        "path" : "Sources/TelltaleCore/FailBefore.swift",
+        "text" : "if change.status == \"A\" { plan.removed.append(change.path) } else { plan.putBack.append(change.path) }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "!=",
+            "before" : "==",
+            "blockEntered" : false,
+            "column" : 47,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 267,
+        "path" : "Sources/TelltaleCore/FailBefore.swift",
+        "text" : "let apart = plan.kept.contains { $0.why == \"noTarget\" }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "\"\"",
+            "before" : "\"the change touches no file but tests\\(apart ? \", manifests and files that are no target's\" : \" and manifests\"), so there is \" + \"nothing to undo\"",
+            "blockEntered" : false,
+            "column" : 14,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          },
+          {
+            "after" : "apart ? \" and manifests\" :  \", manifests and files that are no target's\"",
+            "before" : "apart ? \", manifests and files that are no target's\" : \" and manifests\"",
+            "blockEntered" : false,
+            "column" : 124,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 268,
+        "path" : "Sources/TelltaleCore/FailBefore.swift",
+        "text" : "return \"the change touches no file but tests\\(apart ? \", manifests and files that are no target's\" : \" and manifests\"), so there is \""
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "early.stop == nil",
+            "blockEntered" : false,
+            "column" : 33,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          },
+          {
+            "after" : "false",
+            "before" : "early.stop == nil",
+            "blockEntered" : false,
+            "column" : 50,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          },
+          {
+            "after" : "!(early.undo.isEmpty)",
+            "before" : "early.undo.isEmpty",
+            "blockEntered" : false,
+            "column" : 52,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 275,
+        "path" : "Sources/TelltaleCore/FailBefore.swift",
+        "text" : "if let early = try? plan(), early.stop == nil, early.undo.isEmpty {"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "!(!undo.isEmpty)",
+            "before" : "!undo.isEmpty",
+            "blockEntered" : false,
+            "column" : 11,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 315,
+        "path" : "Sources/TelltaleCore/FailBefore.swift",
+        "text" : "guard !undo.isEmpty else { return finish(.notDeterminable, nothingToUndo(planned)) }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "try git.file(path, at: head) != nil",
+            "blockEntered" : false,
+            "column" : 24,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          },
+          {
+            "after" : "false",
+            "before" : "try git.file(path, at: head) != nil",
+            "blockEntered" : false,
+            "column" : 59,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 176,
+        "path" : "Sources/TelltaleCore/MutantsRun.swift",
+        "text" : "let ordinary = try git.file(path, at: head) != nil"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "kind == .source",
+            "blockEntered" : false,
+            "column" : 23,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          },
+          {
+            "after" : "false",
+            "before" : "kind == .source",
+            "blockEntered" : false,
+            "column" : 38,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          },
+          {
+            "after" : "||",
+            "before" : "&&",
+            "blockEntered" : false,
+            "column" : 39,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          },
+          {
+            "after" : "kinds[path] = kind == .source && !ordinary ? kind :  .other",
+            "before" : "kinds[path] = kind == .source && !ordinary ? .other : kind",
+            "blockEntered" : false,
+            "column" : 67,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 177,
+        "path" : "Sources/TelltaleCore/MutantsRun.swift",
+        "text" : "kinds[path] = kind == .source && !ordinary ? .other : kind"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "[:]",
+            "before" : "kinds",
+            "blockEntered" : false,
+            "column" : 14,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 179,
+        "path" : "Sources/TelltaleCore/MutantsRun.swift",
+        "text" : "return kinds"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "!(!early.values.contains(.source))",
+            "before" : "!early.values.contains(.source)",
+            "blockEntered" : false,
+            "column" : 48,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 186,
+        "path" : "Sources/TelltaleCore/MutantsRun.swift",
+        "text" : "if let early = try? kindsOfChangedFiles(), !early.values.contains(.source) {"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "// 1. The unchanged project, built from nothing. progress(\"Building and testing the unchanged project\")",
+            "blockEntered" : false,
+            "column" : 59,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 193,
+        "path" : "Sources/TelltaleCore/MutantsRun.swift",
+        "text" : "progress(\"Building and testing the unchanged project\")"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "$0 == \"--enable-code-coverage\"",
+            "blockEntered" : false,
+            "column" : 58,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          },
+          {
+            "after" : "false",
+            "before" : "$0 == \"--enable-code-coverage\"",
+            "blockEntered" : false,
+            "column" : 88,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          },
+          {
+            "after" : "&&",
+            "before" : "||",
+            "blockEntered" : false,
+            "column" : 89,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          },
+          {
+            "after" : "true",
+            "before" : "$0 == \"--disable-code-coverage\"",
+            "blockEntered" : false,
+            "column" : 92,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          },
+          {
+            "after" : "false",
+            "before" : "$0 == \"--disable-code-coverage\"",
+            "blockEntered" : false,
+            "column" : 123,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 197,
+        "path" : "Sources/TelltaleCore/MutantsRun.swift",
+        "text" : "let saysEitherWay = options.testArguments.contains { $0 == \"--enable-code-coverage\" || $0 == \"--disable-code-coverage\" }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "saysEitherWay ? [\"--enable-code-coverage\"] :  []",
+            "before" : "saysEitherWay ? [] : [\"--enable-code-coverage\"]",
+            "blockEntered" : false,
+            "column" : 71,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 198,
+        "path" : "Sources/TelltaleCore/MutantsRun.swift",
+        "text" : "let withCoverage = saysEitherWay ? [] : [\"--enable-code-coverage\"]"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "\"\"",
+            "before" : "(try? String(contentsOf: baselineLog, encoding: .utf8)) ?? \"\"",
+            "blockEntered" : false,
+            "column" : 37,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 204,
+        "path" : "Sources/TelltaleCore/MutantsRun.swift",
+        "text" : "let ownBaseline = TestLog.parse((try? String(contentsOf: baselineLog, encoding: .utf8)) ?? \"\")"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "!=",
+            "before" : "==",
+            "blockEntered" : false,
+            "column" : 56,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 206,
+        "path" : "Sources/TelltaleCore/MutantsRun.swift",
+        "text" : "let changedSource = changed.filter { kinds[$0.key] == .source }.mapValues { Set($0) }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "!=",
+            "before" : ">",
+            "blockEntered" : true,
+            "column" : 25,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 421,
+        "path" : "Sources/TelltaleCore/Receipt.swift",
+        "text" : "guard lines.changed > 0 else {"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "status == .judged",
+            "blockEntered" : true,
+            "column" : 8,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          },
+          {
+            "after" : "false",
+            "before" : "status == .judged",
+            "blockEntered" : true,
+            "column" : 25,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          },
+          {
+            "after" : "true",
+            "before" : "baseline == nil",
+            "blockEntered" : true,
+            "column" : 27,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          },
+          {
+            "after" : "false",
+            "before" : "baseline == nil",
+            "blockEntered" : true,
+            "column" : 42,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          },
+          {
+            "after" : "true",
+            "before" : "lines.changedInSourceFiles == 0",
+            "blockEntered" : true,
+            "column" : 44,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          },
+          {
+            "after" : "false",
+            "before" : "lines.changedInSourceFiles == 0",
+            "blockEntered" : true,
+            "column" : 75,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 160,
+        "path" : "Sources/TelltaleCore/Report.swift",
+        "text" : "if status == .judged, baseline == nil, lines.changedInSourceFiles == 0 {"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "out.append(\"No line was added or changed in a source file, so nothing was built and no line was tried.\")",
+            "blockEntered" : false,
+            "column" : 111,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 161,
+        "path" : "Sources/TelltaleCore/Report.swift",
+        "text" : "out.append(\"No line was added or changed in a source file, so nothing was built and no line was tried.\")"
+      }
+    ]
+  },
+  "withoutTheChange" : {
+    "buildErrors" : [
+      "Tests/TelltaleCoreTests/ReceiptTests.swift:160: type 'Receipt' has no member 'noSourceLine'",
+      "Tests/TelltaleCoreTests/ReceiptTests.swift:160: cannot convert value of type '_' to expected argument type 'Bool'"
+    ],
+    "filesKept" : 1,
+    "filesKeptOfNoTarget" : [
+      "CLAUDE.md",
+      "PLAN.md",
+      "experiments/phase3-step3/ACCEPTANCE.md",
+      "experiments/phase3-step3/accept.py",
+      "experiments/phase3-step3/acceptance.json",
+      "experiments/phase3-step3/by-hand/827-four-runs.txt",
+      "experiments/phase3-step3/outputs/broken-manifest.fail-before.json",
+      "experiments/phase3-step3/outputs/comment-only.fail-before.json",
+      "experiments/phase3-step3/outputs/comment-only.mutants.json",
+      "experiments/phase3-step3/outputs/source.fail-before.json",
+      "experiments/phase3-step3/outputs/source.mutants.json",
+      "experiments/phase3-step3/outputs/tests-only.fail-before.json",
+      "experiments/phase3-step3/outputs/tests-only.mutants.json",
+      "experiments/phase3-step3/outputs/tests-only.receipt.md",
+      "experiments/phase3-step3/outputs/text-only.fail-before.json",
+      "experiments/phase3-step3/outputs/text-only.mutants.json",
+      "experiments/phase3-step3/outputs/text-only.receipt.md",
+      "experiments/phase3-step3/step9-again.json"
+    ],
+    "filesUndone" : 4,
+    "result" : "doesNotBuildWithoutIt",
+    "tests" : {
+      "failWithoutIt" : [
+
+      ],
+      "notReportedWithoutIt" : 140,
+      "passedWithTheChange" : 140,
+      "withTheChange" : 140
+    }
+  }
+}
