@@ -916,8 +916,8 @@ Open after step 5:
   was built on the runner first. 2 of 2 runs, against 1 of 1. Both
   checks are slow, not only the first, which does not fit something
   done once on a runner. Not looked into.
-- Fetching the toolchain's cache took 37 seconds in one run, and 14 to
-  20 in five others.
+- Fetching the toolchain's cache took 37.3 seconds in one run, and 14.2
+  to 20.4 in five others.
 
 The brief for the phase, as first written: Run on pull requests, read
 configuration from the base branch, post one comment that updates in place.
