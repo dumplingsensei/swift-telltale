@@ -143,6 +143,41 @@ import Testing
     #expect(other.markdown().contains("## With a small change on each changed line\n\nNot run."))
   }
 
+  @Test func aChangeWithNoSourceLineIsOneSentenceAndNoTable() throws {
+    // What the check writes for such a change: judged, with nothing built and lines counted in other kinds of file.
+    var mutants = MutantsReport(status: .judged, commit: "6dad01a6f", mergeBase: "40ea5405e", testArguments: [])
+    mutants.counts.lines.changedInTestFiles = 4
+    let receipt = try Receipt(mutants: mutants, failBefore: Self.failBefore("tests-only"))
+    #expect(receipt.withEachLineChanged?.judged == true)
+    #expect(receipt.withEachLineChanged?.lines == .init())
+    let markdown = receipt.markdown()
+    // The sentence is all there is of that check, on however many lines it is put.
+    #expect(
+      markdown.replacingOccurrences(of: "\n", with: " ").hasSuffix(
+        "## With a small change on each changed line  No line was added or changed in a source file, so there was no line to try a "
+          + "small change on. This check looks at source lines only, and says nothing of the other files of the change. "))
+    #expect(!markdown.contains("0 of 0") && !markdown.contains("|"))
+    #expect(markdown.contains("**Not determinable.** `the change touches no file but tests and manifests"))
+    #expect(try JSONDecoder().decode(Receipt.self, from: receipt.json()) == receipt)
+    #expect(receipt.githubAnnotations().isEmpty)
+
+    // A check that judged nothing, of a change with no source line, says why first and then the same.
+    mutants.status = .nothingJudged
+    mutants.reason = "the unchanged project does not build or its tests do not pass (swift test ended with status 1)"
+    let refused = try Receipt(mutants: mutants, failBefore: nil).markdown()
+    #expect(refused.contains("**Nothing was judged.** `the unchanged project does not build"))
+    #expect(refused.contains("No line was added or changed in a source file") && !refused.contains("|"))
+
+    // With one line in a source file, the list and the tables are there, whatever the line is.
+    mutants.status = .judged
+    mutants.reason = nil
+    mutants.counts.lines.changedInSourceFiles = 1
+    mutants.counts.lines.blankOrComment = 1
+    let counted = try Receipt(mutants: mutants, failBefore: nil).markdown()
+    #expect(counted.contains("1 lines were added or changed in source files:") && counted.contains("| a test caught it | 0 of 0 |"))
+    #expect(!counted.contains("No line was added or changed"))
+  }
+
   /// The fixture's report with one of its mutants replaced, and its counts made to agree.
   private func fixture(line: Int, mutant index: Int, _ edit: (inout MutantsReport.Mutant) -> Void) throws -> MutantsReport {
     var report = try Self.mutants("fixture")

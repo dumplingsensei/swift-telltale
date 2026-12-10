@@ -9,7 +9,9 @@ import Foundation
 /// replaced. A path elsewhere that the user passes as a test argument is kept.
 public struct MutantsReport: Codable, Sendable, Equatable {
   public enum Status: String, Codable, Sendable {
-    /// Mutants were judged. Some may still be not determinable, one by one.
+    /// Mutants were judged. Some may still be not determinable, one by one. Also the status of a change
+    /// with no line in a source file: there is then no mutant to judge, nothing was built, and `baseline`
+    /// is absent and `attempts` empty.
     case judged
     /// No mutant was judged. `reason` says why.
     case nothingJudged
@@ -155,6 +157,9 @@ public struct MutantsReport: Codable, Sendable, Equatable {
       out.append("")
     }
     let lines = counts.lines
+    if status == .judged, baseline == nil, lines.changedInSourceFiles == 0 {
+      out.append("No line was added or changed in a source file, so nothing was built and no line was tried.")
+    }
     out.append("Lines added or changed in source files: \(lines.changedInSourceFiles)")
     out.append("  blank or comment only:     \(lines.blankOrComment)")
     out.append("  with at least one mutant:  \(lines.withMutants)")

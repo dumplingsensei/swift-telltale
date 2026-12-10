@@ -189,6 +189,93 @@ public struct FailBeforeRun {
     let name = setup.project.lastPathComponent
     let withClone = work.appendingPathComponent("with").appendingPathComponent(name)
     _ = try git.clone(to: withClone, at: head)
+
+    // What to undo: everything the change touched but its tests, the manifests and files that are no
+    // target's. It takes the package's description and no build.
+    struct Plan {
+      /// Why nothing can be judged, if a file of the change stands in the way. What is kept is then what was looked at before it.
+      var stop: String?
+      var undo: [String] = []
+      var testCode: [(path: String, why: String)] = []
+      var touched: [TouchedTests] = []
+      var kept: [FailBeforeReport.Kept] = []
+      var removed: [String] = []
+      var putBack: [String] = []
+    }
+    func plan() throws -> Plan {
+      var plan = Plan()
+      let layout = try PackageLayout(
+        describeJSON: Data(try Shell.capture(options.swift, ["package", "describe", "--type", "json"], in: withClone).utf8))
+      // For each target that is not a test target: its first source file with test code in it, if any.
+      var testCodeIn: [String: (target: String, file: String)?] = [:]
+      for change in try git.changedPaths(from: mergeBase, to: head) {
+        // A submodule is a commit of another repository, and which of its files a build would use is not in this one.
+        for commit in [mergeBase, head] where try git.entry(change.path, at: commit)?.type == "commit" {
+          plan.stop = "the change touches a submodule, \(change.path), which is not supported"
+          return plan
+        }
+        if Self.isManifest(change.path) {
+          plan.kept.append(.init(path: change.path, why: "manifest"))
+          continue
+        }
+        switch layout.ownership(of: change.path, removed: change.status == "D") {
+        case .unclear:
+          plan.stop =
+            "the package has a target at its root, and \(change.path) is no target's source or resource as the package is now, so "
+            + "whether it is the tests' cannot be told"
+          return plan
+        case .tests(let target):
+          plan.kept.append(.init(path: change.path, why: "test"))
+          plan.touched.append(TouchedTests(module: target.module, file: change.path))
+        case .noTarget:
+          // What it is for is not known, so it is not undone, and the output says that it was kept.
+          plan.kept.append(.init(path: change.path, why: "noTarget"))
+        case .notTests:
+          // Test code that is not a test target's: a class that tests inherit from, a test declared beside
+          // the code. Undone, it makes other tests of the ones that are kept. It can be in this file. Or
+          // this file can hold a test of a class that another file declares, of its target or of a target
+          // that one depends on.
+          if Self.isSourceCode(change.path) {
+            let versions = try [mergeBase, head].compactMap { try git.file(change.path, at: $0) }
+            if versions.contains(where: { Self.holdsTestCode(String(decoding: $0.bytes, as: UTF8.self)) }) {
+              plan.testCode.append((change.path, "it names XCTest or Testing in an import, as test code does"))
+            } else if let target = layout.target(of: change.path) {
+              if testCodeIn[target.name] == nil {
+                var found: (target: String, file: String)?
+                for (name, sources) in layout.withDependencies(target) where found == nil {
+                  let holder = sources.first { path in
+                    Self.isSourceCode(path)
+                      && ((try? String(contentsOf: withClone.appendingPathComponent(path), encoding: .utf8)).map(Self.holdsTestCode) ?? false)
+                  }
+                  if let holder { found = (name, holder) }
+                }
+                testCodeIn[target.name] = .some(found)
+              }
+              if let (holder, file) = testCodeIn[target.name] ?? nil {
+                let whose = holder == target.name ? "its target \(holder)" : "\(holder), a target that its target \(target.name) depends on,"
+                plan.testCode.append((change.path, "\(whose) has a file that names XCTest or Testing in an import, as test code does (\(file)), which this file can be part of"))
+              }
+            }
+          }
+          plan.undo.append(change.path)
+          if change.status == "A" { plan.removed.append(change.path) } else { plan.putBack.append(change.path) }
+        }
+      }
+      return plan
+    }
+    func nothingToUndo(_ plan: Plan) -> String {
+      let apart = plan.kept.contains { $0.why == "noTarget" }
+      return "the change touches no file but tests\(apart ? ", manifests and files that are no target's" : " and manifests"), so there is "
+        + "nothing to undo"
+    }
+    // A change with nothing to undo has nothing for this check, whatever a build would show. So nothing is
+    // built for it. If the files cannot be sorted before a build, or one of them stands in the way, the
+    // run goes on, and says below what a build says.
+    if let early = try? plan(), early.stop == nil, early.undo.isEmpty {
+      report.filesKept = early.kept
+      return finish(.notDeterminable, nothingToUndo(early))
+    }
+
     progress("Building and testing with the change")
     // The tests' lines go to standard output, and the build's and SwiftPM's own messages to standard error.
     // They are kept apart: in one file, a message can land in the middle of a test's line and hide its outcome.
@@ -218,73 +305,13 @@ public struct FailBeforeRun {
       return finish(.notDeterminable, "the project was not built in the folder this run made for it")
     }
 
-    // 2. What to undo: everything the change touched but its tests and the manifests.
-    let layout = try PackageLayout(
-      describeJSON: Data(try Shell.capture(options.swift, ["package", "describe", "--type", "json"], in: withClone).utf8))
-    var undo: [String] = []
-    var testCode: [(path: String, why: String)] = []
-    // For each target that is not a test target: its first source file with test code in it, if any.
-    var testCodeIn: [String: (target: String, file: String)?] = [:]
-    var touched: [TouchedTests] = []
-    for change in try git.changedPaths(from: mergeBase, to: head) {
-      // A submodule is a commit of another repository, and which of its files a build would use is not in this one.
-      for commit in [mergeBase, head] where try git.entry(change.path, at: commit)?.type == "commit" {
-        return finish(.notDeterminable, "the change touches a submodule, \(change.path), which is not supported")
-      }
-      if Self.isManifest(change.path) {
-        report.filesKept.append(.init(path: change.path, why: "manifest"))
-        continue
-      }
-      switch layout.ownership(of: change.path, removed: change.status == "D") {
-      case .unclear:
-        return finish(
-          .notDeterminable,
-          "the package has a target at its root, and \(change.path) is no target's source or resource as the package is now, so "
-            + "whether it is the tests' cannot be told")
-      case .tests(let target):
-        report.filesKept.append(.init(path: change.path, why: "test"))
-        touched.append(TouchedTests(module: target.module, file: change.path))
-      case .noTarget:
-        // What it is for is not known, so it is not undone, and the output says that it was kept.
-        report.filesKept.append(.init(path: change.path, why: "noTarget"))
-      case .notTests:
-        // Test code that is not a test target's: a class that tests inherit from, a test declared beside
-        // the code. Undone, it makes other tests of the ones that are kept. It can be in this file. Or
-        // this file can hold a test of a class that another file declares, of its target or of a target
-        // that one depends on.
-        if Self.isSourceCode(change.path) {
-          let versions = try [mergeBase, head].compactMap { try git.file(change.path, at: $0) }
-          if versions.contains(where: { Self.holdsTestCode(String(decoding: $0.bytes, as: UTF8.self)) }) {
-            testCode.append((change.path, "it names XCTest or Testing in an import, as test code does"))
-          } else if let target = layout.target(of: change.path) {
-            if testCodeIn[target.name] == nil {
-              var found: (target: String, file: String)?
-              for (name, sources) in layout.withDependencies(target) where found == nil {
-                let holder = sources.first { path in
-                  Self.isSourceCode(path)
-                    && ((try? String(contentsOf: withClone.appendingPathComponent(path), encoding: .utf8)).map(Self.holdsTestCode) ?? false)
-                }
-                if let holder { found = (name, holder) }
-              }
-              testCodeIn[target.name] = .some(found)
-            }
-            if let (holder, file) = testCodeIn[target.name] ?? nil {
-              let whose = holder == target.name ? "its target \(holder)" : "\(holder), a target that its target \(target.name) depends on,"
-              testCode.append((change.path, "\(whose) has a file that names XCTest or Testing in an import, as test code does (\(file)), which this file can be part of"))
-            }
-          }
-        }
-        undo.append(change.path)
-        if change.status == "A" { report.filesRemoved.append(change.path) } else { report.filesPutBack.append(change.path) }
-      }
-    }
-    guard !undo.isEmpty else {
-      let apart = report.filesKept.contains { $0.why == "noTarget" }
-      return finish(
-        .notDeterminable,
-        "the change touches no file but tests\(apart ? ", manifests and files that are no target's" : " and manifests"), so there is "
-          + "nothing to undo")
-    }
+    // 2. What to undo, again: the run above could have changed nothing of it, and the order of what is
+    // said stays what it was.
+    let planned = try plan()
+    (report.filesKept, report.filesRemoved, report.filesPutBack) = (planned.kept, planned.removed, planned.putBack)
+    if let stop = planned.stop { return finish(.notDeterminable, stop) }
+    let (undo, testCode, touched) = (planned.undo, planned.testCode, planned.touched)
+    guard !undo.isEmpty else { return finish(.notDeterminable, nothingToUndo(planned)) }
     // Which tests a touched test target has: `swift test`'s own list, of what was just built.
     var listed = Listed.notAsked
     if !touched.isEmpty {
