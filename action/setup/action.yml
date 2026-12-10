@@ -59,10 +59,10 @@ runs:
       run: |
         curl --fail --silent --show-error --location --output "$RUNNER_TEMP/swift.pkg" \
           "https://download.swift.org/swift-$SWIFT_RELEASE-release/xcode/swift-$SWIFT_RELEASE-RELEASE/swift-$SWIFT_RELEASE-RELEASE-osx.pkg"
-        # Signed by the Swift project, or it is not installed.
+        # Signed by the Swift project, or it is not installed. The line that names the signer is printed.
         pkgutil --check-signature "$RUNNER_TEMP/swift.pkg" > "$RUNNER_TEMP/signature.txt"
-        grep -q "Developer ID Installer: Swift Open Source (V9AUD2URP3)" "$RUNNER_TEMP/signature.txt"
         head -4 "$RUNNER_TEMP/signature.txt"
+        grep "Developer ID Installer: Swift Open Source (V9AUD2URP3)" "$RUNNER_TEMP/signature.txt"
         installer -pkg "$RUNNER_TEMP/swift.pkg" -target CurrentUserHomeDirectory
         rm "$RUNNER_TEMP/swift.pkg"
 
@@ -72,15 +72,23 @@ runs:
         SWIFT_RELEASE: ${{ steps.pins.outputs.swift }}
       run: |
         toolchain="$HOME/Library/Developer/Toolchains/swift-$SWIFT_RELEASE-RELEASE.xctoolchain"
-        echo "TOOLCHAINS=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$toolchain/Info.plist")" >> "$GITHUB_ENV"
+        # On a line of its own: a command inside the line that writes the name would fail unseen, and
+        # the steps that follow would use the runner's own Swift.
+        name=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$toolchain/Info.plist")
+        test -n "$name"
+        echo "TOOLCHAINS=$name" >> "$GITHUB_ENV"
 
     - name: Say which toolchain this is
       id: toolchain
       shell: bash
+      env:
+        SWIFT_RELEASE: ${{ steps.pins.outputs.swift }}
       run: |
-        swift --version
-        xcodebuild -version
-        echo "key=$( (swift --version; xcodebuild -version) 2>&1 | shasum | cut -c1-12)" >> "$GITHUB_OUTPUT"
+        (swift --version; xcodebuild -version) > "$RUNNER_TEMP/toolchain.txt" 2>&1
+        cat "$RUNNER_TEMP/toolchain.txt"
+        # The pinned release, or nothing is built with it.
+        grep -q -F "(swift-$SWIFT_RELEASE-RELEASE)" "$RUNNER_TEMP/toolchain.txt"
+        echo "key=$(shasum < "$RUNNER_TEMP/toolchain.txt" | cut -c1-12)" >> "$GITHUB_OUTPUT"
 
     # The key has the toolchain in it: the Swift that built the tool, and the Xcode whose SDK it was
     # built with.
