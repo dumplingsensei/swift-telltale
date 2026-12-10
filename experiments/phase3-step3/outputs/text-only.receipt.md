@@ -11,5 +11,5 @@ reads it, that part of the change was not tried.
 
 ## With a small change on each changed line
 
-No line was added or changed in a source file, so there was no line to try a small change on. This check looks at source lines only, and says nothing
-of the other files of the change.
+No line was added or changed in a source file, so there was no line to try a small change on, and this check, which looks at source lines only, says
+nothing of the other files of the change.
