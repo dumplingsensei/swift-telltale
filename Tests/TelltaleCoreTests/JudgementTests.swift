@@ -299,6 +299,38 @@ private let logs: [String: TestLog] = [
     #expect(report.summary().contains("not determinable  1"))
   }
 
+  @Test func theSummarySaysWhenNoSourceLineChanged() {
+    // Written out, and not taken from the code: a test that read the sentence from where the code keeps
+    // it would pass whatever the sentence said.
+    let sentence = "No line was added or changed in a source file, so nothing was built and no line was tried."
+
+    // What `telltale mutants` gives for a change to a test file only: judged, with no run of the unchanged
+    // project and no line in a source file.
+    var testsOnly = MutantsReport(status: .judged, commit: "c", mergeBase: "b", testArguments: [])
+    testsOnly.counts.lines.changedInTestFiles = 3
+    let summary = testsOnly.summary()
+    #expect(summary.contains(sentence))
+    #expect(summary.contains("Lines added or changed in source files: 0"))
+    #expect(summary.contains("not counted: 3 in test files, 0 in other Swift files"))
+
+    // A run of the unchanged project: something was built, whatever the count of lines.
+    var built = testsOnly
+    built.baseline = .init(tests: 4, skipped: 0)
+    #expect(!built.summary().contains(sentence))
+
+    // A line in a source file.
+    var sourceLine = testsOnly
+    sourceLine.counts.lines.changedInSourceFiles = 1
+    #expect(!sourceLine.summary().contains(sentence))
+
+    // Nothing judged: its reason is said, and not this.
+    var nothingJudged = testsOnly
+    nothingJudged.status = .nothingJudged
+    nothingJudged.reason = "the unchanged project does not build"
+    #expect(!nothingJudged.summary().contains(sentence))
+    #expect(nothingJudged.summary().contains("No mutant was judged: the unchanged project does not build."))
+  }
+
   @Test func theReportIsScrubbedWhereItQuotesTheMachine() {
     var report = MutantsReport(status: .nothingJudged, commit: "c", mergeBase: "b", testArguments: ["-Xswiftc", "-I/w/inc"])
     report.reason = "no mutant could be blamed: /w/attempt-1/P_plan.noindex/S.swift is odd"
