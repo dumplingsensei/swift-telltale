@@ -56,6 +56,15 @@ jobs:
       # From the base branch, like the tool: the Xcode, the Swift toolchain and the mutation tool, and
       # how the last two are kept in the cache. A run on the default branch makes those caches for every
       # pull request (caches.yml).
+      - name: Look for the setup in the base branch
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+        run: |
+          if [ ! -f base/action/setup/action.yml ] || [ ! -f base/action/checks.sh ]; then
+            echo "::error title=The base branch cannot check this pull request::The tool, its scripts and the setup are taken from the base branch, and $BASE_REF does not have them. A pull request is checked when its base branch has what the default branch has in action/."
+            exit 1
+          fi
+
       - name: Set up, from the base branch
         id: setup
         uses: ./base/action/setup
