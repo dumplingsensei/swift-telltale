@@ -53,10 +53,12 @@ makes its caches on the default branch. One pull request's first run
 with them took two and a quarter minutes, where one without took nine.
 Five of its six expectations pass. The third fails: the first run that
 was to make the caches kept none, and a second one, after a change, did
-(`experiments/phase3-step2/REPORT.md`). Step 3 is merged, and waits for the run on GitHub that shows it: a
-change with nothing for the checks to look at is no longer built, and
-its receipt says so in a sentence
-(`experiments/phase3-step3/ACCEPTANCE.md`). Update this line whenever the state changes, so the file stays the place to start from.
+(`experiments/phase3-step2/REPORT.md`). Step 3 of Phase 3 is done: a change with nothing for the checks to
+look at is no longer built, and its receipt says so in a sentence. On
+GitHub the two checks took 5 seconds for such a pull request, where they
+took 67. Nine of its ten expectations pass. The sixth fails, and was
+wrong about what the tool did before
+(`experiments/phase3-step3/REPORT.md`). The next step is not chosen. Update this line whenever the state changes, so the file stays the place to start from.
 
 This file is the brief for whoever picks the project up, agent or human, with no
 other context. It records what we are building, why, what is already known, and
@@ -788,7 +790,42 @@ Open after step 2:
   about.
 - The two checks take a minute to say that a change to no source file
   has nothing to check. With the sentence the receipt should say that in,
-  above, this is one step.
+  above, this is one step. Done in step 3, below.
+
+Step 3 is done (2026-12-10). Full report:
+`experiments/phase3-step3/REPORT.md`.
+
+- Both checks sort the files of the change before they build, by the
+  package's description, which takes a second. `telltale mutants` ends
+  there if no changed line is in a source file, and
+  `telltale fail-before` if nothing would be undone. The receipt says
+  one sentence for such a change, with no list and no table.
+- On GitHub, a pull request that changes no source file: 5 seconds for
+  the two checks where it was 67, and 1 minute 19 seconds for the job
+  where it was 2 minutes 15. One run of each.
+- Nine of ten expectations pass. The sixth says that `telltale mutants`
+  ends with status 1 on a manifest that does not compile, as before. It
+  ends with 2 and no output, before this step and after it.
+- For a change that ends early, telltale no longer says whether the
+  project builds, whether its tests pass, or whether the mutation tool
+  runs. And the files are sorted by the manifest the commit has: what a
+  run of the tests writes over it is no longer seen.
+- This step's own pull request, of 152 changed source lines, took nine
+  and a half minutes, eight and a half of them the two checks. What a
+  run takes goes with the small changes that are tried.
+
+Open after step 3:
+
+- A manifest that does not compile: `telltale mutants` ends with status
+  2, and by the script a workflow's run then fails with no receipt.
+  "Nothing judged, the unchanged project does not build" would be the
+  receipt's to say. Not tried on GitHub.
+- The function that runs a whole check has no unit test, in either
+  check. The receipt of this step's own pull request says so of 34 of
+  36 lines.
+- telltale is built from the base branch in every run, 42 seconds of
+  the 79 that a run with nothing to check takes.
+- A change to tests only was tried on this machine and not on GitHub.
 
 The brief for the phase, as first written: Run on pull requests, read
 configuration from the base branch, post one comment that updates in place.
