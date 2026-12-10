@@ -1,0 +1,53 @@
+19:23:29.115 | Set up job | Cache mode: write
+19:23:29.660 | Check out the branch | ##[group]Run actions/checkout@v4
+19:23:31.643 | Set up, which makes what the cache does not have | ##[group]Run ./base/action/setup
+19:23:31.650 | Set up, which makes what the cache does not have | ##[start-action display=Say what is pinned;id=setup.pins]
+19:23:31.655 | Set up, which makes what the cache does not have | ##[group]Run # The release of Swift the checks were made and tried with.
+19:23:31.691 | Set up, which makes what the cache does not have | ##[start-action display=Choose the newest Xcode the runner has, for its SDK;id=setup.__run]
+19:23:31.695 | Set up, which makes what the cache does not have | ##[group]Run newest=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1)
+19:23:31.776 | Set up, which makes what the cache does not have | ##[start-action display=Look for the Swift toolchain in the cache;id=setup.swift]
+19:23:31.788 | Set up, which makes what the cache does not have | ##[group]Run actions/cache@v4
+19:23:31.971 | Set up, which makes what the cache does not have | Cache hit for: swift-6.4.2-macOS-ARM64
+19:23:38.467 | Set up, which makes what the cache does not have | Cache Size: ~1324 MB (1388008355 B)
+19:23:52.343 | Set up, which makes what the cache does not have | Cache restored successfully
+19:23:52.402 | Set up, which makes what the cache does not have | Cache restored from key: swift-6.4.2-macOS-ARM64
+19:23:52.419 | Set up, which makes what the cache does not have | ##[start-action display=Install the Swift toolchain;id=setup.__run_2]
+19:23:52.421 | Set up, which makes what the cache does not have | ##[start-action display=Use that toolchain in every step that follows;id=setup.__run_3]
+19:23:52.423 | Set up, which makes what the cache does not have | ##[group]Run toolchain="$HOME/Library/Developer/Toolchains/swift-$SWIFT_RELEASE-RELEASE.xctoolchain"
+19:23:52.473 | Set up, which makes what the cache does not have | ##[start-action display=Say which toolchain this is;id=setup.toolchain]
+19:23:52.475 | Set up, which makes what the cache does not have | ##[group]Run (swift --version; xcodebuild -version) > "$RUNNER_TEMP/toolchain.txt" 2>&1
+19:23:55.730 | Set up, which makes what the cache does not have | Apple Swift version 6.4.2 (swift-6.4.2-RELEASE)
+19:23:55.730 | Set up, which makes what the cache does not have | Xcode 26.3
+19:23:55.730 | Set up, which makes what the cache does not have | Build version 17C529
+19:23:55.788 | Set up, which makes what the cache does not have | ##[start-action display=Look for the mutation tool in the cache;id=setup.mutator]
+19:23:55.793 | Set up, which makes what the cache does not have | ##[group]Run actions/cache@v4
+19:23:56.004 | Set up, which makes what the cache does not have | Cache hit for: swift-mutator-29ed9407-macOS-ARM64-775126a7c505
+19:23:56.134 | Set up, which makes what the cache does not have | Cache Size: ~8 MB (7869834 B)
+19:23:56.199 | Set up, which makes what the cache does not have | Cache restored successfully
+19:23:56.207 | Set up, which makes what the cache does not have | Cache restored from key: swift-mutator-29ed9407-macOS-ARM64-775126a7c505
+19:23:56.211 | Set up, which makes what the cache does not have | ##[start-action display=Build the mutation tool;id=setup.__run_4]
+19:23:56.213 | Set up, which makes what the cache does not have | ##[start-action display=Say what telltale is built from;id=setup.telltale-source]
+19:23:56.214 | Set up, which makes what the cache does not have | ##[group]Run root=$(cd "$GITHUB_ACTION_PATH/../.." && pwd)
+19:23:56.283 | Set up, which makes what the cache does not have | At b65645144818e8eaed1bb7bbed511bb94d21edbb, telltale is built from:
+19:23:56.283 | Set up, which makes what the cache does not have | 100644 blob a60ee4b3ac44f0b8c11c8f9a37a86f86125b68b1	Package.swift
+19:23:56.283 | Set up, which makes what the cache does not have | Sources 0004719070f1c7067efd36670e579f57829f6be2
+19:23:56.283 | Set up, which makes what the cache does not have | ##[start-action display=Look for telltale in the cache;id=setup.telltale]
+19:23:56.288 | Set up, which makes what the cache does not have | ##[group]Run actions/cache@v4
+19:23:56.500 | Set up, which makes what the cache does not have | Cache not found for input keys: telltale-53fed48197501daf-macOS-ARM64-775126a7c505
+19:23:56.503 | Set up, which makes what the cache does not have | ##[start-action display=Build telltale;id=setup.__run_5]
+19:23:56.506 | Set up, which makes what the cache does not have | ##[group]Run cd "$ROOT"
+19:24:33.995 | Set up, which makes what the cache does not have | Build complete! (26.34 sec)
+19:24:36.107 | Set up, which makes what the cache does not have | ##[start-action display=Say what was made;id=setup.made]
+19:24:36.109 | Set up, which makes what the cache does not have | ##[group]Run test -x "$GITHUB_WORKSPACE/mutator/swift-mutator"
+19:24:36.148 | Set up, which makes what the cache does not have | Made in this run: telltale.
+19:24:36.148 | Set up, which makes what the cache does not have | telltale is from b65645144818e8eaed1bb7bbed511bb94d21edbb, built in this run.
+19:24:36.154 | Say what the caches are of | ##[group]Run echo "Of $(git -C base rev-parse HEAD), on $GITHUB_REF."
+19:24:36.182 | Say what the caches are of | Of b65645144818e8eaed1bb7bbed511bb94d21edbb, on refs/heads/main.
+19:24:36.182 | Say what the caches are of | Made in this run: telltale.
+19:24:36.196 | Post Set up, which makes what the cache does not have | ##[start-action display=Look for telltale in the cache;id=__10bd2555-1ae4-4e4e-863d-14ec3efc03fb.telltale]
+19:24:36.598 | Post Set up, which makes what the cache does not have | Cache saved with key: telltale-53fed48197501daf-macOS-ARM64-775126a7c505
+19:24:36.603 | Post Set up, which makes what the cache does not have | ##[start-action display=Look for the mutation tool in the cache;id=__10bd2555-1ae4-4e4e-863d-14ec3efc03fb.mutator]
+19:24:36.702 | Post Set up, which makes what the cache does not have | Cache hit occurred on the primary key swift-mutator-29ed9407-macOS-ARM64-775126a7c505, not saving cache.
+19:24:36.704 | Post Set up, which makes what the cache does not have | ##[start-action display=Look for the Swift toolchain in the cache;id=__10bd2555-1ae4-4e4e-863d-14ec3efc03fb.swift]
+19:24:36.788 | Post Set up, which makes what the cache does not have | Cache hit occurred on the primary key swift-6.4.2-macOS-ARM64, not saving cache.
+19:24:37.468 | Complete job | ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

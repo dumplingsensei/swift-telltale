@@ -1,14 +1,14 @@
 {
  "summary": {
-  "JSON files under experiments/ that are no output of the two checks": 69,
+  "JSON files under experiments/ that are no output of the two checks": 77,
   "of them not read as JSON": [],
-  "receipts": 148,
-  "made by both": 72,
+  "receipts": 151,
+  "made by both": 75,
   "refused by both alike": 76,
   "refused otherwise": [],
-  "receipt.json and receipt.sarif the same": 72,
-  "receipt.md the same": 65,
-  "receipt.md as Q2 allows": 72,
+  "receipt.json and receipt.sarif the same": 75,
+  "receipt.md the same": 68,
+  "receipt.md as Q2 allows": 75,
   "receipt.md not as Q2 allows": [],
   "changed lines longer than the width": [],
   "summaries with more lines than main's": []
@@ -1723,6 +1723,38 @@
    ]
   },
   {
+   "case": "experiments/phase3-step5/runs/run1-artifact/fail-before.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    20,
+    20
+   ]
+  },
+  {
+   "case": "experiments/phase3-step5/runs/run1-artifact/mutants.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    27,
+    27
+   ]
+  },
+  {
    "case": "experiments/phase3/by-hand/mutants.json with fail-before.json",
    "status": [
     0,
@@ -1849,6 +1881,22 @@
     36,
     36
    ]
+  },
+  {
+   "case": "experiments/phase3-step5/runs/run1-artifact/mutants.json with fail-before.json",
+   "status": [
+    0,
+    0
+   ],
+   "jsonAndSarifSame": true,
+   "mdSame": true,
+   "mdAsExpected": true,
+   "changedLines": 0,
+   "longestChangedLine": 0,
+   "lines": [
+    36,
+    36
+   ]
   }
  ],
  "notTaken": {
@@ -1920,6 +1968,14 @@
   "experiments/phase3-step4/runs/run1-annotations.json": "schema none",
   "experiments/phase3-step4/runs/run3-annotations.json": "schema none",
   "experiments/phase3-step4/runs/runs.json": "schema none",
-  "experiments/phase3-step5/comparison.json": "schema none"
+  "experiments/phase3-step5/comparison.json": "schema none",
+  "experiments/phase3-step5/runs/caches-after-run2.json": "schema none",
+  "experiments/phase3-step5/runs/caches-after-run3.json": "schema none",
+  "experiments/phase3-step5/runs/pr25-comments-after-run1.json": "schema none",
+  "experiments/phase3-step5/runs/pr26-comments-after-run3.json": "schema none",
+  "experiments/phase3-step5/runs/run1-annotations.json": "schema none",
+  "experiments/phase3-step5/runs/run1-artifact/receipt/receipt.json": "schema telltale.receipt/2",
+  "experiments/phase3-step5/runs/run3-annotations.json": "schema none",
+  "experiments/phase3-step5/runs/runs.json": "schema none"
  }
 }

@@ -63,8 +63,13 @@ telltale is kept in the cache, by the contents of what its build reads,
 and the run on the default branch that makes the caches makes it too.
 One pull request with nothing to check took 44 seconds for its job,
 where the last one before it took 79. All eight of its expectations
-pass (`experiments/phase3-step4/REPORT.md`). The next step is not
-chosen. Update this line whenever the state changes, so the file stays the place to start from.
+pass (`experiments/phase3-step4/REPORT.md`). Step 5 of Phase 3 is
+done: a check's reason is one code span where its line fits, a backtick
+with a combining mark no longer ends a code span early, a telltale from
+the cache checked a change with source lines, and a change to
+`Sources/` alone started the run that makes the caches. All ten of its
+expectations pass (`experiments/phase3-step5/REPORT.md`). The next step
+is not chosen. Update this line whenever the state changes, so the file stays the place to start from.
 
 This file is the brief for whoever picks the project up, agent or human, with no
 other context. It records what we are building, why, what is already known, and
@@ -871,13 +876,50 @@ Open after step 4:
 
 - The two checks took 13 seconds in the run with telltale from the
   cache, and 4 and 5 in two runs that built it first. A guess, not
-  tried: the first compile of a manifest on a fresh runner.
-- The receipt cuts a long reason into two code spans.
+  tried: the first compile of a manifest on a fresh runner. Seen again
+  in step 5, below.
+- The receipt cuts a long reason into two code spans. Done in step 5,
+  below, for a reason whose line fits; one that does not is still cut.
 - A run with nothing to check now spends half its time on the setup,
   most of it fetching the toolchain's cache of 1.3 GB.
 - A telltale from the cache has not yet checked a change with source
   lines, and the start of `caches.yml` by a change to `Sources/` alone
-  has not been seen.
+  has not been seen. Both seen in step 5, below.
+
+Step 5 is done (2026-12-11). Full report:
+`experiments/phase3-step5/REPORT.md`.
+
+- A reason after "Not determinable." or "Nothing was judged." is one
+  code span where the whole line fits in the summary's width, 150, now
+  named once as `Receipt.lineWidth`, and cut as before where it does
+  not.
+- `Receipt.code` counts backticks by Unicode scalar, as Markdown does. A
+  backtick with a combining mark after it is one Swift character that
+  is not "`", and it ended a fence of one early, so that what followed
+  in the project's text could be read as Markdown. That was so before
+  this step, for any quoted text. A review of the code found it.
+- Of 151 receipts of every kept output of the two checks, made by
+  main's tool and by this step's: 75 made by both, the same
+  `receipt.json` and `receipt.sarif` in 75, and 7 summaries different in
+  one reason line each. 76 refused by both alike.
+- On GitHub: this step's own pull request, with source lines, was
+  checked by main's telltale from the cache and gave the verdicts it
+  gave on this machine: 16 of 16 small changes, on 6 of the 24 changed
+  source lines, of which 11 are blank or comment and 7 have no small
+  change. Its merge started `caches.yml`
+  through `Sources/` alone, which kept the key written down before. The
+  next pull request read it, and its comment has the reason as one
+  span.
+
+Open after step 5:
+
+- The two checks are slow when telltale comes from the cache: 7.5 and
+  5.2 seconds, after 6.9 and 6.0 in step 4, against 1.9 and 2.5 where it
+  was built on the runner first. 2 of 2 runs, against 1 of 1. Both
+  checks are slow, not only the first, which does not fit something
+  done once on a runner. Not looked into.
+- Fetching the toolchain's cache took 37.3 seconds in one run, and 14.2
+  to 20.4 in five others.
 
 The brief for the phase, as first written: Run on pull requests, read
 configuration from the base branch, post one comment that updates in place.

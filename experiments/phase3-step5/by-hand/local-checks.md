@@ -13,8 +13,8 @@ ones, `aReasonThatFitsOnItsLineIsOneCodeSpan` and
 With `Receipt.swift` as main has it and the tests of this step, the
 tests build, and the two new tests fail on 6 expectations:
 
-- the reason of a change with nothing to undo, 104 characters, as one
-  span;
+- the reason of a change with nothing to undo, 107 characters, as one
+  span (this said 104 until a review of the report counted it);
 - a reason of 126 characters, which makes a line of exactly 150, as one
   span;
 - a reason of 109 characters after "**Nothing was judged.**" as one span;

@@ -1,0 +1,63 @@
+19:25:14.405 | Set up job | Cache mode: write
+19:25:15.070 | Check out the base branch, for the tool and the configuration | ##[group]Run actions/checkout@v4
+19:25:16.598 | Check out the pull request's head commit | ##[group]Run actions/checkout@v4
+19:25:18.103 | Look for the setup in the base branch | ##[group]Run if [ ! -f base/action/setup/action.yml ] || [ ! -f base/action/checks.sh ]; then
+19:25:18.417 | Set up, from the base branch | ##[group]Run ./base/action/setup
+19:25:18.421 | Set up, from the base branch | ##[start-action display=Say what is pinned;id=setup.pins]
+19:25:18.425 | Set up, from the base branch | ##[group]Run # The release of Swift the checks were made and tried with.
+19:25:18.463 | Set up, from the base branch | ##[start-action display=Choose the newest Xcode the runner has, for its SDK;id=setup.__run]
+19:25:18.465 | Set up, from the base branch | ##[group]Run newest=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1)
+19:25:18.537 | Set up, from the base branch | ##[start-action display=Look for the Swift toolchain in the cache;id=setup.swift]
+19:25:18.543 | Set up, from the base branch | ##[group]Run actions/cache@v4
+19:25:18.727 | Set up, from the base branch | Cache hit for: swift-6.4.2-macOS-ARM64
+19:25:24.861 | Set up, from the base branch | Cache Size: ~1324 MB (1388008355 B)
+19:25:32.924 | Set up, from the base branch | Cache restored successfully
+19:25:32.971 | Set up, from the base branch | Cache restored from key: swift-6.4.2-macOS-ARM64
+19:25:32.984 | Set up, from the base branch | ##[start-action display=Install the Swift toolchain;id=setup.__run_2]
+19:25:32.986 | Set up, from the base branch | ##[start-action display=Use that toolchain in every step that follows;id=setup.__run_3]
+19:25:32.988 | Set up, from the base branch | ##[group]Run toolchain="$HOME/Library/Developer/Toolchains/swift-$SWIFT_RELEASE-RELEASE.xctoolchain"
+19:25:33.032 | Set up, from the base branch | ##[start-action display=Say which toolchain this is;id=setup.toolchain]
+19:25:33.034 | Set up, from the base branch | ##[group]Run (swift --version; xcodebuild -version) > "$RUNNER_TEMP/toolchain.txt" 2>&1
+19:25:36.330 | Set up, from the base branch | Apple Swift version 6.4.2 (swift-6.4.2-RELEASE)
+19:25:36.330 | Set up, from the base branch | Xcode 26.3
+19:25:36.330 | Set up, from the base branch | Build version 17C529
+19:25:36.377 | Set up, from the base branch | ##[start-action display=Look for the mutation tool in the cache;id=setup.mutator]
+19:25:36.381 | Set up, from the base branch | ##[group]Run actions/cache@v4
+19:25:36.579 | Set up, from the base branch | Cache hit for: swift-mutator-29ed9407-macOS-ARM64-775126a7c505
+19:25:36.725 | Set up, from the base branch | Cache Size: ~8 MB (7869834 B)
+19:25:36.774 | Set up, from the base branch | Cache restored successfully
+19:25:36.781 | Set up, from the base branch | Cache restored from key: swift-mutator-29ed9407-macOS-ARM64-775126a7c505
+19:25:36.784 | Set up, from the base branch | ##[start-action display=Build the mutation tool;id=setup.__run_4]
+19:25:36.785 | Set up, from the base branch | ##[start-action display=Say what telltale is built from;id=setup.telltale-source]
+19:25:36.788 | Set up, from the base branch | ##[group]Run root=$(cd "$GITHUB_ACTION_PATH/../.." && pwd)
+19:25:36.856 | Set up, from the base branch | At b65645144818e8eaed1bb7bbed511bb94d21edbb, telltale is built from:
+19:25:36.856 | Set up, from the base branch | 100644 blob a60ee4b3ac44f0b8c11c8f9a37a86f86125b68b1	Package.swift
+19:25:36.856 | Set up, from the base branch | Sources 0004719070f1c7067efd36670e579f57829f6be2
+19:25:36.857 | Set up, from the base branch | ##[start-action display=Look for telltale in the cache;id=setup.telltale]
+19:25:36.861 | Set up, from the base branch | ##[group]Run actions/cache@v4
+19:25:37.033 | Set up, from the base branch | Cache hit for: telltale-53fed48197501daf-macOS-ARM64-775126a7c505
+19:25:37.104 | Set up, from the base branch | Cache Size: ~0 MB (511637 B)
+19:25:37.116 | Set up, from the base branch | Cache restored successfully
+19:25:37.124 | Set up, from the base branch | Cache restored from key: telltale-53fed48197501daf-macOS-ARM64-775126a7c505
+19:25:37.127 | Set up, from the base branch | ##[start-action display=Build telltale;id=setup.__run_5]
+19:25:37.128 | Set up, from the base branch | ##[start-action display=Say what was made;id=setup.made]
+19:25:37.130 | Set up, from the base branch | ##[group]Run test -x "$GITHUB_WORKSPACE/mutator/swift-mutator"
+19:25:37.161 | Set up, from the base branch | Made in this run: nothing, the cache had all three.
+19:25:37.161 | Set up, from the base branch | telltale is from the cache: a build of the manifests and Sources that b65645144818e8eaed1bb7bbed511bb94d21edbb has.
+19:25:37.168 | Use the telltale of the setup | ##[group]Run echo "TELLTALE=$TELLTALE" >> "$GITHUB_ENV"
+19:25:37.206 | Use the telltale of the setup | telltale is from the cache: a build of the manifests and Sources that b65645144818e8eaed1bb7bbed511bb94d21edbb has. The base of the pull request is b65645144818e8eaed1bb7bbed511bb94d21edbb.
+19:25:37.211 | Run the two checks and make the receipt | ##[group]Run bash base/action/checks.sh "$TELLTALE" "$MUTATOR" "$PWD/project" "$(git -C base rev-parse HEAD)" \
+19:25:44.724 | Run the two checks and make the receipt | telltale mutants ended with status 0
+19:25:49.878 | Run the two checks and make the receipt | telltale fail-before ended with status 1
+19:25:49.887 | Run the two checks and make the receipt | The receipt is made.
+19:25:49.895 | Show the receipt | ##[group]Run # The receipt quotes the project. The runner is told not to take a line of it for a command.
+19:25:49.956 | Mark the lines no test noticed | ##[group]Run "$TELLTALE" annotations --receipt out/receipt/receipt.json
+19:25:49.995 | Post the receipt on the pull request | ##[group]Run bash base/action/comment.sh "$GITHUB_REPOSITORY" "26" out/receipt/receipt.md \
+19:25:51.499 | Keep the receipt and the checks' outputs | ##[group]Run actions/upload-artifact@v4
+19:25:52.306 | Post Set up, from the base branch | ##[start-action display=Look for telltale in the cache;id=__2be0ba73-7ea1-4cab-af95-1437252d8bc9.telltale]
+19:25:52.407 | Post Set up, from the base branch | Cache hit occurred on the primary key telltale-53fed48197501daf-macOS-ARM64-775126a7c505, not saving cache.
+19:25:52.409 | Post Set up, from the base branch | ##[start-action display=Look for the mutation tool in the cache;id=__2be0ba73-7ea1-4cab-af95-1437252d8bc9.mutator]
+19:25:52.514 | Post Set up, from the base branch | Cache hit occurred on the primary key swift-mutator-29ed9407-macOS-ARM64-775126a7c505, not saving cache.
+19:25:52.516 | Post Set up, from the base branch | ##[start-action display=Look for the Swift toolchain in the cache;id=__2be0ba73-7ea1-4cab-af95-1437252d8bc9.swift]
+19:25:52.653 | Post Set up, from the base branch | Cache hit occurred on the primary key swift-6.4.2-macOS-ARM64, not saving cache.
+19:25:53.731 | Complete job | ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
