@@ -7,6 +7,8 @@
   "branch": "phase3-step4-telltale-cache",
   "commit": "46124ed",
   "conclusion": "success",
+  "attempt": 1,
+  "run_created": "2026-12-10T18:07:49Z",
   "job_started": "2026-12-10T18:07:52Z",
   "job_ended": "2026-12-10T18:09:04Z",
   "job_seconds": 72,
@@ -101,6 +103,167 @@
     "conclusion": "success",
     "seconds": 1
    }
+  ],
+  "pull_request": 23,
+  "pull_request_opened": "2026-12-10T18:07:44Z"
+ },
+ {
+  "n": 2,
+  "run": 48615652783,
+  "workflow": "telltale caches",
+  "event": "push",
+  "branch": "main",
+  "commit": "7a1be4a",
+  "conclusion": "success",
+  "attempt": 1,
+  "run_created": "2026-12-10T18:23:37Z",
+  "job_started": "2026-12-10T18:23:40Z",
+  "job_ended": "2026-12-10T18:25:00Z",
+  "job_seconds": 80,
+  "steps": [
+   {
+    "name": "Set up job",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Check out the branch",
+    "conclusion": "success",
+    "seconds": 2
+   },
+   {
+    "name": "Set up, which makes what the cache does not have",
+    "conclusion": "success",
+    "seconds": 74
+   },
+   {
+    "name": "Say what the caches are of",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Post Set up, which makes what the cache does not have",
+    "conclusion": "success",
+    "seconds": 1
+   },
+   {
+    "name": "Post Check out the branch",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Complete job",
+    "conclusion": "success",
+    "seconds": 1
+   }
   ]
+ },
+ {
+  "n": 3,
+  "run": 48616086743,
+  "workflow": "telltale",
+  "event": "pull_request",
+  "branch": "phase3-step4-report",
+  "commit": "8ce2bfa",
+  "conclusion": "success",
+  "attempt": 1,
+  "run_created": "2026-12-10T18:25:48Z",
+  "job_started": "2026-12-10T18:25:51Z",
+  "job_ended": "2026-12-10T18:26:35Z",
+  "job_seconds": 44,
+  "steps": [
+   {
+    "name": "Set up job",
+    "conclusion": "success",
+    "seconds": 1
+   },
+   {
+    "name": "Check out the base branch, for the tool and the configuration",
+    "conclusion": "success",
+    "seconds": 2
+   },
+   {
+    "name": "Check out the pull request's head commit",
+    "conclusion": "success",
+    "seconds": 1
+   },
+   {
+    "name": "Look for the setup in the base branch",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Set up, from the base branch",
+    "conclusion": "success",
+    "seconds": 22
+   },
+   {
+    "name": "Say what no cache had",
+    "conclusion": "skipped",
+    "seconds": 0
+   },
+   {
+    "name": "Use the telltale of the setup",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Build telltale from the base branch, since its setup does not",
+    "conclusion": "skipped",
+    "seconds": 0
+   },
+   {
+    "name": "Run the two checks and make the receipt",
+    "conclusion": "success",
+    "seconds": 13
+   },
+   {
+    "name": "Show the receipt",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Mark the lines no test noticed",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Post the receipt on the pull request",
+    "conclusion": "success",
+    "seconds": 2
+   },
+   {
+    "name": "Keep the receipt and the checks' outputs",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Keep the logs of a run that failed",
+    "conclusion": "skipped",
+    "seconds": 0
+   },
+   {
+    "name": "Post Set up, from the base branch",
+    "conclusion": "success",
+    "seconds": 1
+   },
+   {
+    "name": "Post Check out the pull request's head commit",
+    "conclusion": "success",
+    "seconds": 0
+   },
+   {
+    "name": "Post Check out the base branch, for the tool and the configuration",
+    "conclusion": "success",
+    "seconds": 1
+   },
+   {
+    "name": "Complete job",
+    "conclusion": "success",
+    "seconds": 0
+   }
+  ],
+  "pull_request": 24,
+  "pull_request_opened": "2026-12-10T18:25:44Z"
  }
 ]
