@@ -11,8 +11,11 @@ GitHub.
 **All ten expectations pass.**
 
 - The reason of a change with nothing to undo is one code span in the
-  comment of pull request 26, on a line of 131 characters. In every
-  comment of steps 3 and 4 it was two.
+  comment of pull request 26, on a line of 131 characters. In the three
+  comments of steps 3 and 4 that have it, it was two spans, on a line of
+  133. The reason is 107 characters. `ACCEPTANCE.md` says 104, and a
+  line of 127: that was miscounted, and so was a comment in the new
+  test, which is put right.
 - A telltale from the cache checked a change with source lines, this
   step's own, and gave the verdict of each of its 16 small changes and
   the result of the other check that main's tool gave on this machine.
@@ -30,14 +33,14 @@ GitHub.
 | Expectation | Result | Evidence |
 |---|---|---|
 | Q1. The unit tests | pass | 143 of 143. The two new tests build with `Receipt.swift` as main has it and fail there, on 6 expectations (`by-hand/local-checks.md`) |
-| Q2. Only the reasons change | pass | 148 receipts, of every kept output of the two checks alone and of each pair: 72 made by both tools, 76 refused by both with the same message, 0 otherwise. Of the 72, `receipt.json` and `receipt.sarif` the same bytes in 72; `receipt.md` the same in 65, and in 7 different in one reason line each, where main's tool made two spans and this step's one (`comparison.json`) |
+| Q2. Only the reasons change | pass | 151 receipts, of every kept output of the two checks alone and of each pair, run again after run 1's outputs were kept: 75 made by both tools, 76 refused by both with the same message, 0 otherwise. Of the 75, `receipt.json` and `receipt.sarif` the same bytes in 75; `receipt.md` the same in 68, and in 7 different in one reason line each, where main's tool made two spans and this step's one (`comparison.json`). The run before, at 86b0d3d, had 148 and gave the same 7 |
 | Q3. No line made longer than the width | pass | Of the 7 changed lines the longest is 134 characters. No summary has more lines than main's |
-| Q4. Main's tool on this change, on this machine | pass | At 86b0d3d: 16 small changes, 16 killed; the tests notice, 2 of 143 failing without the change, the two new tests |
-| Q5. This step's own pull request | pass | Run 1, on pull request 25: "the cache had all three", telltale of main from the cache under `telltale-9a0cdc6e2c8da843-…`. Ended well, one comment. Its kept `mutants.json` gives the verdict Q4 gave for 16 of 16 small changes, and its `fail-before.json` the same tests as Q4's (`runs/run1-artifact/`) |
+| Q4. Main's tool on this change, on this machine | pass | At 86b0d3d: 24 lines added or changed in source files, of which 11 blank or comment only, 7 with no small change, and 6 with 16 small changes in all, 16 of 16 killed. The tests notice: 2 of 143 fail without the change, the two new tests |
+| Q5. This step's own pull request | pass | Run 1, on pull request 25: "the cache had all three", telltale of main from the cache under `telltale-9a0cdc6e2c8da843-…`. Ended well, one comment. Its kept `mutants.json` gives the verdict Q4 gave for 16 of 16 small changes, on the same 6 of 24 lines, and its `fail-before.json` the same tests as Q4's (`runs/run1-artifact/`) |
 | Q6. The merge starts `caches.yml` | pass | Run 2, started by the push of the merge, b656451. Of the files the merge changes, only `Sources/TelltaleCore/Receipt.swift` is among those that start it. "Made in this run: telltale.", the other two found, and `telltale-53fed48197501daf-macOS-ARM64-775126a7c505` kept: the key written down from 86b0d3d (`runs/caches-after-run2.json`) |
 | Q7. The report's pull request | pass | Run 3, on pull request 26, opened 31 s after run 2 kept the cache: telltale found under that key, nothing made. The comment's reason line is one span, 131 characters (`runs/pr26-comments-after-run3.json`) |
 | Q8. The two checks in run 3 | pass: seen again | 7.5 s to `telltale mutants` ending, 5.2 s more to `telltale fail-before` ending. Both at least 5 s, which the rule calls seen again |
-| Q9. Nothing private | pass | The kept records were searched for paths of this machine and an address: none. The outputs of the two checks and the comparison name files by their path in this repository |
+| Q9. Nothing private | pass | The kept records were searched for paths of this machine and an address: none. The comments, annotations and lists of caches name this repository, its runs, pull requests and commits, by their URLs among other things, as step 4's records do. This repository is the project, private now and to be made public; no other private repository is named |
 | Q10. The runs were few | pass | 3 of the 3 it allows. See the table below |
 
 `runs/` holds the record of the three runs (`runs.json`), the lines of
@@ -56,8 +59,13 @@ runs 2 and 3, and the outputs run 1 kept.
 - **`Receipt.lineWidth`**, 150, names the width once; `wrapped` uses it.
 - **`Receipt.code` counts backticks as Unicode scalars**, as Markdown
   does, for its fence and for whether a text needs a space inside it.
-  This changes every code span the receipt makes of a text with a
-  backtick that has a combining mark after it, and no other.
+  The addendum to `ACCEPTANCE.md` says that a text with no backtick
+  followed by a combining mark does not change. A review of this report
+  found that too broad either way. A text that starts or ends with a
+  space or backtick followed by a combining mark now has a space inside
+  each fence, which Markdown takes out again, so it reads the same. And
+  a text with such a backtick keeps its fence where a longer run of
+  plain backticks already decides it. No kept output has either.
 - **Two unit tests**, through `Receipt(...).markdown()` and
   `Receipt.code`, which main has.
 - **`compare.py`**, the runner of Q2 and Q3, with its output,
@@ -160,14 +168,34 @@ findings. All five were right.
 With the fixes, main's tool on the change gave 16 small changes, all
 killed, where it gave 9, all killed, before them.
 
+A review of this report, on 2026-12-11, made seven findings. All seven
+were right, and each is dealt with above:
+
+1. `comparison.json` was of 148 receipts, made before run 1's outputs
+   were kept in `runs/`, so it was not of every kept output. It was run
+   again: 151, with the same result for each of the 148.
+2. Q9 said less than the records hold: they name this repository. It
+   now says so, as step 4's report did.
+3. "A reason too long for its line is tried by the unit tests only" was
+   wrong: 18 kept reasons are too long, and are cut as before.
+4. What the change to `Receipt.code` changes was put too narrowly. See
+   "What was built".
+5. "Three times as long or more" was not so: the two checks together
+   took 2.9 times as long, and the second check alone 2.0 and 2.3 times.
+6. The reason is 107 characters and its line in steps 3 and 4 was 133,
+   not 104 and 127.
+7. The count of small changes was given without the lines it is of.
+
 ## Limits
 
 - **Each new thing was seen once on GitHub**: one reason in one comment,
   one change of source lines checked with a telltale from the cache,
   one start of `caches.yml` by `Sources/`.
-- **A reason too long for its line**, and a backtick with a combining
-  mark, are tried by the unit tests only. No kept output has either.
-- **76 of the 148 kept outputs were read by neither tool**: older
+- **A backtick with a combining mark** is tried by the unit tests
+  only. No kept output has one. A reason too long for its line is in
+  the kept outputs: of the 30 reason lines in the 75 receipts made, 18
+  are still cut, and are the same as main's.
+- **76 of the 151 kept outputs were read by neither tool**: older
   schemas of fail-before's output, which this version of the receipt
   does not read. That both refused them alike is all Q2 says of them.
 - **A line is counted in characters, not in how wide it shows.** A
@@ -176,9 +204,11 @@ killed, where it gave 9, all killed, before them.
 
 ## Open after this step
 
-- The two checks take three times as long or more when telltale comes
-  from the cache: seen in 2 of 2 such runs, against 1 of 1 run where it
-  was built on the runner first. Not looked into.
+- The two checks are slower when telltale comes from the cache: 12.9
+  and 12.7 seconds together, 2.9 times the 4.4 of the one run where it
+  was built on the runner first. `telltale mutants` took 3.6 and 4.0
+  times as long, `telltale fail-before` 2.3 and 2.0 times. 2 of 2 such
+  runs, against 1 of 1. Not looked into.
 - Fetching the toolchain's cache took 37.3 seconds in one run and 14.2
   to 20.4 in five others.
 - Carried from step 4: GitHub's warning of Node.js 20, in every run.

@@ -149,7 +149,7 @@ import Testing
       let check = FailBeforeReport(result: .notDeterminable, reason: reason, commit: "c", mergeBase: "b", testArguments: [])
       return try Receipt(mutants: nil, failBefore: check).markdown().split(separator: "\n").map(String.init)
     }
-    // The reason a change with nothing to undo is given, of 104 characters: before, two spans.
+    // The reason a change with nothing to undo is given, of 107 characters: before, two spans.
     let nothingToUndo =
       "the change touches no file but tests, manifests and files that are no target's, so there is nothing to undo"
     #expect(try summary(nothingToUndo).contains("**Not determinable.** `\(nothingToUndo)`"))

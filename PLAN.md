@@ -879,7 +879,7 @@ Open after step 4:
   tried: the first compile of a manifest on a fresh runner. Seen again
   in step 5, below.
 - The receipt cuts a long reason into two code spans. Done in step 5,
-  below.
+  below, for a reason whose line fits; one that does not is still cut.
 - A run with nothing to check now spends half its time on the setup,
   most of it fetching the toolchain's cache of 1.3 GB.
 - A telltale from the cache has not yet checked a change with source
@@ -898,13 +898,15 @@ Step 5 is done (2026-12-11). Full report:
   is not "`", and it ended a fence of one early, so that what followed
   in the project's text could be read as Markdown. That was so before
   this step, for any quoted text. A review of the code found it.
-- Of 148 receipts of every kept output of the two checks, made by
-  main's tool and by this step's: 72 made by both, the same
-  `receipt.json` and `receipt.sarif` in 72, and 7 summaries different in
+- Of 151 receipts of every kept output of the two checks, made by
+  main's tool and by this step's: 75 made by both, the same
+  `receipt.json` and `receipt.sarif` in 75, and 7 summaries different in
   one reason line each. 76 refused by both alike.
 - On GitHub: this step's own pull request, with source lines, was
   checked by main's telltale from the cache and gave the verdicts it
-  gave on this machine, 16 of 16. Its merge started `caches.yml`
+  gave on this machine: 16 of 16 small changes, on 6 of the 24 changed
+  source lines, of which 11 are blank or comment and 7 have no small
+  change. Its merge started `caches.yml`
   through `Sources/` alone, which kept the key written down before. The
   next pull request read it, and its comment has the reason as one
   span.
