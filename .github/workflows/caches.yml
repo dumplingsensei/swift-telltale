@@ -3,13 +3,19 @@
 # the first run of every pull request installs the Swift toolchain and builds the mutation tool.
 #
 # It runs when a push to the default branch changes the setup or this file, and when it is started by
-# hand. Start it by hand when a run for a pull request says that it built what no cache had: a cache
-# that was not read for seven days is removed, and a new Xcode on the runner changes the key of one.
+# hand. Start it by hand, on the default branch, when a run for a pull request says that it built what
+# no cache had: a cache that was not read for seven days is removed, and a new Xcode on the runner
+# changes the key of one.
+#
+# A run that ends well has made what was missing. The caches are kept after the last step, and a cache
+# that could not be kept is a warning of the run and not a failure: the list of the repository's
+# caches says whether they are there.
 name: telltale caches
 
 on:
   push:
-    # The default branch, by its name: a cache of another branch is not read by pull requests.
+    # The default branch, by its name. A pull request's run reads the caches of the default branch
+    # and of its own base branch, and of no other.
     branches: [main]
     paths:
       - action/setup/**
@@ -43,6 +49,11 @@ jobs:
       - name: Say what the caches are of
         env:
           BUILT: ${{ steps.setup.outputs.built }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           echo "Of $(git -C base rev-parse HEAD), on $GITHUB_REF."
           echo "Made in this run: ${BUILT:-nothing, the cache had both}."
+          # Started by hand on another branch, which is a way to try a change to the setup.
+          if [ "$GITHUB_REF" != "refs/heads/$DEFAULT_BRANCH" ]; then
+            echo "::warning title=These caches are not the default branch's::This run was on $GITHUB_REF. Its caches are read by runs on that branch and by pull requests whose base it is, and by no other. The caches every pull request reads are made by a run on $DEFAULT_BRANCH."
+          fi

@@ -105,3 +105,27 @@ anything of this step is worth keeping.
   This step's own pull request is the case: so it is two, one on the
   other, and the second one's base has the setup.
 - **The workflow file is the pull request's own**, as in step 1.
+
+## Added after a review of the code, before any run
+
+The expectations above stand as written. A review of the code, made
+before anything was pushed, found these of the plan for trying them:
+
+- **The commits of this step have `[skip ci]` in their messages**, so
+  that the first pull request starts no run of the workflow as it is.
+  C2 needs the last commit of the second pull request to be without it.
+  C3 needs the first pull request to be merged with a merge commit, whose
+  own message has no such mark. Whether GitHub then looks at the commits
+  inside the merge is not known. If no run starts, C3 fails as written:
+  the workflow is then started by hand, which is its other way in, and
+  the report says so.
+- **A run of the workflow that makes the caches can end well and have
+  kept none.** A cache is kept after the last step, and one that could
+  not be kept is a warning. C3 is judged by the list of the repository's
+  caches, as it says, and not by how the run ended.
+- **A pull request whose base branch has no setup cannot be checked.**
+  The workflow as it was had the setup in itself. The run fails, with an
+  error that says why.
+- **Started by hand on another branch, the workflow makes caches of that
+  branch**, which only pull requests to it read. The run says so in a
+  warning.
