@@ -1,0 +1,33 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "f4b57dcef8e16c2529d4e0311d7e66bc9afdcc4d",
+  "filesKept" : [
+    {
+      "path" : "Tests/ArgumentParserEndToEndTests/SubcommandEndToEndTests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "a1cc40d99d901750781bae37f546a9b86a7702dd",
+  "reason" : "the change touches Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift, which is no test target's, and it names XCTest or Testing in an import, as test code does (1 of the 1 files to undo are such). Undone, it could make other tests of those that are kept, so the two runs would not be known to be of the same tests",
+  "result" : "notDeterminable",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 571,
+    "withTheChange" : 571
+  }
+}

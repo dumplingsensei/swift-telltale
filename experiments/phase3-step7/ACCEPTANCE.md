@@ -260,3 +260,29 @@ history the copy has is the one written here. Decision 27 says so too.
   is run by hand, which is also the first run to read `job.workflow_sha`,
   so the step stops there if it is empty; one pull request is opened and
   its comment and log are read for S8; then the other four.
+
+## S9's bounds, set after S3 and before any run on GitHub
+
+Nothing above is changed. S3 ran on 2026-12-11 on this machine, an Apple
+M4 Pro with 12 cores, with four jobs. What it gave is in `local/`: each
+pull request's two outputs and receipt, and `local/times.jsonl`. Both
+checks of one pull request took 89 to 323 seconds; the longest check was
+911's mutants, 197 seconds. The runner, `macos-15`, has three cores of an
+M1. Step 6 saw it take one to two and a half times as long as this
+machine for checks with nothing to build, which says little about a
+build. The bounds:
+
+- **Each check** on the runner takes at most four times as long as it
+  did here, from the step's start to the line that says it ended, as the
+  run's log stamps them.
+- **Each job** takes at most 30 minutes, with the caches made before it.
+  Its limit is 45.
+- **Each comment** has the receipt's lines and three more, the marker, a
+  blank line and the last line, and no more than 50 lines in all: one
+  screen.
+
+The last of these is known now to fail for one: 908's receipt has 55
+lines here, so its comment would have 58. Most of them are the same
+reason given again for each of its seven changes, none of which could be
+built. It is set at a screen all the same, since that is the question
+the step asks; it is not set to what the receipts turned out to be.

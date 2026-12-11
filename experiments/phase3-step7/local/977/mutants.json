@@ -1,0 +1,248 @@
+{
+  "attempts" : [
+    {
+      "ended" : "ran",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "sameInInstrumentedBuild" : true,
+    "skipped" : 0,
+    "tests" : 575
+  },
+  "commit" : "eabd1e2f40b8c58f9b0f6f1bf0e744eb7745a6f0",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 20,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 56,
+      "changedInTestFiles" : 78,
+      "withMutants" : 6,
+      "withoutMutants" : 30
+    },
+    "mutants" : {
+      "killed" : 10,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 1,
+      "testedButNotReported" : 0,
+      "total" : 11
+    }
+  },
+  "coverage" : {
+    "filesNotUsed" : [
+
+    ],
+    "read" : false,
+    "whyNot" : "a segment of <work>/baseline/project/Sources/ArgumentParser/Parsing/ArgumentSet.swift is not five or six values of the kinds expected"
+  },
+  "files" : [
+    {
+      "changedLines" : 1,
+      "lines" : [
+
+      ],
+      "linesWithoutMutants" : [
+        [
+          18,
+          18
+        ]
+      ],
+      "path" : "Sources/ArgumentParser/Validators/ParsableArgumentsValidation.swift"
+    },
+    {
+      "changedLines" : 55,
+      "lines" : [
+        {
+          "line" : 19,
+          "mutants" : [
+            {
+              "after" : "\"\"",
+              "before" : "duplicateNames.map { entry in \"\"\" Multiple (\\(entry.count)) subcommands are named or aliased \\ \"\\(entry.name)\". \"\"\" }.joined(separator: \"\\n\")",
+              "blockEntered" : true,
+              "column" : 7,
+              "mutationOperator" : "ReplaceReturnValue",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "duplicateNames.map { entry in"
+        },
+        {
+          "line" : 43,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "countedNames[name] == nil",
+              "blockEntered" : true,
+              "column" : 12,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "verdict" : "killed"
+            },
+            {
+              "after" : "false",
+              "before" : "countedNames[name] == nil",
+              "blockEntered" : true,
+              "column" : 37,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "verdict" : "killed"
+            },
+            {
+              "after" : "removed line",
+              "before" : "orderedNames.append(name)",
+              "blockEntered" : true,
+              "column" : 66,
+              "mutationOperator" : "RemoveSideEffects",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "if countedNames[name] == nil { orderedNames.append(name) }"
+        },
+        {
+          "line" : 44,
+          "mutants" : [
+            {
+              "after" : "-=",
+              "before" : "+=",
+              "blockEntered" : true,
+              "column" : 40,
+              "mutationOperator" : "ChangeArithmeticOperator",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "countedNames[name, default: 0] += 1"
+        },
+        {
+          "line" : 49,
+          "mutants" : [
+            {
+              "after" : ">=",
+              "before" : ">",
+              "blockEntered" : true,
+              "column" : 39,
+              "mutationOperator" : "RelationalBoundary",
+              "verdict" : "killed"
+            },
+            {
+              "after" : "!=",
+              "before" : ">",
+              "blockEntered" : true,
+              "column" : 39,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "verdict" : "survived"
+            },
+            {
+              "after" : "false",
+              "before" : "$0 > 1",
+              "blockEntered" : true,
+              "column" : 42,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "verdict" : "killed"
+            },
+            {
+              "after" : "$0 > 1 ? nil :  (name, $0)",
+              "before" : "$0 > 1 ? (name, $0) : nil",
+              "blockEntered" : true,
+              "column" : 62,
+              "mutationOperator" : "SwapTernary",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "countedNames[name].flatMap { $0 > 1 ? (name, $0) : nil }"
+        },
+        {
+          "line" : 51,
+          "mutants" : [
+            {
+              "after" : "nil",
+              "before" : "duplicateNames.isEmpty ? nil : Error(duplicateNames: duplicateNames)",
+              "blockEntered" : true,
+              "column" : 12,
+              "mutationOperator" : "ReplaceReturnValue",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "return duplicateNames.isEmpty"
+        },
+        {
+          "line" : 53,
+          "mutants" : [
+            {
+              "after" : "duplicateNames.isEmpty ? Error(duplicateNames: duplicateNames) :  nil",
+              "before" : "duplicateNames.isEmpty ? nil : Error(duplicateNames: duplicateNames)",
+              "blockEntered" : true,
+              "column" : 46,
+              "mutationOperator" : "SwapTernary",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : ": Error(duplicateNames: duplicateNames)"
+        }
+      ],
+      "linesWithoutMutants" : [
+        [
+          14,
+          16
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          20,
+          25
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          30,
+          33
+        ],
+        [
+          35,
+          37
+        ],
+        [
+          40,
+          42
+        ],
+        [
+          45,
+          46
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          52,
+          52
+        ],
+        [
+          54,
+          55
+        ]
+      ],
+      "path" : "Sources/ArgumentParser/Validators/UniqueSubcommandNamesValidator.swift"
+    }
+  ],
+  "mergeBase" : "ef1ac3094ceffd3075da0686c5a9376134aaf3ca",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+
+  ],
+  "tool" : {
+    "executableSHA256" : "6fa643f53b31eeace9384a9ffbed99f268b128ea6248f463c5d77e392faf9eaa",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407",
+    "version" : "0.1.0"
+  }
+}
