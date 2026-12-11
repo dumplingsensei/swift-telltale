@@ -1141,9 +1141,11 @@ Triage, for the later stage:
     `apple/swift-argument-parser`, which Phase 0 sampled. It is a copy
     of that package in a new public repository under the owner's
     account, not a fork on GitHub, so that no pull request can go to
-    the package by mistake; its licence and history are kept. Its pull
-    requests replay merged pull requests of Phase 0's sample, whose
-    answers are known. It calls this repository's workflow as a
+    the package by mistake; its licence is kept. Its pull requests
+    replay merged pull requests of Phase 0's sample, whose answers are
+    known. It keeps the upstream files and not their history: each
+    branch is new commits that hold the files of an upstream commit,
+    the owner's choice after the code was merged. It calls this repository's workflow as a
     reusable workflow, pinned by commit.
 28. On the public repository, a pull request from a fork starts no run
     until the owner approves it, for every outside contributor and not
