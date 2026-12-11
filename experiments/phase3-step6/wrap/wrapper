@@ -1,0 +1,23 @@
+#!/bin/bash
+# Runs the real command this file stands in for, and adds a line for the call to $WRAP_LOG:
+#   name, depth, start, end (seconds since the epoch), status, folder, arguments
+# It is put on PATH as `git` and `swift`, and given to the checks in place of telltale, by links of those
+# names to it. The real ones are named by WRAP_REAL_GIT, WRAP_REAL_SWIFT and WRAP_REAL_TELLTALE. A call
+# made inside another wrapped call has a depth one more than it.
+name=$(basename "$0")
+case $name in
+  git) real=$WRAP_REAL_GIT ;;
+  swift) real=$WRAP_REAL_SWIFT ;;
+  telltale) real=$WRAP_REAL_TELLTALE ;;
+  *) echo "wrapper: nothing is named for $name" >&2; exit 127 ;;
+esac
+depth=${WRAP_DEPTH:-0}
+now() { perl -MTime::HiRes=time -e 'printf "%.3f", time'; }
+start=$(now)
+WRAP_DEPTH=$((depth + 1)) "$real" "$@"
+status=$?
+end=$(now)
+# One line, whatever the arguments hold: tabs and line ends in them become spaces.
+arguments=$(printf '%s ' "$@" | tr '\t\n' '  ')
+printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$name" "$depth" "$start" "$end" "$status" "$PWD" "${arguments% }" >> "$WRAP_LOG"
+exit $status
