@@ -233,11 +233,15 @@ extension Receipt {
   /// of a check. The summary is to be posted where the code under review was
   /// written by the party being reviewed, so none of it may be read as
   /// Markdown. In a code span nothing is: no link, heading, image, HTML or
-  /// mention. A line break or control character becomes a space, the text is
-  /// cut to a length, and the span is fenced with more backticks than the
-  /// text holds in a row.
+  /// mention. A line break, a control character or a control of direction
+  /// becomes a space, the text is cut to a length, and the span is fenced
+  /// with more backticks than the text holds in a row.
   static func code(_ text: String, atMost limit: Int = 90) -> String {
-    var plain = String(text.map { $0.isNewline || $0.unicodeScalars.contains { $0.properties.generalCategory == .control } ? " " : $0 })
+    var plain = String(
+      text.map { character in
+        character.isNewline || turnsText(character)
+          || character.unicodeScalars.contains { $0.properties.generalCategory == .control } ? " " : character
+      })
     if plain.count > limit { plain = plain.prefix(limit - 1) + "…" }
     if plain.allSatisfy({ $0 == " " }) { return "(nothing)" }
     // Backticks are counted as Markdown reads them, one Unicode scalar each. A Swift character is not one: a
@@ -255,11 +259,34 @@ extension Receipt {
     return fence + pad + plain + pad + fence
   }
 
+  /// The controls of the direction text is shown in: the Arabic letter mark,
+  /// the left-to-right and right-to-left marks, the embeddings and overrides
+  /// and the end of one, and the isolates and the end of one. Each is a
+  /// format character and not a control, so the test for control characters
+  /// lets it through. Inside a code span one can still reorder how the text
+  /// beside the span is shown, so that a line of the summary reads as what it
+  /// does not say. None is passed on: in recorded text each becomes a space.
+  static let directionControls: Set<Unicode.Scalar> = [
+    "\u{061C}", "\u{200E}", "\u{200F}", "\u{202A}", "\u{202B}", "\u{202C}", "\u{202D}", "\u{202E}", "\u{2066}", "\u{2067}",
+    "\u{2068}", "\u{2069}",
+  ]
+
+  /// Whether a character of recorded text holds a control of direction.
+  static func turnsText(_ character: Character) -> Bool {
+    character.unicodeScalars.contains { directionControls.contains($0) }
+  }
+
+  /// Recorded text with each line break and control of direction made a space,
+  /// as `quoted` and `reasonLine` take it before they cut it into words.
+  static func flattened(_ text: String) -> String {
+    String(text.map { $0.isNewline || turnsText($0) ? " " : $0 })
+  }
+
   /// A message of a check or of the compiler, as code spans: one if it is
   /// short, and several, cut at spaces, if it is long, so that a line can be
   /// broken between them.
   static func quoted(_ text: String, atMost limit: Int = 400) -> String {
-    var plain = String(text.map { $0.isNewline ? " " : $0 })
+    var plain = flattened(text)
     if plain.count > limit { plain = plain.prefix(limit - 1) + "…" }
     var spans: [String] = []
     var current = ""
@@ -278,9 +305,9 @@ extension Receipt {
   /// span where the whole line fits in `lineWidth`, and is cut into several
   /// by `quoted` where it does not, so that the line can be broken.
   static func reasonLine(_ lead: String, _ reason: String) -> String {
-    // Its spaces as `quoted` leaves them: a line break is a space, and spaces in a row, at its start or at its end
-    // are not kept, so that a reason reads the same whether it is cut or not.
-    let words = String(reason.map { $0.isNewline ? " " : $0 }).split(separator: " ").joined(separator: " ")
+    // Its spaces as `quoted` leaves them: a line break or a control of direction is a space, and spaces in a row, at
+    // its start or at its end are not kept, so that a reason reads the same whether it is cut or not.
+    let words = flattened(reason).split(separator: " ").joined(separator: " ")
     let whole = lead + code(words, atMost: lineWidth)
     return whole.count <= lineWidth ? whole : lead + quoted(reason)
   }

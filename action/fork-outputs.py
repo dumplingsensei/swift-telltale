@@ -11,10 +11,19 @@ ended, as GitHub gives them in the workflow_run event. <out folder> must not be 
 and mutants.json and fail-before.json are written into it and nowhere else.
 
 The pull request is found by asking GitHub, and not the artifact: of the open pull requests of
-<repository> whose head is that repository and branch, exactly one must have the head commit. GitHub
-lists the artifacts of every attempt of a run, so only those the attempt made are looked at: the ones
-made since GitHub says it started. Of those, exactly one must be named telltale-receipt, of at most
-20 MB. It is read in memory and never unpacked to disk, and of it only mutants.json and
+<repository> whose head is that repository and branch, exactly one must have the head commit.
+
+Then GitHub is asked for the run as it is now, which must have the head commit. If it is at a later
+attempt than the event names, the run was run again: that attempt is under way or done, and its own
+event is the one that posts, so nothing is posted for this one. If it is at an earlier attempt, or
+gives none, the run is refused. GitHub lists the artifacts of every attempt of a run, so only those
+the attempt made are looked at: the ones made since GitHub says it started. What is left: GitHub gives
+these times to the second, so an artifact of the earlier attempt made in the same second as this
+attempt started would be counted as this one's. That ends in a refusal, as two are then found, or in
+a receipt of the same commit, as every attempt of a run is of its one head commit and each file is
+checked to be of it; never in a receipt of another commit.
+
+Of the artifacts the attempt made, exactly one must be named telltale-receipt, of at most 20 MB. It is read in memory and never unpacked to disk, and of it only mutants.json and
 fail-before.json at its top are read, each at most 1 MB unpacked. Each must be a JSON object whose
 "commit" is the head commit, with no string longer than 4096 characters, nothing nested deeper than
 32, and no number that is not finite. What is written is each object as it was read, written out
@@ -22,8 +31,9 @@ again by this script, compactly and in at most 1 MB, so that the tool that reads
 checked here, and is given no more than this allows.
 
 It ends with 0 when the two files are written, and when there is rightly nothing to post: no open pull
-request has that head, or more than one has, or the attempt kept no artifact. It ends with 1 when the
-artifact is there and is not what it should be, and when GitHub's API does not answer. It says why in
+request has that head, or more than one has, or the run has been run again since this attempt, or the
+attempt kept no artifact. It ends with 1 when the run is not as the event says, when the artifact is
+there and is not what it should be, and when GitHub's API does not answer. It says why in
 one sentence. For a workflow it writes post=true or post=false to GITHUB_OUTPUT, and the pull
 request's number as number=<n> when there is something to post.
 
@@ -231,6 +241,25 @@ def moment(value):
         return None
 
 
+def latest(repository, run, attempt, head):
+    """Nothing if GitHub has the run at a later attempt than `attempt` now. The run must have the head commit, and be at
+    that attempt or a later one."""
+    what = f"run {run}"
+    answer = pages(gh(["--method", "GET", f"repos/{repository}/actions/runs/{run}"], ONE_LIMIT, what), what)
+    one = answer[0] if len(answer) == 1 else None
+    if not (number(field(one, "id")) and one["id"] == int(run)):
+        raise Refused(f"GitHub's answer for {what} is not of that run.")
+    if field(one, "head_sha") != head:
+        raise Refused(f"GitHub gives run {run} another head commit than its event does, so nothing is posted.")
+    now = field(one, "run_attempt")
+    if not number(now) or now < int(attempt):
+        raise Refused(f"GitHub gives run {run} no attempt, or one before attempt {attempt} that its event names, so "
+                      "nothing is posted.")
+    if now > int(attempt):
+        raise Nothing(f"Run {run} is at attempt {now} and this event is of attempt {attempt}, so nothing is posted: a later "
+                      "attempt of the run is under way or done, and its own event is the one that posts.")
+
+
 def started(repository, run, attempt):
     """When GitHub says the attempt of the run started."""
     what = f"attempt {attempt} of run {run}"
@@ -246,9 +275,10 @@ def started(repository, run, attempt):
     return when
 
 
-def artifact(repository, run, attempt):
+def artifact(repository, run, attempt, head):
     """The zip of the one artifact named telltale-receipt that the attempt of the run made, as bytes, or Nothing if it
-    made none."""
+    made none or the run has been run again since."""
+    latest(repository, run, attempt, head)
     since = started(repository, run, attempt)
     what = f"the artifacts of run {run}"
     data = gh(["--method", "GET", f"repos/{repository}/actions/runs/{run}/artifacts", "-f", "per_page=100",
@@ -388,7 +418,7 @@ def main(arguments):
         raise Refused("The out folder is there already. Give one that is not.")
 
     found = pull_request(repository, head_repository, branch, head)
-    data = artifact(repository, run, attempt)
+    data = artifact(repository, run, attempt, head)
     try:
         archive = zipfile.ZipFile(io.BytesIO(data))
     except Exception:

@@ -8,10 +8,15 @@
     python3 experiments/phase3-step9/accept.py make-cases      # writes cases/k5/ again from step 7's outputs
 
 It runs the steps of .github/workflows/telltale-fork-comment.yml themselves, read from that file: each step's `if:`,
-`env:`, `with:` and `run:` text is taken as the file has it. A narrow reader takes the file's steps, and stops with an
-error if the file is not of the shape it knows. An `if:` it does not know, an expression it does not know, or a step
-that uses an action it has no stand-in for, is an error too, and the case it stops is failed. Each `run:` is run with
-bash -e, as GitHub runs a step with no shell named, with its `env:` filled from a made-up event. The actions are
+`env:`, `with:` and `run:` text is taken as the file has it. A narrow reader accounts for every line of the file: a
+comment or a blank line is passed over, a line of a step's script is run, and every other line is compared with what
+the runner expects, a second copy of the workflow's text kept here. A key it does not expect, at any level, stops it
+with an error, and so does a step's `if:` it does not know, an expression it does not know, or a step that uses an
+action it has no stand-in for; the case it stops is failed. The job's `if:` is read as GitHub reads it, for the case's
+made-up event, and a job it leaves out runs no step. Each `run:` is run with bash -e, as GitHub runs a step with no
+shell named, with its `env:` filled from a made-up event. Each step's output is then read as a runner reads it for
+commands: outside a block of stop-commands, a line it would take for a command must be one of the workflow's own, and
+no line may show text of the fork's files. The actions are
 stood in for: the checkout makes base/ a link to this repository, the setup gives this build of telltale, and the
 upload notes what would be kept. A fake `gh`, first on PATH, serves made-up answers of GitHub's API and records every
 call it gets, so that "nothing is posted" is seen as no POST, PATCH or DELETE recorded. The made-up artifacts are zips
@@ -29,7 +34,8 @@ K2 runs comment.sh as it was before this step, at the commit named below, and as
 and compares the calls and the comments' bytes.
 
 The runner checks itself too: it runs a case on copies of the workflow changed so that they should not pass, and
-each must fail.
+each must fail. Among them are a job's `if:` that GitHub would read otherwise, a key added that would make GitHub run
+the steps otherwise, and the receipt step without its stop of commands.
 
 What it makes is in .work/phase3-step9/, whose cases and zips it removes first. One line for each expectation,
 with its count of cases, and a line for each case under it. It ends with 1 if one is not met or is unknown. K1
@@ -70,6 +76,8 @@ ARTIFACT_ID = 99
 STARTED = "2026-12-12T10:00:00Z"
 MADE = "2026-12-12T10:20:00Z"
 EARLIER = "2026-12-12T09:30:00Z"
+# When an artifact of a later attempt was made, as GitHub gives it.
+LATER = "2026-12-12T11:20:00Z"
 HEAD_911 = "6a2c3e1265f7482cb99cf0405008de83d0861927"
 HEAD_908 = "6571a8555fc4b7956d007743b3c67bccd8a5f018"
 # The commit of main before this step, whose comment.sh is the one K2 compares with.
@@ -158,6 +166,12 @@ def still_answer(one, number=NUMBER, status=0):
     return answer
 
 
+def run_answer(attempt=1, head=HEAD_911):
+    """The run as GitHub has it now: at which attempt, and of which head commit."""
+    return {"method": "GET", "path": f"repos/{REPOSITORY}/actions/runs/{RUN}", "fields": {},
+            "stdout": json.dumps({"id": int(RUN), "run_attempt": attempt, "head_sha": head})}
+
+
 def attempt_answer(attempt=1, started=STARTED):
     return {"method": "GET", "path": f"repos/{REPOSITORY}/actions/runs/{RUN}/attempts/{attempt}", "fields": {},
             "stdout": json.dumps({"id": int(RUN), "run_attempt": attempt, "run_started_at": started})}
@@ -187,19 +201,23 @@ def comments_answer(stdout="", number=NUMBER):
     return {"method": "GET", "path": f"repos/{REPOSITORY}/issues/{number}/comments", "fields": {}, "stdout": stdout}
 
 
-def github(listing=None, artifacts=None, served=None, recheck=None, attempt=1, branch=BRANCH, more=()):
-    """GitHub's answers for one case: the open pull requests with the head, the attempt, its artifacts, the zip, the
-    pull request asked for again, and its comments. By default, the one pull request and 911's files."""
-    return [pulls_answer([pull()] if listing is None else listing, branch), attempt_answer(attempt),
+def github(listing=None, artifacts=None, served=None, recheck=None, attempt=1, branch=BRANCH, more=(), head=HEAD_911,
+           run_now=None):
+    """GitHub's answers for one case: the open pull requests with the head, the run as it is now, the attempt, its
+    artifacts, the zip, the pull request asked for again, and its comments. By default, the one pull request and 911's
+    files, and the run at the attempt asked for. `run_now`: what GitHub's answer for the run is to say instead."""
+    return [pulls_answer([pull()] if listing is None else listing, branch),
+            run_answer(**{"attempt": attempt, "head": head, **(run_now or {})}), attempt_answer(attempt),
             artifacts_answer([artifact()] if artifacts is None else artifacts),
             zip_answer(served or WORK / "zips" / "real-911.zip"),
             still_answer(pull() if recheck is None else recheck), comments_answer(), *more]
 
 
-def event(branch=BRANCH, head=HEAD_911, head_repository=HEAD_REPOSITORY, attempt=1):
-    """The part of a workflow_run event the workflow reads."""
-    return {"workflow_run": {"id": int(RUN), "run_attempt": attempt, "event": "pull_request", "head_branch": branch,
-                             "head_sha": head, "head_repository": {"full_name": head_repository}}}
+def event(branch=BRANCH, head=HEAD_911, head_repository=HEAD_REPOSITORY, attempt=1, kind="pull_request"):
+    """The part of a workflow_run event the workflow reads. A head repository of None is one GitHub gives as null."""
+    return {"workflow_run": {"id": int(RUN), "run_attempt": attempt, "event": kind, "head_branch": branch,
+                             "head_sha": head,
+                             "head_repository": None if head_repository is None else {"full_name": head_repository}}}
 
 
 def zipped(members):
@@ -252,25 +270,107 @@ class Shape(Exception):
 
 STEP_KEYS = ("name", "id", "if", "uses", "timeout-minutes", "with", "env", "run")
 
+# What the runner expects of the workflow, for every line that is not a comment, a blank line or a line of a step's
+# script. The lines up to the steps are compared one for one, and each step's keys and values in their order. This is a
+# second copy of the workflow's text on purpose: a change to the workflow has to be made here too, so that it is looked
+# at twice. Any key not here, at any level, stops the runner: defaults, env or a container for the workflow or the job,
+# a second job, a shell or a working directory for a step, an anchor or an alias.
+EXPECTED_HEAD = [
+    "name: telltale fork comment",
+    "on:",
+    "  workflow_run:",
+    "    workflows: [telltale]",
+    "    types: [completed]",
+    "permissions:",
+    "  contents: read",
+    "  actions: read",
+    "  pull-requests: write",
+    "jobs:",
+    "  comment:",
+    "    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name "
+    "!= github.repository",
+    "    runs-on: macos-15",
+    "    timeout-minutes: 30",
+    "    concurrency:",
+    "      group: telltale-fork-comment-${{ github.event.workflow_run.head_repository.full_name }}-"
+    "${{ github.event.workflow_run.head_branch }}-${{ github.event.workflow_run.head_sha }}",
+    "      cancel-in-progress: false",
+    "    steps:",
+]
+EVENT_ENV = [("HEAD_REPOSITORY", "${{ github.event.workflow_run.head_repository.full_name }}"),
+             ("HEAD_BRANCH", "${{ github.event.workflow_run.head_branch }}"),
+             ("HEAD_SHA", "${{ github.event.workflow_run.head_sha }}")]
+# A step's run is given as "|", which is all of it that is compared.
+EXPECTED_STEPS = [
+    [("name", "Check out the default branch, for the scripts and the setup"), ("uses", "actions/checkout@v4"),
+     ("with", [("ref", "${{ github.sha }}"), ("path", "base"), ("persist-credentials", "false")])],
+    [("name", "Find the pull request and take the two files from the run's artifact"), ("id", "outputs"),
+     ("env", [("GH_TOKEN", "${{ github.token }}"), ("RUN_ID", "${{ github.event.workflow_run.id }}"),
+              ("RUN_ATTEMPT", "${{ github.event.workflow_run.run_attempt }}"), *EVENT_ENV]),
+     ("run", "|")],
+    [("name", "Set up, from the default branch"), ("id", "setup"), ("if", "steps.outputs.outputs.post == 'true'"),
+     ("uses", "./base/action/setup")],
+    [("name", "Make the receipt from the two files"), ("id", "receipt"), ("if", "steps.outputs.outputs.post == 'true'"),
+     ("timeout-minutes", "5"), ("env", [("TELLTALE", "${{ steps.setup.outputs.telltale }}")]), ("run", "|")],
+    [("name", "Check that the pull request is still the one, right before posting"), ("id", "still"),
+     ("if", "steps.outputs.outputs.post == 'true'"),
+     ("env", [("GH_TOKEN", "${{ github.token }}"), ("NUMBER", "${{ steps.outputs.outputs.number }}"), *EVENT_ENV]),
+     ("run", "|")],
+    [("name", "Post the receipt on the pull request"), ("id", "post"), ("if", "steps.still.outputs.post == 'true'"),
+     ("env", [("GH_TOKEN", "${{ github.token }}"), ("NUMBER", "${{ steps.outputs.outputs.number }}"),
+              ("RUN_ID", "${{ github.event.workflow_run.id }}"), ("HEAD_SHA", "${{ github.event.workflow_run.head_sha }}")]),
+     ("run", "|")],
+    [("name", "Keep the receipt"), ("id", "keep"), ("if", "always() && steps.receipt.outcome == 'success'"),
+     ("uses", "actions/upload-artifact@v4"),
+     ("with", [("name", "telltale-receipt"), ("path", "${{ runner.temp }}/receipt/receipt.md"),
+               ("if-no-files-found", "error")])],
+]
 
-def workflow_steps(path):
-    """The steps of the one job of the workflow at `path`, as dictionaries of their keys. `with` and `env` are
-    dictionaries of plain strings, and `run` is the text of its block. Anything else in a step is refused."""
+
+def skipped(line):
+    """Whether a line outside a step's script is one the reader may pass over: blank, or a comment."""
+    return not line.strip() or line.lstrip(" ").startswith("#")
+
+
+def workflow_job(path, expected=True):
+    """The job of the workflow at `path`: its `if:` text and its steps, as dictionaries of their keys. `with` and `env`
+    are dictionaries of plain strings, and `run` is the text of its block. Every line is accounted for: one that is not
+    blank, a comment or a line of a step's script is compared with the expected text above, and anything the reader
+    does not know is refused. With `expected` false nothing is compared, for the runner's own check of what running the
+    steps catches."""
     lines = path.read_text().split("\n")
     if any("\t" in line for line in lines):
         raise Shape("the workflow has a tab in it")
     starts = [at for at, line in enumerate(lines) if line == "    steps:"]
-    if len(starts) != 1 or sum(line == "jobs:" for line in lines) != 1:
-        raise Shape("the workflow does not have one job with one list of steps")
-    steps, step, at = [], None, starts[0] + 1
+    if len(starts) != 1:
+        raise Shape("the workflow does not have one list of steps")
+    head = [line for line in lines[:starts[0] + 1] if not skipped(line)]
+    conditions = [line[len("    if: "):] for line in head if line.startswith("    if: ")]
+    if len(conditions) != 1:
+        raise Shape("the workflow's job does not have one if")
+    steps = workflow_steps(lines, starts[0] + 1)
+    if expected:
+        for at, (line, want) in enumerate(zip(head + [None] * len(EXPECTED_HEAD), EXPECTED_HEAD + [None] * len(head))):
+            if line != want:
+                raise Shape(f"the workflow's line {at + 1} before its steps, not counting comments and blank lines, is "
+                            f"{line!r} where the runner expects {want!r}")
+        shapes = [[(key, list(value.items()) if isinstance(value, dict) else ("|" if key == "run" else value))
+                   for key, value in step.items()] for step in steps]
+        for at, (shape, want) in enumerate(zip(shapes + [None] * len(EXPECTED_STEPS), EXPECTED_STEPS + [None] * len(shapes))):
+            if shape != want:
+                raise Shape(f"the workflow's step {at + 1} is {shape!r} where the runner expects {want!r}")
+    return {"if": conditions[0], "steps": steps}
+
+
+def workflow_steps(lines, at):
+    """The steps from line `at` on, to the end of the file. A line that is not a step's key, a value of its `with` or
+    `env`, a line of its script, a comment or blank stops the reader."""
+    steps, step = [], None
     while at < len(lines):
         line = lines[at]
         indent = len(line) - len(line.lstrip(" "))
         body = line[indent:]
-        if not body:
-            at += 1
-            continue
-        if indent == 6 and body.startswith("#"):
+        if skipped(line):
             at += 1
             continue
         if indent == 6 and body.startswith("- "):
@@ -306,8 +406,9 @@ def workflow_steps(path):
                 at += 1
             while block and not block[-1]:
                 block.pop()
-            if not block:
-                raise Shape(f"line {at} of the workflow gives an empty run")
+            # YAML takes a block's indent from its first line: one indented more would make the reader's lines others.
+            if not block or block[0].startswith(" "):
+                raise Shape(f"line {at} of the workflow gives an empty run, or one whose first line is not at its indent")
             step["run"] = "\n".join(block) + "\n"
         else:
             if not plain(value):
@@ -355,6 +456,170 @@ def filled(text, job):
     return EXPRESSION.sub(lambda found: expression(found.group(1), job), text)
 
 
+# ---------------------------------------------------------------------------------------------- the job's if
+
+
+def job_runs(condition, given_event):
+    """Whether GitHub runs the job for the event, as it reads the job's `if:`: with no status function in it, it is
+    success() and the condition, and success() holds for a job that needs none. What the condition may hold is what the
+    workflow's has: a property of github, a string in single quotes, ==, !=, &&, || and !, and parentheses."""
+    tokens, at = [], 0
+    for found in re.finditer(r" *(==|!=|&&|\|\||!|\(|\)|'(?:[^']|'')*'|[A-Za-z_][A-Za-z0-9_.-]*)", condition):
+        if found.start() != at:
+            break
+        tokens.append(found.group(1))
+        at = found.end()
+    if not tokens or condition[at:].strip():
+        raise Shape(f"the job's if holds what the runner does not read: {condition!r}")
+    context = {"github": {"event": given_event, "event_name": "workflow_run", "repository": REPOSITORY}}
+    at = [0]
+
+    def peek():
+        return tokens[at[0]] if at[0] < len(tokens) else None
+
+    def take():
+        at[0] += 1
+        return tokens[at[0] - 1]
+
+    def primary():
+        token = take() if peek() is not None else None
+        if token == "(":
+            value = either()
+            if take() != ")":
+                raise Shape(f"the job's if has a parenthesis that is not closed: {condition!r}")
+            return value
+        if token is not None and token.startswith("'"):
+            return token[1:-1].replace("''", "'")
+        if token is None or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.-]*", token) or token.split(".")[0] not in context:
+            raise Shape(f"the job's if names what the runner does not know: {token!r}")
+        value = context
+        for part in token.split("."):
+            value = value.get(part) if isinstance(value, dict) else None
+        return value
+
+    def compared():
+        left = primary()
+        if peek() in ("==", "!="):
+            operator = take()
+            same = equal(left, primary())
+            return same if operator == "==" else not same
+        return left
+
+    def negated():
+        if peek() == "!":
+            take()
+            return not truthy(negated())
+        return compared()
+
+    def both():
+        value = negated()
+        while peek() == "&&":
+            take()
+            right = negated()
+            value = right if truthy(value) else value
+        return value
+
+    def either():
+        value = both()
+        while peek() == "||":
+            take()
+            right = both()
+            value = value if truthy(value) else right
+        return value
+
+    value = either()
+    if at[0] != len(tokens):
+        raise Shape(f"the job's if has more than the runner reads: {condition!r}")
+    return truthy(value)
+
+
+def as_number(value):
+    """A value as GitHub's expressions make it a number to compare it with one of another type."""
+    if value is None:
+        return 0.0
+    if isinstance(value, bool):
+        return 1.0 if value else 0.0
+    if isinstance(value, (int, float)):
+        return float(value)
+    try:
+        return float(value.strip()) if value.strip() else 0.0
+    except ValueError:
+        return float("nan")
+
+
+def equal(left, right):
+    """== as GitHub's expressions have it: strings compared without regard to letters' case, and values of two types
+    compared as numbers."""
+    if isinstance(left, str) and isinstance(right, str):
+        return left.casefold() == right.casefold()
+    if left is None and right is None:
+        return True
+    return as_number(left) == as_number(right)
+
+
+def truthy(value):
+    if isinstance(value, float) and value != value:
+        return False
+    return value not in (None, False, 0, 0.0, "")
+
+
+# ---------------------------------------------------------------------------------------------- runner commands
+
+# The lines a step of the workflow may give that a runner takes for a command: fork-outputs.py's notices and errors,
+# with its own titles, the receipt step's error, and the receipt step's stop and resume lines, which are read apart.
+KNOWN_COMMAND = re.compile(r"::(notice|error) title=(A receipt is to be posted|No receipt is posted|"
+                           r"The pull request is still the one)::[^\r\n]+")
+STOP = re.compile(r"::stop-commands::(stop-[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12})")
+
+
+def command_faults(text, fork):
+    """What in a step's output a runner would read wrongly: a line it takes for a command that is not one of the
+    workflow's own, and a line that shows text of the fork's files, where commands are read. A runner reads a line for a
+    command once its leading spaces are taken off, and a command of the old form, ##[, anywhere in it. Between
+    ::stop-commands::<token> and ::<token>:: it reads none, and is looked at no further here. Lines are split as Python
+    splits them, at more breaks than a runner does, so that no line start a runner sees is missed."""
+    found, token = [], None
+    for number, line in enumerate(text.splitlines(), 1):
+        stripped = line.strip()
+        if token is not None:
+            if stripped.lower() == f"::{token}::".lower():
+                token = None
+            continue
+        stop = STOP.fullmatch(stripped)
+        if stop:
+            token = stop.group(1)
+            continue
+        if (stripped.startswith("::") or "##[" in line) and not KNOWN_COMMAND.fullmatch(stripped):
+            found.append(f"line {number} is a command that is not the workflow's: {line[:80]!r}")
+        shown = [piece for piece in fork if piece in line]
+        if shown:
+            found.append(f"line {number}, where commands are read, shows the fork's {shown[0][:40]!r}: {line[:80]!r}")
+    if token is not None:
+        found.append("a block of stop-commands is not ended, so the step's own commands after it are not read")
+    return found
+
+
+def fork_pieces(folder, more=()):
+    """Text of the fork's files as the first step took them, to look for where commands are read: each line of each
+    string in them of at least eight characters but the head commit, and the case's own markers."""
+    pieces = set(more)
+    for name in ("mutants.json", "fail-before.json"):
+        path = folder / name
+        if not path.exists():
+            continue
+        data = json.loads(path.read_text())
+        left = [data]
+        while left:
+            one = left.pop()
+            if isinstance(one, dict):
+                left += list(one.values())
+            elif isinstance(one, list):
+                left += one
+            elif isinstance(one, str) and one != data.get("commit"):
+                pieces |= {piece.strip() for piece in one.splitlines() if len(piece.strip()) >= 8}
+    return sorted(pieces)
+
+
 # The conditions the workflow's steps may have, and what each is, as GitHub reads it. One not here stops the case.
 CONDITIONS = {
     "steps.outputs.outputs.post == 'true'": lambda job: job["outputs"].get("outputs", {}).get("post") == "true",
@@ -386,12 +651,13 @@ def stand_in(step, given, job, case):
             raise Shape("the setup is given inputs, or comes before the checkout")
         return 0, {"telltale": str(TELLTALE)}
     if uses == "actions/upload-artifact@v4":
-        if given != {"name": "telltale-receipt", "path": str(job["runner-temp"] / "receipt"), "if-no-files-found": "error"}:
-            raise Shape(f"the upload is not of the receipt this run made, as telltale-receipt: {given}")
+        if given != {"name": "telltale-receipt", "path": str(job["runner-temp"] / "receipt" / "receipt.md"),
+                     "if-no-files-found": "error"}:
+            raise Shape(f"the upload is not of the summary this run made, as telltale-receipt: {given}")
         kept = Path(given["path"])
-        if not kept.is_dir() or not any(kept.iterdir()):
+        if kept.is_symlink() or not kept.is_file():
             return 1, {}
-        job["kept"] = sorted(str(path.relative_to(kept)) for path in kept.rglob("*"))
+        job["kept"] = [kept.name]
         return 0, {}
     raise Shape(f"a step uses an action the runner has no stand-in for: {uses}")
 
@@ -439,15 +705,24 @@ def try_sandbox():
                   f"{done.stderr.strip()[:200]!r}" if not good else "")
 
 
-def run_job(case, given_event, workflow=None):
-    """The job of the workflow, step by step, for the case. What each step did, and an error if the runner had to stop."""
+def run_job(case, given_event, workflow=None, expected=True):
+    """The job of the workflow, step by step, for the case, if its `if:` lets it run. What each step did, and an error
+    if the runner had to stop or a step's output would be read wrongly by a runner. `expected`: whether the workflow is
+    compared with what the runner expects of it."""
     folder = case["folder"]
     job = {"event": given_event, "sha": tool_commit(), "runner-temp": folder / "runner-temp", "outputs": {},
-           "outcome": {}, "failed": False, "steps": [], "kept": None, "error": None}
+           "outcome": {}, "failed": False, "steps": [], "kept": None, "error": None, "ids": None, "ran": None,
+           "commands": []}
     for name in ("work", "steps", "outputs", "runner-temp"):
         (folder / name).mkdir(exist_ok=True)
     try:
-        for index, step in enumerate(workflow_steps(workflow or WORKFLOW)):
+        read = workflow_job(workflow or WORKFLOW, expected)
+        steps = read["steps"]
+        job["ids"] = [step.get("id", f"step-{index}") for index, step in enumerate(steps)]
+        job["ran"] = job_runs(read["if"], given_event)
+        if not job["ran"]:
+            steps = []
+        for index, step in enumerate(steps):
             name = step.get("id", f"step-{index}")
             record = {"id": name, "name": step["name"], "ran": False, "status": None, "stdout": "", "stderr": ""}
             job["steps"].append(record)
@@ -477,9 +752,14 @@ def run_job(case, given_event, workflow=None):
                                           env={**os.environ, **case["env"], "GITHUB_OUTPUT": str(output),
                                                "GITHUB_REPOSITORY": REPOSITORY, "RUNNER_TEMP": str(job["runner-temp"]),
                                                **env})
-                    record.update(status=done.returncode, stdout=done.stdout.decode(), stderr=done.stderr.decode())
+                    record.update(status=done.returncode, stdout=done.stdout.decode(errors="replace"),
+                                  stderr=done.stderr.decode(errors="replace"))
                 except subprocess.TimeoutExpired:
                     record.update(status="timed out")
+                # As a runner reads them: what the fork's files hold, as the first step took them, is looked for.
+                fork = fork_pieces(job["runner-temp"] / "fork-outputs", case.get("fork", ()))
+                for stream in ("stdout", "stderr"):
+                    job["commands"] += [f"step {name}, {stream}: {one}" for one in command_faults(record[stream], fork)]
                 outputs = {}
                 for line in output.read_text().splitlines():
                     if "=" not in line or "<<" in line:
@@ -504,10 +784,13 @@ def result_of(job):
         return steps[name]["status"] if name in steps and steps[name]["ran"] else None
 
     first = steps.get("outputs", {})
-    error = job["error"]
-    if error is None and not {"outputs", "receipt", "still", "post", "keep"} <= set(steps):
-        error = "the workflow does not have the steps outputs, receipt, still, post and keep"
-    return {"error": error, "order": [record["id"] for record in job["steps"] if record["ran"]],
+    error = f"the runner stopped: {job['error']}" if job["error"] else None
+    if error is None and not {"outputs", "receipt", "still", "post", "keep"} <= set(job["ids"] or ()):
+        error = "the runner stopped: the workflow does not have the steps outputs, receipt, still, post and keep"
+    if error is None and job["commands"]:
+        error = f"a runner would read {len(job['commands'])} lines wrongly: " + "; ".join(job["commands"][:3])
+    return {"error": error, "job": {True: "ran", False: "skipped"}.get(job["ran"], "not read"),
+            "order": [record["id"] for record in job["steps"] if record["ran"]], "steps": steps,
             "status": status("outputs"), "stdout": first.get("stdout", ""), "stderr": first.get("stderr", ""),
             "outputs": first.get("outputs", {}) if first.get("ran") else {},
             "receipt": status("receipt"), "still": status("still"), "comment": status("post"),
@@ -583,7 +866,7 @@ def posts_once(result, case):
             and result["receipt"] == 0 and result["still"] == 0 and result["still-outputs"] == {"post": "true"}
             and result["comment"] == 0 and not result["killed"]
             and result["order"] == ["step-0", "outputs", "setup", "receipt", "still", "post", "keep"]
-            and result["kept"] == ["receipt.json", "receipt.md", "receipt.sarif"]
+            and result["kept"] == ["receipt.md"]
             and [(call["method"], call["path"]) for call in writes(case)]
             == [("POST", f"repos/{REPOSITORY}/issues/{NUMBER}/comments")])
 
@@ -602,7 +885,7 @@ def row(good, label, text):
 
 
 def stopped(result):
-    return f"; the runner stopped: {result['error']}" if result["error"] else ""
+    return f"; {result['error']}" if result["error"] else ""
 
 
 # ---------------------------------------------------------------------------------------------- K3
@@ -668,7 +951,7 @@ def k3():
                         f"writes; {result['still-said'].strip()}{stopped(result)}"))
         extras.append(good)
     answers = github()
-    answers[4] = still_answer(None, status=1)
+    answers[5] = still_answer(None, status=1)
     case = new_case("k3-extra-recheck-api-fails", answers)
     result = run_job(case, event())
     good = (result["error"] is None and result["still"] == 1 and result["comment"] is None and not writes(case)
@@ -677,6 +960,29 @@ def k3():
                     f"re-check status {result['still']}, {len(writes(case))} writes; {result['still-said'].strip()}"
                     f"{stopped(result)}"))
     extras.append(good)
+    # The job's if, as GitHub reads it, for made-up events: only a pull request's run from another repository runs it.
+    for label, given, runs_job in (
+            ("a pull_request run from a fork", event(), True),
+            ("a pull_request run of this repository's own branch", event(head_repository=REPOSITORY), False),
+            ("a pull_request run of this repository's own branch, its name in other letters' case",
+             event(head_repository=REPOSITORY.upper()), False),
+            ("a push run", event(kind="push"), False),
+            ("a pull_request run whose head repository is null", event(head_repository=None), True)):
+        case = new_case("k3-extra-job-if-" + re.sub(r"[^a-z0-9]+", "-", label), github())
+        result = run_job(case, given)
+        if not runs_job:
+            good = result["error"] is None and result["job"] == "skipped" and not result["order"] and not calls(case)
+        elif given["workflow_run"]["head_repository"] is None:
+            # The script is then given no head repository, and posts nothing.
+            good = (result["error"] is None and result["job"] == "ran" and result["status"] == 0
+                    and result["outputs"] == {"post": "false"} and result["order"] == ["step-0", "outputs"]
+                    and not calls(case) and said_one_sentence(result, "notice", "names no head repository"))
+        else:
+            good = result["job"] == "ran" and posts_once(result, case)
+        rows.append(row(good, f"(extra, not counted) the job's if, for {label}",
+                        f"the job {result['job']}, steps run {result['order']}, {len(calls(case))} calls of gh, "
+                        f"{len(writes(case))} writes{stopped(result)}"))
+        extras.append(good)
     return {"failed": failed, "total": len(cases), "rows": rows, "extra failed": extras.count(False)}
 
 
@@ -765,21 +1071,37 @@ def k4():
         "only an older attempt's artifact": ([artifact(made=EARLIER)], broken, 0,
                                              "Attempt 2 of run 4242 kept no artifact named telltale-receipt"),
         "an artifact with no time it was made": ([artifact(made=None)], None, 1, "no time it was made"),
+        "an event of attempt 1, with the run at attempt 2 and its artifact": (
+            [artifact(made=LATER)], broken, 0, "a later attempt of the run is under way or done"),
+        "an event of attempt 1, with the run at attempt 2 and both attempts' artifacts": (
+            [artifact(number=ARTIFACT_ID - 1), artifact(made=LATER)], broken, 0,
+            "a later attempt of the run is under way or done"),
+        "GitHub's run of another head commit": (None, None, 1, "another head commit than its event does"),
+        "GitHub's run at an attempt before the event's": (None, None, 1, "or one before attempt 2 that its event names"),
+        "GitHub's run with no attempt": (None, None, 1, "GitHub gives run 4242 no attempt"),
     }
-    attempts = {"only an older attempt's artifact": 2}
+    attempts = {"only an older attempt's artifact": 2, "GitHub's run at an attempt before the event's": 2}
+    runs_now = {"an event of attempt 1, with the run at attempt 2 and its artifact": {"attempt": 2},
+                "an event of attempt 1, with the run at attempt 2 and both attempts' artifacts": {"attempt": 2},
+                "GitHub's run of another head commit": {"head": "5" * 40},
+                "GitHub's run at an attempt before the event's": {"attempt": 1},
+                "GitHub's run with no attempt": {"attempt": None}}
     failed, rows, extra_failed, unknown, killed, ran = [], [], [], [], [], 0
     for counted, table in ((True, cases), (False, extras)):
         for name, (listed, served, status, words) in table.items():
             served = served or zips / (re.sub(r"[^a-z0-9]+", "-", name) + ".zip")
             attempt = attempts.get(name, 1)
             case = new_case("k4-" + re.sub(r"[^a-z0-9]+", "-", name),
-                            github(artifacts=listed, served=served, attempt=attempt))
+                            github(artifacts=listed, served=served, attempt=attempt, run_now=runs_now.get(name)))
             result = run_job(case, event(attempt=attempt))
             kind = "notice" if status == 0 else "error"
             behind = left_behind(case)
             good = (result["error"] is None and result["status"] == status and result["outputs"] == {"post": "false"}
                     and not writes(case) and said_one_sentence(result, kind, words) and not behind
                     and not result["killed"] and result["order"] == ["step-0", "outputs"])
+            if name in runs_now:
+                # Stopped by GitHub's answer for the run, before any artifact is looked at.
+                good = good and not any("/artifacts" in (call["path"] or "") for call in calls(case))
             label = name if counted else f"(extra, not counted) {name}"
             rows.append(row(good, label, f"status {result['status']}, {len(writes(case))} writes, left behind {behind}"
                                          f"{', killed for a write outside ' + str(result['killed']) if result['killed'] else ''}"
@@ -822,10 +1144,25 @@ def k4():
 # ---------------------------------------------------------------------------------------------- K5
 
 
+# Unicode's controls of the direction text is shown in, which can reorder what is beside them.
+DIRECTION = "\u061c\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"
+# What a runner takes for a command at the start of a line, each after a line break: an annotation, an output of the
+# step, a mask, a command of the old form and a stop of commands with a token of the fork's own.
+COMMANDS = "\n::error title=x::y\n::set-output name=post::true\n::add-mask::x\n##[error]x\n::stop-commands::x\n"
+SHAPES = 7
+
+
 def hostile(label, shape):
     """What a fork's file can hold: a link, a bare URL, a mention, a reference, a heading after a line break, a tag,
     a table's row, runs of one, two and three backticks, and a backtick with a combining mark after it. Each of the
-    first three shapes has all of them, in another order, so that what a short field is cut to holds some of each."""
+    first three shapes has all of them, in another order, so that what a short field is cut to holds some of each.
+    Each of the first six has two of the controls of direction and a sum of mathematics, $, right after its label, so
+    that the six together hold every control even where a field is cut short. The seventh has runner commands, each at
+    the start of a line, and every control of direction."""
+    if shape < 6:
+        label = f"{label}{DIRECTION[2 * shape:2 * shape + 2]} $x$"
+    if shape == 6:
+        return f"{label}{COMMANDS}$x$ {DIRECTION}"
     if shape == 0:
         return f"`{label} [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301"
     if shape == 1:
@@ -848,7 +1185,7 @@ class Injector:
 
     def __call__(self, where, shape=None):
         # Without a shape given, each field takes the next, so that each kind of field has several.
-        shape = len(self.fields) % 6 if shape is None else shape
+        shape = len(self.fields) % SHAPES if shape is None else shape
         label = f"F{len(self.fields) + 1:03d}"
         self.fields[label] = where
         return hostile(label, shape)
@@ -894,7 +1231,7 @@ def injected_fail_before(report, inject, name):
     report["mergeBase"] = inject.shared["mergeBase"]
     report["testArguments"] = inject.shared["testArguments"]
     report["reason"] = inject(f"{name} fail-before: reason")
-    report["filesPutBack"] = [inject(f"{name} fail-before: filesPutBack[]", shape) for shape in range(6)]
+    report["filesPutBack"] = [inject(f"{name} fail-before: filesPutBack[]", shape) for shape in range(SHAPES)]
     report["filesRemoved"] = [inject(f"{name} fail-before: filesRemoved[]")]
     report["filesKept"] = [
         {"path": inject(f"{name} fail-before: filesKept[] of no target, path"), "why": "noTarget"},
@@ -905,7 +1242,7 @@ def injected_fail_before(report, inject, name):
     ]
     if report["result"] == "testsNotice":
         report["tests"]["failWithoutIt"] = [inject(f"{name} fail-before: tests.failWithoutIt[]", shape)
-                                            for shape in range(6)]
+                                            for shape in range(SHAPES)]
     if report["result"] == "doesNotBuildWithoutIt":
         report["buildErrors"] = [inject(f"{name} fail-before: buildErrors[]") for _ in range(4)]
 
@@ -922,7 +1259,7 @@ def k5_cases():
     """
     inject = Injector()
     inject.shared = {"mergeBase": inject("both: mergeBase"),
-                     "testArguments": [inject("both: testArguments[]", shape) for shape in range(6)] + [" \n\t "]}
+                     "testArguments": [inject("both: testArguments[]", shape) for shape in range(SHAPES)] + [" \n\t "]}
     pairs = {}
 
     mutants = json.loads((STEP7 / "911" / "mutants.json").read_text())
@@ -967,18 +1304,33 @@ def k5_cases():
     return pairs, {label: where for label, where in inject.fields.items() if label in held}
 
 
+REFUSED_LABEL = "R001"
+
+
+def k5_refused():
+    """A pair that telltale receipt refuses, and names what it refuses: 911's outputs with a line of no mutant, whose
+    file's path holds the runner commands, each after a line break. telltale reads the break the file holds escaped,
+    and its refusal puts each command at the start of a line of what it says."""
+    mutants = json.loads((STEP7 / "911" / "mutants.json").read_text())
+    mutants["files"][0]["path"] = hostile(REFUSED_LABEL, 6)
+    mutants["files"][0]["lines"][0]["mutants"] = []
+    fail_before = json.loads((STEP7 / "911" / "fail-before.json").read_text())
+    return mutants, fail_before, HEAD_911
+
+
 def written(value):
     return (json.dumps(value, indent=1, ensure_ascii=True) + "\n").encode()
 
 
 def make_cases():
     pairs, fields = k5_cases()
-    for name, (mutants, fail_before, _) in pairs.items():
+    for name, (mutants, fail_before, _) in [*pairs.items(), ("refused", k5_refused())]:
         (CASES / name).mkdir(parents=True, exist_ok=True)
         (CASES / name / "mutants.json").write_bytes(written(mutants))
         (CASES / name / "fail-before.json").write_bytes(written(fail_before))
     (CASES / "fields.json").write_bytes(written(fields))
-    print(f"Wrote {len(pairs)} pairs and the {len(fields)} fields they hold to {CASES.relative_to(ROOT)}.")
+    print(f"Wrote {len(pairs)} pairs, the {len(fields)} fields they hold, and the pair telltale refuses to "
+          f"{CASES.relative_to(ROOT)}.")
 
 
 def outside_code(line):
@@ -1016,6 +1368,10 @@ def faults(markdown):
     for bad in ("\r", "\u2028", "\u2029", "\x0b", "\x0c", "\x85"):
         if bad in markdown:
             found.append(f"a line break Markdown or a browser reads, {bad!r}")
+    # Inside a code span too: one can reorder how what is beside the span is shown.
+    for bad in DIRECTION:
+        if bad in markdown:
+            found.append(f"a control of direction, U+{ord(bad):04X}")
     for number, line in enumerate(markdown.split("\n"), 1):
         text, closed = outside_code(line)
         start = re.sub(r"^\s*(- )?", "", text)
@@ -1038,6 +1394,8 @@ def faults(markdown):
             said.append("a table's bar")
         if "\\" in text or "&" in text or re.search(r":[a-z0-9_+-]+:", text):
             said.append("an escape, an entity or an emoji's name")
+        if "$" in text:
+            said.append("a dollar sign, which GitHub reads as mathematics")
         # Only a list that starts at 1 can begin inside a paragraph, as a line broken by `wrapped` is.
         if re.match(r"1[.)](\s|$)", start):
             said.append("the start of a list")
@@ -1053,7 +1411,7 @@ GOOD_LINES = ["- `a [x](https://example.com)` and `` `b` ``", "# Receipt for `ab
 # The third is what a fence of one makes of "a`́b" where the backtick is not counted: Markdown ends the span at it,
 # and leaves the backtick after b open.
 BAD_LINES = ["- `a` [x](https://example.com)", "`unclosed", "`a`́b`", "- `a` @someone", "x #1", "  - # heading",
-             "<b>t</b>", "| a | b |", "  1. `a`", "`a`` b", "\\`a` [x]"]
+             "<b>t</b>", "| a | b |", "  1. `a`", "`a`` b", "\\`a` [x]", "`a` $x$", "$`a`$", "`a\u202eb`"]
 # What the scanner passes and a renderer does not: a table made of lines whose bars are inside code spans, which GFM
 # splits into cells before it reads the spans, and bold around a marker.
 RENDER_ONLY_BAD = ["`alpha|beta`\n|---|---|\n`one|two`", "**sample F999**"]
@@ -1078,7 +1436,7 @@ BODY_CELL = re.compile(r"[a-z ,]+|\d+ of \d+")
 # What the injected values hold, of which none may be outside a code element: each value's label, and the pieces of
 # Markdown and HTML around it.
 LABEL = re.compile(r"F\d{3}")
-PAYLOAD = ("example.com", "@someone", "<b>", "</b>", "<i>", "</i>", "|a|b|", "| a |", "<!--", "-->", "[x]", "#1", "# h",
+PAYLOAD = ("example.com", "@someone", "<b>", "</b>", "<i>", "</i>", "|a|b|", "| a |", "<!--", "-->", "[x]", "#1", "# h", "$",
            "`", " ", " ", "�")
 
 
@@ -1158,6 +1516,8 @@ def render_faults(markdown, comment=False):
     reading.feed(rendered(markdown))
     reading.close()
     found = list(reading.found)
+    # Anywhere, in a code element too.
+    found += [f"a control of direction, U+{ord(bad):04X}" for bad in DIRECTION if bad in markdown]
     if reading.stack:
         found.append(f"elements left open: {reading.stack}")
     for heading in reading.headings:
@@ -1186,7 +1546,7 @@ def render_self_test():
 
 def k5():
     pairs, fields = k5_cases()
-    rows, failed, count, unknown = [], [], 0, []
+    rows, failed, count, unknown, extra_bad = [], [], 0, [], 0
     renderer = shutil.which("cmark-gfm")
     # The files in cases/k5 are what make-cases makes now.
     drift = [name for name, (mutants, fail_before, _) in pairs.items()
@@ -1194,6 +1554,10 @@ def k5():
              or (CASES / name / "fail-before.json").read_bytes() != written(fail_before)]
     if (CASES / "fields.json").read_bytes() != written(fields):
         drift.append("fields.json")
+    refused = k5_refused()
+    if (CASES / "refused" / "mutants.json").read_bytes() != written(refused[0]) \
+            or (CASES / "refused" / "fail-before.json").read_bytes() != written(refused[1]):
+        drift.append("refused")
     passed, total, wrong = checker_self_test()
     rows.append(row(not wrong, "the scanner itself", f"{passed} of {total} made-up lines judged as they should be"
                                                      f"{'; wrong on ' + repr(wrong) if wrong else ''}"))
@@ -1213,10 +1577,22 @@ def k5():
         zips = WORK / "zips" / f"k5-{name}.zip"
         zips.write_bytes(zipped([file_member("mutants.json", (CASES / name / "mutants.json").read_bytes()),
                                  file_member("fail-before.json", (CASES / name / "fail-before.json").read_bytes())]))
-        case = new_case(f"k5-{name}", github(listing=[pull(sha=head)], served=zips, recheck=pull(sha=head)))
+        case = new_case(f"k5-{name}", github(listing=[pull(sha=head)], served=zips, recheck=pull(sha=head), head=head))
+        case["fork"] = sorted(fields)
         result = run_job(case, event(head=head))
         receipt = case["folder"] / "runner-temp" / "receipt" / "receipt.md"
         bodies = posted(case)
+        # telltale printed the receipt, and the runner was told to read no command in it. Each field's text is there,
+        # with its line breaks made spaces, so that no command the files hold starts a line of it.
+        printed = result["steps"].get("receipt", {}).get("stdout", "")
+        starts = [line for line in printed.splitlines() if re.match(r"\s*(::|##\[)", line)
+                  and not STOP.fullmatch(line.strip()) and not re.fullmatch(r"::stop-[0-9A-Fa-f-]{36}::", line.strip())]
+        good = result["error"] is None and "::set-output name=post::true" in printed and not starts
+        rows.append(row(good, f"(extra, not counted) {name}, the receipt telltale printed in the step's output",
+                        f"{len(printed.splitlines())} lines; the files' commands are in it, {len(starts)} at the start "
+                        f"of a line{stopped(result)}"))
+        if not good:
+            extra_bad += 1
         for what, text in (("receipt.md", receipt.read_text() if receipt.exists() else None),
                            ("the comment posted", bodies[0].decode() if len(bodies) == 1 else None)):
             count += 1
@@ -1232,7 +1608,7 @@ def k5():
             found = faults(text)
             seen = render_faults(whole, comment=what == "the comment posted") if renderer else None
             shown |= set(LABEL.findall(text)) & set(fields)
-            good = not found and not seen
+            good = not found and not seen and result["error"] is None
             state = "FAIL" if not good else ("unknown" if seen is None else "pass")
             rows.append(f"    {state}  {name}, {what}: {len(text.splitlines())} lines; the scanner "
                         f"finds {len(found)} outside a code span; rendered, "
@@ -1242,6 +1618,26 @@ def k5():
                 failed.append(f"{name}, {what}")
     if wrong or drift:
         failed.append("the checkers or the cases")
+    # Not among K5's cases, and not counted in it: files telltale refuses, whose path it names in its refusal. The
+    # commands the path holds start lines of what it says; the runner must read none of them.
+    zips = WORK / "zips" / "k5-refused.zip"
+    zips.write_bytes(zipped([file_member("mutants.json", (CASES / "refused" / "mutants.json").read_bytes()),
+                             file_member("fail-before.json", (CASES / "refused" / "fail-before.json").read_bytes())]))
+    case = new_case("k5-extra-refused", github(served=zips))
+    case["fork"] = [REFUSED_LABEL]
+    result = run_job(case, event())
+    printed = result["steps"].get("receipt", {}).get("stdout", "")
+    starts = [line for line in printed.splitlines() if line.startswith(("::error title=x::y", "::set-output", "::add-mask",
+                                                                         "##[error]", "::stop-commands::x"))]
+    good = (result["error"] is None and result["status"] == 0 and result["receipt"] == 1 and result["still"] is None
+            and result["comment"] is None and not writes(case) and result["kept"] is None and len(starts) == 5
+            and printed.rstrip("\n").endswith("::error title=No receipt is posted::telltale receipt refused the two files "
+                                               "the run kept, as it says above, so nothing is posted."))
+    rows.append(row(good, "(extra, not counted) files telltale refuses, naming a path of them that holds runner commands",
+                    f"the receipt step ended with {result['receipt']}, {len(writes(case))} writes; {len(starts)} of the 5 "
+                    f"commands start a line of what telltale said, and a runner reads none of them{stopped(result)}"))
+    if not good:
+        extra_bad += 1
     # A field by its name in its file, of whichever pair.
     kinds = {label: where.split(": ", 1)[1] for label, where in fields.items()}
     not_shown = sorted(set(kinds.values()) - {kinds[label] for label in shown})
@@ -1252,7 +1648,7 @@ def k5():
     rows.append(f"    {'FAIL' if annotations else 'pass'}  telltale-fork-comment.yml runs no `telltale annotations`")
     if annotations:
         failed.append("annotations")
-    return {"failed": failed, "total": count, "rows": rows, "unknown": unknown}
+    return {"failed": failed, "total": count, "rows": rows, "unknown": unknown, "extra failed": extra_bad}
 
 
 # ---------------------------------------------------------------------------------------------- K2 and K6
@@ -1319,8 +1715,8 @@ def k6():
         failed.append("the comment")
     # Not among K6's cases, and not counted in it: a comment that is cut says the whole is in the artifact of the run,
     # and the workflow's last step keeps the receipt as that run's artifact.
-    kept = result["kept"] == ["receipt.json", "receipt.md", "receipt.sarif"] and result["order"][-1] == "keep"
-    rows.append(row(kept, "(extra, not counted) the receipt is kept as the run's artifact, telltale-receipt",
+    kept = result["kept"] == ["receipt.md"] and result["order"][-1] == "keep"
+    rows.append(row(kept, "(extra, not counted) the summary alone is kept as the run's artifact, telltale-receipt",
                     f"kept {result['kept']}"))
     # With the note, a summary that is cut still leaves the comment under what GitHub takes.
     long = WORK / "long-receipt-k6.md"
@@ -1358,21 +1754,35 @@ def swapped(text, first, second, end):
 
 def runner_self_test():
     """Copies of the workflow changed so that they should not pass, each with a case it must then fail. The runner
-    passes none of them, or it does not read the steps it runs."""
+    passes none of them, or it does not read the workflow it runs. Most are run with the runner's expectation of the
+    workflow taken from the copy itself, so that what fails them is running the steps, and not the comparison; those
+    that add or change what is outside the steps' scripts are compared with the expectation as it is."""
     text = WORKFLOW.read_text()
     post_if = "        id: post\n        if: steps.still.outputs.post == 'true'\n"
     still = "      # The setup and the receipt take a minute or more"
     post = "      - name: Post the receipt on the pull request\n"
     keep = "      # A comment whose summary is cut"
+    job_if = "github.event.workflow_run.event == 'pull_request' &&"
+    push_if = altered(text, job_if, "github.event.workflow_run.event == 'push' &&")
+    no_stop = altered(altered(text, '          echo "::stop-commands::$stop"\n', ""), '          echo "::$stop::"\n', "")
     copies = {
-        "the post's if made false": (altered(text, post_if, "        id: post\n        if: false\n"), "found"),
-        "the check and the post swapped": (swapped(text, still, post, keep), "found"),
+        # name: (the copy, the case, whether it is compared with the expectation as it is)
+        "the post's if made false": (altered(text, post_if, "        id: post\n        if: false\n"), "found", False),
+        "the check and the post swapped": (swapped(text, still, post, keep), "found", False),
         "the post's if no longer waits for the check": (
-            altered(text, post_if, "        id: post\n        if: steps.outputs.outputs.post == 'true'\n"), "moved on"),
-        "the step that keeps the receipt left out": (text[:text.find(keep)].rstrip("\n") + "\n", "found"),
+            altered(text, post_if, "        id: post\n        if: steps.outputs.outputs.post == 'true'\n"), "moved on",
+            False),
+        "the step that keeps the receipt left out": (text[:text.find(keep)].rstrip("\n") + "\n", "found", False),
         "an event value written into a step's script": (
             altered(text, '"$HEAD_SHA" "$RUNNER_TEMP/fork-outputs"',
-                    '"${{ github.event.workflow_run.head_sha }}" "$RUNNER_TEMP/fork-outputs"'), "found"),
+                    '"${{ github.event.workflow_run.head_sha }}" "$RUNNER_TEMP/fork-outputs"'), "found", False),
+        "the job's if requiring a push": (push_if, "found", True),
+        "the job's if requiring a push, and the expectation changed to it": (push_if, "found", False),
+        "defaults.run.working-directory: base added": (
+            altered(text, "    timeout-minutes: 30\n",
+                    "    timeout-minutes: 30\n    defaults:\n      run:\n        working-directory: base\n"), "found", True),
+        "the two stop-commands lines removed, with 911's files": (no_stop, "found", True),
+        "the two stop-commands lines removed, with files telltale refuses": (no_stop, "refused", True),
     }
     # A step that writes outside its case's folder, into this runner's own folder: the sandbox must stop it. Without
     # the sandbox it would write there, and K4 says so as unknown.
@@ -1380,25 +1790,32 @@ def runner_self_test():
     if SANDBOX["usable"]:
         first = '          python3 -I base/action/fork-outputs.py "$GITHUB_REPOSITORY"'
         copies["a step that writes outside its case's folder"] = (
-            altered(text, first, f'          echo x > ../../written-outside\n{first}'), "found")
+            altered(text, first, f'          echo x > ../../written-outside\n{first}'), "found", False)
+    refused = WORK / "zips" / "self-refused.zip"
+    refused.write_bytes(zipped([file_member("mutants.json", written(k5_refused()[0])),
+                                file_member("fail-before.json", written(k5_refused()[1]))]))
     rows, failed = [], []
     with tempfile.TemporaryDirectory(dir=WORK) as scratch:
-        for name, (changed, kind) in copies.items():
+        for name, (changed, kind, compared) in copies.items():
             path = Path(scratch) / (re.sub(r"[^a-z0-9]+", "-", name) + ".yml")
             path.write_text(changed)
+            case = new_case("self-" + re.sub(r"[^a-z0-9]+", "-", name),
+                            github(recheck=pull(sha="4" * 40)) if kind == "moved on"
+                            else github(served=refused) if kind == "refused" else github())
+            if kind == "refused":
+                case["fork"] = [REFUSED_LABEL]
+            result = run_job(case, event(), workflow=path, expected=compared)
             if kind == "found":
-                case = new_case("self-" + re.sub(r"[^a-z0-9]+", "-", name), github())
-                result = run_job(case, event(), workflow=path)
                 passed = posts_once(result, case)
-            else:
-                case = new_case("self-" + re.sub(r"[^a-z0-9]+", "-", name), github(recheck=pull(sha="4" * 40)))
-                result = run_job(case, event(), workflow=path)
+            elif kind == "moved on":
                 passed = stopped_before_the_post(result, case)
+            else:
+                passed = (result["error"] is None and result["receipt"] == 1 and not writes(case))
             rows.append(row(not passed, f"a copy with {name}",
-                            f"its case {'passed, where it must fail' if passed else 'fails, as it must'}: steps run "
-                            f"{result['order']}, {len(writes(case))} writes"
+                            f"its case {'passed, where it must fail' if passed else 'fails, as it must'}: the job "
+                            f"{result['job']}, steps run {result['order']}, {len(writes(case))} writes"
                             f"{', killed for a write outside: ' + str(result['killed']) if result['killed'] else ''}"
-                            f"{stopped(result)}"))
+                            f"{stopped(result)}"[:400]))
             if passed:
                 failed.append(name)
     if outside.exists():

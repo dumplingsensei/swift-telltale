@@ -1,9 +1,9 @@
 {
  "attempts": [
   {
-   "ended": "`F012 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+   "ended": "`F013\u2068\u2069 $x$ ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
    "linesLeftOut": [],
-   "detail": "`F013 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301"
+   "detail": "F014\n::error title=x::y\n::set-output name=post::true\n::add-mask::x\n##[error]x\n::stop-commands::x\n$x$ \u061c\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"
   }
  ],
  "baseline": {
@@ -32,11 +32,11 @@
  },
  "coverage": {
   "read": false,
-  "whyNot": "`F014 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+  "whyNot": "`F015\u061c\u200e $x$ [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
   "filesNotUsed": [
    {
-    "path": "# F015 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
-    "why": "````````````````````F016\u2028<!-- x -->\u0000\t\u2029 `\\"
+    "path": "`F016\u200f\u202a $x$ |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+    "why": "# F017\u202b\u202c $x$ @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301"
    }
   ]
  },
@@ -48,253 +48,253 @@
      "line": 133,
      "mutants": [
       {
-       "after": "# F021 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
-       "before": "`F020 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+       "after": "`F022\u061c\u200e $x$ [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+       "before": "F021\n::error title=x::y\n::set-output name=post::true\n::add-mask::x\n##[error]x\n::stop-commands::x\n$x$ \u061c\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069",
        "blockEntered": true,
        "column": 17,
-       "mutationOperator": "`F019 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+       "mutationOperator": "`F020\u2068\u2069 $x$ ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
        "ranInBaseline": true,
        "verdict": "survived",
-       "detail": "````````````````````F022\u2028<!-- x -->\u0000\t\u2029 `\\"
+       "detail": "`F023\u200f\u202a $x$ |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)"
       },
       {
-       "after": "`F025 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
-       "before": "`F024 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+       "after": "F026\u2066\u2067 $x$ `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+       "before": "````````````````````F025\u202d\u202e $x$\u2028<!-- x -->\u0000\t\u2029 `\\",
        "blockEntered": true,
        "column": 46,
-       "mutationOperator": "F023 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+       "mutationOperator": "# F024\u202b\u202c $x$ @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
        "ranInBaseline": true,
        "verdict": "killed",
-       "detail": "`F026 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)"
+       "detail": "`F027\u2068\u2069 $x$ ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com"
       }
      ],
-     "text": "`F018 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com"
+     "text": "F019\u2066\u2067 $x$ `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h"
     },
     {
      "line": 166,
      "mutants": [
       {
-       "after": "`F030 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
-       "before": "F029 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+       "after": "# F031\u202b\u202c $x$ @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+       "before": "`F030\u200f\u202a $x$ |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
        "column": 64,
-       "mutationOperator": "````````````````````F028\u2028<!-- x -->\u0000\t\u2029 `\\",
+       "mutationOperator": "`F029\u061c\u200e $x$ [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
        "verdict": "notDeterminable",
        "reason": "runNotUsable",
-       "detail": "`F031 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301"
+       "detail": "````````````````````F032\u202d\u202e $x$\u2028<!-- x -->\u0000\t\u2029 `\\"
       }
      ],
-     "text": "# F027 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301"
+     "text": "F028\n::error title=x::y\n::set-output name=post::true\n::add-mask::x\n##[error]x\n::stop-commands::x\n$x$ \u061c\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"
     },
     {
      "line": 173,
      "mutants": [
       {
-       "after": "F035 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
-       "before": "````````````````````F034\u2028<!-- x -->\u0000\t\u2029 `\\",
+       "after": "`F036\u061c\u200e $x$ [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+       "before": "F035\n::error title=x::y\n::set-output name=post::true\n::add-mask::x\n##[error]x\n::stop-commands::x\n$x$ \u061c\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069",
        "column": 5,
-       "mutationOperator": "# F033 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+       "mutationOperator": "`F034\u2068\u2069 $x$ ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
        "verdict": "notDeterminable",
        "reason": "runNotUsable",
-       "detail": "`F036 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com"
+       "detail": "`F037\u200f\u202a $x$ |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)"
       }
      ],
-     "text": "`F032 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)"
+     "text": "F033\u2066\u2067 $x$ `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h"
     },
     {
      "line": 174,
      "mutants": [
       {
-       "after": "````````````````````F040\u2028<!-- x -->\u0000\t\u2029 `\\",
-       "before": "# F039 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+       "after": "`F041\u2068\u2069 $x$ ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+       "before": "F040\u2066\u2067 $x$ `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
        "blockEntered": false,
        "column": 24,
-       "mutationOperator": "`F038 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+       "mutationOperator": "````````````````````F039\u202d\u202e $x$\u2028<!-- x -->\u0000\t\u2029 `\\",
        "ranInBaseline": false,
        "verdict": "notReached",
-       "detail": "F041 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h"
+       "detail": "F042\n::error title=x::y\n::set-output name=post::true\n::add-mask::x\n##[error]x\n::stop-commands::x\n$x$ \u061c\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"
       }
      ],
-     "text": "`F037 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301"
+     "text": "# F038\u202b\u202c $x$ @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301"
     },
     {
      "line": 175,
      "mutants": [
       {
-       "after": "# F045 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
-       "before": "`F044 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+       "after": "````````````````````F046\u202d\u202e $x$\u2028<!-- x -->\u0000\t\u2029 `\\",
+       "before": "# F045\u202b\u202c $x$ @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
        "blockEntered": true,
        "column": 13,
-       "mutationOperator": "`F043 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+       "mutationOperator": "`F044\u200f\u202a $x$ |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
        "ranInBaseline": true,
        "verdict": "killed",
-       "detail": "````````````````````F046\u2028<!-- x -->\u0000\t\u2029 `\\"
+       "detail": "F047\u2066\u2067 $x$ `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h"
       },
       {
-       "after": "`F049 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
-       "before": "`F048 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+       "after": "`F050\u061c\u200e $x$ [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+       "before": "F049\n::error title=x::y\n::set-output name=post::true\n::add-mask::x\n##[error]x\n::stop-commands::x\n$x$ \u061c\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069",
        "blockEntered": true,
        "column": 38,
-       "mutationOperator": "F047 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+       "mutationOperator": "`F048\u2068\u2069 $x$ ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
        "ranInBaseline": true,
        "verdict": "killed",
-       "detail": "`F050 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)"
+       "detail": "`F051\u200f\u202a $x$ |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)"
       },
       {
-       "after": "F053 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
-       "before": "````````````````````F052\u2028<!-- x -->\u0000\t\u2029 `\\",
+       "after": "F054\u2066\u2067 $x$ `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+       "before": "````````````````````F053\u202d\u202e $x$\u2028<!-- x -->\u0000\t\u2029 `\\",
        "blockEntered": true,
        "column": 39,
-       "mutationOperator": "# F051 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+       "mutationOperator": "# F052\u202b\u202c $x$ @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
        "ranInBaseline": true,
        "verdict": "killed",
-       "detail": "`F054 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com"
+       "detail": "`F055\u2068\u2069 $x$ ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com"
       },
       {
-       "after": "# F057 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
-       "before": "`F056 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+       "after": "`F058\u200f\u202a $x$ |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+       "before": "`F057\u061c\u200e $x$ [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
        "blockEntered": true,
        "column": 42,
-       "mutationOperator": "`F055 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+       "mutationOperator": "F056\n::error title=x::y\n::set-output name=post::true\n::add-mask::x\n##[error]x\n::stop-commands::x\n$x$ \u061c\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069",
        "ranInBaseline": true,
        "verdict": "killed",
-       "detail": "````````````````````F058\u2028<!-- x -->\u0000\t\u2029 `\\"
+       "detail": "# F059\u202b\u202c $x$ @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301"
       },
       {
-       "after": "`F061 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
-       "before": "`F060 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+       "after": "`F062\u2068\u2069 $x$ ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+       "before": "F061\u2066\u2067 $x$ `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
        "blockEntered": true,
        "column": 64,
-       "mutationOperator": "F059 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+       "mutationOperator": "````````````````````F060\u202d\u202e $x$\u2028<!-- x -->\u0000\t\u2029 `\\",
        "ranInBaseline": true,
        "verdict": "killed",
-       "detail": "`F062 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)"
+       "detail": "F063\n::error title=x::y\n::set-output name=post::true\n::add-mask::x\n##[error]x\n::stop-commands::x\n$x$ \u061c\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"
       },
       {
-       "after": "F065 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
-       "before": "````````````````````F064\u2028<!-- x -->\u0000\t\u2029 `\\",
+       "after": "# F066\u202b\u202c $x$ @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+       "before": "`F065\u200f\u202a $x$ |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
        "blockEntered": true,
        "column": 69,
-       "mutationOperator": "# F063 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+       "mutationOperator": "`F064\u061c\u200e $x$ [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
        "ranInBaseline": true,
        "verdict": "killed",
-       "detail": "`F066 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com"
+       "detail": "````````````````````F067\u202d\u202e $x$\u2028<!-- x -->\u0000\t\u2029 `\\"
       }
      ],
-     "text": "`F042 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com"
+     "text": "`F043\u061c\u200e $x$ [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301"
     },
     {
      "line": 236,
      "mutants": [
       {
-       "after": "````````````````````F070\u2028<!-- x -->\u0000\t\u2029 `\\",
-       "before": "# F069 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+       "after": "`F071\u061c\u200e $x$ [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+       "before": "F070\n::error title=x::y\n::set-output name=post::true\n::add-mask::x\n##[error]x\n::stop-commands::x\n$x$ \u061c\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069",
        "blockEntered": true,
        "column": 43,
-       "mutationOperator": "`F068 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+       "mutationOperator": "`F069\u2068\u2069 $x$ ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
        "ranInBaseline": true,
        "verdict": "killed",
-       "detail": "F071 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h"
+       "detail": "`F072\u200f\u202a $x$ |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)"
       }
      ],
-     "text": "`F067 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301"
+     "text": "F068\u2066\u2067 $x$ `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h"
     },
     {
      "line": 278,
      "mutants": [
       {
-       "after": "# F075 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
-       "before": "`F074 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+       "after": "`F076\u2068\u2069 $x$ ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+       "before": "F075\u2066\u2067 $x$ `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
        "blockEntered": true,
        "column": 5,
-       "mutationOperator": "`F073 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+       "mutationOperator": "````````````````````F074\u202d\u202e $x$\u2028<!-- x -->\u0000\t\u2029 `\\",
        "ranInBaseline": true,
        "verdict": "killed",
-       "detail": "````````````````````F076\u2028<!-- x -->\u0000\t\u2029 `\\"
+       "detail": "F077\n::error title=x::y\n::set-output name=post::true\n::add-mask::x\n##[error]x\n::stop-commands::x\n$x$ \u061c\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"
       },
       {
-       "after": "`F079 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
-       "before": "`F078 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+       "after": "# F080\u202b\u202c $x$ @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+       "before": "`F079\u200f\u202a $x$ |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
        "blockEntered": true,
        "column": 5,
-       "mutationOperator": "F077 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+       "mutationOperator": "`F078\u061c\u200e $x$ [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
        "ranInBaseline": true,
        "verdict": "killed",
-       "detail": "`F080 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)"
+       "detail": "````````````````````F081\u202d\u202e $x$\u2028<!-- x -->\u0000\t\u2029 `\\"
       }
      ],
-     "text": "`F072 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com"
+     "text": "# F073\u202b\u202c $x$ @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301"
     },
     {
      "line": 279,
      "mutants": [
       {
-       "after": "`F084 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
-       "before": "F083 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+       "after": "`F085\u061c\u200e $x$ [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+       "before": "F084\n::error title=x::y\n::set-output name=post::true\n::add-mask::x\n##[error]x\n::stop-commands::x\n$x$ \u061c\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069",
        "blockEntered": true,
        "column": 7,
-       "mutationOperator": "````````````````````F082\u2028<!-- x -->\u0000\t\u2029 `\\",
+       "mutationOperator": "`F083\u2068\u2069 $x$ ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
        "ranInBaseline": true,
        "verdict": "killed",
-       "detail": "`F085 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301"
+       "detail": "`F086\u200f\u202a $x$ |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)"
       }
      ],
-     "text": "# F081 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301"
+     "text": "F082\u2066\u2067 $x$ `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h"
     },
     {
      "line": 290,
      "mutants": [
       {
-       "after": "F089 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
-       "before": "````````````````````F088\u2028<!-- x -->\u0000\t\u2029 `\\",
+       "after": "`F090\u2068\u2069 $x$ ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+       "before": "F089\u2066\u2067 $x$ `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
        "blockEntered": true,
        "column": 5,
-       "mutationOperator": "# F087 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+       "mutationOperator": "````````````````````F088\u202d\u202e $x$\u2028<!-- x -->\u0000\t\u2029 `\\",
        "ranInBaseline": true,
        "verdict": "killed",
-       "detail": "`F090 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com"
+       "detail": "F091\n::error title=x::y\n::set-output name=post::true\n::add-mask::x\n##[error]x\n::stop-commands::x\n$x$ \u061c\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"
       },
       {
-       "after": "# F093 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
-       "before": "`F092 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+       "after": "# F094\u202b\u202c $x$ @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+       "before": "`F093\u200f\u202a $x$ |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
        "blockEntered": true,
        "column": 5,
-       "mutationOperator": "`F091 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+       "mutationOperator": "`F092\u061c\u200e $x$ [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
        "ranInBaseline": true,
        "verdict": "killed",
-       "detail": "````````````````````F094\u2028<!-- x -->\u0000\t\u2029 `\\"
+       "detail": "````````````````````F095\u202d\u202e $x$\u2028<!-- x -->\u0000\t\u2029 `\\"
       },
       {
-       "after": "`F097 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
-       "before": "`F096 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+       "after": "F098\n::error title=x::y\n::set-output name=post::true\n::add-mask::x\n##[error]x\n::stop-commands::x\n$x$ \u061c\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069",
+       "before": "`F097\u2068\u2069 $x$ ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
        "blockEntered": true,
        "column": 20,
-       "mutationOperator": "F095 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+       "mutationOperator": "F096\u2066\u2067 $x$ `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
        "ranInBaseline": true,
        "verdict": "killed",
-       "detail": "`F098 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)"
+       "detail": "`F099\u061c\u200e $x$ [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301"
       },
       {
-       "after": "F101 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
-       "before": "````````````````````F100\u2028<!-- x -->\u0000\t\u2029 `\\",
+       "after": "````````````````````F102\u202d\u202e $x$\u2028<!-- x -->\u0000\t\u2029 `\\",
+       "before": "# F101\u202b\u202c $x$ @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
        "blockEntered": true,
        "column": 62,
-       "mutationOperator": "# F099 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+       "mutationOperator": "`F100\u200f\u202a $x$ |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
        "ranInBaseline": true,
        "verdict": "killed",
-       "detail": "`F102 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com"
+       "detail": "F103\u2066\u2067 $x$ `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h"
       },
       {
-       "after": "# F105 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
-       "before": "`F104 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+       "after": "`F106\u061c\u200e $x$ [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+       "before": "F105\n::error title=x::y\n::set-output name=post::true\n::add-mask::x\n##[error]x\n::stop-commands::x\n$x$ \u061c\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069",
        "blockEntered": true,
        "column": 77,
-       "mutationOperator": "`F103 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+       "mutationOperator": "`F104\u2068\u2069 $x$ ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
        "ranInBaseline": true,
        "verdict": "killed",
-       "detail": "````````````````````F106\u2028<!-- x -->\u0000\t\u2029 `\\"
+       "detail": "`F107\u200f\u202a $x$ |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)"
       }
      ],
-     "text": "`F086 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)"
+     "text": "# F087\u202b\u202c $x$ @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301"
     }
    ],
    "linesWithoutMutants": [
@@ -375,25 +375,26 @@
      319
     ]
    ],
-   "path": "F017 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h"
+   "path": "````````````````````F018\u202d\u202e $x$\u2028<!-- x -->\u0000\t\u2029 `\\"
   }
  ],
- "mergeBase": "`F001 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+ "mergeBase": "`F001\u061c\u200e $x$ [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
  "schema": "telltale.mutants/0",
  "status": "judged",
  "testArguments": [
-  "`F002 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
-  "`F003 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
-  "# F004 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
-  "````````````````````F005\u2028<!-- x -->\u0000\t\u2029 `\\",
-  "F006 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
-  "`F007 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+  "`F002\u061c\u200e $x$ [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+  "`F003\u200f\u202a $x$ |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+  "# F004\u202b\u202c $x$ @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+  "````````````````````F005\u202d\u202e $x$\u2028<!-- x -->\u0000\t\u2029 `\\",
+  "F006\u2066\u2067 $x$ `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+  "`F007\u2068\u2069 $x$ ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+  "F008\n::error title=x::y\n::set-output name=post::true\n::add-mask::x\n##[error]x\n::stop-commands::x\n$x$ \u061c\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069",
   " \n\t "
  ],
  "tool": {
-  "executableSHA256": "F011 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
-  "name": "`F008 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
-  "triedAgainstCommit": "````````````````````F010\u2028<!-- x -->\u0000\t\u2029 `\\",
-  "version": "# F009 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301"
+  "executableSHA256": "F012\u2066\u2067 $x$ `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+  "name": "`F009\u200f\u202a $x$ |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+  "triedAgainstCommit": "````````````````````F011\u202d\u202e $x$\u2028<!-- x -->\u0000\t\u2029 `\\",
+  "version": "# F010\u202b\u202c $x$ @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301"
  }
 }

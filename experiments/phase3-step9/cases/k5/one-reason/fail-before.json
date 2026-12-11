@@ -3,43 +3,45 @@
  "commit": "6571a8555fc4b7956d007743b3c67bccd8a5f018",
  "filesKept": [
   {
-   "path": "# F249 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+   "path": "`F254\u200f\u202a $x$ |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
    "why": "noTarget"
   },
   {
-   "path": "````````````````````F250\u2028<!-- x -->\u0000\t\u2029 `\\",
+   "path": "# F255\u202b\u202c $x$ @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
    "why": "noTarget"
   },
   {
-   "path": "F251 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+   "path": "````````````````````F256\u202d\u202e $x$\u2028<!-- x -->\u0000\t\u2029 `\\",
    "why": "noTarget"
   },
   {
-   "path": "`F252 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
-   "why": "`F253 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301"
+   "path": "F257\u2066\u2067 $x$ `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+   "why": "`F258\u2068\u2069 $x$ ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com"
   }
  ],
  "filesPutBack": [
-  "`F242 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
-  "`F243 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
-  "# F244 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
-  "````````````````````F245\u2028<!-- x -->\u0000\t\u2029 `\\",
-  "F246 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
-  "`F247 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com"
+  "`F246\u061c\u200e $x$ [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+  "`F247\u200f\u202a $x$ |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+  "# F248\u202b\u202c $x$ @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+  "````````````````````F249\u202d\u202e $x$\u2028<!-- x -->\u0000\t\u2029 `\\",
+  "F250\u2066\u2067 $x$ `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+  "`F251\u2068\u2069 $x$ ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+  "F252\n::error title=x::y\n::set-output name=post::true\n::add-mask::x\n##[error]x\n::stop-commands::x\n$x$ \u061c\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"
  ],
  "filesRemoved": [
-  "`F248 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)"
+  "`F253\u061c\u200e $x$ [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301"
  ],
- "mergeBase": "`F001 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+ "mergeBase": "`F001\u061c\u200e $x$ [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
  "result": "notDeterminable",
  "schema": "telltale.failBefore/2",
  "testArguments": [
-  "`F002 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
-  "`F003 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
-  "# F004 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
-  "````````````````````F005\u2028<!-- x -->\u0000\t\u2029 `\\",
-  "F006 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
-  "`F007 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+  "`F002\u061c\u200e $x$ [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+  "`F003\u200f\u202a $x$ |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+  "# F004\u202b\u202c $x$ @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+  "````````````````````F005\u202d\u202e $x$\u2028<!-- x -->\u0000\t\u2029 `\\",
+  "F006\u2066\u2067 $x$ `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+  "`F007\u2068\u2069 $x$ ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+  "F008\n::error title=x::y\n::set-output name=post::true\n::add-mask::x\n##[error]x\n::stop-commands::x\n$x$ \u061c\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069",
   " \n\t "
  ],
  "tests": {
@@ -48,5 +50,5 @@
   "passedWithTheChange": 564,
   "withTheChange": 564
  },
- "reason": "`F241 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301"
+ "reason": "F245\n::error title=x::y\n::set-output name=post::true\n::add-mask::x\n##[error]x\n::stop-commands::x\n$x$ \u061c\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"
 }
