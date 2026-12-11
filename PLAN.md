@@ -85,10 +85,12 @@ step's rule the next step would be to limit what one job tries; the
 owner decided not to follow that rule as written (decision 29). Phase
 0's category agrees for 4 of 5 (`experiments/phase3-step7/REPORT.md`),
 and the fifth is not a fault of the tool (decision 30). Step 7 is done.
-Step 8, the owner's choice, shortens the receipt by saying a thing
-once, and the step after it is pull requests from forks (decision 31).
-Step 8's expectations are written
-(`experiments/phase3-step8/ACCEPTANCE.md`). A
+Step 8, the owner's choice, is done: the receipt gives a reason its
+changes share once, and leaves out tables that say nothing, so the
+comment step 7 found at 58 lines would have 42. Seven of its eight
+expectations pass and one is unknown, since the runner it named no
+longer runs (`experiments/phase3-step8/REPORT.md`). The next step is
+pull requests from forks (decision 31). A
 README is added, and a workflow from a fork now waits for the owner's
 approval whoever opened the pull request. Update this line whenever the state changes, so the file stays the place to start from.
 
