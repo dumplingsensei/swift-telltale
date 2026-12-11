@@ -1,0 +1,57 @@
+{
+ "buildErrors": [
+  "`F188 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+  "# F189 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+  "````````````````````F190\u2028<!-- x -->\u0000\t\u2029 `\\",
+  "F191 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h"
+ ],
+ "commit": "6571a8555fc4b7956d007743b3c67bccd8a5f018",
+ "filesKept": [
+  {
+   "path": "# F183 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+   "why": "noTarget"
+  },
+  {
+   "path": "````````````````````F184\u2028<!-- x -->\u0000\t\u2029 `\\",
+   "why": "noTarget"
+  },
+  {
+   "path": "F185 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+   "why": "noTarget"
+  },
+  {
+   "path": "`F186 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+   "why": "`F187 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301"
+  }
+ ],
+ "filesPutBack": [
+  "`F176 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+  "`F177 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+  "# F178 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+  "````````````````````F179\u2028<!-- x -->\u0000\t\u2029 `\\",
+  "F180 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+  "`F181 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com"
+ ],
+ "filesRemoved": [
+  "`F182 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)"
+ ],
+ "mergeBase": "`F001 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+ "result": "doesNotBuildWithoutIt",
+ "schema": "telltale.failBefore/2",
+ "testArguments": [
+  "`F002 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+  "`F003 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+  "# F004 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+  "````````````````````F005\u2028<!-- x -->\u0000\t\u2029 `\\",
+  "F006 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+  "`F007 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+  " \n\t "
+ ],
+ "tests": {
+  "failWithoutIt": [],
+  "notReportedWithoutIt": 564,
+  "passedWithTheChange": 564,
+  "withTheChange": 564
+ },
+ "reason": "`F175 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301"
+}

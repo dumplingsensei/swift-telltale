@@ -1,0 +1,241 @@
+{
+ "attempts": [
+  {
+   "detail": "`F132 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+   "ended": "F131 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+   "linesLeftOut": []
+  },
+  {
+   "detail": "`F134 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+   "ended": "`F133 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+   "linesLeftOut": [
+    {
+     "line": 69,
+     "path": "# F135 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301"
+    }
+   ]
+  }
+ ],
+ "baseline": {
+  "skipped": 0,
+  "tests": 564
+ },
+ "commit": "6571a8555fc4b7956d007743b3c67bccd8a5f018",
+ "counts": {
+  "lines": {
+   "blankOrComment": 3,
+   "changedInOtherSwiftFiles": 0,
+   "changedInSourceFiles": 32,
+   "changedInTestFiles": 1,
+   "withMutants": 5,
+   "withoutMutants": 24
+  },
+  "mutants": {
+   "killed": 0,
+   "notDeterminable": 7,
+   "notReached": 0,
+   "survived": 0,
+   "testedButNotReported": 0,
+   "total": 7
+  }
+ },
+ "files": [
+  {
+   "changedLines": 4,
+   "lines": [],
+   "linesWithoutMutants": [
+    [
+     34,
+     34
+    ],
+    [
+     37,
+     37
+    ],
+    [
+     48,
+     48
+    ],
+    [
+     67,
+     67
+    ]
+   ],
+   "path": "`F139 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301"
+  },
+  {
+   "changedLines": 20,
+   "lines": [
+    {
+     "line": 308,
+     "mutants": [
+      {
+       "after": "`F144 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+       "before": "F143 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+       "column": 7,
+       "detail": "`F126 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+       "mutationOperator": "````````````````````F142\u2028<!-- x -->\u0000\t\u2029 `\\",
+       "reason": "runNotUsable",
+       "verdict": "notDeterminable"
+      }
+     ],
+     "text": "# F141 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301"
+    },
+    {
+     "line": 309,
+     "mutants": [
+      {
+       "after": "F149 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+       "before": "````````````````````F148\u2028<!-- x -->\u0000\t\u2029 `\\",
+       "column": 7,
+       "detail": "`F126 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+       "mutationOperator": "# F147 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+       "reason": "runNotUsable",
+       "verdict": "notDeterminable"
+      }
+     ],
+     "text": "`F146 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)"
+    },
+    {
+     "line": 312,
+     "mutants": [
+      {
+       "after": "````````````````````F154\u2028<!-- x -->\u0000\t\u2029 `\\",
+       "before": "# F153 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+       "column": 20,
+       "detail": "`F126 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+       "mutationOperator": "`F152 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+       "reason": "runNotUsable",
+       "verdict": "notDeterminable"
+      },
+      {
+       "after": "`F158 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+       "before": "`F157 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+       "column": 25,
+       "detail": "`F126 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+       "mutationOperator": "`F156 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+       "reason": "runNotUsable",
+       "verdict": "notDeterminable"
+      }
+     ],
+     "text": "`F151 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301"
+    },
+    {
+     "line": 322,
+     "mutants": [
+      {
+       "after": "`F163 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+       "before": "`F162 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+       "column": 13,
+       "detail": "`F126 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+       "mutationOperator": "F161 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+       "reason": "runNotUsable",
+       "verdict": "notDeterminable"
+      }
+     ],
+     "text": "````````````````````F160\u2028<!-- x -->\u0000\t\u2029 `\\"
+    }
+   ],
+   "linesWithoutMutants": [
+    [
+     306,
+     307
+    ],
+    [
+     310,
+     311
+    ],
+    [
+     313,
+     318
+    ],
+    [
+     320,
+     321
+    ],
+    [
+     323,
+     324
+    ]
+   ],
+   "path": "`F140 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)"
+  },
+  {
+   "changedLines": 8,
+   "lines": [
+    {
+     "line": 39,
+     "mutants": [
+      {
+       "after": "`F169 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+       "before": "`F168 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+       "column": 11,
+       "detail": "`F126 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+       "mutationOperator": "F167 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+       "reason": "runNotUsable",
+       "verdict": "notDeterminable"
+      },
+      {
+       "after": "F173 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+       "before": "````````````````````F172\u2028<!-- x -->\u0000\t\u2029 `\\",
+       "column": 41,
+       "detail": "`F126 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+       "mutationOperator": "# F171 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+       "reason": "runNotUsable",
+       "verdict": "notDeterminable"
+      }
+     ],
+     "text": "````````````````````F166\u2028<!-- x -->\u0000\t\u2029 `\\"
+    }
+   ],
+   "linesWithoutMutants": [
+    [
+     40,
+     42
+    ],
+    [
+     44,
+     44
+    ],
+    [
+     65,
+     65
+    ],
+    [
+     76,
+     76
+    ]
+   ],
+   "path": "# F165 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301"
+  }
+ ],
+ "mergeBase": "`F001 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+ "reason": "`F126 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+ "schema": "telltale.mutants/0",
+ "status": "nothingJudged",
+ "testArguments": [
+  "`F002 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+  "`F003 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+  "# F004 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+  "````````````````````F005\u2028<!-- x -->\u0000\t\u2029 `\\",
+  "F006 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+  "`F007 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+  " \n\t "
+ ],
+ "tool": {
+  "executableSHA256": "````````````````````F130\u2028<!-- x -->\u0000\t\u2029 `\\",
+  "name": "`F127 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+  "triedAgainstCommit": "# F129 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+  "version": "`F128 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)"
+ },
+ "coverage": {
+  "read": false,
+  "whyNot": "````````````````````F136\u2028<!-- x -->\u0000\t\u2029 `\\",
+  "filesNotUsed": [
+   {
+    "path": "F137 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+    "why": "`F138 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com"
+   }
+  ]
+ }
+}

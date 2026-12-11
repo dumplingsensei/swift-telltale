@@ -1,0 +1,399 @@
+{
+ "attempts": [
+  {
+   "ended": "`F012 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+   "linesLeftOut": [],
+   "detail": "`F013 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301"
+  }
+ ],
+ "baseline": {
+  "sameInInstrumentedBuild": true,
+  "skipped": 0,
+  "tests": 564
+ },
+ "commit": "6a2c3e1265f7482cb99cf0405008de83d0861927",
+ "counts": {
+  "lines": {
+   "blankOrComment": 0,
+   "changedInOtherSwiftFiles": 0,
+   "changedInSourceFiles": 50,
+   "changedInTestFiles": 0,
+   "withMutants": 9,
+   "withoutMutants": 41
+  },
+  "mutants": {
+   "killed": 16,
+   "notDeterminable": 2,
+   "notReached": 1,
+   "survived": 1,
+   "testedButNotReported": 8,
+   "total": 20
+  }
+ },
+ "coverage": {
+  "read": false,
+  "whyNot": "`F014 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+  "filesNotUsed": [
+   {
+    "path": "# F015 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+    "why": "````````````````````F016\u2028<!-- x -->\u0000\t\u2029 `\\"
+   }
+  ]
+ },
+ "files": [
+  {
+   "changedLines": 50,
+   "lines": [
+    {
+     "line": 133,
+     "mutants": [
+      {
+       "after": "# F021 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+       "before": "`F020 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+       "blockEntered": true,
+       "column": 17,
+       "mutationOperator": "`F019 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+       "ranInBaseline": true,
+       "verdict": "survived",
+       "detail": "````````````````````F022\u2028<!-- x -->\u0000\t\u2029 `\\"
+      },
+      {
+       "after": "`F025 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+       "before": "`F024 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+       "blockEntered": true,
+       "column": 46,
+       "mutationOperator": "F023 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+       "ranInBaseline": true,
+       "verdict": "killed",
+       "detail": "`F026 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)"
+      }
+     ],
+     "text": "`F018 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com"
+    },
+    {
+     "line": 166,
+     "mutants": [
+      {
+       "after": "`F030 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+       "before": "F029 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+       "column": 64,
+       "mutationOperator": "````````````````````F028\u2028<!-- x -->\u0000\t\u2029 `\\",
+       "verdict": "notDeterminable",
+       "reason": "runNotUsable",
+       "detail": "`F031 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301"
+      }
+     ],
+     "text": "# F027 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301"
+    },
+    {
+     "line": 173,
+     "mutants": [
+      {
+       "after": "F035 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+       "before": "````````````````````F034\u2028<!-- x -->\u0000\t\u2029 `\\",
+       "column": 5,
+       "mutationOperator": "# F033 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+       "verdict": "notDeterminable",
+       "reason": "runNotUsable",
+       "detail": "`F036 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com"
+      }
+     ],
+     "text": "`F032 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)"
+    },
+    {
+     "line": 174,
+     "mutants": [
+      {
+       "after": "````````````````````F040\u2028<!-- x -->\u0000\t\u2029 `\\",
+       "before": "# F039 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+       "blockEntered": false,
+       "column": 24,
+       "mutationOperator": "`F038 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+       "ranInBaseline": false,
+       "verdict": "notReached",
+       "detail": "F041 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h"
+      }
+     ],
+     "text": "`F037 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301"
+    },
+    {
+     "line": 175,
+     "mutants": [
+      {
+       "after": "# F045 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+       "before": "`F044 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+       "blockEntered": true,
+       "column": 13,
+       "mutationOperator": "`F043 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+       "ranInBaseline": true,
+       "verdict": "killed",
+       "detail": "````````````````````F046\u2028<!-- x -->\u0000\t\u2029 `\\"
+      },
+      {
+       "after": "`F049 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+       "before": "`F048 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+       "blockEntered": true,
+       "column": 38,
+       "mutationOperator": "F047 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+       "ranInBaseline": true,
+       "verdict": "killed",
+       "detail": "`F050 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)"
+      },
+      {
+       "after": "F053 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+       "before": "````````````````````F052\u2028<!-- x -->\u0000\t\u2029 `\\",
+       "blockEntered": true,
+       "column": 39,
+       "mutationOperator": "# F051 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+       "ranInBaseline": true,
+       "verdict": "killed",
+       "detail": "`F054 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com"
+      },
+      {
+       "after": "# F057 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+       "before": "`F056 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+       "blockEntered": true,
+       "column": 42,
+       "mutationOperator": "`F055 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+       "ranInBaseline": true,
+       "verdict": "killed",
+       "detail": "````````````````````F058\u2028<!-- x -->\u0000\t\u2029 `\\"
+      },
+      {
+       "after": "`F061 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+       "before": "`F060 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+       "blockEntered": true,
+       "column": 64,
+       "mutationOperator": "F059 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+       "ranInBaseline": true,
+       "verdict": "killed",
+       "detail": "`F062 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)"
+      },
+      {
+       "after": "F065 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+       "before": "````````````````````F064\u2028<!-- x -->\u0000\t\u2029 `\\",
+       "blockEntered": true,
+       "column": 69,
+       "mutationOperator": "# F063 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+       "ranInBaseline": true,
+       "verdict": "killed",
+       "detail": "`F066 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com"
+      }
+     ],
+     "text": "`F042 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com"
+    },
+    {
+     "line": 236,
+     "mutants": [
+      {
+       "after": "````````````````````F070\u2028<!-- x -->\u0000\t\u2029 `\\",
+       "before": "# F069 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+       "blockEntered": true,
+       "column": 43,
+       "mutationOperator": "`F068 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+       "ranInBaseline": true,
+       "verdict": "killed",
+       "detail": "F071 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h"
+      }
+     ],
+     "text": "`F067 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301"
+    },
+    {
+     "line": 278,
+     "mutants": [
+      {
+       "after": "# F075 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+       "before": "`F074 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+       "blockEntered": true,
+       "column": 5,
+       "mutationOperator": "`F073 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+       "ranInBaseline": true,
+       "verdict": "killed",
+       "detail": "````````````````````F076\u2028<!-- x -->\u0000\t\u2029 `\\"
+      },
+      {
+       "after": "`F079 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+       "before": "`F078 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+       "blockEntered": true,
+       "column": 5,
+       "mutationOperator": "F077 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+       "ranInBaseline": true,
+       "verdict": "killed",
+       "detail": "`F080 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)"
+      }
+     ],
+     "text": "`F072 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com"
+    },
+    {
+     "line": 279,
+     "mutants": [
+      {
+       "after": "`F084 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+       "before": "F083 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+       "blockEntered": true,
+       "column": 7,
+       "mutationOperator": "````````````````````F082\u2028<!-- x -->\u0000\t\u2029 `\\",
+       "ranInBaseline": true,
+       "verdict": "killed",
+       "detail": "`F085 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301"
+      }
+     ],
+     "text": "# F081 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301"
+    },
+    {
+     "line": 290,
+     "mutants": [
+      {
+       "after": "F089 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+       "before": "````````````````````F088\u2028<!-- x -->\u0000\t\u2029 `\\",
+       "blockEntered": true,
+       "column": 5,
+       "mutationOperator": "# F087 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+       "ranInBaseline": true,
+       "verdict": "killed",
+       "detail": "`F090 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com"
+      },
+      {
+       "after": "# F093 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+       "before": "`F092 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+       "blockEntered": true,
+       "column": 5,
+       "mutationOperator": "`F091 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+       "ranInBaseline": true,
+       "verdict": "killed",
+       "detail": "````````````````````F094\u2028<!-- x -->\u0000\t\u2029 `\\"
+      },
+      {
+       "after": "`F097 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+       "before": "`F096 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+       "blockEntered": true,
+       "column": 20,
+       "mutationOperator": "F095 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+       "ranInBaseline": true,
+       "verdict": "killed",
+       "detail": "`F098 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)"
+      },
+      {
+       "after": "F101 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+       "before": "````````````````````F100\u2028<!-- x -->\u0000\t\u2029 `\\",
+       "blockEntered": true,
+       "column": 62,
+       "mutationOperator": "# F099 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+       "ranInBaseline": true,
+       "verdict": "killed",
+       "detail": "`F102 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com"
+      },
+      {
+       "after": "# F105 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+       "before": "`F104 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+       "blockEntered": true,
+       "column": 77,
+       "mutationOperator": "`F103 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+       "ranInBaseline": true,
+       "verdict": "killed",
+       "detail": "````````````````````F106\u2028<!-- x -->\u0000\t\u2029 `\\"
+      }
+     ],
+     "text": "`F086 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)"
+    }
+   ],
+   "linesWithoutMutants": [
+    [
+     32,
+     32
+    ],
+    [
+     59,
+     60
+    ],
+    [
+     64,
+     64
+    ],
+    [
+     69,
+     69
+    ],
+    [
+     74,
+     74
+    ],
+    [
+     82,
+     82
+    ],
+    [
+     89,
+     89
+    ],
+    [
+     128,
+     128
+    ],
+    [
+     138,
+     138
+    ],
+    [
+     148,
+     148
+    ],
+    [
+     190,
+     206
+    ],
+    [
+     213,
+     213
+    ],
+    [
+     221,
+     224
+    ],
+    [
+     226,
+     226
+    ],
+    [
+     233,
+     235
+    ],
+    [
+     280,
+     280
+    ],
+    [
+     282,
+     282
+    ],
+    [
+     313,
+     313
+    ],
+    [
+     319,
+     319
+    ]
+   ],
+   "path": "F017 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h"
+  }
+ ],
+ "mergeBase": "`F001 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+ "schema": "telltale.mutants/0",
+ "status": "judged",
+ "testArguments": [
+  "`F002 [x](https://example.com) https://example.com @someone #1\n# h <b>t</b> |a|b|\r\n`` ``` x`\u0301",
+  "`F003 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+  "# F004 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301",
+  "````````````````````F005\u2028<!-- x -->\u0000\t\u2029 `\\",
+  "F006 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+  "`F007 ``\u0301 [x](https://example.com) @someone #1\n# h <b>t</b> |a|b| https://example.com",
+  " \n\t "
+ ],
+ "tool": {
+  "executableSHA256": "F011 `\u0301 [x](https://example.com) https://example.com @someone #1 <b>t</b> |a|b|\n# h",
+  "name": "`F008 |a|b|\r\n`` ``` x`\u0301 <b>t</b>\n# h #1 @someone https://example.com [x](https://example.com)",
+  "triedAgainstCommit": "````````````````````F010\u2028<!-- x -->\u0000\t\u2029 `\\",
+  "version": "# F009 @someone [x](https://example.com) #1\n## <i>h</i> | a | `` x`\u0301"
+ }
+}
