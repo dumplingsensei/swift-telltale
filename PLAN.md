@@ -81,9 +81,13 @@ workflow another repository calls, pinned by commit. The runner gave
 this machine's answer for 5 of 5 in both checks. S9 fails: 4 of 10
 checks took more than four times as long as here, though the longest
 job took 14 minutes 32 seconds of its 45, and one comment is 58 lines. By the
-step's rule the next step is to limit what one job tries; the report
-says why that rule may be wrong here, and the owner decides. Phase 0's
-category agrees for 4 of 5 (`experiments/phase3-step7/REPORT.md`). A
+step's rule the next step would be to limit what one job tries; the
+owner decided not to follow that rule as written (decision 29). Phase
+0's category agrees for 4 of 5 (`experiments/phase3-step7/REPORT.md`),
+and the fifth is not a fault of the tool (decision 30). Step 7 is done.
+The next step is not chosen: S9 also fails on a comment's length, so
+the step's "all pass" does not apply, and what follows is the owner's
+to say. A
 README is added, and a workflow from a fork now waits for the owner's
 approval whoever opened the pull request. Update this line whenever the state changes, so the file stays the place to start from.
 
@@ -1156,3 +1160,20 @@ Triage, for the later stage:
 28. On the public repository, a pull request from a fork starts no run
     until the owner approves it, for every outside contributor and not
     only for one who contributes for the first time.
+
+2026-12-12:
+
+29. Step 7's rule on time is not followed as written. It said that if
+    S9 fails on time, the next step is to limit what one job tries. S9
+    failed on time by the bound on each check, four times its time on
+    the owner's machine, which 4 of 10 checks went over. No job came
+    near its own limit: the longest took 14 minutes 32 seconds of 45.
+    The rule was written for a job too long for its limit, which is not
+    what happened. The report keeps the rule and the failure as they
+    are; only what follows from them is changed, here.
+30. Fail-before's answer for the replay of pull request 964 of
+    `apple/swift-argument-parser` is not a fault of the tool. Phase 0
+    undid a file of helpers for tests that is in no test target, and the
+    tests did not build. Fail-before does not undo such a file, since
+    undoing it could change which tests there are, and says it cannot
+    tell. Both say nothing is shown, and the tool's reason stands.
