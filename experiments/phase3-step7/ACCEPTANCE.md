@@ -171,3 +171,17 @@ the other ways to the owner, such as the commit given as an input.
 - **The copy's own tests**, with traits or configurations its CI uses
   and `swift test` does not, are not looked at. `swift-argument-parser`
   has none that Phase 0 met.
+
+## Written while the code was made, before any run
+
+Nothing above is changed.
+
+- **S1's one warning left.** `actionlint` 1.7.12 says the `job` context
+  has no `workflow_repository` and no `workflow_sha`, four times, once
+  for each use. GitHub's documentation of contexts lists both, and gives
+  a reusable workflow that checks out its own source with them, as these
+  two do. The version of `actionlint` predates them. `shellcheck`, run by
+  `actionlint` on every shell step, has no finding.
+- **The `job` context is read in a step.** A job's own `env` cannot read
+  it, so the first step of each new workflow writes the two values to the
+  job's environment, and the steps after it read them from there.

@@ -1,0 +1,75 @@
+# Makes the caches that telltale's checks read, for the repository that calls this workflow, on its
+# default branch, where every pull request's run finds them. It is what caches.yml does for this
+# repository, for another. Caches are kept for each repository, so one that calls pull-request.yml calls
+# this too, with the same commit:
+#
+#   on:
+#     workflow_dispatch:
+#   permissions:
+#     contents: read
+#   jobs:
+#     caches:
+#       uses: dumplingsensei/swift-telltale/.github/workflows/caches-call.yml@<commit>
+#
+# Start it by hand, on the default branch, when it is first set up, when the commit is changed, and when
+# a run for a pull request says that it made what no cache had: a cache that was not read for seven days
+# is removed, and a new Xcode on the runner changes the key of one.
+#
+# A run that ends well has made what was missing. The caches are kept after the last step, and a cache
+# that could not be kept is a warning of the run and not a failure: the list of the repository's caches
+# says whether they are there.
+name: telltale caches
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  caches:
+    runs-on: macos-15
+    timeout-minutes: 30
+    concurrency:
+      group: telltale-caches-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      # The commit the caller named, as pull-request.yml reads it.
+      - name: Say which telltale this is
+        env:
+          REPOSITORY: ${{ job.workflow_repository }}
+          COMMIT: ${{ job.workflow_sha }}
+        run: |
+          if [ -z "$REPOSITORY" ] || [ -z "$COMMIT" ]; then
+            echo "::error title=This workflow cannot tell which commit of telltale it is::GitHub gave it no job.workflow_repository or no job.workflow_sha. No cache is made for a tool of another commit."
+            exit 1
+          fi
+          echo "TOOL_REPOSITORY=$REPOSITORY" >> "$GITHUB_ENV"
+          echo "TOOL_COMMIT=$COMMIT" >> "$GITHUB_ENV"
+          echo "telltale is $REPOSITORY at $COMMIT."
+
+      # Into the folder pull-request.yml has it in. The setup keeps the mutation tool beside that
+      # folder, and not in it.
+      - name: Check out telltale at that commit
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.TOOL_REPOSITORY }}
+          ref: ${{ env.TOOL_COMMIT }}
+          path: telltale
+          persist-credentials: false
+
+      - name: Set up, which makes what the cache does not have
+        id: setup
+        uses: ./telltale/action/setup
+
+      - name: Say what the caches are of
+        env:
+          BUILT: ${{ steps.setup.outputs.built }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          echo "Of $TOOL_REPOSITORY at $TOOL_COMMIT, for $GITHUB_REPOSITORY on $GITHUB_REF."
+          echo "Made in this run: ${BUILT:-nothing, the cache had all three}."
+          # Started on another branch, which is a way to try a change to the setup.
+          if [ "$GITHUB_REF" != "refs/heads/$DEFAULT_BRANCH" ]; then
+            echo "::warning title=These caches are not the default branch's::This run was on $GITHUB_REF. Its caches are read by runs on that branch and by pull requests whose base it is, and by no other. The caches every pull request reads are made by a run on $DEFAULT_BRANCH."
+          fi

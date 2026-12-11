@@ -1,0 +1,160 @@
+# Runs telltale's two checks on a pull request of the repository that calls this workflow, and posts the
+# receipt as one comment. It is what telltale.yml does for this repository, for another.
+#
+# The caller names this file with a commit, and the tool, its scripts and the setup are of that commit:
+#
+#   on:
+#     pull_request:
+#   permissions:
+#     contents: read
+#     pull-requests: write
+#   jobs:
+#     telltale:
+#       uses: dumplingsensei/swift-telltale/.github/workflows/pull-request.yml@<commit>
+#
+# The configuration, .github/telltale.json, is the caller's base branch's. The caches are the caller's:
+# caches-call.yml makes them on its default branch.
+#
+# What this does not keep out: whoever can push a branch to the calling repository. The calling
+# workflow is the pull request's own, since GitHub runs a workflow as the pull request has it, so a
+# pull request can name another commit. And the pull request's code is built and tested on the runner
+# that then posts the comment. Both are within what someone who can push to that repository can do
+# anyway. They are why pull requests from forks are not run: those take a workflow of the base branch
+# that posts for them.
+name: telltale
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  receipt:
+    # A pull request from a fork has no token that can write a comment. Posting for one takes a second
+    # workflow, which is a later step.
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    # Named, and not macos-latest: a run that asked for the latest got no runner in two tries of fifteen
+    # minutes each.
+    runs-on: macos-15
+    timeout-minutes: 45
+    concurrency:
+      group: telltale-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    env:
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      # The commit the caller named. Without it the checks would run with a tool of some other commit,
+      # and the receipt would not say which. The job context is read in a step: a job's own env cannot.
+      - name: Say which telltale this is
+        env:
+          REPOSITORY: ${{ job.workflow_repository }}
+          COMMIT: ${{ job.workflow_sha }}
+        run: |
+          if [ -z "$REPOSITORY" ] || [ -z "$COMMIT" ]; then
+            echo "::error title=This workflow cannot tell which commit of telltale it is::GitHub gave it no job.workflow_repository or no job.workflow_sha. The checks are not run with a tool of another commit."
+            exit 1
+          fi
+          echo "TOOL_REPOSITORY=$REPOSITORY" >> "$GITHUB_ENV"
+          echo "TOOL_COMMIT=$COMMIT" >> "$GITHUB_ENV"
+          echo "telltale is $REPOSITORY at $COMMIT."
+
+      - name: Check out telltale at that commit
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.TOOL_REPOSITORY }}
+          ref: ${{ env.TOOL_COMMIT }}
+          path: telltale
+          persist-credentials: false
+
+      # The base branch as it is now, by its name, for the configuration. The commit the event names as
+      # the base is the one the pull request was opened against, and does not move when the base branch
+      # does.
+      - name: Check out the base branch, for the configuration
+        uses: actions/checkout@v4
+        with:
+          ref: refs/heads/${{ github.event.pull_request.base.ref }}
+          path: base
+          persist-credentials: false
+
+      # After the base branch, and with all of the history: the commit of the base branch that was just
+      # checked out has to be in this one's history, for the checks to find where the two part.
+      - name: Check out the pull request's head commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          path: project
+          persist-credentials: false
+
+      - name: Set up, from that commit of telltale
+        id: setup
+        uses: ./telltale/action/setup
+
+      - name: Say what no cache had
+        if: steps.setup.outputs.built != ''
+        env:
+          BUILT: ${{ steps.setup.outputs.built }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          echo "::notice title=telltale made what no cache had::This run made $BUILT. No cache it can read had it: a run for a pull request reads its own caches, its base branch's and the default branch's. A workflow that calls telltale's caches-call.yml with the same commit, run on $DEFAULT_BRANCH, makes them for every pull request."
+
+      - name: Say where the configuration is
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+        run: |
+          if [ -e base/.github/telltale.json ] || [ -L base/.github/telltale.json ]; then
+            echo "The configuration is .github/telltale.json of $BASE_REF."
+          else
+            echo "::notice title=No configuration::$BASE_REF has no .github/telltale.json. The checks run swift test with no arguments."
+          fi
+
+      - name: Run the two checks and make the receipt
+        env:
+          TELLTALE: ${{ steps.setup.outputs.telltale }}
+          MUTATOR: ${{ steps.setup.outputs.swift-mutator }}
+        run: |
+          bash telltale/action/checks.sh "$TELLTALE" "$MUTATOR" "$PWD/project" "$(git -C base rev-parse HEAD)" \
+            base/.github/telltale.json "$PWD/out" "$RUNNER_TEMP/telltale-work"
+
+      - name: Show the receipt
+        run: |
+          # The receipt quotes the project. The runner is told not to take a line of it for a command.
+          stop="stop-$(uuidgen)"
+          echo "::stop-commands::$stop"
+          cat out/receipt/receipt.md
+          echo "::$stop::"
+
+      - name: Mark the lines no test noticed
+        env:
+          TELLTALE: ${{ steps.setup.outputs.telltale }}
+        run: |
+          "$TELLTALE" annotations --receipt out/receipt/receipt.json
+
+      - name: Post the receipt on the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          bash telltale/action/comment.sh "$GITHUB_REPOSITORY" "$NUMBER" out/receipt/receipt.md \
+            "$HEAD_SHA" "$TOOL_COMMIT" "of $TOOL_REPOSITORY"
+
+      - name: Keep the receipt and the checks' outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: telltale-receipt
+          path: |
+            out/mutants.json
+            out/fail-before.json
+            out/receipt
+          if-no-files-found: ignore
+
+      - name: Keep the logs of a run that failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: telltale-logs
+          path: out/logs
+          if-no-files-found: ignore
