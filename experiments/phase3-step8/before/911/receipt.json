@@ -1,0 +1,104 @@
+{
+  "commit" : "6a2c3e1265f7482cb99cf0405008de83d0861927",
+  "mergeBase" : "a9f19b52f791d399b7df91af480ce3c641e2e978",
+  "schema" : "telltale.receipt/2",
+  "testArguments" : [
+
+  ],
+  "withEachLineChanged" : {
+    "coverageRead" : true,
+    "judged" : true,
+    "lines" : {
+      "blankOrComment" : 0,
+      "changed" : 50,
+      "notDeterminable" : 0,
+      "proven" : 8,
+      "unnoticed" : 1,
+      "withMutants" : 9,
+      "withoutMutants" : 41
+    },
+    "mutants" : {
+      "killed" : 19,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 1,
+      "testedButNotReported" : 8,
+      "total" : 20
+    },
+    "notDeterminable" : [
+
+    ],
+    "proven" : [
+      {
+        "line" : 166,
+        "path" : "Sources/ArgumentParser/Completions/FishCompletionsGenerator.swift"
+      },
+      {
+        "line" : 173,
+        "path" : "Sources/ArgumentParser/Completions/FishCompletionsGenerator.swift"
+      },
+      {
+        "line" : 174,
+        "path" : "Sources/ArgumentParser/Completions/FishCompletionsGenerator.swift"
+      },
+      {
+        "line" : 175,
+        "path" : "Sources/ArgumentParser/Completions/FishCompletionsGenerator.swift"
+      },
+      {
+        "line" : 236,
+        "path" : "Sources/ArgumentParser/Completions/FishCompletionsGenerator.swift"
+      },
+      {
+        "line" : 278,
+        "path" : "Sources/ArgumentParser/Completions/FishCompletionsGenerator.swift"
+      },
+      {
+        "line" : 279,
+        "path" : "Sources/ArgumentParser/Completions/FishCompletionsGenerator.swift"
+      },
+      {
+        "line" : 290,
+        "path" : "Sources/ArgumentParser/Completions/FishCompletionsGenerator.swift"
+      }
+    ],
+    "unnoticed" : [
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "positionalComparison == \"-eq\"",
+            "blockEntered" : true,
+            "column" : 17,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 133,
+        "path" : "Sources/ArgumentParser/Completions/FishCompletionsGenerator.swift",
+        "text" : "guard positionalComparison == \"-eq\" else {"
+      }
+    ]
+  },
+  "withoutTheChange" : {
+    "buildErrors" : [
+
+    ],
+    "filesKept" : 3,
+    "filesKeptOfNoTarget" : [
+
+    ],
+    "filesUndone" : 1,
+    "result" : "testsNotice",
+    "tests" : {
+      "failWithoutIt" : [
+        "-[ArgumentParserExampleTests.MathExampleTests testMathFishCompletionScript]",
+        "-[ArgumentParserUnitTests.CompletionScriptTests testBase_Fish]",
+        "-[ArgumentParserUnitTests.DefaultAsFlagCompletionTests testDefaultAsFlagCompletion_Fish]"
+      ],
+      "notReportedWithoutIt" : 0,
+      "passedWithTheChange" : 564,
+      "withTheChange" : 564
+    }
+  }
+}

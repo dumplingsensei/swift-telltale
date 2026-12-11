@@ -446,18 +446,27 @@ extension Receipt {
     out.append("- for \(lines.withoutMutants) of \(lines.changed) no small change was listed, which says nothing about their tests;")
     out.append("- for \(lines.withMutants) of \(lines.changed) small changes were listed, \(mutants.total) in all, to see whether a test fails.")
     out.append("")
-    out.append("| Of those \(lines.withMutants) of \(lines.changed) lines | Lines |")
-    out.append("|---|---|")
-    out.append("| a test caught every change listed for the line | \(lines.proven) of \(lines.withMutants) |")
-    out.append("| no test noticed some change on the line | \(lines.unnoticed) of \(lines.withMutants) |")
-    out.append("| neither, and some change is not determinable | \(lines.notDeterminable) of \(lines.withMutants) |")
-    out.append("")
-    out.append("| Of the changes listed, \(mutants.total) in all | Changes |")
-    out.append("|---|---|")
-    out.append("| a test caught it | \(mutants.killed) of \(mutants.total) |")
-    out.append("| no test noticed it | \(mutants.survived + mutants.notReached) of \(mutants.total) |")
-    out.append("| not determinable | \(mutants.notDeterminable) of \(mutants.total) |")
-    out.append("")
+    // With no change listed the line above has said so, and two tables of noughts would say nothing more. With every
+    // change not determinable they would give the same count twice and noughts for the rest, which one sentence says.
+    if mutants.total > 0 && mutants.notDeterminable == mutants.total {
+      out.append(
+        "None of them gave an answer: \(mutants.notDeterminable) of \(mutants.total) changes are not determinable, on "
+          + "\(lines.notDeterminable) of \(lines.withMutants) lines.")
+      out.append("")
+    } else if mutants.total > 0 {
+      out.append("| Of those \(lines.withMutants) of \(lines.changed) lines | Lines |")
+      out.append("|---|---|")
+      out.append("| a test caught every change listed for the line | \(lines.proven) of \(lines.withMutants) |")
+      out.append("| no test noticed some change on the line | \(lines.unnoticed) of \(lines.withMutants) |")
+      out.append("| neither, and some change is not determinable | \(lines.notDeterminable) of \(lines.withMutants) |")
+      out.append("")
+      out.append("| Of the changes listed, \(mutants.total) in all | Changes |")
+      out.append("|---|---|")
+      out.append("| a test caught it | \(mutants.killed) of \(mutants.total) |")
+      out.append("| no test noticed it | \(mutants.survived + mutants.notReached) of \(mutants.total) |")
+      out.append("| not determinable | \(mutants.notDeterminable) of \(mutants.total) |")
+      out.append("")
+    }
     if mutants.testedButNotReported > 0 {
       let tried = mutants.total + mutants.testedButNotReported
       out.append(
@@ -466,22 +475,36 @@ extension Receipt {
       out.append("")
     }
 
-    func listed(_ line: Line) -> [String] {
+    func listed(_ line: Line, saying: Bool = true) -> [String] {
       ["- " + Self.code("\(line.path):\(line.line)", atMost: 120) + " " + Self.code(line.text)]
-        + line.changes.map { "  - " + Self.change($0.before, $0.after) + ": " + Self.said(of: $0) }
+        + line.changes.map { "  - " + Self.change($0.before, $0.after) + (saying ? ": " + Self.said(of: $0) : "") }
     }
     if !check.unnoticed.isEmpty {
       out.append("**No test noticed some change on \(check.unnoticed.count) of \(lines.withMutants) lines:**")
       out.append("")
-      out += Self.some(check.unnoticed, of: lines.withMutants, listed)
+      out += Self.some(check.unnoticed, of: lines.withMutants) { listed($0) }
       out.append("")
       out.append("A change no test noticed is not proof of a missing test. Some changes cannot alter what the code does.")
       out.append("")
     }
     if !check.notDeterminable.isEmpty {
-      out.append("**Not determinable on \(check.notDeterminable.count) of \(lines.withMutants) lines:**")
-      out.append("")
-      out += Self.some(check.notDeterminable, of: lines.withMutants, listed)
+      let heading = "**Not determinable on \(check.notDeterminable.count) of \(lines.withMutants) lines"
+      // A reason that every change of the list has, those of lines past what is shown too, is given once with the
+      // heading, and not again for each change. If it is the reason given above for nothing judged, it is pointed to.
+      let changes = check.notDeterminable.flatMap(\.changes)
+      let reasons = Set(changes.map { $0.detail ?? "no reason recorded" })
+      if changes.count > 1, reasons.count == 1, let reason = reasons.first {
+        let above = check.judged ? nil : check.reason ?? "no reason was recorded"
+        out.append(
+          reason == above
+            ? heading + ", each change for the reason above:**" : Self.reasonLine(heading + ", each change for one reason:** ", reason))
+        out.append("")
+        out += Self.some(check.notDeterminable, of: lines.withMutants) { listed($0, saying: false) }
+      } else {
+        out.append(heading + ":**")
+        out.append("")
+        out += Self.some(check.notDeterminable, of: lines.withMutants) { listed($0) }
+      }
       out.append("")
     }
     while out.last == "" { out.removeLast() }
