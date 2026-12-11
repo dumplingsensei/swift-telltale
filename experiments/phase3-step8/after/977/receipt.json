@@ -1,0 +1,93 @@
+{
+  "commit" : "eabd1e2f40b8c58f9b0f6f1bf0e744eb7745a6f0",
+  "mergeBase" : "ef1ac3094ceffd3075da0686c5a9376134aaf3ca",
+  "schema" : "telltale.receipt/2",
+  "testArguments" : [
+
+  ],
+  "withEachLineChanged" : {
+    "coverageRead" : false,
+    "judged" : true,
+    "lines" : {
+      "blankOrComment" : 20,
+      "changed" : 56,
+      "notDeterminable" : 0,
+      "proven" : 5,
+      "unnoticed" : 1,
+      "withMutants" : 6,
+      "withoutMutants" : 30
+    },
+    "mutants" : {
+      "killed" : 10,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 1,
+      "testedButNotReported" : 0,
+      "total" : 11
+    },
+    "notDeterminable" : [
+
+    ],
+    "proven" : [
+      {
+        "line" : 19,
+        "path" : "Sources/ArgumentParser/Validators/UniqueSubcommandNamesValidator.swift"
+      },
+      {
+        "line" : 43,
+        "path" : "Sources/ArgumentParser/Validators/UniqueSubcommandNamesValidator.swift"
+      },
+      {
+        "line" : 44,
+        "path" : "Sources/ArgumentParser/Validators/UniqueSubcommandNamesValidator.swift"
+      },
+      {
+        "line" : 51,
+        "path" : "Sources/ArgumentParser/Validators/UniqueSubcommandNamesValidator.swift"
+      },
+      {
+        "line" : 53,
+        "path" : "Sources/ArgumentParser/Validators/UniqueSubcommandNamesValidator.swift"
+      }
+    ],
+    "unnoticed" : [
+      {
+        "changes" : [
+          {
+            "after" : "!=",
+            "before" : ">",
+            "blockEntered" : true,
+            "column" : 39,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 49,
+        "path" : "Sources/ArgumentParser/Validators/UniqueSubcommandNamesValidator.swift",
+        "text" : "countedNames[name].flatMap { $0 > 1 ? (name, $0) : nil }"
+      }
+    ]
+  },
+  "withoutTheChange" : {
+    "buildErrors" : [
+      "Tests/ArgumentParserUnitTests/ParsableArgumentsValidationTests.swift:608: cannot find 'UniqueSubcommandNamesValidator' in scope",
+      "Tests/ArgumentParserUnitTests/ParsableArgumentsValidationTests.swift:611: cannot find 'UniqueSubcommandNamesValidator' in scope",
+      "Tests/ArgumentParserUnitTests/ParsableArgumentsValidationTests.swift:620: cannot find 'UniqueSubcommandNamesValidator' in scope",
+      "Tests/ArgumentParserUnitTests/ParsableArgumentsValidationTests.swift:621: cannot find type 'UniqueSubcommandNamesValidator' in scope",
+      "Tests/ArgumentParserUnitTests/ParsableArgumentsValidationTests.swift:630: cannot find 'UniqueSubcommandNamesValidator' in scope"
+    ],
+    "filesKept" : 1,
+    "filesKeptOfNoTarget" : [
+
+    ],
+    "filesUndone" : 3,
+    "result" : "doesNotBuildWithoutIt",
+    "tests" : {
+      "failWithoutIt" : [
+
+      ],
+      "notReportedWithoutIt" : 575,
+      "passedWithTheChange" : 575,
+      "withTheChange" : 575
+    }
+  }
+}

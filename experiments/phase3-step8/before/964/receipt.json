@@ -1,0 +1,92 @@
+{
+  "commit" : "f4b57dcef8e16c2529d4e0311d7e66bc9afdcc4d",
+  "mergeBase" : "a1cc40d99d901750781bae37f546a9b86a7702dd",
+  "schema" : "telltale.receipt/2",
+  "testArguments" : [
+
+  ],
+  "withEachLineChanged" : {
+    "coverageRead" : false,
+    "judged" : true,
+    "lines" : {
+      "blankOrComment" : 7,
+      "changed" : 32,
+      "notDeterminable" : 0,
+      "proven" : 2,
+      "unnoticed" : 2,
+      "withMutants" : 4,
+      "withoutMutants" : 21
+    },
+    "mutants" : {
+      "killed" : 2,
+      "notDeterminable" : 0,
+      "notReached" : 1,
+      "survived" : 1,
+      "testedButNotReported" : 0,
+      "total" : 4
+    },
+    "notDeterminable" : [
+
+    ],
+    "proven" : [
+      {
+        "line" : 32,
+        "path" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift"
+      },
+      {
+        "line" : 42,
+        "path" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift"
+      }
+    ],
+    "unnoticed" : [
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "false",
+            "blockEntered" : true,
+            "column" : 39,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 27,
+        "path" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift",
+        "text" : "public private(set) var fulfilled = false"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "didRunExpectation.fulfill()",
+            "blockEntered" : false,
+            "column" : 32,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 54,
+        "path" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift",
+        "text" : "didRunExpectation.fulfill()"
+      }
+    ]
+  },
+  "withoutTheChange" : {
+    "buildErrors" : [
+
+    ],
+    "filesKept" : 1,
+    "filesKeptOfNoTarget" : [
+
+    ],
+    "filesUndone" : 0,
+    "reason" : "the change touches Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift, which is no test target's, and it names XCTest or Testing in an import, as test code does (1 of the 1 files to undo are such). Undone, it could make other tests of those that are kept, so the two runs would not be known to be of the same tests",
+    "result" : "notDeterminable",
+    "tests" : {
+      "failWithoutIt" : [
+
+      ],
+      "notReportedWithoutIt" : 0,
+      "passedWithTheChange" : 571,
+      "withTheChange" : 571
+    }
+  }
+}

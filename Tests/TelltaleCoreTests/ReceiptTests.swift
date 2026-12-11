@@ -220,14 +220,242 @@ import Testing
     #expect(refused.contains("**Nothing was judged.** `the unchanged project does not build"))
     #expect(refused.contains("No line was added or changed in a source file") && !refused.contains("|"))
 
-    // With one line in a source file, the list and the tables are there, whatever the line is.
+    // With one line in a source file, the list is there, whatever the line is. With no small change listed for it there
+    // is no table, since the list has said "0 in all".
     mutants.status = .judged
     mutants.reason = nil
     mutants.counts.lines.changedInSourceFiles = 1
     mutants.counts.lines.blankOrComment = 1
     let counted = try Receipt(mutants: mutants, failBefore: nil).markdown()
-    #expect(counted.contains("1 lines were added or changed in source files:") && counted.contains("| a test caught it | 0 of 0 |"))
-    #expect(!counted.contains("No line was added or changed"))
+    #expect(counted.contains("1 lines were added or changed in source files:"))
+    #expect(counted.hasSuffix("- for 0 of 1 small changes were listed, 0 in all, to see whether a test fails.\n"))
+    #expect(!counted.contains("No line was added or changed") && !counted.contains("|") && !counted.contains("None of them"))
+  }
+
+  /// A report of one file and of a judged run, whose lines have the changes given: for each, the reason it is not
+  /// determinable, or nil for one a test caught.
+  private func report(_ lines: [[String?]]) throws -> MutantsReport {
+    var report = try Self.mutants("885")
+    let template = report.files[0].lines[0]
+    report.files.removeLast(report.files.count - 1)
+    report.files[0].lines = lines.enumerated().map { index, details in
+      var line = template
+      line.line = index + 1
+      line.mutants = details.map { detail in
+        var mutant = template.mutants[0]
+        (mutant.verdict, mutant.reason, mutant.detail) = detail == nil ? (.killed, nil, nil) : (.notDeterminable, .runNotUsable, detail)
+        return mutant
+      }
+      return line
+    }
+    let all = lines.joined()
+    let unknown = all.filter { $0 != nil }.count
+    report.counts.mutants = .init(
+      total: all.count, killed: all.count - unknown, survived: 0, notReached: 0, notDeterminable: unknown, testedButNotReported: 0)
+    report.counts.lines = .init(
+      changedInSourceFiles: lines.count, blankOrComment: 0, withMutants: lines.count, withoutMutants: 0, changedInTestFiles: 0,
+      changedInOtherSwiftFiles: 0)
+    return report
+  }
+
+  /// How many times a text is in another.
+  private func times(_ text: String, in markdown: String) -> Int { markdown.components(separatedBy: text).count - 1 }
+
+  @Test func aReasonEveryChangeListedHasIsGivenOnceWithTheHeading() throws {
+    let reason = "its test run was stopped at the time limit of 20 s"
+    let markdown = try Receipt(mutants: report([[reason, reason], [reason], [nil]]), failBefore: nil).markdown()
+    #expect(markdown.contains("\n**Not determinable on 2 of 3 lines, each change for one reason:** `\(reason)`\n\n- `"))
+    #expect(times(reason, in: markdown) == 1)
+    #expect(!markdown.contains("not determinable: "))
+    // Each change is its own line, with nothing after it.
+    #expect(markdown.lines.filter { $0.hasPrefix("  - ") }.allSatisfy { $0.hasSuffix("`") && !$0.contains("`: ") })
+    #expect(markdown.lines.filter { $0.hasPrefix("  - ") }.count == 3)
+  }
+
+  @Test func aReasonEveryChangeListedHasThatIsTheReasonForNothingJudgedIsPointedTo() throws {
+    let reason = "the build with the switches in it failed again at a line that was already left out"
+    var judgedNothing = try report([[reason, reason], [reason]])
+    (judgedNothing.status, judgedNothing.reason) = (.nothingJudged, reason)
+    let markdown = try Receipt(mutants: judgedNothing, failBefore: nil).markdown()
+    #expect(markdown.contains("**Nothing was judged.** `\(reason)`"))
+    #expect(markdown.contains("\n**Not determinable on 2 of 2 lines, each change for the reason above:**\n\n- `"))
+    #expect(times(reason, in: markdown) == 1)
+    // Another reason for nothing judged: the changes' own is quoted with the heading.
+    judgedNothing.reason = "the build with the switches in it failed"
+    let other = try Receipt(mutants: judgedNothing, failBefore: nil).markdown()
+    #expect(other.contains("**Not determinable on 2 of 2 lines, each change for one reason:** `\(reason)`"))
+    #expect(!other.contains("the reason above") && times(reason, in: other) == 1)
+    // A run that judged has no reason above, whatever the changes' reason is.
+    let judged = try Receipt(mutants: report([[reason, reason], [nil]]), failBefore: nil).markdown()
+    #expect(judged.contains("each change for one reason:** `\(reason)`") && !judged.contains("the reason above"))
+  }
+
+  @Test func oneChangeListedKeepsItsReasonOnItsOwnLine() throws {
+    let reason = "its test run was stopped at the time limit of 20 s"
+    let markdown = try Receipt(mutants: report([[reason, nil], [nil]]), failBefore: nil).markdown()
+    #expect(markdown.contains("\n**Not determinable on 1 of 2 lines:**\n"))
+    #expect(markdown.contains(": not determinable: `\(reason)`"))
+    #expect(!markdown.contains("each change for"))
+  }
+
+  @Test func twoReasonsAmongTheChangesListedAreEachGivenWithTheirChange() throws {
+    let (one, other) = ("its test run was stopped at the time limit of 20 s", "the build failed at its code")
+    let markdown = try Receipt(mutants: report([[one, one], [other], [nil]]), failBefore: nil).markdown()
+    #expect(markdown.contains("\n**Not determinable on 2 of 3 lines:**\n"))
+    #expect(times(": not determinable: `\(one)`", in: markdown) == 2 && times(": not determinable: `\(other)`", in: markdown) == 1)
+    #expect(!markdown.contains("each change for"))
+    // A second reason on a line the list leaves out for length counts as much as one that is shown.
+    let long = try Receipt(mutants: report(Array(repeating: [one], count: Receipt.shown) + [[other], [nil]]), failBefore: nil).markdown()
+    #expect(long.contains("- and 1 more of these 21 lines, in `receipt.json`"))
+    #expect(!long.contains("each change for") && times(": not determinable: `\(one)`", in: long) == Receipt.shown)
+    #expect(!long.contains(other))
+  }
+
+  @Test func everyChangeNotDeterminableInARunThatJudgedIsOneSentenceAndNoTable() throws {
+    let (one, other) = ("its test run was stopped at the time limit of 20 s", "the build failed at its code")
+    let receipt = try Receipt(mutants: report([[one, other], [one], [other]]), failBefore: nil)
+    #expect(receipt.withEachLineChanged?.judged == true)
+    let markdown = receipt.markdown()
+    #expect(
+      markdown.contains(
+        "- for 3 of 3 small changes were listed, 4 in all, to see whether a test fails.\n\n"
+          + "None of them gave an answer: 4 of 4 changes are not determinable, on 3 of 3 lines.\n\n**Not determinable on 3 of 3 lines:**"))
+    #expect(!markdown.contains("|"))
+  }
+
+  @Test func someChangesNotDeterminableAndSomeNotGiveBothTables() throws {
+    let reason = "its test run was stopped at the time limit of 20 s"
+    let markdown = try Receipt(mutants: report([[reason, nil], [reason], [nil]]), failBefore: nil).markdown()
+    // Every row of both tables, each with its count, and no other: a row left out or added fails this.
+    let tables = [
+      "| Of those 3 of 3 lines | Lines |",
+      "|---|---|",
+      "| a test caught every change listed for the line | 1 of 3 |",
+      "| no test noticed some change on the line | 0 of 3 |",
+      "| neither, and some change is not determinable | 2 of 3 |",
+      "",
+      "| Of the changes listed, 4 in all | Changes |",
+      "|---|---|",
+      "| a test caught it | 2 of 4 |",
+      "| no test noticed it | 0 of 4 |",
+      "| not determinable | 2 of 4 |",
+    ]
+    #expect(markdown.contains("to see whether a test fails.\n\n" + tables.joined(separator: "\n") + "\n\n**Not determinable on 2 of 3 lines"))
+    #expect(markdown.lines.filter { $0.hasPrefix("|") } == tables.filter { !$0.isEmpty })
+    #expect(!markdown.contains("None of them"))
+  }
+
+  @Test func aSharedReasonTooLongForOneLineIsStillGivenOnceAndWhole() throws {
+    // Whole as every reason line of the receipt gives a reason whole: one too long for a line, and under both of the
+    // receipt's caps, of 400 characters in all and 140 in one word, past which a reason is cut and marked.
+    let reason = Array(repeating: "a reason that goes on", count: 12).joined(separator: " ") + " to its end"
+    #expect(reason.count > Receipt.lineWidth && reason.count <= 400)
+    #expect(reason.split(separator: " ").allSatisfy { $0.count <= 140 })
+    let markdown = try Receipt(mutants: report([[reason, reason], [reason], [nil]]), failBefore: nil).markdown()
+    #expect(markdown.lines.allSatisfy { $0.count <= Receipt.lineWidth })
+    // Put back on one line and in one span, the heading and the reason are there once, with all of the reason.
+    let joined = markdown.replacingOccurrences(of: "\n", with: " ").replacingOccurrences(of: "` `", with: " ")
+    #expect(joined.contains("**Not determinable on 2 of 3 lines, each change for one reason:** `\(reason)`"))
+    #expect(times("to its end", in: markdown) == 1 && times("a reason that goes on", in: joined) == 12)
+    #expect(!markdown.contains("not determinable: "))
+  }
+
+  @Test func aSharedReasonPastTheReceiptsCapsIsGivenOnceCutAndMarked() throws {
+    // Past 400 characters a reason is cut, as every reason line of the receipt cuts one, and the cut is marked.
+    // `receipt.json` has all of it.
+    let long = (1...80).map { "word\($0)" }.joined(separator: " ")
+    #expect(long.count > 400)
+    let lead = "**Not determinable on 1 of 2 lines, each change for one reason:** "
+    let lines = try Receipt(mutants: report([[long, long], [nil]]), failBefore: nil).markdown().lines
+    let start = try #require(lines.firstIndex { $0.hasPrefix(lead.dropLast()) })
+    let end = try #require(lines[start...].firstIndex(of: ""))
+    let heading = lines[start..<end].joined(separator: " ")
+    #expect(heading.hasSuffix("…`"))
+    #expect(heading.replacingOccurrences(of: "` `", with: " ") == lead + "`" + long.prefix(399) + "…`")
+    let markdown = lines.joined(separator: "\n")
+    #expect(times("word1 ", in: markdown) == 1 && !markdown.contains("word80") && !markdown.contains("not determinable: "))
+
+    // A word of more than 140 characters is cut, as in every reason line, and marked, and the rest of the reason is
+    // given after it.
+    let reason = "a reason with " + String(repeating: "y", count: 200) + " and then its end"
+    #expect(reason.count <= 400)
+    let cut = try Receipt(mutants: report([[reason, reason], [nil]]), failBefore: nil).markdown()
+    #expect(times("`" + String(repeating: "y", count: 139) + "…`", in: cut) == 1 && !cut.contains(String(repeating: "y", count: 140)))
+    #expect(times("a reason with", in: cut) == 1 && times("and then its end", in: cut) == 1 && !cut.contains("not determinable: "))
+    #expect(cut.lines.allSatisfy { $0.count <= Receipt.lineWidth })
+  }
+
+  @Test func onlyARecordedReasonIsGivenOnceOrPointedTo() throws {
+    let reason = "its test run was stopped at the time limit of 20 s"
+    // No change has a reason recorded: the list is as before step 8, each change saying so on its own line.
+    var none = try report([[reason, reason], [reason], [nil]])
+    for (line, index) in [(0, 0), (0, 1), (1, 0)] { none.files[0].lines[line].mutants[index].detail = nil }
+    let unsaid = try Receipt(mutants: none, failBefore: nil).markdown()
+    #expect(unsaid.contains("\n**Not determinable on 2 of 3 lines:**\n"))
+    #expect(times(": not determinable: `no reason recorded`", in: unsaid) == 3 && !unsaid.contains("each change for"))
+
+    // One change with none among others with one reason.
+    var one = try report([[reason, reason], [reason], [nil]])
+    one.files[0].lines[1].mutants[0].detail = nil
+    let some = try Receipt(mutants: one, failBefore: nil).markdown()
+    #expect(some.contains("\n**Not determinable on 2 of 3 lines:**\n") && !some.contains("each change for"))
+    #expect(times(": not determinable: `\(reason)`", in: some) == 2 && times(": not determinable: `no reason recorded`", in: some) == 1)
+
+    // None, and the words the receipt gives for none recorded as a reason: two things, not one reason.
+    var words = try report([["no reason recorded", "no reason recorded"], [nil]])
+    words.files[0].lines[0].mutants[1].detail = nil
+    let two = try Receipt(mutants: words, failBefore: nil).markdown()
+    #expect(two.contains("\n**Not determinable on 1 of 2 lines:**\n") && !two.contains("each change for"))
+    #expect(times(": not determinable: `no reason recorded`", in: two) == 2)
+
+    // Nothing judged with no reason recorded for it, and changes whose recorded reason is the words the receipt gives
+    // for that: there is no reason above to point to, and theirs is quoted.
+    let given = "no reason was recorded"
+    var judgedNothing = try report([[given, given], [given]])
+    (judgedNothing.status, judgedNothing.reason) = (.nothingJudged, nil)
+    let unpointed = try Receipt(mutants: judgedNothing, failBefore: nil).markdown()
+    #expect(unpointed.contains("**Nothing was judged.** `\(given)`"))
+    #expect(unpointed.contains("\n**Not determinable on 2 of 2 lines, each change for one reason:** `\(given)`\n"))
+    #expect(!unpointed.contains("the reason above"))
+  }
+
+  /// Whether every code span a line opens it also ends, with backticks counted as Markdown counts them, one Unicode
+  /// scalar each: a span left open is not one, and what follows its backticks is read as Markdown.
+  private func spansEnd(_ line: String) -> Bool {
+    var (fence, run) = (0, 0)
+    func ended() {
+      if run > 0 { fence = fence == 0 ? run : fence == run ? 0 : fence }
+      run = 0
+    }
+    for scalar in line.unicodeScalars {
+      if scalar == "`" { run += 1 } else { ended() }
+    }
+    ended()
+    return fence == 0
+  }
+
+  @Test func aBacktickWithACombiningMarkNeverLetsALineBreakInsideACodeSpan() throws {
+    // To Swift the backtick that opens the span and the combining mark the reason starts with are one character, which
+    // is not "`". Counted by character, the span would open at its closing backtick, and the line would be broken at a
+    // space inside it, with "#" at the start of the next.
+    let reason = "\u{301}" + String(repeating: "x", count: 83) + " # heading with words that go on and on past the end of a line of the receipt"
+    let lead = "**Not determinable on 1 of 2 lines, each change for one reason:** "
+    #expect((lead + Receipt.quoted(reason)).count > Receipt.lineWidth)
+    let own = ["## Without the change", "## With a small change on each changed line"]
+    func outsideASpan(_ rows: [String]) -> [String] {
+      rows.filter { $0.drop { $0 == " " }.hasPrefix("#") && !$0.hasPrefix("# Receipt for ") && !own.contains($0) }
+    }
+
+    let markdown = try Receipt(mutants: report([[reason, reason], [nil]]), failBefore: nil).markdown()
+    #expect(outsideASpan(markdown.lines).isEmpty)
+    #expect(markdown.lines.allSatisfy(spansEnd))
+    #expect(times("heading with", in: markdown) == 1)
+
+    let line = Receipt.reasonLine(lead, reason)
+    let rows = Receipt.wrapped(line)
+    #expect(rows.count > 1 && rows[0] == lead.dropLast())
+    #expect(outsideASpan(rows).isEmpty && rows.allSatisfy(spansEnd))
+    #expect(rows.joined(separator: " ") == line)
   }
 
   /// The fixture's report with one of its mutants replaced, and its counts made to agree.

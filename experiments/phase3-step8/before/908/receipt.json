@@ -1,0 +1,148 @@
+{
+  "commit" : "6571a8555fc4b7956d007743b3c67bccd8a5f018",
+  "mergeBase" : "d9ebf7127d17ef8b0f36e50b26781247673e82f7",
+  "schema" : "telltale.receipt/2",
+  "testArguments" : [
+
+  ],
+  "withEachLineChanged" : {
+    "coverageRead" : false,
+    "judged" : false,
+    "lines" : {
+      "blankOrComment" : 3,
+      "changed" : 32,
+      "notDeterminable" : 5,
+      "proven" : 0,
+      "unnoticed" : 0,
+      "withMutants" : 5,
+      "withoutMutants" : 24
+    },
+    "mutants" : {
+      "killed" : 0,
+      "notDeterminable" : 7,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 7
+    },
+    "notDeterminable" : [
+      {
+        "changes" : [
+          {
+            "after" : "!(self.rootCommand is AsyncParsableCommand.Type)",
+            "before" : "self.rootCommand is AsyncParsableCommand.Type",
+            "column" : 7,
+            "detail" : "the build with the switches in it failed again at a line that was already left out",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 308,
+        "path" : "Sources/ArgumentParser/Parsing/CommandParser.swift",
+        "text" : "self.rootCommand is AsyncParsableCommand.Type,"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "self.rootCommand.asyncCompletions( parent: nil, propertyPath: String(describing: self.rootCommand) ).isEmpty == false",
+            "column" : 7,
+            "detail" : "the build with the switches in it failed again at a line that was already left out",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 309,
+        "path" : "Sources/ArgumentParser/Parsing/CommandParser.swift",
+        "text" : "self.rootCommand.asyncCompletions("
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "false",
+            "column" : 20,
+            "detail" : "the build with the switches in it failed again at a line that was already left out",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "false",
+            "before" : "self.rootCommand.asyncCompletions( parent: nil, propertyPath: String(describing: self.rootCommand) ).isEmpty == false",
+            "column" : 25,
+            "detail" : "the build with the switches in it failed again at a line that was already left out",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 312,
+        "path" : "Sources/ArgumentParser/Parsing/CommandParser.swift",
+        "text" : ").isEmpty == false"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "configurationFailure( \"\"\" This command uses asynchronous custom completion functions, but is invoked using a synchronous call to `parse` or `parseAsRoot`. To fix this issue, call the asynchronous versions of these functions: `asyncParse` or `asyncParseAsRoot`, respectively. \"\"\")",
+            "column" : 13,
+            "detail" : "the build with the switches in it failed again at a line that was already left out",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 322,
+        "path" : "Sources/ArgumentParser/Parsing/CommandParser.swift",
+        "text" : "\"\"\")"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "!(type is ParsableCommand.Type)",
+            "before" : "type is ParsableCommand.Type",
+            "column" : 11,
+            "detail" : "the build with the switches in it failed again at a line that was already left out",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "!(!(type is AsyncParsableCommand.Type))",
+            "before" : "!(type is AsyncParsableCommand.Type)",
+            "column" : 41,
+            "detail" : "the build with the switches in it failed again at a line that was already left out",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 39,
+        "path" : "Sources/ArgumentParser/Validators/AsyncCompletionsValidator.swift",
+        "text" : "guard type is ParsableCommand.Type, !(type is AsyncParsableCommand.Type)"
+      }
+    ],
+    "proven" : [
+
+    ],
+    "reason" : "the build with the switches in it failed again at a line that was already left out",
+    "unnoticed" : [
+
+    ]
+  },
+  "withoutTheChange" : {
+    "buildErrors" : [
+      "Tests/ArgumentParserUnitTests/CompletionScriptTests.swift:202: value of type 'any AsyncParsableCommand.Type' has no member 'asyncParse'"
+    ],
+    "filesKept" : 1,
+    "filesKeptOfNoTarget" : [
+      ".github/workflows/pull_request.yml"
+    ],
+    "filesUndone" : 3,
+    "result" : "doesNotBuildWithoutIt",
+    "tests" : {
+      "failWithoutIt" : [
+
+      ],
+      "notReportedWithoutIt" : 564,
+      "passedWithTheChange" : 564,
+      "withTheChange" : 564
+    }
+  }
+}

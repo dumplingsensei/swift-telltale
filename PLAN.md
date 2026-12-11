@@ -85,9 +85,12 @@ step's rule the next step would be to limit what one job tries; the
 owner decided not to follow that rule as written (decision 29). Phase
 0's category agrees for 4 of 5 (`experiments/phase3-step7/REPORT.md`),
 and the fifth is not a fault of the tool (decision 30). Step 7 is done.
-The next step is not chosen: S9 also fails on a comment's length, so
-the step's "all pass" does not apply, and what follows is the owner's
-to say. A
+Step 8, the owner's choice, is done: the receipt gives a reason its
+changes share once, and leaves out tables that say nothing, so the
+comment step 7 found at 58 lines would have 42. Seven of its eight
+expectations pass and one is unknown, since the runner it named no
+longer runs (`experiments/phase3-step8/REPORT.md`). The next step is
+pull requests from forks (decision 31). A
 README is added, and a workflow from a fork now waits for the owner's
 approval whoever opened the pull request. Update this line whenever the state changes, so the file stays the place to start from.
 
@@ -1177,3 +1180,7 @@ Triage, for the later stage:
     tests did not build. Fail-before does not undo such a file, since
     undoing it could change which tests there are, and says it cannot
     tell. Both say nothing is shown, and the tool's reason stands.
+31. After step 7, first the receipt is shortened, so that the comment
+    step 7 found too long fits one screen, and then comes the step for
+    pull requests from forks. Where the runner's extra time goes is not
+    looked into now: no job came near its limit.
