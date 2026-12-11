@@ -320,13 +320,13 @@ extension Receipt {
         run = 0
       }
     }
+    // Backticks are counted as `code` counts them, one Unicode scalar each, as Markdown reads them. A backtick with a
+    // combining mark after it is one Swift character that is not "`", and counted by character it would open or end
+    // no span, so that a space inside a span could be taken for one outside it and the line broken there.
     for character in line {
-      if character == "`" {
-        run += 1
-        current.append(character)
-        continue
+      for scalar in character.unicodeScalars {
+        if scalar == "`" { run += 1 } else { closeRun() }
       }
-      closeRun()
       if character == " " && fence == 0 {
         pieces.append(current)
         current = ""
@@ -491,10 +491,12 @@ extension Receipt {
       let heading = "**Not determinable on \(check.notDeterminable.count) of \(lines.withMutants) lines"
       // A reason that every change of the list has, those of lines past what is shown too, is given once with the
       // heading, and not again for each change. If it is the reason given above for nothing judged, it is pointed to.
-      let changes = check.notDeterminable.flatMap(\.changes)
-      let reasons = Set(changes.map { $0.detail ?? "no reason recorded" })
-      if changes.count > 1, reasons.count == 1, let reason = reasons.first {
-        let above = check.judged ? nil : check.reason ?? "no reason was recorded"
+      // Only a recorded reason is: a change with none is not said to share one, nor to have the one above, though the
+      // words the receipt uses for "none" may be a recorded reason's too.
+      let details = check.notDeterminable.flatMap(\.changes).map(\.detail)
+      let recorded = details.compactMap { $0 }
+      if details.count > 1, recorded.count == details.count, Set(recorded).count == 1, let reason = recorded.first {
+        let above = check.judged ? nil : check.reason
         out.append(
           reason == above
             ? heading + ", each change for the reason above:**" : Self.reasonLine(heading + ", each change for one reason:** ", reason))
