@@ -1,0 +1,42 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "6a2c3e1265f7482cb99cf0405008de83d0861927",
+  "filesKept" : [
+    {
+      "path" : "Tests/ArgumentParserExampleTests/Snapshots/testMathFishCompletionScript().fish",
+      "why" : "test"
+    },
+    {
+      "path" : "Tests/ArgumentParserUnitTests/Snapshots/testBase_Fish().fish",
+      "why" : "test"
+    },
+    {
+      "path" : "Tests/ArgumentParserUnitTests/Snapshots/testDefaultAsFlagCompletion_Fish().fish",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/ArgumentParser/Completions/FishCompletionsGenerator.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "a9f19b52f791d399b7df91af480ce3c641e2e978",
+  "result" : "testsNotice",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+      "-[ArgumentParserExampleTests.MathExampleTests testMathFishCompletionScript]",
+      "-[ArgumentParserUnitTests.CompletionScriptTests testBase_Fish]",
+      "-[ArgumentParserUnitTests.DefaultAsFlagCompletionTests testDefaultAsFlagCompletion_Fish]"
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 564,
+    "withTheChange" : 564
+  }
+}

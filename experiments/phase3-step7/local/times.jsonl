@@ -1,0 +1,5 @@
+{"pr": 977, "base": "ef1ac3094ceffd3075da0686c5a9376134aaf3ca", "head": "eabd1e2f40b8c58f9b0f6f1bf0e744eb7745a6f0", "checksSeconds": 122, "mutantsSeconds": 77, "failBeforeSeconds": 44, "receiptLines": 40}
+{"pr": 966, "base": "fbb3299a9bdf847a6f1c5cd2ec11182f6a4b7540", "head": "84250a872ea1b5de1b02959ec968dd39f32e57fd", "checksSeconds": 89, "mutantsSeconds": 31, "failBeforeSeconds": 57, "receiptLines": 35}
+{"pr": 964, "base": "a1cc40d99d901750781bae37f546a9b86a7702dd", "head": "f4b57dcef8e16c2529d4e0311d7e66bc9afdcc4d", "checksSeconds": 94, "mutantsSeconds": 64, "failBeforeSeconds": 30, "receiptLines": 38}
+{"pr": 911, "base": "a9f19b52f791d399b7df91af480ce3c641e2e978", "head": "6a2c3e1265f7482cb99cf0405008de83d0861927", "checksSeconds": 323, "mutantsSeconds": 197, "failBeforeSeconds": 126, "receiptLines": 44}
+{"pr": 908, "base": "d9ebf7127d17ef8b0f36e50b26781247673e82f7", "head": "6571a8555fc4b7956d007743b3c67bccd8a5f018", "checksSeconds": 133, "mutantsSeconds": 56, "failBeforeSeconds": 77, "receiptLines": 55}

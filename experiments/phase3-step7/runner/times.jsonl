@@ -1,0 +1,5 @@
+{"pr": 977, "copyPullRequest": 1, "run": 48812573974, "attempt": 2, "jobSeconds": 506, "mutantsSeconds": 308.2, "failBeforeSeconds": 139.3, "commentLines": 43}
+{"pr": 966, "copyPullRequest": 2, "run": 48819436060, "attempt": 1, "jobSeconds": 429, "mutantsSeconds": 161.1, "failBeforeSeconds": 212.4, "commentLines": 38}
+{"pr": 964, "copyPullRequest": 3, "run": 48819448071, "attempt": 1, "jobSeconds": 488, "mutantsSeconds": 306.3, "failBeforeSeconds": 122.9, "commentLines": 41}
+{"pr": 911, "copyPullRequest": 4, "run": 48819463510, "attempt": 1, "jobSeconds": 872, "mutantsSeconds": 543.7, "failBeforeSeconds": 272.8, "commentLines": 47}
+{"pr": 908, "copyPullRequest": 5, "run": 48819476049, "attempt": 1, "jobSeconds": 608, "mutantsSeconds": 301.9, "failBeforeSeconds": 227.2, "commentLines": 58}

@@ -1,0 +1,38 @@
+{
+  "buildErrors" : [
+    "Tests/ArgumentParserUnitTests/CompletionScriptTests.swift:202: value of type 'any AsyncParsableCommand.Type' has no member 'asyncParse'"
+  ],
+  "commit" : "6571a8555fc4b7956d007743b3c67bccd8a5f018",
+  "filesKept" : [
+    {
+      "path" : ".github/workflows/pull_request.yml",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "Tests/ArgumentParserUnitTests/CompletionScriptTests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/ArgumentParser/Parsable Types/AsyncParsableCommand.swift",
+    "Sources/ArgumentParser/Parsing/CommandParser.swift",
+    "Sources/ArgumentParser/Validators/AsyncCompletionsValidator.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "d9ebf7127d17ef8b0f36e50b26781247673e82f7",
+  "result" : "doesNotBuildWithoutIt",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 564,
+    "passedWithTheChange" : 564,
+    "withTheChange" : 564
+  }
+}

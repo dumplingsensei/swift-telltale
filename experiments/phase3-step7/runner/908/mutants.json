@@ -1,0 +1,228 @@
+{
+  "attempts" : [
+    {
+      "detail" : "Sources/ArgumentParser/Validators/AsyncCompletionsValidator.swift:69: type 'Void' cannot conform to 'Sequence' [#\u001b]8;;https:/protocol-type-non-conformance\u001b\\ProtocolTypeNonConformance\u001b]8;;\u001b\\]",
+      "ended" : "buildFailed",
+      "linesLeftOut" : [
+
+      ]
+    },
+    {
+      "detail" : "Sources/ArgumentParser/Validators/AsyncCompletionsValidator.swift:69: type 'Void' cannot conform to 'Sequence' [#\u001b]8;;https:/protocol-type-non-conformance\u001b\\ProtocolTypeNonConformance\u001b]8;;\u001b\\]",
+      "ended" : "buildFailed",
+      "linesLeftOut" : [
+        {
+          "line" : 69,
+          "path" : "Sources/ArgumentParser/Validators/AsyncCompletionsValidator.swift"
+        }
+      ]
+    }
+  ],
+  "baseline" : {
+    "skipped" : 0,
+    "tests" : 564
+  },
+  "commit" : "6571a8555fc4b7956d007743b3c67bccd8a5f018",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 3,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 32,
+      "changedInTestFiles" : 1,
+      "withMutants" : 5,
+      "withoutMutants" : 24
+    },
+    "mutants" : {
+      "killed" : 0,
+      "notDeterminable" : 7,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 7
+    }
+  },
+  "files" : [
+    {
+      "changedLines" : 4,
+      "lines" : [
+
+      ],
+      "linesWithoutMutants" : [
+        [
+          34,
+          34
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          67,
+          67
+        ]
+      ],
+      "path" : "Sources/ArgumentParser/Parsable Types/AsyncParsableCommand.swift"
+    },
+    {
+      "changedLines" : 20,
+      "lines" : [
+        {
+          "line" : 308,
+          "mutants" : [
+            {
+              "after" : "!(self.rootCommand is AsyncParsableCommand.Type)",
+              "before" : "self.rootCommand is AsyncParsableCommand.Type",
+              "column" : 7,
+              "detail" : "the build with the switches in it failed again at a line that was already left out",
+              "mutationOperator" : "NegateConditional",
+              "reason" : "runNotUsable",
+              "verdict" : "notDeterminable"
+            }
+          ],
+          "text" : "self.rootCommand is AsyncParsableCommand.Type,"
+        },
+        {
+          "line" : 309,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "self.rootCommand.asyncCompletions( parent: nil, propertyPath: String(describing: self.rootCommand) ).isEmpty == false",
+              "column" : 7,
+              "detail" : "the build with the switches in it failed again at a line that was already left out",
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "reason" : "runNotUsable",
+              "verdict" : "notDeterminable"
+            }
+          ],
+          "text" : "self.rootCommand.asyncCompletions("
+        },
+        {
+          "line" : 312,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "false",
+              "column" : 20,
+              "detail" : "the build with the switches in it failed again at a line that was already left out",
+              "mutationOperator" : "FlipBooleanLiteral",
+              "reason" : "runNotUsable",
+              "verdict" : "notDeterminable"
+            },
+            {
+              "after" : "false",
+              "before" : "self.rootCommand.asyncCompletions( parent: nil, propertyPath: String(describing: self.rootCommand) ).isEmpty == false",
+              "column" : 25,
+              "detail" : "the build with the switches in it failed again at a line that was already left out",
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "reason" : "runNotUsable",
+              "verdict" : "notDeterminable"
+            }
+          ],
+          "text" : ").isEmpty == false"
+        },
+        {
+          "line" : 322,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "configurationFailure( \"\"\" This command uses asynchronous custom completion functions, but is invoked using a synchronous call to `parse` or `parseAsRoot`. To fix this issue, call the asynchronous versions of these functions: `asyncParse` or `asyncParseAsRoot`, respectively. \"\"\")",
+              "column" : 13,
+              "detail" : "the build with the switches in it failed again at a line that was already left out",
+              "mutationOperator" : "RemoveSideEffects",
+              "reason" : "runNotUsable",
+              "verdict" : "notDeterminable"
+            }
+          ],
+          "text" : "\"\"\")"
+        }
+      ],
+      "linesWithoutMutants" : [
+        [
+          306,
+          307
+        ],
+        [
+          310,
+          311
+        ],
+        [
+          313,
+          318
+        ],
+        [
+          320,
+          321
+        ],
+        [
+          323,
+          324
+        ]
+      ],
+      "path" : "Sources/ArgumentParser/Parsing/CommandParser.swift"
+    },
+    {
+      "changedLines" : 8,
+      "lines" : [
+        {
+          "line" : 39,
+          "mutants" : [
+            {
+              "after" : "!(type is ParsableCommand.Type)",
+              "before" : "type is ParsableCommand.Type",
+              "column" : 11,
+              "detail" : "the build with the switches in it failed again at a line that was already left out",
+              "mutationOperator" : "NegateConditional",
+              "reason" : "runNotUsable",
+              "verdict" : "notDeterminable"
+            },
+            {
+              "after" : "!(!(type is AsyncParsableCommand.Type))",
+              "before" : "!(type is AsyncParsableCommand.Type)",
+              "column" : 41,
+              "detail" : "the build with the switches in it failed again at a line that was already left out",
+              "mutationOperator" : "NegateConditional",
+              "reason" : "runNotUsable",
+              "verdict" : "notDeterminable"
+            }
+          ],
+          "text" : "guard type is ParsableCommand.Type, !(type is AsyncParsableCommand.Type)"
+        }
+      ],
+      "linesWithoutMutants" : [
+        [
+          40,
+          42
+        ],
+        [
+          44,
+          44
+        ],
+        [
+          65,
+          65
+        ],
+        [
+          76,
+          76
+        ]
+      ],
+      "path" : "Sources/ArgumentParser/Validators/AsyncCompletionsValidator.swift"
+    }
+  ],
+  "mergeBase" : "d9ebf7127d17ef8b0f36e50b26781247673e82f7",
+  "reason" : "the build with the switches in it failed again at a line that was already left out",
+  "schema" : "telltale.mutants/0",
+  "status" : "nothingJudged",
+  "testArguments" : [
+
+  ],
+  "tool" : {
+    "executableSHA256" : "f51d1841662b461bf60e8e7b5360231d403a3e9da6c37025aa7930af28a94cb9",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407"
+  }
+}

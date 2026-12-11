@@ -209,3 +209,80 @@ findings.
   receipt. `telltale.yml` has the same window. Not changed in this step.
 - **`PLAN.md` is changed too**, for its status line and decision 28,
   which "What is to be built" does not list. No file of the tool is.
+
+## How the copy is made, written before it is made
+
+Nothing above is changed. The owner chose, after the code was merged,
+that the copy keeps the upstream files and not their history, so the
+history the copy has is the one written here. Decision 27 says so too.
+
+- **The pin** is `9db68e9aa8d755f98307512534511182c5e9d1e7`, the merge
+  of the code PR. Both calling workflows name it in full. It is not moved
+  while the step runs.
+- **Each replayed pull request** has a base branch of one commit with no
+  parent: the files of the upstream merge commit's first parent, which is
+  the base Phase 0 used (each of the five was squashed), and the copy's
+  additions below. Its head branch has one commit on it: the files of the
+  upstream merge commit, with the same additions. The diff of base to
+  head is checked to be the upstream one, file for file, before anything
+  is pushed. The upstream base GitHub records for three of the five is
+  another commit, the tip of the branch when it was merged; it is not
+  used.
+- **The default branch** is one commit: the files of the upstream default
+  branch at `56a2bc5`, with the same additions.
+- **Added on every branch**: `.github/workflows/telltale.yml`, which
+  calls `pull-request.yml` for each pull request; `.github/workflows/telltale-caches.yml`,
+  started by hand, which calls `caches-call.yml`; and
+  `.github/telltale.json`, with no test arguments, as Phase 0 ran this
+  package's tests with none but those it chose itself.
+- **Left out of every branch**: the file of code owners, which names
+  people a pull request in the copy would ask for a review, and the
+  configuration of the bot that opens pull requests for updates, which
+  would open them in the copy. None of the five changes either.
+- **Upstream's two workflows stay in the files**, since one replayed
+  pull request changes one of them. They are turned off in the copy's
+  settings after the default branch is pushed and before any pull
+  request is opened, and the list of the copy's workflows is checked to
+  show them off.
+- **Written in the copy**: a commit message or a pull request names the
+  upstream package in words and a pull request by its number without
+  `#`, and gives its title with any `(#number)` taken out. The copy's
+  description says it is a copy for this trial. Nothing in it is written
+  with `@`, `#` before a number, or a URL, and each message is scanned
+  for those before the first push.
+- **S3 runs on those commits**: `action/checks.sh` with the workflow's
+  arguments, on a clean clone of each head commit, one pull request at a
+  time, with telltale built here at the pin and the mutation tool built
+  at its pin. The same commits are pushed afterwards; they are not made
+  again. Paths of this machine are taken out of what is kept.
+- **On GitHub, in this order**: the repository is made and its default
+  branch pushed; upstream's workflows are turned off; the caches workflow
+  is run by hand, which is also the first run to read `job.workflow_sha`,
+  so the step stops there if it is empty; one pull request is opened and
+  its comment and log are read for S8; then the other four.
+
+## S9's bounds, set after S3 and before any run on GitHub
+
+Nothing above is changed. S3 ran on 2026-12-11 on this machine, an Apple
+M4 Pro with 12 cores, with four jobs. What it gave is in `local/`: each
+pull request's two outputs and receipt, and `local/times.jsonl`. Both
+checks of one pull request took 89 to 323 seconds; the longest check was
+911's mutants, 197 seconds. The runner, `macos-15`, has three cores of an
+M1. Step 6 saw it take one to two and a half times as long as this
+machine for checks with nothing to build, which says little about a
+build. The bounds:
+
+- **Each check** on the runner takes at most four times as long as it
+  did here, from the step's start to the line that says it ended, as the
+  run's log stamps them.
+- **Each job** takes at most 30 minutes, with the caches made before it.
+  Its limit is 45.
+- **Each comment** has the receipt's lines and three more, the marker, a
+  blank line and the last line, and no more than 50 lines in all: one
+  screen.
+
+The last of these is known now to fail for one: 908's receipt has 55
+lines here, so its comment would have 58. Most of them are the same
+reason given again for each of its seven changes, none of which could be
+built. It is set at a screen all the same, since that is the question
+the step asks; it is not set to what the receipts turned out to be.

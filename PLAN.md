@@ -75,11 +75,17 @@ was in `swift package describe`, 7.2 and 4.4 seconds where four later
 ones took 0.5. Whether it is paid once in a job, and what a build does,
 its rules do not say (`experiments/phase3-step6/REPORT.md`). The
 repository was made public on 2026-12-11 (decision 26). Step 7, the
-owner's choice, tries the workflow on a copy of a public package
-(decision 27); its expectations are written
-(`experiments/phase3-step7/ACCEPTANCE.md`). A README is added, and a
-workflow from a fork now waits for the owner's approval whoever opened
-the pull request. Update this line whenever the state changes, so the file stays the place to start from.
+owner's choice, ran the checks on five pull requests of a copy of a
+public package, `apple/swift-argument-parser` (decision 27), through a
+workflow another repository calls, pinned by commit. The runner gave
+this machine's answer for 5 of 5 in both checks. S9 fails: 4 of 10
+checks took more than four times as long as here, though the longest
+job took 14 minutes 32 seconds of its 45, and one comment is 58 lines. By the
+step's rule the next step is to limit what one job tries; the report
+says why that rule may be wrong here, and the owner decides. Phase 0's
+category agrees for 4 of 5 (`experiments/phase3-step7/REPORT.md`). A
+README is added, and a workflow from a fork now waits for the owner's
+approval whoever opened the pull request. Update this line whenever the state changes, so the file stays the place to start from.
 
 This file is the brief for whoever picks the project up, agent or human, with no
 other context. It records what we are building, why, what is already known, and
@@ -1141,9 +1147,11 @@ Triage, for the later stage:
     `apple/swift-argument-parser`, which Phase 0 sampled. It is a copy
     of that package in a new public repository under the owner's
     account, not a fork on GitHub, so that no pull request can go to
-    the package by mistake; its licence and history are kept. Its pull
-    requests replay merged pull requests of Phase 0's sample, whose
-    answers are known. It calls this repository's workflow as a
+    the package by mistake; its licence is kept. Its pull requests
+    replay merged pull requests of Phase 0's sample, whose answers are
+    known. It keeps the upstream files and not their history: each
+    branch is new commits that hold the files of an upstream commit,
+    the owner's choice after the code was merged. It calls this repository's workflow as a
     reusable workflow, pinned by commit.
 28. On the public repository, a pull request from a fork starts no run
     until the owner approves it, for every outside contributor and not

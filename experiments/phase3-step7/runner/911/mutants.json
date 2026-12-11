@@ -1,0 +1,372 @@
+{
+  "attempts" : [
+    {
+      "ended" : "ran",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "sameInInstrumentedBuild" : true,
+    "skipped" : 0,
+    "tests" : 564
+  },
+  "commit" : "6a2c3e1265f7482cb99cf0405008de83d0861927",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 0,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 50,
+      "changedInTestFiles" : 0,
+      "withMutants" : 9,
+      "withoutMutants" : 41
+    },
+    "mutants" : {
+      "killed" : 19,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 1,
+      "testedButNotReported" : 8,
+      "total" : 20
+    }
+  },
+  "coverage" : {
+    "filesNotUsed" : [
+
+    ],
+    "read" : true
+  },
+  "files" : [
+    {
+      "changedLines" : 50,
+      "lines" : [
+        {
+          "line" : 133,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "positionalComparison == \"-eq\"",
+              "blockEntered" : true,
+              "column" : 17,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "false",
+              "before" : "positionalComparison == \"-eq\"",
+              "blockEntered" : true,
+              "column" : 46,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "guard positionalComparison == \"-eq\" else {"
+        },
+        {
+          "line" : 166,
+          "mutants" : [
+            {
+              "after" : "\"\"",
+              "before" : "$0.abstract?.fishEscapeForSingleQuotedString() ?? \"\"",
+              "blockEntered" : true,
+              "column" : 64,
+              "mutationOperator" : "ReplaceNilCoalescing",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "-eq \\(positionalIndex)' -fa '\\($0.commandName)' -d '\\($0.abstract?.fishEscapeForSingleQuotedString() ?? \"\")'"
+        },
+        {
+          "line" : 173,
+          "mutants" : [
+            {
+              "after" : "[]",
+              "before" : "(arguments ?? []).filter { arg in arg.shouldDisplay && (arg.completionKind != nil || arg.names?.isEmpty == false) }",
+              "blockEntered" : true,
+              "column" : 5,
+              "mutationOperator" : "ReplaceReturnValue",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "(arguments ?? []).filter { arg in"
+        },
+        {
+          "line" : 174,
+          "mutants" : [
+            {
+              "after" : "||",
+              "before" : "&&",
+              "blockEntered" : true,
+              "column" : 24,
+              "mutationOperator" : "ChangeLogicalConnector",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "arg.shouldDisplay"
+        },
+        {
+          "line" : 175,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "arg.completionKind != nil",
+              "blockEntered" : true,
+              "column" : 13,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "false",
+              "before" : "arg.completionKind != nil",
+              "blockEntered" : true,
+              "column" : 38,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "&&",
+              "before" : "||",
+              "blockEntered" : true,
+              "column" : 39,
+              "mutationOperator" : "ChangeLogicalConnector",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "true",
+              "before" : "arg.names?.isEmpty == false",
+              "blockEntered" : true,
+              "column" : 42,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "true",
+              "before" : "false",
+              "blockEntered" : true,
+              "column" : 64,
+              "mutationOperator" : "FlipBooleanLiteral",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "false",
+              "before" : "arg.names?.isEmpty == false",
+              "blockEntered" : true,
+              "column" : 69,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "&& (arg.completionKind != nil || arg.names?.isEmpty == false)"
+        },
+        {
+          "line" : 236,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "completions.map { results.append($0) }",
+              "blockEntered" : true,
+              "column" : 43,
+              "mutationOperator" : "RemoveSideEffects",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "completions.map { results.append($0) }"
+        },
+        {
+          "line" : 278,
+          "mutants" : [
+            {
+              "after" : "name(.long).map(optionSpecRequiresValue(_:))",
+              "before" : "name(.short).map { shortName in name(.long).map { optionSpecRequiresValue(\"\\(shortName)/\\($0)\") } ?? optionSpecRequiresValue(shortName) } ?? name(.long).map(optionSpecRequiresValue(_:))",
+              "blockEntered" : true,
+              "column" : 5,
+              "mutationOperator" : "ReplaceNilCoalescing",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "nil",
+              "before" : "name(.short).map { shortName in name(.long).map { optionSpecRequiresValue(\"\\(shortName)/\\($0)\") } ?? optionSpecRequiresValue(shortName) } ?? name(.long).map(optionSpecRequiresValue(_:))",
+              "blockEntered" : true,
+              "column" : 5,
+              "mutationOperator" : "ReplaceReturnValue",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "name(.short).map { shortName in"
+        },
+        {
+          "line" : 279,
+          "mutants" : [
+            {
+              "after" : "optionSpecRequiresValue(shortName)",
+              "before" : "name(.long).map { optionSpecRequiresValue(\"\\(shortName)/\\($0)\") } ?? optionSpecRequiresValue(shortName)",
+              "blockEntered" : true,
+              "column" : 7,
+              "mutationOperator" : "ReplaceNilCoalescing",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "name(.long).map { optionSpecRequiresValue(\"\\(shortName)/\\($0)\") }"
+        },
+        {
+          "line" : 290,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "kind == .option",
+              "blockEntered" : true,
+              "column" : 5,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "\"\"",
+              "before" : "kind == .option ? \"\\(optionSpec)=\\(isRepeating ? \"+\" : \"\")\" : optionSpec",
+              "blockEntered" : true,
+              "column" : 5,
+              "mutationOperator" : "ReplaceReturnValue",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "false",
+              "before" : "kind == .option",
+              "blockEntered" : true,
+              "column" : 20,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "isRepeating ? \"\" :  \"+\"",
+              "before" : "isRepeating ? \"+\" : \"\"",
+              "blockEntered" : true,
+              "column" : 62,
+              "mutationOperator" : "SwapTernary",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "kind == .option ? optionSpec :  \"\\(optionSpec)=\\(isRepeating ? \"+\" : \"\")\"",
+              "before" : "kind == .option ? \"\\(optionSpec)=\\(isRepeating ? \"+\" : \"\")\" : optionSpec",
+              "blockEntered" : true,
+              "column" : 77,
+              "mutationOperator" : "SwapTernary",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "kind == .option ? \"\\(optionSpec)=\\(isRepeating ? \"+\" : \"\")\" : optionSpec"
+        }
+      ],
+      "linesWithoutMutants" : [
+        [
+          32,
+          32
+        ],
+        [
+          59,
+          60
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          69,
+          69
+        ],
+        [
+          74,
+          74
+        ],
+        [
+          82,
+          82
+        ],
+        [
+          89,
+          89
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          138,
+          138
+        ],
+        [
+          148,
+          148
+        ],
+        [
+          190,
+          206
+        ],
+        [
+          213,
+          213
+        ],
+        [
+          221,
+          224
+        ],
+        [
+          226,
+          226
+        ],
+        [
+          233,
+          235
+        ],
+        [
+          280,
+          280
+        ],
+        [
+          282,
+          282
+        ],
+        [
+          313,
+          313
+        ],
+        [
+          319,
+          319
+        ]
+      ],
+      "path" : "Sources/ArgumentParser/Completions/FishCompletionsGenerator.swift"
+    }
+  ],
+  "mergeBase" : "a9f19b52f791d399b7df91af480ce3c641e2e978",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+
+  ],
+  "tool" : {
+    "executableSHA256" : "f51d1841662b461bf60e8e7b5360231d403a3e9da6c37025aa7930af28a94cb9",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407",
+    "version" : "0.1.0"
+  }
+}

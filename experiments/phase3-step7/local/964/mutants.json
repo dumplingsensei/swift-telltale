@@ -1,0 +1,159 @@
+{
+  "attempts" : [
+    {
+      "ended" : "ran",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "sameInInstrumentedBuild" : true,
+    "skipped" : 0,
+    "tests" : 571
+  },
+  "commit" : "f4b57dcef8e16c2529d4e0311d7e66bc9afdcc4d",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 7,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 32,
+      "changedInTestFiles" : 9,
+      "withMutants" : 4,
+      "withoutMutants" : 21
+    },
+    "mutants" : {
+      "killed" : 2,
+      "notDeterminable" : 0,
+      "notReached" : 1,
+      "survived" : 1,
+      "testedButNotReported" : 0,
+      "total" : 4
+    }
+  },
+  "coverage" : {
+    "filesNotUsed" : [
+
+    ],
+    "read" : false,
+    "whyNot" : "a segment of <work>/baseline/project/Sources/ArgumentParser/Parsing/ArgumentSet.swift is not five or six values of the kinds expected"
+  },
+  "files" : [
+    {
+      "changedLines" : 32,
+      "lines" : [
+        {
+          "line" : 27,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "false",
+              "blockEntered" : true,
+              "column" : 39,
+              "mutationOperator" : "FlipBooleanLiteral",
+              "verdict" : "survived"
+            }
+          ],
+          "text" : "public private(set) var fulfilled = false"
+        },
+        {
+          "line" : 32,
+          "mutants" : [
+            {
+              "after" : "false",
+              "before" : "true",
+              "blockEntered" : true,
+              "column" : 17,
+              "mutationOperator" : "FlipBooleanLiteral",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "fulfilled = true"
+        },
+        {
+          "line" : 42,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "didValidateExpectation.fulfill()",
+              "blockEntered" : true,
+              "column" : 37,
+              "mutationOperator" : "RemoveSideEffects",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "didValidateExpectation.fulfill()"
+        },
+        {
+          "line" : 54,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "didRunExpectation.fulfill()",
+              "blockEntered" : false,
+              "column" : 32,
+              "mutationOperator" : "RemoveSideEffects",
+              "verdict" : "notReached"
+            }
+          ],
+          "text" : "didRunExpectation.fulfill()"
+        }
+      ],
+      "linesWithoutMutants" : [
+        [
+          26,
+          26
+        ],
+        [
+          29,
+          29
+        ],
+        [
+          31,
+          31
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          36,
+          38
+        ],
+        [
+          40,
+          41
+        ],
+        [
+          43,
+          44
+        ],
+        [
+          46,
+          50
+        ],
+        [
+          52,
+          53
+        ],
+        [
+          55,
+          56
+        ]
+      ],
+      "path" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift"
+    }
+  ],
+  "mergeBase" : "a1cc40d99d901750781bae37f546a9b86a7702dd",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+
+  ],
+  "tool" : {
+    "executableSHA256" : "6fa643f53b31eeace9384a9ffbed99f268b128ea6248f463c5d77e392faf9eaa",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407",
+    "version" : "0.1.0"
+  }
+}
