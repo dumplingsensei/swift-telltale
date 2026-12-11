@@ -10,9 +10,16 @@
 # artifact can hold anything. No head ref is checked out, and nothing of the artifact is run, sourced or
 # unpacked to disk. The pull request is found by asking GitHub and not the artifact. Two files are read
 # from the artifact in memory, as data, and are taken only if each is a JSON object of the run's head
-# commit (action/fork-outputs.py). The receipt is made of them by telltale of the default branch, which
-# writes what a check recorded inside code spans, where Markdown reads no link, mention or heading. No
-# value of the event is written into a script's text: each is given in the environment.
+# commit, small and shallow enough (action/fork-outputs.py). The receipt is made of them by telltale of
+# the default branch, which writes what a check recorded inside code spans, where Markdown reads no link,
+# mention or heading. No value of the event is written into a script's text: each is given in the
+# environment.
+#
+# Just before the comment is posted, GitHub is asked again whether the pull request is still open with
+# the run's head commit, and nothing is posted if it is not. What is left is the time between that answer
+# and the post, a few seconds: a push or a close in those seconds is not seen. The comment is then of the
+# commit before the push, until the run for the new commit changes it, or is left on the closed pull
+# request.
 #
 # What a fork can still do is make the two files untrue: numbers that are not what its tests did. Nothing
 # here can check that, and the comment says so in its first lines.
@@ -36,10 +43,12 @@ jobs:
     # Named, as in telltale.yml: a run that asked for macos-latest got no runner in two tries.
     runs-on: macos-15
     timeout-minutes: 30
-    # Two runs for one head commit, as when the pull request's run is run again, would each find no
-    # comment and post one. A run for the same commit waits for the one before it.
+    # Runs for one branch of one fork wait for each other, so that an older commit's run cannot post after
+    # a newer one's. GitHub keeps one run waiting: a newer one that comes displaces it, and the one
+    # displaced is the older. Two runs for one commit, as when the pull request's run is run again, wait
+    # for each other too, and the second finds the first one's comment and changes it.
     concurrency:
-      group: telltale-fork-comment-${{ github.event.workflow_run.head_sha }}
+      group: telltale-fork-comment-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
       cancel-in-progress: false
     steps:
       # The commit of the default branch this run is of, which is the one its workflow file is: for
@@ -52,18 +61,20 @@ jobs:
           persist-credentials: false
 
       # Before the setup, which takes a minute: most runs that post nothing end here. The event's values
-      # are given to the step that needs them, in its environment.
+      # are given to the step that needs them, in its environment. The attempt is given so that an
+      # artifact an earlier attempt of the run kept is not taken for this one's.
       - name: Find the pull request and take the two files from the run's artifact
         id: outputs
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
           HEAD_REPOSITORY: ${{ github.event.workflow_run.head_repository.full_name }}
           HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
           HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
-          python3 -I base/action/fork-outputs.py "$GITHUB_REPOSITORY" "$RUN_ID" "$HEAD_REPOSITORY" "$HEAD_BRANCH" \
-            "$HEAD_SHA" "$RUNNER_TEMP/fork-outputs"
+          python3 -I base/action/fork-outputs.py "$GITHUB_REPOSITORY" "$RUN_ID" "$RUN_ATTEMPT" "$HEAD_REPOSITORY" \
+            "$HEAD_BRANCH" "$HEAD_SHA" "$RUNNER_TEMP/fork-outputs"
 
       - name: Set up, from the default branch
         id: setup
@@ -72,8 +83,13 @@ jobs:
 
       # What telltale says quotes the fork's files: a refusal names a path in them, and the receipt it
       # prints quotes them all. The runner is told not to take a line of it for a command.
+      # Held to five minutes: telltale makes three outputs of the two files, and one of them gives a path
+      # again for every result, so a file made to be as large as is let in makes the most work. The runs
+      # so far took about a second.
       - name: Make the receipt from the two files
+        id: receipt
         if: steps.outputs.outputs.post == 'true'
+        timeout-minutes: 5
         env:
           TELLTALE: ${{ steps.setup.outputs.telltale }}
         run: |
@@ -90,8 +106,24 @@ jobs:
             exit 1
           fi
 
-      - name: Post the receipt on the pull request
+      # The setup and the receipt take a minute or more, in which the fork can push again or the pull
+      # request can be closed. So GitHub is asked again, right before the post.
+      - name: Check that the pull request is still the one, right before posting
+        id: still
         if: steps.outputs.outputs.post == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ steps.outputs.outputs.number }}
+          HEAD_REPOSITORY: ${{ github.event.workflow_run.head_repository.full_name }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          python3 -I base/action/fork-outputs.py --still "$GITHUB_REPOSITORY" "$NUMBER" "$HEAD_REPOSITORY" "$HEAD_BRANCH" \
+            "$HEAD_SHA"
+
+      - name: Post the receipt on the pull request
+        id: post
+        if: steps.still.outputs.post == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           NUMBER: ${{ steps.outputs.outputs.number }}
@@ -100,3 +132,15 @@ jobs:
         run: |
           bash base/action/comment.sh "$GITHUB_REPOSITORY" "$NUMBER" "$RUNNER_TEMP/receipt/receipt.md" "$HEAD_SHA" \
             "$(git -C base rev-parse HEAD)" "of the default branch, from the files run $RUN_ID kept" base/action/fork-note.md
+
+      # A comment whose summary is cut says the whole of it is in the artifact of the run. For a pull
+      # request from a fork, that is this run's: the receipt it made, kept whenever one was made, even if
+      # the post failed after the comment was written.
+      - name: Keep the receipt
+        id: keep
+        if: always() && steps.receipt.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: telltale-receipt
+          path: ${{ runner.temp }}/receipt
+          if-no-files-found: error
