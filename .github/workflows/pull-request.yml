@@ -13,7 +13,11 @@
 #       uses: dumplingsensei/swift-telltale/.github/workflows/pull-request.yml@<commit>
 #
 # The configuration, .github/telltale.json, is the caller's base branch's. The caches are the caller's:
-# caches-call.yml makes them on its default branch.
+# caches-call.yml makes them on its default branch. The job cancels an earlier run of the same pull
+# request by itself; a caller needs no concurrency of its own, and must not use the group named below.
+#
+# The executable is taken from the cache when one was built from the same manifests and Sources as the
+# named commit has, as the setup says in its log. The receipt names the commit.
 #
 # What this does not keep out: whoever can push a branch to the calling repository. The calling
 # workflow is the pull request's own, since GitHub runs a workflow as the pull request has it, so a
@@ -39,8 +43,10 @@ jobs:
     # minutes each.
     runs-on: macos-15
     timeout-minutes: 45
+    # A name of its own. A caller that put its workflow in a group of this name would be cancelled by
+    # this job, and the pull request would get no receipt.
     concurrency:
-      group: telltale-${{ github.event.pull_request.number }}
+      group: telltale-called-receipt-${{ github.event.pull_request.number }}
       cancel-in-progress: true
     env:
       HEAD_SHA: ${{ github.event.pull_request.head.sha }}

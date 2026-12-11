@@ -185,3 +185,27 @@ Nothing above is changed.
 - **The `job` context is read in a step.** A job's own `env` cannot read
   it, so the first step of each new workflow writes the two values to the
   job's environment, and the steps after it read them from there.
+
+## Added after a review of the code, before any run
+
+Nothing above is changed. A review of the code on 2026-12-11 made four
+findings.
+
+- **The job's concurrency group could cancel its caller.** A caller that
+  kept `telltale.yml`'s group, `telltale-<number>`, at its own level
+  would be cancelled by the called job, which had the same group. The
+  group is now named for the called workflow alone, and the header says
+  a caller needs none.
+- **A telltale from the cache is not of the named commit, but of its
+  contents.** The setup keys telltale by the manifests and `Sources` the
+  commit has (step 4), so a caller that moves its pin to a commit with
+  the same contents is given the executable built at the earlier one.
+  Its build inputs are the same. S8 is judged on that: the comment names
+  the pinned commit, and the run's log shows that the executable was
+  built from that commit's manifests and `Sources`, here or for the
+  cache. This is said in the workflow's header.
+- **A base branch moved back between two checkouts** leaves the base
+  commit out of the project's history, and both checks fail, with no
+  receipt. `telltale.yml` has the same window. Not changed in this step.
+- **`PLAN.md` is changed too**, for its status line and decision 28,
+  which "What is to be built" does not list. No file of the tool is.
