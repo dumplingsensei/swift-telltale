@@ -13,3 +13,6 @@ __pycache__/
 
 # macOS
 .DS_Store
+
+# Working notes, kept in a private repository
+CLAUDE.md

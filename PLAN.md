@@ -73,8 +73,10 @@ Phase 3 is done: on GitHub, with telltale from the cache, 99.5 % of
 what the first pass of the two checks took over a pass after a build
 was in `swift package describe`, 7.2 and 4.4 seconds where four later
 ones took 0.5. Whether it is paid once in a job, and what a build does,
-its rules do not say (`experiments/phase3-step6/REPORT.md`). The next
-step is not chosen. Update this line whenever the state changes, so the file stays the place to start from.
+its rules do not say (`experiments/phase3-step6/REPORT.md`). The
+repository was made public on 2026-12-11 (decision 26). Step 7, the
+owner's choice, tries the workflow on a copy of a public package
+(decision 27); its expectations are not yet written. Update this line whenever the state changes, so the file stays the place to start from.
 
 This file is the brief for whoever picks the project up, agent or human, with no
 other context. It records what we are building, why, what is already known, and
@@ -1124,3 +1126,19 @@ Triage, for the later stage:
 25. After the caches, the next step is the change with nothing for the
     checks to look at: one sentence in the receipt, and no build (owner,
     2026-12-10).
+
+2026-12-11:
+
+26. The repository is made public. Its history was first written again
+    without one file of working notes, which stays private, and with
+    merge commits that name their branch, not a pull request. Commit
+    ids, pull request numbers and run ids cited before this day are of
+    the earlier history and are not in this repository.
+27. Step 7 tries the workflow on a public package that is not this one:
+    `apple/swift-argument-parser`, which Phase 0 sampled. It is a copy
+    of that package in a new public repository under the owner's
+    account, not a fork on GitHub, so that no pull request can go to
+    the package by mistake; its licence and history are kept. Its pull
+    requests replay merged pull requests of Phase 0's sample, whose
+    answers are known. It calls this repository's workflow as a
+    reusable workflow, pinned by commit.
