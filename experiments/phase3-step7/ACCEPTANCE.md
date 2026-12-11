@@ -1,0 +1,173 @@
+# Phase 3, step 7: the checks on a pull request of another package
+
+Written on 2026-12-11, before the code. If an expectation below turns out
+to be wrong, the report says so. It is not changed here after the fact.
+
+## Why
+
+The workflow has only checked pull requests of this repository, a small
+package with almost nothing to build. Whether it holds up for a package
+of the kind Phase 0 sampled is not known: how long a job takes when the
+project is built once for each small change, whether the runner gives
+the answers this machine gives, and whether the receipt still reads on
+one screen. Nor can another repository use it as it is: the workflow
+takes the tool, its scripts and the setup from the base branch of the
+repository it runs in, which only this one has.
+
+The owner chose the package and the way (decision 27):
+`apple/swift-argument-parser`, in a copy that is a public repository of
+the owner's and not a fork on GitHub, with pull requests that replay
+merged pull requests of Phase 0's sample, and that calls a workflow of
+this repository, pinned by commit.
+
+## What is to be built
+
+**A workflow another repository calls**, `.github/workflows/pull-request.yml`,
+started only by `workflow_call`. It does what `telltale.yml` does, but
+for the repository that calls it:
+
+- The tool, its two scripts and the setup are of the commit of this
+  repository that the caller names in its `uses:` line. The workflow
+  reads that commit from the `job` context (`job.workflow_repository`
+  and `job.workflow_sha`). If either is empty it ends with an error that
+  says so, and does not run the checks with a tool of another commit.
+- The configuration, `.github/telltale.json`, is read from the caller's
+  base branch, by its name, as here. If the base branch has none, the
+  checks run with no test arguments, as `checks.sh` already does for a
+  path at which nothing is, and the run says so in a notice.
+- The comment's last line names the tool by its commit and by this
+  repository, and not as "of the base branch", which it is not there.
+  The comment of this repository's own workflow keeps its line as it is.
+- A pull request from a fork is not run, as here (decision 23).
+
+**A workflow another repository calls to make its caches**,
+`.github/workflows/caches-call.yml`, started only by `workflow_call`:
+what `caches.yml` does, with the setup of the pinned commit. Caches are
+kept for each repository, so the copy makes its own; a run of it is
+started by hand (decision 24).
+
+`telltale.yml` and `caches.yml`, which run for this repository, are not
+changed. Neither are `action/setup/action.yml` and `checks.sh`, unless a
+review finds they must be; `comment.sh` changes only by an argument for
+the last line, whose old form stays the default. The code PR changes
+these files and files under `experiments/phase3-step7/`, and no file
+under `Sources/` or `Tests/`.
+
+## The pull requests replayed
+
+Chosen by a rule written before any telltale result on them exists:
+from Phase 0's sample of `apple/swift-argument-parser`, the newest merged
+pull request of each pair of kind and category that the sample has with
+category A or C. That is five:
+
+| Pull request | Kind | Phase 0's category | Phase 0's witnesses |
+|---|---|---|---|
+| 977 | feature | C | none |
+| 966 | fix | A | 3, all Swift Testing tests |
+| 964 | other | C | none |
+| 911 | feature | A | 3, XCTest tests |
+| 908 | fix | C | none |
+
+The sample has no pull request of this package in category B, so a
+change whose tests all pass without it is not seen in this step. Nor is
+D, a control that failed.
+
+In the copy, each replayed pull request has a base branch of its own:
+the upstream base commit's files, with the copy's two calling workflows
+and its configuration added in one commit. Its head is that branch with
+the upstream pull request's change, base to merge, in one commit. So
+the two share a base, and the change checked is the upstream one. How
+much of the upstream history the copy keeps is the owner's to say before
+it is made, and does not change what is checked. The copy's default
+branch has the two calling workflows, for the caches.
+
+Nothing written in the copy names an upstream pull request or issue as
+`owner/repository#number` or by its URL, so that the copy adds nothing to
+the upstream project's pages. This repository's files name them in
+words, as above.
+
+## Expectations
+
+Each is pass, fail or unknown. Unknown counts as not passed.
+
+**S1. The two new workflows are well formed.** They pass `actionlint`
+(installed for the review, or run by the reviewer), and their shell
+steps pass `shellcheck`. The reasons for any warning left are written
+down.
+
+**S2. This repository's own check still works.** The code PR's own run,
+of `telltale.yml`, ends well and posts its comment with the last line as
+before. `pull-request.yml` and `caches-call.yml` start no run here.
+
+**S3. The answer on this machine, first.** With telltale of the commit
+the copy will pin, built here, both checks are run on each of the five
+pull requests, on a clean checkout of the copy's branches, before any of
+them is run on GitHub. What each gives is kept: for fail-before its
+verdict, its reason and the tests it names; for mutants each small
+change's place, kind and verdict, and the counts. Its time is written
+down. This is the reference for S6 and S7.
+
+**S4. Phase 0's category and this machine's answer.** Written before S3
+runs: category A is expected to give "tests fail without the change"
+naming at least one of Phase 0's witnesses; category C, "not
+determinable" because the tests do not build without the change. Phase
+0 undid a change by another tool and read the tests' outcome another
+way, so a difference is reported and explained, and does not by itself
+fail S6 or S7. The count that agrees is given out of five.
+
+**S5. The copy's caches.** One run of the copy's caches workflow, started
+by hand on its default branch, ends well and makes the three caches;
+telltale's key is the one this repository's caches have for the pinned
+commit's contents. Each pull request's run after it makes nothing.
+
+**S6. Fail-before on the runner gives this machine's answer**, for each
+of the five: the same verdict, the same reason, the same tests named. n
+of 5.
+
+**S7. Mutants on the runner give this machine's answer**, for each of
+the five: the same small changes, each with the same verdict, and the
+same counts. A verdict that depends on time, such as a run cut short,
+is named apart and does not count against this. n of 5.
+
+**S8. The receipt names its tool.** Each comment in the copy ends with
+the pinned commit and this repository's name, and the tool that ran is
+that commit, as the run's log shows from `job.workflow_sha`.
+
+**S9. A job's length, and the receipt's.** Each job's time, the time of
+each check in it and the lines of each comment are written down. Bounds
+for them are set in an addendum below, after S3 and before the first run
+on GitHub, and S9 is judged on those. (Step 6's bounds were set before
+the shape they judged was known, and could not say anything.)
+
+**S10. Nothing private** in what is kept, in this repository and in the
+copy.
+
+## What decides
+
+All pass: a package of Phase 0's kind is checked on GitHub as it is on
+this machine, by a workflow another repository calls. The next step is
+pull requests from forks (decision 23), which a public package needs.
+
+A job runs out of its time, or S9 fails on time: the next step is to
+limit what one job tries, before anything else is built on the trial.
+
+S6 or S7 differs for a verdict that does not depend on time: say which,
+and whether it is the runner or the tool. Nothing is built on the trial
+until it is explained.
+
+S4 differs: the report says how, and the owner decides whether it is a
+fault of the tool. It does not stop the step.
+
+The reusable workflow cannot read its own commit (S8): it is not run
+with a tool of another commit. The step stops there, and the report puts
+the other ways to the owner, such as the commit given as an input.
+
+## Known beforehand, and not covered
+
+- **Who can push to the copy can change the pin**, since the calling
+  workflow is the pull request's own file. This is the limit the header
+  of `telltale.yml` already states for this repository.
+- **The runs here and in the copy are free of charge**: both are public.
+- **The copy's own tests**, with traits or configurations its CI uses
+  and `swift test` does not, are not looked at. `swift-argument-parser`
+  has none that Phase 0 met.
