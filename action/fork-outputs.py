@@ -23,8 +23,9 @@ attempt started would be counted as this one's. That ends in a refusal, as two a
 a receipt of the same commit, as every attempt of a run is of its one head commit and each file is
 checked to be of it; never in a receipt of another commit.
 
-Of the artifacts the attempt made, exactly one must be named telltale-receipt, of at most 20 MB. It is read in memory and never unpacked to disk, and of it only mutants.json and
-fail-before.json at its top are read, each at most 1 MB unpacked. Each must be a JSON object whose
+Of the artifacts the attempt made, exactly one must be named telltale-receipt, of at most 20 MB. It
+is read in memory and never unpacked to disk, and of it only mutants.json and fail-before.json at
+its top are read, each at most 1 MB unpacked. Each must be a JSON object whose
 "commit" is the head commit, with no string longer than 4096 characters, nothing nested deeper than
 32, and no number that is not finite. What is written is each object as it was read, written out
 again by this script, compactly and in at most 1 MB, so that the tool that reads it reads what was

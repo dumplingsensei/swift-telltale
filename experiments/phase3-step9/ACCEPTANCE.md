@@ -186,3 +186,59 @@ owner's to say.
   token, as they are for an own branch.
 - **A pull request by a bot of GitHub's**, whose token cannot write
   either, is not looked at.
+
+## Added after two reviews of the code, before any run on GitHub
+
+Nothing above is changed. The code had two reviews on 2026-12-12, each
+of which looked for ways a fork could misuse the second run. Neither
+found a way to run a fork's code there, to get its token, to post
+anything but the tool's words, or to change another's comment. What they
+did find changed the code in these ways, some of which depart from what
+is written above:
+
+- **A member is at most 1 MB, not 5.** And no string in it is longer
+  than 4096 characters, nothing is nested deeper than 32, and no number
+  is past what a number can hold. The files this project's own runs
+  kept so far have strings of at most 420 characters, nesting of 8, and
+  16 thousand bytes. The step that makes the receipt is held to five
+  minutes. Under these limits the most work a file could be made to
+  cause, as measured here, was 2.4 seconds and 1.7 GiB of memory.
+- **The second run keeps the receipt's summary as its own artifact**,
+  and only the summary. A comment that is cut says the whole is in the
+  run's artifact, and for a fork that has to be this run's.
+- **The pull request is asked for a second time, right before the
+  post.** The setup and the receipt take a minute, in which a fork can
+  push or the pull request can close. What is left is the time
+  `comment.sh` takes to list the comments and write.
+- **Runs wait for each other by fork, branch and commit.** The job has
+  a group for that, which "What is to be built" does not name.
+- **The first run's artifact is its attempt's.** A run that is run
+  again keeps its earlier attempt's artifact beside the new one. Only
+  an artifact made since the event's attempt began is taken, and an
+  event of an attempt the run has since left posts nothing. So "exactly
+  one artifact" above is of one attempt. That a run again does leave
+  two has not been seen yet in this repository; G2 is to show it.
+- **K5 is judged as GitHub's own Markdown reader renders the receipt**,
+  `cmark-gfm`, and not only by looking for code spans: the first check
+  passed text that renders as a table. Without `cmark-gfm` the runner
+  gives K5 as unknown. The made-up files also hold runner commands and
+  the characters that turn the direction of text.
+- **A fault of the tool was found and put right, as K5 says**: a
+  character that turns the direction of text went into a code span as
+  it was, and can reorder what is shown beside the span. The receipt
+  now writes a space for it.
+- **The runner runs the workflow's own steps**, in a sandbox that ends
+  a process which writes outside its case's folder, and it accounts for
+  every line of the workflow: a copy of the workflow changed in any of
+  eleven ways makes it fail. It reads each step's output as a runner
+  does for commands.
+
+What stays as the reviews found it, and is not put right:
+
+- **The receipt's own text is not checked against GitHub itself** until
+  G2 and G3: mentions, references and the like are GitHub's, and
+  `cmark-gfm` has none of them.
+- **A pull request closed and opened again from the same branch and
+  commit against another base** would get the receipt of the first.
+- **A fork's own workflow, once approved, can name the job's group**
+  and put off the second run for its own pull request.
