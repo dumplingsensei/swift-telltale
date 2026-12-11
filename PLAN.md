@@ -76,7 +76,10 @@ ones took 0.5. Whether it is paid once in a job, and what a build does,
 its rules do not say (`experiments/phase3-step6/REPORT.md`). The
 repository was made public on 2026-12-11 (decision 26). Step 7, the
 owner's choice, tries the workflow on a copy of a public package
-(decision 27); its expectations are not yet written. Update this line whenever the state changes, so the file stays the place to start from.
+(decision 27); its expectations are written
+(`experiments/phase3-step7/ACCEPTANCE.md`). A README is added, and a
+workflow from a fork now waits for the owner's approval whoever opened
+the pull request. Update this line whenever the state changes, so the file stays the place to start from.
 
 This file is the brief for whoever picks the project up, agent or human, with no
 other context. It records what we are building, why, what is already known, and
@@ -1142,3 +1145,6 @@ Triage, for the later stage:
     requests replay merged pull requests of Phase 0's sample, whose
     answers are known. It calls this repository's workflow as a
     reusable workflow, pinned by commit.
+28. On the public repository, a pull request from a fork starts no run
+    until the owner approves it, for every outside contributor and not
+    only for one who contributes for the first time.

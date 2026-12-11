@@ -1,15 +1,17 @@
 #!/bin/bash
 # Posts a receipt's summary as a comment on a pull request, or changes the comment an earlier run left.
 #
-#   comment.sh <owner/repository> <pull request number> <receipt.md> <head commit> <commit the tool was built from>
+#   comment.sh <owner/repository> <pull request number> <receipt.md> <head commit> <commit the tool was built from> [<where that commit is>]
 #
+# <where that commit is> ends the comment's last line after the tool's commit, as "of owner/repository"
+# for a repository that calls telltale's workflow. It is "of the base branch" if not given.
 # It needs `gh` and a token that can write to the pull request, in GH_TOKEN. A comment of an earlier run
 # is known by its first line and by who wrote it: the account a workflow's token writes as, or the one
 # named in TELLTALE_COMMENT_AUTHOR, for a run by hand. If earlier runs left more than one, the first is
 # changed and the others are removed, so that one is left. A summary that is longer than GitHub takes
 # for a comment is cut, and says so.
 set -euo pipefail
-repository=$1 number=$2 summary=$3 head=$4 tool=$5
+repository=$1 number=$2 summary=$3 head=$4 tool=$5 where=${6:-of the base branch}
 author=${TELLTALE_COMMENT_AUTHOR:-github-actions[bot]}
 marker='<!-- telltale-receipt -->'
 body=$(mktemp)
@@ -24,7 +26,7 @@ trap 'rm -f "$body"' EXIT
     cat "$summary"
   fi
   echo
-  echo "<sub>Made by telltale for commit ${head:0:9}, with the tool as it is at ${tool:0:9} of the base branch. Each run changes this comment.</sub>"
+  echo "<sub>Made by telltale for commit ${head:0:9}, with the tool as it is at ${tool:0:9} $where. Each run changes this comment.</sub>"
 } > "$body"
 
 # Every comment of the pull request, as "id login" and whether it starts with the marker. Chosen here and
