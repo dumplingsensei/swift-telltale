@@ -1,0 +1,55 @@
+# swift-telltale
+
+Shows which changed lines in a Swift pull request no test would notice
+breaking.
+
+A tell-tale is the strip glued across a crack in a wall, which snaps if the
+wall moves. A good test snaps when the code moves. This tool checks whether
+the tests are tell-tales.
+
+## What it does
+
+Two checks and one report, for one pull request of a Swift package:
+
+1. **Changed-line mutation** (`telltale mutants`). A small deliberate break is
+   made on each changed source line, the tests are run, and the lines where
+   no test failed are listed.
+2. **Fail-before** (`telltale fail-before`). The pull request's source change
+   is undone while its tests are kept. If the tests still pass, they do not
+   show that the change did anything.
+3. **Receipt** (`telltale receipt`). One short report of what was checked,
+   what was caught, what was missed, and what could not be checked at all.
+
+What could not be checked is never reported as passed, every count carries
+its denominator, and no model decides a result.
+
+## Status
+
+Experimental. The checks run on pull requests of this repository through
+`.github/workflows/telltale.yml`, which posts the receipt as one comment. It
+is not yet packaged for other repositories. `PLAN.md` holds the goal, the
+design principles, what each step found, and what comes next.
+
+## Building and running
+
+It needs a Swift toolchain (the workflow pins 6.4.2), `git`, and for
+`telltale mutants` a build of SwiftMutator from the commit the trial pinned
+(`experiments/phase1-step2/REPORT.md` says how).
+
+```sh
+swift build
+swift test
+swift run telltale mutants --base <ref> --tool <swift-mutator> \
+  --project <clean checkout> -- <swift test arguments>
+swift run telltale fail-before --base <ref> \
+  --project <clean checkout> -- <swift test arguments>
+swift run telltale receipt --mutants <file> --fail-before <file> \
+  --out-dir <folder>
+```
+
+Both checks clone the project into a work folder and build there, so the
+project's own checkout and build folder are left alone.
+
+## Licence
+
+MIT. See `LICENSE`.
