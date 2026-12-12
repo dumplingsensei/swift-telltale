@@ -242,3 +242,76 @@ What stays as the reviews found it, and is not put right:
   commit against another base** would get the receipt of the first.
 - **A fork's own workflow, once approved, can name the job's group**
   and put off the second run for its own pull request.
+
+## How G1 to G4 are run
+
+Added on 2026-12-12, after the code was merged and after G1 was seen,
+before any run of G2 to G4.
+
+**The fork** is `dpssorg/swift-telltale`, in an organisation the owner
+made for this. Its pull requests are opened by the owner's account,
+since an organisation opens none. GitHub asks for approval by who opens
+a pull request and not by whose the fork is, so no approval is asked
+here. **G2's "after the owner's approval" is not tried**, and the report
+gives it as not tried. All else of G2 and G3 does not hang on it: the
+run is still a fork's, with a token that can only read.
+
+**G1 was seen before this was written**, in pull request 7 of this
+repository, an own branch that changed no Swift file: one comment, made
+by its own run 48930832654, with the last line as before; and the only
+run of the second workflow, 48930985190, ended as skipped with its job
+left out, no step run and nothing kept.
+
+**G2.** Branch `g2` of the fork holds a small change to one source file
+with a test of it, and this repository's workflows as they are. One pull
+request against `main`. What is looked at:
+
+- the first run ends well, its step that posts is left out, and the
+  pull request has no comment when it ends;
+- the second run ends well and the pull request then has one comment,
+  whose first lines are the marker and the note of `action/fork-note.md`
+  and whose last line names the default branch's commit and the first
+  run's id;
+- the receipt between them is, byte for byte, what `telltale receipt`
+  built here at that commit makes from the two files of the first run's
+  artifact, downloaded;
+- a second push: the same comment, by its id, with another body, and
+  still one comment;
+- the first run is then run again, to see what K4's addendum could not:
+  how many artifacts of the name the run then has, and that the pull
+  request still has one comment, made from the later attempt's.
+
+**G3.** In a branch of the fork, `.github/workflows/telltale.yml` is
+replaced by one of the same name that runs no check: it writes the head
+commit into the two files of one case of `cases/k5/` and keeps them as
+the artifact. One pull request, and one push for each of the four cases
+(`judged`, `nothing-judged`, `one-reason`, `refused`). After each second
+run the comment is asked of GitHub as the HTML GitHub itself makes of
+it, and `github.py`, kept here, reads that:
+
+- none of the made-up values, by their labels and their text, is
+  outside a `code` element;
+- no link, image, mention or reference to an issue is in it that the
+  tool's own text does not make, and no heading or cell of a table that
+  is not the tool's;
+- pull request 1 of this repository, which the files name as `#1`, has
+  no new mention of this pull request in its timeline.
+
+For `refused`, which `telltale receipt` refuses, the second run fails
+and the comment stays as the push before left it.
+
+One thing is changed in the files for these runs: where they hold
+`@someone`, the workflow writes the owner's own handle. Were a mention
+to get through, it must not reach an account that is not the owner's.
+The same reader is run on the files so changed on this machine first.
+
+A second pull request, from a branch whose workflow writes another
+commit into the files: no comment at all, and the second run fails.
+
+**G4.** What is kept of these runs is scanned as before: no path of this
+machine, no address, no name of a person.
+
+**If G3 fails** as "What decides" says, the second workflow is turned
+off at once with `gh workflow disable`, before anything else.
+
+The pull requests are closed afterwards and not merged.
