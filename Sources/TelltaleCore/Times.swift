@@ -91,6 +91,19 @@ public final class CommandClock: @unchecked Sendable {
     line.withoutColour.wholeMatch(of: #/Build complete!( \(.*\))?/#) != nil
   }
 
+  /// The same test, of a line as bytes, without the line feed. It is made as text only if it can pass:
+  /// a line without a colour code passes only if it holds the words as they are.
+  @Sendable public static func saysBuildComplete(_ line: UnsafeBufferPointer<UInt8>) -> Bool {
+    guard let base = line.baseAddress, !line.isEmpty else { return false }
+    let holdsTheWords = completeWords.withUnsafeBytes { words in
+      memmem(base, line.count, words.baseAddress, words.count) != nil
+    }
+    guard holdsTheWords || memchr(base, 0x1B, line.count) != nil else { return false }
+    return saysBuildComplete(String(decoding: line, as: UTF8.self))
+  }
+
+  private static let completeWords = Array("Build complete!".utf8)
+
   /// Notes a command that ran from `begun` to `ended`. For a run of the tests, `built` is when it said
   /// that the build was complete, if it did.
   public func ran(_ executable: String, _ arguments: [String], from begun: Instant, to ended: Instant, built: Instant? = nil) {

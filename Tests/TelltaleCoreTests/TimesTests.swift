@@ -150,4 +150,99 @@ import Testing
     #expect(with.0.status == 3 && without.0.status == 3)
     #expect(with.1 == without.1 && with.2 == without.2)
   }
+
+  @Test func shellHoldsTheTimeLimitTheSameWithAClock() throws {
+    // Much output, then more time than the limit: with a clock, the reading of the output must not let the
+    // command run past its limit to its own end.
+    let (folder, swift) = try standIn("/usr/bin/yes 'a line of output' | /usr/bin/head -n 60000; sleep 0.55; exit 0")
+    defer { try? FileManager.default.removeItem(at: folder) }
+    func run(_ name: String) throws -> CommandResult {
+      try Shell.run(
+        swift, ["test"], in: folder, output: folder.appendingPathComponent("\(name).out"),
+        errors: folder.appendingPathComponent("\(name).err"), timeout: 0.3)
+    }
+    // The test runner's threads hold SIGTERM back, and a command started from one would inherit that and not
+    // stop when asked to. This thread lets it through for the length of the two runs, as the tool's own does.
+    var term = sigset_t()
+    var held = sigset_t()
+    sigemptyset(&term)
+    sigaddset(&term, SIGTERM)
+    pthread_sigmask(SIG_UNBLOCK, &term, &held)
+    defer { pthread_sigmask(SIG_SETMASK, &held, nil) }
+    let without = try run("without")
+    let clock = CommandClock()
+    let with = try Shell.$clock.withValue(clock) { try run("with") }
+    #expect(with.timedOut && without.timedOut)
+    #expect(with.status == without.status && with.status == 128 + SIGTERM)
+    // Stopped near the limit, before the command would have ended by itself.
+    #expect(with.seconds < 0.55 && without.seconds < 0.55)
+    #expect(clock.times().parts.map(\.name) == [.build, .leftOver])
+  }
+
+  @Test func shellNotesTheLineCloseToWhenItWasWrittenAfterMuchOutput() throws {
+    // 400,000 lines before the line, then 1.5 s: the line is seen soon after it is written, so the tests'
+    // part is close to the 1.5 s.
+    let (folder, swift) = try standIn(
+      "/usr/bin/yes 'a line of output' | /usr/bin/head -n 400000 1>&2; echo 'Build complete! (1.0s)' 1>&2; sleep 1.5")
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let clock = CommandClock()
+    let result = try Shell.$clock.withValue(clock) {
+      try Shell.run(
+        swift, ["test"], in: folder, output: folder.appendingPathComponent("out"),
+        errors: folder.appendingPathComponent("err"), timeout: 60)
+    }
+    #expect(result.status == 0)
+    let parts = clock.times().parts
+    #expect(parts.map(\.name) == [.build, .tests, .leftOver])
+    #expect(parts[1].seconds >= 1.2 && parts[1].seconds < 2)
+    #expect(parts[0].seconds < 1)
+  }
+
+  @Test func shellTakesNoLineFromTheEndOfOneTooLong() throws {
+    // 70,000 bytes with no line end, and the words after a pause: one line, which does not say the build is complete.
+    let (folder, swift) = try standIn("printf '%070000d' 0; sleep 0.3; printf 'Build complete!\\n'; sleep 0.5")
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let clock = CommandClock()
+    let result = try Shell.$clock.withValue(clock) {
+      try Shell.run(swift, ["test"], in: folder, output: folder.appendingPathComponent("out"), timeout: 10)
+    }
+    #expect(result.status == 0)
+    #expect(clock.times().parts.map(\.name) == [.build, .leftOver])
+  }
+
+  /// Whether a scan finds the line that says the build is complete in the pieces, given one after the other.
+  private func scan(_ pieces: [String], atTheEnd: Bool = false) -> Bool {
+    var scan = Shell.LineScan(test: CommandClock.saysBuildComplete)
+    for (index, piece) in pieces.enumerated() {
+      let last = atTheEnd && index == pieces.count - 1
+      if Array(piece.utf8).withUnsafeBufferPointer({ scan.take($0, atTheEnd: last) }) { return true }
+    }
+    return false
+  }
+
+  @Test func aScanFindsTheLineHoweverItsBytesCome() {
+    #expect(scan(["Compiling\nBuild complete! (1.0s)\n"]))
+    #expect(scan(["Compiling\nBuild comp", "lete! (1.0s)", "\r\n"]))
+    #expect(scan(["\u{1B}[1mBuild complete!\u{1B}[0m\n"]))
+    #expect(scan(["Comp", "iling\n", "Build complete!"], atTheEnd: true))
+    // A line with no end yet is not a line until the command has ended.
+    #expect(!scan(["Build complete!"]))
+    #expect(!scan(["print(\"Build complete!\")\n", "Build complete!? no\n"]))
+  }
+
+  @Test func aScanTakesNothingForALineUntilTheEndOfOneTooLong() {
+    let zeros = String(repeating: "0", count: 70_000)
+    // The words at the end of a line too long, however the bytes come.
+    #expect(!scan([zeros, "Build complete!\n"]))
+    #expect(!scan([zeros + "Build complete!\n"]))
+    #expect(!scan([String(repeating: "0", count: 40_000), String(repeating: "0", count: 40_000), "Build complete!\n"]))
+    #expect(!scan([zeros, "Build complete!"], atTheEnd: true))
+    // The next line is a line again.
+    #expect(scan([zeros, "Build complete!\n", "Build complete!\n"]))
+    #expect(scan([zeros, "0\nBuild complete!\n"]))
+    // A line of the longest that is looked at.
+    let longest = String(repeating: " ", count: Shell.LineScan.longest - "Build complete! ()".count)
+    #expect(scan(["Build complete! (" + longest + ")\n"]))
+    #expect(!scan(["Build complete! (" + longest + " )\n"]))
+  }
 }

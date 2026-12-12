@@ -34,8 +34,9 @@ public enum Shell {
   /// Runs a command to its end, with what it prints written to files.
   ///
   /// With a `clock`, its time is noted there. For a run of the tests, both files are read while it runs,
-  /// from where they were read up to, for the line that says the build is complete: what is noted is
-  /// when that line was seen, to within the time between two looks at the command.
+  /// on a thread of their own (`LineWatch`), for the line that says the build is complete: what is noted
+  /// is when that line was seen, to within the time between two looks at the files. The loop that waits
+  /// for the command and holds its time limit does the same work whether a clock is there or not.
   ///
   /// The command gets a process group of its own. After `timeout` seconds
   /// the whole group is asked to stop, and killed `grace` seconds later. When the
@@ -57,7 +58,7 @@ public enum Shell {
   ) throws -> CommandResult {
     let begun = ContinuousClock.now
     let clock = Self.clock
-    var watch = clock.map { $0.timesBuild(executable, arguments) } == true
+    let watch = clock.map { $0.timesBuild(executable, arguments) } == true
       ? LineWatch(files: [output] + (errors.map { [$0] } ?? []), test: CommandClock.saysBuildComplete) : nil
     var actions: posix_spawn_file_actions_t?
     posix_spawn_file_actions_init(&actions)
@@ -94,7 +95,9 @@ public enum Shell {
       throw CommandFailure(description: "could not start \(executable): \(String(cString: strerror(spawned)))")
     }
     defer { kill(-pid, SIGKILL) }  // whatever the command left running in its group
+    watch?.start()
 
+    // This loop is the same with a watch and without: the watch reads on its own thread.
     var status: Int32 = 0
     var timedOut = false
     var killAt: Date?
@@ -102,7 +105,9 @@ public enum Shell {
       let waited = waitpid(pid, &status, WNOHANG)
       if waited == pid { break }
       if waited == -1 && errno != EINTR {
-        throw CommandFailure(description: "lost track of \(executable): \(String(cString: strerror(errno)))")
+        let lost = errno
+        _ = watch?.finish(ended: .now)
+        throw CommandFailure(description: "lost track of \(executable): \(String(cString: strerror(lost)))")
       }
       let now = Date()
       if let deadline = killAt {
@@ -112,56 +117,167 @@ public enum Shell {
         kill(-pid, SIGTERM)
         killAt = now.addingTimeInterval(grace)
       }
-      watch?.look()
       usleep(50_000)
     }
-    watch?.look(toTheEnd: true)
+    let seconds = Date().timeIntervalSince(start)
+    let ended = ContinuousClock.now
     let signal = status & 0x7f
     let code = signal == 0 ? (status >> 8) & 0xff : 128 + signal
-    let result = CommandResult(status: code, timedOut: timedOut, seconds: Date().timeIntervalSince(start))
-    clock?.ran(executable, arguments, from: begun, to: .now, built: watch?.seen)
+    let result = CommandResult(status: code, timedOut: timedOut, seconds: seconds)
+    // What is left in the files is read after the command's end, which is noted before it.
+    let built = watch?.finish(ended: ended)
+    clock?.ran(executable, arguments, from: begun, to: ended, built: built)
     return result
   }
 
-  /// Reads files that a command is writing, from where it read up to, for the first whole line that
-  /// passes a test, and notes when it saw it.
-  struct LineWatch {
-    struct File {
-      let url: URL
-      var handle: FileHandle?
-      /// What was read after the last line end.
-      var rest = Data()
-    }
+  /// Takes the bytes of a file as they come, in pieces cut anywhere, and finds the first whole line that
+  /// passes a test. A line is looked at without the line feed at its end, and without a carriage return
+  /// before it.
+  ///
+  /// A line longer than `longest` bytes is not looked at, however its bytes come: what was taken of it
+  /// is dropped, and nothing is taken for a line again until its end has come. No line looked for is
+  /// that long.
+  struct LineScan {
+    static let longest = 65_536
+    let test: (UnsafeBufferPointer<UInt8>) -> Bool
+    /// What came after the last line end, while the line it begins is not too long.
+    private var rest: [UInt8] = []
+    /// Whether what comes is of a line too long to be looked at, until its end.
+    private(set) var skipping = false
 
-    var files: [File]
-    let test: (String) -> Bool
-    private(set) var seen: ContinuousClock.Instant?
-
-    init(files: [URL], test: @escaping (String) -> Bool) {
-      self.files = files.map { File(url: $0) }
+    init(test: @escaping (UnsafeBufferPointer<UInt8>) -> Bool) {
       self.test = test
     }
 
-    /// Reads what was written since the last look. With `toTheEnd`, the command has ended, and what is
-    /// after the last line end is a line too.
-    mutating func look(toTheEnd: Bool = false) {
-      guard seen == nil else { return }
-      for index in files.indices {
-        if files[index].handle == nil { files[index].handle = try? FileHandle(forReadingFrom: files[index].url) }
-        guard let handle = files[index].handle else { continue }
-        var text = files[index].rest
-        if let more = try? handle.readToEnd() { text.append(more) }
-        var lines = text.split(separator: UInt8(ascii: "\n"), omittingEmptySubsequences: false)
-        // A line with no end yet is kept for the next look, unless it is long past any line looked for.
-        let last = toTheEnd ? Data() : Data(lines.removeLast())
-        files[index].rest = last.count > 65_536 ? Data() : last
-        if toTheEnd { try? handle.close() }
-        for line in lines where test(String(decoding: line.last == UInt8(ascii: "\r") ? line.dropLast() : line, as: UTF8.self)) {
-          seen = .now
-          files.forEach { try? $0.handle?.close() }
-          return
+    /// Takes the bytes that follow those taken before, and says whether a whole line that passes the test
+    /// was among them. With `atTheEnd`, nothing more will come, and what is after the last line end is a
+    /// line too.
+    mutating func take(_ bytes: UnsafeBufferPointer<UInt8>, atTheEnd: Bool = false) -> Bool {
+      var from = 0
+      while from < bytes.count {
+        let tail = UnsafeBufferPointer(rebasing: bytes[from...])
+        guard let found = memchr(tail.baseAddress!, Int32(UInt8(ascii: "\n")), tail.count) else { break }
+        let end = from + (UnsafeRawPointer(found) - UnsafeRawPointer(tail.baseAddress!))
+        let line = UnsafeBufferPointer(rebasing: bytes[from..<end])
+        defer { from = end + 1 }
+        if skipping {
+          skipping = false
+          continue
+        }
+        if rest.isEmpty {
+          if looksAt(line) { return true }
+        } else {
+          rest.append(contentsOf: line)
+          let whole = rest
+          rest.removeAll(keepingCapacity: true)
+          if whole.withUnsafeBufferPointer({ looksAt($0) }) { return true }
         }
       }
+      if !skipping && from < bytes.count {
+        if rest.count + (bytes.count - from) > Self.longest {
+          rest.removeAll()
+          skipping = true
+        } else {
+          rest.append(contentsOf: UnsafeBufferPointer(rebasing: bytes[from...]))
+        }
+      }
+      guard atTheEnd else { return false }
+      defer { (rest, skipping) = ([], false) }
+      return !skipping && rest.withUnsafeBufferPointer { looksAt($0) }
+    }
+
+    private func looksAt(_ line: UnsafeBufferPointer<UInt8>) -> Bool {
+      guard line.count <= Self.longest else { return false }
+      let ending = line.last == UInt8(ascii: "\r") ? line.count - 1 : line.count
+      return test(UnsafeBufferPointer(rebasing: line[..<ending]))
+    }
+  }
+
+  /// Follows files that a command is writing, on a thread of its own, for the first whole line that
+  /// passes a test, and notes when it saw it.
+  ///
+  /// Between threads: the files, what was read of them and the scans are the watching thread's own, and
+  /// no other thread touches them. The only state that two threads share is `ending` and `seen`, and
+  /// both are read and written with `lock` held. `finish` sets `ending` and then waits on `done`, which
+  /// the watching thread signals as the last thing it does, so after `finish` has returned that thread
+  /// touches nothing of this any more. `test` is called on the watching thread only.
+  final class LineWatch: @unchecked Sendable {
+    typealias Instant = ContinuousClock.Instant
+    /// How long the watching thread waits when a look found nothing new.
+    static let pause: useconds_t = 20_000
+
+    private let files: [URL]
+    private let test: @Sendable (UnsafeBufferPointer<UInt8>) -> Bool
+    private let lock = NSLock()
+    private let done = DispatchSemaphore(value: 0)
+    private var started = false
+    /// When the command ended, once it has. Set by `finish`.
+    private var ending: Instant?
+    /// When the line was seen, if it was.
+    private var seen: Instant?
+
+    init(files: [URL], test: @escaping @Sendable (UnsafeBufferPointer<UInt8>) -> Bool) {
+      self.files = files
+      self.test = test
+    }
+
+    /// Starts the watching thread. The command must have been started, so that its files are there.
+    func start() {
+      lock.withLock { started = true }
+      let thread = Thread { [self] in follow() }
+      thread.name = "telltale line watch"
+      thread.start()
+    }
+
+    /// Tells the watching thread that the command ended at `ended`, waits until it has read what is
+    /// left, and returns when the line was seen: at `ended` at the latest, since it was written before.
+    func finish(ended: Instant) -> Instant? {
+      let running = lock.withLock {
+        if ending == nil { ending = ended }
+        return started
+      }
+      if running { done.wait() }
+      return lock.withLock { seen.map { min($0, ended) } }
+    }
+
+    private func follow() {
+      var descriptors: [Int32] = Array(repeating: -1, count: files.count)
+      var scans = files.map { _ in LineScan(test: test) }
+      var buffer = [UInt8](repeating: 0, count: 1 << 16)
+      defer {
+        for descriptor in descriptors where descriptor >= 0 { close(descriptor) }
+        done.signal()
+      }
+      while true {
+        // Taken before the look: if the command had ended by then, this look reads all it wrote.
+        let last = lock.withLock { ending } != nil
+        var readSome = false
+        for index in files.indices {
+          if descriptors[index] < 0 { descriptors[index] = open(files[index].path, O_RDONLY | O_CLOEXEC) }
+          guard descriptors[index] >= 0 else { continue }
+          while true {
+            let count = buffer.withUnsafeMutableBytes { read(descriptors[index], $0.baseAddress, $0.count) }
+            if count < 0 && errno == EINTR { continue }
+            guard count > 0 else { break }
+            readSome = true
+            if buffer.withUnsafeBufferPointer({ scans[index].take(UnsafeBufferPointer(rebasing: $0[..<count])) }) {
+              note()
+              return
+            }
+          }
+          if last, scans[index].take(UnsafeBufferPointer(start: nil, count: 0), atTheEnd: true) {
+            note()
+            return
+          }
+        }
+        if last { return }
+        if !readSome { usleep(Self.pause) }
+      }
+    }
+
+    private func note() {
+      let now = ContinuousClock.now
+      lock.withLock { seen = now }
     }
   }
 
