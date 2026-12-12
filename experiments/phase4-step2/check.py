@@ -16,27 +16,38 @@ that name mutants and for B7, the SwiftMutator binary of experiments/phase1-step
 in a folder of its own.
 
 B2 and B3. Five cases of fail-before of the set, one of each of its four results and one that undoes
-nothing, each run twice: without --times and with it. B2: the two runs' fail-before.json are the same
-bytes, their exit statuses are the same, and what they print is the same once the run's own paths of
-its out file and work folder are set aside. B3: the parts of the times and what is left over sum to
-the whole to within a hundredth of a second; the whole is within one second of the time the command
-took, measured here; what is left over is under a tenth of the whole; and no path of this machine is in
-the times or in fail-before.json.
+nothing, each run twice: without --times and with it. B2: each case has the result named for it, and
+undoes nothing if it is the one that is to; between them the five have each of the four results and
+one undoes nothing; the two runs' fail-before.json are the same bytes, their exit statuses are the same,
+and what they print is the same once the run's own paths of its out file and work folder are set aside.
+B3: the times have the parts named for the case (B2_CASES), by name and how many of each, from what
+fail-before goes through for it, with seconds of 0 or more, and what is left over last and once (the
+set's times_wrong); the parts and what is left over sum to the whole to within a hundredth of a second;
+the whole is within one second of the time the command took, measured here; what is left over is under
+a tenth of the whole; and no path of this machine is in the times or in fail-before.json. No other check
+is made of the seconds.
 
 B4. action/checks.sh of this checkout, with a wrapper in telltale's place that notes each call and runs
 the real one, on the made package p3-source. The cases are those ACCEPTANCE.md lists: fail-before
 alone with a path of the mutation tool at which nothing is, mutants alone, no checks key, both named
 (in either order), and four configurations that name the checks wrongly. "As checks.sh of before this
-step gives" is the script of the default branch (`git show main:action/checks.sh`), run with the same
-telltale on the same package. One more case, beyond the list, is counted apart: mutants named and the
-path of the mutation tool empty.
+step gives" is the script of b584f07, the commit of main this step starts from (`git show
+b584f07:action/checks.sh`, and not main's, which holds this step once it is merged), run with the same
+telltale on the same package; fail-before-times.json, which that script does not write, is left out of
+the files compared byte for byte. Where fail-before runs, fail-before-times.json must be there and parse
+as a times file. One more case, beyond the list, is counted apart: mutants named and the path of the
+mutation tool empty.
 
 B5. The expected files of the set's four receipts of fail-before alone, read as they are recorded.
 
 B7. For each patch under faults/, in a worktree of its own of this commit under .work/phase4-step2/b7/:
-`git apply`, `swift build -j 4`, then this script's B4 there, and for the fault of --times also the
-set's case fail-before/printed-noticed-with-times there. A fault is caught if a check of B4 or a case of
-the set differs. The worktree is removed after, and `git worktree prune` is run.
+`git apply`, `swift build -j 4`, then what could notice that fault there. Fault (a), checks.sh runs
+telltale mutants though only fail-before is named, is caught only if this script's B4 there finds, in
+its case of fail-before alone or of mutants alone, the check that was not named started. Fault (b),
+--times changes fail-before.json, is caught only if a fail-before.json made with --times differs from
+the one made without: in the set's case fail-before/printed-noticed-with-times, or in this script's B2
+there. Any other difference is not a fault caught. The worktree is removed after, and `git worktree
+prune` is run.
 """
 import hashlib
 import importlib.util
@@ -65,6 +76,10 @@ spec.loader.exec_module(regression)
 regression.WORK = WORK / "regression-helpers"
 
 TIMES_NAMES = {"git", "clone", "describe", "build", "tests", "list", "other", "leftOver"}
+# The commit of main this step starts from. "checks.sh of before this step" is that commit's, and not main's:
+# once the step is merged, main holds this step's script.
+BEFORE = "b584f07"
+TIMES = "fail-before-times.json"
 MACHINE_PATH = re.compile(r"/(Users|Volumes|private|var/folders|home|opt)/|/tmp/")
 
 
@@ -111,8 +126,35 @@ def package(name):
 # B2 and B3
 # ---------------------------------------------------------------------------
 
-B2_CASES = {"testsNotice": "printed-noticed", "noTestNotices": "printed-quiet", "doesNotBuildWithoutIt": "added-file",
-            "notDeterminable": "failing-with", "notDeterminable, nothing to undo": "p3-text-only"}
+# Each case: the result it is to have, whether it is to undo nothing, and the parts its times are to have, by
+# name and number. Commands of one kind that run one after the other are one part, so the parts follow from
+# what fail-before does for the case (FailBefore.swift): the setup's git commands; the clone of the commit
+# with the change; the package's description and git's look at the change, for what to undo; and, unless
+# that is nothing, the build and the tests with the change, the description and git's look again, the
+# listing of the tests if the change touches a test target, the copy without the change (a clone, git's
+# commit of it, a checkout, git's look that it is clean) and its build and tests. A run of the tests is a
+# build, and a part of the tests too only if it said that the build was complete. Then what is left over.
+B2_CASES = [
+    ("fail-before/printed-noticed", "testsNotice", False,
+     {"git": 5, "clone": 3, "describe": 2, "build": 2, "tests": 2, "list": 1, "leftOver": 1}),
+    ("fail-before/printed-quiet", "noTestNotices", False,
+     {"git": 5, "clone": 3, "describe": 2, "build": 2, "tests": 2, "leftOver": 1}),
+    # Without the change the build fails: no part of the tests for it.
+    ("fail-before/added-file", "doesNotBuildWithoutIt", False,
+     {"git": 5, "clone": 3, "describe": 2, "build": 2, "tests": 1, "list": 1, "leftOver": 1}),
+    # With the change a test fails, and the check ends there.
+    ("fail-before/failing-with", "notDeterminable", False, {"git": 2, "clone": 1, "describe": 1, "build": 1, "tests": 1, "leftOver": 1}),
+    # Nothing to undo: nothing is built.
+    ("fail-before/p3-text-only", "notDeterminable", True, {"git": 2, "clone": 1, "describe": 1, "leftOver": 1}),
+]
+RESULTS = {"testsNotice", "noTestNotices", "doesNotBuildWithoutIt", "notDeterminable"}
+NOTHING_TO_UNDO = "so there is nothing to undo"
+
+
+def undoes_nothing(report):
+    """Whether a fail-before.json is of a change with nothing to undo: it says so, and puts back and removes nothing."""
+    return report.get("filesPutBack") == [] and report.get("filesRemoved") == [] \
+        and str(report.get("reason") or "").endswith(NOTHING_TO_UNDO)
 
 
 def fail_before(telltale, project, base, arguments, folder, times):
@@ -132,18 +174,28 @@ def fail_before(telltale, project, base, arguments, folder, times):
 
 
 def b2_b3(telltale, paths):
-    cases, b2_met, b3_met = [], 0, 0
-    for result, name in B2_CASES.items():
-        case = regression.BY_NAME[f"fail-before/{name}"]
+    cases, b2_met, b3_met, results, nothing_undone = [], 0, 0, set(), 0
+    for full, result, nothing, parts in B2_CASES:
+        case = regression.BY_NAME[full]
+        name = case.name
         project, base = package(case.package)
         folder = fresh(WORK / "b2-b3" / name)
         without = fail_before(telltale, project, base, case.arguments, fresh(folder / "without"), times=False)
         with_ = fail_before(telltale, project, base, case.arguments, fresh(folder / "with"), times=True)
         times_file = folder / "with" / "times.json"
-        record = {"case": f"fail-before/{name}", "expected result": result,
-                  "result": json.loads(with_["json"])["result"] if with_["json"] else None,
+        try:
+            report = json.loads(without["json"]) if without["json"] else {}
+        except ValueError:
+            report = {}
+        got, undid_nothing = report.get("result"), bool(report) and undoes_nothing(report)
+        results.add(got)
+        nothing_undone += undid_nothing
+        record = {"case": full, "expected result": result, "result": got, "expected to undo nothing": nothing,
+                  "undoes nothing": undid_nothing,
                   "exit status without --times": without["status"], "exit status with --times": with_["status"]}
-        b2 = {"fail-before.json the same bytes": without["json"] is not None and without["json"] == with_["json"],
+        b2 = {"the result is the one named for the case": got == result,
+              "it undoes nothing if, and only if, it is the case that is to": undid_nothing == nothing,
+              "fail-before.json the same bytes": without["json"] is not None and without["json"] == with_["json"],
               "the same exit status": without["status"] == with_["status"],
               "the same printed, but for the run's own paths": without["printed"] == with_["printed"]}
         record["B2"] = b2
@@ -151,17 +203,21 @@ def b2_b3(telltale, paths):
         try:
             times_text = times_file.read_text(encoding="utf-8")
             times = json.loads(times_text)
-            parts, whole = times["parts"], times["whole"]
-            total = sum(part["seconds"] for part in parts)
-            left = [part["seconds"] for part in parts if part["name"] == "leftOver"]
-            b3 = {"of the schema telltale.failBeforeTimes/0, with names of its list": times["schema"] == "telltale.failBeforeTimes/0"
-                  and all(part["name"] in TIMES_NAMES for part in parts) and len(left) == 1 and parts[-1]["name"] == "leftOver",
+            wrong = regression.times_wrong(times, parts)
+            parts_got, whole = times["parts"], times["whole"]
+            total = sum(part["seconds"] for part in parts_got)
+            left = [part["seconds"] for part in parts_got if part["name"] == "leftOver"]
+            b3 = {"of the schema telltale.failBeforeTimes/0, with the parts named for the case, each as often as named, "
+                  "and seconds of 0 or more": wrong is None,
                   "the parts and what is left over sum to the whole, to a hundredth": abs(total - whole) <= 0.01,
                   "the whole within one second of the command's time measured here": abs(whole - with_["seconds"]) <= 1,
                   "what is left over under a tenth of the whole": bool(left) and left[0] < 0.1 * whole,
                   "no path of this machine in the times or fail-before.json": not MACHINE_PATH.search(times_text)
                   and not MACHINE_PATH.search((with_["json"] or b"").decode("utf-8", "replace"))
                   and str(ROOT) not in times_text}
+            record["parts named for the case"] = parts
+            if wrong:
+                record["what is wrong with the parts"] = wrong
             record["times"] = times
             record["sum of the parts"] = round(total, 3)
             record["seconds of the command, measured here"] = round(with_["seconds"], 3)
@@ -173,13 +229,20 @@ def b2_b3(telltale, paths):
         b2_met += all(b2.values())
         b3_met += bool(b3) and all(b3.values())
         cases.append(record)
-        print(f"  fail-before/{name}: B2 {'met' if all(b2.values()) else 'NOT met'}, B3 {'met' if b3 and all(b3.values()) else 'NOT met'}",
+        print(f"  {full}: B2 {'met' if all(b2.values()) else 'NOT met'}, B3 {'met' if b3 and all(b3.values()) else 'NOT met'}",
               flush=True)
-    keep("b2-b3.json", {"what": "B2 and B3 of experiments/phase4-step2/ACCEPTANCE.md", "cases": cases}, paths)
+    # Between them, the cases have each of the four results, and one undoes nothing.
+    spread = {"each of the four results is among the cases' results": RESULTS <= results,
+              "one of the cases undoes nothing": nothing_undone >= 1}
+    keep("b2-b3.json", {"what": "B2 and B3 of experiments/phase4-step2/ACCEPTANCE.md", "cases": cases,
+                        "B2, of the cases together": spread}, paths)
     n = len(B2_CASES)
-    return [("B2", "pass" if b2_met == n else "FAIL", f"{b2_met} of {n} cases give the same fail-before.json, exit status and printed lines with --times and without"),
-            ("B3", "pass" if b3_met == n else "FAIL", f"{b3_met} of {n} runs with --times have times that sum to the whole, are within a second of the "
-                                f"command's time, leave under a tenth over, and hold no path")]
+    b2_state = "pass" if b2_met == n and all(spread.values()) else "FAIL"
+    return [("B2", b2_state, f"{b2_met} of {n} cases have the result named for them and give the same fail-before.json, exit status and "
+                             f"printed lines with --times and without; between them they have {len(RESULTS & results)} of the 4 results, "
+                             f"and {nothing_undone} of them undo nothing"),
+            ("B3", "pass" if b3_met == n else "FAIL", f"{b3_met} of {n} runs with --times have the parts named for them, times that sum "
+                                f"to the whole, are within a second of the command's time, leave under a tenth over, and hold no path")]
 
 
 # ---------------------------------------------------------------------------
@@ -210,6 +273,16 @@ def files_of(out):
     """The files a run of checks.sh left in its out folder, but its logs, by their path in it."""
     return {str(path.relative_to(out)): path.read_bytes() for path in sorted(out.rglob("*"))
             if path.is_file() and path.relative_to(out).parts[0] != "logs"}
+
+
+def is_times(data):
+    """Whether the bytes are there and parse as a times file of the schema, with its parts and its whole."""
+    try:
+        times = json.loads(data)
+    except (TypeError, ValueError):
+        return False
+    return isinstance(times, dict) and times.get("schema") == "telltale.failBeforeTimes/0" and isinstance(times.get("parts"), list) \
+        and bool(times["parts"]) and isinstance(times.get("whole"), (int, float))
 
 
 def checks_sh(script, telltale, mutator, project, base, configuration, folder):
@@ -246,8 +319,8 @@ def b4(telltale, tool, paths, script=CHECKS_SH):
     project, base = package("p3-source")
     root = fresh(WORK / "b4")
     nothing = root / "nothing-is-here"
-    old_script = root / "checks-of-main.sh"
-    old_script.write_text(subprocess.run(["git", "show", "main:action/checks.sh"], cwd=ROOT, capture_output=True, text=True,
+    old_script = root / f"checks-of-{BEFORE}.sh"
+    old_script.write_text(subprocess.run(["git", "show", f"{BEFORE}:action/checks.sh"], cwd=ROOT, capture_output=True, text=True,
                                          check=True).stdout)
     tool_hash = hashlib.sha256(tool.read_bytes()).hexdigest() if tool and tool.is_file() else None
     set_aside = lambda files: {name: regression.set_aside(data, tool_hash) for name, data in files.items()}
@@ -282,6 +355,7 @@ def b4(telltale, tool, paths, script=CHECKS_SH):
         "the second section of receipt.md is \"Not run.\" and nothing else": section(md, 2) == "Not run.",
         "the receipt is what telltale receipt --fail-before makes of that fail-before.json": bool(alone) and all(
             run["files"].get(name) == data for name, data in alone.items()),
+        f"{TIMES} is there and is a times file": is_times(run["files"].get(TIMES)),
     })
     record["what it did"] = said(run)
 
@@ -297,7 +371,7 @@ def b4(telltale, tool, paths, script=CHECKS_SH):
             "ends with 0": run["status"] == 0,
             "mutants.json and the receipt are there": {"mutants.json", "receipt/receipt.json", "receipt/receipt.md",
                                                         "receipt/receipt.sarif"} <= set(run["files"]),
-            "fail-before.json and its times are not there": not {"fail-before.json", "fail-before-times.json"} & set(run["files"]),
+            "fail-before.json and its times are not there": not {"fail-before.json", TIMES} & set(run["files"]),
             "no telltale fail-before was started": "fail-before" not in run["calls"],
             "the first section of receipt.md is \"Not run.\" and nothing else": section(md, 1) == "Not run.",
             "the receipt is what telltale receipt --mutants makes of that mutants.json": bool(alone) and all(
@@ -312,17 +386,19 @@ def b4(telltale, tool, paths, script=CHECKS_SH):
         for name in both:
             case(name, {}, unknown="no path of the mutation tool was given (--tool)")
     else:
-        old = checks_sh(old_script, telltale, tool, project, base, {"testArguments": []}, root / "both-of-main")
-        old_files = set_aside(old["files"])
+        old = checks_sh(old_script, telltale, tool, project, base, {"testArguments": []}, root / f"both-of-{BEFORE}")
+        # The times file is left out of the files compared byte for byte, by name: its seconds are of the run, and
+        # the script of before this step writes none.
+        old_files = {name: data for name, data in set_aside(old["files"]).items() if name != TIMES}
         for index, (name, configuration) in enumerate(both.items()):
             run = checks_sh(script, telltale, tool, project, base, configuration, root / f"both-{index}")
             files = set_aside(run["files"])
             record = case(name, {
                 "ends with 0, as the script of before does": run["status"] == 0 == old["status"],
-                "the files are those of the script of before, and fail-before-times.json": set(files) == set(old_files) | {
-                    "fail-before-times.json"},
+                f"the files are those of the script of before, and {TIMES}": set(files) == set(old_files) | {TIMES},
                 "each of those of the script of before is the same bytes, but for the hash of the mutation tool's binary":
                     bool(old_files) and all(files.get(file) == data for file, data in old_files.items()),
+                f"{TIMES} is there and is a times file": is_times(run["files"].get(TIMES)),
                 "what it prints is what the script of before prints": run["stdout"] == old["stdout"],
                 "telltale was started as by the script of before": run["calls"] == old["calls"],
             })
@@ -350,7 +426,7 @@ def b4(telltale, tool, paths, script=CHECKS_SH):
     record["what it did"] = said(run)
 
     keep("b4.json", {"what": "B4 of experiments/phase4-step2/ACCEPTANCE.md, on the made package p3-source of regression/run.py",
-                     "script": "action/checks.sh of this checkout; the script of before this step is git show main:action/checks.sh",
+                     "script": f"action/checks.sh of this checkout; the script of before this step is git show {BEFORE}:action/checks.sh",
                      "telltale": "this checkout's build, through a wrapper that notes each call, for both scripts",
                      "cases": cases}, paths)
     listed = [record for record in cases if not record["beyond ACCEPTANCE.md's list"]]
@@ -412,6 +488,13 @@ def b5(paths):
 # B7
 # ---------------------------------------------------------------------------
 
+# Which fault each patch is, by its name, as faults/README.md says.
+FAULT_KINDS = {"01-mutants-run-when-not-named": "a", "02-times-change-fail-before-json": "b"}
+# For fault (a): the cases of B4 that name one check, and what of theirs says that the other was started.
+UNNAMED_STARTED = {'"checks": ["fail-before"], and nothing at the path of the mutation tool': ["no telltale mutants was started"],
+                   '"checks": ["mutants"]': ["no telltale fail-before was started"]}
+
+
 def b7(tool, paths):
     patches = sorted(FAULTS.glob("*.patch"))
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
@@ -445,19 +528,34 @@ def b7(tool, paths):
             else:
                 record["sha256 of telltale with the fault"] = hashlib.sha256((tree / ".build" / "debug" / "telltale").read_bytes()).hexdigest()
                 differed = []
-                checked = step([sys.executable, "experiments/phase4-step2/check.py", "--tool", str(tool), "b4"], tree)
-                b4_record = json.loads((tree / "experiments" / "phase4-step2" / "runs" / "b4.json").read_text()) \
-                    if (tree / "experiments" / "phase4-step2" / "runs" / "b4.json").is_file() else {"cases": []}
-                differed += [f"B4: {case['case']}: " + ", ".join(what for what, met in case.get("checks made", {}).items() if not met)
-                             for case in b4_record["cases"] if case["result"] == "NOT met"]
-                record["B4 there"] = {"exit status": checked.returncode,
-                                      "cases": {case["case"]: case["result"] for case in b4_record["cases"]}}
-                if "times" in patch.stem:
+                kind = FAULT_KINDS.get(patch.stem)
+                record["fault"] = kind or "not one of the two faults this script knows"
+                if kind == "a":
+                    # Caught only if, with fail-before alone or mutants alone named, the check not named was started.
+                    checked = step([sys.executable, "experiments/phase4-step2/check.py", "--tool", str(tool), "b4"], tree)
+                    b4_file = tree / "experiments" / "phase4-step2" / "runs" / "b4.json"
+                    b4_record = json.loads(b4_file.read_text()) if b4_file.is_file() else {"cases": []}
+                    record["B4 there"] = {"exit status": checked.returncode,
+                                          "cases": {case["case"]: case["result"] for case in b4_record["cases"]}}
+                    for case in b4_record["cases"]:
+                        for what in UNNAMED_STARTED.get(case["case"], ()):
+                            if case.get("checks made", {}).get(what) is False:
+                                differed.append(f"B4: {case['case']}: not met: {what}")
+                elif kind == "b":
+                    # Caught only if a fail-before.json made with --times differs from the one made without.
                     ran = step([sys.executable, "regression/run.py", "run", "fail-before/printed-noticed-with-times"], tree)
                     record["the set's case there"] = ran.stdout.splitlines()[:1]
-                    differed += [paths(line) for line in ran.stdout.splitlines() if line.startswith("differs")]
+                    differed += [paths(line) for line in ran.stdout.splitlines()
+                                 if line.startswith("differs") and "fail-before.json differs" in line]
+                    checked = step([sys.executable, "experiments/phase4-step2/check.py", "b2b3"], tree)
+                    b2_file = tree / "experiments" / "phase4-step2" / "runs" / "b2-b3.json"
+                    b2_record = json.loads(b2_file.read_text()) if b2_file.is_file() else {"cases": []}
+                    record["B2 there"] = {"exit status": checked.returncode, "fail-before.json the same bytes with --times and without": {
+                        case["case"]: case["B2"]["fail-before.json the same bytes"] for case in b2_record["cases"]}}
+                    differed += [f"B2: {case['case']}: fail-before.json is not the same bytes with --times and without"
+                                 for case in b2_record["cases"] if case["B2"]["fail-before.json the same bytes"] is False]
                 record["what differed"] = differed
-                record["result"] = "caught" if differed else "not caught"
+                record["result"] = "caught" if differed else ("not caught" if kind else "unknown: no rule for this patch")
                 caught += bool(differed)
         finally:
             subprocess.run(["git", "worktree", "remove", "--force", str(tree)], cwd=ROOT, capture_output=True)
@@ -467,12 +565,14 @@ def b7(tool, paths):
         faults.append(record)
         print(f"  {patch.name}: {record['result']}", flush=True)
     keep("b7.json", {"what": "B7 of experiments/phase4-step2/ACCEPTANCE.md: two faults, each in a worktree of its own",
-                     "rule": "a fault is caught if a check of B4 or a case of the set differs with it in",
+                     "rule": "fault (a) is caught only if B4's case of fail-before alone, or of mutants alone, started the check "
+                             "that was not named; fault (b) only if a fail-before.json made with --times differs from the one made "
+                             "without it, in the set's case fail-before/printed-noticed-with-times or in B2",
                      "<the SwiftMutator binary>": "the build of experiments/phase1-step2/REPORT.md, outside the worktree",
                      "faults": faults}, paths)
     unknown = sum(record["result"].startswith("unknown") for record in faults)
     state = "pass" if caught == len(patches) == 2 else ("unknown" if unknown and caught + unknown == len(patches) else "FAIL")
-    return [("B7", state, f"{caught} of {len(patches)} faults made a check of B4 or a case of the set differ, {unknown} unknown")]
+    return [("B7", state, f"{caught} of {len(patches)} faults caught as its rule says, {unknown} unknown")]
 
 
 def main(argv):

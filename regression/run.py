@@ -52,9 +52,10 @@ the same package without it, fail-before/printed-noticed, and it has no
 expected files of its own: nothing is recorded for it, and `record` judges
 it as `run` does. The times file is not compared by bytes, since its seconds
 are of the run: the case is as expected only if the file is there, is of
-the schema telltale.failBeforeTimes/0, names its parts from the schema's
-list with what is left over last, and its parts sum to the whole to within a
-hundredth of a second.
+the schema telltale.failBeforeTimes/0, has the parts the case names, by name
+and how many of each, from what the check goes through for that package,
+with what is left over last, each part's seconds and the whole's a number of
+0 or more, and its parts sum to the whole to within a hundredth of a second.
 
 It needs a Swift toolchain on PATH, a build of telltale (by default
 .build/debug/telltale of the checkout this file is in, or --telltale <file>),
@@ -616,7 +617,7 @@ class Case:
         self.tool = fields.get("tool")              # "SwiftMutator" or "stand-in", for mutants
         self.environment = fields.get("environment", {})
         self.inputs = fields.get("inputs")          # (mutants case or None, fail-before case), for a receipt
-        self.times = fields.get("times", False)     # fail-before with --times
+        self.times = fields.get("times")            # fail-before with --times: the parts it is to have, by name and number
         self.expected_as = fields.get("expected_as")  # the case whose expected files are this one's, if not its own
         self.kept = fields.get("kept")              # or a folder of kept inputs, for a receipt
         self.command = fields.get("command")        # for a command
@@ -640,8 +641,14 @@ for _name in NOTHING:
 CASES.append(Case("fail-before", "fixture", "step 2's fixture package, for its receipt", package="fixture"))
 CASES.append(Case("fail-before", "printed-noticed-with-times",
                   "printed-noticed with --times: its outputs are those expected of fail-before/printed-noticed, and its "
-                  "times sum to the whole; added in step 2 of Phase 4", package="printed-noticed",
-                  arguments=PRINTED["printed-noticed"][2], times=True, expected_as="fail-before/printed-noticed"))
+                  "times have the parts it goes through and sum to the whole; added in step 2 of Phase 4", package="printed-noticed",
+                  arguments=PRINTED["printed-noticed"][2], expected_as="fail-before/printed-noticed",
+                  # The change is to a source file and its test, it is built and tested with the change and without, and
+                  # the tests notice: the setup's git commands, the clone of the commit, the description and git's look at
+                  # the change, the build and the tests with it, the description and git's look again, the listing of the
+                  # touched test target's tests, the copy without the change (a clone, git's commit, a checkout, git's look
+                  # that it is clean), its build and tests, and what is left over.
+                  times={"git": 5, "clone": 3, "describe": 2, "build": 2, "tests": 2, "list": 1, "leftOver": 1}))
 CASES.append(Case("fail-before", "ends-early-with-the-change",
                   "with the change an XCTest test's process ends with status 0 before the test does, and without it the "
                   "test fails; added after fault 5 of Q4 of step 1 of Phase 4 was seen to be caught only by a count in "
@@ -962,6 +969,30 @@ TIMES_SCHEMA = "telltale.failBeforeTimes/0"
 TIMES_NAMES = {"git", "clone", "describe", "build", "tests", "list", "other", "leftOver"}
 
 
+def times_wrong(times, parts):
+    """None if times, read from a times file, is of the schema, has the parts of `parts` (a name and how many
+    parts of that name), each as often as that and no other, with what is left over last and once, and
+    seconds of 0 or more for each part and the whole; or what is wrong. The seconds are not compared."""
+    if not isinstance(times, dict) or times.get("schema") != TIMES_SCHEMA or set(times) != {"schema", "parts", "whole"}:
+        return f"{TIMES_FILE} is not of the schema {TIMES_SCHEMA}"
+    got, whole = times["parts"], times["whole"]
+    number = lambda value: isinstance(value, (int, float)) and not isinstance(value, bool) and value >= 0
+    if not number(whole) or not isinstance(got, list) or not got or not all(
+            isinstance(part, dict) and set(part) == {"name", "seconds"} and part["name"] in TIMES_NAMES
+            and number(part["seconds"]) for part in got):
+        return f"{TIMES_FILE} has a part or a whole that is not a name of the schema's with its seconds of 0 or more"
+    if [part["name"] == "leftOver" for part in got] != [False] * (len(got) - 1) + [True]:
+        return f"{TIMES_FILE} does not have what is left over as its last part, and only there"
+    counted = {}
+    for part in got:
+        counted[part["name"]] = counted.get(part["name"], 0) + 1
+    if counted != parts:
+        said = [f"{name} {counted.get(name, 0)} times, and not {parts.get(name, 0)}" for name in sorted(set(counted) | set(parts))
+                if counted.get(name, 0) != parts.get(name, 0)]
+        return f"{TIMES_FILE} has parts of {', '.join(said)}"
+    return None
+
+
 def times_check(case):
     """None if the case's times file is as the docstring says, or why not."""
     file = WORK / "cases" / case.part / case.name / TIMES_FILE
@@ -969,19 +1000,12 @@ def times_check(case):
         times = json.loads(file.read_text(encoding="utf-8"))
     except (OSError, ValueError) as error:
         return f"{TIMES_FILE} cannot be read: {error}"
-    if not isinstance(times, dict) or times.get("schema") != TIMES_SCHEMA or set(times) != {"schema", "parts", "whole"}:
-        return f"{TIMES_FILE} is not of the schema {TIMES_SCHEMA}"
-    parts, whole = times["parts"], times["whole"]
-    number = lambda value: isinstance(value, (int, float)) and not isinstance(value, bool) and value >= 0
-    if not number(whole) or not isinstance(parts, list) or not parts or not all(
-            isinstance(part, dict) and set(part) == {"name", "seconds"} and part["name"] in TIMES_NAMES
-            and number(part["seconds"]) for part in parts):
-        return f"{TIMES_FILE} has a part or a whole that is not a name of the schema's with its seconds"
-    if [part["name"] == "leftOver" for part in parts] != [False] * (len(parts) - 1) + [True]:
-        return f"{TIMES_FILE} does not have what is left over as its last part, and only there"
-    total = sum(part["seconds"] for part in parts)
-    if abs(total - whole) > 0.01:
-        return f"the parts of {TIMES_FILE} sum to {total:.3f} s, and the whole is {whole:.3f} s"
+    wrong = times_wrong(times, case.times)
+    if wrong:
+        return wrong
+    total = sum(part["seconds"] for part in times["parts"])
+    if abs(total - times["whole"]) > 0.01:
+        return f"the parts of {TIMES_FILE} sum to {total:.3f} s, and the whole is {times['whole']:.3f} s"
     return None
 
 
