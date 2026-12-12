@@ -92,14 +92,28 @@ import Testing
     #expect(text.hasSuffix("}\n"))
   }
 
-  /// A stand-in for `swift` in a folder of its own, which writes what it is given and then sleeps.
+  /// A stand-in for `swift` in a folder of its own, which writes what it is given and then sleeps. Each run of it
+  /// first adds its process id to `pids` in the folder: Shell.run gives it a process group of its own, of that id,
+  /// so `endStandIns(in:)` can end whatever it started.
   private func standIn(_ script: String) throws -> (folder: URL, swift: String) {
     let folder = scratch()
     try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
     let swift = folder.appendingPathComponent("swift")
-    try Data("#!/bin/sh\n\(script)\n".utf8).write(to: swift)
+    let pids = folder.appendingPathComponent("pids").path
+    try Data("#!/bin/sh\necho $$ >> '\(pids)'\n\(script)\n".utf8).write(to: swift)
     try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: swift.path)
     return (folder, swift.path)
+  }
+
+  /// Kills the process group of every run of the stand-in in the folder, and removes the folder. Each test calls it
+  /// in a `defer`, so that what a stand-in started is not left running when the behaviour under test is broken or
+  /// an expectation fails: the stand-ins sleep for up to 30 s.
+  private func endStandIns(in folder: URL) {
+    let pids = (try? String(contentsOf: folder.appendingPathComponent("pids"), encoding: .utf8)) ?? ""
+    for pid in pids.split(separator: "\n").compactMap({ pid_t($0) }) where pid > 1 {
+      kill(-pid, SIGKILL)
+    }
+    try? FileManager.default.removeItem(at: folder)
   }
 
   @Test func shellSplitsARunOfTheTestsWhereItSaysTheBuildIsComplete() throws {
@@ -107,7 +121,7 @@ import Testing
     // goes on for 3 s after it.
     let (folder, swift) = try standIn(
       "sleep 0.3; printf 'Compiling\\nBuild comp' 1>&2; sleep 0.2; printf 'lete! (0.5s)\\r\\n' 1>&2; sleep 3; echo done")
-    defer { try? FileManager.default.removeItem(at: folder) }
+    defer { endStandIns(in: folder) }
     let clock = CommandClock()
     let result = try Shell.$clock.withValue(clock) {
       try Shell.run(
@@ -128,7 +142,7 @@ import Testing
 
   @Test func shellTimesEveryCommandWhileAClockIsBound() throws {
     let (folder, swift) = try standIn("sleep 0.2; echo 'Build complete!'")
-    defer { try? FileManager.default.removeItem(at: folder) }
+    defer { endStandIns(in: folder) }
     let clock = CommandClock()
     try Shell.$clock.withValue(clock) {
       _ = try Shell.capture(swift, ["package", "describe", "--type", "json"], in: folder)
@@ -145,7 +159,7 @@ import Testing
 
   @Test func shellGivesTheSameResultWithAClock() throws {
     let (folder, swift) = try standIn("echo 'Build complete!' 1>&2; echo out; exit 3")
-    defer { try? FileManager.default.removeItem(at: folder) }
+    defer { endStandIns(in: folder) }
     func run(_ name: String) throws -> (CommandResult, String, String) {
       let (out, err) = (folder.appendingPathComponent("\(name).out"), folder.appendingPathComponent("\(name).err"))
       let result = try Shell.run(swift, ["test"], in: folder, output: out, errors: err, timeout: 10)
@@ -162,7 +176,7 @@ import Testing
     // limit. When the loop that holds the limit read the output itself, it took over 20 s here to read
     // 400,000 lines before it looked at the limit again.
     let (folder, swift) = try standIn("/usr/bin/yes 'a line of output' | /usr/bin/head -n 400000; sleep 30; exit 0")
-    defer { try? FileManager.default.removeItem(at: folder) }
+    defer { endStandIns(in: folder) }
     func run(_ name: String) throws -> CommandResult {
       try Shell.run(
         swift, ["test"], in: folder, output: folder.appendingPathComponent("\(name).out"),
@@ -192,7 +206,7 @@ import Testing
     // is close to the 4 s.
     let (folder, swift) = try standIn(
       "/usr/bin/yes 'a line of output' | /usr/bin/head -n 100000 1>&2; echo 'Build complete! (1.0s)' 1>&2; sleep 4")
-    defer { try? FileManager.default.removeItem(at: folder) }
+    defer { endStandIns(in: folder) }
     let clock = CommandClock()
     let result = try Shell.$clock.withValue(clock) {
       try Shell.run(
@@ -213,7 +227,7 @@ import Testing
     // The pause is long enough for a watch up to 2 s late to have read the 70,000 bytes before the words come,
     // which is when a watch that dropped them took the words for a line.
     let (folder, swift) = try standIn("printf '%070000d' 0; sleep 2.5; printf 'Build complete!\\n'; sleep 0.5")
-    defer { try? FileManager.default.removeItem(at: folder) }
+    defer { endStandIns(in: folder) }
     let clock = CommandClock()
     let result = try Shell.$clock.withValue(clock) {
       try Shell.run(swift, ["test"], in: folder, output: folder.appendingPathComponent("out"), timeout: 10)

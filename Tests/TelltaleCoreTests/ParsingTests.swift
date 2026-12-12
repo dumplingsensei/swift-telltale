@@ -575,24 +575,39 @@ import Testing
     #expect(result.status == 128 + 9)
   }
 
+  /// Kills each process whose id a command wrote to the log, one to a line, and the process group it leads, if it
+  /// leads one. A test that starts what sleeps calls it in a `defer`, so that nothing it started is left running
+  /// when the behaviour under test is broken or an expectation fails.
+  private func endProcesses(namedIn log: URL) {
+    let text = (try? String(contentsOf: log, encoding: .utf8)) ?? ""
+    for pid in text.lines.compactMap({ pid_t($0) }) where pid > 1 {
+      kill(-pid, SIGKILL)
+      kill(pid, SIGKILL)
+    }
+  }
+
   @Test func aCommandThatIgnoresTheRequestToStopIsKilledWithItsChildren() throws {
     let log = scratch()
     defer { try? FileManager.default.removeItem(at: log) }
-    // The shell ignores SIGTERM, and so does the child it starts.
+    defer { endProcesses(namedIn: log) }
+    // The shell ignores SIGTERM, and so does the child it starts; the child writes the shell's id, and the shell
+    // the child's. The limit of 3 s leaves whole seconds for both to start and write them, also on a loaded
+    // machine; without it the command would go on for 60 s.
     let result = try Shell.run(
-      "/bin/sh", ["-c", "trap '' TERM; sh -c \"trap '' TERM; echo $$; sleep 20\" & echo $!; wait"],
-      in: URL(fileURLWithPath: "/"), output: log, timeout: 0.3, grace: 0.3)
+      "/bin/sh", ["-c", "trap '' TERM; sh -c \"trap '' TERM; echo $$; sleep 60\" & echo $!; wait"],
+      in: URL(fileURLWithPath: "/"), output: log, timeout: 3, grace: 1)
     #expect(result.timedOut)
-    // Stopped at its limit and killed at the end of its grace, long before the 20 s it would go on for.
-    #expect(result.seconds < 10)
+    // Stopped at its limit and killed at the end of its grace, at about 4 s: long before the 60 s it would go on for.
+    #expect(result.seconds < 30)
     let pids = try String(contentsOf: log, encoding: .utf8).lines.compactMap { pid_t($0) }
-    #expect(!pids.isEmpty)
+    #expect(pids.count == 2)
     #expect(allGone(pids))
   }
 
   @Test func aChildLeftBehindDoesNotOutliveTheCommand() throws {
     let log = scratch()
     defer { try? FileManager.default.removeItem(at: log) }
+    defer { endProcesses(namedIn: log) }
     let result = try Shell.run(
       "/bin/sh", ["-c", "sleep 20 & echo $!"], in: URL(fileURLWithPath: "/"), output: log, timeout: 10)
     #expect(result.succeeded)
