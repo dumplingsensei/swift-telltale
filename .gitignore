@@ -14,5 +14,5 @@ __pycache__/
 # macOS
 .DS_Store
 
-# Working notes, kept in a private repository
-CLAUDE.md
+# An agent's notes for this machine only
+CLAUDE.local.md
