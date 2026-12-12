@@ -219,13 +219,16 @@ of the two. Nothing above is changed.
 Written on 2026-12-13, after the first trial's runs were read
 (`runs/b8-trial1.json`, `runs/b9-trial1.json`) and before any run of the
 second. Nothing above is changed, and the first trial's verdict stands
-in the report whatever the second gives.
+in the report whatever the second gives. A review from outside read this
+section before any run of the second trial, and it was made more exact
+after it, still before any run: how B8 is read from the record, what
+makes a bullet unknown, and how this machine's file is made.
 
 What the first trial gave: for both runs of the pull request against the
 branch that names fail-before alone, B8's first three bullets are met,
 and its `fail-before.json` is the same bytes as this machine's. The
-last bullet is not met: neither run of the other pull request kept that
-file. One names a second test as failing without the change,
+last bullet is not met: the file that each run of the other pull request
+kept is not those bytes, and the two differ from each other. One names a second test as failing without the change,
 `TimesTests/shellHoldsTheTimeLimitTheSameWithAClock()`, a test this step
 added, which expects a command to be stopped within a quarter of a
 second of its limit and has nothing to do with the change. In the other
@@ -245,12 +248,26 @@ trial asks whether, with it, the four runs keep the same file.
   `Sources/TelltaleCore/Blame.swift` with its test); two pull requests
   from the one branch; each job run twice, the second a run of it again
   once the first has ended and what it left is fetched.
-- This machine's file is made twice, for the new head commit against
-  the new base commit, before the runs on GitHub are read.
+- This machine's file is made for the new head commit with `--base` at
+  each of the two base branches' commits, twice each, before the runs
+  on GitHub are read. In the first trial it was made with `--base` at
+  the commit where the head and the base part, d6bd1b7, which is the
+  commit of one base branch and not of the other (9599094): not as "How
+  B8 and B9 are run" has it. The tool finds where the two part by
+  itself, so the same file is expected; a run with `--base` at 9599094
+  is made for the first trial too and kept beside the two, if that
+  commit can still be had.
 - It is judged by `python3 experiments/phase4-step2/github.py check
   trial2`, as that script is at the commit the branches are made from:
-  the same four bullets, each for both attempts. It ends with 0, or the
-  second trial does not meet B8 either.
+  the same four bullets, each for both attempts. B8 is read from the
+  record that command writes, `runs/b8-trial2.json`, and not from its
+  exit status, which is 0 only if B9's sum is met as well. The second
+  trial meets B8 only if each of the four bullets is `pass` for both
+  attempts. A bullet is `unknown`, and so not met, if what it is read
+  from is missing or does not hold together: the kept files must be of
+  two runs, one for each pull request, each with its attempts 1 and 2,
+  all of one head commit, each run's base and configuration its pull
+  request's, and each comment on its own pull request.
 - The times of its four jobs are reported beside the first trial's, as
   B9 has them. No bound.
 
@@ -263,6 +280,8 @@ What decides:
 - The last bullet fails again: the report says so, with which test where
   a file names it. The step then does not claim B8, and what to do about
   a test that fails by chance on a runner is put to the owner.
+- One of the first three bullets fails, or a bullet is unknown: the
+  report says which and why, and the step does not claim B8.
 - No run can be had: unknown, and the first trial's verdict is all the
   step has.
 
