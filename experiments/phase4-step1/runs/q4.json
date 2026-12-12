@@ -12,7 +12,8 @@
  ],
  "<the SwiftMutator binary>": "the build of experiments/phase1-step2/REPORT.md, outside the worktree",
  "caught before any case was added": "10 of 10",
- "caught after": "10 of 10: no fault was missed, so no case was added",
+ "caught after": "10 of 10 by the rule as written, before and after the two cases were added. After them, fault 5 makes fail-before/ends-early-with-the-change differ in its result, and fault 9 makes receipt/mixed-line differ in all three of its files: see 'after cases were added'",
+ "how the 10 were caught before any case was added": "Of the 10 caught before, fault 9 was caught only through the unit tests run inside a command case (commands/phase3-step9-accept, K8), and fault 5 only by one count in a case of another shape (fail-before/nested-class, a test XCTest never ran); a case was added for each, receipt/mixed-line and fail-before/ends-early-with-the-change.",
  "faults not written as the list describes them": [],
  "note": "'sha256 of the build of telltale' differs for each fault, which shows the binary was built again with it in. 'what differs' is computed from the case's outputs and its expected files, at most six fields or four lines of each file; the exit status is not among them, and the runner's line says when it differs. Fault 1 counts as written as described, with the narrower effect faults/README.md gives.",
  "faults": [
@@ -1106,5 +1107,285 @@
    "git status --porcelain after the worktree was put back": "",
    "caught only through swift test failing inside commands/phase3-step9-accept": false
   }
- ]
+ ],
+ "after cases were added": {
+  "what": "faults 5 and 9 run again, each in a new worktree of its own at the commit that added the two cases, with the same steps as above; the record of the first round above is left as it was",
+  "commit": "227318eac4ad520a314974505811d860ccedadad",
+  "cases added": {
+   "fail-before/ends-early-with-the-change": "a made package: with the change, the code under test ends the process of -[LibTests.LibTests testLeaves] with status 0 before the test's assertion, so XCTest never says that it passed; without the change, the assertion fails",
+   "receipt/mixed-line": "a receipt of a kept pair of made-up outputs, regression/inputs/receipt/mixed-line/: a line with a change no test noticed and one not determinable, a line with a change no test ran and one not determinable, a line with a change caught and one not determinable, and a line with caught changes only"
+  },
+  "steps for each fault": [
+   "git worktree add --detach .work/phase4-step1/q4/wt-<fault> <commit> (one worktree for each fault, removed after)",
+   "git apply experiments/phase4-step1/faults/<patch>",
+   "swift build -j 4",
+   "the command below, in the worktree",
+   "swift test -j 4, in the worktree, for information only",
+   "git checkout -- ."
+  ],
+  "faults": [
+   {
+    "fault": 5,
+    "patch": "05-ended-early-taken-as-passed.patch",
+    "worktree at": "227318eac4ad520a314974505811d860ccedadad",
+    "files changed by the patch": [
+     "Sources/TelltaleCore/TestReport.swift"
+    ],
+    "swift build -j 4": {
+     "exit status": 0,
+     "seconds": 6.1
+    },
+    "sha256 of the build of telltale": "7fa95f3bf88406b2097fa88d2aed09f4dec2e666680aa256ac75adeba11fe0f0",
+    "command": "python3 regression/run.py run fail-before",
+    "exit status of the run": 1,
+    "seconds of the run": 494.4,
+    "cases that ran": 34,
+    "last lines": [
+     "Expected files recorded with: Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+     "As expected: 32 of 34 cases",
+     "Differ: 2 of 34 cases",
+     "Unknown: 0 of 34 cases",
+     "Time: 494.2 s for 34 cases"
+    ],
+    "cases that differ": [
+     {
+      "case": "fail-before/nested-class",
+      "result": "differs",
+      "line": "differs      fail-before/nested-class  18.0 s  (fail-before.json differs)",
+      "what differs": [
+       {
+        "file": "fail-before.json",
+        "fields that differ": 1,
+        "first": [
+         {
+          "field": "tests.passedWithTheChange",
+          "expected": "6",
+          "now": "7"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "case": "fail-before/ends-early-with-the-change",
+      "result": "differs",
+      "line": "differs      fail-before/ends-early-with-the-change  20.1 s  (exit-status differs; fail-before.json differs)",
+      "what differs": [
+       {
+        "file": "fail-before.json",
+        "fields that differ": 5,
+        "first": [
+         {
+          "field": "reason",
+          "expected": "\"without the change no test that passed with it is reported as failed, and the reports are not those of the run with it (status 1, 7 tests where the run with the change has 7)\"",
+          "now": "null"
+         },
+         {
+          "field": "result",
+          "expected": "\"notDeterminable\"",
+          "now": "\"testsNotice\""
+         },
+         {
+          "field": "tests.failWithoutIt[0]",
+          "expected": "null",
+          "now": "\"-[LibTests.LibTests testLeaves]\""
+         },
+         {
+          "field": "tests.failWithoutIt[count]",
+          "expected": "0",
+          "now": "1"
+         },
+         {
+          "field": "tests.passedWithTheChange",
+          "expected": "6",
+          "now": "7"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "cases that are unknown": [],
+    "caught": true,
+    "swift test -j 4 alone": {
+     "exit status": 1,
+     "fails": true,
+     "lines": [
+      "Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds",
+      "􀢄  Test theConsoleTakesATestOutOfThoseThatPassedAndDoesNothingElse() failed after 0.401 seconds with 2 issues.",
+      "􀢄  Suite TestReportTests failed after 0.403 seconds with 2 issues.",
+      "􀢄  Test run with 154 tests in 17 suites failed after 1.900 seconds with 2 issues."
+     ]
+    },
+    "git status --porcelain after the worktree was put back": "",
+    "caught only through swift test failing inside commands/phase3-step9-accept": false,
+    "cases that differ now, of those added after the first round": [
+     "fail-before/ends-early-with-the-change"
+    ]
+   },
+   {
+    "fault": 9,
+    "patch": "09-mixed-line-not-determinable.patch",
+    "worktree at": "227318eac4ad520a314974505811d860ccedadad",
+    "files changed by the patch": [
+     "Sources/TelltaleCore/Receipt.swift"
+    ],
+    "swift build -j 4": {
+     "exit status": 0,
+     "seconds": 6.0
+    },
+    "sha256 of the build of telltale": "0e5e6663c259a392a0afff9c998805a50c4eae2046679a9bf7e7243c3f35bd62",
+    "command": "python3 regression/run.py run --tool <the SwiftMutator binary> receipt commands/phase3-step8-check commands/phase3-step9-accept",
+    "exit status of the run": 1,
+    "seconds of the run": 157.9,
+    "cases that ran": 18,
+    "last lines": [
+     "Expected files recorded with: Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+     "As expected: 16 of 18 cases",
+     "Differ: 2 of 18 cases",
+     "Unknown: 0 of 18 cases",
+     "Time: 157.7 s for 18 cases"
+    ],
+    "cases that differ": [
+     {
+      "case": "receipt/mixed-line",
+      "result": "differs",
+      "line": "differs      receipt/mixed-line  0.0 s  (receipt.json differs; receipt.md differs; receipt.sarif differs)",
+      "what differs": [
+       {
+        "file": "receipt.json",
+        "fields that differ": 83,
+        "first": [
+         {
+          "field": "withEachLineChanged.lines.notDeterminable",
+          "expected": "1",
+          "now": "3"
+         },
+         {
+          "field": "withEachLineChanged.lines.unnoticed",
+          "expected": "2",
+          "now": "0"
+         },
+         {
+          "field": "withEachLineChanged.notDeterminable[0].changes[0].column",
+          "expected": "5",
+          "now": "13"
+         },
+         {
+          "field": "withEachLineChanged.notDeterminable[0].changes[0].detail",
+          "expected": "\"the tool reports a build error for it\"",
+          "now": "null"
+         },
+         {
+          "field": "withEachLineChanged.notDeterminable[0].changes[0].reason",
+          "expected": "\"buildError\"",
+          "now": "null"
+         },
+         {
+          "field": "withEachLineChanged.notDeterminable[0].changes[0].verdict",
+          "expected": "\"notDeterminable\"",
+          "now": "\"survived\""
+         }
+        ]
+       },
+       {
+        "file": "receipt.md",
+        "lines that differ": 13,
+        "first": [
+         {
+          "line": 27,
+          "expected": "| no test noticed some change on the line | 2 of 4 |",
+          "now": "| no test noticed some change on the line | 0 of 4 |"
+         },
+         {
+          "line": 28,
+          "expected": "| neither, and some change is not determinable | 1 of 4 |",
+          "now": "| neither, and some change is not determinable | 3 of 4 |"
+         },
+         {
+          "line": 36,
+          "expected": "**No test noticed some change on 2 of 4 lines:**",
+          "now": "**Not determinable on 3 of 4 lines:**"
+         },
+         {
+          "line": 41,
+          "expected": "- `Sources/Lib/Lib.swift:18` `x * 2`",
+          "now": "- `Sources/Lib/Lib.swift:10` `a < b ? a : b`"
+         }
+        ]
+       },
+       {
+        "file": "receipt.sarif",
+        "fields that differ": 9,
+        "first": [
+         {
+          "field": "runs[0].results[2].level",
+          "expected": "\"warning\"",
+          "now": "\"note\""
+         },
+         {
+          "field": "runs[0].results[2].locations[0].physicalLocation.region.startLine",
+          "expected": "18",
+          "now": "10"
+         },
+         {
+          "field": "runs[0].results[2].message.text",
+          "expected": "\"Changing '*' to '/': no test enters the block this is in.\"",
+          "now": "\"Changing '<' to '<=' gave no answer: the tool reports a build error for it.\""
+         },
+         {
+          "field": "runs[0].results[2].ruleId",
+          "expected": "\"notReached\"",
+          "now": "\"notDeterminable\""
+         },
+         {
+          "field": "runs[0].results[3].level",
+          "expected": "\"note\"",
+          "now": "\"warning\""
+         },
+         {
+          "field": "runs[0].results[3].message.text",
+          "expected": "\"Changing 'x * 2' to '0' gave no answer: a test run failed, but the changed code is not recorded as having run.\"",
+          "now": "\"Changing '*' to '/': no test enters the block this is in.\""
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "case": "commands/phase3-step9-accept",
+      "result": "differs",
+      "line": "differs      commands/phase3-step9-accept  18.7 s  (the command ended with 1)"
+     }
+    ],
+    "cases that are unknown": [],
+    "caught": true,
+    "what commands/phase3-step9-accept printed of its expectations": [
+     "K2 pass: an own branch's comment is as before: 5 of 5 cases",
+     "K3 pass: the pull request is found only when it is the one: 6 of 6 cases",
+     "K4 pass: the artifact is read as data, and refused when it is not what it should be: 12 of 12 cases",
+     "K5 pass: what a fork's files record stays inside code spans: 6 of 6 cases",
+     "K6 pass: the comment says where it is from: 2 of 2 cases",
+     "K8 FAIL: the tool's own tests pass, and this runner is kept: swift test ended with 1: 􀢄  Test run with 154 tests in 17 suites failed after 1.920 seconds with 1 issue.",
+     "5 of 6 expectations met here, 0 unknown; the runner's own check passes."
+    ],
+    "commands/phase3-step9-accept: an expectation other than K8 not met": false,
+    "swift test -j 4 alone": {
+     "exit status": 1,
+     "fails": true,
+     "lines": [
+      "Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds",
+      "􀢄  Test aChangeThatIsNotDeterminableOnALineWithASurvivorIsStillListed() failed after 0.270 seconds with 1 issue.",
+      "􀢄  Suite ReceiptTests failed after 0.288 seconds with 1 issue.",
+      "􀢄  Test run with 154 tests in 17 suites failed after 1.911 seconds with 1 issue."
+     ]
+    },
+    "git status --porcelain after the worktree was put back": "",
+    "caught only through swift test failing inside commands/phase3-step9-accept": false,
+    "cases that differ now, of those added after the first round": [
+     "receipt/mixed-line"
+    ]
+   }
+  ]
+ }
 }
