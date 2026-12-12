@@ -1,0 +1,280 @@
+The outside review of step 2 of Phase 4, findings 1 to 8: for each of 1 to 7, a probe that shows the
+finding, run before it was put right and again after, with the same command. The probes are scratch under
+.work/phase4-step2/review/, which is not committed; what each does is said here. "Before" is the code of
+074bb4d for findings 1 and 2, of a751e93 for 3 and 7, of b157e0c for 4, 5 and 6; "after" is the commit
+that puts the finding right, named under it. No probe was changed between its two runs but for what
+finding 4's needed to read check.py's new shape of its cases (said under 4).
+
+== 1 and 2. Shell.run with the clock, Sources/TelltaleCore/Shell.swift ==
+
+Probe: a package of its own with a copy of Sources/TelltaleCore as the commit has it and an executable
+that runs Shell.run on stand-ins named swift, given ["test"], so that the clock watches their output:
+  1:  /usr/bin/yes 'a line of output' | /usr/bin/head -n 60000; sleep 0.55; exit 0   time limit 0.3 s,
+      without a clock and with one (the reviewer's probe);
+  1b: 400,000 such lines, then 'Build complete! (1.0s)', then sleep 1.5, time limit 60 s, with a clock:
+      the tests' part is how long after the line was written it was seen, taken from 1.5 s;
+  2:  printf '%070000d' 0; sleep 0.3; printf 'Build complete!\n'; sleep 0.5   one line of 70,016
+      bytes that does not say the build is complete, with a clock.
+  cd .work/phase4-step2/review/probe-shell && swift build -j 4 && .build/debug/Probe <its work folder>
+
+Before (074bb4d):
+    probe 1, without the clock: status 143, timedOut true, 0.41 s
+    probe 1, with the clock: status 0, timedOut false, 3.38 s; parts: build 3.382, leftOver 0.001
+    probe 1b, with the clock: status 0, timedOut false, 21.95 s; parts: build 21.898, tests 0.055, leftOver 0.001
+    probe 2, with the clock: status 0, timedOut false, 0.85 s; parts: build 0.34, tests 0.514, leftOver 0.0
+
+Finding 1 is shown: with the clock the command ran 3.38 s to its own end, status 0, not stopped at its
+limit, and all of it was the build; 400,000 lines kept the watch 22 s behind. Finding 2 is shown: the
+70,000 bytes were dropped and 'Build complete!' after them was taken for a line, so 0.51 s went to the
+tests.
+
+Change (a751e93, with ab5fd1e for its tests): the loop of Shell.run that waits for the command and holds
+its limit no longer reads the output: it is the same with a clock and without. A run of the tests with a
+clock has a LineWatch, a thread of its own started after the command, which opens the files, reads them
+with read(2) in pieces of 64 KiB as they grow, pausing 20 ms when a look finds nothing new, and gives the
+bytes to a LineScan per file. LineScan finds line ends with memchr and tests a line only through
+CommandClock.saysBuildComplete(bytes), which makes text of it only if it holds the bytes of
+'Build complete!' or a colour code; no other line becomes a String. A line longer than 65,536 bytes is
+never looked at: what was kept of it is dropped and nothing is taken for a line until its line end has
+come (finding 2). When the command has ended, Shell.run notes the moment and the result, then tells the
+watch, which reads what is left to the end, takes what is after the last line end as a line, and ends;
+the moment it saw the line is taken as the command's end at the latest. Between threads: the files, the
+buffer and the scans are the watching thread's own; the two threads share only the moment of the end and
+the moment seen, both under one lock; the waiting thread blocks on a semaphore that the watching thread
+signals as the last thing it does, so after finish() nothing of the watch is touched by another thread.
+The test is a static function that reads only its argument.
+
+After (ab5fd1e):
+    probe 1, without the clock: status 143, timedOut true, 0.39 s
+    probe 1, with the clock: status 143, timedOut true, 0.39 s; parts: build 0.395, leftOver 0.005
+    probe 1b, with the clock: status 0, timedOut false, 1.60 s; parts: build 0.154, tests 1.448, leftOver 0.0
+    probe 2, with the clock: status 0, timedOut false, 0.91 s; parts: build 0.909, leftOver 0.006
+
+New unit tests in Tests/TelltaleCoreTests/TimesTests.swift: shellHoldsTheTimeLimitTheSameWithAClock (the
+reviewer's probe, with and without a clock: the same status, 143, timedOut, both under 0.55 s; the test
+runner's threads hold SIGTERM back, and the test lets it through on its own thread for the two runs),
+shellNotesTheLineCloseToWhenItWasWrittenAfterMuchOutput (100,000 lines, then the line, then 1.5 s: the
+tests' part at least 1.2 s), shellTakesNoLineFromTheEndOfOneTooLong (probe 2: all build),
+aScanFindsTheLineHoweverItsBytesCome and aScanTakesNothingForALineUntilTheEndOfOneTooLong (LineScan given
+the bytes in pieces). ab5fd1e runs the suite's tests one at a time: with them beside each other, one in six
+runs of swift test failed shellSplitsARunOfTheTestsWhereItSaysTheBuildIsComplete, whose build took over
+1 s while the test with much output ran.
+
+== 3. The configuration's rules held by assert, action/checks.sh and the two workflows ==
+
+Probe: the made package p3-source of regression/run.py; checks.sh of the checkout with a wrapper in
+telltale's place that notes each call: with PYTHONOPTIMIZE=1 and "checks": ["fail-before", "bad"]; with
+PYTHONOPTIMIZE=1 and "testArguments": "--filter"; and with a json.py that ends Python with 7 in the folder
+checks.sh is started in. Then the script of the step "Read which checks the base branch's configuration
+names" of telltale.yml and pull-request.yml, cut from the file and run with bash in a folder whose
+base/.github/telltale.json names both checks and which holds a json.py whose load says fail-before alone.
+  python3 .work/phase4-step2/review/probe3.py
+
+Before (a751e93):
+    checks.sh, optimize-bad-check: configuration {"checks": ["fail-before", "bad"]}, with PYTHONOPTIMIZE=1
+      exit status 0; telltale started as: ['fail-before', 'receipt']
+      | telltale mutants was not run: the configuration does not name it among the checks.
+      | telltale fail-before ended with status 0
+      | The receipt is made.
+    checks.sh, optimize-bad-arguments: configuration {"testArguments": "--filter", "checks": ["fail-before"]}, with PYTHONOPTIMIZE=1
+      exit status 0; telltale started as: ['fail-before', 'receipt']
+      | telltale mutants was not run: the configuration does not name it among the checks.
+      | telltale fail-before ended with status 1
+      | The receipt is made.
+    checks.sh, planted-json: configuration {"checks": ["fail-before"]}, a json.py planted where it is started
+      exit status 1; telltale started as: not at all
+      | The configuration could not be read: a planted json.py was imported
+    telltale.yml, the step that reads the configuration, which names both checks, with a planted json.py where it runs:
+      exit status 0; it wrote 'mutation-tool=false'
+    pull-request.yml, the step that reads the configuration, which names both checks, with a planted json.py where it runs:
+      exit status 0; it wrote 'mutation-tool=false'
+
+Change (b157e0c): each rule is an if that ends Python with sys.exit and the message, status 1, and not an
+assert; one rule is added, that the configuration is a JSON object (before, any other value ended Python
+with an AttributeError); Python runs with -I in checks.sh and in that step of both workflows. The
+messages are those of before. actionlint and shellcheck were run again: runs/b6-lint.txt is the same
+bytes as before.
+
+After (b157e0c):
+    checks.sh, optimize-bad-check: configuration {"checks": ["fail-before", "bad"]}, with PYTHONOPTIMIZE=1
+      exit status 1; telltale started as: not at all
+      | The configuration could not be read: checks names "bad", which is not a check: the checks are mutants and fail-before
+    checks.sh, optimize-bad-arguments: configuration {"testArguments": "--filter", "checks": ["fail-before"]}, with PYTHONOPTIMIZE=1
+      exit status 1; telltale started as: not at all
+      | The configuration could not be read: testArguments is not a list of strings
+    checks.sh, planted-json: configuration {"checks": ["fail-before"]}, a json.py planted where it is started
+      exit status 0; telltale started as: ['fail-before', 'receipt']
+      | telltale mutants was not run: the configuration does not name it among the checks.
+      | telltale fail-before ended with status 0
+      | The receipt is made.
+    telltale.yml, the step that reads the configuration, which names both checks, with a planted json.py where it runs:
+      exit status 0; it wrote 'mutation-tool=true'
+    pull-request.yml, the step that reads the configuration, which names both checks, with a planted json.py where it runs:
+      exit status 0; it wrote 'mutation-tool=true'
+
+== 4. B2 did not hold a case to its result, experiments/phase4-step2/check.py ==
+
+Probe: check.py's b2_b3 with the five cases all given the made package of fail-before/p3-text-only, a
+result of notDeterminable with nothing to undo, each under the name of a different result; and records
+to the probe's folder. For check.py of after, whose cases are (case, result, undoes nothing, parts), the
+probe gives each of the five entries that case and keeps its result and "undoes nothing".
+  python3 .work/phase4-step2/review/probe45.py    (its first half)
+
+Before (b157e0c):
+    Probe 4: B2 with the five names of results each given the case fail-before/p3-text-only
+      fail-before/p3-text-only: B2 met, B3 met
+      fail-before/p3-text-only: B2 met, B3 met
+      fail-before/p3-text-only: B2 met, B3 met
+      fail-before/p3-text-only: B2 met, B3 met
+      fail-before/p3-text-only: B2 met, B3 met
+      results of the five runs: ['notDeterminable', 'notDeterminable', 'notDeterminable', 'notDeterminable', 'notDeterminable']
+      B2 pass: 5 of 5 cases give the same fail-before.json, exit status and printed lines with --times and without
+
+Change (855dbf8): each case names its result and whether it undoes nothing; B2 of a case is not met if
+the result of its fail-before.json is not the one named, or if it undoes nothing (it says "so there is
+nothing to undo", and puts back and removes nothing) and is not the case named for that, or the other way
+round; and B2 passes only if the five between them have each of the four results and one undoes nothing.
+
+After (855dbf8):
+    Probe 4: B2 with the five names of results each given the case fail-before/p3-text-only
+      fail-before/p3-text-only: B2 NOT met, B3 met
+      fail-before/p3-text-only: B2 NOT met, B3 met
+      fail-before/p3-text-only: B2 NOT met, B3 met
+      fail-before/p3-text-only: B2 NOT met, B3 met
+      fail-before/p3-text-only: B2 met, B3 met
+      results of the five runs: ['notDeterminable', 'notDeterminable', 'notDeterminable', 'notDeterminable', 'notDeterminable']
+      B2 FAIL: 1 of 5 cases have the result named for them and give the same fail-before.json, exit status and printed lines with --times and without; between them they have 1 of the 4 results, and 5 undoes nothing
+
+== 5. The times checks would not notice parts missing, check.py's B3 and regression/run.py ==
+
+Probe: check.py's b2_b3 for fail-before/printed-noticed with the times file telltale wrote replaced, after
+the run, by one of only git for the whole the command took and leftOver 0 (git for a second would also
+miss "within one second of the command's time"); and the set's times_check of
+fail-before/printed-noticed-with-times on a times file of git for a second, leftOver 0, whole 1.
+  python3 .work/phase4-step2/review/probe45.py    (its second half)
+
+Before (b157e0c):
+    Probe 5: a times file with only git for a second and leftOver 0
+      fail-before/printed-noticed: B2 met, B3 met
+      B3 of fail-before/printed-noticed, with the times file replaced by {"schema": "telltale.failBeforeTimes/0", "parts": [{"name": "git", "seconds": 17.948}, {"name": "leftOver", "seconds": 0}], "whole": 17.948}
+        met: of the schema telltale.failBeforeTimes/0, with names of its list
+        met: the parts and what is left over sum to the whole, to a hundredth
+        met: the whole within one second of the command's time measured here
+        met: what is left over under a tenth of the whole
+        met: no path of this machine in the times or fail-before.json
+      B3 pass: 1 of 1 runs with --times have times that sum to the whole, are within a second of the command's time, leave under a tenth over, and hold no path
+      the set's times_check of fail-before/printed-noticed-with-times, with {"schema": "telltale.failBeforeTimes/0", "parts": [{"name": "git", "seconds": 1.0}, {"name": "leftOver", "seconds": 0}], "whole": 1.0}
+        None (None is as expected)
+
+Change (855dbf8): each case run with --times names the parts it is to have, by name and number, from
+what fail-before goes through for it (the docstring of check.py and the comment at B2_CASES say how):
+for a change built and tested with it and without it, git 5, clone 3, describe 2, build 2, tests 2, a
+listing if a test target is touched, and leftOver; for the one that does not build without it, one part
+of the tests; for the one whose tests fail with the change, git 2, clone 1, describe 1, build 1, tests 1;
+for the one that undoes nothing, git 2, clone 1, describe 1 and no build. regression/run.py's
+times_wrong(times, parts) says what is wrong if a part is missing, is there too often, or a part's or
+the whole's seconds are not a number of 0 or more, or leftOver is not last and once; times_check and
+check.py's B3 use it. The case printed-noticed-with-times names its parts; it has no expected files of
+its own, so nothing was recorded again. Seconds are compared with nothing but the sums of ACCEPTANCE.md.
+
+After (855dbf8):
+    Probe 5: a times file with only git for a second and leftOver 0
+      fail-before/printed-noticed: B2 met, B3 NOT met
+      B3 of fail-before/printed-noticed, with the times file replaced by {"schema": "telltale.failBeforeTimes/0", "parts": [{"name": "git", "seconds": 17.991}, {"name": "leftOver", "seconds": 0}], "whole": 17.991}
+        NOT met: of the schema telltale.failBeforeTimes/0, with the parts named for the case, each as often as named, and seconds of 0 or more
+        met: the parts and what is left over sum to the whole, to a hundredth
+        met: the whole within one second of the command's time measured here
+        met: what is left over under a tenth of the whole
+        met: no path of this machine in the times or fail-before.json
+      B3 FAIL: 0 of 1 runs with --times have the parts named for them, times that sum to the whole, are within a second of the command's time, leave under a tenth over, and hold no path
+      the set's times_check of fail-before/printed-noticed-with-times, with {"schema": "telltale.failBeforeTimes/0", "parts": [{"name": "git", "seconds": 1.0}, {"name": "leftOver", "seconds": 0}], "whole": 1.0}
+        'times.json has parts of build 0 times, and not 2, clone 0 times, and not 3, describe 0 times, and not 2, git 1 times, and not 5, list 0 times, and not 1, tests 0 times, and not 2' (None is as expected)
+
+== 6. check.py took the script of before the step from main, and B7 took any difference for a fault ==
+
+Probe (a): a clone of this checkout's commit whose main is moved to that commit, as main will be once the
+step is merged, and that clone's own check.py's B4, with this checkout's telltale and the SwiftMutator
+binary; records to the probe's folder.
+  python3 .work/phase4-step2/review/probe6.py <the SwiftMutator binary> main
+Probe (b): check.py's B7 with one patch, named as fault (a)'s, that changes only the words checks.sh says
+for a value of checks that is no list ("checks is not a list" to "checks is no list"): neither fault.
+  python3 .work/phase4-step2/review/probe6.py <the SwiftMutator binary> b7
+
+Before (b157e0c), probe (a):
+    In a clone whose main is this branch's head: b157e0c Hold each rule of the configuration in checks.sh with a test that ends Python with a message and status 1 rather than an assert, run its Python and the workflows' with -I, and have checks.sh say when fail-before wrote no times [skip ci]
+      "checks": ["fail-before"], and nothing at the path of the mutation tool: met
+      "checks": ["mutants"]: met
+      no checks key: NOT met (each of those of the script of before is the same bytes, but for the hash of the mutation tool's binary)
+      "checks": ["mutants", "fail-before"]: NOT met (each of those of the script of before is the same bytes, but for the hash of the mutation tool's binary)
+      "checks": ["fail-before", "mutants"]: NOT met (each of those of the script of before is the same bytes, but for the hash of the mutation tool's binary)
+      "checks": [], an empty list: met
+      "checks": ["fail-before", "coverage"], a name that is not a check: met
+      "checks": ["fail-before", "fail-before"], a check named twice: met
+      "checks": "fail-before", a value that is no list: met
+      "checks": ["mutants"], and the path of the mutation tool empty: met
+      B4 FAIL: 6 of 9 cases of ACCEPTANCE.md's list met, 0 unknown
+      B4, beyond the list pass: 1 of 1 cases met
+Before (b157e0c), probe (b):
+      01-mutants-run-when-not-named.patch: caught
+      faults/01-mutants-run-when-not-named.patch: caught; what differed: ['B4: "checks": "fail-before", a value that is no list: it says which']
+      B7 FAIL: 1 of 1 faults made a check of B4 or a case of the set differ, 0 unknown
+
+Change (855dbf8): the script of before is that of b584f07, named in check.py (BEFORE), with a comment
+that says why; fail-before-times.json is left out of the files compared byte for byte, by name, with a
+comment; B7 knows each patch's fault by its name: (a) is caught only if B4's case of fail-before alone
+started telltale mutants, or its case of mutants alone started telltale fail-before; (b) only if a
+fail-before.json made with --times differs from one made without, in the set's case or in B2, which B7
+now runs there in place of B4. A patch it has no rule for is unknown. faults/README.md says so.
+
+After (855dbf8), probe (a):
+    In a clone whose main is this branch's head: 855dbf8 Hold each case of B2 to the result named for it and the five to the four results and one that undoes nothing, name the parts each run with --times is to have for B3 and the set's times check, take the script of before the step from b584f07 and leave the times out of B4's byte comparison by name, ask B4 for the times file, and count a fault of B7 as caught only by what that fault changes [skip ci]
+      "checks": ["fail-before"], and nothing at the path of the mutation tool: met
+      "checks": ["mutants"]: met
+      no checks key: met
+      "checks": ["mutants", "fail-before"]: met
+      "checks": ["fail-before", "mutants"]: met
+      "checks": [], an empty list: met
+      "checks": ["fail-before", "coverage"], a name that is not a check: met
+      "checks": ["fail-before", "fail-before"], a check named twice: met
+      "checks": "fail-before", a value that is no list: met
+      "checks": ["mutants"], and the path of the mutation tool empty: met
+      B4 pass: 9 of 9 cases of ACCEPTANCE.md's list met, 0 unknown
+      B4, beyond the list pass: 1 of 1 cases met
+After (855dbf8), probe (b):
+      01-mutants-run-when-not-named.patch: not caught
+      faults/01-mutants-run-when-not-named.patch: not caught; what differed: []
+      B7 FAIL: 0 of 1 faults caught as its rule says, 0 unknown
+
+(The line "B7 FAIL" of probe (b) is because B7 passes only with both faults caught, and the probe gives it
+one patch.)
+
+== 7. Nothing told when the times could not be written, action/checks.sh and check.py's B4 ==
+
+Probe: checks.sh with "checks": ["fail-before"] on p3-source, with a wrapper in telltale's place that
+runs the real one and then takes fail-before-times.json away, as if it could not be written; once with
+checks.sh of a751e93 and once with that of b157e0c.
+  python3 .work/phase4-step2/review/probe7.py <checks.sh> <label>
+
+Before (a751e93):
+    checks.sh of before the fix, "checks": ["fail-before"], the times taken away after fail-before:
+      exit status 0; fail-before-times.json there: False
+      | telltale mutants was not run: the configuration does not name it among the checks.
+      | telltale fail-before ended with status 0
+      | The receipt is made.
+
+Change (b157e0c): after fail-before has run, if fail-before-times.json is not there or is empty,
+checks.sh prints one line that says so, and goes on as before. And (855dbf8) B4's case of fail-before
+alone and its three cases of both ask that fail-before-times.json is there and parses as a times file.
+
+After (b157e0c):
+    checks.sh of the fix, "checks": ["fail-before"], the times taken away after fail-before:
+      exit status 0; fail-before-times.json there: False
+      | telltale mutants was not run: the configuration does not name it among the checks.
+      | telltale fail-before ended with status 0
+      | telltale fail-before wrote no times: fail-before-times.json is not there or is empty. The receipt does not rest on them.
+      | The receipt is made.
+
+== 8. README.md ==
+
+No probe: README.md now says that a pull request from a fork gets no comment when one check is named,
+fail-before or mutants, since the workflow for forks asks for the outputs of both.

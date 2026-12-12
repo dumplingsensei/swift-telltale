@@ -9,8 +9,14 @@ A patch is the output of `git diff` in a checkout of the commit that adds
 this folder, and goes in with `git apply <patch>` at that commit.
 `python3 experiments/phase4-step2/check.py --tool <swift-mutator> b7` puts
 each into a worktree of its own, builds it, and runs there what could
-notice it: the B4 of `../check.py` for both, and for fault (b) also the
-set's case `fail-before/printed-noticed-with-times`. What differed is in
+notice it. Its first records ran the B4 of `../check.py` for both, and for
+fault (b) also the set's case `fail-before/printed-noticed-with-times`, and
+counted any difference as the fault caught. After the outside review it
+counts only what the fault changes: fault (a) is caught if B4's case of
+fail-before alone, or of mutants alone, started the check that was not
+named; fault (b) if a `fail-before.json` made with `--times` differs from
+the one made without, in that case of the set or in the B2 of
+`../check.py`. The patches are as they were written. What differed is in
 `../runs/b7.json`, written after the runs.
 
 | Patch | The fault, in ACCEPTANCE.md's words | File and place changed |

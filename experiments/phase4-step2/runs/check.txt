@@ -22,8 +22,8 @@ b5:
   receipt/fail-before-alone-does-not-build: met
   receipt/fail-before-alone-not-determinable: met
 
-B2 pass: 5 of 5 cases give the same fail-before.json, exit status and printed lines with --times and without
-B3 pass: 5 of 5 runs with --times have times that sum to the whole, are within a second of the command's time, leave under a tenth over, and hold no path
+B2 pass: 5 of 5 cases have the result named for them and give the same fail-before.json, exit status and printed lines with --times and without; between them they have 4 of the 4 results, and 1 of them undo nothing
+B3 pass: 5 of 5 runs with --times have the parts named for them, times that sum to the whole, are within a second of the command's time, leave under a tenth over, and hold no path
 B4 pass: 9 of 9 cases of ACCEPTANCE.md's list met, 0 unknown
 B4, beyond the list pass: 1 of 1 cases met
 B5 pass: 4 of 4 receipts of fail-before alone have "Not run." for the other check, no count of it, no result in the SARIF and no annotation
@@ -34,5 +34,5 @@ b7:
   01-mutants-run-when-not-named.patch: caught
   02-times-change-fail-before-json.patch: caught
 
-B7 pass: 2 of 2 faults made a check of B4 or a case of the set differ, 0 unknown
+B7 pass: 2 of 2 faults caught as its rule says, 0 unknown
 (exit status 0)

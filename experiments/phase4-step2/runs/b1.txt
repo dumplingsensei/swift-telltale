@@ -1,57 +1,57 @@
-B1 of experiments/phase4-step2/ACCEPTANCE.md, at commit 0221da42e877b2b650e1e9ac48e1a7bee436ee77, whose code is that of 5f07e2c and before
+B1 of experiments/phase4-step2/ACCEPTANCE.md, at commit ab5fd1e7dd6807260c920fc0bb1dfb6306708526, the step's last change to the code, after the outside review
 
 $ swift build -j 4
 $ python3 regression/run.py run --tool <the SwiftMutator binary>
 
 Each case's line:
-as expected  fail-before/printed-quiet  16.1 s
-as expected  fail-before/printed-noticed  17.6 s
+as expected  fail-before/printed-quiet  17.3 s
+as expected  fail-before/printed-noticed  18.3 s
 as expected  fail-before/printed-skip  18.4 s
-as expected  fail-before/crash-xctest  17.9 s
-as expected  fail-before/crash-swift-testing  18.1 s
-as expected  fail-before/same-name  18.1 s
-as expected  fail-before/skips-itself  17.9 s
-as expected  fail-before/skips-without  18.0 s
-as expected  fail-before/skips-without-printed  18.7 s
+as expected  fail-before/crash-xctest  18.1 s
+as expected  fail-before/crash-swift-testing  18.2 s
+as expected  fail-before/same-name  18.0 s
+as expected  fail-before/skips-itself  18.1 s
+as expected  fail-before/skips-without  17.9 s
+as expected  fail-before/skips-without-printed  18.8 s
 as expected  fail-before/exits-early  19.9 s
-as expected  fail-before/split-declaration  18.0 s
-as expected  fail-before/tests-in-library  10.0 s
+as expected  fail-before/split-declaration  18.3 s
+as expected  fail-before/tests-in-library  9.6 s
 as expected  fail-before/st-touched  18.0 s
 as expected  fail-before/st-left-out  17.7 s
-as expected  fail-before/odd-declarations  18.4 s
-as expected  fail-before/nested-class  18.4 s
-as expected  fail-before/st-switched-off  18.8 s
-as expected  fail-before/inherited-in-support  10.2 s
+as expected  fail-before/odd-declarations  18.2 s
+as expected  fail-before/nested-class  18.2 s
+as expected  fail-before/st-switched-off  17.7 s
+as expected  fail-before/inherited-in-support  10.7 s
 as expected  fail-before/inherited-across-targets  10.1 s
-as expected  fail-before/fixture-outside  17.4 s
-as expected  fail-before/fixture-alone  1.5 s
-as expected  fail-before/root-tests  18.1 s
-as expected  fail-before/failing-with  8.9 s
-as expected  fail-before/tests-not-run  19.2 s
-as expected  fail-before/added-file  17.6 s
-as expected  fail-before/tests-only  1.3 s
-as expected  fail-before/one-left-out  19.1 s
-as expected  fail-before/p3-text-only  1.1 s
-as expected  fail-before/p3-tests-only  1.1 s
-as expected  fail-before/p3-comment-only  16.1 s
-as expected  fail-before/p3-source  16.9 s
+as expected  fail-before/fixture-outside  17.6 s
+as expected  fail-before/fixture-alone  1.3 s
+as expected  fail-before/root-tests  17.2 s
+as expected  fail-before/failing-with  9.4 s
+as expected  fail-before/tests-not-run  19.3 s
+as expected  fail-before/added-file  18.2 s
+as expected  fail-before/tests-only  1.2 s
+as expected  fail-before/one-left-out  18.9 s
+as expected  fail-before/p3-text-only  1.4 s
+as expected  fail-before/p3-tests-only  1.2 s
+as expected  fail-before/p3-comment-only  17.3 s
+as expected  fail-before/p3-source  20.0 s
 as expected  fail-before/p3-broken-manifest  1.6 s
-as expected  fail-before/fixture  15.6 s
-as expected  fail-before/printed-noticed-with-times  18.3 s
-as expected  fail-before/ends-early-with-the-change  20.4 s
-as expected  mutants/fixture  52.1 s
-as expected  mutants/early  24.8 s
-as expected  mutants/no-coverage  25.1 s
-as expected  mutants/resumed  23.2 s
-as expected  mutants/capture  22.3 s
-as expected  mutants/failing  10.7 s
-as expected  mutants/unblamable  12.2 s
+as expected  fail-before/fixture  16.5 s
+as expected  fail-before/printed-noticed-with-times  18.8 s
+as expected  fail-before/ends-early-with-the-change  20.2 s
+as expected  mutants/fixture  54.9 s
+as expected  mutants/early  23.5 s
+as expected  mutants/no-coverage  22.9 s
+as expected  mutants/resumed  22.2 s
+as expected  mutants/capture  21.2 s
+as expected  mutants/failing  10.4 s
+as expected  mutants/unblamable  11.7 s
 as expected  mutants/other-baseline  11.5 s
-as expected  mutants/p3-text-only  1.0 s
-as expected  mutants/p3-tests-only  1.1 s
-as expected  mutants/p3-comment-only  10.2 s
-as expected  mutants/p3-source  20.4 s
-as expected  mutants/p3-broken-manifest  2.1 s
+as expected  mutants/p3-text-only  1.2 s
+as expected  mutants/p3-tests-only  1.3 s
+as expected  mutants/p3-comment-only  11.0 s
+as expected  mutants/p3-source  20.5 s
+as expected  mutants/p3-broken-manifest  2.0 s
 as expected  receipt/p3-text-only  0.0 s
 as expected  receipt/p3-tests-only  0.0 s
 as expected  receipt/p3-comment-only  0.0 s
@@ -62,61 +62,61 @@ as expected  receipt/fail-before-alone-no-test-notices  0.0 s
 as expected  receipt/fail-before-alone-does-not-build  0.0 s
 as expected  receipt/fail-before-alone-not-determinable  0.0 s
 as expected  receipt/mixed-line  0.0 s
-as expected  commands/swift-test  4.5 s
+as expected  commands/swift-test  9.6 s
 as expected  commands/phase3-step8-check  0.0 s
-as expected  commands/phase3-step9-accept  14.5 s
+as expected  commands/phase3-step9-accept  17.3 s
 
 Its last lines:
 
 Time of each case:
-     16.1 s  as expected  fail-before/printed-quiet
-     17.6 s  as expected  fail-before/printed-noticed
+     17.3 s  as expected  fail-before/printed-quiet
+     18.3 s  as expected  fail-before/printed-noticed
      18.4 s  as expected  fail-before/printed-skip
-     17.9 s  as expected  fail-before/crash-xctest
-     18.1 s  as expected  fail-before/crash-swift-testing
-     18.1 s  as expected  fail-before/same-name
-     17.9 s  as expected  fail-before/skips-itself
-     18.0 s  as expected  fail-before/skips-without
-     18.7 s  as expected  fail-before/skips-without-printed
+     18.1 s  as expected  fail-before/crash-xctest
+     18.2 s  as expected  fail-before/crash-swift-testing
+     18.0 s  as expected  fail-before/same-name
+     18.1 s  as expected  fail-before/skips-itself
+     17.9 s  as expected  fail-before/skips-without
+     18.8 s  as expected  fail-before/skips-without-printed
      19.9 s  as expected  fail-before/exits-early
-     18.0 s  as expected  fail-before/split-declaration
-     10.0 s  as expected  fail-before/tests-in-library
+     18.3 s  as expected  fail-before/split-declaration
+      9.6 s  as expected  fail-before/tests-in-library
      18.0 s  as expected  fail-before/st-touched
      17.7 s  as expected  fail-before/st-left-out
-     18.4 s  as expected  fail-before/odd-declarations
-     18.4 s  as expected  fail-before/nested-class
-     18.8 s  as expected  fail-before/st-switched-off
-     10.2 s  as expected  fail-before/inherited-in-support
+     18.2 s  as expected  fail-before/odd-declarations
+     18.2 s  as expected  fail-before/nested-class
+     17.7 s  as expected  fail-before/st-switched-off
+     10.7 s  as expected  fail-before/inherited-in-support
      10.1 s  as expected  fail-before/inherited-across-targets
-     17.4 s  as expected  fail-before/fixture-outside
-      1.5 s  as expected  fail-before/fixture-alone
-     18.1 s  as expected  fail-before/root-tests
-      8.9 s  as expected  fail-before/failing-with
-     19.2 s  as expected  fail-before/tests-not-run
-     17.6 s  as expected  fail-before/added-file
-      1.3 s  as expected  fail-before/tests-only
-     19.1 s  as expected  fail-before/one-left-out
-      1.1 s  as expected  fail-before/p3-text-only
-      1.1 s  as expected  fail-before/p3-tests-only
-     16.1 s  as expected  fail-before/p3-comment-only
-     16.9 s  as expected  fail-before/p3-source
+     17.6 s  as expected  fail-before/fixture-outside
+      1.3 s  as expected  fail-before/fixture-alone
+     17.2 s  as expected  fail-before/root-tests
+      9.4 s  as expected  fail-before/failing-with
+     19.3 s  as expected  fail-before/tests-not-run
+     18.2 s  as expected  fail-before/added-file
+      1.2 s  as expected  fail-before/tests-only
+     18.9 s  as expected  fail-before/one-left-out
+      1.4 s  as expected  fail-before/p3-text-only
+      1.2 s  as expected  fail-before/p3-tests-only
+     17.3 s  as expected  fail-before/p3-comment-only
+     20.0 s  as expected  fail-before/p3-source
       1.6 s  as expected  fail-before/p3-broken-manifest
-     15.6 s  as expected  fail-before/fixture
-     18.3 s  as expected  fail-before/printed-noticed-with-times
-     20.4 s  as expected  fail-before/ends-early-with-the-change
-     52.1 s  as expected  mutants/fixture
-     24.8 s  as expected  mutants/early
-     25.1 s  as expected  mutants/no-coverage
-     23.2 s  as expected  mutants/resumed
-     22.3 s  as expected  mutants/capture
-     10.7 s  as expected  mutants/failing
-     12.2 s  as expected  mutants/unblamable
+     16.5 s  as expected  fail-before/fixture
+     18.8 s  as expected  fail-before/printed-noticed-with-times
+     20.2 s  as expected  fail-before/ends-early-with-the-change
+     54.9 s  as expected  mutants/fixture
+     23.5 s  as expected  mutants/early
+     22.9 s  as expected  mutants/no-coverage
+     22.2 s  as expected  mutants/resumed
+     21.2 s  as expected  mutants/capture
+     10.4 s  as expected  mutants/failing
+     11.7 s  as expected  mutants/unblamable
      11.5 s  as expected  mutants/other-baseline
-      1.0 s  as expected  mutants/p3-text-only
-      1.1 s  as expected  mutants/p3-tests-only
-     10.2 s  as expected  mutants/p3-comment-only
-     20.4 s  as expected  mutants/p3-source
-      2.1 s  as expected  mutants/p3-broken-manifest
+      1.2 s  as expected  mutants/p3-text-only
+      1.3 s  as expected  mutants/p3-tests-only
+     11.0 s  as expected  mutants/p3-comment-only
+     20.5 s  as expected  mutants/p3-source
+      2.0 s  as expected  mutants/p3-broken-manifest
       0.0 s  as expected  receipt/p3-text-only
       0.0 s  as expected  receipt/p3-tests-only
       0.0 s  as expected  receipt/p3-comment-only
@@ -127,17 +127,17 @@ Time of each case:
       0.0 s  as expected  receipt/fail-before-alone-does-not-build
       0.0 s  as expected  receipt/fail-before-alone-not-determinable
       0.0 s  as expected  receipt/mixed-line
-      4.5 s  as expected  commands/swift-test
+      9.6 s  as expected  commands/swift-test
       0.0 s  as expected  commands/phase3-step8-check
-     14.5 s  as expected  commands/phase3-step9-accept
+     17.3 s  as expected  commands/phase3-step9-accept
 Expected files recorded with: Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
 As expected: 61 of 61 cases
 Differ: 0 of 61 cases
 Unknown: 0 of 61 cases
-Time: 750.3 s for 61 cases
+Time: 763.4 s for 61 cases
 (exit status 0)
 
-$ git diff --stat main -- regression/expected
+$ git diff --stat b584f07 -- regression/expected
  .../fail-before-alone-does-not-build/annotations   |  0
  .../fail-before-alone-does-not-build/exit-status   |  1 +
  .../fail-before-alone-does-not-build/receipt.json  | 27 ++++++++++++++++
@@ -166,7 +166,7 @@ $ git diff --stat main -- regression/expected
  .../expected/receipt/p3-text-only/annotations      |  0
  26 files changed, 321 insertions(+)
 
-$ git diff --name-status main -- regression/expected
+$ git diff --name-status b584f07 -- regression/expected
 A	regression/expected/receipt/fail-before-alone-does-not-build/annotations
 A	regression/expected/receipt/fail-before-alone-does-not-build/exit-status
 A	regression/expected/receipt/fail-before-alone-does-not-build/receipt.json

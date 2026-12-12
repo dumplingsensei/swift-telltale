@@ -1,6 +1,6 @@
 {
  "what": "B4 of experiments/phase4-step2/ACCEPTANCE.md, on the made package p3-source of regression/run.py",
- "script": "action/checks.sh of this checkout; the script of before this step is git show main:action/checks.sh",
+ "script": "action/checks.sh of this checkout; the script of before this step is git show b584f07:action/checks.sh",
  "telltale": "this checkout's build, through a wrapper that notes each call, for both scripts",
  "cases": [
   {
@@ -12,7 +12,8 @@
     "mutants.json is not there": true,
     "no telltale mutants was started": true,
     "the second section of receipt.md is \"Not run.\" and nothing else": true,
-    "the receipt is what telltale receipt --fail-before makes of that fail-before.json": true
+    "the receipt is what telltale receipt --fail-before makes of that fail-before.json": true,
+    "fail-before-times.json is there and is a times file": true
    },
    "result": "met",
    "what it did": {
@@ -75,6 +76,7 @@
     "ends with 0, as the script of before does": true,
     "the files are those of the script of before, and fail-before-times.json": true,
     "each of those of the script of before is the same bytes, but for the hash of the mutation tool's binary": true,
+    "fail-before-times.json is there and is a times file": true,
     "what it prints is what the script of before prints": true,
     "telltale was started as by the script of before": true
    },
@@ -130,6 +132,7 @@
     "ends with 0, as the script of before does": true,
     "the files are those of the script of before, and fail-before-times.json": true,
     "each of those of the script of before is the same bytes, but for the hash of the mutation tool's binary": true,
+    "fail-before-times.json is there and is a times file": true,
     "what it prints is what the script of before prints": true,
     "telltale was started as by the script of before": true
    },
@@ -185,6 +188,7 @@
     "ends with 0, as the script of before does": true,
     "the files are those of the script of before, and fail-before-times.json": true,
     "each of those of the script of before is the same bytes, but for the hash of the mutation tool's binary": true,
+    "fail-before-times.json is there and is a times file": true,
     "what it prints is what the script of before prints": true,
     "telltale was started as by the script of before": true
    },
@@ -247,7 +251,7 @@
     "exit status": 1,
     "telltale started as": [],
     "stdout": [
-     "The configuration could not be read: AssertionError: checks is an empty list: name mutants, fail-before or both, or leave checks out for both"
+     "The configuration could not be read: checks is an empty list: name mutants, fail-before or both, or leave checks out for both"
     ],
     "stderr": [],
     "files": []
@@ -267,7 +271,7 @@
     "exit status": 1,
     "telltale started as": [],
     "stdout": [
-     "The configuration could not be read: AssertionError: checks names \"coverage\", which is not a check: the checks are mutants and fail-before"
+     "The configuration could not be read: checks names \"coverage\", which is not a check: the checks are mutants and fail-before"
     ],
     "stderr": [],
     "files": []
@@ -287,7 +291,7 @@
     "exit status": 1,
     "telltale started as": [],
     "stdout": [
-     "The configuration could not be read: AssertionError: checks names fail-before twice"
+     "The configuration could not be read: checks names fail-before twice"
     ],
     "stderr": [],
     "files": []
@@ -307,7 +311,7 @@
     "exit status": 1,
     "telltale started as": [],
     "stdout": [
-     "The configuration could not be read: AssertionError: checks is not a list: name mutants, fail-before or both in a list, or leave checks out for both"
+     "The configuration could not be read: checks is not a list: name mutants, fail-before or both in a list, or leave checks out for both"
     ],
     "stderr": [],
     "files": []
