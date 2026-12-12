@@ -76,7 +76,7 @@ jobs:
       - name: Read which checks the base branch's configuration names
         id: checks
         run: |
-          mutation_tool=$(python3 -c 'import json, sys
+          mutation_tool=$(python3 -I -c 'import json, sys
           checks = json.load(open(sys.argv[1])).get("checks", ["mutants", "fail-before"])
           named = isinstance(checks, list) and len(checks) > 0 and all(one in ("mutants", "fail-before") and checks.count(one) == 1 for one in checks)
           print("false" if named and "mutants" not in checks else "true")' base/.github/telltale.json 2> /dev/null) || mutation_tool=true

@@ -31,17 +31,26 @@ checks=(mutants fail-before)
 if [ -e "$configuration" ] || [ -L "$configuration" ]; then
   [ -f "$configuration" ] || { echo "The configuration is not a file: $configuration"; exit 1; }
   # One argument to a line end of its own kind: an argument can have any character in it but that one.
-  # The checks, one to a line, go to a file of their own.
-  python3 -c 'import json, sys
+  # The checks, one to a line, go to a file of their own. Each rule is a test that ends Python with 1 and
+  # says which, and not an assert, which Python leaves out when PYTHONOPTIMIZE is set; and -I keeps the
+  # user's environment, site and the folder this is started in from what Python imports.
+  python3 -I -c 'import json, sys
 configuration = json.load(open(sys.argv[1]))
+if not isinstance(configuration, dict):
+    sys.exit("the configuration is not a JSON object")
 given = configuration.get("testArguments", [])
-assert isinstance(given, list) and all(isinstance(one, str) and "\0" not in one for one in given), "testArguments is not a list of strings"
+if not (isinstance(given, list) and all(isinstance(one, str) and "\0" not in one for one in given)):
+    sys.exit("testArguments is not a list of strings")
 checks = configuration.get("checks", ["mutants", "fail-before"])
-assert isinstance(checks, list), "checks is not a list: name mutants, fail-before or both in a list, or leave checks out for both"
-assert checks, "checks is an empty list: name mutants, fail-before or both, or leave checks out for both"
+if not isinstance(checks, list):
+    sys.exit("checks is not a list: name mutants, fail-before or both in a list, or leave checks out for both")
+if not checks:
+    sys.exit("checks is an empty list: name mutants, fail-before or both, or leave checks out for both")
 for one in checks:
-    assert one in ("mutants", "fail-before"), "checks names %s, which is not a check: the checks are mutants and fail-before" % json.dumps(one)
-    assert checks.count(one) == 1, "checks names %s twice" % one
+    if one not in ("mutants", "fail-before"):
+        sys.exit("checks names %s, which is not a check: the checks are mutants and fail-before" % json.dumps(one))
+    if checks.count(one) != 1:
+        sys.exit("checks names %s twice" % one)
 open(sys.argv[2], "w").write("".join(one + "\n" for one in checks))
 sys.stdout.write("".join(one + "\0" for one in given))' "$configuration" "$work/checks" > "$work/arguments" 2> "$out/logs/configuration.log" \
     || { echo "The configuration could not be read: $(tail -1 "$out/logs/configuration.log")"; exit 1; }
@@ -72,6 +81,9 @@ if runs fail-before; then
     --times "$out/fail-before-times.json" ${arguments[@]+-- "${arguments[@]}"} > "$out/logs/fail-before.log" 2>&1
   failBefore=$?
   echo "telltale fail-before ended with status $failBefore"
+  # The receipt does not rest on the times, so the run goes on without them. It says so here, where it is
+  # seen: the log that says why is kept only when the run fails.
+  [ -s "$out/fail-before-times.json" ] || echo "telltale fail-before wrote no times: fail-before-times.json is not there or is empty. The receipt does not rest on them."
 else
   echo "telltale fail-before was not run: the configuration does not name it among the checks."
 fi
