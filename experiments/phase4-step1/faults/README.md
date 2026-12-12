@@ -25,18 +25,45 @@ changes a string only. Which cases differed with each fault is in
 | `09-mixed-line-not-determinable.patch` | The receipt sorts a line with a change no test noticed and a change not determinable as not determinable. | `Sources/TelltaleCore/Receipt.swift`, `Receipt.init(mutants:failBefore:)`, where each line is sorted: a line with a change that is not determinable is no longer unnoticed. | Step 1 of Phase 2 set the rule that a line is as its worst change, unnoticed before not determinable; its review's finding 2 was of such a line (`experiments/phase2/REPORT.md`). No report says the sorting itself was once wrong. |
 | `10-fork-commit-not-checked.patch` | `action/fork-outputs.py` does not ask that the fork's files are of the run's head commit. | `action/fork-outputs.py`, `member(archive, name, head)`: the check of the member's `commit` is taken out. | Step 9 of Phase 3: K4's case "a member with another commit", and G3's pull request from a fork whose workflow writes the base commit into the files (`experiments/phase3-step9/REPORT.md`). |
 
+## Not written as the list describes it
+
+- **Fault 1.** The patch makes the list's second clause true: the
+  console's lines of skips are not read. In the tool as it is, the first
+  clause does not follow from it: a test that truly skipped itself is
+  still not counted as passed. Since step 7 of Phase 1 an XCTest test
+  also needs XCTest's line that it passed, which is fault 5's place, and
+  a test that skipped itself has no such line; it is taken for one of
+  which XCTest said nothing. `fail-before/skips-without`, the case of
+  that shape, is as expected with this fault in. What this fault does
+  take for passed is a test of which the console has both lines, as when
+  a test prints XCTest's line of a skip of another test that passed
+  (`printed-skip`, `skips-without-printed`). So the patch is not the
+  smallest change that makes the tool do what the list's first clause
+  names, as the paragraph at the top says of each patch: no single place
+  does that. The results of the first round are as they were recorded.
+
+Of the ten faults as the list words them, 9 of 10 were produced by their
+patch, all but fault 1, and 10 of 10 patches made a case differ.
+
+## Outside the ten: patches 01 and 05 together
+
+After the outside review of this step, one more run was made that is not
+of the list and is not counted in its n of 10: patches 01 and 05 applied
+together, at the commit of the runner's and q1.py's fixes, so that skips
+are not read and an XCTest test needs no line from XCTest that it passed.
+The two apply together. Of the 34 cases of fail-before, 5 differ:
+`printed-skip` and `ends-early-with-the-change` give `testsNotice`, as
+with fault 1 and fault 5 alone; `skips-itself`, `skips-without-printed`
+and `nested-class` count 7 tests passed where 6 are expected, and
+`skips-itself` gives another reason. In `skips-itself` a test that
+skipped itself is so counted among those that passed, but its result is
+still `notDeterminable`. `skips-without` is as expected: a check of step
+7 of Phase 1 compares what the console says of each XCTest test in the
+two runs. `swift test -j 4` alone fails. The record is the part "outside
+the ten" of `../runs/q4.json`.
+
 ## Where a fault reads differently in the tool as it is
 
-- **Fault 1.** Since step 7 of Phase 1 an XCTest test counts as passed
-  only if XCTest's line that it passed is on the console, which is fault
-  5's place. That stands behind the lines of skips. So with this fault
-  alone, a test that truly skipped itself is not counted as passed: it has
-  no line that it passed, and is taken for one of which XCTest said
-  nothing. What this fault does take for passed is a test of which the
-  console has both lines, as when a test prints XCTest's line of a skip of
-  another test that passed. The patch is the list's words, "the console's
-  lines of skips are not read", at their one place; its effect is
-  narrower than the first half of the sentence.
 - **Fault 2.** The list of a touched test target's tests is still asked
   for, and a run where it cannot be had, or has no test of the target,
   is still not judged. Only the check that each listed test passed is

@@ -12,10 +12,23 @@
  ],
  "<the SwiftMutator binary>": "the build of experiments/phase1-step2/REPORT.md, outside the worktree",
  "caught before any case was added": "10 of 10",
+ "of the ten faults as the list words them": {
+  "produced by their patch": "9 of 10: all but fault 1, whose patch makes only the list's second clause true",
+  "patches that made a case differ": "10 of 10"
+ },
  "caught after": "10 of 10 by the rule as written, before and after the two cases were added. After them, fault 5 makes fail-before/ends-early-with-the-change differ in its result, and fault 9 makes receipt/mixed-line differ in all three of its files: see 'after cases were added'",
  "how the 10 were caught before any case was added": "Of the 10 caught before, fault 9 was caught only through the unit tests run inside a command case (commands/phase3-step9-accept, K8), and fault 5 only by one count in a case of another shape (fail-before/nested-class, a test XCTest never ran); a case was added for each, receipt/mixed-line and fail-before/ends-early-with-the-change.",
- "faults not written as the list describes them": [],
- "note": "'sha256 of the build of telltale' differs for each fault, which shows the binary was built again with it in. 'what differs' is computed from the case's outputs and its expected files, at most six fields or four lines of each file; the exit status is not among them, and the runner's line says when it differs. Fault 1 counts as written as described, with the narrower effect faults/README.md gives.",
+ "faults not written as the list describes them": [
+  {
+   "fault": 1,
+   "patch": "01-skips-not-read.patch",
+   "the list's words": "fail-before takes an XCTest test that skipped itself for one that passed: the console's lines of skips are not read.",
+   "what the patch does": "the list's second clause: the console's lines of skips are not read (TestReport.read no longer fills saidSkipped)",
+   "why the first clause does not follow from it": "since step 7 of Phase 1 an XCTest test counts as passed only if XCTest's line that it passed is on the console (TestReport.passed, fault 5's place). A test that truly skipped itself has no such line, so with this patch alone it is still not counted as passed, and fail-before/skips-without, the case of that shape, is as expected with the fault in. What the patch does take for passed is a test of which the console has both XCTest's line that it was skipped and one that it passed, as when a test prints such lines (printed-skip, skips-without-printed). No single place in the tool as it is makes the first clause true.",
+   "the first round's results": "as recorded below, not changed: caught, 3 cases differ"
+  }
+ ],
+ "note": "'sha256 of the build of telltale' differs for each fault, which shows the binary was built again with it in. 'what differs' is computed from the case's outputs and its expected files, at most six fields or four lines of each file; the exit status is not among them, and the runner's line says when it differs. Fault 1 is not written as the list describes it: see 'faults not written as the list describes them'.",
  "faults": [
   {
    "fault": 1,
@@ -1387,5 +1400,186 @@
     ]
    }
   ]
+ },
+ "outside the ten: faults 1 and 5 together, after the review": {
+  "what": "one more run, not of the list in ACCEPTANCE.md and not counted in its n of 10, added after the outside review of this step: patches 01 and 05 applied together, so that skips are not read and an XCTest test needs no line from XCTest that it passed, which together were to produce 'an XCTest test that skipped itself is taken for one that passed'",
+  "commit": "dc40406bb412bac4a89461130058ba136c1fbaff",
+  "steps": [
+   "git worktree add --detach .work/phase4-step1/q4/wt-01-05 <commit> (removed after)",
+   "git apply experiments/phase4-step1/faults/01-skips-not-read.patch",
+   "git apply experiments/phase4-step1/faults/05-ended-early-taken-as-passed.patch",
+   "swift build -j 4",
+   "python3 regression/run.py run fail-before, in the worktree",
+   "swift test -j 4, in the worktree, alone, after the run"
+  ],
+  "the two patches apply together": true,
+  "files changed by the patches": [
+   "Sources/TelltaleCore/TestReport.swift"
+  ],
+  "swift build -j 4": {
+   "exit status": 0
+  },
+  "sha256 of the build of telltale": "002ffbda4a1b332ae6d9099f5bb4fd6cb9888e0baf0e3ca3fed64644e38588d7",
+  "command": "python3 regression/run.py run fail-before",
+  "exit status of the run": 1,
+  "cases that ran": 34,
+  "last lines": [
+   "Expected files recorded with: Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+   "As expected: 29 of 34 cases",
+   "Differ: 5 of 34 cases",
+   "Unknown: 0 of 34 cases",
+   "Time: 489.5 s for 34 cases"
+  ],
+  "cases that differ": [
+   {
+    "case": "fail-before/printed-skip",
+    "line": "differs      fail-before/printed-skip  18.0 s  (exit-status differs; fail-before.json differs)",
+    "what differs": [
+     {
+      "file": "fail-before.json",
+      "fields that differ": 5,
+      "fields": [
+       {
+        "field": "reason",
+        "expected": "without the change no test that passed with it is reported as failed, and the reports are not those of the run with it (status 1, 7 tests where the run with the change has 7)",
+        "now": "(absent)"
+       },
+       {
+        "field": "result",
+        "expected": "notDeterminable",
+        "now": "testsNotice"
+       },
+       {
+        "field": "tests.failWithoutIt[0]",
+        "expected": "(absent)",
+        "now": "-[LibTests.LibTests testHalfRoundsUp]"
+       },
+       {
+        "field": "tests.failWithoutIt[count]",
+        "expected": 0,
+        "now": 1
+       },
+       {
+        "field": "tests.passedWithTheChange",
+        "expected": 6,
+        "now": 7
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "case": "fail-before/skips-itself",
+    "line": "differs      fail-before/skips-itself  17.7 s  (fail-before.json differs)",
+    "what differs": [
+     {
+      "file": "fail-before.json",
+      "fields that differ": 2,
+      "fields": [
+       {
+        "field": "reason",
+        "expected": "the change touches Tests/LibTests/LibTests.swift, and 1 of the 4 tests swift test lists for its target LibTests did not pass with the change (the first is -[LibTests.LibTests testLater]): they did not run, or were skipped, so that every test passes without the change says nothing of them",
+        "now": "1 XCTest test(s) are in the report as passed, and XCTest does not say on the console that they passed or were skipped (the first is -[LibTests.LibTests testLater]), as when a test is not run at all"
+       },
+       {
+        "field": "tests.passedWithTheChange",
+        "expected": 6,
+        "now": 7
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "case": "fail-before/skips-without-printed",
+    "line": "differs      fail-before/skips-without-printed  18.0 s  (fail-before.json differs)",
+    "what differs": [
+     {
+      "file": "fail-before.json",
+      "fields that differ": 1,
+      "fields": [
+       {
+        "field": "tests.passedWithTheChange",
+        "expected": 6,
+        "now": 7
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "case": "fail-before/nested-class",
+    "line": "differs      fail-before/nested-class  17.7 s  (fail-before.json differs)",
+    "what differs": [
+     {
+      "file": "fail-before.json",
+      "fields that differ": 1,
+      "fields": [
+       {
+        "field": "tests.passedWithTheChange",
+        "expected": 6,
+        "now": 7
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "case": "fail-before/ends-early-with-the-change",
+    "line": "differs      fail-before/ends-early-with-the-change  19.5 s  (exit-status differs; fail-before.json differs)",
+    "what differs": [
+     {
+      "file": "fail-before.json",
+      "fields that differ": 5,
+      "fields": [
+       {
+        "field": "reason",
+        "expected": "without the change no test that passed with it is reported as failed, and the reports are not those of the run with it (status 1, 7 tests where the run with the change has 7)",
+        "now": "(absent)"
+       },
+       {
+        "field": "result",
+        "expected": "notDeterminable",
+        "now": "testsNotice"
+       },
+       {
+        "field": "tests.failWithoutIt[0]",
+        "expected": "(absent)",
+        "now": "-[LibTests.LibTests testLeaves]"
+       },
+       {
+        "field": "tests.failWithoutIt[count]",
+        "expected": 0,
+        "now": 1
+       },
+       {
+        "field": "tests.passedWithTheChange",
+        "expected": 6,
+        "now": 7
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "cases that are unknown": [],
+  "the three cases of skips": {
+   "fail-before/skips-itself": "differs: with the change, testLater, which always skips itself, now counts as passed, 7 tests passed where 6 are expected, and the reason is another; its result is still notDeterminable, now from the check that an XCTest test in the report as passed of which the console does not say that it passed or was skipped is as one not run",
+   "fail-before/skips-without": "as expected: its fail-before.json is the expected bytes, notDeterminable. It is so by another check of step 7 of Phase 1, which compares what the console says of each XCTest test in the two runs: testWhenReady passes with the change and skips itself without it",
+   "fail-before/skips-without-printed": "differs: 7 tests passed with the change where 6 are expected; its result is still notDeterminable"
+  },
+  "did the two together produce 'an XCTest test that skipped itself is taken for one that passed'": "in the count, yes: in skips-itself a test that skipped itself in the run with the change is counted among the tests that passed with it. In no case did it give a result with such a test as a witness; the two results that changed, of printed-skip and ends-early-with-the-change, to testsNotice, are those that fault 1 and fault 5 each changed alone",
+  "swift test -j 4 alone": {
+   "exit status": 1,
+   "fails": true,
+   "tests that failed": [
+    "theConsoleTakesATestOutOfThoseThatPassedAndDoesNothingElse()"
+   ],
+   "lines": [
+    "\t Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds",
+    "􀢄  Test run with 154 tests in 17 suites failed after 1.913 seconds with 4 issues."
+   ]
+  },
+  "git status --porcelain of the worktree before it was removed": "only Sources/TelltaleCore/TestReport.swift, changed by the two patches"
  }
 }
