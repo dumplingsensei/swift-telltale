@@ -1,0 +1,198 @@
+{
+  "attempts": [
+    {
+      "ended": "ran",
+      "linesLeftOut": []
+    }
+  ],
+  "baseline": {
+    "sameInInstrumentedBuild": true,
+    "skipped": 0,
+    "tests": 4
+  },
+  "commit": "1234567890abcdef1234567890abcdef12345678",
+  "counts": {
+    "lines": {
+      "blankOrComment": 3,
+      "changedInOtherSwiftFiles": 0,
+      "changedInSourceFiles": 19,
+      "changedInTestFiles": 6,
+      "withMutants": 4,
+      "withoutMutants": 12
+    },
+    "mutants": {
+      "killed": 4,
+      "notDeterminable": 3,
+      "notReached": 1,
+      "survived": 1,
+      "testedButNotReported": 0,
+      "total": 9
+    }
+  },
+  "coverage": {
+    "filesNotUsed": [],
+    "read": true
+  },
+  "files": [
+    {
+      "changedLines": 19,
+      "lines": [
+        {
+          "line": 5,
+          "mutants": [
+            {
+              "after": "<=",
+              "before": "<",
+              "blockEntered": true,
+              "column": 13,
+              "mutationOperator": "RelationalBoundary",
+              "ranInBaseline": true,
+              "verdict": "survived"
+            },
+            {
+              "after": "!=",
+              "before": "<",
+              "blockEntered": true,
+              "column": 13,
+              "mutationOperator": "RelationalOperatorReplacement",
+              "ranInBaseline": true,
+              "verdict": "killed"
+            },
+            {
+              "after": "true",
+              "before": "a.value < b.value",
+              "blockEntered": true,
+              "column": 22,
+              "detail": "its test run was stopped at the time limit of 20 s",
+              "mutationOperator": "RelationalOperatorReplacement",
+              "ranInBaseline": true,
+              "reason": "timedOut",
+              "verdict": "notDeterminable"
+            }
+          ],
+          "text": "a.value < b.value"
+        },
+        {
+          "line": 10,
+          "mutants": [
+            {
+              "after": "<=",
+              "before": "<",
+              "blockEntered": true,
+              "column": 5,
+              "detail": "the tool reports a build error for it",
+              "mutationOperator": "RelationalBoundary",
+              "ranInBaseline": true,
+              "reason": "buildError",
+              "verdict": "notDeterminable"
+            },
+            {
+              "after": "a < b ? b : a",
+              "before": "a < b ? a : b",
+              "blockEntered": true,
+              "column": 16,
+              "mutationOperator": "SwapTernary",
+              "ranInBaseline": true,
+              "verdict": "killed"
+            }
+          ],
+          "text": "a < b ? a : b"
+        },
+        {
+          "line": 14,
+          "mutants": [
+            {
+              "after": "0",
+              "before": "a + b",
+              "blockEntered": true,
+              "column": 3,
+              "mutationOperator": "ReplaceReturnValue",
+              "ranInBaseline": true,
+              "verdict": "killed"
+            },
+            {
+              "after": "-",
+              "before": "+",
+              "blockEntered": true,
+              "column": 5,
+              "mutationOperator": "ChangeArithmeticOperator",
+              "ranInBaseline": true,
+              "verdict": "killed"
+            }
+          ],
+          "text": "a + b"
+        },
+        {
+          "line": 18,
+          "mutants": [
+            {
+              "after": "/",
+              "before": "*",
+              "blockEntered": false,
+              "column": 5,
+              "mutationOperator": "ChangeArithmeticOperator",
+              "ranInBaseline": false,
+              "verdict": "notReached"
+            },
+            {
+              "after": "0",
+              "before": "x * 2",
+              "column": 3,
+              "detail": "a test run failed, but the changed code is not recorded as having run",
+              "mutationOperator": "ReplaceReturnValue",
+              "ranInBaseline": false,
+              "reason": "failedButNotRecordedAsRun",
+              "verdict": "notDeterminable"
+            }
+          ],
+          "text": "x * 2"
+        }
+      ],
+      "linesWithoutMutants": [
+        [
+          1,
+          4
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          19,
+          19
+        ]
+      ],
+      "path": "Sources/Lib/Lib.swift"
+    }
+  ],
+  "mergeBase": "fedcba0987654321fedcba0987654321fedcba09",
+  "schema": "telltale.mutants/0",
+  "status": "judged",
+  "testArguments": [],
+  "tool": {
+    "executableSHA256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "name": "SwiftMutator",
+    "triedAgainstCommit": "29ed9407",
+    "version": "0.1.0"
+  }
+}

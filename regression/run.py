@@ -2,7 +2,7 @@
 """One set of checks for telltale as it is: run it after any change to the tool.
 
     swift build -j 4
-    python3 regression/run.py run --tool <swift-mutator>              # the whole set: about 13 minutes here
+    python3 regression/run.py run --tool <swift-mutator>              # the whole set, 56 cases: about 13 minutes here
     python3 regression/run.py run --tool <swift-mutator> fail-before  # the cases of one part
     python3 regression/run.py run fail-before/printed-skip            # one case, or several
     python3 regression/run.py record --tool <swift-mutator> [parts or cases]
@@ -18,14 +18,19 @@ committed. `list` names the parts and the cases.
 
 The parts are fail-before, mutants, receipt and commands. A receipt is made
 from the outputs of a mutants case and a fail-before case of this run, so
-asking for a receipt runs those two cases too, and they are counted.
+asking for a receipt runs those two cases too, and they are counted. One
+receipt, mixed-line, is made instead from a pair of made-up outputs kept
+under regression/inputs/receipt/mixed-line/, written by hand to be what the
+two checks could write for one commit: it runs no other case and needs no
+mutation tool.
 
 It needs a Swift toolchain on PATH, a build of telltale (by default
 .build/debug/telltale of the checkout this file is in, or --telltale <file>),
 and, for the cases of `telltale mutants` that use it and the receipts made
 from them, the SwiftMutator binary that step 2 of Phase 1 pinned, given with
 --tool (experiments/phase1-step2/REPORT.md says how it is built). The two
-cases of a stand-in for that tool need no path. A case of the part commands
+cases of a stand-in for that tool need no path, and nor does the receipt of
+kept inputs. A case of the part commands
 is as expected when its command ends with 0, and differs otherwise. The case
 of experiments/phase3-step9/accept.py runs it in full, swift test -j 4 of
 this checkout included; it needs cmark-gfm on PATH, and uses the checkout's
@@ -492,6 +497,15 @@ PRINTED.update({
                     "RootTests/RootTests.swift": ROOT_TESTS, "notes.txt": "first\n"},
                    {"notes.txt": "second\n", "Sources/Lib/Lib.swift": UNUSED}, []),
 })
+# Step 1 of Phase 4, after fault 5 of Q4 was seen to be caught only by one count in nested-class. With the
+# change, the code under test ends the test's process with status 0 before the test's assertion, so XCTest
+# never says that the test passed; without the change, that assertion fails.
+STAYS = "import Foundation\n" + PRINTED_LIB + "public func leave() { }\n"
+ENDS_EARLY_WITH = (
+    {**PRINTED_BASE, "Sources/Lib/Lib.swift": STAYS},
+    {"Sources/Lib/Lib.swift": LEAVES,
+     "Tests/LibTests/LibTests.swift": PRINTED_LIB_TESTS.replace(
+         "}\n}", "}\n  func testLeaves() { leave(); XCTAssertEqual(twice(1), 3) }\n}")})
 # The order step 9 of Phase 1 ran them in.
 STEP9_ORDER = ["printed-quiet", "printed-noticed", "printed-skip", "crash-xctest", "crash-swift-testing", "same-name",
                "skips-itself", "skips-without", "skips-without-printed", "exits-early", "split-declaration", "tests-in-library",
@@ -537,6 +551,12 @@ for _name, (_base, _change, _arguments) in PRINTED.items():
     PACKAGES[_name] = ("Printed", [("base", _base), ("change", _change)])
 for _name, (_old, _base, _change) in NOTHING.items():
     PACKAGES[_name] = ("Made", [("base", {**NOTHING_BASE, **_base}), ("change", _change)])
+PACKAGES["ends-early-with-the-change"] = ("Printed", [("base", ENDS_EARLY_WITH[0]), ("change", ENDS_EARLY_WITH[1])])
+
+# Kept inputs of a receipt, which builds nothing: a pair of made-up outputs of the two checks, under
+# regression/inputs/receipt/<case>/.
+INPUTS = HERE / "inputs"
+KEPT_INPUTS = ["mutants.json", "fail-before.json"]
 
 
 # ---------------------------------------------------------------------------
@@ -552,6 +572,7 @@ class Case:
         self.tool = fields.get("tool")              # "SwiftMutator" or "stand-in", for mutants
         self.environment = fields.get("environment", {})
         self.inputs = fields.get("inputs")          # (mutants case, fail-before case), for a receipt
+        self.kept = fields.get("kept")              # or a folder of kept inputs, for a receipt
         self.command = fields.get("command")        # for a command
         self.needs = fields.get("needs", [])        # programs a command needs on PATH
 
@@ -569,6 +590,10 @@ for _name in NOTHING:
 # Made for the receipts: no case above has both checks on one commit with a change no test noticed, one not
 # reached and one not determinable.
 CASES.append(Case("fail-before", "fixture", "step 2's fixture package, for its receipt", package="fixture"))
+CASES.append(Case("fail-before", "ends-early-with-the-change",
+                  "with the change an XCTest test's process ends with status 0 before the test does, and without it the "
+                  "test fails; added after fault 5 of Q4 of step 1 of Phase 4 was seen to be caught only by a count in "
+                  "another case", package="ends-early-with-the-change"))
 
 CASES += [
     Case("mutants", "fixture", "step 2's fixture package: 7 killed, 3 not noticed, 2 not reached, 5 not determinable",
@@ -592,7 +617,13 @@ for _name in NOTHING:
 for _name in [*NOTHING, "fixture"]:
     if _name == "p3-broken-manifest":
         continue  # telltale mutants writes no output there, so there is no receipt to make
-    CASES.append(Case("receipt", _name, "the receipt of both checks on one commit", inputs=(f"mutants/{_name}", f"fail-before/{_name}")))
+    CASES.append(Case("receipt", _name, "the receipt of both checks on one commit, from this run's outputs of the two cases",
+                      inputs=(f"mutants/{_name}", f"fail-before/{_name}")))
+CASES.append(Case("receipt", "mixed-line",
+                  "made-up outputs kept under regression/inputs/: a line with a change no test noticed and one not "
+                  "determinable, one with a change no test ran and one not determinable, one with a change caught and "
+                  "one not determinable, and one with caught changes only; added after fault 9 of Q4 of step 1 of "
+                  "Phase 4 was seen to be caught only through the unit tests", kept=INPUTS / "receipt" / "mixed-line"))
 
 CASES += [
     Case("commands", "swift-test", "the tool's own tests", command=["swift", "test", "-j", "4"], needs=["swift"]),
@@ -701,6 +732,11 @@ class Run:
             if case.name == "phase3-step9-accept" and not (ROOT / ".build" / "out" / "Products" / "Debug" / "telltale").exists():
                 return "the checkout has no build of telltale, which this command uses"
             return None
+        if case.kept is not None:  # a receipt of kept inputs builds nothing and runs no other case
+            if not (self.telltale.is_file() and os.access(self.telltale, os.X_OK)):
+                return f"there is no telltale binary at {self.telltale}"
+            missing = [name for name in KEPT_INPUTS if not (case.kept / name).is_file()]
+            return f"{', '.join(missing)} is not in {case.kept.relative_to(ROOT)}" if missing else None
         if shutil.which("swift") is None:
             return "swift is not on PATH"
         if not (self.telltale.is_file() and os.access(self.telltale, os.X_OK)):
@@ -735,9 +771,13 @@ class Run:
         if case.part == "commands":
             command, cwd = case.command, ROOT
         elif case.part == "receipt":
-            mutants, fail_before = (self.outputs[name] for name in case.inputs)
-            command = [str(self.telltale), "receipt", "--mutants", str(mutants["mutants.json"]),
-                       "--fail-before", str(fail_before["fail-before.json"]), "--out-dir", str(folder / "out")]
+            if case.kept is not None:
+                mutants, fail_before = case.kept / "mutants.json", case.kept / "fail-before.json"
+            else:
+                outputs_of = [self.outputs[name] for name in case.inputs]
+                mutants, fail_before = outputs_of[0]["mutants.json"], outputs_of[1]["fail-before.json"]
+            command = [str(self.telltale), "receipt", "--mutants", str(mutants),
+                       "--fail-before", str(fail_before), "--out-dir", str(folder / "out")]
             cwd = folder
         else:
             out = folder / "out" / f"{case.part}.json"
@@ -814,7 +854,7 @@ def select(names):
                          + ". `python3 regression/run.py list` names them.")
             chosen.add(matches[0])
     for name in list(chosen):
-        if BY_NAME[name].part == "receipt":
+        if BY_NAME[name].part == "receipt" and BY_NAME[name].inputs:
             chosen |= set(BY_NAME[name].inputs)
     return [case for case in CASES if case.full in chosen]
 
