@@ -47,8 +47,9 @@ alone, which needs no mutation tool, name it:
 is empty, names anything else or names one twice stops the run before any
 check, and says why. With one check named, the receipt says "Not run."
 for the other, and the workflow does not set the mutation tool up unless
-`mutants` is named. A pull request from a fork gets no comment under
-fail-before alone.
+`mutants` is named. A pull request from a fork gets no comment when one
+check is named, fail-before or mutants: the workflow that posts for a fork
+asks for the outputs of both.
 
 ## Building and running
 

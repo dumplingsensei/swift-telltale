@@ -102,7 +102,7 @@ case of `experiments/phase3-step9/accept.py` (without either, that case
 is unknown). It needs no network and no clone
 of another package. Its 56 cases took 12 minutes (735.2 s) in a new
 clone here, with four jobs (`experiments/phase4-step1/REPORT.md`); step
-2 of Phase 4 made them 61, which took 12.5 minutes (750.3 s) in this
+2 of Phase 4 made them 61, which took 12.7 minutes (763.4 s) in this
 checkout (`experiments/phase4-step2/runs/b1.txt`). It ends with 0 only if
 every case is as expected, and leaves `git status` as it was.
 
