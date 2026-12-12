@@ -1,0 +1,31 @@
+{
+ "total_count": 2,
+ "artifacts": [
+  {
+   "id": 16643995422,
+   "name": "telltale-receipt",
+   "size_in_bytes": 1874,
+   "digest": "sha256:12b730f3e611f2ddc4da62f47229b7f09eefc5d90d06ad8a4e8adca91eafdbb1",
+   "created_at": "2026-12-12T23:00:18Z",
+   "expired": false,
+   "workflow_run": {
+    "id": 49036410150,
+    "head_branch": "trial2-p4s2-change",
+    "head_sha": "037e51b48fae573d72b0488b67cff0dc676e4315"
+   }
+  },
+  {
+   "id": 16643731639,
+   "name": "telltale-times",
+   "size_in_bytes": 397,
+   "digest": "sha256:f90a91e1c6e4a14613736ff979f6616ae9bc26fe565894ed820705c30ba2380c",
+   "created_at": "2026-12-12T23:00:19Z",
+   "expired": false,
+   "workflow_run": {
+    "id": 49036410150,
+    "head_branch": "trial2-p4s2-change",
+    "head_sha": "037e51b48fae573d72b0488b67cff0dc676e4315"
+   }
+  }
+ ]
+}

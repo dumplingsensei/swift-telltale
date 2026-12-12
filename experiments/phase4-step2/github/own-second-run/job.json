@@ -1,0 +1,153 @@
+{
+ "run": 49036386424,
+ "attempt": 1,
+ "job": 150832131117,
+ "name": "receipt",
+ "head": "dab0428aefd9279ab542906d9f791c6542c83b48",
+ "status": "completed",
+ "conclusion": "cancelled",
+ "started_at": "2026-12-12T22:48:01Z",
+ "completed_at": "2026-12-12T23:33:25Z",
+ "steps": [
+  {
+   "number": 1,
+   "name": "Set up job",
+   "conclusion": "success",
+   "started_at": "2026-12-12T22:48:02Z",
+   "completed_at": "2026-12-12T22:48:04Z"
+  },
+  {
+   "number": 2,
+   "name": "Check out the base branch, for the tool and the configuration",
+   "conclusion": "success",
+   "started_at": "2026-12-12T22:48:04Z",
+   "completed_at": "2026-12-12T22:48:06Z"
+  },
+  {
+   "number": 3,
+   "name": "Check out the pull request's head commit",
+   "conclusion": "success",
+   "started_at": "2026-12-12T22:48:06Z",
+   "completed_at": "2026-12-12T22:48:09Z"
+  },
+  {
+   "number": 4,
+   "name": "Look for the setup in the base branch",
+   "conclusion": "success",
+   "started_at": "2026-12-12T22:48:09Z",
+   "completed_at": "2026-12-12T22:48:09Z"
+  },
+  {
+   "number": 5,
+   "name": "Read which checks the base branch's configuration names",
+   "conclusion": "success",
+   "started_at": "2026-12-12T22:48:09Z",
+   "completed_at": "2026-12-12T22:48:09Z"
+  },
+  {
+   "number": 6,
+   "name": "Set up, from the base branch",
+   "conclusion": "success",
+   "started_at": "2026-12-12T22:48:09Z",
+   "completed_at": "2026-12-12T22:49:00Z"
+  },
+  {
+   "number": 7,
+   "name": "Say what no cache had",
+   "conclusion": "skipped",
+   "started_at": "2026-12-12T22:49:00Z",
+   "completed_at": "2026-12-12T22:49:00Z"
+  },
+  {
+   "number": 8,
+   "name": "Use the telltale of the setup",
+   "conclusion": "success",
+   "started_at": "2026-12-12T22:49:00Z",
+   "completed_at": "2026-12-12T22:49:00Z"
+  },
+  {
+   "number": 9,
+   "name": "Build telltale from the base branch, since its setup does not",
+   "conclusion": "skipped",
+   "started_at": "2026-12-12T22:49:00Z",
+   "completed_at": "2026-12-12T22:49:00Z"
+  },
+  {
+   "number": 10,
+   "name": "Run the checks the configuration names and make the receipt",
+   "conclusion": "cancelled",
+   "started_at": "2026-12-12T22:49:00Z",
+   "completed_at": "2026-12-12T23:33:14Z"
+  },
+  {
+   "number": 11,
+   "name": "Show the receipt",
+   "conclusion": "skipped",
+   "started_at": "2026-12-12T23:33:14Z",
+   "completed_at": "2026-12-12T23:33:14Z"
+  },
+  {
+   "number": 12,
+   "name": "Mark the lines no test noticed",
+   "conclusion": "skipped",
+   "started_at": "2026-12-12T23:33:14Z",
+   "completed_at": "2026-12-12T23:33:14Z"
+  },
+  {
+   "number": 13,
+   "name": "Post the receipt on the pull request",
+   "conclusion": "skipped",
+   "started_at": "2026-12-12T23:33:14Z",
+   "completed_at": "2026-12-12T23:33:14Z"
+  },
+  {
+   "number": 14,
+   "name": "Keep the receipt and the checks' outputs",
+   "conclusion": "success",
+   "started_at": "2026-12-12T23:33:14Z",
+   "completed_at": "2026-12-12T23:33:15Z"
+  },
+  {
+   "number": 15,
+   "name": "Keep the times of fail-before's parts",
+   "conclusion": "success",
+   "started_at": "2026-12-12T23:33:15Z",
+   "completed_at": "2026-12-12T23:33:16Z"
+  },
+  {
+   "number": 16,
+   "name": "Keep the logs of a run that failed",
+   "conclusion": "skipped",
+   "started_at": "2026-12-12T23:33:16Z",
+   "completed_at": "2026-12-12T23:33:16Z"
+  },
+  {
+   "number": 30,
+   "name": "Post Set up, from the base branch",
+   "conclusion": "success",
+   "started_at": "2026-12-12T23:33:16Z",
+   "completed_at": "2026-12-12T23:33:16Z"
+  },
+  {
+   "number": 31,
+   "name": "Post Check out the pull request's head commit",
+   "conclusion": "success",
+   "started_at": "2026-12-12T23:33:16Z",
+   "completed_at": "2026-12-12T23:33:17Z"
+  },
+  {
+   "number": 32,
+   "name": "Post Check out the base branch, for the tool and the configuration",
+   "conclusion": "success",
+   "started_at": "2026-12-12T23:33:17Z",
+   "completed_at": "2026-12-12T23:33:17Z"
+  },
+  {
+   "number": 33,
+   "name": "Complete job",
+   "conclusion": "success",
+   "started_at": "2026-12-12T23:33:17Z",
+   "completed_at": "2026-12-12T23:33:20Z"
+  }
+ ]
+}

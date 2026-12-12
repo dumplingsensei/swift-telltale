@@ -1,0 +1,92 @@
+2026-12-12T22:57:46.9566120Z ##[group]Run actions/checkout@v4
+2026-12-12T22:57:46.9567170Z   ref: refs/heads/trial2-p4s2-both
+2026-12-12T22:57:48.9470080Z ##[group]Run actions/checkout@v4
+2026-12-12T22:57:48.9470960Z   ref: 037e51b48fae573d72b0488b67cff0dc676e4315
+2026-12-12T22:57:50.5419090Z ##[group]Run if [ ! -f base/action/setup/action.yml ] || [ ! -f base/action/checks.sh ]; then
+2026-12-12T22:57:50.5802670Z ##[group]Run mutation_tool=$(python3 -I -c 'import json, sys
+2026-12-12T22:57:50.7446420Z The mutation tool is set up: the configuration names mutants, names no checks, is not there, or is not read as checks.sh reads it.
+2026-12-12T22:57:51.0788480Z ##[group]Run ./base/action/setup
+2026-12-12T22:57:51.0856640Z ##[start-action display=Say what is pinned;id=setup.pins]
+2026-12-12T22:57:51.0880920Z ##[group]Run # Anything but the two would leave it unclear whether the mutation tool is wanted.
+2026-12-12T22:57:51.1188830Z ##[end-action id=setup.pins;outcome=success;conclusion=success;duration_ms=33]
+2026-12-12T22:57:51.1191030Z ##[start-action display=Choose the newest Xcode the runner has, for its SDK;id=setup.__run]
+2026-12-12T22:57:51.1208420Z ##[group]Run newest=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1)
+2026-12-12T22:57:51.1844850Z Chosen: /Applications/Xcode_26.3.0.app
+2026-12-12T22:57:51.1856460Z ##[end-action id=setup.__run;outcome=success;conclusion=success;duration_ms=66]
+2026-12-12T22:57:51.1858690Z ##[start-action display=Look for the Swift toolchain in the cache;id=setup.swift]
+2026-12-12T22:57:51.1923120Z ##[group]Run actions/cache@v4
+2026-12-12T22:57:51.4680450Z Cache hit for: swift-6.4.2-macOS-ARM64
+2026-12-12T22:58:07.4374520Z Cache Size: ~1324 MB (1387990432 B)
+2026-12-12T22:58:18.6140880Z Cache restored successfully
+2026-12-12T22:58:18.7475900Z Cache restored from key: swift-6.4.2-macOS-ARM64
+2026-12-12T22:58:18.7615050Z ##[end-action id=setup.swift;outcome=success;conclusion=success;duration_ms=27575]
+2026-12-12T22:58:18.7629320Z ##[start-action display=Install the Swift toolchain;id=setup.__run_2]
+2026-12-12T22:58:18.7653220Z ##[end-action id=setup.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-12T22:58:18.7657260Z ##[start-action display=Use that toolchain in every step that follows;id=setup.__run_3]
+2026-12-12T22:58:18.7685820Z ##[group]Run toolchain="$HOME/Library/Developer/Toolchains/swift-$SWIFT_RELEASE-RELEASE.xctoolchain"
+2026-12-12T22:58:18.9316520Z ##[end-action id=setup.__run_3;outcome=success;conclusion=success;duration_ms=165]
+2026-12-12T22:58:18.9327690Z ##[start-action display=Say which toolchain this is;id=setup.toolchain]
+2026-12-12T22:58:18.9446150Z ##[group]Run (swift --version; xcodebuild -version) > "$RUNNER_TEMP/toolchain.txt" 2>&1
+2026-12-12T22:58:24.7230470Z Apple Swift version 6.4.2 (swift-6.4.2-RELEASE)
+2026-12-12T22:58:24.7241960Z Xcode 26.3
+2026-12-12T22:58:24.7816120Z ##[end-action id=setup.toolchain;outcome=success;conclusion=success;duration_ms=5848]
+2026-12-12T22:58:24.7824160Z ##[start-action display=Look for the mutation tool in the cache;id=setup.mutator]
+2026-12-12T22:58:24.7900840Z ##[group]Run actions/cache@v4
+2026-12-12T22:58:25.1232020Z Cache hit for: swift-mutator-29ed9407-macOS-ARM64-775126a7c505
+2026-12-12T22:58:25.9207460Z Cache Size: ~8 MB (7869840 B)
+2026-12-12T22:58:25.9911400Z Cache restored successfully
+2026-12-12T22:58:26.0023190Z Cache restored from key: swift-mutator-29ed9407-macOS-ARM64-775126a7c505
+2026-12-12T22:58:26.0289000Z ##[end-action id=setup.mutator;outcome=success;conclusion=success;duration_ms=1246]
+2026-12-12T22:58:26.0294730Z ##[start-action display=Build the mutation tool;id=setup.__run_4]
+2026-12-12T22:58:26.0331680Z ##[end-action id=setup.__run_4;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-12T22:58:26.0333850Z ##[start-action display=Say what telltale is built from;id=setup.telltale-source]
+2026-12-12T22:58:26.0361120Z ##[group]Run root=$(cd "$GITHUB_ACTION_PATH/../.." && pwd)
+2026-12-12T22:58:26.1300750Z At dab0428aefd9279ab542906d9f791c6542c83b48, telltale is built from:
+2026-12-12T22:58:26.1310510Z ##[end-action id=setup.telltale-source;outcome=success;conclusion=success;duration_ms=97]
+2026-12-12T22:58:26.1312740Z ##[start-action display=Look for telltale in the cache;id=setup.telltale]
+2026-12-12T22:58:26.1350420Z ##[group]Run actions/cache@v4
+2026-12-12T22:58:26.4549020Z Cache hit for: telltale-373bb06aaea84c14-macOS-ARM64-775126a7c505
+2026-12-12T22:58:26.7682700Z Cache Size: ~1 MB (537612 B)
+2026-12-12T22:58:26.7823290Z Cache restored successfully
+2026-12-12T22:58:26.7912830Z Cache restored from key: telltale-373bb06aaea84c14-macOS-ARM64-775126a7c505
+2026-12-12T22:58:26.7947320Z ##[end-action id=setup.telltale;outcome=success;conclusion=success;duration_ms=662]
+2026-12-12T22:58:26.7950970Z ##[start-action display=Build telltale;id=setup.__run_5]
+2026-12-12T22:58:26.7955380Z ##[end-action id=setup.__run_5;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-12T22:58:26.7957500Z ##[start-action display=Say what was made;id=setup.made]
+2026-12-12T22:58:26.7976000Z ##[group]Run test -x "$GITHUB_WORKSPACE/telltale-tool/telltale"
+2026-12-12T22:58:26.8297730Z Made in this run: nothing, the cache had all three.
+2026-12-12T22:58:26.8299160Z telltale is from the cache: a build of the manifests and Sources that dab0428aefd9279ab542906d9f791c6542c83b48 has.
+2026-12-12T22:58:26.8305540Z ##[end-action id=setup.made;outcome=success;conclusion=success;duration_ms=34]
+2026-12-12T22:58:26.8366970Z ##[group]Run echo "TELLTALE=$TELLTALE" >> "$GITHUB_ENV"
+2026-12-12T22:58:26.8737050Z telltale is from the cache: a build of the manifests and Sources that dab0428aefd9279ab542906d9f791c6542c83b48 has. The base of the pull request is dab0428aefd9279ab542906d9f791c6542c83b48.
+2026-12-12T22:58:26.8774000Z ##[group]Run bash base/action/checks.sh "$TELLTALE" "$MUTATOR" "$PWD/project" "$(git -C base rev-parse HEAD)" \
+2026-12-12T23:01:27.6341250Z telltale mutants ended with status 0
+2026-12-12T23:03:39.1035600Z telltale fail-before ended with status 0
+2026-12-12T23:03:39.1137070Z The receipt is made.
+2026-12-12T23:03:39.1307390Z ##[group]Run # The receipt quotes the project. The runner is told not to take a line of it for a command.
+2026-12-12T23:03:39.3158040Z ##[group]Run "$TELLTALE" annotations --receipt out/receipt/receipt.json
+2026-12-12T23:03:39.3974610Z ##[group]Run bash base/action/comment.sh "$GITHUB_REPOSITORY" "17" out/receipt/receipt.md \
+2026-12-12T23:03:40.5863830Z Changed comment 7661544408
+2026-12-12T23:03:40.5999920Z ##[group]Run actions/upload-artifact@v4
+2026-12-12T23:03:40.9972170Z With the provided path, there will be 5 files uploaded
+2026-12-12T23:03:41.8143400Z Artifact telltale-receipt has been successfully uploaded! Final size is 3194 bytes. Artifact ID is 16643961551
+2026-12-12T23:03:41.8263790Z ##[group]Run actions/upload-artifact@v4
+2026-12-12T23:03:42.0165890Z With the provided path, there will be 1 file uploaded
+2026-12-12T23:03:42.8276120Z Artifact telltale-times has been successfully uploaded! Final size is 396 bytes. Artifact ID is 16644420337
+2026-12-12T23:03:42.8577170Z Post job cleanup.
+2026-12-12T23:03:42.8581400Z ##[start-action display=Look for telltale in the cache;id=__2c2e5f90-59c3-4bf2-af5b-8a50693611c2.telltale]
+2026-12-12T23:03:42.8623240Z Post job cleanup.
+2026-12-12T23:03:42.9916980Z Cache hit occurred on the primary key telltale-373bb06aaea84c14-macOS-ARM64-775126a7c505, not saving cache.
+2026-12-12T23:03:42.9946230Z ##[end-action id=__2c2e5f90-59c3-4bf2-af5b-8a50693611c2.telltale;outcome=success;conclusion=success;duration_ms=136]
+2026-12-12T23:03:42.9948910Z ##[start-action display=Look for the mutation tool in the cache;id=__2c2e5f90-59c3-4bf2-af5b-8a50693611c2.mutator]
+2026-12-12T23:03:42.9987030Z Post job cleanup.
+2026-12-12T23:03:43.1051310Z Cache hit occurred on the primary key swift-mutator-29ed9407-macOS-ARM64-775126a7c505, not saving cache.
+2026-12-12T23:03:43.1084170Z ##[end-action id=__2c2e5f90-59c3-4bf2-af5b-8a50693611c2.mutator;outcome=success;conclusion=success;duration_ms=113]
+2026-12-12T23:03:43.1086820Z ##[start-action display=Look for the Swift toolchain in the cache;id=__2c2e5f90-59c3-4bf2-af5b-8a50693611c2.swift]
+2026-12-12T23:03:43.1123270Z Post job cleanup.
+2026-12-12T23:03:43.2243600Z Cache hit occurred on the primary key swift-6.4.2-macOS-ARM64, not saving cache.
+2026-12-12T23:03:43.2272080Z ##[end-action id=__2c2e5f90-59c3-4bf2-af5b-8a50693611c2.swift;outcome=success;conclusion=success;duration_ms=118]
+2026-12-12T23:03:43.2344930Z Post job cleanup.
+2026-12-12T23:03:43.6452660Z Post job cleanup.
+2026-12-12T23:03:44.0119070Z Cleaning up orphan processes
+2026-12-12T23:03:45.5353220Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

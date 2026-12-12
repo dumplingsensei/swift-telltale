@@ -1,0 +1,27 @@
+{
+  "trial": "trial2",
+  "what": "The second trial of B8 of experiments/phase4-step2/ACCEPTANCE.md, with B9's times beside it: two pull requests of the head commit 037e51b of the branch trial2-p4s2-change, 16 against trial2-p4s2-fail-before and 17 against trial2-p4s2-both, each run twice.",
+  "pullRequests": [
+    16,
+    17
+  ],
+  "local": "What telltale fail-before gave on this machine for 037e51b, with this checkout's build of the tool (its Sources and Package.swift as at dab0428, the same as at both base branches' commits), four times, before the runs on GitHub were read: run1 and run2 with --base dab0428, the commit of trial2-p4s2-both and the commit where the trial's head parts from both bases, and run3 and run4 with --base 897a17a, the commit of trial2-p4s2-fail-before. localRuns gives each run's base commit.",
+  "localRuns": {
+    "run1": {
+      "base": "dab0428aefd9279ab542906d9f791c6542c83b48",
+      "head": "037e51b48fae573d72b0488b67cff0dc676e4315"
+    },
+    "run2": {
+      "base": "dab0428aefd9279ab542906d9f791c6542c83b48",
+      "head": "037e51b48fae573d72b0488b67cff0dc676e4315"
+    },
+    "run3": {
+      "base": "897a17afe027d700cffbcfe017d0d51fc3dc1125",
+      "head": "037e51b48fae573d72b0488b67cff0dc676e4315"
+    },
+    "run4": {
+      "base": "897a17afe027d700cffbcfe017d0d51fc3dc1125",
+      "head": "037e51b48fae573d72b0488b67cff0dc676e4315"
+    }
+  }
+}

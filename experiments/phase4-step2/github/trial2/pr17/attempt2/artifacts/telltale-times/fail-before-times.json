@@ -1,0 +1,70 @@
+{
+  "parts" : [
+    {
+      "name" : "git",
+      "seconds" : 0.666
+    },
+    {
+      "name" : "clone",
+      "seconds" : 0.333
+    },
+    {
+      "name" : "describe",
+      "seconds" : 0.725
+    },
+    {
+      "name" : "git",
+      "seconds" : 0.807
+    },
+    {
+      "name" : "build",
+      "seconds" : 41.295
+    },
+    {
+      "name" : "tests",
+      "seconds" : 24.052
+    },
+    {
+      "name" : "describe",
+      "seconds" : 0.304
+    },
+    {
+      "name" : "git",
+      "seconds" : 0.847
+    },
+    {
+      "name" : "list",
+      "seconds" : 0.79
+    },
+    {
+      "name" : "clone",
+      "seconds" : 0.103
+    },
+    {
+      "name" : "git",
+      "seconds" : 1.122
+    },
+    {
+      "name" : "clone",
+      "seconds" : 0.317
+    },
+    {
+      "name" : "git",
+      "seconds" : 0.067
+    },
+    {
+      "name" : "build",
+      "seconds" : 35.642
+    },
+    {
+      "name" : "tests",
+      "seconds" : 23.72
+    },
+    {
+      "name" : "leftOver",
+      "seconds" : 0.656
+    }
+  ],
+  "schema" : "telltale.failBeforeTimes/0",
+  "whole" : 131.446
+}
