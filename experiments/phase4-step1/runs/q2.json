@@ -1,0 +1,1164 @@
+{
+ "command": "python3 regression/run.py run --tool <the SwiftMutator binary>, twice, one after the other, in this checkout at 95859f0",
+ "result": "54 of 54 cases gave the same bytes for every output in both runs, set aside and as written",
+ "outputs compared": "114 files, the exit status counted as one of each case's",
+ "cases that differ": [],
+ "set aside": "the hash of the mutation tool's binary, and nothing else; the sha256 is given of each output as written and as set aside",
+ "note": "a command case's one output is its exit status; for commands/phase3-step9-accept the runner also reads its log",
+ "runs": [
+  {
+   "last lines": [
+    "Expected files recorded with: Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+    "As expected: 54 of 54 cases",
+    "Differ: 0 of 54 cases",
+    "Unknown: 0 of 54 cases",
+    "Time: 803.8 s for 54 cases",
+    "exit 0"
+   ],
+   "exit status": 0,
+   "sha256 of each output, as written and as set aside": {
+    "fail-before/printed-quiet": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "fail-before.json": [
+      "8b3d3c338269406c325a70024e0b203bcc63182d77fb0eefc87d47393eb990a3",
+      "8b3d3c338269406c325a70024e0b203bcc63182d77fb0eefc87d47393eb990a3"
+     ]
+    },
+    "fail-before/printed-noticed": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "fail-before.json": [
+      "a9e22dfb3885fe93c309187e28b95bf15df0c136ab573a6c505ec0432fbad941",
+      "a9e22dfb3885fe93c309187e28b95bf15df0c136ab573a6c505ec0432fbad941"
+     ]
+    },
+    "fail-before/printed-skip": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "24433c3ac58bdd9078c6a9f096e5d36e68e2985e531870ae6d76c5036d7c7dfa",
+      "24433c3ac58bdd9078c6a9f096e5d36e68e2985e531870ae6d76c5036d7c7dfa"
+     ]
+    },
+    "fail-before/crash-xctest": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "fail-before.json": [
+      "38ef61ddb674feb09bcc51c808563b8c574ea615db74f61650427b48d61a0fce",
+      "38ef61ddb674feb09bcc51c808563b8c574ea615db74f61650427b48d61a0fce"
+     ]
+    },
+    "fail-before/crash-swift-testing": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "e51d8b3042db746f092b4c179e9140d0422c0d3d8301462f83986082d0862d70",
+      "e51d8b3042db746f092b4c179e9140d0422c0d3d8301462f83986082d0862d70"
+     ]
+    },
+    "fail-before/same-name": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "fail-before.json": [
+      "91929df7f77a77380bfa21db9a18a80c0801d2c1a5b6a07e43174fdd762b57db",
+      "91929df7f77a77380bfa21db9a18a80c0801d2c1a5b6a07e43174fdd762b57db"
+     ]
+    },
+    "fail-before/skips-itself": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "36bf391f8847ec8b78479755802b497b4a84a03d769ec2bc96a10f85f6645ebd",
+      "36bf391f8847ec8b78479755802b497b4a84a03d769ec2bc96a10f85f6645ebd"
+     ]
+    },
+    "fail-before/skips-without": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "f7d44d837aead6c3a1b2b8ac971cbff30c9f6d95d19e5fb190699d55f7cfa723",
+      "f7d44d837aead6c3a1b2b8ac971cbff30c9f6d95d19e5fb190699d55f7cfa723"
+     ]
+    },
+    "fail-before/skips-without-printed": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "e7b88aeba2251b237267362ec97d3f10e4da2af2114bae2a6fbae044e1a66d7c",
+      "e7b88aeba2251b237267362ec97d3f10e4da2af2114bae2a6fbae044e1a66d7c"
+     ]
+    },
+    "fail-before/exits-early": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "57eb25e0801cb2d101dd6f3c0880384447d6fc5f74087125d468ddb810514da6",
+      "57eb25e0801cb2d101dd6f3c0880384447d6fc5f74087125d468ddb810514da6"
+     ]
+    },
+    "fail-before/split-declaration": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "a23f79361623bcc973e291e8a63af17a8af1add43efdec0239119f84739f8505",
+      "a23f79361623bcc973e291e8a63af17a8af1add43efdec0239119f84739f8505"
+     ]
+    },
+    "fail-before/tests-in-library": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "33617083e7d44b57cc61f2e5f8f868c4b0fa2472a3f6911273a4657a7fc86991",
+      "33617083e7d44b57cc61f2e5f8f868c4b0fa2472a3f6911273a4657a7fc86991"
+     ]
+    },
+    "fail-before/st-touched": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "fail-before.json": [
+      "b6bf8355cb4fe6b59c0c373c30321b4c97d68010ca0bddf6ccb8fd1be351d2e3",
+      "b6bf8355cb4fe6b59c0c373c30321b4c97d68010ca0bddf6ccb8fd1be351d2e3"
+     ]
+    },
+    "fail-before/st-left-out": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "ddff971e0cf3c954f4d55bbfaba0f84b7240bdfa7e28436dcdef36e80af82a58",
+      "ddff971e0cf3c954f4d55bbfaba0f84b7240bdfa7e28436dcdef36e80af82a58"
+     ]
+    },
+    "fail-before/odd-declarations": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "9698de96ca13d9bed5fc113e1d081a006e62f849f965a22a0fef4cb29a0909f3",
+      "9698de96ca13d9bed5fc113e1d081a006e62f849f965a22a0fef4cb29a0909f3"
+     ]
+    },
+    "fail-before/nested-class": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "ac18ac6a4c82430e6c74363c1f81810c56e2d1413a5f92b5183e7d03131d1e10",
+      "ac18ac6a4c82430e6c74363c1f81810c56e2d1413a5f92b5183e7d03131d1e10"
+     ]
+    },
+    "fail-before/st-switched-off": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "fbfd50d4f2a7c2304cd5bab6ea0c2067212250fed39a73be3ef6bd6a4482402c",
+      "fbfd50d4f2a7c2304cd5bab6ea0c2067212250fed39a73be3ef6bd6a4482402c"
+     ]
+    },
+    "fail-before/inherited-in-support": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "3160942072da2b6cf6142ee47bd088826f8b0d682e9a24be964f473866a3b195",
+      "3160942072da2b6cf6142ee47bd088826f8b0d682e9a24be964f473866a3b195"
+     ]
+    },
+    "fail-before/inherited-across-targets": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "6d11cf79732990f587e6312466b062221fbf9f0fdb5d5731615b38cf7fdc5391",
+      "6d11cf79732990f587e6312466b062221fbf9f0fdb5d5731615b38cf7fdc5391"
+     ]
+    },
+    "fail-before/fixture-outside": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "fail-before.json": [
+      "e29ad6b33184d26c40f4d403d1cd88941ba311f82f669eb89810718b99dbf464",
+      "e29ad6b33184d26c40f4d403d1cd88941ba311f82f669eb89810718b99dbf464"
+     ]
+    },
+    "fail-before/fixture-alone": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "e007d63e5c06d4c2ba758f3e9d68b996655b703653bf537fd2283f55d23ba51d",
+      "e007d63e5c06d4c2ba758f3e9d68b996655b703653bf537fd2283f55d23ba51d"
+     ]
+    },
+    "fail-before/root-tests": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "fail-before.json": [
+      "41837404c763445644351417ec2e72a3cbff47b80b3641e46c3007a569013555",
+      "41837404c763445644351417ec2e72a3cbff47b80b3641e46c3007a569013555"
+     ]
+    },
+    "fail-before/failing-with": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "2a344c5b4f7dbc45b48b362b57659144ddfb88073c4e151d59348987f6809140",
+      "2a344c5b4f7dbc45b48b362b57659144ddfb88073c4e151d59348987f6809140"
+     ]
+    },
+    "fail-before/tests-not-run": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "8d63218d71d5d4ebe32b9d1070460df37bc635865f9a40141a57e16df2717d31",
+      "8d63218d71d5d4ebe32b9d1070460df37bc635865f9a40141a57e16df2717d31"
+     ]
+    },
+    "fail-before/added-file": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "fail-before.json": [
+      "3ca8baf6ca6ee6e8d8588285015861d6e18cccbb379146d790217782ee26c9ae",
+      "3ca8baf6ca6ee6e8d8588285015861d6e18cccbb379146d790217782ee26c9ae"
+     ]
+    },
+    "fail-before/tests-only": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "3d99056cd4a246509eadf39b23f7b3e3718307c124c25bcd66f615e70bd2e0dd",
+      "3d99056cd4a246509eadf39b23f7b3e3718307c124c25bcd66f615e70bd2e0dd"
+     ]
+    },
+    "fail-before/one-left-out": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "7aa5ee3d16677d4d63a78c868dc6e9500cbb56ff9eed2cfc444c798eb2edfc11",
+      "7aa5ee3d16677d4d63a78c868dc6e9500cbb56ff9eed2cfc444c798eb2edfc11"
+     ]
+    },
+    "fail-before/p3-text-only": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "7a71e3119e68b89643f5ef9019f4501bdc6201bf3875159d985cbc9aa8dde8a4",
+      "7a71e3119e68b89643f5ef9019f4501bdc6201bf3875159d985cbc9aa8dde8a4"
+     ]
+    },
+    "fail-before/p3-tests-only": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "a29128d9dd463d7e7216233bec13e0ac409e81e8d54ce39696b67acaf67fb32f",
+      "a29128d9dd463d7e7216233bec13e0ac409e81e8d54ce39696b67acaf67fb32f"
+     ]
+    },
+    "fail-before/p3-comment-only": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "fail-before.json": [
+      "b041f908e152a06bf9748530633eb7ef14def0c680665fb92e44772512d2242d",
+      "b041f908e152a06bf9748530633eb7ef14def0c680665fb92e44772512d2242d"
+     ]
+    },
+    "fail-before/p3-source": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "fail-before.json": [
+      "08dce406365a8b933a5251fff6af4b72b30162bb238771426a519cece2907cc5",
+      "08dce406365a8b933a5251fff6af4b72b30162bb238771426a519cece2907cc5"
+     ]
+    },
+    "fail-before/p3-broken-manifest": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "1570b7d67cfe1259b064bb7294aaa4ed052d5013c51d4138f49153f15d0c71e2",
+      "1570b7d67cfe1259b064bb7294aaa4ed052d5013c51d4138f49153f15d0c71e2"
+     ]
+    },
+    "fail-before/fixture": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "fail-before.json": [
+      "2782a4b9df4604d600e90e48dc99b788ee5a14ecf0efedf472f6b482997aa9d1",
+      "2782a4b9df4604d600e90e48dc99b788ee5a14ecf0efedf472f6b482997aa9d1"
+     ]
+    },
+    "mutants/fixture": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "mutants.json": [
+      "b6b6afa866c5f90f45776084dbf7ce076a49ff53ecc55cab0a7193bba19d5e44",
+      "1b97caff9e3aa7e5c3d9b89fd3f4b55c14f9259ce629b82d5be38d90624949e0"
+     ]
+    },
+    "mutants/early": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "mutants.json": [
+      "d82842e4ee7332a2dd9140a35c3e8ac09280b4e5a3d191c61e8db5ac71e4bb7b",
+      "f55c1a987efd57cca501bb6dd4eddbd11207a192afa7d190e199cbd2d5bb0535"
+     ]
+    },
+    "mutants/no-coverage": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "mutants.json": [
+      "d551506ac2840a99fd0eccd1164f990f7aa56cbecf6f6462c31e882db9508980",
+      "e90f0e3a6f549293f06e3a685e8fb5edcf91b1f0fb7abcde79f4f0696232d09c"
+     ]
+    },
+    "mutants/resumed": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "mutants.json": [
+      "ee970004458c0a1ebb20416db591ec58d08d42e9e47d29bdbaf5e9e817a175c8",
+      "6fb84e85eb886e11d6262c337b1ed991f0bd4dae59dcbbafa5bea1e51054431f"
+     ]
+    },
+    "mutants/capture": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "mutants.json": [
+      "1ee13b2a81b82b5417730dd274057997785abbdfb49d38c03bf069573014cfef",
+      "b24926032479db57e0b71cc42a6b39d5fcceead6e581d77d6cd132d9225c4cc6"
+     ]
+    },
+    "mutants/failing": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "mutants.json": [
+      "d236670399bf02cbdaf9711cc2aa0c8b81527da3395cb9d87ad577434ed08013",
+      "f6964c14569c752fcdd2bde34ba27bb62811b7ef1617bf00c6012e579555f656"
+     ]
+    },
+    "mutants/unblamable": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "mutants.json": [
+      "5c2f2c42ec7c9358212f7b58d0cf2b97fafa4c71a97621b1c91d35d86556c5d6",
+      "5c2f2c42ec7c9358212f7b58d0cf2b97fafa4c71a97621b1c91d35d86556c5d6"
+     ]
+    },
+    "mutants/other-baseline": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "mutants.json": [
+      "2f9efa0b4cd428794c64c2442d90d3a86ebe1b01b84798aac954d38bc8e9d03c",
+      "2f9efa0b4cd428794c64c2442d90d3a86ebe1b01b84798aac954d38bc8e9d03c"
+     ]
+    },
+    "mutants/p3-text-only": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "mutants.json": [
+      "9cce7de8cf1a750ea74cd9c665467059f113b293c3210ac0a179258408e22295",
+      "5db378abdcf0997091e167a9a642a4f9567d97dd69379c2cd9105ea4d03e8881"
+     ]
+    },
+    "mutants/p3-tests-only": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "mutants.json": [
+      "d7c82e7cd2ac9096d4ec6878786e4130275b3d5a484332a3935ac7415c1db0c6",
+      "f507976c28a1bd0aa37c9de62c288d153056f45028e9ab05b4e2f5060ddb539e"
+     ]
+    },
+    "mutants/p3-comment-only": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "mutants.json": [
+      "46b050cfc874df07c2b5aa6c53b00db6384912144dd391feb58d168bf516023f",
+      "1ef1f6926eff5fffb09367cf0fd1edc51adf0a56191a94e53304f062ffb0ab2c"
+     ]
+    },
+    "mutants/p3-source": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "mutants.json": [
+      "7ee7fb2eff8db72bff4801d93daadec9da2106a5a67c1863b230f970f62df4bd",
+      "24ea8ab7f55f04e182a8adadfe12404783be3e7b3483852e3f898997a60ac9bb"
+     ]
+    },
+    "mutants/p3-broken-manifest": {
+     "exit-status": [
+      "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+     ]
+    },
+    "receipt/p3-text-only": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "receipt.json": [
+      "77a651b31c4686dfa5ee3028a1066a61d97534d66636db3410f665dd94fd0b56",
+      "77a651b31c4686dfa5ee3028a1066a61d97534d66636db3410f665dd94fd0b56"
+     ],
+     "receipt.md": [
+      "390fc5e45c44ccb9cc27efd8c70fe46375bc8358a74f2f518577e0b13581b860",
+      "390fc5e45c44ccb9cc27efd8c70fe46375bc8358a74f2f518577e0b13581b860"
+     ],
+     "receipt.sarif": [
+      "5a26c891143172f3d942bc4055d56a43469417f9d633ac7a09b1e4510e692204",
+      "5a26c891143172f3d942bc4055d56a43469417f9d633ac7a09b1e4510e692204"
+     ]
+    },
+    "receipt/p3-tests-only": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "receipt.json": [
+      "97af4dbfcdaae435b0808b07715eaac417df3305863caec5347819185d866c5e",
+      "97af4dbfcdaae435b0808b07715eaac417df3305863caec5347819185d866c5e"
+     ],
+     "receipt.md": [
+      "ad35f9998ac3bcdd8a67fd5c997d5a3fb754dd8d9fcd6cc50f37d6fb799d0172",
+      "ad35f9998ac3bcdd8a67fd5c997d5a3fb754dd8d9fcd6cc50f37d6fb799d0172"
+     ],
+     "receipt.sarif": [
+      "5a26c891143172f3d942bc4055d56a43469417f9d633ac7a09b1e4510e692204",
+      "5a26c891143172f3d942bc4055d56a43469417f9d633ac7a09b1e4510e692204"
+     ]
+    },
+    "receipt/p3-comment-only": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "receipt.json": [
+      "1fe51ec64b2f0f5072e57ad4e41288632b54aff91c2be0420226bd4c5e99ba3a",
+      "1fe51ec64b2f0f5072e57ad4e41288632b54aff91c2be0420226bd4c5e99ba3a"
+     ],
+     "receipt.md": [
+      "5abe76d9110905f267bb4b984dd6a32674e25bbdb424907c6cf0408c816e4dd4",
+      "5abe76d9110905f267bb4b984dd6a32674e25bbdb424907c6cf0408c816e4dd4"
+     ],
+     "receipt.sarif": [
+      "5a26c891143172f3d942bc4055d56a43469417f9d633ac7a09b1e4510e692204",
+      "5a26c891143172f3d942bc4055d56a43469417f9d633ac7a09b1e4510e692204"
+     ]
+    },
+    "receipt/p3-source": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "receipt.json": [
+      "8316495e2fe32be98bc130d456ee0cd422378f0903e385513e198c11343122f0",
+      "8316495e2fe32be98bc130d456ee0cd422378f0903e385513e198c11343122f0"
+     ],
+     "receipt.md": [
+      "c67f4434247cc587a221a191926dc35c2a22dfacf2716c9c3ec87786f2eb799b",
+      "c67f4434247cc587a221a191926dc35c2a22dfacf2716c9c3ec87786f2eb799b"
+     ],
+     "receipt.sarif": [
+      "5a26c891143172f3d942bc4055d56a43469417f9d633ac7a09b1e4510e692204",
+      "5a26c891143172f3d942bc4055d56a43469417f9d633ac7a09b1e4510e692204"
+     ]
+    },
+    "receipt/fixture": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "receipt.json": [
+      "6990fa50a0e5db8cd25f229111bffed4bf8cec9c77a371e5fa79caa05a3d430e",
+      "6990fa50a0e5db8cd25f229111bffed4bf8cec9c77a371e5fa79caa05a3d430e"
+     ],
+     "receipt.md": [
+      "570c42d3d7dda9d541938375bc40fd222dec79ae275e76f1f4b94ef1b0b2656a",
+      "570c42d3d7dda9d541938375bc40fd222dec79ae275e76f1f4b94ef1b0b2656a"
+     ],
+     "receipt.sarif": [
+      "67d5883df49b4628baf4ee5516ab11fc05240be2cf2f989c3d6627688bf2ff0a",
+      "67d5883df49b4628baf4ee5516ab11fc05240be2cf2f989c3d6627688bf2ff0a"
+     ]
+    },
+    "commands/swift-test": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ]
+    },
+    "commands/phase3-step8-check": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ]
+    },
+    "commands/phase3-step9-accept": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ]
+    }
+   }
+  },
+  {
+   "last lines": [
+    "Expected files recorded with: Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+    "As expected: 54 of 54 cases",
+    "Differ: 0 of 54 cases",
+    "Unknown: 0 of 54 cases",
+    "Time: 767.8 s for 54 cases",
+    "exit 0"
+   ],
+   "exit status": 0,
+   "sha256 of each output, as written and as set aside": {
+    "fail-before/printed-quiet": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "fail-before.json": [
+      "8b3d3c338269406c325a70024e0b203bcc63182d77fb0eefc87d47393eb990a3",
+      "8b3d3c338269406c325a70024e0b203bcc63182d77fb0eefc87d47393eb990a3"
+     ]
+    },
+    "fail-before/printed-noticed": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "fail-before.json": [
+      "a9e22dfb3885fe93c309187e28b95bf15df0c136ab573a6c505ec0432fbad941",
+      "a9e22dfb3885fe93c309187e28b95bf15df0c136ab573a6c505ec0432fbad941"
+     ]
+    },
+    "fail-before/printed-skip": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "24433c3ac58bdd9078c6a9f096e5d36e68e2985e531870ae6d76c5036d7c7dfa",
+      "24433c3ac58bdd9078c6a9f096e5d36e68e2985e531870ae6d76c5036d7c7dfa"
+     ]
+    },
+    "fail-before/crash-xctest": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "fail-before.json": [
+      "38ef61ddb674feb09bcc51c808563b8c574ea615db74f61650427b48d61a0fce",
+      "38ef61ddb674feb09bcc51c808563b8c574ea615db74f61650427b48d61a0fce"
+     ]
+    },
+    "fail-before/crash-swift-testing": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "e51d8b3042db746f092b4c179e9140d0422c0d3d8301462f83986082d0862d70",
+      "e51d8b3042db746f092b4c179e9140d0422c0d3d8301462f83986082d0862d70"
+     ]
+    },
+    "fail-before/same-name": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "fail-before.json": [
+      "91929df7f77a77380bfa21db9a18a80c0801d2c1a5b6a07e43174fdd762b57db",
+      "91929df7f77a77380bfa21db9a18a80c0801d2c1a5b6a07e43174fdd762b57db"
+     ]
+    },
+    "fail-before/skips-itself": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "36bf391f8847ec8b78479755802b497b4a84a03d769ec2bc96a10f85f6645ebd",
+      "36bf391f8847ec8b78479755802b497b4a84a03d769ec2bc96a10f85f6645ebd"
+     ]
+    },
+    "fail-before/skips-without": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "f7d44d837aead6c3a1b2b8ac971cbff30c9f6d95d19e5fb190699d55f7cfa723",
+      "f7d44d837aead6c3a1b2b8ac971cbff30c9f6d95d19e5fb190699d55f7cfa723"
+     ]
+    },
+    "fail-before/skips-without-printed": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "e7b88aeba2251b237267362ec97d3f10e4da2af2114bae2a6fbae044e1a66d7c",
+      "e7b88aeba2251b237267362ec97d3f10e4da2af2114bae2a6fbae044e1a66d7c"
+     ]
+    },
+    "fail-before/exits-early": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "57eb25e0801cb2d101dd6f3c0880384447d6fc5f74087125d468ddb810514da6",
+      "57eb25e0801cb2d101dd6f3c0880384447d6fc5f74087125d468ddb810514da6"
+     ]
+    },
+    "fail-before/split-declaration": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "a23f79361623bcc973e291e8a63af17a8af1add43efdec0239119f84739f8505",
+      "a23f79361623bcc973e291e8a63af17a8af1add43efdec0239119f84739f8505"
+     ]
+    },
+    "fail-before/tests-in-library": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "33617083e7d44b57cc61f2e5f8f868c4b0fa2472a3f6911273a4657a7fc86991",
+      "33617083e7d44b57cc61f2e5f8f868c4b0fa2472a3f6911273a4657a7fc86991"
+     ]
+    },
+    "fail-before/st-touched": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "fail-before.json": [
+      "b6bf8355cb4fe6b59c0c373c30321b4c97d68010ca0bddf6ccb8fd1be351d2e3",
+      "b6bf8355cb4fe6b59c0c373c30321b4c97d68010ca0bddf6ccb8fd1be351d2e3"
+     ]
+    },
+    "fail-before/st-left-out": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "ddff971e0cf3c954f4d55bbfaba0f84b7240bdfa7e28436dcdef36e80af82a58",
+      "ddff971e0cf3c954f4d55bbfaba0f84b7240bdfa7e28436dcdef36e80af82a58"
+     ]
+    },
+    "fail-before/odd-declarations": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "9698de96ca13d9bed5fc113e1d081a006e62f849f965a22a0fef4cb29a0909f3",
+      "9698de96ca13d9bed5fc113e1d081a006e62f849f965a22a0fef4cb29a0909f3"
+     ]
+    },
+    "fail-before/nested-class": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "ac18ac6a4c82430e6c74363c1f81810c56e2d1413a5f92b5183e7d03131d1e10",
+      "ac18ac6a4c82430e6c74363c1f81810c56e2d1413a5f92b5183e7d03131d1e10"
+     ]
+    },
+    "fail-before/st-switched-off": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "fbfd50d4f2a7c2304cd5bab6ea0c2067212250fed39a73be3ef6bd6a4482402c",
+      "fbfd50d4f2a7c2304cd5bab6ea0c2067212250fed39a73be3ef6bd6a4482402c"
+     ]
+    },
+    "fail-before/inherited-in-support": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "3160942072da2b6cf6142ee47bd088826f8b0d682e9a24be964f473866a3b195",
+      "3160942072da2b6cf6142ee47bd088826f8b0d682e9a24be964f473866a3b195"
+     ]
+    },
+    "fail-before/inherited-across-targets": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "6d11cf79732990f587e6312466b062221fbf9f0fdb5d5731615b38cf7fdc5391",
+      "6d11cf79732990f587e6312466b062221fbf9f0fdb5d5731615b38cf7fdc5391"
+     ]
+    },
+    "fail-before/fixture-outside": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "fail-before.json": [
+      "e29ad6b33184d26c40f4d403d1cd88941ba311f82f669eb89810718b99dbf464",
+      "e29ad6b33184d26c40f4d403d1cd88941ba311f82f669eb89810718b99dbf464"
+     ]
+    },
+    "fail-before/fixture-alone": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "e007d63e5c06d4c2ba758f3e9d68b996655b703653bf537fd2283f55d23ba51d",
+      "e007d63e5c06d4c2ba758f3e9d68b996655b703653bf537fd2283f55d23ba51d"
+     ]
+    },
+    "fail-before/root-tests": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "fail-before.json": [
+      "41837404c763445644351417ec2e72a3cbff47b80b3641e46c3007a569013555",
+      "41837404c763445644351417ec2e72a3cbff47b80b3641e46c3007a569013555"
+     ]
+    },
+    "fail-before/failing-with": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "2a344c5b4f7dbc45b48b362b57659144ddfb88073c4e151d59348987f6809140",
+      "2a344c5b4f7dbc45b48b362b57659144ddfb88073c4e151d59348987f6809140"
+     ]
+    },
+    "fail-before/tests-not-run": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "8d63218d71d5d4ebe32b9d1070460df37bc635865f9a40141a57e16df2717d31",
+      "8d63218d71d5d4ebe32b9d1070460df37bc635865f9a40141a57e16df2717d31"
+     ]
+    },
+    "fail-before/added-file": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "fail-before.json": [
+      "3ca8baf6ca6ee6e8d8588285015861d6e18cccbb379146d790217782ee26c9ae",
+      "3ca8baf6ca6ee6e8d8588285015861d6e18cccbb379146d790217782ee26c9ae"
+     ]
+    },
+    "fail-before/tests-only": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "3d99056cd4a246509eadf39b23f7b3e3718307c124c25bcd66f615e70bd2e0dd",
+      "3d99056cd4a246509eadf39b23f7b3e3718307c124c25bcd66f615e70bd2e0dd"
+     ]
+    },
+    "fail-before/one-left-out": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "7aa5ee3d16677d4d63a78c868dc6e9500cbb56ff9eed2cfc444c798eb2edfc11",
+      "7aa5ee3d16677d4d63a78c868dc6e9500cbb56ff9eed2cfc444c798eb2edfc11"
+     ]
+    },
+    "fail-before/p3-text-only": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "7a71e3119e68b89643f5ef9019f4501bdc6201bf3875159d985cbc9aa8dde8a4",
+      "7a71e3119e68b89643f5ef9019f4501bdc6201bf3875159d985cbc9aa8dde8a4"
+     ]
+    },
+    "fail-before/p3-tests-only": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "a29128d9dd463d7e7216233bec13e0ac409e81e8d54ce39696b67acaf67fb32f",
+      "a29128d9dd463d7e7216233bec13e0ac409e81e8d54ce39696b67acaf67fb32f"
+     ]
+    },
+    "fail-before/p3-comment-only": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "fail-before.json": [
+      "b041f908e152a06bf9748530633eb7ef14def0c680665fb92e44772512d2242d",
+      "b041f908e152a06bf9748530633eb7ef14def0c680665fb92e44772512d2242d"
+     ]
+    },
+    "fail-before/p3-source": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "fail-before.json": [
+      "08dce406365a8b933a5251fff6af4b72b30162bb238771426a519cece2907cc5",
+      "08dce406365a8b933a5251fff6af4b72b30162bb238771426a519cece2907cc5"
+     ]
+    },
+    "fail-before/p3-broken-manifest": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "1570b7d67cfe1259b064bb7294aaa4ed052d5013c51d4138f49153f15d0c71e2",
+      "1570b7d67cfe1259b064bb7294aaa4ed052d5013c51d4138f49153f15d0c71e2"
+     ]
+    },
+    "fail-before/fixture": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "fail-before.json": [
+      "2782a4b9df4604d600e90e48dc99b788ee5a14ecf0efedf472f6b482997aa9d1",
+      "2782a4b9df4604d600e90e48dc99b788ee5a14ecf0efedf472f6b482997aa9d1"
+     ]
+    },
+    "mutants/fixture": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "mutants.json": [
+      "b6b6afa866c5f90f45776084dbf7ce076a49ff53ecc55cab0a7193bba19d5e44",
+      "1b97caff9e3aa7e5c3d9b89fd3f4b55c14f9259ce629b82d5be38d90624949e0"
+     ]
+    },
+    "mutants/early": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "mutants.json": [
+      "d82842e4ee7332a2dd9140a35c3e8ac09280b4e5a3d191c61e8db5ac71e4bb7b",
+      "f55c1a987efd57cca501bb6dd4eddbd11207a192afa7d190e199cbd2d5bb0535"
+     ]
+    },
+    "mutants/no-coverage": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "mutants.json": [
+      "d551506ac2840a99fd0eccd1164f990f7aa56cbecf6f6462c31e882db9508980",
+      "e90f0e3a6f549293f06e3a685e8fb5edcf91b1f0fb7abcde79f4f0696232d09c"
+     ]
+    },
+    "mutants/resumed": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "mutants.json": [
+      "ee970004458c0a1ebb20416db591ec58d08d42e9e47d29bdbaf5e9e817a175c8",
+      "6fb84e85eb886e11d6262c337b1ed991f0bd4dae59dcbbafa5bea1e51054431f"
+     ]
+    },
+    "mutants/capture": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "mutants.json": [
+      "1ee13b2a81b82b5417730dd274057997785abbdfb49d38c03bf069573014cfef",
+      "b24926032479db57e0b71cc42a6b39d5fcceead6e581d77d6cd132d9225c4cc6"
+     ]
+    },
+    "mutants/failing": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "mutants.json": [
+      "d236670399bf02cbdaf9711cc2aa0c8b81527da3395cb9d87ad577434ed08013",
+      "f6964c14569c752fcdd2bde34ba27bb62811b7ef1617bf00c6012e579555f656"
+     ]
+    },
+    "mutants/unblamable": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "mutants.json": [
+      "5c2f2c42ec7c9358212f7b58d0cf2b97fafa4c71a97621b1c91d35d86556c5d6",
+      "5c2f2c42ec7c9358212f7b58d0cf2b97fafa4c71a97621b1c91d35d86556c5d6"
+     ]
+    },
+    "mutants/other-baseline": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "mutants.json": [
+      "2f9efa0b4cd428794c64c2442d90d3a86ebe1b01b84798aac954d38bc8e9d03c",
+      "2f9efa0b4cd428794c64c2442d90d3a86ebe1b01b84798aac954d38bc8e9d03c"
+     ]
+    },
+    "mutants/p3-text-only": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "mutants.json": [
+      "9cce7de8cf1a750ea74cd9c665467059f113b293c3210ac0a179258408e22295",
+      "5db378abdcf0997091e167a9a642a4f9567d97dd69379c2cd9105ea4d03e8881"
+     ]
+    },
+    "mutants/p3-tests-only": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "mutants.json": [
+      "d7c82e7cd2ac9096d4ec6878786e4130275b3d5a484332a3935ac7415c1db0c6",
+      "f507976c28a1bd0aa37c9de62c288d153056f45028e9ab05b4e2f5060ddb539e"
+     ]
+    },
+    "mutants/p3-comment-only": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "mutants.json": [
+      "46b050cfc874df07c2b5aa6c53b00db6384912144dd391feb58d168bf516023f",
+      "1ef1f6926eff5fffb09367cf0fd1edc51adf0a56191a94e53304f062ffb0ab2c"
+     ]
+    },
+    "mutants/p3-source": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "mutants.json": [
+      "7ee7fb2eff8db72bff4801d93daadec9da2106a5a67c1863b230f970f62df4bd",
+      "24ea8ab7f55f04e182a8adadfe12404783be3e7b3483852e3f898997a60ac9bb"
+     ]
+    },
+    "mutants/p3-broken-manifest": {
+     "exit-status": [
+      "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+     ]
+    },
+    "receipt/p3-text-only": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "receipt.json": [
+      "77a651b31c4686dfa5ee3028a1066a61d97534d66636db3410f665dd94fd0b56",
+      "77a651b31c4686dfa5ee3028a1066a61d97534d66636db3410f665dd94fd0b56"
+     ],
+     "receipt.md": [
+      "390fc5e45c44ccb9cc27efd8c70fe46375bc8358a74f2f518577e0b13581b860",
+      "390fc5e45c44ccb9cc27efd8c70fe46375bc8358a74f2f518577e0b13581b860"
+     ],
+     "receipt.sarif": [
+      "5a26c891143172f3d942bc4055d56a43469417f9d633ac7a09b1e4510e692204",
+      "5a26c891143172f3d942bc4055d56a43469417f9d633ac7a09b1e4510e692204"
+     ]
+    },
+    "receipt/p3-tests-only": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "receipt.json": [
+      "97af4dbfcdaae435b0808b07715eaac417df3305863caec5347819185d866c5e",
+      "97af4dbfcdaae435b0808b07715eaac417df3305863caec5347819185d866c5e"
+     ],
+     "receipt.md": [
+      "ad35f9998ac3bcdd8a67fd5c997d5a3fb754dd8d9fcd6cc50f37d6fb799d0172",
+      "ad35f9998ac3bcdd8a67fd5c997d5a3fb754dd8d9fcd6cc50f37d6fb799d0172"
+     ],
+     "receipt.sarif": [
+      "5a26c891143172f3d942bc4055d56a43469417f9d633ac7a09b1e4510e692204",
+      "5a26c891143172f3d942bc4055d56a43469417f9d633ac7a09b1e4510e692204"
+     ]
+    },
+    "receipt/p3-comment-only": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "receipt.json": [
+      "1fe51ec64b2f0f5072e57ad4e41288632b54aff91c2be0420226bd4c5e99ba3a",
+      "1fe51ec64b2f0f5072e57ad4e41288632b54aff91c2be0420226bd4c5e99ba3a"
+     ],
+     "receipt.md": [
+      "5abe76d9110905f267bb4b984dd6a32674e25bbdb424907c6cf0408c816e4dd4",
+      "5abe76d9110905f267bb4b984dd6a32674e25bbdb424907c6cf0408c816e4dd4"
+     ],
+     "receipt.sarif": [
+      "5a26c891143172f3d942bc4055d56a43469417f9d633ac7a09b1e4510e692204",
+      "5a26c891143172f3d942bc4055d56a43469417f9d633ac7a09b1e4510e692204"
+     ]
+    },
+    "receipt/p3-source": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "receipt.json": [
+      "8316495e2fe32be98bc130d456ee0cd422378f0903e385513e198c11343122f0",
+      "8316495e2fe32be98bc130d456ee0cd422378f0903e385513e198c11343122f0"
+     ],
+     "receipt.md": [
+      "c67f4434247cc587a221a191926dc35c2a22dfacf2716c9c3ec87786f2eb799b",
+      "c67f4434247cc587a221a191926dc35c2a22dfacf2716c9c3ec87786f2eb799b"
+     ],
+     "receipt.sarif": [
+      "5a26c891143172f3d942bc4055d56a43469417f9d633ac7a09b1e4510e692204",
+      "5a26c891143172f3d942bc4055d56a43469417f9d633ac7a09b1e4510e692204"
+     ]
+    },
+    "receipt/fixture": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "receipt.json": [
+      "6990fa50a0e5db8cd25f229111bffed4bf8cec9c77a371e5fa79caa05a3d430e",
+      "6990fa50a0e5db8cd25f229111bffed4bf8cec9c77a371e5fa79caa05a3d430e"
+     ],
+     "receipt.md": [
+      "570c42d3d7dda9d541938375bc40fd222dec79ae275e76f1f4b94ef1b0b2656a",
+      "570c42d3d7dda9d541938375bc40fd222dec79ae275e76f1f4b94ef1b0b2656a"
+     ],
+     "receipt.sarif": [
+      "67d5883df49b4628baf4ee5516ab11fc05240be2cf2f989c3d6627688bf2ff0a",
+      "67d5883df49b4628baf4ee5516ab11fc05240be2cf2f989c3d6627688bf2ff0a"
+     ]
+    },
+    "commands/swift-test": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ]
+    },
+    "commands/phase3-step8-check": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ]
+    },
+    "commands/phase3-step9-accept": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ]
+    }
+   }
+  }
+ ]
+}

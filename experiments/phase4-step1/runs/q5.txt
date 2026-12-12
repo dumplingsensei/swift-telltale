@@ -1,0 +1,5 @@
+Q5: git status --porcelain in this checkout at 95859f0, around the two runs of Q2.
+
+before the first run: 0 lines (empty)
+after the first run: 0 lines (empty)
+after the second run: 0 lines (empty)

@@ -87,10 +87,9 @@ def set_aside_json(text, then, now):
     for key in ("commit", "mergeBase"):
         if key in then and key in now:
             text = text.replace(then[key], now[key])
-    for document in (then,):
-        found = (document.get("tool") or {}).get("executableSHA256")
-        if found:
-            text = text.replace(found, PLACEHOLDER)
+    found = (then.get("tool") or {}).get("executableSHA256")
+    if found:
+        text = text.replace(found, PLACEHOLDER)
     return text
 
 
