@@ -101,8 +101,11 @@ span in the 3 of 3 cases that made a comment, as GitHub rendered them;
 files the tool refuses and files of another commit got none. The
 step's rule is not met to the letter: one part was not tried, the
 owner's approval of a fork's run, since the owner's account opened the
-pull requests (`experiments/phase3-step9/REPORT.md`). Whether that is
-enough, and what comes next, is the owner's to say. What an agent is to know before
+pull requests (`experiments/phase3-step9/REPORT.md`). The owner left
+step 9 there and set what comes next (decision 33). Phase 4 has begun:
+its step 1 is one set of checks that runs with the tool as it is, in a
+new clone, whose expectations are written and which is not built yet
+(`experiments/phase4-step1/ACCEPTANCE.md`). What an agent is to know before
 it works here is committed, in `AGENTS.md` and `CLAUDE.md` (decision
 32). A
 README is added, and a workflow from a fork now waits for the owner's
@@ -1003,6 +1006,21 @@ Open after step 6:
 The brief for the phase, as first written: Run on pull requests, read
 configuration from the base branch, post one comment that updates in place.
 
+**Phase 4: what the receipt is worth to a reviewer.** The owner's order
+(decision 33), after a review from outside found that no step so far
+had asked whether a reviewer does anything with a receipt:
+
+1. One set of checks that runs with the tool as it is, in a new clone,
+   to be run after any change to the tool. Its expectations are in
+   `experiments/phase4-step1/ACCEPTANCE.md`.
+2. Fail-before as a check that runs by itself, without the mutation
+   tool, with the time it takes on a runner split into its parts.
+3. A replay of merged pull requests of public packages, with the rules
+   written first, in which the owner sorts what the receipts show. No
+   model sorts them.
+4. Whether an outside project is asked to try the tool: decided after
+   the replay, by the owner.
+
 **Later, not now.**
 
 - Signals for weakened tests: tests deleted, skipped, or assertions removed. A
@@ -1204,3 +1222,10 @@ Triage, for the later stage:
     and the commands for any agent, and `CLAUDE.md` takes it in and adds
     what is Claude Code's own. The earlier history stays where it is,
     and is not in this repository.
+33. Step 9 of Phase 3 is left as reported, with the owner's approval of
+    a fork's run not tried: trying it needs a pull request that an
+    account other than the owner's opens. The fork in the organisation
+    is kept for now. What comes next is the order put to the owner after
+    the review from outside was read: a set of checks for the tool as it
+    is, then fail-before by itself, then a replay that the owner sorts
+    (see "Phase 4").
