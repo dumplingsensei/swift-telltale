@@ -1,0 +1,198 @@
+The findings of the outside review of this branch, each shown with a probe before and after it was
+put right. The runner's fixes are in 5f96d2b and q1.py's in dc40406; "before" is regression/run.py
+and q1.py as they were at 8451275.
+
+Every probe ran from the root of this checkout, with its scratch files under .work/phase4-step1/review/,
+written $R below. <the SwiftMutator binary> is the build of experiments/phase1-step2/REPORT.md.
+The stand-ins it used, each a shell script:
+
+    $R/stubs/git-fails/git              echo "stand-in git: it refuses every command" >&2; exit 1
+    $R/stubs/no-sandbox/sandbox-exec    echo "stand-in sandbox-exec: it cannot be used" >&2; exit 1
+    $R/stubs/telltale-killed            kill -9 $$
+    $R/stubs/telltale-sleeps            sleep 120 &  echo "child $!"  wait
+
+Where a probe needed the runner's own time limit shorter, $R/short_limit.py loads regression/run.py,
+sets CASE_TIMEOUT to 3 and calls its main with the arguments given. A "before" probe of `record`,
+which writes under regression/expected/, ran in a worktree of 8451275 under $R/, removed after.
+Each line below is the runner's line of the case and its exit status.
+
+
+1. A case with no output file could pass for the wrong reason
+-------------------------------------------------------------
+
+    TELLTALE_JOBS=0 python3 regression/run.py run --tool /usr/bin/false mutants/p3-broken-manifest
+
+  before: as expected  mutants/p3-broken-manifest  0.1 s; exit 0. Its log held only
+          "--jobs needs a number of 1 or more."
+  after:  differs  mutants/p3-broken-manifest  (its log does not hold the text its definition names:
+          'telltale stopped: `swift package describe --type json` ended with status 1'); exit 1
+
+  The same with `record` in place of `run`, after: differs (... ; nothing was recorded); exit 1, and
+  git status --porcelain showed no file under regression/expected/ changed.
+  With the case's piece taken out of its definition ($R/no_piece.py), and the real tool:
+    run, after:    unknown (it has no output but its exit status, and its definition names no text its
+                   log must hold (log_holds)); exit 1
+    record, after: unknown (the same; nothing was recorded); exit 1
+  The case as it is, with <the SwiftMutator binary> and no TELLTALE_JOBS, after: as expected; exit 0.
+  The piece is what telltale mutants prints when `swift package describe` fails on the manifest that
+  does not compile (experiments/phase3-step3/REPORT.md, "The manifest that does not compile"). It is
+  the one case of the 56 whose expected files hold only the exit status; fail-before/p3-broken-manifest
+  writes fail-before.json.
+
+
+2. Two runs at once in one checkout
+-----------------------------------
+
+    python3 regression/run.py run fail-before/printed-quiet &      # the first
+    (4 s later) python3 regression/run.py run receipt/mixed-line   # the second, which builds nothing
+    (after the fix also) python3 regression/run.py record receipt/mixed-line
+
+  before: the second ran while the first did: as expected  receipt/mixed-line; exit 0. Both wrote
+          .work/regression/last-run.json.
+  after:  the second and the third each printed "Another run or record of regression/run.py holds
+          .work/regression/lock in this checkout, and two at once would read and write each other's
+          outputs. No case was run or judged." and ended with 1. The first was as expected; exit 0.
+          git status --porcelain was empty apart from regression/run.py, not yet committed then.
+
+
+3. A user's own git ignore or attributes file
+---------------------------------------------
+
+  (a) $R/xdg/git/ignore holds the line notes.txt.
+
+    XDG_CONFIG_HOME=$R/xdg python3 regression/run.py run fail-before/p3-text-only receipt/mixed-line
+
+  before: the runner ended through an exception, with no summary: CalledProcessError of
+          `git ... commit -q --no-verify --allow-empty-message -m change`, status 1; exit 1
+  after:  as expected  fail-before/p3-text-only; as expected  receipt/mixed-line; exit 0
+
+  The commit ids of every made package: $R/commit_ids.py makes each of the 38 packages in a scratch
+  folder and prints its commits' ids in order.
+    before, with no such file:                                  sha256 of the list c64ccc8f3aae...
+    after, with no such file:                                   c64ccc8f3aae..., the same
+    after, HOME=$R/home-attr, whose .config/git/ignore holds notes.txt and *.swift and whose
+      .config/git/attributes holds "* -text" and "*.swift filter=nope":  c64ccc8f3aae..., the same
+    after, XDG_CONFIG_HOME=$R/xdg:                              c64ccc8f3aae..., the same
+    before, HOME=$R/home-attr: a `git commit` of the first package failed (CalledProcessError); exit 1
+  So the 77 commit ids are what they were, and the final runs (q2.json, q3.txt) are as expected
+  with no file under regression/expected/ changed.
+
+  (b) Making a package fails all the same: a stand-in git first on PATH.
+
+    PATH=$R/stubs/git-fails:$PATH python3 regression/run.py run fail-before/p3-text-only \
+        mutants/unblamable mutants/other-baseline receipt/mixed-line
+
+  before: the runner ended through an exception at `git init`, with no summary; exit 1
+  after:  unknown  fail-before/p3-text-only  (its package p3-text-only could not be made: git init
+          ended with status 1: stand-in git: it refuses every command)
+          unknown  mutants/unblamable  (its package fixture could not be made: ... the same)
+          unknown  mutants/other-baseline  (its package fixture could not be made: ... the same)
+          as expected  receipt/mixed-line
+          and its last lines: As expected: 1 of 4 cases; Differ: 0 of 4 cases; Unknown: 3 of 4 cases;
+          exit 1
+
+
+4. A command ended by a signal, or by the time limit
+----------------------------------------------------
+
+    python3 regression/run.py run    --telltale $R/stubs/telltale-killed receipt/mixed-line
+    python3 regression/run.py record --telltale $R/stubs/telltale-killed receipt/mixed-line
+
+  run, before:    differs  (exit-status differs; receipt.json was not written; ...); exit 1
+  run, after:     unknown  (it was ended by SIGKILL (signal 9): it did not end by itself, so it says
+                  nothing of the tool's answer); exit 1
+  record, before (in the worktree of 8451275): recorded  receipt/mixed-line; exit 0. It wrote
+                  exit-status "-9" and removed receipt.json, receipt.md and receipt.sarif under
+                  regression/expected/receipt/mixed-line/.
+  record, after:  unknown  (it was ended by SIGKILL (signal 9): ...; nothing was recorded); exit 1;
+                  git status --porcelain showed no file under regression/expected/ changed.
+
+    python3 $R/short_limit.py regression/run.py record --telltale $R/stubs/telltale-sleeps receipt/mixed-line
+
+  before: unknown  (it did not end within 3 s); exit 1; nothing was written. This half was already
+          as the fix asks.
+  after:  unknown  (it did not end within 3 s, and its process group was ended; nothing was
+          recorded); exit 1; nothing was written.
+
+
+5. The command cases
+--------------------
+
+  (a) --telltale names another build.
+
+    python3 regression/run.py run --telltale $R/stubs/telltale-killed commands/phase3-step8-check
+
+  before: as expected  commands/phase3-step8-check; exit 0 (it ran, with the checkout's own build)
+  after:  unknown  (a command case can only use this checkout's own build of telltale,
+          .build/debug/telltale, and --telltale names another); exit 1
+  after, --telltale a link to .build/debug/telltale, and --telltale .build/debug/telltale itself:
+          as expected; exit 0 (the resolved paths are the same)
+
+  (b) accept.py with an expectation unknown and none not met.
+
+    PATH=$R/stubs/no-sandbox:$PATH python3 regression/run.py run commands/phase3-step9-accept
+
+  accept.py's own lines, both times: "The steps run without a sandbox: ...", K2, K3, K5, K6 and K8
+  pass, "K4 unknown: ... 12 of 12 cases; unknown: that nothing is written outside the case's folder,
+  since the steps ran without the sandbox ...", and last "5 of 6 expectations met here, 1 unknown;
+  the runner's own check passes."
+  before: differs  commands/phase3-step9-accept  (the command ended with 1); exit 1
+  after:  unknown  commands/phase3-step9-accept  (the command ended with 1, and none of its
+          expectations is not met: 5 of 6 expectations met here, 1 unknown; the runner's own check
+          passes.); exit 1
+
+  $R/parser_check.py gives the runner's judge_command copies of that log changed by hand:
+    the log as it was, status 1:                                  unknown
+    K5 made FAIL as well (and its last line's count):             differs
+    the runner's own check FAILS:                                 differs
+    with no last line:                                            differs
+    a last line whose counts do not agree with the K lines:       differs
+    nothing unknown and nothing failed, status 1:                 differs
+    the log as it was, status 2:                                  differs
+    the log as it was, status 0:                                  as expected
+    an empty log, status 1:                                       differs
+
+
+6. Smaller things
+-----------------
+
+  (a) set_aside: its docstring now says that every occurrence of the tool's 64-digit hash, anywhere
+      in any output of the case, is replaced. The behaviour is as it was. No probe.
+
+  (b) last-run.json through a link.
+      .work/regression/last-run.json made a link to $R/link-target.txt, which holds one line; then
+        python3 regression/run.py run receipt/mixed-line
+      before: the run's record was written into $R/link-target.txt, and the link stayed.
+      after:  .work/regression/last-run.json is a file of its own with the run's record;
+              $R/link-target.txt still holds its one line.
+
+  (c) A command stopped at the time limit left children running.
+        python3 $R/short_limit.py regression/run.py run --telltale $R/stubs/telltale-sleeps receipt/mixed-line
+      before: unknown (it did not end within 3 s); the child sleep 120 that the stand-in started
+              was still running afterwards (pgrep found it).
+      after:  unknown (it did not end within 3 s, and its process group was ended); pgrep found no
+              sleep 120 left.
+
+
+7. q1.py
+--------
+
+  $R/q1_probe.py runs q1.py on a copy of regression/expected/ changed one way, and writes its record
+  in scratch:
+
+    python3 $R/q1_probe.py experiments/phase4-step1/q1.py $R/q1 <way>
+
+    way                                                  before                      after
+    as it is                                             41 of 47 same               41 of 47 same
+    receipt/p3-tests-only without its last line break    same                        differs, line 12
+    receipt/p3-tests-only with CRLF line breaks          same                        differs, lines 1 to 12
+    mutants/p3-broken-manifest with a mutants.json now   KeyError: 'accounted for by'  differs, mutants.json
+    fail-before/printed-quiet without fail-before.json   (not run before)            differs, fail-before.json
+    fail-before/printed-quiet with one space added       (not run before)            differs, (bytes)
+    fail-before/printed-quiet's output not JSON          JSONDecodeError             differs, lines 1 to 29
+    fail-before/printed-quiet without exit-status        (not run before)            differs, exit status
+
+  Run on the files as they are, after: compared 47 cases; 46 with an output file kept by an earlier
+  step; 1 compared by its exit status alone (mutants/p3-broken-manifest, exit 2 then and now); 0 with
+  an output only then or only now; 41 of 47 the same, 6 of 47 differ, each difference accounted for.
+  Each case's result, and each difference with its values, is what the record before held.

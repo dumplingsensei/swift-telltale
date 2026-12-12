@@ -1,21 +1,27 @@
 {
- "command": "python3 regression/run.py run --tool <the SwiftMutator binary>, twice, one after the other, in this checkout at 95859f0",
- "result": "54 of 54 cases gave the same bytes for every output in both runs, set aside and as written",
- "outputs compared": "114 files, the exit status counted as one of each case's",
+ "command": "python3 regression/run.py run --tool <the SwiftMutator binary>, twice, one after the other, in this checkout at 9c6443d, whose code is that of dc40406, the last commit that changed code",
+ "result": "56 of 56 cases gave the same bytes for every output in both runs, set aside and as written",
+ "outputs compared": "120 files, the exit status counted as one of each case's",
  "cases that differ": [],
  "set aside": "the hash of the mutation tool's binary, and nothing else; the sha256 is given of each output as written and as set aside",
- "note": "a command case's one output is its exit status; for commands/phase3-step9-accept the runner also reads its log",
+ "note": "a command case's one output is its exit status; the runner also reads the log of commands/phase3-step9-accept (its lines of verdicts) and of mutants/p3-broken-manifest (the piece of text its definition names)",
+ "earlier runs this replaces": "two runs at 95859f0, of 54 cases",
  "runs": [
   {
    "last lines": [
     "Expected files recorded with: Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
-    "As expected: 54 of 54 cases",
-    "Differ: 0 of 54 cases",
-    "Unknown: 0 of 54 cases",
-    "Time: 803.8 s for 54 cases",
+    "As expected: 56 of 56 cases",
+    "Differ: 0 of 56 cases",
+    "Unknown: 0 of 56 cases",
+    "Time: 728.0 s for 56 cases",
     "exit 0"
    ],
    "exit status": 0,
+   "results": {
+    "as expected": 56,
+    "differs": 0,
+    "unknown": 0
+   },
    "sha256 of each output, as written and as set aside": {
     "fail-before/printed-quiet": {
      "exit-status": [
@@ -347,6 +353,16 @@
       "2782a4b9df4604d600e90e48dc99b788ee5a14ecf0efedf472f6b482997aa9d1"
      ]
     },
+    "fail-before/ends-early-with-the-change": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "5dfee6eee9b22f6f289ac76f0ac989aa95736569ae9be20b6e210b3311f6cfe8",
+      "5dfee6eee9b22f6f289ac76f0ac989aa95736569ae9be20b6e210b3311f6cfe8"
+     ]
+    },
     "mutants/fixture": {
      "exit-status": [
       "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
@@ -563,6 +579,24 @@
       "67d5883df49b4628baf4ee5516ab11fc05240be2cf2f989c3d6627688bf2ff0a"
      ]
     },
+    "receipt/mixed-line": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "receipt.json": [
+      "cf7d71e064ef9425329fb912952763f4a3fd8075235a945f6623039ca008b292",
+      "cf7d71e064ef9425329fb912952763f4a3fd8075235a945f6623039ca008b292"
+     ],
+     "receipt.md": [
+      "74044adb46803a61586ef0675a6f483cbca2c2e82d10766cfbcde61fcc469e11",
+      "74044adb46803a61586ef0675a6f483cbca2c2e82d10766cfbcde61fcc469e11"
+     ],
+     "receipt.sarif": [
+      "bb7d2017d9fa0e8fb97b85e1fa5097b8a1279e85772a12e2699c9c835b282462",
+      "bb7d2017d9fa0e8fb97b85e1fa5097b8a1279e85772a12e2699c9c835b282462"
+     ]
+    },
     "commands/swift-test": {
      "exit-status": [
       "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
@@ -577,8 +611,8 @@
     },
     "commands/phase3-step9-accept": {
      "exit-status": [
-      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
-      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
      ]
     }
    }
@@ -586,13 +620,18 @@
   {
    "last lines": [
     "Expected files recorded with: Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
-    "As expected: 54 of 54 cases",
-    "Differ: 0 of 54 cases",
-    "Unknown: 0 of 54 cases",
-    "Time: 767.8 s for 54 cases",
+    "As expected: 56 of 56 cases",
+    "Differ: 0 of 56 cases",
+    "Unknown: 0 of 56 cases",
+    "Time: 699.3 s for 56 cases",
     "exit 0"
    ],
    "exit status": 0,
+   "results": {
+    "as expected": 56,
+    "differs": 0,
+    "unknown": 0
+   },
    "sha256 of each output, as written and as set aside": {
     "fail-before/printed-quiet": {
      "exit-status": [
@@ -924,6 +963,16 @@
       "2782a4b9df4604d600e90e48dc99b788ee5a14ecf0efedf472f6b482997aa9d1"
      ]
     },
+    "fail-before/ends-early-with-the-change": {
+     "exit-status": [
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+     ],
+     "fail-before.json": [
+      "5dfee6eee9b22f6f289ac76f0ac989aa95736569ae9be20b6e210b3311f6cfe8",
+      "5dfee6eee9b22f6f289ac76f0ac989aa95736569ae9be20b6e210b3311f6cfe8"
+     ]
+    },
     "mutants/fixture": {
      "exit-status": [
       "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
@@ -1140,6 +1189,24 @@
       "67d5883df49b4628baf4ee5516ab11fc05240be2cf2f989c3d6627688bf2ff0a"
      ]
     },
+    "receipt/mixed-line": {
+     "exit-status": [
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+     ],
+     "receipt.json": [
+      "cf7d71e064ef9425329fb912952763f4a3fd8075235a945f6623039ca008b292",
+      "cf7d71e064ef9425329fb912952763f4a3fd8075235a945f6623039ca008b292"
+     ],
+     "receipt.md": [
+      "74044adb46803a61586ef0675a6f483cbca2c2e82d10766cfbcde61fcc469e11",
+      "74044adb46803a61586ef0675a6f483cbca2c2e82d10766cfbcde61fcc469e11"
+     ],
+     "receipt.sarif": [
+      "bb7d2017d9fa0e8fb97b85e1fa5097b8a1279e85772a12e2699c9c835b282462",
+      "bb7d2017d9fa0e8fb97b85e1fa5097b8a1279e85772a12e2699c9c835b282462"
+     ]
+    },
     "commands/swift-test": {
      "exit-status": [
       "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
@@ -1154,8 +1221,8 @@
     },
     "commands/phase3-step9-accept": {
      "exit-status": [
-      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
-      "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
      ]
     }
    }
