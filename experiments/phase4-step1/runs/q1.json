@@ -1,5 +1,8 @@
 {
  "compared": 47,
+ "of them, with an output file kept by an earlier step": 46,
+ "of them, compared by their exit status alone, since neither then nor now is there an output": 1,
+ "of them, with an output only then or only now": 0,
  "same": 41,
  "differ": 6,
  "differ, every difference accounted for": 6,
@@ -14,6 +17,7 @@
     "then": 0,
     "now": 0
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -24,6 +28,7 @@
     "then": 0,
     "now": 0
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -34,6 +39,7 @@
     "then": 1,
     "now": 1
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -44,6 +50,7 @@
     "then": 0,
     "now": 0
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -54,6 +61,7 @@
     "then": 1,
     "now": 1
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -64,6 +72,7 @@
     "then": 0,
     "now": 0
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -74,6 +83,7 @@
     "then": 1,
     "now": 1
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -84,6 +94,7 @@
     "then": 1,
     "now": 1
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -94,6 +105,7 @@
     "then": 1,
     "now": 1
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -104,6 +116,7 @@
     "then": 1,
     "now": 1
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -114,6 +127,7 @@
     "then": 1,
     "now": 1
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -124,6 +138,7 @@
     "then": 1,
     "now": 1
    },
+   "compared by": "the bytes of the output",
    "result": "differs",
    "differences": [
     {
@@ -141,6 +156,7 @@
     "then": 0,
     "now": 0
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -151,6 +167,7 @@
     "then": 1,
     "now": 1
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -161,6 +178,7 @@
     "then": 1,
     "now": 1
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -171,6 +189,7 @@
     "then": 1,
     "now": 1
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -181,6 +200,7 @@
     "then": 1,
     "now": 1
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -191,6 +211,7 @@
     "then": 1,
     "now": 1
    },
+   "compared by": "the bytes of the output",
    "result": "differs",
    "differences": [
     {
@@ -208,6 +229,7 @@
     "then": 1,
     "now": 1
    },
+   "compared by": "the bytes of the output",
    "result": "differs",
    "differences": [
     {
@@ -225,6 +247,7 @@
     "then": 0,
     "now": 0
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -235,6 +258,7 @@
     "then": 1,
     "now": 1
    },
+   "compared by": "the bytes of the output",
    "result": "differs",
    "differences": [
     {
@@ -258,6 +282,7 @@
     "then": 0,
     "now": 0
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -268,6 +293,7 @@
     "then": 1,
     "now": 1
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -278,6 +304,7 @@
     "then": 1,
     "now": 1
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -288,6 +315,7 @@
     "then": 0,
     "now": 0
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -298,6 +326,7 @@
     "then": 1,
     "now": 1
    },
+   "compared by": "the bytes of the output",
    "result": "differs",
    "differences": [
     {
@@ -321,6 +350,7 @@
     "then": 1,
     "now": 1
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -331,6 +361,7 @@
     "then": 0,
     "now": 0
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -341,6 +372,7 @@
     "then": 0,
     "now": 0
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -351,6 +383,7 @@
     "then": 0,
     "now": 0
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -361,6 +394,7 @@
     "then": 0,
     "now": 0
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -371,6 +405,7 @@
     "then": 0,
     "now": 0
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -381,6 +416,7 @@
     "then": 1,
     "now": 1
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -391,6 +427,7 @@
     "then": 1,
     "now": 1
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -401,6 +438,7 @@
     "then": 1,
     "now": 1
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -411,6 +449,7 @@
     "then": 1,
     "now": 1
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -421,6 +460,7 @@
     "then": 0,
     "now": 0
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -431,6 +471,7 @@
     "then": 1,
     "now": 1
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -441,6 +482,7 @@
     "then": 0,
     "now": 0
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -451,6 +493,7 @@
     "then": 0,
     "now": 0
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -461,6 +504,7 @@
     "then": 0,
     "now": 0
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -471,6 +515,7 @@
     "then": 0,
     "now": 0
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -481,6 +526,7 @@
     "then": 0,
     "now": 0
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -491,6 +537,7 @@
     "then": 1,
     "now": 1
    },
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   },
@@ -501,15 +548,17 @@
     "then": 2,
     "now": 2
    },
+   "compared by": "the exit status alone: there is no output then or now",
    "kept output": "none: the earlier step kept no output for this run",
+   "note": "the earlier run's record says it ended with 2 and kept no output",
    "result": "same",
-   "differences": [],
-   "note": "the earlier run's record says it ended with 2 and kept no output"
+   "differences": []
   },
   {
    "case": "receipt/p3-text-only",
    "kept": "experiments/phase3-step3/outputs/text-only.receipt.md",
    "exit status": "not recorded then",
+   "compared by": "the bytes of the output",
    "result": "differs",
    "differences": [
     {
@@ -524,6 +573,7 @@
    "case": "receipt/p3-tests-only",
    "kept": "experiments/phase3-step3/outputs/tests-only.receipt.md",
    "exit status": "not recorded then",
+   "compared by": "the bytes of the output",
    "result": "same",
    "differences": []
   }
