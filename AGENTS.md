@@ -35,8 +35,11 @@ when the state changes.
 - `PLAN.md`: the brief and roadmap.
 - `Package.swift`, `Sources/`, `Tests/`: the tool. `TelltaleCore` holds the
   logic and `telltale` the command line. No dependencies.
-- `experiments/phaseN/`: one folder per experiment, holding its throwaway
-  harness, its sample, `results.jsonl` and `REPORT.md`.
+- `experiments/phaseN/` and `experiments/phaseN-stepM/`: one folder per
+  experiment. Each holds what that experiment has of these: its harness
+  or runner, its sample or cases, the outputs it kept, `ACCEPTANCE.md`
+  with what was expected, written before the run, and `REPORT.md` once
+  it is done. Not every folder has each.
 - `AGENTS.md` and `CLAUDE.md`: what an agent is to know before it works
   here.
 - `action/` and `.github/`: the two scripts and the workflow that run the
@@ -48,9 +51,11 @@ when the state changes.
   a fork, with `action/fork-outputs.py` and `action/fork-note.md`: it
   runs as the default branch has it and reads the fork's run as data
   only. `pull-request.yml` and `caches-call.yml` are the first two in
-  the form another repository calls. A push to the
-  branch of an open pull request starts a run on a macOS runner if the
-  pull request has the workflow file. The repository is public, so a
+  the form another repository calls; that form leaves out a pull request
+  from a fork. A push to the branch of an open pull request starts a run
+  on a macOS runner if the pull request has the workflow file, merges
+  without conflict, and its last commit's message has no `[skip ci]`.
+  The repository is public, so a
   run on a standard runner costs nothing, but it still takes the
   machine for minutes: put `[skip ci]` in the message of a commit that
   needs none.
@@ -79,18 +84,24 @@ and needs no other tool. It runs the tests with `--parallel --num-workers 1
 --xunit-output` and reads which failed from the report files that writes.
 Each step's `accept.py` under `experiments/phase1-step3/` to `phase1-step9/`
 runs the tool on that step's acceptance cases, the later ones with the
-helpers of the earlier; the docstrings give the commands and how long each
-takes. An earlier step's runner records what the tool was at that step,
+helpers of the earlier; the docstrings give the commands, and some say how
+long a case takes. An earlier step's runner records what the tool was at that step,
 and most no longer pass with the tool as it is: they look for an output
 schema, reasons and wording that later steps changed. Step 9's runner
 runs the cases of steps 6 to 8 again, but for one of step 7's, with the
 tool as it is now, and is the one to run after a change to fail-before.
 One check of it, F3, expects 7 of 7 tests where the tool has counted
 none since step 3 of Phase 3: a change with nothing to undo is no longer
-built. `experiments/phase3-step3/accept.py` has the cases of a change with
+built. Another, F2, needs a run of the tool as it was at a commit of the
+earlier history, which a new clone does not have: there it is unknown,
+as are the comparisons with an older tool in steps 4, 6 and 8 of Phase 1
+and step 3 of Phase 3. The runner's `check` writes `outputs/` and
+`acceptance.json` in its folder again, which are committed files: look
+at `git status` afterwards. `experiments/phase3-step3/accept.py` has the cases of a change with
 nothing for the checks to look at.
-`experiments/phase2-step2/accept.py` has the receipt's checks, which step
-9's runner runs on receipts of its own outputs. Run by itself it stops
+`experiments/phase2-step2/accept.py` has the receipt's checks. Step 9's
+runner runs four of its six, W1, W2, W3 and W5, on receipts made from
+its own outputs of fail-before. Run by itself it stops
 at its first case, before any check
 (`experiments/phase3-step8/REPORT.md`). For the receipt as it is now,
 `experiments/phase3-step8/check.py` reads the receipts that step kept,
@@ -105,6 +116,11 @@ python3 experiments/phase0/harness.py run --repo apple/swift-collections --pr 88
 python3 experiments/phase0/harness.py collect
 python3 experiments/phase0/harness.py report
 ```
+
+`collect` writes `experiments/phase0/results.jsonl` again from the
+records under `.work/`, whichever are there: with fewer records than the
+sample it replaces the committed file with fewer lines. Do not commit
+that.
 
 Phase 1 has its own scripts and reproduction steps in
 `experiments/phase1/REPORT.md` (the rebuild rule) and

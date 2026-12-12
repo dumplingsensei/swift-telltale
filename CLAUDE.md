@@ -17,11 +17,10 @@ Each task goes to its own sub-agent: the `Agent` tool with
 `model: "opus"`, in the foreground. The brief names the files to read,
 what is to be built, what decides that it is done, and where to stop.
 
-- A sub-agent stops at a commit on this machine. The review, the push,
-  the pull request and anything else on GitHub stay with the main
-  session.
-- Sub-agents that build run one after another, since only one build
-  runs at a time (`AGENTS.md`).
+- A sub-agent commits its task on the task's branch, on this machine,
+  and stops there. The review, the push, the pull request and anything
+  else on GitHub stay with the main session.
+- No two sub-agents that build run at once.
 - What a sub-agent reports is checked against the files and the
   commands' output before it is passed on to the owner.
 
@@ -43,9 +42,11 @@ worktree of the committed branch, before it is pushed.
 `AGENTS.md` says to commit and push only when the owner asks. The owner
 has since said that a branch may be pushed and its pull request opened
 without asking, once at least one such review has run and each finding
-is fixed or needs no change. Merging, changing a repository's settings
-or visibility, and anything sent to another project still wait for the
-owner's word.
+is fixed or needs no change. This file takes that to cover the commit
+on the task's branch too, since the review reads a commit; nothing is
+committed to the default branch that way. Everything else that
+`AGENTS.md` leaves to the owner still waits for the owner's word, and
+so do merging and anything sent to another project.
 
 ## Memory and private notes
 

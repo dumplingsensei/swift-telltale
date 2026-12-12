@@ -100,7 +100,7 @@ fork that is not the owner's account. What an agent is to know before
 it works here is committed, in `AGENTS.md` and `CLAUDE.md` (decision
 32). A
 README is added, and a workflow from a fork now waits for the owner's
-approval whoever opened the pull request. Update this line whenever the state changes, so the file stays the place to start from.
+approval for every outside contributor (decision 28). Update this line whenever the state changes, so the file stays the place to start from.
 
 This file is the brief for whoever picks the project up, agent or human, with no
 other context. It records what we are building, why, what is already known, and
