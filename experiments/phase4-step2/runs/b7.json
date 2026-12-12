@@ -1,0 +1,217 @@
+{
+ "what": "B7 of experiments/phase4-step2/ACCEPTANCE.md: two faults, each in a worktree of its own",
+ "rule": "a fault is caught if a check of B4 or a case of the set differs with it in",
+ "<the SwiftMutator binary>": "the build of experiments/phase1-step2/REPORT.md, outside the worktree",
+ "faults": [
+  {
+   "patch": "faults/01-mutants-run-when-not-named.patch",
+   "commit": "c7d3628de00b2e4ea6244677672fa0a4cd9cb1dc",
+   "steps": [
+    {
+     "command": "git worktree add --detach <worktree> c7d3628de00b2e4ea6244677672fa0a4cd9cb1dc",
+     "exit status": 0,
+     "seconds": 0.2,
+     "last lines": [
+      "HEAD is now at c7d3628 Have check.py write the Python it runs as python3, and look for a path under /opt in what it keeps, since its first record of B7 held that path [skip ci]",
+      "Preparing worktree (detached HEAD c7d3628)"
+     ]
+    },
+    {
+     "command": "git apply <checkout>/experiments/phase4-step2/faults/01-mutants-run-when-not-named.patch",
+     "exit status": 0,
+     "seconds": 0.0,
+     "last lines": []
+    },
+    {
+     "command": "swift build -j 4",
+     "exit status": 0,
+     "seconds": 5.5,
+     "last lines": [
+      "Building for debugging...",
+      "[Planning deferred tasks]",
+      "[23 / 38]",
+      "[24 / 39] TelltaleCore",
+      "[33 / 89]",
+      "[39 / 89]",
+      "[44 / 89]",
+      "[48 / 89]",
+      "[51 / 89]",
+      "[57 / 89]",
+      "[59 / 89]",
+      "[60 / 89]",
+      "[66 / 89] TelltaleCore",
+      "[75 / 89] telltale-product",
+      "[76 / 89] telltale-product",
+      "[79 / 89] TelltaleCore",
+      "[83 / 90]",
+      "[83 / 90] telltale-product",
+      "[85 / 92] telltale-product",
+      "[86 / 92] telltale-product",
+      "[87 / 92] TelltaleCore",
+      "[90 / 92] telltale-product",
+      "Build complete! (4.93 sec)"
+     ]
+    },
+    {
+     "command": "python3 experiments/phase4-step2/check.py --tool <the SwiftMutator binary> b4",
+     "exit status": 1,
+     "seconds": 195.6,
+     "last lines": [
+      "b4:",
+      "  \"checks\": [\"fail-before\"], and nothing at the path of the mutation tool: NOT met",
+      "  \"checks\": [\"mutants\"]: NOT met",
+      "  no checks key: met",
+      "  \"checks\": [\"mutants\", \"fail-before\"]: met",
+      "  \"checks\": [\"fail-before\", \"mutants\"]: met",
+      "  \"checks\": [], an empty list: met",
+      "  \"checks\": [\"fail-before\", \"coverage\"], a name that is not a check: met",
+      "  \"checks\": [\"fail-before\", \"fail-before\"], a check named twice: met",
+      "  \"checks\": \"fail-before\", a value that is no list: met",
+      "  \"checks\": [\"mutants\"], and the path of the mutation tool empty: met",
+      "",
+      "B4 FAIL: 7 of 9 cases of ACCEPTANCE.md's list met, 0 unknown",
+      "B4, beyond the list pass: 1 of 1 cases met"
+     ]
+    }
+   ],
+   "sha256 of telltale with the fault": "ff6233cb8bc5a2f0bd3bebfd328a76811040f9f0ff2080403d1f779a1c9d9293",
+   "B4 there": {
+    "exit status": 1,
+    "cases": {
+     "\"checks\": [\"fail-before\"], and nothing at the path of the mutation tool": "NOT met",
+     "\"checks\": [\"mutants\"]": "NOT met",
+     "no checks key": "met",
+     "\"checks\": [\"mutants\", \"fail-before\"]": "met",
+     "\"checks\": [\"fail-before\", \"mutants\"]": "met",
+     "\"checks\": [], an empty list": "met",
+     "\"checks\": [\"fail-before\", \"coverage\"], a name that is not a check": "met",
+     "\"checks\": [\"fail-before\", \"fail-before\"], a check named twice": "met",
+     "\"checks\": \"fail-before\", a value that is no list": "met",
+     "\"checks\": [\"mutants\"], and the path of the mutation tool empty": "met"
+    }
+   },
+   "what differed": [
+    "B4: \"checks\": [\"fail-before\"], and nothing at the path of the mutation tool: ends with 0, fail-before.json and the receipt are there, no telltale mutants was started, the second section of receipt.md is \"Not run.\" and nothing else, the receipt is what telltale receipt --fail-before makes of that fail-before.json",
+    "B4: \"checks\": [\"mutants\"]: fail-before.json and its times are not there, no telltale fail-before was started, the first section of receipt.md is \"Not run.\" and nothing else, the receipt is what telltale receipt --mutants makes of that mutants.json"
+   ],
+   "result": "caught",
+   "worktree removed": true
+  },
+  {
+   "patch": "faults/02-times-change-fail-before-json.patch",
+   "commit": "c7d3628de00b2e4ea6244677672fa0a4cd9cb1dc",
+   "steps": [
+    {
+     "command": "git worktree add --detach <worktree> c7d3628de00b2e4ea6244677672fa0a4cd9cb1dc",
+     "exit status": 0,
+     "seconds": 0.2,
+     "last lines": [
+      "HEAD is now at c7d3628 Have check.py write the Python it runs as python3, and look for a path under /opt in what it keeps, since its first record of B7 held that path [skip ci]",
+      "Preparing worktree (detached HEAD c7d3628)"
+     ]
+    },
+    {
+     "command": "git apply <checkout>/experiments/phase4-step2/faults/02-times-change-fail-before-json.patch",
+     "exit status": 0,
+     "seconds": 0.0,
+     "last lines": []
+    },
+    {
+     "command": "swift build -j 4",
+     "exit status": 0,
+     "seconds": 5.5,
+     "last lines": [
+      "Building for debugging...",
+      "[Planning deferred tasks]",
+      "[23 / 38]",
+      "[24 / 39] TelltaleCore",
+      "[33 / 89]",
+      "[36 / 89]",
+      "[43 / 89]",
+      "[44 / 89]",
+      "[48 / 89]",
+      "[51 / 89]",
+      "[57 / 89]",
+      "[58 / 89]",
+      "[59 / 89]",
+      "[60 / 89]",
+      "[66 / 89] TelltaleCore",
+      "[74 / 89] TelltaleCore",
+      "[78 / 89] TelltaleCore",
+      "[79 / 89] TelltaleCore",
+      "[83 / 90] telltale-product",
+      "[85 / 92] telltale-product",
+      "[86 / 92] telltale-product",
+      "[87 / 92] TelltaleCore",
+      "[90 / 92] telltale-product",
+      "Build complete! (4.90 sec)"
+     ]
+    },
+    {
+     "command": "python3 experiments/phase4-step2/check.py --tool <the SwiftMutator binary> b4",
+     "exit status": 1,
+     "seconds": 181.1,
+     "last lines": [
+      "b4:",
+      "  \"checks\": [\"fail-before\"], and nothing at the path of the mutation tool: met",
+      "  \"checks\": [\"mutants\"]: met",
+      "  no checks key: NOT met",
+      "  \"checks\": [\"mutants\", \"fail-before\"]: NOT met",
+      "  \"checks\": [\"fail-before\", \"mutants\"]: NOT met",
+      "  \"checks\": [], an empty list: met",
+      "  \"checks\": [\"fail-before\", \"coverage\"], a name that is not a check: met",
+      "  \"checks\": [\"fail-before\", \"fail-before\"], a check named twice: met",
+      "  \"checks\": \"fail-before\", a value that is no list: met",
+      "  \"checks\": [\"mutants\"], and the path of the mutation tool empty: met",
+      "",
+      "B4 FAIL: 6 of 9 cases of ACCEPTANCE.md's list met, 0 unknown",
+      "B4, beyond the list pass: 1 of 1 cases met"
+     ]
+    },
+    {
+     "command": "python3 regression/run.py run fail-before/printed-noticed-with-times",
+     "exit status": 1,
+     "seconds": 18.0,
+     "last lines": [
+      "differs      fail-before/printed-noticed-with-times  17.9 s  (fail-before.json differs)",
+      "",
+      "Time of each case:",
+      "     17.9 s  differs      fail-before/printed-noticed-with-times",
+      "Expected files recorded with: Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+      "As expected: 0 of 1 cases",
+      "Differ: 1 of 1 cases",
+      "Unknown: 0 of 1 cases",
+      "Time: 17.9 s for 1 cases"
+     ]
+    }
+   ],
+   "sha256 of telltale with the fault": "352487ef65cf98dabac23effa374a2e98bca5ab75e6b725fb9f3ebaa7f3b7dd8",
+   "B4 there": {
+    "exit status": 1,
+    "cases": {
+     "\"checks\": [\"fail-before\"], and nothing at the path of the mutation tool": "met",
+     "\"checks\": [\"mutants\"]": "met",
+     "no checks key": "NOT met",
+     "\"checks\": [\"mutants\", \"fail-before\"]": "NOT met",
+     "\"checks\": [\"fail-before\", \"mutants\"]": "NOT met",
+     "\"checks\": [], an empty list": "met",
+     "\"checks\": [\"fail-before\", \"coverage\"], a name that is not a check": "met",
+     "\"checks\": [\"fail-before\", \"fail-before\"], a check named twice": "met",
+     "\"checks\": \"fail-before\", a value that is no list": "met",
+     "\"checks\": [\"mutants\"], and the path of the mutation tool empty": "met"
+    }
+   },
+   "the set's case there": [
+    "differs      fail-before/printed-noticed-with-times  17.9 s  (fail-before.json differs)"
+   ],
+   "what differed": [
+    "B4: no checks key: each of those of the script of before is the same bytes, but for the hash of the mutation tool's binary",
+    "B4: \"checks\": [\"mutants\", \"fail-before\"]: each of those of the script of before is the same bytes, but for the hash of the mutation tool's binary",
+    "B4: \"checks\": [\"fail-before\", \"mutants\"]: each of those of the script of before is the same bytes, but for the hash of the mutation tool's binary",
+    "differs      fail-before/printed-noticed-with-times  17.9 s  (fail-before.json differs)"
+   ],
+   "result": "caught",
+   "worktree removed": true
+  }
+ ]
+}

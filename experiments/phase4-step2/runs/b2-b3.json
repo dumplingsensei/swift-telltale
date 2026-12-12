@@ -1,0 +1,377 @@
+{
+ "what": "B2 and B3 of experiments/phase4-step2/ACCEPTANCE.md",
+ "cases": [
+  {
+   "case": "fail-before/printed-noticed",
+   "expected result": "testsNotice",
+   "result": "testsNotice",
+   "exit status without --times": 0,
+   "exit status with --times": 0,
+   "B2": {
+    "fail-before.json the same bytes": true,
+    "the same exit status": true,
+    "the same printed, but for the run's own paths": true
+   },
+   "times": {
+    "parts": [
+     {
+      "name": "git",
+      "seconds": 0.42
+     },
+     {
+      "name": "clone",
+      "seconds": 0.121
+     },
+     {
+      "name": "describe",
+      "seconds": 0.231
+     },
+     {
+      "name": "git",
+      "seconds": 0.628
+     },
+     {
+      "name": "build",
+      "seconds": 5.847
+     },
+     {
+      "name": "tests",
+      "seconds": 0.903
+     },
+     {
+      "name": "describe",
+      "seconds": 0.227
+     },
+     {
+      "name": "git",
+      "seconds": 0.629
+     },
+     {
+      "name": "list",
+      "seconds": 0.808
+     },
+     {
+      "name": "clone",
+      "seconds": 0.059
+     },
+     {
+      "name": "git",
+      "seconds": 0.649
+     },
+     {
+      "name": "clone",
+      "seconds": 0.053
+     },
+     {
+      "name": "git",
+      "seconds": 0.058
+     },
+     {
+      "name": "build",
+      "seconds": 5.824
+     },
+     {
+      "name": "tests",
+      "seconds": 0.938
+     },
+     {
+      "name": "leftOver",
+      "seconds": 0.054
+     }
+    ],
+    "schema": "telltale.failBeforeTimes/0",
+    "whole": 17.449
+   },
+   "sum of the parts": 17.449,
+   "seconds of the command, measured here": 17.455,
+   "seconds of the run without --times, measured here": 17.81,
+   "B3": {
+    "of the schema telltale.failBeforeTimes/0, with names of its list": true,
+    "the parts and what is left over sum to the whole, to a hundredth": true,
+    "the whole within one second of the command's time measured here": true,
+    "what is left over under a tenth of the whole": true,
+    "no path of this machine in the times or fail-before.json": true
+   }
+  },
+  {
+   "case": "fail-before/printed-quiet",
+   "expected result": "noTestNotices",
+   "result": "noTestNotices",
+   "exit status without --times": 0,
+   "exit status with --times": 0,
+   "B2": {
+    "fail-before.json the same bytes": true,
+    "the same exit status": true,
+    "the same printed, but for the run's own paths": true
+   },
+   "times": {
+    "parts": [
+     {
+      "name": "git",
+      "seconds": 0.407
+     },
+     {
+      "name": "clone",
+      "seconds": 0.121
+     },
+     {
+      "name": "describe",
+      "seconds": 0.233
+     },
+     {
+      "name": "git",
+      "seconds": 0.398
+     },
+     {
+      "name": "build",
+      "seconds": 5.858
+     },
+     {
+      "name": "tests",
+      "seconds": 0.853
+     },
+     {
+      "name": "describe",
+      "seconds": 0.235
+     },
+     {
+      "name": "git",
+      "seconds": 0.404
+     },
+     {
+      "name": "clone",
+      "seconds": 0.056
+     },
+     {
+      "name": "git",
+      "seconds": 0.648
+     },
+     {
+      "name": "clone",
+      "seconds": 0.06
+     },
+     {
+      "name": "git",
+      "seconds": 0.053
+     },
+     {
+      "name": "build",
+      "seconds": 5.817
+     },
+     {
+      "name": "tests",
+      "seconds": 0.875
+     },
+     {
+      "name": "leftOver",
+      "seconds": 0.075
+     }
+    ],
+    "schema": "telltale.failBeforeTimes/0",
+    "whole": 16.093
+   },
+   "sum of the parts": 16.093,
+   "seconds of the command, measured here": 16.099,
+   "seconds of the run without --times, measured here": 16.155,
+   "B3": {
+    "of the schema telltale.failBeforeTimes/0, with names of its list": true,
+    "the parts and what is left over sum to the whole, to a hundredth": true,
+    "the whole within one second of the command's time measured here": true,
+    "what is left over under a tenth of the whole": true,
+    "no path of this machine in the times or fail-before.json": true
+   }
+  },
+  {
+   "case": "fail-before/added-file",
+   "expected result": "doesNotBuildWithoutIt",
+   "result": "doesNotBuildWithoutIt",
+   "exit status without --times": 0,
+   "exit status with --times": 0,
+   "B2": {
+    "fail-before.json the same bytes": true,
+    "the same exit status": true,
+    "the same printed, but for the run's own paths": true
+   },
+   "times": {
+    "parts": [
+     {
+      "name": "git",
+      "seconds": 0.395
+     },
+     {
+      "name": "clone",
+      "seconds": 0.117
+     },
+     {
+      "name": "describe",
+      "seconds": 0.235
+     },
+     {
+      "name": "git",
+      "seconds": 0.466
+     },
+     {
+      "name": "build",
+      "seconds": 6.488
+     },
+     {
+      "name": "tests",
+      "seconds": 0.87
+     },
+     {
+      "name": "describe",
+      "seconds": 0.235
+     },
+     {
+      "name": "git",
+      "seconds": 0.462
+     },
+     {
+      "name": "list",
+      "seconds": 0.755
+     },
+     {
+      "name": "clone",
+      "seconds": 0.06
+     },
+     {
+      "name": "git",
+      "seconds": 0.583
+     },
+     {
+      "name": "clone",
+      "seconds": 0.053
+     },
+     {
+      "name": "git",
+      "seconds": 0.059
+     },
+     {
+      "name": "build",
+      "seconds": 6.244
+     },
+     {
+      "name": "leftOver",
+      "seconds": 0.053
+     }
+    ],
+    "schema": "telltale.failBeforeTimes/0",
+    "whole": 17.075
+   },
+   "sum of the parts": 17.075,
+   "seconds of the command, measured here": 17.082,
+   "seconds of the run without --times, measured here": 17.093,
+   "B3": {
+    "of the schema telltale.failBeforeTimes/0, with names of its list": true,
+    "the parts and what is left over sum to the whole, to a hundredth": true,
+    "the whole within one second of the command's time measured here": true,
+    "what is left over under a tenth of the whole": true,
+    "no path of this machine in the times or fail-before.json": true
+   }
+  },
+  {
+   "case": "fail-before/failing-with",
+   "expected result": "notDeterminable",
+   "result": "notDeterminable",
+   "exit status without --times": 1,
+   "exit status with --times": 1,
+   "B2": {
+    "fail-before.json the same bytes": true,
+    "the same exit status": true,
+    "the same printed, but for the run's own paths": true
+   },
+   "times": {
+    "parts": [
+     {
+      "name": "git",
+      "seconds": 0.401
+     },
+     {
+      "name": "clone",
+      "seconds": 0.116
+     },
+     {
+      "name": "describe",
+      "seconds": 0.234
+     },
+     {
+      "name": "git",
+      "seconds": 0.517
+     },
+     {
+      "name": "build",
+      "seconds": 6.467
+     },
+     {
+      "name": "tests",
+      "seconds": 0.874
+     },
+     {
+      "name": "leftOver",
+      "seconds": 0.05
+     }
+    ],
+    "schema": "telltale.failBeforeTimes/0",
+    "whole": 8.659
+   },
+   "sum of the parts": 8.659,
+   "seconds of the command, measured here": 8.665,
+   "seconds of the run without --times, measured here": 8.764,
+   "B3": {
+    "of the schema telltale.failBeforeTimes/0, with names of its list": true,
+    "the parts and what is left over sum to the whole, to a hundredth": true,
+    "the whole within one second of the command's time measured here": true,
+    "what is left over under a tenth of the whole": true,
+    "no path of this machine in the times or fail-before.json": true
+   }
+  },
+  {
+   "case": "fail-before/p3-text-only",
+   "expected result": "notDeterminable, nothing to undo",
+   "result": "notDeterminable",
+   "exit status without --times": 1,
+   "exit status with --times": 1,
+   "B2": {
+    "fail-before.json the same bytes": true,
+    "the same exit status": true,
+    "the same printed, but for the run's own paths": true
+   },
+   "times": {
+    "parts": [
+     {
+      "name": "git",
+      "seconds": 0.403
+     },
+     {
+      "name": "clone",
+      "seconds": 0.121
+     },
+     {
+      "name": "describe",
+      "seconds": 0.234
+     },
+     {
+      "name": "git",
+      "seconds": 0.164
+     },
+     {
+      "name": "leftOver",
+      "seconds": 0.04
+     }
+    ],
+    "schema": "telltale.failBeforeTimes/0",
+    "whole": 0.962
+   },
+   "sum of the parts": 0.962,
+   "seconds of the command, measured here": 0.97,
+   "seconds of the run without --times, measured here": 1.011,
+   "B3": {
+    "of the schema telltale.failBeforeTimes/0, with names of its list": true,
+    "the parts and what is left over sum to the whole, to a hundredth": true,
+    "the whole within one second of the command's time measured here": true,
+    "what is left over under a tenth of the whole": true,
+    "no path of this machine in the times or fail-before.json": true
+   }
+  }
+ ]
+}
