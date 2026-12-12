@@ -1,0 +1,18 @@
+diff --git a/Sources/telltale/main.swift b/Sources/telltale/main.swift
+index 64733ef..8fe0e11 100644
+--- a/Sources/telltale/main.swift
++++ b/Sources/telltale/main.swift
+@@ -235,6 +235,13 @@ let clock = times == nil ? nil : CommandClock()
+ /// are written after the result; if they cannot be, standard error says so, and nothing else changes.
+ func finish(summary: String, json: Data, gaveAResult: Bool) -> Never {
+   print(summary)
++  var json = json
++  if let clock, var result = try? JSONSerialization.jsonObject(with: json) as? [String: Any],
++    let times = try? JSONSerialization.jsonObject(with: clock.times().json())
++  {
++    result["times"] = times
++    json = (try? JSONSerialization.data(withJSONObject: result, options: [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes])) ?? json
++  }
+   if let why = createExclusively(out, json) {
+     fail("The result was not written to \(out.path): \(why). The summary above is all of it.")
+   }
