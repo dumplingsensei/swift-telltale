@@ -10,9 +10,10 @@ import Foundation
 ///     } else if X.environment["<other id>"] != nil, X.ran {
 ///
 /// So the switch named on the nearest line above an error is the mutant the
-/// error is taken to be in. That is a guess, and it can be wrong: an error
-/// in the unchanged branch at the end of such a chain, or in a declaration
-/// further down, is blamed on the last switch above it.
+/// error is taken to be in, unless the plain `else` that ends a chain comes
+/// first. That is a guess, and it can be wrong: an error in a declaration
+/// further down is blamed on the last switch above it, and one under an
+/// `else` of the code's own, in a branch, on none.
 ///
 /// A wrong guess costs mutants and not a verdict, for two reasons. Nothing
 /// is judged from a build that failed. And leaving a line out changes which
@@ -44,12 +45,14 @@ public enum Blame {
     return errors
   }
 
-  /// The identifier of the switch on the nearest line above `line`, in the rewritten file.
+  /// The identifier of the switch on the nearest line above `line`, in the rewritten file. None if a plain
+  /// `else` is nearer: the code under it is the unchanged code, which is no mutant's.
   public static func switchID(above line: Int, inRewritten source: String) -> String? {
     let pattern = #/\.environment\["([^"]+)"\] != nil/#
     let lines = source.lines
     guard line >= 2, line <= lines.count else { return nil }
     for index in stride(from: line - 2, through: 0, by: -1) {
+      if lines[index].trimmingCharacters(in: .whitespaces) == "} else {" { return nil }
       if let match = lines[index].firstMatch(of: pattern) { return String(match.1) }
     }
     return nil

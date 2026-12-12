@@ -496,6 +496,11 @@ import Testing
     #expect(Blame.switchID(above: 2, inRewritten: Self.rewritten) == nil)  // the error is on the switch's own line
     #expect(Blame.switchID(above: 99, inRewritten: Self.rewritten) == nil)
   }
+
+  @Test func blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse() {
+    #expect(Blame.switchID(above: 7, inRewritten: Self.rewritten) == nil)
+    #expect(Blame.switchID(above: 9, inRewritten: Self.rewritten) == nil)
+  }
 }
 
 @Suite struct ShellTests {
