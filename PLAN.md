@@ -117,8 +117,14 @@ mutation tool out when it is not asked for, and the check says how long
 its parts took. It is built and passes its expectations for this
 machine, with the set of checks at 61 of 61 as expected and no file of
 what it expected before changed; a review from outside made eight
-findings, which are put right. Its two expectations for GitHub are not
-tried yet (`experiments/phase4-step2/ACCEPTANCE.md`). What an agent is to know before
+findings, which are put right. Of its two expectations for GitHub, a
+first trial did not meet one: with fail-before alone the job ran as
+asked and kept the same output as this machine, both times, but the two
+runs with both checks kept other outputs, one of them naming a test of
+this step that times a command and failed by chance on the runner
+(`experiments/phase4-step2/runs/b8-trial1.json`). Those tests are
+changed, and a second trial is written down and not yet run
+(`experiments/phase4-step2/ACCEPTANCE.md`). What an agent is to know before
 it works here is committed, in `AGENTS.md` and `CLAUDE.md` (decision
 32). A
 README is added, and a workflow from a fork now waits for the owner's
