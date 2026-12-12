@@ -110,9 +110,12 @@ same bytes, and each of ten patches that put a fault into the tool
 made a case differ. Its rule is not met to the letter, in two places:
 one sentence of its third expectation was wrong, and one of the ten
 faults could not be made as worded, so 9 of 10 were produced and
-caught (`experiments/phase4-step1/REPORT.md`). Whether that is enough
-to check the next step with is the owner's to say; the step after it
-is fail-before by itself. What an agent is to know before
+caught (`experiments/phase4-step1/REPORT.md`). The owner took it as
+enough to check the next step with (decision 34). Step 2 is fail-before
+by itself: a repository names the checks it wants, the setup leaves the
+mutation tool out when it is not asked for, and the check says how long
+its parts took. Its expectations are written and it is not built yet
+(`experiments/phase4-step2/ACCEPTANCE.md`). What an agent is to know before
 it works here is committed, in `AGENTS.md` and `CLAUDE.md` (decision
 32). A
 README is added, and a workflow from a fork now waits for the owner's
@@ -1030,7 +1033,8 @@ had asked whether a reviewer does anything with a receipt:
    worded. A review from outside made nine findings, which are put
    right. Not in it: a real package, and a run on GitHub.
 2. Fail-before as a check that runs by itself, without the mutation
-   tool, with the time it takes on a runner split into its parts.
+   tool, with the time it takes on a runner split into its parts. Its
+   expectations are in `experiments/phase4-step2/ACCEPTANCE.md`.
 3. A replay of merged pull requests of public packages, with the rules
    written first, in which the owner sorts what the receipts show. No
    model sorts them.
@@ -1245,3 +1249,12 @@ Triage, for the later stage:
     the review from outside was read: a set of checks for the tool as it
     is, then fail-before by itself, then a replay that the owner sorts
     (see "Phase 4").
+
+2026-12-13:
+
+34. The set of checks of step 1 of Phase 4 is enough to check the next
+    step with, though its rule was not met to the letter in two places:
+    a sentence of its third expectation that was wrong, and one of ten
+    faults that could not be made as worded. The set is not run on
+    GitHub for each pull request for now. Reviews of a change are made
+    with a newer model of the same reviewer from here on.
