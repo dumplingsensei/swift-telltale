@@ -1,0 +1,155 @@
+The final run: the whole set with no fault, in a new clone of this checkout at the last commit
+that changed code, after the case of experiments/phase3-step9/accept.py was changed (section 1 of the
+task) and the faults of Q4 were run. No case was added after Q4.
+
+The commands, from the root of this checkout. <the SwiftMutator binary> is the build of
+experiments/phase1-step2/REPORT.md under .work/tools/ of this checkout, outside the clone.
+
+    mkdir -p .work/phase4-step1/final
+    git clone -q . .work/phase4-step1/final/swift-telltale
+    cd .work/phase4-step1/final/swift-telltale
+    git checkout -q --detach 1fa6487
+    swift build -j 4
+    git status --porcelain
+    python3 regression/run.py run --tool <the SwiftMutator binary>
+    git status --porcelain
+
+The clone's HEAD: 1fa6487a64415a4358b801186e6ca3c9541d4568
+What the clone's folder held before the build (ls -A):
+    .git
+    .github
+    .gitignore
+    AGENTS.md
+    CLAUDE.md
+    LICENSE
+    PLAN.md
+    Package.swift
+    README.md
+    Sources
+    Tests
+    action
+    experiments
+    regression
+
+swift build -j 4: Build complete! (5.56 sec) (exit 0)
+git status --porcelain before the run: 0 lines; after it: 0 lines
+
+== python3 regression/run.py run --tool <the SwiftMutator binary> ==
+as expected  fail-before/printed-quiet  17.7 s
+as expected  fail-before/printed-noticed  19.2 s
+as expected  fail-before/printed-skip  18.6 s
+as expected  fail-before/crash-xctest  18.5 s
+as expected  fail-before/crash-swift-testing  18.4 s
+as expected  fail-before/same-name  18.6 s
+as expected  fail-before/skips-itself  18.6 s
+as expected  fail-before/skips-without  18.6 s
+as expected  fail-before/skips-without-printed  19.0 s
+as expected  fail-before/exits-early  20.6 s
+as expected  fail-before/split-declaration  18.1 s
+as expected  fail-before/tests-in-library  9.7 s
+as expected  fail-before/st-touched  18.2 s
+as expected  fail-before/st-left-out  18.1 s
+as expected  fail-before/odd-declarations  18.1 s
+as expected  fail-before/nested-class  18.5 s
+as expected  fail-before/st-switched-off  18.2 s
+as expected  fail-before/inherited-in-support  10.1 s
+as expected  fail-before/inherited-across-targets  10.1 s
+as expected  fail-before/fixture-outside  17.8 s
+as expected  fail-before/fixture-alone  1.3 s
+as expected  fail-before/root-tests  17.4 s
+as expected  fail-before/failing-with  9.5 s
+as expected  fail-before/tests-not-run  19.1 s
+as expected  fail-before/added-file  17.9 s
+as expected  fail-before/tests-only  1.2 s
+as expected  fail-before/one-left-out  19.2 s
+as expected  fail-before/p3-text-only  1.4 s
+as expected  fail-before/p3-tests-only  1.2 s
+as expected  fail-before/p3-comment-only  17.1 s
+as expected  fail-before/p3-source  17.0 s
+as expected  fail-before/p3-broken-manifest  1.6 s
+as expected  fail-before/fixture  16.2 s
+as expected  mutants/fixture  53.5 s
+as expected  mutants/early  24.1 s
+as expected  mutants/no-coverage  23.4 s
+as expected  mutants/resumed  22.2 s
+as expected  mutants/capture  21.7 s
+as expected  mutants/failing  10.6 s
+as expected  mutants/unblamable  11.6 s
+as expected  mutants/other-baseline  11.4 s
+as expected  mutants/p3-text-only  1.2 s
+as expected  mutants/p3-tests-only  1.3 s
+as expected  mutants/p3-comment-only  11.0 s
+as expected  mutants/p3-source  22.0 s
+as expected  mutants/p3-broken-manifest  2.1 s
+as expected  receipt/p3-text-only  0.0 s
+as expected  receipt/p3-tests-only  0.0 s
+as expected  receipt/p3-comment-only  0.0 s
+as expected  receipt/p3-source  0.0 s
+as expected  receipt/fixture  0.0 s
+as expected  commands/swift-test  7.9 s
+as expected  commands/phase3-step8-check  0.0 s
+as expected  commands/phase3-step9-accept  16.0 s
+
+Time of each case:
+     17.7 s  as expected  fail-before/printed-quiet
+     19.2 s  as expected  fail-before/printed-noticed
+     18.6 s  as expected  fail-before/printed-skip
+     18.5 s  as expected  fail-before/crash-xctest
+     18.4 s  as expected  fail-before/crash-swift-testing
+     18.6 s  as expected  fail-before/same-name
+     18.6 s  as expected  fail-before/skips-itself
+     18.6 s  as expected  fail-before/skips-without
+     19.0 s  as expected  fail-before/skips-without-printed
+     20.6 s  as expected  fail-before/exits-early
+     18.1 s  as expected  fail-before/split-declaration
+      9.7 s  as expected  fail-before/tests-in-library
+     18.2 s  as expected  fail-before/st-touched
+     18.1 s  as expected  fail-before/st-left-out
+     18.1 s  as expected  fail-before/odd-declarations
+     18.5 s  as expected  fail-before/nested-class
+     18.2 s  as expected  fail-before/st-switched-off
+     10.1 s  as expected  fail-before/inherited-in-support
+     10.1 s  as expected  fail-before/inherited-across-targets
+     17.8 s  as expected  fail-before/fixture-outside
+      1.3 s  as expected  fail-before/fixture-alone
+     17.4 s  as expected  fail-before/root-tests
+      9.5 s  as expected  fail-before/failing-with
+     19.1 s  as expected  fail-before/tests-not-run
+     17.9 s  as expected  fail-before/added-file
+      1.2 s  as expected  fail-before/tests-only
+     19.2 s  as expected  fail-before/one-left-out
+      1.4 s  as expected  fail-before/p3-text-only
+      1.2 s  as expected  fail-before/p3-tests-only
+     17.1 s  as expected  fail-before/p3-comment-only
+     17.0 s  as expected  fail-before/p3-source
+      1.6 s  as expected  fail-before/p3-broken-manifest
+     16.2 s  as expected  fail-before/fixture
+     53.5 s  as expected  mutants/fixture
+     24.1 s  as expected  mutants/early
+     23.4 s  as expected  mutants/no-coverage
+     22.2 s  as expected  mutants/resumed
+     21.7 s  as expected  mutants/capture
+     10.6 s  as expected  mutants/failing
+     11.6 s  as expected  mutants/unblamable
+     11.4 s  as expected  mutants/other-baseline
+      1.2 s  as expected  mutants/p3-text-only
+      1.3 s  as expected  mutants/p3-tests-only
+     11.0 s  as expected  mutants/p3-comment-only
+     22.0 s  as expected  mutants/p3-source
+      2.1 s  as expected  mutants/p3-broken-manifest
+      0.0 s  as expected  receipt/p3-text-only
+      0.0 s  as expected  receipt/p3-tests-only
+      0.0 s  as expected  receipt/p3-comment-only
+      0.0 s  as expected  receipt/p3-source
+      0.0 s  as expected  receipt/fixture
+      7.9 s  as expected  commands/swift-test
+      0.0 s  as expected  commands/phase3-step8-check
+     16.0 s  as expected  commands/phase3-step9-accept
+Expected files recorded with: Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+As expected: 54 of 54 cases
+Differ: 0 of 54 cases
+Unknown: 0 of 54 cases
+Time: 724.5 s for 54 cases
+exit 0
+
+The last line, exit N, is the runner's exit status, written after it by the shell.
