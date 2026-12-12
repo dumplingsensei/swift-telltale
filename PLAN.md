@@ -102,10 +102,15 @@ files the tool refuses and files of another commit got none. The
 step's rule is not met to the letter: one part was not tried, the
 owner's approval of a fork's run, since the owner's account opened the
 pull requests (`experiments/phase3-step9/REPORT.md`). The owner left
-step 9 there and set what comes next (decision 33). Phase 4 has begun:
-its step 1 is one set of checks that runs with the tool as it is, in a
-new clone, whose expectations are written and which is not built yet
-(`experiments/phase4-step1/ACCEPTANCE.md`). What an agent is to know before
+step 9 there and set what comes next (decision 33). Phase 4 has begun.
+Its step 1 is built: one command, `regression/run.py`, runs 56 cases
+with the tool as it is and compares each output with a kept file. In a
+new clone 56 of 56 were as expected in 12 minutes, and each of ten
+faults put into the tool made a case differ, 10 of 10. Its rule is not
+met to the letter: one sentence of its third expectation was wrong
+(`experiments/phase4-step1/REPORT.md`). Whether that sentence is read
+as what it was for is the owner's to say; the step after it is
+fail-before by itself. What an agent is to know before
 it works here is committed, in `AGENTS.md` and `CLAUDE.md` (decision
 32). A
 README is added, and a workflow from a fork now waits for the owner's
@@ -1011,8 +1016,14 @@ configuration from the base branch, post one comment that updates in place.
 had asked whether a reviewer does anything with a receipt:
 
 1. One set of checks that runs with the tool as it is, in a new clone,
-   to be run after any change to the tool. Its expectations are in
-   `experiments/phase4-step1/ACCEPTANCE.md`.
+   to be run after any change to the tool. Built (2026-12-13), report in
+   `experiments/phase4-step1/REPORT.md`: `python3 regression/run.py run
+   --tool <swift-mutator>`, 56 cases, about 12 minutes here. 41 of the
+   47 outputs that an earlier step kept are the same bytes now, and
+   each of the other 6 is accounted for by a later step's report. Ten
+   faults of kinds earlier steps found were put in one at a time, and
+   each made a case differ; four of the ten leave `swift test` passing.
+   Not in it: a real package, and a run on GitHub.
 2. Fail-before as a check that runs by itself, without the mutation
    tool, with the time it takes on a runner split into its parts.
 3. A replay of merged pull requests of public packages, with the rules
