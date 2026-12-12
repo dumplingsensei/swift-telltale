@@ -39,6 +39,13 @@ let usage = """
     --tool <path>         The SwiftMutator executable. Or set TELLTALE_SWIFT_MUTATOR.
     --max-attempts <n>    How often to start again without a line whose mutant does not compile. Default: 4.
 
+  For fail-before only:
+    --times <file>        Also write how long each part of the check took, as JSON, in the order they
+                          came: git's commands, the copies of the project, reading the package's
+                          description, each build, each run of the tests, each listing of them, what
+                          is left over, and the whole. It must not be there yet. It is written when
+                          the result is, after it, and changes nothing of the result.
+
   Exit status: 0 if the check gave a result, 1 if it could not, 2 for a mistake in the command.
   """
 
@@ -160,7 +167,7 @@ if let separator = arguments.firstIndex(of: "--") {
 }
 
 let shared = ["--base", "--project", "--work", "--out", "--jobs"]
-let allowed = command == "mutants" ? shared + ["--tool", "--max-attempts"] : shared
+let allowed = command == "mutants" ? shared + ["--tool", "--max-attempts"] : shared + ["--times"]
 var values: [String: String] = [:]
 var index = 0
 while index < arguments.count {
@@ -207,11 +214,38 @@ if values["--out"] != nil {
   else { fail("\(parent) is not a folder that can be written to, so \(out.lastPathComponent) cannot be made there.") }
 }
 
-/// Prints the summary, writes the result, and ends with 0 if the check gave one.
+// The times, like the result, are not written over, and their folder has to be there before anything is built.
+let times = values["--times"].map(url)
+if let times {
+  guard times.path != out.path else { fail("--times and --out name the same file, \(out.path).") }
+  var timesStatus = stat()
+  guard lstat(times.path, &timesStatus) != 0 else {
+    fail("\(times.path) is there already. Remove it, or name another file with --times.")
+  }
+  var isFolder: ObjCBool = false
+  let parent = times.deletingLastPathComponent().path
+  guard FileManager.default.fileExists(atPath: parent, isDirectory: &isFolder), isFolder.boolValue,
+    FileManager.default.isWritableFile(atPath: parent)
+  else { fail("\(parent) is not a folder that can be written to, so \(times.lastPathComponent) cannot be made there.") }
+}
+// The whole of the check is timed from here, if it is to be.
+let clock = times == nil ? nil : CommandClock()
+
+/// Prints the summary, writes the result, and ends with 0 if the check gave one. With --times, the times
+/// are written after the result; if they cannot be, standard error says so, and nothing else changes.
 func finish(summary: String, json: Data, gaveAResult: Bool) -> Never {
   print(summary)
   if let why = createExclusively(out, json) {
     fail("The result was not written to \(out.path): \(why). The summary above is all of it.")
+  }
+  if let times, let clock {
+    do {
+      if let why = createExclusively(times, try clock.times().json()) {
+        FileHandle.standardError.write(Data("The times were not written to \(times.path): \(why).\n".utf8))
+      }
+    } catch {
+      FileHandle.standardError.write(Data("The times were not written to \(times.path): \(error).\n".utf8))
+    }
   }
   print("Result: \(out.path)")
   print("Logs:   \(work.path)")
@@ -242,7 +276,7 @@ do {
   } else {
     let options = FailBeforeOptions(
       project: project, base: base, swift: swift, testArguments: testArguments, jobs: jobs, work: work)
-    let report = try FailBeforeRun(options: options, progress: say).run()
+    let report = try Shell.$clock.withValue(clock) { try FailBeforeRun(options: options, progress: say).run() }
     finish(summary: report.summary(), json: try report.json(), gaveAResult: report.result != .notDeterminable)
   }
 } catch let error as UsageError {

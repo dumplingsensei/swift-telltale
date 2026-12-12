@@ -26,7 +26,16 @@ public enum Shell {
     "GIT_CONFIG_COUNT", "GIT_CONFIG_PARAMETERS", "SWIFTPM_BUILD_DIR",
   ]
 
+  /// Where the time of each command started here is noted, if anywhere. It is bound for the length of a
+  /// check with `Shell.$clock.withValue`, and is then told of every command `run` starts, those of
+  /// `capture` included.
+  @TaskLocal public static var clock: CommandClock?
+
   /// Runs a command to its end, with what it prints written to files.
+  ///
+  /// With a `clock`, its time is noted there. For a run of the tests, both files are read while it runs,
+  /// from where they were read up to, for the line that says the build is complete: what is noted is
+  /// when that line was seen, to within the time between two looks at the command.
   ///
   /// The command gets a process group of its own. After `timeout` seconds
   /// the whole group is asked to stop, and killed `grace` seconds later. When the
@@ -46,6 +55,10 @@ public enum Shell {
     _ executable: String, _ arguments: [String], in directory: URL, output: URL, errors: URL? = nil,
     environment: [String: String] = [:], timeout: TimeInterval, grace: TimeInterval = 10
   ) throws -> CommandResult {
+    let begun = ContinuousClock.now
+    let clock = Self.clock
+    var watch = clock.map { $0.timesBuild(executable, arguments) } == true
+      ? LineWatch(files: [output] + (errors.map { [$0] } ?? []), test: CommandClock.saysBuildComplete) : nil
     var actions: posix_spawn_file_actions_t?
     posix_spawn_file_actions_init(&actions)
     defer { posix_spawn_file_actions_destroy(&actions) }
@@ -99,11 +112,57 @@ public enum Shell {
         kill(-pid, SIGTERM)
         killAt = now.addingTimeInterval(grace)
       }
+      watch?.look()
       usleep(50_000)
     }
+    watch?.look(toTheEnd: true)
     let signal = status & 0x7f
     let code = signal == 0 ? (status >> 8) & 0xff : 128 + signal
-    return CommandResult(status: code, timedOut: timedOut, seconds: Date().timeIntervalSince(start))
+    let result = CommandResult(status: code, timedOut: timedOut, seconds: Date().timeIntervalSince(start))
+    clock?.ran(executable, arguments, from: begun, to: .now, built: watch?.seen)
+    return result
+  }
+
+  /// Reads files that a command is writing, from where it read up to, for the first whole line that
+  /// passes a test, and notes when it saw it.
+  struct LineWatch {
+    struct File {
+      let url: URL
+      var handle: FileHandle?
+      /// What was read after the last line end.
+      var rest = Data()
+    }
+
+    var files: [File]
+    let test: (String) -> Bool
+    private(set) var seen: ContinuousClock.Instant?
+
+    init(files: [URL], test: @escaping (String) -> Bool) {
+      self.files = files.map { File(url: $0) }
+      self.test = test
+    }
+
+    /// Reads what was written since the last look. With `toTheEnd`, the command has ended, and what is
+    /// after the last line end is a line too.
+    mutating func look(toTheEnd: Bool = false) {
+      guard seen == nil else { return }
+      for index in files.indices {
+        if files[index].handle == nil { files[index].handle = try? FileHandle(forReadingFrom: files[index].url) }
+        guard let handle = files[index].handle else { continue }
+        var text = files[index].rest
+        if let more = try? handle.readToEnd() { text.append(more) }
+        var lines = text.split(separator: UInt8(ascii: "\n"), omittingEmptySubsequences: false)
+        // A line with no end yet is kept for the next look, unless it is long past any line looked for.
+        let last = toTheEnd ? Data() : Data(lines.removeLast())
+        files[index].rest = last.count > 65_536 ? Data() : last
+        if toTheEnd { try? handle.close() }
+        for line in lines where test(String(decoding: line.last == UInt8(ascii: "\r") ? line.dropLast() : line, as: UTF8.self)) {
+          seen = .now
+          files.forEach { try? $0.handle?.close() }
+          return
+        }
+      }
+    }
   }
 
   /// Runs a short command and returns what it printed, as bytes. It throws
