@@ -65,14 +65,14 @@ spec.loader.exec_module(regression)
 regression.WORK = WORK / "regression-helpers"
 
 TIMES_NAMES = {"git", "clone", "describe", "build", "tests", "list", "other", "leftOver"}
-MACHINE_PATH = re.compile(r"/(Users|Volumes|private|var/folders|home)/|/tmp/")
+MACHINE_PATH = re.compile(r"/(Users|Volumes|private|var/folders|home|opt)/|/tmp/")
 
 
 class Paths:
     """Sets the paths of this machine aside in what is kept."""
 
     def __init__(self, tool):
-        self.pairs = []
+        self.pairs = [(os.path.realpath(sys.executable), "python3"), (sys.executable, "python3")]
         if tool:
             self.pairs.append((str(tool), "<the SwiftMutator binary>"))
         self.pairs += [(str(WORK), "<work>"), (str(ROOT), "<checkout>"), (str(Path.home()), "<home>"),
