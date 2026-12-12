@@ -1,0 +1,87 @@
+{
+  "attempts" : [
+    {
+      "ended" : "ran",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "sameInInstrumentedBuild" : true,
+    "skipped" : 0,
+    "tests" : 155
+  },
+  "commit" : "4f091385f8bf7873b8a2c12776a392a26a6a4e9c",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 6,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 7,
+      "changedInTestFiles" : 5,
+      "withMutants" : 1,
+      "withoutMutants" : 0
+    },
+    "mutants" : {
+      "killed" : 2,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 2
+    }
+  },
+  "coverage" : {
+    "filesNotUsed" : [
+
+    ],
+    "read" : true
+  },
+  "files" : [
+    {
+      "changedLines" : 7,
+      "lines" : [
+        {
+          "line" : 55,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "lines[index].trimmingCharacters(in: .whitespaces) == \"} else {\"",
+              "blockEntered" : true,
+              "column" : 10,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "false",
+              "before" : "lines[index].trimmingCharacters(in: .whitespaces) == \"} else {\"",
+              "blockEntered" : true,
+              "column" : 73,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "if lines[index].trimmingCharacters(in: .whitespaces) == \"} else {\" { return nil }"
+        }
+      ],
+      "linesWithoutMutants" : [
+
+      ],
+      "path" : "Sources/TelltaleCore/Blame.swift"
+    }
+  ],
+  "mergeBase" : "608e29883b2ac2806f17e38226d6dc8db2b4c2d7",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+
+  ],
+  "tool" : {
+    "executableSHA256" : "781e334880b82dec32b4afe0dc596d444fb1ca825079855070388897e6ee2e29",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407",
+    "version" : "0.1.0"
+  }
+}

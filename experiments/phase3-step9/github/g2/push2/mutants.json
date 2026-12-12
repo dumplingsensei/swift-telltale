@@ -1,0 +1,174 @@
+{
+  "attempts" : [
+    {
+      "ended" : "ran",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "sameInInstrumentedBuild" : true,
+    "skipped" : 0,
+    "tests" : 156
+  },
+  "commit" : "e42d5f9b1f803e9265dd0f5db14d504f1b155f7f",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 7,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 9,
+      "changedInTestFiles" : 9,
+      "withMutants" : 2,
+      "withoutMutants" : 0
+    },
+    "mutants" : {
+      "killed" : 8,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 3,
+      "testedButNotReported" : 0,
+      "total" : 11
+    }
+  },
+  "coverage" : {
+    "filesNotUsed" : [
+
+    ],
+    "read" : true
+  },
+  "files" : [
+    {
+      "changedLines" : 9,
+      "lines" : [
+        {
+          "line" : 54,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "line >= 2",
+              "blockEntered" : true,
+              "column" : 11,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : ">",
+              "before" : ">=",
+              "blockEntered" : true,
+              "column" : 16,
+              "mutationOperator" : "RelationalBoundary",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "==",
+              "before" : ">=",
+              "blockEntered" : true,
+              "column" : 16,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "true",
+              "before" : "line <= lines.count",
+              "blockEntered" : true,
+              "column" : 22,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "<",
+              "before" : "<=",
+              "blockEntered" : true,
+              "column" : 27,
+              "mutationOperator" : "RelationalBoundary",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "==",
+              "before" : "<=",
+              "blockEntered" : true,
+              "column" : 27,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "true",
+              "before" : "lines[line - 1].firstMatch(of: pattern) == nil",
+              "blockEntered" : true,
+              "column" : 43,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "+",
+              "before" : "-",
+              "blockEntered" : true,
+              "column" : 54,
+              "mutationOperator" : "ChangeArithmeticOperator",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "false",
+              "before" : "lines[line - 1].firstMatch(of: pattern) == nil",
+              "blockEntered" : true,
+              "column" : 89,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "guard line >= 2, line <= lines.count, lines[line - 1].firstMatch(of: pattern) == nil else { return nil }"
+        },
+        {
+          "line" : 56,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "lines[index].trimmingCharacters(in: .whitespaces) == \"} else {\"",
+              "blockEntered" : true,
+              "column" : 10,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "false",
+              "before" : "lines[index].trimmingCharacters(in: .whitespaces) == \"} else {\"",
+              "blockEntered" : true,
+              "column" : 73,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "if lines[index].trimmingCharacters(in: .whitespaces) == \"} else {\" { return nil }"
+        }
+      ],
+      "linesWithoutMutants" : [
+
+      ],
+      "path" : "Sources/TelltaleCore/Blame.swift"
+    }
+  ],
+  "mergeBase" : "608e29883b2ac2806f17e38226d6dc8db2b4c2d7",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+
+  ],
+  "tool" : {
+    "executableSHA256" : "781e334880b82dec32b4afe0dc596d444fb1ca825079855070388897e6ee2e29",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407",
+    "version" : "0.1.0"
+  }
+}

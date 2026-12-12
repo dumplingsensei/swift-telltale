@@ -93,10 +93,14 @@ longer runs (`experiments/phase3-step8/REPORT.md`). Step 9 is pull
 requests from forks (decision 31): the pull request's own run keeps the
 checks' outputs, and a second run of the default branch makes the
 receipt from them and posts it. The code had two reviews and is
-merged; its eight expectations for this machine pass
-(`experiments/phase3-step9/ACCEPTANCE.md`, with what the reviews
-changed). Its four on GitHub are not run yet: three of them wait for a
-fork that is not the owner's account. What an agent is to know before
+merged; its eight expectations for this machine pass. On GitHub, with a
+fork in an organisation the owner made, a fork's pull request got its
+receipt as one comment, the same bytes as a receipt made here from its
+run's files, and made-up files of a fork put nothing outside a code
+span in 4 of 4 cases as GitHub rendered them. One part was not tried:
+the owner's approval of a fork's run, since the owner's account opened
+the pull requests (`experiments/phase3-step9/REPORT.md`). Step 9 is
+done; what comes next is the owner's to say. What an agent is to know before
 it works here is committed, in `AGENTS.md` and `CLAUDE.md` (decision
 32). A
 README is added, and a workflow from a fork now waits for the owner's
