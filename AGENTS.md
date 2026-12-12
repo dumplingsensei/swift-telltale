@@ -93,9 +93,10 @@ It needs a Swift toolchain, this checkout's build of telltale, the
 SwiftMutator binary below for the cases that use it (without `--tool`
 those cases, and the receipts made from their outputs, are unknown and
 the run ends with 1; the cases of `telltale mutants` that use a stand-in
-need none), and `cmark-gfm` on PATH for its case of
-`experiments/phase3-step9/accept.py`. It needs no network and no clone
-of another package. Its 56 cases took 12 minutes (720.4 s) in a new
+need none), and `cmark-gfm` on PATH and macOS's `sandbox-exec` for its
+case of `experiments/phase3-step9/accept.py` (without either, that case
+is unknown). It needs no network and no clone
+of another package. Its 56 cases took 12 minutes (735.2 s) in a new
 clone here, with four jobs. It ends with 0 only if every case is as
 expected, and leaves `git status` as it was
 (`experiments/phase4-step1/REPORT.md`).
