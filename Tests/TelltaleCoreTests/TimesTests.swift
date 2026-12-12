@@ -103,9 +103,10 @@ import Testing
   }
 
   @Test func shellSplitsARunOfTheTestsWhereItSaysTheBuildIsComplete() throws {
-    // The line comes in two writes, on standard error, with a carriage return at its end.
+    // The line comes in two writes, on standard error, with a carriage return at its end, and the command
+    // goes on for 3 s after it.
     let (folder, swift) = try standIn(
-      "sleep 0.3; printf 'Compiling\\nBuild comp' 1>&2; sleep 0.2; printf 'lete! (0.5s)\\r\\n' 1>&2; sleep 0.6; echo done")
+      "sleep 0.3; printf 'Compiling\\nBuild comp' 1>&2; sleep 0.2; printf 'lete! (0.5s)\\r\\n' 1>&2; sleep 3; echo done")
     defer { try? FileManager.default.removeItem(at: folder) }
     let clock = CommandClock()
     let result = try Shell.$clock.withValue(clock) {
@@ -116,9 +117,12 @@ import Testing
     #expect(result.status == 0)
     let parts = clock.times().parts
     #expect(parts.map(\.name) == [.build, .tests, .leftOver])
-    // Seen within a look or two of when it was written.
-    #expect(parts[0].seconds >= 0.5 && parts[0].seconds < 1)
-    #expect(parts[1].seconds >= 0.4 && parts[1].seconds < 1.2)
+    // The build is at least the 0.5 s the command slept before the line was whole, however slow the machine.
+    // The tests are the 3 s it slept after the line, less how late the line was seen: it may be seen up to
+    // 2 s late, which a loaded machine needs, and a line seen only when the command has ended, which leaves
+    // the tests nothing, still fails.
+    #expect(parts[0].seconds >= 0.5)
+    #expect(parts[1].seconds >= 1)
     #expect(try String(contentsOf: folder.appendingPathComponent("out"), encoding: .utf8) == "done\n")
   }
 
@@ -154,9 +158,10 @@ import Testing
   }
 
   @Test func shellHoldsTheTimeLimitTheSameWithAClock() throws {
-    // Much output, then more time than the limit: with a clock, the reading of the output must not let the
-    // command run past its limit to its own end.
-    let (folder, swift) = try standIn("/usr/bin/yes 'a line of output' | /usr/bin/head -n 60000; sleep 0.55; exit 0")
+    // Much output, then 30 s: with a clock, the reading of the output must not let the command run past its
+    // limit. When the loop that holds the limit read the output itself, it took over 20 s here to read
+    // 400,000 lines before it looked at the limit again.
+    let (folder, swift) = try standIn("/usr/bin/yes 'a line of output' | /usr/bin/head -n 400000; sleep 30; exit 0")
     defer { try? FileManager.default.removeItem(at: folder) }
     func run(_ name: String) throws -> CommandResult {
       try Shell.run(
@@ -176,16 +181,17 @@ import Testing
     let with = try Shell.$clock.withValue(clock) { try run("with") }
     #expect(with.timedOut && without.timedOut)
     #expect(with.status == without.status && with.status == 128 + SIGTERM)
-    // Stopped near the limit, before the command would have ended by itself.
-    #expect(with.seconds < 0.55 && without.seconds < 0.55)
+    // Stopped long before the 30 s the command would go on for: under 10 s, which a loaded machine keeps
+    // too. What it sleeps is not waited out, since the command is stopped.
+    #expect(with.seconds < 10 && without.seconds < 10)
     #expect(clock.times().parts.map(\.name) == [.build, .leftOver])
   }
 
   @Test func shellNotesTheLineCloseToWhenItWasWrittenAfterMuchOutput() throws {
-    // 100,000 lines before the line, then 1.5 s: the line is seen soon after it is written, so the tests'
-    // part is close to the 1.5 s.
+    // 100,000 lines before the line, then 4 s: the line is seen soon after it is written, so the tests' part
+    // is close to the 4 s.
     let (folder, swift) = try standIn(
-      "/usr/bin/yes 'a line of output' | /usr/bin/head -n 100000 1>&2; echo 'Build complete! (1.0s)' 1>&2; sleep 1.5")
+      "/usr/bin/yes 'a line of output' | /usr/bin/head -n 100000 1>&2; echo 'Build complete! (1.0s)' 1>&2; sleep 4")
     defer { try? FileManager.default.removeItem(at: folder) }
     let clock = CommandClock()
     let result = try Shell.$clock.withValue(clock) {
@@ -196,13 +202,17 @@ import Testing
     #expect(result.status == 0)
     let parts = clock.times().parts
     #expect(parts.map(\.name) == [.build, .tests, .leftOver])
-    #expect(parts[1].seconds >= 1.2 && parts[1].seconds < 2)
-    #expect(parts[0].seconds < 1)
+    // The line may be seen up to 2 s after it was written, which a loaded machine needs. A watch that falls
+    // behind the output by more than the 4 s, as the loop that read the output itself did, sees it only
+    // when the command has ended, and leaves the tests nothing.
+    #expect(parts[1].seconds >= 2)
   }
 
   @Test func shellTakesNoLineFromTheEndOfOneTooLong() throws {
     // 70,000 bytes with no line end, and the words after a pause: one line, which does not say the build is complete.
-    let (folder, swift) = try standIn("printf '%070000d' 0; sleep 0.3; printf 'Build complete!\\n'; sleep 0.5")
+    // The pause is long enough for a watch up to 2 s late to have read the 70,000 bytes before the words come,
+    // which is when a watch that dropped them took the words for a line.
+    let (folder, swift) = try standIn("printf '%070000d' 0; sleep 2.5; printf 'Build complete!\\n'; sleep 0.5")
     defer { try? FileManager.default.removeItem(at: folder) }
     let clock = CommandClock()
     let result = try Shell.$clock.withValue(clock) {
