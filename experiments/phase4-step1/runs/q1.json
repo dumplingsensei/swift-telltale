@@ -1,0 +1,581 @@
+{
+ "compared": 47,
+ "of them, with an output file kept by an earlier step": 46,
+ "of them, compared by their exit status alone, since neither then nor now is there an output": 1,
+ "of them, with an output only then or only now": 0,
+ "same": 41,
+ "differ": 6,
+ "differ, every difference accounted for": 6,
+ "differ, with a difference no report accounts for": 0,
+ "cases with a difference no report accounts for": [],
+ "set aside": "the commit and merge base of each output (in a receipt, their first nine characters), and the hash of the mutation tool's binary",
+ "cases": [
+  {
+   "case": "fail-before/printed-quiet",
+   "kept": "experiments/phase1-step9/outputs/printed-quiet.json",
+   "exit status": {
+    "then": 0,
+    "now": 0
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "fail-before/printed-noticed",
+   "kept": "experiments/phase1-step9/outputs/printed-noticed.json",
+   "exit status": {
+    "then": 0,
+    "now": 0
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "fail-before/printed-skip",
+   "kept": "experiments/phase1-step9/outputs/printed-skip.json",
+   "exit status": {
+    "then": 1,
+    "now": 1
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "fail-before/crash-xctest",
+   "kept": "experiments/phase1-step9/outputs/crash-xctest.json",
+   "exit status": {
+    "then": 0,
+    "now": 0
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "fail-before/crash-swift-testing",
+   "kept": "experiments/phase1-step9/outputs/crash-swift-testing.json",
+   "exit status": {
+    "then": 1,
+    "now": 1
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "fail-before/same-name",
+   "kept": "experiments/phase1-step9/outputs/same-name.json",
+   "exit status": {
+    "then": 0,
+    "now": 0
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "fail-before/skips-itself",
+   "kept": "experiments/phase1-step9/outputs/skips-itself.json",
+   "exit status": {
+    "then": 1,
+    "now": 1
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "fail-before/skips-without",
+   "kept": "experiments/phase1-step9/outputs/skips-without.json",
+   "exit status": {
+    "then": 1,
+    "now": 1
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "fail-before/skips-without-printed",
+   "kept": "experiments/phase1-step9/outputs/skips-without-printed.json",
+   "exit status": {
+    "then": 1,
+    "now": 1
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "fail-before/exits-early",
+   "kept": "experiments/phase1-step9/outputs/exits-early.json",
+   "exit status": {
+    "then": 1,
+    "now": 1
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "fail-before/split-declaration",
+   "kept": "experiments/phase1-step9/outputs/split-declaration.json",
+   "exit status": {
+    "then": 1,
+    "now": 1
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "fail-before/tests-in-library",
+   "kept": "experiments/phase1-step9/outputs/tests-in-library.json",
+   "exit status": {
+    "then": 1,
+    "now": 1
+   },
+   "compared by": "the bytes of the output",
+   "result": "differs",
+   "differences": [
+    {
+     "field": "reason",
+     "then": "the change touches Sources/Lib/Lib.swift, which is no test target's, and it names XCTest or Testing in its code, as test code does (1 of the 1 files to undo are such). Undone, it could make other tests of those that are kept, so the two runs would not be known to be of the same tests",
+     "now": "the change touches Sources/Lib/Lib.swift, which is no test target's, and it names XCTest or Testing in an import, as test code does (1 of the 1 files to undo are such). Undone, it could make other tests of those that are kept, so the two runs would not be known to be of the same tests",
+     "accounted for by": "step 1 of Phase 3 (experiments/phase3/REPORT.md, 'Test code is told by an import'): the reason says 'names XCTest or Testing in an import' since then; experiments/phase3-step3/REPORT.md ('The words of one reason') found the same difference in these three outputs"
+    }
+   ]
+  },
+  {
+   "case": "fail-before/st-touched",
+   "kept": "experiments/phase1-step9/outputs/st-touched.json",
+   "exit status": {
+    "then": 0,
+    "now": 0
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "fail-before/st-left-out",
+   "kept": "experiments/phase1-step9/outputs/st-left-out.json",
+   "exit status": {
+    "then": 1,
+    "now": 1
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "fail-before/odd-declarations",
+   "kept": "experiments/phase1-step9/outputs/odd-declarations.json",
+   "exit status": {
+    "then": 1,
+    "now": 1
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "fail-before/nested-class",
+   "kept": "experiments/phase1-step9/outputs/nested-class.json",
+   "exit status": {
+    "then": 1,
+    "now": 1
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "fail-before/st-switched-off",
+   "kept": "experiments/phase1-step9/outputs/st-switched-off.json",
+   "exit status": {
+    "then": 1,
+    "now": 1
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "fail-before/inherited-in-support",
+   "kept": "experiments/phase1-step9/outputs/inherited-in-support.json",
+   "exit status": {
+    "then": 1,
+    "now": 1
+   },
+   "compared by": "the bytes of the output",
+   "result": "differs",
+   "differences": [
+    {
+     "field": "reason",
+     "then": "the change touches Sources/Support/Shared.swift, which is no test target's, and its target Support has a file that names XCTest or Testing, as test code does (Sources/Support/Root.swift), which this file can be part of (1 of the 1 files to undo are such). Undone, it could make other tests of those that are kept, so the two runs would not be known to be of the same tests",
+     "now": "the change touches Sources/Support/Shared.swift, which is no test target's, and its target Support has a file that names XCTest or Testing in an import, as test code does (Sources/Support/Root.swift), which this file can be part of (1 of the 1 files to undo are such). Undone, it could make other tests of those that are kept, so the two runs would not be known to be of the same tests",
+     "accounted for by": "step 1 of Phase 3 (experiments/phase3/REPORT.md, 'Test code is told by an import'): the reason says 'names XCTest or Testing in an import' since then; experiments/phase3-step3/REPORT.md ('The words of one reason') found the same difference in these three outputs"
+    }
+   ]
+  },
+  {
+   "case": "fail-before/inherited-across-targets",
+   "kept": "experiments/phase1-step9/outputs/inherited-across-targets.json",
+   "exit status": {
+    "then": 1,
+    "now": 1
+   },
+   "compared by": "the bytes of the output",
+   "result": "differs",
+   "differences": [
+    {
+     "field": "reason",
+     "then": "the change touches Sources/Checks/Shared.swift, which is no test target's, and Base, a target that its target Checks depends on, has a file that names XCTest or Testing, as test code does (Sources/Base/Root.swift), which this file can be part of (1 of the 1 files to undo are such). Undone, it could make other tests of those that are kept, so the two runs would not be known to be of the same tests",
+     "now": "the change touches Sources/Checks/Shared.swift, which is no test target's, and Base, a target that its target Checks depends on, has a file that names XCTest or Testing in an import, as test code does (Sources/Base/Root.swift), which this file can be part of (1 of the 1 files to undo are such). Undone, it could make other tests of those that are kept, so the two runs would not be known to be of the same tests",
+     "accounted for by": "step 1 of Phase 3 (experiments/phase3/REPORT.md, 'Test code is told by an import'): the reason says 'names XCTest or Testing in an import' since then; experiments/phase3-step3/REPORT.md ('The words of one reason') found the same difference in these three outputs"
+    }
+   ]
+  },
+  {
+   "case": "fail-before/fixture-outside",
+   "kept": "experiments/phase1-step9/outputs/fixture-outside.json",
+   "exit status": {
+    "then": 0,
+    "now": 0
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "fail-before/fixture-alone",
+   "kept": "experiments/phase1-step9/outputs/fixture-alone.json",
+   "exit status": {
+    "then": 1,
+    "now": 1
+   },
+   "compared by": "the bytes of the output",
+   "result": "differs",
+   "differences": [
+    {
+     "field": "tests.passedWithTheChange",
+     "then": 7,
+     "now": 0,
+     "accounted for by": "step 3 of Phase 3 (experiments/phase3-step3/REPORT.md): a change with nothing to undo is not built and counts 0 of 0 tests; that report names it for this output ('The count of tests of a fixture changed alone' and 'of a change to tests only')"
+    },
+    {
+     "field": "tests.withTheChange",
+     "then": 7,
+     "now": 0,
+     "accounted for by": "step 3 of Phase 3 (experiments/phase3-step3/REPORT.md): a change with nothing to undo is not built and counts 0 of 0 tests; that report names it for this output ('The count of tests of a fixture changed alone' and 'of a change to tests only')"
+    }
+   ]
+  },
+  {
+   "case": "fail-before/root-tests",
+   "kept": "experiments/phase1-step9/outputs/root-tests.json",
+   "exit status": {
+    "then": 0,
+    "now": 0
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "fail-before/failing-with",
+   "kept": "experiments/phase1-step9/outputs/failing-with.json",
+   "exit status": {
+    "then": 1,
+    "now": 1
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "fail-before/tests-not-run",
+   "kept": "experiments/phase1-step9/outputs/tests-not-run.json",
+   "exit status": {
+    "then": 1,
+    "now": 1
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "fail-before/added-file",
+   "kept": "experiments/phase1-step9/outputs/added-file.json",
+   "exit status": {
+    "then": 0,
+    "now": 0
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "fail-before/tests-only",
+   "kept": "experiments/phase1-step9/outputs/tests-only.json",
+   "exit status": {
+    "then": 1,
+    "now": 1
+   },
+   "compared by": "the bytes of the output",
+   "result": "differs",
+   "differences": [
+    {
+     "field": "tests.passedWithTheChange",
+     "then": 3,
+     "now": 0,
+     "accounted for by": "step 3 of Phase 3 (experiments/phase3-step3/REPORT.md): a change with nothing to undo is not built and counts 0 of 0 tests; that report names it for this output ('The count of tests of a fixture changed alone' and 'of a change to tests only')"
+    },
+    {
+     "field": "tests.withTheChange",
+     "then": 3,
+     "now": 0,
+     "accounted for by": "step 3 of Phase 3 (experiments/phase3-step3/REPORT.md): a change with nothing to undo is not built and counts 0 of 0 tests; that report names it for this output ('The count of tests of a fixture changed alone' and 'of a change to tests only')"
+    }
+   ]
+  },
+  {
+   "case": "fail-before/one-left-out",
+   "kept": "experiments/phase1-step9/outputs/one-left-out.json",
+   "exit status": {
+    "then": 1,
+    "now": 1
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "mutants/fixture",
+   "kept": "experiments/phase1-step4/outputs/fixture.json",
+   "exit status": {
+    "then": 0,
+    "now": 0
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "mutants/early",
+   "kept": "experiments/phase1-step4/outputs/early.json",
+   "exit status": {
+    "then": 0,
+    "now": 0
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "mutants/no-coverage",
+   "kept": "experiments/phase1-step4/outputs/no-coverage.json",
+   "exit status": {
+    "then": 0,
+    "now": 0
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "mutants/resumed",
+   "kept": "experiments/phase1-step4/outputs/resumed.json",
+   "exit status": {
+    "then": 0,
+    "now": 0
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "mutants/capture",
+   "kept": "experiments/phase1-step4/outputs/capture.json",
+   "exit status": {
+    "then": 0,
+    "now": 0
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "mutants/failing",
+   "kept": "experiments/phase1-step4/outputs/failing.json",
+   "exit status": {
+    "then": 1,
+    "now": 1
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "mutants/unblamable",
+   "kept": "experiments/phase1-step4/outputs/unblamable.json",
+   "exit status": {
+    "then": 1,
+    "now": 1
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "mutants/other-baseline",
+   "kept": "experiments/phase1-step4/outputs/other-baseline.json",
+   "exit status": {
+    "then": 1,
+    "now": 1
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "fail-before/p3-text-only",
+   "kept": "experiments/phase3-step3/outputs/text-only.fail-before.json",
+   "exit status": {
+    "then": 1,
+    "now": 1
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "mutants/p3-text-only",
+   "kept": "experiments/phase3-step3/outputs/text-only.mutants.json",
+   "exit status": {
+    "then": 0,
+    "now": 0
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "fail-before/p3-tests-only",
+   "kept": "experiments/phase3-step3/outputs/tests-only.fail-before.json",
+   "exit status": {
+    "then": 1,
+    "now": 1
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "mutants/p3-tests-only",
+   "kept": "experiments/phase3-step3/outputs/tests-only.mutants.json",
+   "exit status": {
+    "then": 0,
+    "now": 0
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "fail-before/p3-comment-only",
+   "kept": "experiments/phase3-step3/outputs/comment-only.fail-before.json",
+   "exit status": {
+    "then": 0,
+    "now": 0
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "mutants/p3-comment-only",
+   "kept": "experiments/phase3-step3/outputs/comment-only.mutants.json",
+   "exit status": {
+    "then": 0,
+    "now": 0
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "fail-before/p3-source",
+   "kept": "experiments/phase3-step3/outputs/source.fail-before.json",
+   "exit status": {
+    "then": 0,
+    "now": 0
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "mutants/p3-source",
+   "kept": "experiments/phase3-step3/outputs/source.mutants.json",
+   "exit status": {
+    "then": 0,
+    "now": 0
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "fail-before/p3-broken-manifest",
+   "kept": "experiments/phase3-step3/outputs/broken-manifest.fail-before.json",
+   "exit status": {
+    "then": 1,
+    "now": 1
+   },
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "mutants/p3-broken-manifest",
+   "kept": "experiments/phase3-step3/outputs/broken-manifest.mutants.json",
+   "exit status": {
+    "then": 2,
+    "now": 2
+   },
+   "compared by": "the exit status alone: there is no output then or now",
+   "kept output": "none: the earlier step kept no output for this run",
+   "note": "the earlier run's record says it ended with 2 and kept no output",
+   "result": "same",
+   "differences": []
+  },
+  {
+   "case": "receipt/p3-text-only",
+   "kept": "experiments/phase3-step3/outputs/text-only.receipt.md",
+   "exit status": "not recorded then",
+   "compared by": "the bytes of the output",
+   "result": "differs",
+   "differences": [
+    {
+     "field": "line 7",
+     "then": "**Not determinable.** `the change touches no file but tests, manifests and files that are no target's, so there is nothing` `to undo`",
+     "now": "**Not determinable.** `the change touches no file but tests, manifests and files that are no target's, so there is nothing to undo`",
+     "accounted for by": "step 5 of Phase 3 (experiments/phase3-step5/REPORT.md): the reason of a change with nothing to undo is one code span where its line fits; in the receipts of steps 3 and 4 it was two spans"
+    }
+   ]
+  },
+  {
+   "case": "receipt/p3-tests-only",
+   "kept": "experiments/phase3-step3/outputs/tests-only.receipt.md",
+   "exit status": "not recorded then",
+   "compared by": "the bytes of the output",
+   "result": "same",
+   "differences": []
+  }
+ ]
+}

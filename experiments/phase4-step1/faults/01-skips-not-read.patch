@@ -1,0 +1,12 @@
+diff --git a/Sources/TelltaleCore/TestReport.swift b/Sources/TelltaleCore/TestReport.swift
+index 2260de3..29cabb6 100644
+--- a/Sources/TelltaleCore/TestReport.swift
++++ b/Sources/TelltaleCore/TestReport.swift
+@@ -120,7 +120,6 @@ public struct TestReport: Equatable, Sendable {
+         report.read.insert(library)
+         if library == .xctest, let console {
+           let passed = Set(cases.filter { $0.outcome == .passed }.map(\.name))
+-          report.saidSkipped = xctests(saidToBe: "skipped", inConsole: console).intersection(passed)
+           report.saidPassed = xctests(saidToBe: "passed", inConsole: console).intersection(passed)
+         }
+       } catch let error as Unusable {

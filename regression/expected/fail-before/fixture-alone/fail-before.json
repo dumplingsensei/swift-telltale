@@ -1,0 +1,33 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "82ba188915d817089bb105765d2d11fbeecee924",
+  "filesKept" : [
+    {
+      "path" : "Fixtures/expected.txt",
+      "why" : "noTarget"
+    }
+  ],
+  "filesPutBack" : [
+
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "aed83959b7532cb9ffe65aa2aff6c8760fe6501a",
+  "reason" : "the change touches no file but tests, manifests and files that are no target's, so there is nothing to undo",
+  "result" : "notDeterminable",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 0,
+    "withTheChange" : 0
+  }
+}

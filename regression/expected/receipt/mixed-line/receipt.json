@@ -1,0 +1,125 @@
+{
+  "commit" : "1234567890abcdef1234567890abcdef12345678",
+  "mergeBase" : "fedcba0987654321fedcba0987654321fedcba09",
+  "schema" : "telltale.receipt/2",
+  "testArguments" : [
+
+  ],
+  "withEachLineChanged" : {
+    "coverageRead" : true,
+    "judged" : true,
+    "lines" : {
+      "blankOrComment" : 3,
+      "changed" : 19,
+      "notDeterminable" : 1,
+      "proven" : 1,
+      "unnoticed" : 2,
+      "withMutants" : 4,
+      "withoutMutants" : 12
+    },
+    "mutants" : {
+      "killed" : 4,
+      "notDeterminable" : 3,
+      "notReached" : 1,
+      "survived" : 1,
+      "testedButNotReported" : 0,
+      "total" : 9
+    },
+    "notDeterminable" : [
+      {
+        "changes" : [
+          {
+            "after" : "<=",
+            "before" : "<",
+            "blockEntered" : true,
+            "column" : 5,
+            "detail" : "the tool reports a build error for it",
+            "ranInBaseline" : true,
+            "reason" : "buildError",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 10,
+        "path" : "Sources/Lib/Lib.swift",
+        "text" : "a < b ? a : b"
+      }
+    ],
+    "proven" : [
+      {
+        "line" : 14,
+        "path" : "Sources/Lib/Lib.swift"
+      }
+    ],
+    "unnoticed" : [
+      {
+        "changes" : [
+          {
+            "after" : "<=",
+            "before" : "<",
+            "blockEntered" : true,
+            "column" : 13,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          },
+          {
+            "after" : "true",
+            "before" : "a.value < b.value",
+            "blockEntered" : true,
+            "column" : 22,
+            "detail" : "its test run was stopped at the time limit of 20 s",
+            "ranInBaseline" : true,
+            "reason" : "timedOut",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 5,
+        "path" : "Sources/Lib/Lib.swift",
+        "text" : "a.value < b.value"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "/",
+            "before" : "*",
+            "blockEntered" : false,
+            "column" : 5,
+            "ranInBaseline" : false,
+            "verdict" : "notReached"
+          },
+          {
+            "after" : "0",
+            "before" : "x * 2",
+            "column" : 3,
+            "detail" : "a test run failed, but the changed code is not recorded as having run",
+            "ranInBaseline" : false,
+            "reason" : "failedButNotRecordedAsRun",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 18,
+        "path" : "Sources/Lib/Lib.swift",
+        "text" : "x * 2"
+      }
+    ]
+  },
+  "withoutTheChange" : {
+    "buildErrors" : [
+
+    ],
+    "filesKept" : 1,
+    "filesKeptOfNoTarget" : [
+
+    ],
+    "filesUndone" : 1,
+    "result" : "testsNotice",
+    "tests" : {
+      "failWithoutIt" : [
+        "-[LibTests.LibTests testLower]",
+        "-[LibTests.LibTests testTotal]"
+      ],
+      "notReportedWithoutIt" : 0,
+      "passedWithTheChange" : 4,
+      "withTheChange" : 4
+    }
+  }
+}

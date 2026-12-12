@@ -1,0 +1,15 @@
+diff --git a/Sources/TelltaleCore/FailBefore.swift b/Sources/TelltaleCore/FailBefore.swift
+index 48fb043..78ce9e5 100644
+--- a/Sources/TelltaleCore/FailBefore.swift
++++ b/Sources/TelltaleCore/FailBefore.swift
+@@ -228,8 +228,8 @@ public struct FailBeforeRun {
+           plan.kept.append(.init(path: change.path, why: "test"))
+           plan.touched.append(TouchedTests(module: target.module, file: change.path))
+         case .noTarget:
+-          // What it is for is not known, so it is not undone, and the output says that it was kept.
+-          plan.kept.append(.init(path: change.path, why: "noTarget"))
++          plan.undo.append(change.path)
++          if change.status == "A" { plan.removed.append(change.path) } else { plan.putBack.append(change.path) }
+         case .notTests:
+           // Test code that is not a test target's: a class that tests inherit from, a test declared beside
+           // the code. Undone, it makes other tests of the ones that are kept. It can be in this file. Or

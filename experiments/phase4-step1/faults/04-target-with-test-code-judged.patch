@@ -1,0 +1,36 @@
+diff --git a/Sources/TelltaleCore/FailBefore.swift b/Sources/TelltaleCore/FailBefore.swift
+index 48fb043..b68dd7b 100644
+--- a/Sources/TelltaleCore/FailBefore.swift
++++ b/Sources/TelltaleCore/FailBefore.swift
+@@ -206,8 +206,6 @@ public struct FailBeforeRun {
+       var plan = Plan()
+       let layout = try PackageLayout(
+         describeJSON: Data(try Shell.capture(options.swift, ["package", "describe", "--type", "json"], in: withClone).utf8))
+-      // For each target that is not a test target: its first source file with test code in it, if any.
+-      var testCodeIn: [String: (target: String, file: String)?] = [:]
+       for change in try git.changedPaths(from: mergeBase, to: head) {
+         // A submodule is a commit of another repository, and which of its files a build would use is not in this one.
+         for commit in [mergeBase, head] where try git.entry(change.path, at: commit)?.type == "commit" {
+@@ -239,22 +237,6 @@ public struct FailBeforeRun {
+             let versions = try [mergeBase, head].compactMap { try git.file(change.path, at: $0) }
+             if versions.contains(where: { Self.holdsTestCode(String(decoding: $0.bytes, as: UTF8.self)) }) {
+               plan.testCode.append((change.path, "it names XCTest or Testing in an import, as test code does"))
+-            } else if let target = layout.target(of: change.path) {
+-              if testCodeIn[target.name] == nil {
+-                var found: (target: String, file: String)?
+-                for (name, sources) in layout.withDependencies(target) where found == nil {
+-                  let holder = sources.first { path in
+-                    Self.isSourceCode(path)
+-                      && ((try? String(contentsOf: withClone.appendingPathComponent(path), encoding: .utf8)).map(Self.holdsTestCode) ?? false)
+-                  }
+-                  if let holder { found = (name, holder) }
+-                }
+-                testCodeIn[target.name] = .some(found)
+-              }
+-              if let (holder, file) = testCodeIn[target.name] ?? nil {
+-                let whose = holder == target.name ? "its target \(holder)" : "\(holder), a target that its target \(target.name) depends on,"
+-                plan.testCode.append((change.path, "\(whose) has a file that names XCTest or Testing in an import, as test code does (\(file)), which this file can be part of"))
+-              }
+             }
+           }
+           plan.undo.append(change.path)

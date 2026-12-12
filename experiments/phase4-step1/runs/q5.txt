@@ -1,0 +1,6 @@
+Q5: git status --porcelain in this checkout at 9c6443d, whose code is that of dc40406, the last commit that changed code, around the two runs of Q2 (runs/q2.json).
+The earlier record was of the two runs at 95859f0.
+
+before the first run: 0 lines (empty)
+after the first run: 0 lines (empty)
+after the second run: 0 lines (empty)

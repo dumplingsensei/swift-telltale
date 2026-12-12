@@ -1,0 +1,13 @@
+diff --git a/Sources/TelltaleCore/MutantsRun.swift b/Sources/TelltaleCore/MutantsRun.swift
+index 5532eec..32e9b00 100644
+--- a/Sources/TelltaleCore/MutantsRun.swift
++++ b/Sources/TelltaleCore/MutantsRun.swift
+@@ -335,7 +335,7 @@ public struct MutantsRun {
+           note.whyNot = scrubber.message("\(error)")
+         }
+         report.coverage = note
+-        return finish(CoverageCheck.applying(ranInBaseline, to: judged))
++        return finish(judged)
+       }
+     }
+     return refuse(

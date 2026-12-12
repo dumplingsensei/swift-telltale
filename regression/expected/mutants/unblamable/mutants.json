@@ -1,0 +1,99 @@
+{
+  "attempts" : [
+    {
+      "detail" : "the build with the switches in it failed, and no mutant could be blamed: something no mutant is to blame for",
+      "ended" : "failed",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "skipped" : 0,
+    "tests" : 5
+  },
+  "commit" : "babd112583f566e36d40056e6a5975b4a034d832",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 5,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 33,
+      "changedInTestFiles" : 15,
+      "withMutants" : 1,
+      "withoutMutants" : 27
+    },
+    "mutants" : {
+      "killed" : 0,
+      "notDeterminable" : 1,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 1
+    }
+  },
+  "files" : [
+    {
+      "changedLines" : 33,
+      "lines" : [
+        {
+          "line" : 28,
+          "mutants" : [
+            {
+              "after" : "0",
+              "before" : "a + b",
+              "column" : 3,
+              "detail" : "the build with the switches in it failed, and no mutant could be blamed: something no mutant is to blame for",
+              "mutationOperator" : "ReplaceReturnValue",
+              "reason" : "runNotUsable",
+              "verdict" : "notDeterminable"
+            }
+          ],
+          "text" : "a + b"
+        }
+      ],
+      "linesWithoutMutants" : [
+        [
+          1,
+          7
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          14,
+          20
+        ],
+        [
+          22,
+          24
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          29,
+          29
+        ],
+        [
+          31,
+          33
+        ]
+      ],
+      "path" : "Sources/Lib/Lib.swift"
+    }
+  ],
+  "mergeBase" : "30bf5dbe3f823709c6ac90b9b10927ce57749058",
+  "reason" : "the build with the switches in it failed, and no mutant could be blamed: something no mutant is to blame for",
+  "schema" : "telltale.mutants/0",
+  "status" : "nothingJudged",
+  "testArguments" : [
+
+  ],
+  "tool" : {
+    "executableSHA256" : "e3c01185784e26725540b0586b305f1ad55223735db3f5f1f627b9345cb0915c",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407"
+  }
+}

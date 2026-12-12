@@ -1,0 +1,14 @@
+diff --git a/Sources/TelltaleCore/Verdict.swift b/Sources/TelltaleCore/Verdict.swift
+index 78a3926..c32dbc4 100644
+--- a/Sources/TelltaleCore/Verdict.swift
++++ b/Sources/TelltaleCore/Verdict.swift
+@@ -131,8 +131,7 @@ public enum Judge {
+       return Judgement(.notReached)
+ 
+     case "timeout":
+-      let limit = timeoutSeconds.map { " of \(Int($0.rounded())) s" } ?? ""
+-      return .unknown(.timedOut, "its test run was stopped at the time limit\(limit)")
++      return Judgement(.killed)
+ 
+     case "buildError":
+       return .unknown(.buildError, "the tool reports a build error for it")
