@@ -1,6 +1,6 @@
 # swift-telltale: plan
 
-**Status (2026-12-11):** Phase 0 is done and fail-before passed its decision
+**Status (2026-12-12):** Phase 0 is done and fail-before passed its decision
 rule. Phase 1 is done in nine steps: the rebuild rule, a trial of
 SwiftMutator, the wrapper, line coverage for the wrapper, fail-before
 in the tool, two reworks of how it reads the tests' outcomes, one of how
@@ -92,11 +92,13 @@ expectations pass and one is unknown, since the runner it named no
 longer runs (`experiments/phase3-step8/REPORT.md`). Step 9 is pull
 requests from forks (decision 31): the pull request's own run keeps the
 checks' outputs, and a second run of the default branch makes the
-receipt from them and posts it. The code is written and had two
-reviews; its eight expectations for this machine pass
+receipt from them and posts it. The code had two reviews and is
+merged; its eight expectations for this machine pass
 (`experiments/phase3-step9/ACCEPTANCE.md`, with what the reviews
-changed). Its four on GitHub wait for the merge and for a fork that is
-not the owner's account. A
+changed). Its four on GitHub are not run yet: three of them wait for a
+fork that is not the owner's account. What an agent is to know before
+it works here is committed, in `AGENTS.md` and `CLAUDE.md` (decision
+32). A
 README is added, and a workflow from a fork now waits for the owner's
 approval whoever opened the pull request. Update this line whenever the state changes, so the file stays the place to start from.
 
@@ -1190,3 +1192,9 @@ Triage, for the later stage:
     step 7 found too long fits one screen, and then comes the step for
     pull requests from forks. Where the runner's extra time goes is not
     looked into now: no job came near its limit.
+32. What an agent is to know before it works here is committed, which
+    changes decision 26 in one point: the file of working notes it kept
+    private need not have been. `AGENTS.md` holds the rules, the layout
+    and the commands for any agent, and `CLAUDE.md` takes it in and adds
+    what is Claude Code's own. The earlier history stays where it is,
+    and is not in this repository.

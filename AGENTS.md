@@ -1,0 +1,119 @@
+# swift-telltale
+
+A tool that shows which changed lines in a Swift pull request no test would
+notice breaking. Read `PLAN.md` first: it holds the goal, the design
+principles, the current status and the next action. Update its status line
+when the state changes.
+
+## Rules
+
+- Everything committed here is written in English and must be fit to publish.
+  The repository is public (since 2026-12-11).
+- This file is for any agent that works here. `CLAUDE.md` takes it in
+  and adds only what is Claude Code's own; a rule that holds for every
+  agent is written here and not there.
+- The history before 2026-12-11 is not in this repository (decision 26
+  in `PLAN.md`): commit ids, pull request numbers and run ids that a
+  report cites before that day are of the earlier history. Never push a
+  commit of that history here.
+- Sample data comes from public repositories only. Never run the tool on, or
+  name, a private or employer repository, and never name a person, in any
+  file, commit message or experiment output. A public repository is referred
+  to by its owner and name or its URL, even when the owner's handle is a
+  person's name; do not add anything about the person beyond that.
+- Commit and push only when the owner asks. The same goes for creating the
+  GitHub repository or changing its visibility.
+- Do not weaken a design principle in `PLAN.md` to make a result look better.
+  In particular: unknown is never reported as pass, every count carries its
+  denominator, and no model decides a result.
+- A decision rule for an experiment is written down before the experiment
+  runs. If the rule turns out to be wrong, say so in the report; do not
+  quietly change it.
+
+## Layout
+
+- `PLAN.md`: the brief and roadmap.
+- `Package.swift`, `Sources/`, `Tests/`: the tool. `TelltaleCore` holds the
+  logic and `telltale` the command line. No dependencies.
+- `experiments/phaseN/`: one folder per experiment, holding its throwaway
+  harness, its sample, `results.jsonl` and `REPORT.md`.
+- `AGENTS.md` and `CLAUDE.md`: what an agent is to know before it works
+  here.
+- `action/` and `.github/`: the two scripts and the workflow that run the
+  checks on a pull request, and the configuration they read from the base
+  branch. `action/setup/` is what a runner needs for them, with the pins
+  and the caches' keys, and a second workflow runs it on the default
+  branch to make the caches every pull request reads. A third,
+  `telltale-fork-comment.yml`, posts the receipt of a pull request from
+  a fork, with `action/fork-outputs.py` and `action/fork-note.md`: it
+  runs as the default branch has it and reads the fork's run as data
+  only. `pull-request.yml` and `caches-call.yml` are the first two in
+  the form another repository calls. A push to the
+  branch of an open pull request starts a run on a macOS runner if the
+  pull request has the workflow file. The repository is public, so a
+  run on a standard runner costs nothing, but it still takes the
+  machine for minutes: put `[skip ci]` in the message of a commit that
+  needs none.
+- `.work/`: clones, build products, logs and per-PR records. Not committed.
+  Safe to delete; the harness recreates what it needs except the clones (see
+  the experiment's report for how they were made).
+
+## Building and running the tool
+
+```sh
+swift build -j 4
+swift test -j 4
+swift run -j 4 telltale mutants --base <ref> --tool <swift-mutator> \
+  --project <clean checkout> -- <swift test arguments>
+swift run -j 4 telltale fail-before --base <ref> \
+  --project <clean checkout> -- <swift test arguments>
+swift run -j 4 telltale receipt --mutants <file> --fail-before <file> \
+  --out-dir <folder>
+```
+
+`telltale mutants` needs a SwiftMutator binary built from the commit the
+trial pinned (`experiments/phase1-step2/REPORT.md` says how). It clones the
+project into a work folder and builds there, so the project's own checkout
+and build folder are left alone. `telltale fail-before` works the same way
+and needs no other tool. It runs the tests with `--parallel --num-workers 1
+--xunit-output` and reads which failed from the report files that writes.
+Each step's `accept.py` under `experiments/phase1-step3/` to `phase1-step9/`
+runs the tool on that step's acceptance cases, the later ones with the
+helpers of the earlier; the docstrings give the commands and how long each
+takes. An earlier step's runner records what the tool was at that step,
+and most no longer pass with the tool as it is: they look for an output
+schema, reasons and wording that later steps changed. Step 9's runner
+runs the cases of steps 6 to 8 again, but for one of step 7's, with the
+tool as it is now, and is the one to run after a change to fail-before.
+One check of it, F3, expects 7 of 7 tests where the tool has counted
+none since step 3 of Phase 3: a change with nothing to undo is no longer
+built. `experiments/phase3-step3/accept.py` has the cases of a change with
+nothing for the checks to look at.
+`experiments/phase2-step2/accept.py` has the receipt's checks, which step
+9's runner runs on receipts of its own outputs. Run by itself it stops
+at its first case, before any check
+(`experiments/phase3-step8/REPORT.md`). For the receipt as it is now,
+`experiments/phase3-step8/check.py` reads the receipts that step kept,
+and `experiments/phase3-step9/accept.py` runs the steps of the workflow
+for forks on this machine against made-up answers of GitHub; each
+docstring gives the commands.
+
+## Running the Phase 0 harness
+
+```sh
+python3 experiments/phase0/harness.py run --repo apple/swift-collections --pr 888
+python3 experiments/phase0/harness.py collect
+python3 experiments/phase0/harness.py report
+```
+
+Phase 1 has its own scripts and reproduction steps in
+`experiments/phase1/REPORT.md` (the rebuild rule) and
+`experiments/phase1-step2/REPORT.md` (the SwiftMutator trial, which also
+needs a build of that tool under `.work/tools/`).
+
+Keep the machine cool: builds and tests default to four jobs
+(`TELLTALE_JOBS`), and only one build runs at a time.
+
+It needs `gh` (logged in), `git`, a Swift toolchain and clones of the sampled
+packages under `.work/repos/`. Two runs for the same repository can never go
+at once, because they share one checkout and one `.build` folder.
