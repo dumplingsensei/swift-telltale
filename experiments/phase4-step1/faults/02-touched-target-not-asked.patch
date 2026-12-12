@@ -1,0 +1,21 @@
+diff --git a/Sources/TelltaleCore/FailBefore.swift b/Sources/TelltaleCore/FailBefore.swift
+index 48fb043..9f3ce38 100644
+--- a/Sources/TelltaleCore/FailBefore.swift
++++ b/Sources/TelltaleCore/FailBefore.swift
+@@ -656,16 +656,6 @@ public struct FailBeforeRun {
+       guard !tests.isEmpty else {
+         return answer(.notDeterminable, "the change touches \(file), and swift test lists no test of its target \(module), \(says)")
+       }
+-      var wanted: [String: Int] = [:]
+-      for name in tests { wanted[name, default: 0] += 1 }
+-      let missing = wanted.filter { passedWith[$0.key, default: 0] < $0.value }
+-      if let name = missing.keys.sorted().first {
+-        return answer(
+-          .notDeterminable,
+-          "the change touches \(file), and \(missing.reduce(0) { $0 + $1.value - passedWith[$1.key, default: 0] }) of the \(tests.count) "
+-            + "tests swift test lists for its target "
+-            + "\(module) did not pass with the change (the first is \(name)): they did not run, or were skipped, \(says)")
+-      }
+     }
+     return answer(.noTestNotices)
+   }

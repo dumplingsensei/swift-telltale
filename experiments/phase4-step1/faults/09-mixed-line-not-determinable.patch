@@ -1,0 +1,15 @@
+diff --git a/Sources/TelltaleCore/Receipt.swift b/Sources/TelltaleCore/Receipt.swift
+index 14f56c5..22e6db3 100644
+--- a/Sources/TelltaleCore/Receipt.swift
++++ b/Sources/TelltaleCore/Receipt.swift
+@@ -177,7 +177,9 @@ public struct Receipt: Codable, Sendable, Equatable {
+             detail: $0.detail, blockEntered: $0.blockEntered, ranInBaseline: $0.ranInBaseline)
+         }
+         // A line is as its worst change: unnoticed before not determinable, and that before proven.
+-        if notCaught.contains(where: { $0.verdict == .survived || $0.verdict == .notReached }) {
++        if notCaught.contains(where: { $0.verdict == .survived || $0.verdict == .notReached }),
++          !notCaught.contains(where: { $0.verdict == .notDeterminable })
++        {
+           lines.unnoticed += 1
+           unnoticed.append(Line(path: file.path, line: line.line, text: line.text, changes: notCaught))
+         } else if !notCaught.isEmpty {

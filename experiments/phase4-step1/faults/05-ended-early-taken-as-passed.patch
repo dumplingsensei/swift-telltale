@@ -1,0 +1,12 @@
+diff --git a/Sources/TelltaleCore/TestReport.swift b/Sources/TelltaleCore/TestReport.swift
+index 2260de3..9bf3c87 100644
+--- a/Sources/TelltaleCore/TestReport.swift
++++ b/Sources/TelltaleCore/TestReport.swift
+@@ -67,7 +67,6 @@ public struct TestReport: Equatable, Sendable {
+   public var passed: [Case] {
+     cases.filter { test in
+       test.outcome == .passed && !saidSkipped.contains(test.name)
+-        && (!consoleRead || !test.name.hasPrefix("-[") || saidPassed.contains(test.name))
+     }
+   }
+ 

@@ -1,0 +1,15 @@
+diff --git a/Sources/TelltaleCore/Receipt.swift b/Sources/TelltaleCore/Receipt.swift
+index 14f56c5..8aba2f4 100644
+--- a/Sources/TelltaleCore/Receipt.swift
++++ b/Sources/TelltaleCore/Receipt.swift
+@@ -249,8 +249,8 @@ extension Receipt {
+     // backtick, which would end a fence of one where the text has it.
+     var longest = 0
+     var run = 0
+-    for scalar in plain.unicodeScalars {
+-      run = scalar == "`" ? run + 1 : 0
++    for character in plain {
++      run = character == "`" ? run + 1 : 0
+       longest = max(longest, run)
+     }
+     let fence = String(repeating: "`", count: longest + 1)

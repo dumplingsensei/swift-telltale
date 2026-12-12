@@ -1,0 +1,13 @@
+diff --git a/action/fork-outputs.py b/action/fork-outputs.py
+index aa97fa3..5e4632d 100644
+--- a/action/fork-outputs.py
++++ b/action/fork-outputs.py
+@@ -356,8 +356,6 @@ def member(archive, name, head):
+     if not within(value):
+         raise Refused(f"The artifact's {name} has a string longer than {STRING_LIMIT} characters or is nested deeper than "
+                       f"{DEPTH_LIMIT}, so nothing is posted.")
+-    if value.get("commit") != head:
+-        raise Refused(f"The artifact's {name} is not of the run's head commit, so nothing is posted.")
+     return value
+ 
+ 
