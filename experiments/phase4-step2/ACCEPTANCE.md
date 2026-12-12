@@ -213,3 +213,61 @@ of the two. Nothing above is changed.
 - This step's own pull request is of a workflow of after the step with
   a base branch of before it. Its run is looked at for that mix: the
   setup is given an input it does not have.
+
+## A second trial of B8, after the tests that time commands are changed
+
+Written on 2026-12-13, after the first trial's runs were read
+(`runs/b8-trial1.json`, `runs/b9-trial1.json`) and before any run of the
+second. Nothing above is changed, and the first trial's verdict stands
+in the report whatever the second gives.
+
+What the first trial gave: for both runs of the pull request against the
+branch that names fail-before alone, B8's first three bullets are met,
+and its `fail-before.json` is the same bytes as this machine's. The
+last bullet is not met: neither run of the other pull request kept that
+file. One names a second test as failing without the change,
+`TimesTests/shellHoldsTheTimeLimitTheSameWithAClock()`, a test this step
+added, which expects a command to be stopped within a quarter of a
+second of its limit and has nothing to do with the change. In the other
+a test failed with the change, so the result is not determinable; which
+test it was the run did not keep. So B8 is not met in the first trial,
+and the cause, as far as it is seen, is in this step's own tests and not
+in the one check being asked for by itself.
+
+Commit 016ea1a gives those tests margins of whole seconds. The second
+trial asks whether, with it, the four runs keep the same file.
+
+- It is run as the first was: three branches, `trial2-p4s2-both`,
+  `trial2-p4s2-fail-before` and `trial2-p4s2-change`, from the commit of
+  this step's branch that is pushed once this section and commit e26829a
+  have been reviewed, with the same two commits on top (the
+  configuration that names `fail-before` alone; the change to
+  `Sources/TelltaleCore/Blame.swift` with its test); two pull requests
+  from the one branch; each job run twice, the second a run of it again
+  once the first has ended and what it left is fetched.
+- This machine's file is made twice, for the new head commit against
+  the new base commit, before the runs on GitHub are read.
+- It is judged by `python3 experiments/phase4-step2/github.py check
+  trial2`, as that script is at the commit the branches are made from:
+  the same four bullets, each for both attempts. It ends with 0, or the
+  second trial does not meet B8 either.
+- The times of its four jobs are reported beside the first trial's, as
+  B9 has them. No bound.
+
+What decides:
+
+- The second trial meets all four bullets: fail-before by itself is
+  something a repository can ask for, and the report says that it took a
+  second trial and why. Four runs that agree do not show that no test of
+  this package can fail by chance on a runner; the report says that too.
+- The last bullet fails again: the report says so, with which test where
+  a file names it. The step then does not claim B8, and what to do about
+  a test that fails by chance on a runner is put to the owner.
+- No run can be had: unknown, and the first trial's verdict is all the
+  step has.
+
+Also looked at, with no verdict: pushing this step's branch starts a run
+on its own pull request, still with the tool of the default branch. In
+the first such run the mutation tool's own first run of the tests failed
+and nothing was judged. Whether it passes with the changed tests is
+reported as seen.
