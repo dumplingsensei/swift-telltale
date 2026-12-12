@@ -40,6 +40,12 @@ when the state changes.
   or runner, its sample or cases, the outputs it kept, `ACCEPTANCE.md`
   with what was expected, written before the run, and `REPORT.md` once
   it is done. Not every folder has each.
+- `regression/`: one set of checks for the tool as it is.
+  `regression/run.py` makes its own small packages, runs the tool on them
+  and compares each output byte for byte with the files under
+  `regression/expected/`; `regression/stand_in.py` stands in for the
+  mutation tool in two of its cases. Its docstring says how to run one
+  part or one case, and how the expected files are recorded again.
 - `AGENTS.md` and `CLAUDE.md`: what an agent is to know before it works
   here.
 - `action/` and `.github/`: the two scripts and the workflow that run the
@@ -76,6 +82,22 @@ swift run -j 4 telltale receipt --mutants <file> --fail-before <file> \
   --out-dir <folder>
 ```
 
+After a change to the tool, run the set in `regression/`:
+
+```sh
+swift build -j 4
+python3 regression/run.py run --tool <swift-mutator>
+```
+
+It needs a Swift toolchain, this checkout's build of telltale, the
+SwiftMutator binary below for the cases of `telltale mutants` (without
+`--tool` they are unknown and the run ends with 1), and `cmark-gfm` on
+PATH for its case of `experiments/phase3-step9/accept.py`. It needs no
+network and no clone of another package. Its 54 cases took 12 to 14
+minutes here, with four jobs. It ends with 0 only if every case is as
+expected, and leaves `git status` as it was
+(`experiments/phase4-step1/REPORT.md`).
+
 `telltale mutants` needs a SwiftMutator binary built from the commit the
 trial pinned (`experiments/phase1-step2/REPORT.md` says how). It clones the
 project into a work folder and builds there, so the project's own checkout
@@ -89,7 +111,9 @@ long a case takes. An earlier step's runner records what the tool was at that st
 and most no longer pass with the tool as it is: they look for an output
 schema, reasons and wording that later steps changed. Step 9's runner
 runs the cases of steps 6 to 8 again, but for one of step 7's, with the
-tool as it is now, and is the one to run after a change to fail-before.
+tool as it is now. Like the other runners under `experiments/`, it is
+a record of what the tool was at its step, and not what to run after a
+change to the tool: that is `regression/run.py`.
 One check of it, F3, expects 7 of 7 tests where the tool has counted
 none since step 3 of Phase 3: a change with nothing to undo is no longer
 built. Another, F2, needs a run of the tool as it was at a commit of the
