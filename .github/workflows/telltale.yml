@@ -6,8 +6,11 @@
 # What this does not keep out: whoever can push a branch to the repository. This file is the pull
 # request's own, since GitHub runs a workflow as the pull request has it. And the pull request's code is
 # built and tested on the runner that then posts the comment, so it can change what is on that runner.
-# Both are within what someone who can push to the repository can do anyway. They are why pull requests
-# from forks are not run here: those take a workflow of the base branch that posts for them.
+# Both are within what someone who can push to the repository can do anyway.
+#
+# A pull request from a fork is run too, but posts nothing here: its token can only read, and nothing of
+# its run is trusted. Its run keeps the checks' outputs as its artifact, as every run does, and
+# telltale-fork-comment.yml, of the default branch, makes the receipt from them and posts it.
 name: telltale
 
 on:
@@ -23,9 +26,8 @@ concurrency:
 
 jobs:
   receipt:
-    # A pull request from a fork has no token that can write a comment. Posting for one takes a second
-    # workflow, which is a later step.
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    # A pull request from a fork is run too. Its token cannot write a comment, so the step that posts is
+    # left out for it, and telltale-fork-comment.yml posts from what this run keeps.
     # Named, and not macos-latest: a run that asked for the latest got no runner in two tries of fifteen
     # minutes each.
     runs-on: macos-15
@@ -116,6 +118,7 @@ jobs:
           "$TELLTALE" annotations --receipt out/receipt/receipt.json
 
       - name: Post the receipt on the pull request
+        if: github.event.pull_request.head.repo.full_name == github.repository
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

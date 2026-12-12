@@ -89,8 +89,14 @@ Step 8, the owner's choice, is done: the receipt gives a reason its
 changes share once, and leaves out tables that say nothing, so the
 comment step 7 found at 58 lines would have 42. Seven of its eight
 expectations pass and one is unknown, since the runner it named no
-longer runs (`experiments/phase3-step8/REPORT.md`). The next step is
-pull requests from forks (decision 31). A
+longer runs (`experiments/phase3-step8/REPORT.md`). Step 9 is pull
+requests from forks (decision 31): the pull request's own run keeps the
+checks' outputs, and a second run of the default branch makes the
+receipt from them and posts it. The code is written and had two
+reviews; its eight expectations for this machine pass
+(`experiments/phase3-step9/ACCEPTANCE.md`, with what the reviews
+changed). Its four on GitHub wait for the merge and for a fork that is
+not the owner's account. A
 README is added, and a workflow from a fork now waits for the owner's
 approval whoever opened the pull request. Update this line whenever the state changes, so the file stays the place to start from.
 

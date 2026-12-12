@@ -602,6 +602,40 @@ import Testing
     #expect(!markdown.lines.contains { $0.hasPrefix("## Synthetic") })
   }
 
+  @Test func noControlOfDirectionInRecordedTextIsPassedOn() throws {
+    let controls: [Unicode.Scalar] = [
+      "\u{061C}", "\u{200E}", "\u{200F}", "\u{202A}", "\u{202B}", "\u{202C}", "\u{202D}", "\u{202E}", "\u{2066}", "\u{2067}",
+      "\u{2068}", "\u{2069}",
+    ]
+    #expect(Set(controls) == Receipt.directionControls)
+    for control in controls {
+      let mark = String(Character(control))
+      // In a path, a line's text, a test's name and a reason: a short one and one long enough to be cut into spans.
+      var mutants = try Self.mutants("fixture")
+      mutants.files[0].path = "Sources/Lib/a\(mark)b.swift"
+      for file in mutants.files.indices {
+        for line in mutants.files[file].lines.indices {
+          mutants.files[file].lines[line].text = "let x\(mark) = 1"
+          for mutant in mutants.files[file].lines[line].mutants.indices
+          where mutants.files[file].lines[line].mutants[mutant].verdict == .notDeterminable {
+            mutants.files[file].lines[line].mutants[mutant].detail = "the run\(mark) was not usable" + String(repeating: " word", count: line)
+          }
+        }
+      }
+      var failBefore = try Self.failBefore("fixture")
+      failBefore.tests.failWithoutIt[0] = "Tests\(mark).name()"
+      let receipt = try Receipt(mutants: mutants, failBefore: failBefore)
+      let markdown = receipt.markdown()
+      #expect(!markdown.unicodeScalars.contains(control))
+      #expect(markdown.contains("`Sources/Lib/a b.swift:") && markdown.contains("`let x  = 1`") && markdown.contains("`Tests .name()`"))
+      #expect(markdown.contains("the run was not usable"))
+      #expect(!Receipt.reasonLine("**Not determinable.** ", "a\(mark)b").unicodeScalars.contains(control))
+      #expect(!Receipt.quoted(String(repeating: "word\(mark) ", count: 60)).unicodeScalars.contains(control))
+      // What is kept for a machine is as it was recorded.
+      #expect(String(decoding: try receipt.json(), as: UTF8.self).unicodeScalars.contains(control))
+    }
+  }
+
   @Test func aLineIsNeverBrokenInsideACodeSpan() {
     let span = "`" + Array(repeating: "word", count: 20).joined(separator: " ") + "`"
     let line = "  - " + span + " to " + span + ": no test fails; with nothing changed, code on this line ran"
