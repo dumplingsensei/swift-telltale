@@ -1,0 +1,3 @@
+sha256, first 16 characters, of the two files of the artifact before the run again (push2) and after it (rerun):
+mutants.json: push2 044f7fda0036333c rerun 044f7fda0036333c
+fail-before.json: push2 3d3e2d8d426460ba rerun 3d3e2d8d426460ba

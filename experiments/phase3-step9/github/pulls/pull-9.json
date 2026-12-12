@@ -1,0 +1,10 @@
+{
+ "base_sha": "608e29883b2ac2806f17e38226d6dc8db2b4c2d7",
+ "closed_at": "2026-12-12T11:56:21Z",
+ "created_at": "2026-12-12T11:44:21Z",
+ "head": "dpssorg:g3",
+ "head_sha": "d72fc17719893220e3f1629e913a238514907490",
+ "merged": false,
+ "number": 9,
+ "state": "closed"
+}

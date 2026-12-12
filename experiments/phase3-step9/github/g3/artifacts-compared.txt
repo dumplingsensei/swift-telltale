@@ -1,0 +1,10 @@
+judged mutants.json: the case's file with its commit written as 961227f8b (head of the push) and @someone as the owner's handle is the artifact's, byte for byte: True
+judged fail-before.json: the case's file with its commit written as 961227f8b (head of the push) and @someone as the owner's handle is the artifact's, byte for byte: True
+nothing-judged mutants.json: the case's file with its commit written as fa86daa95 (head of the push) and @someone as the owner's handle is the artifact's, byte for byte: True
+nothing-judged fail-before.json: the case's file with its commit written as fa86daa95 (head of the push) and @someone as the owner's handle is the artifact's, byte for byte: True
+one-reason mutants.json: the case's file with its commit written as 86e7b8e41 (head of the push) and @someone as the owner's handle is the artifact's, byte for byte: True
+one-reason fail-before.json: the case's file with its commit written as 86e7b8e41 (head of the push) and @someone as the owner's handle is the artifact's, byte for byte: True
+refused mutants.json: the case's file with its commit written as d72fc1771 (head of the push) and @someone as the owner's handle is the artifact's, byte for byte: True
+refused fail-before.json: the case's file with its commit written as d72fc1771 (head of the push) and @someone as the owner's handle is the artifact's, byte for byte: True
+other mutants.json: the case's file with its commit written as 608e29883 (base of pull request 10) and @someone as the owner's handle is the artifact's, byte for byte: True
+other fail-before.json: the case's file with its commit written as 608e29883 (base of pull request 10) and @someone as the owner's handle is the artifact's, byte for byte: True

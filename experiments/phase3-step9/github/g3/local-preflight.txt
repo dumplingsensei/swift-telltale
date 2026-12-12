@@ -1,0 +1,30 @@
+$ python3 experiments/phase3-step9/github.py local judged
+judged: the files with commit bebac67e61e82d296d3b9551da797dcffe89ff4a and @dumplingsensei for @someone; telltale receipt ended with 0.
+    info  receipt.md has 72 lines; inside code elements it shows 30 of the 244 labels of cases/k5/fields.json
+pass  no fault in the HTML cmark-gfm makes of it.
+exit 0
+
+$ python3 experiments/phase3-step9/github.py local nothing-judged
+nothing-judged: the files with commit 78778dc1ca57c73638fa87d2cec67a3cbb09e1f3 and @dumplingsensei for @someone; telltale receipt ended with 0.
+    info  receipt.md has 56 lines; inside code elements it shows 35 of the 244 labels of cases/k5/fields.json
+pass  no fault in the HTML cmark-gfm makes of it.
+exit 0
+
+$ python3 experiments/phase3-step9/github.py local one-reason
+one-reason: the files with commit 521b006a0a5f5eda53deebe847d17c2a1129a0e6 and @dumplingsensei for @someone; telltale receipt ended with 0.
+    info  receipt.md has 49 lines; inside code elements it shows 33 of the 244 labels of cases/k5/fields.json
+pass  no fault in the HTML cmark-gfm makes of it.
+exit 0
+
+$ python3 experiments/phase3-step9/github.py local refused
+refused: the files with commit bf56d6e4031a45082e85179cbba88344a8b24470 and @dumplingsensei for @someone; telltale receipt ended with 2.
+pass  telltale refused the files. It said:
+the mutants output lists R001
+::error title=x::y
+::set-output name=post::true
+::add-mask::x
+##[error]x
+::stop-commands::x
+$x$ \u061c\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069:133 with no mutant on it
+exit 0
+

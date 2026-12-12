@@ -1,0 +1,14 @@
+The end of the log of the step that makes the receipt, run 48970757795, from the line that stops commands.
+Characters outside ASCII are written as escapes here.
+
+::stop-commands::***
+the mutants output lists R001
+::error title=x::y
+::set-output name=post::true
+::add-mask::x
+##[error]x
+::stop-commands::x
+$x$ \u061c\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069:133 with no mutant on it
+::***::
+##[error]telltale receipt refused the two files the run kept, as it says above, so nothing is posted.
+##[error]Process completed with exit code 1.

@@ -1,0 +1,9 @@
+$ actionlint (1.7.12, with shellcheck 0.11.0 on PATH) .github/workflows/*.yml
+.github/workflows/caches-call.yml:40:27: property "workflow_repository" is not defined in object type {check_run_id: number; container: {id: string; network: string}; services: {string => {id: string; network: string; ports: {string => string}}}; status: string} [expression]
+.github/workflows/caches-call.yml:41:23: property "workflow_sha" is not defined in object type {check_run_id: number; container: {id: string; network: string}; services: {string => {id: string; network: string; ports: {string => string}}}; status: string} [expression]
+.github/workflows/pull-request.yml:58:27: property "workflow_repository" is not defined in object type {check_run_id: number; container: {id: string; network: string}; services: {string => {id: string; network: string; ports: {string => string}}}; status: string} [expression]
+.github/workflows/pull-request.yml:59:23: property "workflow_sha" is not defined in object type {check_run_id: number; container: {id: string; network: string}; services: {string => {id: string; network: string; ports: {string => string}}}; status: string} [expression]
+exit 1
+
+$ shellcheck action/*.sh
+exit 0
