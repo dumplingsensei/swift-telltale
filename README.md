@@ -30,6 +30,26 @@ Experimental. The checks run on pull requests of this repository through
 is not yet packaged for other repositories. `PLAN.md` holds the goal, the
 design principles, what each step found, and what comes next.
 
+## Asking for one check
+
+The workflow reads `.github/telltale.json` of the pull request's base
+branch. Without `"checks"` in it, both checks run. To run fail-before
+alone, which needs no mutation tool, name it:
+
+```json
+{
+  "testArguments": [],
+  "checks": ["fail-before"]
+}
+```
+
+`"checks"` is a list of `"mutants"`, `"fail-before"` or both. A list that
+is empty, names anything else or names one twice stops the run before any
+check, and says why. With one check named, the receipt says "Not run."
+for the other, and the workflow does not set the mutation tool up unless
+`mutants` is named. A pull request from a fork gets no comment under
+fail-before alone.
+
 ## Building and running
 
 It needs a Swift toolchain (the workflow pins 6.4.2), `git`, and for
@@ -42,13 +62,17 @@ swift test
 swift run telltale mutants --base <ref> --tool <swift-mutator> \
   --project <clean checkout> -- <swift test arguments>
 swift run telltale fail-before --base <ref> \
-  --project <clean checkout> -- <swift test arguments>
+  --project <clean checkout> [--times <file>] -- <swift test arguments>
 swift run telltale receipt --mutants <file> --fail-before <file> \
   --out-dir <folder>
 ```
 
 Both checks clone the project into a work folder and build there, so the
 project's own checkout and build folder are left alone.
+
+With `--times`, fail-before also writes how long each of its parts took:
+git's commands, each build, each run and listing of the tests, what is
+left over, and the whole.
 
 ## Licence
 

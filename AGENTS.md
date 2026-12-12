@@ -50,9 +50,13 @@ when the state changes.
   here.
 - `action/` and `.github/`: the two scripts and the workflow that run the
   checks on a pull request, and the configuration they read from the base
-  branch. `action/setup/` is what a runner needs for them, with the pins
-  and the caches' keys, and a second workflow runs it on the default
-  branch to make the caches every pull request reads. A third,
+  branch. That configuration, `.github/telltale.json`, may name the checks
+  to run under `"checks"`: `mutants`, `fail-before` or both, and both
+  without the key. With `fail-before` alone the setup leaves the mutation
+  tool out. The workflow keeps fail-before's times as an artifact of their
+  own, `telltale-times`. `action/setup/` is what a runner needs for them,
+  with the pins and the caches' keys, and a second workflow runs it on the
+  default branch to make the caches every pull request reads. A third,
   `telltale-fork-comment.yml`, posts the receipt of a pull request from
   a fork, with `action/fork-outputs.py` and `action/fork-note.md`: it
   runs as the default branch has it and reads the fork's run as data
@@ -77,7 +81,7 @@ swift test -j 4
 swift run -j 4 telltale mutants --base <ref> --tool <swift-mutator> \
   --project <clean checkout> -- <swift test arguments>
 swift run -j 4 telltale fail-before --base <ref> \
-  --project <clean checkout> -- <swift test arguments>
+  --project <clean checkout> [--times <file>] -- <swift test arguments>
 swift run -j 4 telltale receipt --mutants <file> --fail-before <file> \
   --out-dir <folder>
 ```
@@ -97,9 +101,10 @@ need none), and `cmark-gfm` on PATH and macOS's `sandbox-exec` for its
 case of `experiments/phase3-step9/accept.py` (without either, that case
 is unknown). It needs no network and no clone
 of another package. Its 56 cases took 12 minutes (735.2 s) in a new
-clone here, with four jobs. It ends with 0 only if every case is as
-expected, and leaves `git status` as it was
-(`experiments/phase4-step1/REPORT.md`).
+clone here, with four jobs (`experiments/phase4-step1/REPORT.md`); step
+2 of Phase 4 made them 61, which took 12.5 minutes (750.3 s) in this
+checkout (`experiments/phase4-step2/runs/b1.txt`). It ends with 0 only if
+every case is as expected, and leaves `git status` as it was.
 
 `telltale mutants` needs a SwiftMutator binary built from the commit the
 trial pinned (`experiments/phase1-step2/REPORT.md` says how). It clones the
@@ -107,6 +112,10 @@ project into a work folder and builds there, so the project's own checkout
 and build folder are left alone. `telltale fail-before` works the same way
 and needs no other tool. It runs the tests with `--parallel --num-workers 1
 --xunit-output` and reads which failed from the report files that writes.
+With `--times <file>` it also writes, as JSON, how long each of its parts
+took, from the commands it starts, and changes nothing of its result.
+`experiments/phase4-step2/check.py` checks that, and `checks.sh` with
+each configuration of the checks; its docstring gives the commands.
 Each step's `accept.py` under `experiments/phase1-step3/` to `phase1-step9/`
 runs the tool on that step's acceptance cases, the later ones with the
 helpers of the earlier; the docstrings give the commands, and some say how
