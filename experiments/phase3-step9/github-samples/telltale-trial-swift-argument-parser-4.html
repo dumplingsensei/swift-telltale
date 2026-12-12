@@ -1,0 +1,78 @@
+
+<h1 dir="auto">Receipt for <code class="notranslate">6a2c3e126</code>, against <code class="notranslate">a9f19b52f</code></h1>
+<p dir="auto">No test arguments were given.</p>
+<h2 dir="auto">Without the change</h2>
+<p dir="auto"><strong>Tests fail without the change.</strong> With the change, 564 of 564 tests pass. Without it, of those 564 by name:</p>
+<ul dir="auto">
+<li>3 fail:
+<ul dir="auto">
+<li><code class="notranslate">-[ArgumentParserExampleTests.MathExampleTests testMathFishCompletionScript]</code></li>
+<li><code class="notranslate">-[ArgumentParserUnitTests.CompletionScriptTests testBase_Fish]</code></li>
+<li><code class="notranslate">-[ArgumentParserUnitTests.DefaultAsFlagCompletionTests testDefaultAsFlagCompletion_Fish]</code></li>
+</ul>
+</li>
+<li>0 are in no report of the tests, which shows nothing either way</li>
+</ul>
+<p dir="auto">Files of the change undone for this: 1 of 4. The others are tests and manifests, and were kept.</p>
+<h2 dir="auto">With a small change on each changed line</h2>
+<p dir="auto">50 lines were added or changed in source files:</p>
+<ul dir="auto">
+<li>0 of 50 are blank or a comment;</li>
+<li>for 41 of 50 no small change was listed, which says nothing about their tests;</li>
+<li>for 9 of 50 small changes were listed, 20 in all, to see whether a test fails.</li>
+</ul>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Of those 9 of 50 lines</th>
+<th>Lines</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a test caught every change listed for the line</td>
+<td>8 of 9</td>
+</tr>
+<tr>
+<td>no test noticed some change on the line</td>
+<td>1 of 9</td>
+</tr>
+<tr>
+<td>neither, and some change is not determinable</td>
+<td>0 of 9</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Of the changes listed, 20 in all</th>
+<th>Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a test caught it</td>
+<td>19 of 20</td>
+</tr>
+<tr>
+<td>no test noticed it</td>
+<td>1 of 20</td>
+</tr>
+<tr>
+<td>not determinable</td>
+<td>0 of 20</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">8 of the 28 changes tried were on lines that did not change, and are not among these 20 of 28.</p>
+<p dir="auto"><strong>No test noticed some change on 1 of 9 lines:</strong></p>
+<ul dir="auto">
+<li><code class="notranslate">Sources/ArgumentParser/Completions/FishCompletionsGenerator.swift:133</code> <code class="notranslate">guard positionalComparison == "-eq" else {</code>
+<ul dir="auto">
+<li><code class="notranslate">positionalComparison == "-eq"</code> to <code class="notranslate">true</code>: no test fails; with nothing changed, code on this line ran</li>
+</ul>
+</li>
+</ul>
+<p dir="auto">A change no test noticed is not proof of a missing test. Some changes cannot alter what the code does.</p>
+<p dir="auto"><sub>Made by telltale for commit <a class="commit-link" data-hovercard-type="commit" data-hovercard-url="https://github.com/dumplingsensei/telltale-trial-swift-argument-parser/commit/6a2c3e1265f7482cb99cf0405008de83d0861927/hovercard" href="https://github.com/dumplingsensei/telltale-trial-swift-argument-parser/commit/6a2c3e1265f7482cb99cf0405008de83d0861927"><tt>6a2c3e1</tt></a>, with the tool as it is at 9db68e9aa of dumplingsensei/swift-telltale. Each run changes this comment.</sub></p>

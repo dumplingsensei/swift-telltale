@@ -1,0 +1,72 @@
+
+<h1 dir="auto">Receipt for <code class="notranslate">eabd1e2f4</code>, against <code class="notranslate">ef1ac3094</code></h1>
+<p dir="auto">No test arguments were given.</p>
+<h2 dir="auto">Without the change</h2>
+<p dir="auto"><strong>Not shown this way.</strong> Without the change the tests do not build, so none of them can say anything:</p>
+<ul dir="auto">
+<li><code class="notranslate">Tests/ArgumentParserUnitTests/ParsableArgumentsValidationTests.swift:608: cannot find 'UniqueSubcommandNamesValidator' in scope</code></li>
+<li><code class="notranslate">Tests/ArgumentParserUnitTests/ParsableArgumentsValidationTests.swift:611: cannot find 'UniqueSubcommandNamesValidator' in scope</code></li>
+<li><code class="notranslate">Tests/ArgumentParserUnitTests/ParsableArgumentsValidationTests.swift:620: cannot find 'UniqueSubcommandNamesValidator' in scope</code></li>
+</ul>
+<p dir="auto">Files of the change undone for this: 3 of 4. The others are tests and manifests, and were kept.</p>
+<h2 dir="auto">With a small change on each changed line</h2>
+<p dir="auto">56 lines were added or changed in source files:</p>
+<ul dir="auto">
+<li>20 of 56 are blank or a comment;</li>
+<li>for 30 of 56 no small change was listed, which says nothing about their tests;</li>
+<li>for 6 of 56 small changes were listed, 11 in all, to see whether a test fails.</li>
+</ul>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Of those 6 of 56 lines</th>
+<th>Lines</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a test caught every change listed for the line</td>
+<td>5 of 6</td>
+</tr>
+<tr>
+<td>no test noticed some change on the line</td>
+<td>1 of 6</td>
+</tr>
+<tr>
+<td>neither, and some change is not determinable</td>
+<td>0 of 6</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Of the changes listed, 11 in all</th>
+<th>Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a test caught it</td>
+<td>10 of 11</td>
+</tr>
+<tr>
+<td>no test noticed it</td>
+<td>1 of 11</td>
+</tr>
+<tr>
+<td>not determinable</td>
+<td>0 of 11</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto"><strong>No test noticed some change on 1 of 6 lines:</strong></p>
+<ul dir="auto">
+<li><code class="notranslate">Sources/ArgumentParser/Validators/UniqueSubcommandNamesValidator.swift:49</code> <code class="notranslate">countedNames[name].flatMap { $0 &gt; 1 ? (name, $0) : nil }</code>
+<ul dir="auto">
+<li><code class="notranslate">&gt;</code> to <code class="notranslate">!=</code>: no test fails; a test enters the block this is in, and whether code on this line ran is not known</li>
+</ul>
+</li>
+</ul>
+<p dir="auto">A change no test noticed is not proof of a missing test. Some changes cannot alter what the code does.</p>
+<p dir="auto"><sub>Made by telltale for commit <a class="commit-link" data-hovercard-type="commit" data-hovercard-url="https://github.com/dumplingsensei/telltale-trial-swift-argument-parser/commit/eabd1e2f40b8c58f9b0f6f1bf0e744eb7745a6f0/hovercard" href="https://github.com/dumplingsensei/telltale-trial-swift-argument-parser/commit/eabd1e2f40b8c58f9b0f6f1bf0e744eb7745a6f0"><tt>eabd1e2</tt></a>, with the tool as it is at 9db68e9aa of dumplingsensei/swift-telltale. Each run changes this comment.</sub></p>
