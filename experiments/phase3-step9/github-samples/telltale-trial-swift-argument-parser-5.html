@@ -1,0 +1,99 @@
+
+<h1 dir="auto">Receipt for <code class="notranslate">6571a8555</code>, against <code class="notranslate">d9ebf7127</code></h1>
+<p dir="auto">No test arguments were given.</p>
+<h2 dir="auto">Without the change</h2>
+<p dir="auto"><strong>Not shown this way.</strong> Without the change the tests do not build, so none of them can say anything:</p>
+<ul dir="auto">
+<li><code class="notranslate">Tests/ArgumentParserUnitTests/CompletionScriptTests.swift:202: value of type 'any AsyncParsableCommand.Type' has no member 'asyncParse'</code></li>
+</ul>
+<p dir="auto">Files of the change undone for this: 3 of 5. Kept: 1 of them as tests or manifests, and 1 as no target's: <code class="notranslate">.github/workflows/pull_request.yml</code>. A file<br>
+that is no target's is not undone, since what it is for is not known. If the code reads it, that part of the change was not tried.</p>
+<h2 dir="auto">With a small change on each changed line</h2>
+<p dir="auto"><strong>Nothing was judged.</strong> <code class="notranslate">the build with the switches in it failed again at a line that was already left out</code></p>
+<p dir="auto">32 lines were added or changed in source files:</p>
+<ul dir="auto">
+<li>3 of 32 are blank or a comment;</li>
+<li>for 24 of 32 no small change was listed, which says nothing about their tests;</li>
+<li>for 5 of 32 small changes were listed, 7 in all, to see whether a test fails.</li>
+</ul>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Of those 5 of 32 lines</th>
+<th>Lines</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a test caught every change listed for the line</td>
+<td>0 of 5</td>
+</tr>
+<tr>
+<td>no test noticed some change on the line</td>
+<td>0 of 5</td>
+</tr>
+<tr>
+<td>neither, and some change is not determinable</td>
+<td>5 of 5</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Of the changes listed, 7 in all</th>
+<th>Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a test caught it</td>
+<td>0 of 7</td>
+</tr>
+<tr>
+<td>no test noticed it</td>
+<td>0 of 7</td>
+</tr>
+<tr>
+<td>not determinable</td>
+<td>7 of 7</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto"><strong>Not determinable on 5 of 5 lines:</strong></p>
+<ul dir="auto">
+<li><code class="notranslate">Sources/ArgumentParser/Parsing/CommandParser.swift:308</code> <code class="notranslate">self.rootCommand is AsyncParsableCommand.Type,</code>
+<ul dir="auto">
+<li><code class="notranslate">self.rootCommand is AsyncParsableCommand.Type</code> to <code class="notranslate">!(self.rootCommand is AsyncParsableCommand.Type)</code>: not determinable:<br>
+<code class="notranslate">the build with the switches in it failed again at a line that was already left out</code></li>
+</ul>
+</li>
+<li><code class="notranslate">Sources/ArgumentParser/Parsing/CommandParser.swift:309</code> <code class="notranslate">self.rootCommand.asyncCompletions(</code>
+<ul dir="auto">
+<li><code class="notranslate">self.rootCommand.asyncCompletions( parent: nil, propertyPat…</code> to <code class="notranslate">true</code>: not determinable:<br>
+<code class="notranslate">the build with the switches in it failed again at a line that was already left out</code></li>
+</ul>
+</li>
+<li><code class="notranslate">Sources/ArgumentParser/Parsing/CommandParser.swift:312</code> <code class="notranslate">).isEmpty == false</code>
+<ul dir="auto">
+<li><code class="notranslate">false</code> to <code class="notranslate">true</code>: not determinable: <code class="notranslate">the build with the switches in it failed again at a line that was already left out</code></li>
+<li><code class="notranslate">self.rootCommand.asyncCompletions( parent: nil, propertyPat…</code> to <code class="notranslate">false</code>: not determinable:<br>
+<code class="notranslate">the build with the switches in it failed again at a line that was already left out</code></li>
+</ul>
+</li>
+<li><code class="notranslate">Sources/ArgumentParser/Parsing/CommandParser.swift:322</code> <code class="notranslate">""")</code>
+<ul dir="auto">
+<li><code class="notranslate">configurationFailure( """ This command uses asynchronous cu…</code> to <code class="notranslate">removed line</code>: not determinable:<br>
+<code class="notranslate">the build with the switches in it failed again at a line that was already left out</code></li>
+</ul>
+</li>
+<li><code class="notranslate">Sources/ArgumentParser/Validators/AsyncCompletionsValidator.swift:39</code> <code class="notranslate">guard type is ParsableCommand.Type, !(type is AsyncParsableCommand.Type)</code>
+<ul dir="auto">
+<li><code class="notranslate">type is ParsableCommand.Type</code> to <code class="notranslate">!(type is ParsableCommand.Type)</code>: not determinable:<br>
+<code class="notranslate">the build with the switches in it failed again at a line that was already left out</code></li>
+<li><code class="notranslate">!(type is AsyncParsableCommand.Type)</code> to <code class="notranslate">!(!(type is AsyncParsableCommand.Type))</code>: not determinable:<br>
+<code class="notranslate">the build with the switches in it failed again at a line that was already left out</code></li>
+</ul>
+</li>
+</ul>
+<p dir="auto"><sub>Made by telltale for commit <a class="commit-link" data-hovercard-type="commit" data-hovercard-url="https://github.com/dumplingsensei/telltale-trial-swift-argument-parser/commit/6571a8555fc4b7956d007743b3c67bccd8a5f018/hovercard" href="https://github.com/dumplingsensei/telltale-trial-swift-argument-parser/commit/6571a8555fc4b7956d007743b3c67bccd8a5f018"><tt>6571a85</tt></a>, with the tool as it is at 9db68e9aa of dumplingsensei/swift-telltale. Each run changes this comment.</sub></p>

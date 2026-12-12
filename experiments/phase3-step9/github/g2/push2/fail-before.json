@@ -1,0 +1,33 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "e42d5f9b1f803e9265dd0f5db14d504f1b155f7f",
+  "filesKept" : [
+    {
+      "path" : "Tests/TelltaleCoreTests/ParsingTests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/TelltaleCore/Blame.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "608e29883b2ac2806f17e38226d6dc8db2b4c2d7",
+  "result" : "testsNotice",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+      "TelltaleCoreTests.BlameTests/blamesNoSwitchForAnErrorOnALineThatNamesOne()",
+      "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()"
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 156,
+    "withTheChange" : 156
+  }
+}

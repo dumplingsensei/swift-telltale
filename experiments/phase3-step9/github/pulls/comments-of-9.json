@@ -1,0 +1,16 @@
+[
+ {
+  "created_at": "2026-12-12T11:45:35Z",
+  "id": 7650981902,
+  "last_line": "<sub>Made by telltale for commit 86e7b8e41, with the tool as it is at 608e29883 of the default branch, from the files run 48970570376 kept. Each run changes this comment.</sub>",
+  "updated_at": "2026-12-12T11:49:39Z",
+  "user": "github-actions[bot]"
+ },
+ {
+  "created_at": "2026-12-12T11:56:20Z",
+  "id": 7651129282,
+  "last_line": "The trial is done: `experiments/phase3-step9/REPORT.md` will say what it showed. Closed without merging, as planned.",
+  "updated_at": "2026-12-12T11:56:20Z",
+  "user": "dumplingsensei"
+ }
+]

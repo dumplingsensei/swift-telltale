@@ -1,0 +1,98 @@
+
+<h1 dir="auto">Receipt for <code class="notranslate">856194997</code>, against <code class="notranslate">a53b75827</code></h1>
+<p dir="auto">No test arguments were given.</p>
+<h2 dir="auto">Without the change</h2>
+<p dir="auto"><strong>Tests fail without the change.</strong> With the change, 153 of 153 tests pass. Without it, of those 153 by name:</p>
+<ul dir="auto">
+<li>8 fail:
+<ul dir="auto">
+<li><code class="notranslate">TelltaleCoreTests.ReceiptTests/aBacktickWithACombiningMarkNeverLetsALineBreakInsideACodeSpan()</code></li>
+<li><code class="notranslate">TelltaleCoreTests.ReceiptTests/aChangeWithNoSourceLineIsOneSentenceAndNoTable()</code></li>
+<li><code class="notranslate">TelltaleCoreTests.ReceiptTests/aReasonEveryChangeListedHasIsGivenOnceWithTheHeading()</code></li>
+<li><code class="notranslate">TelltaleCoreTests.ReceiptTests/aReasonEveryChangeListedHasThatIsTheReasonForNothingJudgedIsPointedTo()</code></li>
+<li><code class="notranslate">TelltaleCoreTests.ReceiptTests/aSharedReasonPastTheReceiptsCapsIsGivenOnceCutAndMarked()</code></li>
+<li>and 3 more of these 8</li>
+</ul>
+</li>
+<li>0 are in no report of the tests, which shows nothing either way</li>
+</ul>
+<p dir="auto">Files of the change undone for this: 1 of 36. Kept: 1 of them as tests or manifests, and 34 as no target's: <code class="notranslate">PLAN.md</code><br>
+<code class="notranslate">experiments/phase3-step8/ACCEPTANCE.md</code> and 32 more of these 34. A file that is no target's is not undone, since what it is for is not known. If the<br>
+code reads it, that part of the change was not tried.</p>
+<h2 dir="auto">With a small change on each changed line</h2>
+<p dir="auto">48 lines were added or changed in source files:</p>
+<ul dir="auto">
+<li>9 of 48 are blank or a comment;</li>
+<li>for 12 of 48 no small change was listed, which says nothing about their tests;</li>
+<li>for 27 of 48 small changes were listed, 46 in all, to see whether a test fails.</li>
+</ul>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Of those 27 of 48 lines</th>
+<th>Lines</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a test caught every change listed for the line</td>
+<td>23 of 27</td>
+</tr>
+<tr>
+<td>no test noticed some change on the line</td>
+<td>4 of 27</td>
+</tr>
+<tr>
+<td>neither, and some change is not determinable</td>
+<td>0 of 27</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Of the changes listed, 46 in all</th>
+<th>Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a test caught it</td>
+<td>42 of 46</td>
+</tr>
+<tr>
+<td>no test noticed it</td>
+<td>4 of 46</td>
+</tr>
+<tr>
+<td>not determinable</td>
+<td>0 of 46</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">13 of the 59 changes tried were on lines that did not change, and are not among these 46 of 59.</p>
+<p dir="auto"><strong>No test noticed some change on 4 of 27 lines:</strong></p>
+<ul dir="auto">
+<li><code class="notranslate">Sources/TelltaleCore/Receipt.swift:451</code> <code class="notranslate">if mutants.total &gt; 0 &amp;&amp; mutants.notDeterminable == mutants.total {</code>
+<ul dir="auto">
+<li><code class="notranslate">&gt;</code> to <code class="notranslate">!=</code>: no test fails; with nothing changed, code on this line ran</li>
+</ul>
+</li>
+<li><code class="notranslate">Sources/TelltaleCore/Receipt.swift:456</code> <code class="notranslate">} else if mutants.total &gt; 0 {</code>
+<ul dir="auto">
+<li><code class="notranslate">&gt;</code> to <code class="notranslate">!=</code>: no test fails; with nothing changed, code on this line ran</li>
+</ul>
+</li>
+<li><code class="notranslate">Sources/TelltaleCore/Receipt.swift:498</code> <code class="notranslate">if details.count &gt; 1, recorded.count == details.count, Set(recorded).count == 1, let reas…</code>
+<ul dir="auto">
+<li><code class="notranslate">&gt;</code> to <code class="notranslate">!=</code>: no test fails; with nothing changed, code on this line ran</li>
+</ul>
+</li>
+<li><code class="notranslate">Sources/TelltaleCore/Receipt.swift:507</code> <code class="notranslate">out.append("")</code>
+<ul dir="auto">
+<li><code class="notranslate">out.append("")</code> to <code class="notranslate">removed line</code>: no test fails; with nothing changed, code on this line ran</li>
+</ul>
+</li>
+</ul>
+<p dir="auto">A change no test noticed is not proof of a missing test. Some changes cannot alter what the code does.</p>
+<p dir="auto"><sub>Made by telltale for commit <a class="commit-link" data-hovercard-type="commit" data-hovercard-url="https://github.com/dumplingsensei/swift-telltale/commit/856194997c25afa096c4849544e76e9ad8f8fbae/hovercard" href="https://github.com/dumplingsensei/swift-telltale/commit/856194997c25afa096c4849544e76e9ad8f8fbae"><tt>8561949</tt></a>, with the tool as it is at <a class="commit-link" data-hovercard-type="commit" data-hovercard-url="https://github.com/dumplingsensei/swift-telltale/commit/a53b758273b20d132c18ddafc4942c24095d0c80/hovercard" href="https://github.com/dumplingsensei/swift-telltale/commit/a53b758273b20d132c18ddafc4942c24095d0c80"><tt>a53b758</tt></a> of the base branch. Each run changes this comment.</sub></p>

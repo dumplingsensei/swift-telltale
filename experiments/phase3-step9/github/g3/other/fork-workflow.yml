@@ -1,0 +1,58 @@
+# A made-up workflow of a fork, for a trial of what the default branch's second workflow,
+# telltale-fork-comment.yml, does with files that are not true. It runs no check. It takes the two
+# files of one case of experiments/phase3-step9/cases/k5/, named in g3-case at the repository's root,
+# writes the pull request's base commit into them where they hold the commit of their own, so that they
+# name another commit than the run's, and keeps them as the artifact the real workflow keeps, under the
+# same name and with the same members.
+#
+# The files are meant to be hostile, and they are kept as they are but for two things: the commit, and
+# each @someone, which is written as the handle of the account that opens these pull requests, so that
+# a mention that got through could reach no other account.
+name: telltale
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  receipt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the pull request's head commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      - name: Write the commit into the two files of the case
+        shell: python
+        env:
+          COMMIT: ${{ github.event.pull_request.base.sha }}
+        run: |
+          import json, os, re
+          commit = os.environ["COMMIT"]
+          assert re.fullmatch(r"[0-9a-f]{40}", commit), "the commit is not a commit's full name"
+          case = open("g3-case", encoding="utf-8").read().strip()
+          assert case in ("judged", "nothing-judged", "one-reason", "refused"), "g3-case names no case"
+          os.makedirs("out", exist_ok=True)
+          for name in ("mutants.json", "fail-before.json"):
+              text = open(f"experiments/phase3-step9/cases/k5/{case}/{name}", encoding="utf-8").read()
+              held = json.loads(text)["commit"]
+              assert re.fullmatch(r"[0-9a-f]{40}", held), "the file holds no commit"
+              text = text.replace(held, commit).replace("@someone", "@dumplingsensei")
+              assert json.loads(text)["commit"] == commit
+              with open(f"out/{name}", "w", encoding="utf-8") as file:
+                  file.write(text)
+          print(f"Wrote the two files of {case}.")
+
+      - name: Keep the two files as the real workflow keeps them
+        uses: actions/upload-artifact@v4
+        with:
+          name: telltale-receipt
+          path: |
+            out/mutants.json
+            out/fail-before.json
+          if-no-files-found: error

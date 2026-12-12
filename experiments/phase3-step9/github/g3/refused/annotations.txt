@@ -1,0 +1,5 @@
+warning |  | Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4. For more inf
+failure |  | Process completed with exit code 1.
+failure | No receipt is posted | telltale receipt refused the two files the run kept, as it says above, so nothing is posted.
+notice | A receipt is to be posted | The two files of the run are taken for pull request 9.
+notice |  | Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.
