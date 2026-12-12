@@ -25,9 +25,11 @@ It needs a Swift toolchain on PATH, a build of telltale (by default
 and, for the cases of `telltale mutants` that use it and the receipts made
 from them, the SwiftMutator binary that step 2 of Phase 1 pinned, given with
 --tool (experiments/phase1-step2/REPORT.md says how it is built). The two
-cases of a stand-in for that tool need no path. The case of
-experiments/phase3-step9/accept.py needs cmark-gfm on PATH, and uses the
-checkout's own build of telltale whatever --telltale says. It needs no
+cases of a stand-in for that tool need no path. A case of the part commands
+is as expected when its command ends with 0, and differs otherwise. The case
+of experiments/phase3-step9/accept.py runs it in full, swift test -j 4 of
+this checkout included; it needs cmark-gfm on PATH, and uses the checkout's
+own build of telltale whatever --telltale says. It needs no
 network, no clone of another package, and nothing under .work/ that it does
 not make itself. Its work folder is .work/regression/ of this checkout: the
 made packages, each case's work folder and outputs, and last-run.json, which
@@ -37,13 +39,12 @@ The packages' commits are the same on any machine: their author, committer,
 dates and messages are fixed, and git runs with no system or user
 configuration. One thing is set aside when outputs are compared: the hash of
 the mutation tool's binary, which is of the machine's own build (see
-`set_aside` below). It imports no runner under experiments/; three of them are
+`set_aside` below). It imports no runner under experiments/; two of them are
 run as commands.
 """
 import hashlib
 import json
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -597,8 +598,8 @@ CASES += [
     Case("commands", "swift-test", "the tool's own tests", command=["swift", "test", "-j", "4"], needs=["swift"]),
     Case("commands", "phase3-step8-check", "the checks of the receipts step 8 of Phase 3 kept",
          command=[sys.executable, "experiments/phase3-step8/check.py"]),
-    Case("commands", "phase3-step9-accept", "the workflow for forks, against made-up answers of GitHub",
-         command=[sys.executable, "experiments/phase3-step9/accept.py", "--no-swift-test"], needs=["cmark-gfm"]),
+    Case("commands", "phase3-step9-accept", "the workflow for forks, against made-up answers of GitHub, and swift test",
+         command=[sys.executable, "experiments/phase3-step9/accept.py"], needs=["cmark-gfm", "swift"]),
 ]
 BY_NAME = {case.full: case for case in CASES}
 
@@ -770,33 +771,10 @@ def expected_files(case):
     return {path.name: path.read_bytes() for path in sorted(folder.iterdir()) if path.is_file()}
 
 
-STEP9_LAST_LINE = "5 of 6 expectations met here, 1 unknown; the runner's own check passes."
-
-
 def judge_command(case, outputs):
-    """A command is as expected when it ends with 0, but for one.
-
-    experiments/phase3-step9/accept.py --no-swift-test ends with 1 whatever else it finds, since its K8 is then
-    unknown: swift test is not run, and the case commands/swift-test runs it. So it is as expected when it ends
-    with 1, every other expectation it prints says pass, K8 says it is unknown for that reason and no other, and
-    its last line says that 5 of 6 are met, 1 is unknown and its own check passes."""
+    """A command is as expected when it ends with 0, and differs otherwise. There is no other rule."""
     status = outputs["exit-status"].decode().strip()
-    if case.name != "phase3-step9-accept":
-        return ("as expected", None) if status == "0" else ("differs", f"the command ended with {status}")
-    lines = (WORK / "cases" / case.part / case.name / "log.txt").read_text(errors="replace").splitlines()
-    said = [line for line in lines if re.match(r"K\d+ \w+:", line)]
-    others = [line for line in said if not line.startswith("K8 ")]
-    k8 = [line for line in said if line.startswith("K8 ")]
-    wrong = []
-    if status != "1":
-        wrong.append(f"it ended with {status}, where with K8 unknown it ends with 1")
-    if len(others) != 5 or any(not re.match(r"K\d+ pass:", line) for line in others):
-        wrong.append(f"of K2 to K6, {sum(1 for line in others if re.match(r'K\d+ pass:', line))} of {len(others)} say pass")
-    if len(k8) != 1 or not k8[0].startswith("K8 unknown:") or not k8[0].endswith("unknown: swift test was not run (--no-swift-test)"):
-        wrong.append("K8 is not unknown for the one reason that swift test was not run")
-    if not lines or lines[-1] != STEP9_LAST_LINE:
-        wrong.append(f"its last line is {lines[-1] if lines else 'missing'!r}")
-    return ("as expected", None) if not wrong else ("differs", "; ".join(wrong))
+    return ("as expected", None) if status == "0" else ("differs", f"the command ended with {status}")
 
 
 def judge(case, outputs, run):
