@@ -1,0 +1,28 @@
+{
+  "commit" : "af2cea69141878619df3fddb158e92377e22af79",
+  "mergeBase" : "d77374a6d3797ef490b2c71b1c1851b0ced3e6d4",
+  "schema" : "telltale.receipt/2",
+  "testArguments" : [
+
+  ],
+  "withoutTheChange" : {
+    "buildErrors" : [
+
+    ],
+    "filesKept" : 2,
+    "filesKeptOfNoTarget" : [
+
+    ],
+    "filesUndone" : 1,
+    "result" : "testsNotice",
+    "tests" : {
+      "failWithoutIt" : [
+        "-[LibTests.LibTests testHalfRoundsUp]",
+        "NewTests.First/rounds()"
+      ],
+      "notReportedWithoutIt" : 0,
+      "passedWithTheChange" : 8,
+      "withTheChange" : 8
+    }
+  }
+}
