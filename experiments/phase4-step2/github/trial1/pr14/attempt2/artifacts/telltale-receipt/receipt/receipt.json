@@ -1,0 +1,27 @@
+{
+  "commit" : "d803ed84d07291bb435e59963b767b77ba24e951",
+  "mergeBase" : "d6bd1b7f9b5a842d0c072fbb29ecae3a993634dd",
+  "schema" : "telltale.receipt/2",
+  "testArguments" : [
+
+  ],
+  "withoutTheChange" : {
+    "buildErrors" : [
+
+    ],
+    "filesKept" : 1,
+    "filesKeptOfNoTarget" : [
+
+    ],
+    "filesUndone" : 1,
+    "result" : "testsNotice",
+    "tests" : {
+      "failWithoutIt" : [
+        "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()"
+      ],
+      "notReportedWithoutIt" : 0,
+      "passedWithTheChange" : 169,
+      "withTheChange" : 169
+    }
+  }
+}

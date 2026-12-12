@@ -1,0 +1,7 @@
+{
+  "trial": "trial1",
+  "what": "The runs on GitHub of B8 and B9 of experiments/phase4-step2/ACCEPTANCE.md: two pull requests of the head commit d803ed8 of the branch trial-p4s2-change, one against trial-p4s2-fail-before and one against trial-p4s2-both, each run twice; and the step's own pull request, of d6bd1b7 against main, run once.",
+  "pullRequests": [14, 15],
+  "ownPullRequest": 13,
+  "local": "What telltale fail-before gave on this machine for d803ed8 against d6bd1b7, the commit where the trial's head parts from both bases, run twice: run1 and run2."
+}

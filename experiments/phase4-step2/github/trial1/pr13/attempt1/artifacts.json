@@ -1,0 +1,18 @@
+{
+ "total_count": 1,
+ "artifacts": [
+  {
+   "id": 16638878779,
+   "name": "telltale-receipt",
+   "size_in_bytes": 18582,
+   "digest": "sha256:79f6900d3e9724945705190d0fc7f2d29ff5e724f7d790f952fde3a796b296c5",
+   "created_at": "2026-12-12T21:10:22Z",
+   "expired": false,
+   "workflow_run": {
+    "id": 49025912934,
+    "head_branch": "phase4-step2",
+    "head_sha": "d6bd1b7f9b5a842d0c072fbb29ecae3a993634dd"
+   }
+  }
+ ]
+}

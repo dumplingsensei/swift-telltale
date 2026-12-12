@@ -1,0 +1,1 @@
+git show b584f073994854c711c36a79b16c4ccd0dab49d8:.github/telltale.json, in this checkout

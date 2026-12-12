@@ -1,0 +1,3295 @@
+{
+  "$schema" : "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs" : [
+    {
+      "results" : [
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 61
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'clock.map {{ $0.timesBuild(executable, arguments) }} == true' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 61
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'true' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 61
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'clock.map {{ $0.timesBuild(executable, arguments) }} == true' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 62
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'errors.map {{ \\[$0\\] }} ?? \\[\\]' to '\\[\\]' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 62
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'clock.map {{ $0.timesBuild(executable, arguments) }} == true ? LineWatch(files: \\[output\\] + (errors.map {{ \\[$0\\] }} ?? \\[\\]), test: CommandClock.saysBuildComplete) : nil' to 'clock.map {{ $0.timesBuild(executable, arguments) }} == true ? nil :  LineWatch(files: \\[output\\] + (errors.map {{ \\[$0\\] }} ?? \\[\\]), test: CommandClock.saysBuildComplete)' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 98
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'watch?.start()' to 'removed line' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 109
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '_ = watch?.finish(ended: .now)' to 'removed line' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 129
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'clock?.ran(executable, arguments, from: begun, to: ended, built: built)' to 'removed line' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 146
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'false' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 155
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'false' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 157
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '<' to '<=' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 157
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '<' to '!=' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 157
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'from < bytes.count' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 160
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '+' to '-' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 160
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '-' to '+' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 162
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '+' to '-' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 163
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'skipping' to '!(skipping)' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 164
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'false' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 167
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'rest.isEmpty' to '!(rest.isEmpty)' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 168
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'looksAt(line)' to '!(looksAt(line))' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 168
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'true' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 170
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'rest.append(contentsOf: line)' to 'removed line' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 172
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'true' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 172
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'rest.removeAll(keepingCapacity: true)' to 'removed line' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 173
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'whole.withUnsafeBufferPointer({{ looksAt($0) }})' to '!(whole.withUnsafeBufferPointer({{ looksAt($0) }}))' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 173
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'true' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 176
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '!skipping && from < bytes.count' to '!(!skipping && from < bytes.count)' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 176
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '&&' to '||' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 176
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '<' to '<=' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 176
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '<' to '!=' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 176
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'from < bytes.count' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 177
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '+' to '-' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 177
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '-' to '+' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 177
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '>' to '>=' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 177
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '>' to '!=' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 177
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'rest.count + (bytes.count - from) > Self.longest' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 178
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'rest.removeAll()' to 'removed line' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 179
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'true' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 181
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'rest.append(contentsOf: UnsafeBufferPointer(rebasing: bytes\\[from...\\]))' to 'removed line' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 184
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'atTheEnd' to '!(atTheEnd)' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 184
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'false' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 185
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'false' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 186
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '!skipping && rest.withUnsafeBufferPointer {{ looksAt($0) }}' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 186
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '&&' to '||' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 186
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '!skipping && rest.withUnsafeBufferPointer {{ looksAt($0) }}' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 190
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'line.count <= Self.longest' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 190
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '<=' to '<' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 190
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '<=' to '==' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 190
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'false' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 191
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'line.last == UInt8(ascii: \"\\\\r\")' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 191
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'line.last == UInt8(ascii: \"\\\\r\")' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 191
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '-' to '+' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 191
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'line.last == UInt8(ascii: \"\\\\r\") ? line.count - 1 : line.count' to 'line.last == UInt8(ascii: \"\\\\r\") ? line.count :  line.count - 1' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 192
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'test(UnsafeBufferPointer(rebasing: line\\[..<ending\\]))' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 192
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'test(UnsafeBufferPointer(rebasing: line\\[..<ending\\]))' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 213
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'false' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 226
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'true' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 226
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'lock.withLock {{ started = true }}' to 'removed line' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 229
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'thread.start()' to 'removed line' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 236
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'ending == nil' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 236
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'ending == nil' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 239
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'running' to '!(running)' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 240
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'lock.withLock {{ seen.map {{ min($0, ended) }} }}' to 'nil' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 248
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'descriptor >= 0' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 248
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '>=' to '>' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 248
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '>=' to '==' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 248
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'close(descriptor)' to 'removed line' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 253
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'lock.withLock {{ ending }} != nil' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 253
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'lock.withLock {{ ending }} != nil' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 254
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'false' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 256
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '<' to '<=' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 256
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '<' to '!=' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 256
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'descriptors\\[index\\] < 0' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 257
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'descriptors\\[index\\] >= 0' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 257
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '>=' to '>' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 257
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '>=' to '==' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 260
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'count < 0 && errno == EINTR' to '!(count < 0 && errno == EINTR)' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 260
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '<' to '<=' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 260
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '<' to '!=' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 260
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'count < 0' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 260
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '&&' to '||' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 260
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'errno == EINTR' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 260
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'errno == EINTR' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 261
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '>' to '>=' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 261
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '>' to '!=' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 261
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'count > 0' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 262
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'true' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 263
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'buffer.withUnsafeBufferPointer({{ scans\\[index\\].take(UnsafeBufferPointer(rebasing: $0\\[..<count\\])) }})' to '!(buffer.withUnsafeBufferPointer({{ scans\\[index\\].take(UnsafeBufferPointer(rebasing: $0\\[..<count\\])) }}))' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 264
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'note()' to 'removed line' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 268
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'last' to '!(last)' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 268
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'scans\\[index\\].take(UnsafeBufferPointer(start: nil, count: 0), atTheEnd: true)' to '!(scans\\[index\\].take(UnsafeBufferPointer(start: nil, count: 0), atTheEnd: true))' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 268
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'true' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 269
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'note()' to 'removed line' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 273
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'last' to '!(last)' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 274
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '!readSome' to '!(!readSome)' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 274
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'usleep(Self.pause)' to 'removed line' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Shell.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 280
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'lock.withLock {{ seen = now }}' to 'removed line' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 72
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'first.hasPrefix(\"-\")' to '!(first.hasPrefix(\"-\"))' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 72
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'first == \"-c\"' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 72
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'first == \"-c\"' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 72
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'first == \"-c\" ? 2 : 1' to 'first == \"-c\" ? 1 :  2' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 73
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'rest.first ?? \"\"' to '\"\"' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 73
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '\\[\"clone\", \"checkout\"\\].contains(rest.first ?? \"\") ? .clone : .git' to '\\[\"clone\", \"checkout\"\\].contains(rest.first ?? \"\") ? .git :  .clone' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 75
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'arguments.starts(with: \\[\"package\", \"describe\"\\])' to '!(arguments.starts(with: \\[\"package\", \"describe\"\\]))' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 76
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'arguments.starts(with: \\[\"test\", \"list\"\\])' to '!(arguments.starts(with: \\[\"test\", \"list\"\\]))' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 77
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'arguments.first == \"test\"' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 77
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'arguments.first == \"test\"' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 77
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'arguments.first == \"test\" ? .build : .other' to 'arguments.first == \"test\" ? .other :  .build' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 86
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'Self.name(of: executable, arguments) == .build' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 86
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'Self.name(of: executable, arguments) == .build' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 91
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'line.withoutColour.wholeMatch(of: #/Build complete!( \\\\(.*\\\\))?/#) != nil' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 91
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'line.withoutColour.wholeMatch(of: #/Build complete!( \\\\(.*\\\\))?/#) != nil' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 97
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '!line.isEmpty' to '!(!line.isEmpty)' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 97
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'false' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 99
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'memmem(base, line.count, words.baseAddress, words.count) != nil' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 99
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'memmem(base, line.count, words.baseAddress, words.count) != nil' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 101
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'holdsTheWords || memchr(base, 0x1B, line.count) != nil' to '!(holdsTheWords || memchr(base, 0x1B, line.count) != nil)' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 101
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '||' to '&&' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 101
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'memchr(base, 0x1B, line.count) != nil' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 101
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'memchr(base, 0x1B, line.count) != nil' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 101
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'false' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 102
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'saysBuildComplete(String(decoding: line, as: UTF8.self))' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 102
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'saysBuildComplete(String(decoding: line, as: UTF8.self))' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 112
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'name == .build' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 112
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'name == .build' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 112
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'built >= begun' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 112
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '>=' to '>' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 112
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '>=' to '==' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 112
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'built <= ended' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 112
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '<=' to '<' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 112
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '<=' to '==' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 113
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '-' to '+' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 113
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '-' to '+' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 115
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '-' to '+' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 133
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'last.name == span.name' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 133
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'last.name == span.name' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 134
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '-' to '+' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 136
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'parts.append(.init(name: span.name, seconds: 0))' to 'removed line' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 137
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'sums.append(span.seconds)' to 'removed line' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 141
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '-' to '+' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 142
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '-' to '+' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 147
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'Double(duration.components.seconds) + Double(duration.components.attoseconds) / 1e18' to '0' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 147
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '+' to '-' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 147
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '/' to '*' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 151
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '(seconds * 1000).rounded() / 1000' to '0' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 151
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '*' to '/' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/TelltaleCore/Times.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 151
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '/' to '*' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/telltale/main.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 170
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'command == \"mutants\"' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/telltale/main.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 170
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'command == \"mutants\"' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/telltale/main.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 170
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'command == \"mutants\" ? shared + \\[\"--tool\", \"--max-attempts\"\\] : shared + \\[\"--times\"\\]' to 'command == \"mutants\" ? shared + \\[\"--times\"\\] :  shared + \\[\"--tool\", \"--max-attempts\"\\]' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/telltale/main.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 220
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'times.path != out.path' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/telltale/main.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 220
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'times.path != out.path' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/telltale/main.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 222
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'lstat(times.path, &timesStatus) != 0' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/telltale/main.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 222
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'lstat(times.path, &timesStatus) != 0' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/telltale/main.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 225
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'false' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/telltale/main.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 227
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'FileManager.default.fileExists(atPath: parent, isDirectory: &isFolder)' to '!(FileManager.default.fileExists(atPath: parent, isDirectory: &isFolder))' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/telltale/main.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 227
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'isFolder.boolValue' to '!(isFolder.boolValue)' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/telltale/main.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 228
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'FileManager.default.isWritableFile(atPath: parent)' to '!(FileManager.default.isWritableFile(atPath: parent))' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/telltale/main.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 232
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'times == nil' to 'true' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/telltale/main.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 232
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'times == nil' to 'false' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/telltale/main.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 232
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'times == nil ? nil : CommandClock()' to 'times == nil ? CommandClock() :  nil' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/telltale/main.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 244
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'FileHandle.standardError.write(Data(\"The times were not written to \\\\(times.path): \\\\(why).\\\\n\".utf8))' to 'removed line' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/telltale/main.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 247
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'FileHandle.standardError.write(Data(\"The times were not written to \\\\(times.path): \\\\(error).\\\\n\".utf8))' to 'removed line' gave no answer: the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder."
+          },
+          "ruleId" : "notDeterminable"
+        }
+      ],
+      "tool" : {
+        "driver" : {
+          "name" : "telltale",
+          "rules" : [
+            {
+              "id" : "survived",
+              "shortDescription" : {
+                "text" : "A small change to this line made no test fail, though a test enters the block it is in."
+              }
+            },
+            {
+              "id" : "notReached",
+              "shortDescription" : {
+                "text" : "A small change to this line made no test fail, and no test is seen to run it."
+              }
+            },
+            {
+              "id" : "notDeterminable",
+              "shortDescription" : {
+                "text" : "A small change to this line gave no answer."
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "version" : "2.1.0"
+}

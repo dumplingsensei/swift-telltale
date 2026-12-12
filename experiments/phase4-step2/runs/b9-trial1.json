@@ -1,0 +1,1535 @@
+{
+ "what": "B9 of experiments/phase4-step2/ACCEPTANCE.md, read from experiments/phase4-step2/github/trial1/ by experiments/phase4-step2/github.py check",
+ "how": "Each step's seconds are from GitHub's record of the job's steps, to the second. The setup's inner steps are each from its start-action line's timestamp to its end-action line's, in the log; duration_ms is given beside. The checks step's parts are from the log's timestamps. The rest is the sum of the recorded times of every step but the setup, the checks and the comment, so that the sum is a check and not true by construction.",
+ "jobs": {
+  "pull request 14, attempt 1": {
+   "read from": "GitHub's record of the job's steps (job.json, to the second), the log's timestamps (log-lines.txt) and the run's times file",
+   "job": {
+    "started": "2026-12-12T21:03:21Z",
+    "completed": "2026-12-12T21:07:28Z",
+    "seconds": 247.0
+   },
+   "steps": [
+    {
+     "number": 1,
+     "name": "Set up job",
+     "conclusion": "success",
+     "started": "2026-12-12T21:03:21Z",
+     "completed": "2026-12-12T21:03:22Z",
+     "seconds": 1.0
+    },
+    {
+     "number": 2,
+     "name": "Check out the base branch, for the tool and the configuration",
+     "conclusion": "success",
+     "started": "2026-12-12T21:03:22Z",
+     "completed": "2026-12-12T21:03:25Z",
+     "seconds": 3.0
+    },
+    {
+     "number": 3,
+     "name": "Check out the pull request's head commit",
+     "conclusion": "success",
+     "started": "2026-12-12T21:03:25Z",
+     "completed": "2026-12-12T21:03:27Z",
+     "seconds": 2.0
+    },
+    {
+     "number": 4,
+     "name": "Look for the setup in the base branch",
+     "conclusion": "success",
+     "started": "2026-12-12T21:03:27Z",
+     "completed": "2026-12-12T21:03:27Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 5,
+     "name": "Read which checks the base branch's configuration names",
+     "conclusion": "success",
+     "started": "2026-12-12T21:03:27Z",
+     "completed": "2026-12-12T21:03:27Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 6,
+     "name": "Set up, from the base branch",
+     "conclusion": "success",
+     "started": "2026-12-12T21:03:27Z",
+     "completed": "2026-12-12T21:05:05Z",
+     "seconds": 98.0
+    },
+    {
+     "number": 7,
+     "name": "Say what no cache had",
+     "conclusion": "success",
+     "started": "2026-12-12T21:05:05Z",
+     "completed": "2026-12-12T21:05:05Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 8,
+     "name": "Use the telltale of the setup",
+     "conclusion": "success",
+     "started": "2026-12-12T21:05:05Z",
+     "completed": "2026-12-12T21:05:06Z",
+     "seconds": 1.0
+    },
+    {
+     "number": 9,
+     "name": "Build telltale from the base branch, since its setup does not",
+     "conclusion": "skipped",
+     "started": "2026-12-12T21:05:06Z",
+     "completed": "2026-12-12T21:05:06Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 10,
+     "name": "Run the checks the configuration names and make the receipt",
+     "conclusion": "success",
+     "started": "2026-12-12T21:05:06Z",
+     "completed": "2026-12-12T21:07:19Z",
+     "seconds": 133.0
+    },
+    {
+     "number": 11,
+     "name": "Show the receipt",
+     "conclusion": "success",
+     "started": "2026-12-12T21:07:19Z",
+     "completed": "2026-12-12T21:07:19Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 12,
+     "name": "Mark the lines no test noticed",
+     "conclusion": "success",
+     "started": "2026-12-12T21:07:19Z",
+     "completed": "2026-12-12T21:07:19Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 13,
+     "name": "Post the receipt on the pull request",
+     "conclusion": "success",
+     "started": "2026-12-12T21:07:19Z",
+     "completed": "2026-12-12T21:07:21Z",
+     "seconds": 2.0
+    },
+    {
+     "number": 14,
+     "name": "Keep the receipt and the checks' outputs",
+     "conclusion": "success",
+     "started": "2026-12-12T21:07:21Z",
+     "completed": "2026-12-12T21:07:22Z",
+     "seconds": 1.0
+    },
+    {
+     "number": 15,
+     "name": "Keep the times of fail-before's parts",
+     "conclusion": "success",
+     "started": "2026-12-12T21:07:22Z",
+     "completed": "2026-12-12T21:07:23Z",
+     "seconds": 1.0
+    },
+    {
+     "number": 16,
+     "name": "Keep the logs of a run that failed",
+     "conclusion": "skipped",
+     "started": "2026-12-12T21:07:23Z",
+     "completed": "2026-12-12T21:07:23Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 30,
+     "name": "Post Set up, from the base branch",
+     "conclusion": "success",
+     "started": "2026-12-12T21:07:23Z",
+     "completed": "2026-12-12T21:07:23Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 31,
+     "name": "Post Check out the pull request's head commit",
+     "conclusion": "success",
+     "started": "2026-12-12T21:07:23Z",
+     "completed": "2026-12-12T21:07:24Z",
+     "seconds": 1.0
+    },
+    {
+     "number": 32,
+     "name": "Post Check out the base branch, for the tool and the configuration",
+     "conclusion": "success",
+     "started": "2026-12-12T21:07:24Z",
+     "completed": "2026-12-12T21:07:24Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 33,
+     "name": "Complete job",
+     "conclusion": "success",
+     "started": "2026-12-12T21:07:24Z",
+     "completed": "2026-12-12T21:07:26Z",
+     "seconds": 2.0
+    }
+   ],
+   "setup": {
+    "seconds, from the steps' record": 98.0,
+    "log": {
+     "from": "the line '##[group]Run ./base/action/setup' to the last end-action line of the setup",
+     "seconds": 97.602
+    },
+    "inner steps, each from its start-action line's timestamp to its end-action line's": [
+     {
+      "name": "Say what is pinned",
+      "id": "setup.pins",
+      "started": "2026-12-12T21:03:28.082308",
+      "ended": "2026-12-12T21:03:28.140080",
+      "outcome": "success",
+      "seconds": 0.058,
+      "duration_ms": 57
+     },
+     {
+      "name": "Choose the newest Xcode the runner has, for its SDK",
+      "id": "setup.__run",
+      "started": "2026-12-12T21:03:28.140299",
+      "ended": "2026-12-12T21:03:28.228048",
+      "outcome": "success",
+      "seconds": 0.088,
+      "duration_ms": 87
+     },
+     {
+      "name": "Look for the Swift toolchain in the cache",
+      "id": "setup.swift",
+      "started": "2026-12-12T21:03:28.228256",
+      "ended": "2026-12-12T21:03:51.943009",
+      "outcome": "success",
+      "seconds": 23.715,
+      "duration_ms": 23702
+     },
+     {
+      "name": "Install the Swift toolchain",
+      "id": "setup.__run_2",
+      "started": "2026-12-12T21:03:51.944318",
+      "ended": "2026-12-12T21:03:51.946726",
+      "outcome": "skipped",
+      "seconds": 0.002,
+      "duration_ms": 0
+     },
+     {
+      "name": "Use that toolchain in every step that follows",
+      "id": "setup.__run_3",
+      "started": "2026-12-12T21:03:51.947064",
+      "ended": "2026-12-12T21:03:52.060179",
+      "outcome": "success",
+      "seconds": 0.113,
+      "duration_ms": 112
+     },
+     {
+      "name": "Say which toolchain this is",
+      "id": "setup.toolchain",
+      "started": "2026-12-12T21:03:52.060576",
+      "ended": "2026-12-12T21:03:57.320920",
+      "outcome": "success",
+      "seconds": 5.26,
+      "duration_ms": 5257
+     },
+     {
+      "name": "Look for the mutation tool in the cache",
+      "id": "setup.mutator",
+      "started": "2026-12-12T21:03:57.321186",
+      "ended": "2026-12-12T21:03:57.322096",
+      "outcome": "skipped",
+      "seconds": 0.001,
+      "duration_ms": 0
+     },
+     {
+      "name": "Build the mutation tool",
+      "id": "setup.__run_4",
+      "started": "2026-12-12T21:03:57.322352",
+      "ended": "2026-12-12T21:03:57.322777",
+      "outcome": "skipped",
+      "seconds": 0.0,
+      "duration_ms": 0
+     },
+     {
+      "name": "Say what telltale is built from",
+      "id": "setup.telltale-source",
+      "started": "2026-12-12T21:03:57.322944",
+      "ended": "2026-12-12T21:03:57.422725",
+      "outcome": "success",
+      "seconds": 0.1,
+      "duration_ms": 99
+     },
+     {
+      "name": "Look for telltale in the cache",
+      "id": "setup.telltale",
+      "started": "2026-12-12T21:03:57.422941",
+      "ended": "2026-12-12T21:03:57.657505",
+      "outcome": "success",
+      "seconds": 0.235,
+      "duration_ms": 234
+     },
+     {
+      "name": "Build telltale",
+      "id": "setup.__run_5",
+      "started": "2026-12-12T21:03:57.657822",
+      "ended": "2026-12-12T21:05:05.537564",
+      "outcome": "success",
+      "seconds": 67.88,
+      "duration_ms": 67845
+     },
+     {
+      "name": "Say what was made",
+      "id": "setup.made",
+      "started": "2026-12-12T21:05:05.539169",
+      "ended": "2026-12-12T21:05:05.674815",
+      "outcome": "success",
+      "seconds": 0.136,
+      "duration_ms": 135
+     }
+    ],
+    "summed": {
+     "toolchain": 29.09,
+     "mutation tool": 0.001,
+     "telltale": 68.215,
+     "the setup's other steps": 0.282
+    },
+    "the other steps are": [
+     "Choose the newest Xcode the runner has, for its SDK",
+     "Say what is pinned",
+     "Say what was made"
+    ],
+    "log, outside the inner steps": 0.014
+   },
+   "checks": {
+    "seconds, from the steps' record": 133.0,
+    "log": {
+     "the step's 'Run' line": "2026-12-12T21:05:06.087336",
+     "the line of telltale mutants": "telltale mutants was not run: the configuration does not name it among the checks.",
+     "the line of telltale fail-before": "telltale fail-before ended with status 0"
+    },
+    "mutants": null,
+    "before fail-before, mutants not run (reading the configuration)": 0.174,
+    "fail-before": 132.95,
+    "the receipt": 0.018,
+    "after 'The receipt is made.', to the next step's 'Run' line": 0.033
+   },
+   "fail-before's parts": {
+    "summed by name": {
+     "git": 3.643,
+     "clone": 0.47,
+     "describe": 1.759,
+     "build": 98.866,
+     "tests": 26.24,
+     "list": 0.977,
+     "leftOver": 0.908
+    },
+    "whole": 132.863,
+    "sum of the parts": 132.863,
+    "the log's fail-before less the whole": 0.087
+   },
+   "comment": 2.0,
+   "rest": {
+    "seconds": 12.0,
+    "steps": [
+     "1 Set up job: 1.0",
+     "2 Check out the base branch, for the tool and the configuration: 3.0",
+     "3 Check out the pull request's head commit: 2.0",
+     "4 Look for the setup in the base branch: 0.0",
+     "5 Read which checks the base branch's configuration names: 0.0",
+     "7 Say what no cache had: 0.0",
+     "8 Use the telltale of the setup: 1.0",
+     "9 Build telltale from the base branch, since its setup does not: 0.0",
+     "11 Show the receipt: 0.0",
+     "12 Mark the lines no test noticed: 0.0",
+     "14 Keep the receipt and the checks' outputs: 1.0",
+     "15 Keep the times of fail-before's parts: 1.0",
+     "16 Keep the logs of a run that failed: 0.0",
+     "30 Post Set up, from the base branch: 0.0",
+     "31 Post Check out the pull request's head commit: 1.0",
+     "32 Post Check out the base branch, for the tool and the configuration: 0.0",
+     "33 Complete job: 2.0"
+    ]
+   },
+   "sum": {
+    "setup + checks + comment + rest": 245.0,
+    "job": 247.0,
+    "job less the sum": 2.0,
+    "within five seconds": true,
+    "verdict": "pass"
+   },
+   "share of the job, from the steps' record": {
+    "setup": 0.397,
+    "checks step": 0.538,
+    "comment": 0.008,
+    "rest": 0.049
+   },
+   "caches": {
+    "made in this run": "Made in this run: telltale.",
+    "telltale is from": "telltale is from 95990943e5c6c1e730ad67bd8a8a8192d8733ac3, built in this run.",
+    "restored": [
+     "swift-6.4.2-macOS-ARM64"
+    ],
+    "not found": [
+     "telltale-373bb06aaea84c14-macOS-ARM64-775126a7c505"
+    ],
+    "saved": [
+     "telltale-373bb06aaea84c14-macOS-ARM64-775126a7c505"
+    ],
+    "not saved, as there was a hit": [
+     "Cache hit occurred on the primary key swift-6.4.2-macOS-ARM64, not saving cache."
+    ]
+   },
+   "pull request": 14,
+   "checks named": [
+    "fail-before"
+   ]
+  },
+  "pull request 14, attempt 2": {
+   "read from": "GitHub's record of the job's steps (job.json, to the second), the log's timestamps (log-lines.txt) and the run's times file",
+   "job": {
+    "started": "2026-12-12T21:09:18Z",
+    "completed": "2026-12-12T21:13:06Z",
+    "seconds": 228.0
+   },
+   "steps": [
+    {
+     "number": 1,
+     "name": "Set up job",
+     "conclusion": "success",
+     "started": "2026-12-12T21:09:19Z",
+     "completed": "2026-12-12T21:09:20Z",
+     "seconds": 1.0
+    },
+    {
+     "number": 2,
+     "name": "Check out the base branch, for the tool and the configuration",
+     "conclusion": "success",
+     "started": "2026-12-12T21:09:20Z",
+     "completed": "2026-12-12T21:09:22Z",
+     "seconds": 2.0
+    },
+    {
+     "number": 3,
+     "name": "Check out the pull request's head commit",
+     "conclusion": "success",
+     "started": "2026-12-12T21:09:22Z",
+     "completed": "2026-12-12T21:09:24Z",
+     "seconds": 2.0
+    },
+    {
+     "number": 4,
+     "name": "Look for the setup in the base branch",
+     "conclusion": "success",
+     "started": "2026-12-12T21:09:24Z",
+     "completed": "2026-12-12T21:09:24Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 5,
+     "name": "Read which checks the base branch's configuration names",
+     "conclusion": "success",
+     "started": "2026-12-12T21:09:24Z",
+     "completed": "2026-12-12T21:09:25Z",
+     "seconds": 1.0
+    },
+    {
+     "number": 6,
+     "name": "Set up, from the base branch",
+     "conclusion": "success",
+     "started": "2026-12-12T21:09:25Z",
+     "completed": "2026-12-12T21:10:11Z",
+     "seconds": 46.0
+    },
+    {
+     "number": 7,
+     "name": "Say what no cache had",
+     "conclusion": "skipped",
+     "started": "2026-12-12T21:10:11Z",
+     "completed": "2026-12-12T21:10:11Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 8,
+     "name": "Use the telltale of the setup",
+     "conclusion": "success",
+     "started": "2026-12-12T21:10:11Z",
+     "completed": "2026-12-12T21:10:11Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 9,
+     "name": "Build telltale from the base branch, since its setup does not",
+     "conclusion": "skipped",
+     "started": "2026-12-12T21:10:11Z",
+     "completed": "2026-12-12T21:10:11Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 10,
+     "name": "Run the checks the configuration names and make the receipt",
+     "conclusion": "success",
+     "started": "2026-12-12T21:10:11Z",
+     "completed": "2026-12-12T21:12:57Z",
+     "seconds": 166.0
+    },
+    {
+     "number": 11,
+     "name": "Show the receipt",
+     "conclusion": "success",
+     "started": "2026-12-12T21:12:57Z",
+     "completed": "2026-12-12T21:12:57Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 12,
+     "name": "Mark the lines no test noticed",
+     "conclusion": "success",
+     "started": "2026-12-12T21:12:57Z",
+     "completed": "2026-12-12T21:12:57Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 13,
+     "name": "Post the receipt on the pull request",
+     "conclusion": "success",
+     "started": "2026-12-12T21:12:57Z",
+     "completed": "2026-12-12T21:12:58Z",
+     "seconds": 1.0
+    },
+    {
+     "number": 14,
+     "name": "Keep the receipt and the checks' outputs",
+     "conclusion": "success",
+     "started": "2026-12-12T21:12:58Z",
+     "completed": "2026-12-12T21:13:00Z",
+     "seconds": 2.0
+    },
+    {
+     "number": 15,
+     "name": "Keep the times of fail-before's parts",
+     "conclusion": "success",
+     "started": "2026-12-12T21:13:00Z",
+     "completed": "2026-12-12T21:13:01Z",
+     "seconds": 1.0
+    },
+    {
+     "number": 16,
+     "name": "Keep the logs of a run that failed",
+     "conclusion": "skipped",
+     "started": "2026-12-12T21:13:01Z",
+     "completed": "2026-12-12T21:13:01Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 30,
+     "name": "Post Set up, from the base branch",
+     "conclusion": "success",
+     "started": "2026-12-12T21:13:01Z",
+     "completed": "2026-12-12T21:13:01Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 31,
+     "name": "Post Check out the pull request's head commit",
+     "conclusion": "success",
+     "started": "2026-12-12T21:13:01Z",
+     "completed": "2026-12-12T21:13:02Z",
+     "seconds": 1.0
+    },
+    {
+     "number": 32,
+     "name": "Post Check out the base branch, for the tool and the configuration",
+     "conclusion": "success",
+     "started": "2026-12-12T21:13:02Z",
+     "completed": "2026-12-12T21:13:02Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 33,
+     "name": "Complete job",
+     "conclusion": "success",
+     "started": "2026-12-12T21:13:02Z",
+     "completed": "2026-12-12T21:13:03Z",
+     "seconds": 1.0
+    }
+   ],
+   "setup": {
+    "seconds, from the steps' record": 46.0,
+    "log": {
+     "from": "the line '##[group]Run ./base/action/setup' to the last end-action line of the setup",
+     "seconds": 45.59
+    },
+    "inner steps, each from its start-action line's timestamp to its end-action line's": [
+     {
+      "name": "Say what is pinned",
+      "id": "setup.pins",
+      "started": "2026-12-12T21:09:25.635669",
+      "ended": "2026-12-12T21:09:25.678010",
+      "outcome": "success",
+      "seconds": 0.042,
+      "duration_ms": 42
+     },
+     {
+      "name": "Choose the newest Xcode the runner has, for its SDK",
+      "id": "setup.__run",
+      "started": "2026-12-12T21:09:25.678360",
+      "ended": "2026-12-12T21:09:25.785284",
+      "outcome": "success",
+      "seconds": 0.107,
+      "duration_ms": 106
+     },
+     {
+      "name": "Look for the Swift toolchain in the cache",
+      "id": "setup.swift",
+      "started": "2026-12-12T21:09:25.785926",
+      "ended": "2026-12-12T21:10:01.912035",
+      "outcome": "success",
+      "seconds": 36.126,
+      "duration_ms": 36125
+     },
+     {
+      "name": "Install the Swift toolchain",
+      "id": "setup.__run_2",
+      "started": "2026-12-12T21:10:01.914431",
+      "ended": "2026-12-12T21:10:01.918282",
+      "outcome": "skipped",
+      "seconds": 0.004,
+      "duration_ms": 0
+     },
+     {
+      "name": "Use that toolchain in every step that follows",
+      "id": "setup.__run_3",
+      "started": "2026-12-12T21:10:01.918696",
+      "ended": "2026-12-12T21:10:02.289842",
+      "outcome": "success",
+      "seconds": 0.371,
+      "duration_ms": 371
+     },
+     {
+      "name": "Say which toolchain this is",
+      "id": "setup.toolchain",
+      "started": "2026-12-12T21:10:02.290276",
+      "ended": "2026-12-12T21:10:10.156891",
+      "outcome": "success",
+      "seconds": 7.867,
+      "duration_ms": 7866
+     },
+     {
+      "name": "Look for the mutation tool in the cache",
+      "id": "setup.mutator",
+      "started": "2026-12-12T21:10:10.158570",
+      "ended": "2026-12-12T21:10:10.162441",
+      "outcome": "skipped",
+      "seconds": 0.004,
+      "duration_ms": 0
+     },
+     {
+      "name": "Build the mutation tool",
+      "id": "setup.__run_4",
+      "started": "2026-12-12T21:10:10.163321",
+      "ended": "2026-12-12T21:10:10.164978",
+      "outcome": "skipped",
+      "seconds": 0.002,
+      "duration_ms": 0
+     },
+     {
+      "name": "Say what telltale is built from",
+      "id": "setup.telltale-source",
+      "started": "2026-12-12T21:10:10.165670",
+      "ended": "2026-12-12T21:10:10.365015",
+      "outcome": "success",
+      "seconds": 0.199,
+      "duration_ms": 199
+     },
+     {
+      "name": "Look for telltale in the cache",
+      "id": "setup.telltale",
+      "started": "2026-12-12T21:10:10.365321",
+      "ended": "2026-12-12T21:10:11.182724",
+      "outcome": "success",
+      "seconds": 0.817,
+      "duration_ms": 817
+     },
+     {
+      "name": "Build telltale",
+      "id": "setup.__run_5",
+      "started": "2026-12-12T21:10:11.183063",
+      "ended": "2026-12-12T21:10:11.183515",
+      "outcome": "skipped",
+      "seconds": 0.0,
+      "duration_ms": 0
+     },
+     {
+      "name": "Say what was made",
+      "id": "setup.made",
+      "started": "2026-12-12T21:10:11.183999",
+      "ended": "2026-12-12T21:10:11.219320",
+      "outcome": "success",
+      "seconds": 0.035,
+      "duration_ms": 35
+     }
+    ],
+    "summed": {
+     "toolchain": 44.368,
+     "mutation tool": 0.006,
+     "telltale": 1.016,
+     "the setup's other steps": 0.184
+    },
+    "the other steps are": [
+     "Choose the newest Xcode the runner has, for its SDK",
+     "Say what is pinned",
+     "Say what was made"
+    ],
+    "log, outside the inner steps": 0.016
+   },
+   "checks": {
+    "seconds, from the steps' record": 166.0,
+    "log": {
+     "the step's 'Run' line": "2026-12-12T21:10:11.302884",
+     "the line of telltale mutants": "telltale mutants was not run: the configuration does not name it among the checks.",
+     "the line of telltale fail-before": "telltale fail-before ended with status 0"
+    },
+    "mutants": null,
+    "before fail-before, mutants not run (reading the configuration)": 0.187,
+    "fail-before": 165.72,
+    "the receipt": 0.021,
+    "after 'The receipt is made.', to the next step's 'Run' line": 0.017
+   },
+   "fail-before's parts": {
+    "summed by name": {
+     "git": 3.709,
+     "clone": 0.632,
+     "describe": 11.693,
+     "build": 122.2,
+     "tests": 25.647,
+     "list": 1.055,
+     "leftOver": 0.768
+    },
+    "whole": 165.704,
+    "sum of the parts": 165.704,
+    "the log's fail-before less the whole": 0.016
+   },
+   "comment": 1.0,
+   "rest": {
+    "seconds": 11.0,
+    "steps": [
+     "1 Set up job: 1.0",
+     "2 Check out the base branch, for the tool and the configuration: 2.0",
+     "3 Check out the pull request's head commit: 2.0",
+     "4 Look for the setup in the base branch: 0.0",
+     "5 Read which checks the base branch's configuration names: 1.0",
+     "7 Say what no cache had: 0.0",
+     "8 Use the telltale of the setup: 0.0",
+     "9 Build telltale from the base branch, since its setup does not: 0.0",
+     "11 Show the receipt: 0.0",
+     "12 Mark the lines no test noticed: 0.0",
+     "14 Keep the receipt and the checks' outputs: 2.0",
+     "15 Keep the times of fail-before's parts: 1.0",
+     "16 Keep the logs of a run that failed: 0.0",
+     "30 Post Set up, from the base branch: 0.0",
+     "31 Post Check out the pull request's head commit: 1.0",
+     "32 Post Check out the base branch, for the tool and the configuration: 0.0",
+     "33 Complete job: 1.0"
+    ]
+   },
+   "sum": {
+    "setup + checks + comment + rest": 224.0,
+    "job": 228.0,
+    "job less the sum": 4.0,
+    "within five seconds": true,
+    "verdict": "pass"
+   },
+   "share of the job, from the steps' record": {
+    "setup": 0.202,
+    "checks step": 0.728,
+    "comment": 0.004,
+    "rest": 0.048
+   },
+   "caches": {
+    "made in this run": "Made in this run: nothing, the cache had both.",
+    "telltale is from": "telltale is from the cache: a build of the manifests and Sources that 95990943e5c6c1e730ad67bd8a8a8192d8733ac3 has.",
+    "restored": [
+     "swift-6.4.2-macOS-ARM64",
+     "telltale-373bb06aaea84c14-macOS-ARM64-775126a7c505"
+    ],
+    "not found": [],
+    "saved": [],
+    "not saved, as there was a hit": [
+     "Cache hit occurred on the primary key telltale-373bb06aaea84c14-macOS-ARM64-775126a7c505, not saving cache.",
+     "Cache hit occurred on the primary key swift-6.4.2-macOS-ARM64, not saving cache."
+    ]
+   },
+   "pull request": 14,
+   "checks named": [
+    "fail-before"
+   ]
+  },
+  "pull request 15, attempt 1": {
+   "read from": "GitHub's record of the job's steps (job.json, to the second), the log's timestamps (log-lines.txt) and the run's times file",
+   "job": {
+    "started": "2026-12-12T21:03:26Z",
+    "completed": "2026-12-12T21:08:49Z",
+    "seconds": 323.0
+   },
+   "steps": [
+    {
+     "number": 1,
+     "name": "Set up job",
+     "conclusion": "success",
+     "started": "2026-12-12T21:03:26Z",
+     "completed": "2026-12-12T21:03:26Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 2,
+     "name": "Check out the base branch, for the tool and the configuration",
+     "conclusion": "success",
+     "started": "2026-12-12T21:03:26Z",
+     "completed": "2026-12-12T21:03:29Z",
+     "seconds": 3.0
+    },
+    {
+     "number": 3,
+     "name": "Check out the pull request's head commit",
+     "conclusion": "success",
+     "started": "2026-12-12T21:03:29Z",
+     "completed": "2026-12-12T21:03:31Z",
+     "seconds": 2.0
+    },
+    {
+     "number": 4,
+     "name": "Look for the setup in the base branch",
+     "conclusion": "success",
+     "started": "2026-12-12T21:03:31Z",
+     "completed": "2026-12-12T21:03:31Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 5,
+     "name": "Read which checks the base branch's configuration names",
+     "conclusion": "success",
+     "started": "2026-12-12T21:03:31Z",
+     "completed": "2026-12-12T21:03:31Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 6,
+     "name": "Set up, from the base branch",
+     "conclusion": "success",
+     "started": "2026-12-12T21:03:31Z",
+     "completed": "2026-12-12T21:04:49Z",
+     "seconds": 78.0
+    },
+    {
+     "number": 7,
+     "name": "Say what no cache had",
+     "conclusion": "success",
+     "started": "2026-12-12T21:04:49Z",
+     "completed": "2026-12-12T21:04:49Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 8,
+     "name": "Use the telltale of the setup",
+     "conclusion": "success",
+     "started": "2026-12-12T21:04:49Z",
+     "completed": "2026-12-12T21:04:49Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 9,
+     "name": "Build telltale from the base branch, since its setup does not",
+     "conclusion": "skipped",
+     "started": "2026-12-12T21:04:49Z",
+     "completed": "2026-12-12T21:04:49Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 10,
+     "name": "Run the checks the configuration names and make the receipt",
+     "conclusion": "success",
+     "started": "2026-12-12T21:04:49Z",
+     "completed": "2026-12-12T21:08:40Z",
+     "seconds": 231.0
+    },
+    {
+     "number": 11,
+     "name": "Show the receipt",
+     "conclusion": "success",
+     "started": "2026-12-12T21:08:40Z",
+     "completed": "2026-12-12T21:08:40Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 12,
+     "name": "Mark the lines no test noticed",
+     "conclusion": "success",
+     "started": "2026-12-12T21:08:40Z",
+     "completed": "2026-12-12T21:08:40Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 13,
+     "name": "Post the receipt on the pull request",
+     "conclusion": "success",
+     "started": "2026-12-12T21:08:40Z",
+     "completed": "2026-12-12T21:08:42Z",
+     "seconds": 2.0
+    },
+    {
+     "number": 14,
+     "name": "Keep the receipt and the checks' outputs",
+     "conclusion": "success",
+     "started": "2026-12-12T21:08:42Z",
+     "completed": "2026-12-12T21:08:43Z",
+     "seconds": 1.0
+    },
+    {
+     "number": 15,
+     "name": "Keep the times of fail-before's parts",
+     "conclusion": "success",
+     "started": "2026-12-12T21:08:43Z",
+     "completed": "2026-12-12T21:08:44Z",
+     "seconds": 1.0
+    },
+    {
+     "number": 16,
+     "name": "Keep the logs of a run that failed",
+     "conclusion": "skipped",
+     "started": "2026-12-12T21:08:44Z",
+     "completed": "2026-12-12T21:08:44Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 30,
+     "name": "Post Set up, from the base branch",
+     "conclusion": "success",
+     "started": "2026-12-12T21:08:44Z",
+     "completed": "2026-12-12T21:08:44Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 31,
+     "name": "Post Check out the pull request's head commit",
+     "conclusion": "success",
+     "started": "2026-12-12T21:08:44Z",
+     "completed": "2026-12-12T21:08:45Z",
+     "seconds": 1.0
+    },
+    {
+     "number": 32,
+     "name": "Post Check out the base branch, for the tool and the configuration",
+     "conclusion": "success",
+     "started": "2026-12-12T21:08:45Z",
+     "completed": "2026-12-12T21:08:45Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 33,
+     "name": "Complete job",
+     "conclusion": "success",
+     "started": "2026-12-12T21:08:45Z",
+     "completed": "2026-12-12T21:08:47Z",
+     "seconds": 2.0
+    }
+   ],
+   "setup": {
+    "seconds, from the steps' record": 78.0,
+    "log": {
+     "from": "the line '##[group]Run ./base/action/setup' to the last end-action line of the setup",
+     "seconds": 78.126
+    },
+    "inner steps, each from its start-action line's timestamp to its end-action line's": [
+     {
+      "name": "Say what is pinned",
+      "id": "setup.pins",
+      "started": "2026-12-12T21:03:31.541086",
+      "ended": "2026-12-12T21:03:31.573452",
+      "outcome": "success",
+      "seconds": 0.032,
+      "duration_ms": 32
+     },
+     {
+      "name": "Choose the newest Xcode the runner has, for its SDK",
+      "id": "setup.__run",
+      "started": "2026-12-12T21:03:31.573652",
+      "ended": "2026-12-12T21:03:31.631001",
+      "outcome": "success",
+      "seconds": 0.057,
+      "duration_ms": 57
+     },
+     {
+      "name": "Look for the Swift toolchain in the cache",
+      "id": "setup.swift",
+      "started": "2026-12-12T21:03:31.631191",
+      "ended": "2026-12-12T21:03:47.755876",
+      "outcome": "success",
+      "seconds": 16.125,
+      "duration_ms": 16116
+     },
+     {
+      "name": "Install the Swift toolchain",
+      "id": "setup.__run_2",
+      "started": "2026-12-12T21:03:47.756816",
+      "ended": "2026-12-12T21:03:47.758701",
+      "outcome": "skipped",
+      "seconds": 0.002,
+      "duration_ms": 0
+     },
+     {
+      "name": "Use that toolchain in every step that follows",
+      "id": "setup.__run_3",
+      "started": "2026-12-12T21:03:47.758979",
+      "ended": "2026-12-12T21:03:47.836304",
+      "outcome": "success",
+      "seconds": 0.077,
+      "duration_ms": 77
+     },
+     {
+      "name": "Say which toolchain this is",
+      "id": "setup.toolchain",
+      "started": "2026-12-12T21:03:47.836762",
+      "ended": "2026-12-12T21:03:51.920876",
+      "outcome": "success",
+      "seconds": 4.084,
+      "duration_ms": 4081
+     },
+     {
+      "name": "Look for the mutation tool in the cache",
+      "id": "setup.mutator",
+      "started": "2026-12-12T21:03:51.921122",
+      "ended": "2026-12-12T21:03:52.450301",
+      "outcome": "success",
+      "seconds": 0.529,
+      "duration_ms": 528
+     },
+     {
+      "name": "Build the mutation tool",
+      "id": "setup.__run_4",
+      "started": "2026-12-12T21:03:52.450595",
+      "ended": "2026-12-12T21:03:52.451095",
+      "outcome": "skipped",
+      "seconds": 0.001,
+      "duration_ms": 0
+     },
+     {
+      "name": "Say what telltale is built from",
+      "id": "setup.telltale-source",
+      "started": "2026-12-12T21:03:52.451245",
+      "ended": "2026-12-12T21:03:52.606658",
+      "outcome": "success",
+      "seconds": 0.155,
+      "duration_ms": 155
+     },
+     {
+      "name": "Look for telltale in the cache",
+      "id": "setup.telltale",
+      "started": "2026-12-12T21:03:52.606861",
+      "ended": "2026-12-12T21:03:52.755688",
+      "outcome": "success",
+      "seconds": 0.149,
+      "duration_ms": 148
+     },
+     {
+      "name": "Build telltale",
+      "id": "setup.__run_5",
+      "started": "2026-12-12T21:03:52.755925",
+      "ended": "2026-12-12T21:04:49.563240",
+      "outcome": "success",
+      "seconds": 56.807,
+      "duration_ms": 56778
+     },
+     {
+      "name": "Say what was made",
+      "id": "setup.made",
+      "started": "2026-12-12T21:04:49.564169",
+      "ended": "2026-12-12T21:04:49.660930",
+      "outcome": "success",
+      "seconds": 0.097,
+      "duration_ms": 96
+     }
+    ],
+    "summed": {
+     "toolchain": 20.288,
+     "mutation tool": 0.53,
+     "telltale": 57.111,
+     "the setup's other steps": 0.186
+    },
+    "the other steps are": [
+     "Choose the newest Xcode the runner has, for its SDK",
+     "Say what is pinned",
+     "Say what was made"
+    ],
+    "log, outside the inner steps": 0.011
+   },
+   "checks": {
+    "seconds, from the steps' record": 231.0,
+    "log": {
+     "the step's 'Run' line": "2026-12-12T21:04:49.794021",
+     "the line of telltale mutants": "telltale mutants ended with status 0",
+     "the line of telltale fail-before": "telltale fail-before ended with status 0"
+    },
+    "mutants": 132.528,
+    "fail-before": 98.354,
+    "the receipt": 0.016,
+    "after 'The receipt is made.', to the next step's 'Run' line": 0.014
+   },
+   "fail-before's parts": {
+    "summed by name": {
+     "git": 4.216,
+     "clone": 0.579,
+     "describe": 0.979,
+     "build": 64.286,
+     "tests": 26.83,
+     "list": 0.767,
+     "leftOver": 0.634
+    },
+    "whole": 98.291,
+    "sum of the parts": 98.291,
+    "the log's fail-before less the whole": 0.063
+   },
+   "comment": 2.0,
+   "rest": {
+    "seconds": 10.0,
+    "steps": [
+     "1 Set up job: 0.0",
+     "2 Check out the base branch, for the tool and the configuration: 3.0",
+     "3 Check out the pull request's head commit: 2.0",
+     "4 Look for the setup in the base branch: 0.0",
+     "5 Read which checks the base branch's configuration names: 0.0",
+     "7 Say what no cache had: 0.0",
+     "8 Use the telltale of the setup: 0.0",
+     "9 Build telltale from the base branch, since its setup does not: 0.0",
+     "11 Show the receipt: 0.0",
+     "12 Mark the lines no test noticed: 0.0",
+     "14 Keep the receipt and the checks' outputs: 1.0",
+     "15 Keep the times of fail-before's parts: 1.0",
+     "16 Keep the logs of a run that failed: 0.0",
+     "30 Post Set up, from the base branch: 0.0",
+     "31 Post Check out the pull request's head commit: 1.0",
+     "32 Post Check out the base branch, for the tool and the configuration: 0.0",
+     "33 Complete job: 2.0"
+    ]
+   },
+   "sum": {
+    "setup + checks + comment + rest": 321.0,
+    "job": 323.0,
+    "job less the sum": 2.0,
+    "within five seconds": true,
+    "verdict": "pass"
+   },
+   "share of the job, from the steps' record": {
+    "setup": 0.241,
+    "checks step": 0.715,
+    "comment": 0.006,
+    "rest": 0.031
+   },
+   "caches": {
+    "made in this run": "Made in this run: telltale.",
+    "telltale is from": "telltale is from d6bd1b7f9b5a842d0c072fbb29ecae3a993634dd, built in this run.",
+    "restored": [
+     "swift-6.4.2-macOS-ARM64",
+     "swift-mutator-29ed9407-macOS-ARM64-775126a7c505"
+    ],
+    "not found": [
+     "telltale-373bb06aaea84c14-macOS-ARM64-775126a7c505"
+    ],
+    "saved": [
+     "telltale-373bb06aaea84c14-macOS-ARM64-775126a7c505"
+    ],
+    "not saved, as there was a hit": [
+     "Cache hit occurred on the primary key swift-mutator-29ed9407-macOS-ARM64-775126a7c505, not saving cache.",
+     "Cache hit occurred on the primary key swift-6.4.2-macOS-ARM64, not saving cache."
+    ]
+   },
+   "pull request": 15,
+   "checks named": [
+    "fail-before",
+    "mutants"
+   ]
+  },
+  "pull request 15, attempt 2": {
+   "read from": "GitHub's record of the job's steps (job.json, to the second), the log's timestamps (log-lines.txt) and the run's times file",
+   "job": {
+    "started": "2026-12-12T21:15:44Z",
+    "completed": "2026-12-12T21:24:56Z",
+    "seconds": 552.0
+   },
+   "steps": [
+    {
+     "number": 1,
+     "name": "Set up job",
+     "conclusion": "success",
+     "started": "2026-12-12T21:15:44Z",
+     "completed": "2026-12-12T21:15:46Z",
+     "seconds": 2.0
+    },
+    {
+     "number": 2,
+     "name": "Check out the base branch, for the tool and the configuration",
+     "conclusion": "success",
+     "started": "2026-12-12T21:15:46Z",
+     "completed": "2026-12-12T21:15:50Z",
+     "seconds": 4.0
+    },
+    {
+     "number": 3,
+     "name": "Check out the pull request's head commit",
+     "conclusion": "success",
+     "started": "2026-12-12T21:15:50Z",
+     "completed": "2026-12-12T21:15:53Z",
+     "seconds": 3.0
+    },
+    {
+     "number": 4,
+     "name": "Look for the setup in the base branch",
+     "conclusion": "success",
+     "started": "2026-12-12T21:15:53Z",
+     "completed": "2026-12-12T21:15:53Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 5,
+     "name": "Read which checks the base branch's configuration names",
+     "conclusion": "success",
+     "started": "2026-12-12T21:15:53Z",
+     "completed": "2026-12-12T21:15:54Z",
+     "seconds": 1.0
+    },
+    {
+     "number": 6,
+     "name": "Set up, from the base branch",
+     "conclusion": "success",
+     "started": "2026-12-12T21:15:54Z",
+     "completed": "2026-12-12T21:16:59Z",
+     "seconds": 65.0
+    },
+    {
+     "number": 7,
+     "name": "Say what no cache had",
+     "conclusion": "skipped",
+     "started": "2026-12-12T21:16:59Z",
+     "completed": "2026-12-12T21:16:59Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 8,
+     "name": "Use the telltale of the setup",
+     "conclusion": "success",
+     "started": "2026-12-12T21:16:59Z",
+     "completed": "2026-12-12T21:16:59Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 9,
+     "name": "Build telltale from the base branch, since its setup does not",
+     "conclusion": "skipped",
+     "started": "2026-12-12T21:16:59Z",
+     "completed": "2026-12-12T21:16:59Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 10,
+     "name": "Run the checks the configuration names and make the receipt",
+     "conclusion": "success",
+     "started": "2026-12-12T21:16:59Z",
+     "completed": "2026-12-12T21:24:41Z",
+     "seconds": 462.0
+    },
+    {
+     "number": 11,
+     "name": "Show the receipt",
+     "conclusion": "success",
+     "started": "2026-12-12T21:24:41Z",
+     "completed": "2026-12-12T21:24:41Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 12,
+     "name": "Mark the lines no test noticed",
+     "conclusion": "success",
+     "started": "2026-12-12T21:24:41Z",
+     "completed": "2026-12-12T21:24:41Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 13,
+     "name": "Post the receipt on the pull request",
+     "conclusion": "success",
+     "started": "2026-12-12T21:24:41Z",
+     "completed": "2026-12-12T21:24:43Z",
+     "seconds": 2.0
+    },
+    {
+     "number": 14,
+     "name": "Keep the receipt and the checks' outputs",
+     "conclusion": "success",
+     "started": "2026-12-12T21:24:43Z",
+     "completed": "2026-12-12T21:24:46Z",
+     "seconds": 3.0
+    },
+    {
+     "number": 15,
+     "name": "Keep the times of fail-before's parts",
+     "conclusion": "success",
+     "started": "2026-12-12T21:24:46Z",
+     "completed": "2026-12-12T21:24:47Z",
+     "seconds": 1.0
+    },
+    {
+     "number": 16,
+     "name": "Keep the logs of a run that failed",
+     "conclusion": "skipped",
+     "started": "2026-12-12T21:24:47Z",
+     "completed": "2026-12-12T21:24:47Z",
+     "seconds": 0.0
+    },
+    {
+     "number": 30,
+     "name": "Post Set up, from the base branch",
+     "conclusion": "success",
+     "started": "2026-12-12T21:24:47Z",
+     "completed": "2026-12-12T21:24:48Z",
+     "seconds": 1.0
+    },
+    {
+     "number": 31,
+     "name": "Post Check out the pull request's head commit",
+     "conclusion": "success",
+     "started": "2026-12-12T21:24:48Z",
+     "completed": "2026-12-12T21:24:49Z",
+     "seconds": 1.0
+    },
+    {
+     "number": 32,
+     "name": "Post Check out the base branch, for the tool and the configuration",
+     "conclusion": "success",
+     "started": "2026-12-12T21:24:49Z",
+     "completed": "2026-12-12T21:24:50Z",
+     "seconds": 1.0
+    },
+    {
+     "number": 33,
+     "name": "Complete job",
+     "conclusion": "success",
+     "started": "2026-12-12T21:24:50Z",
+     "completed": "2026-12-12T21:24:52Z",
+     "seconds": 2.0
+    }
+   ],
+   "setup": {
+    "seconds, from the steps' record": 65.0,
+    "log": {
+     "from": "the line '##[group]Run ./base/action/setup' to the last end-action line of the setup",
+     "seconds": 64.661
+    },
+    "inner steps, each from its start-action line's timestamp to its end-action line's": [
+     {
+      "name": "Say what is pinned",
+      "id": "setup.pins",
+      "started": "2026-12-12T21:15:54.482772",
+      "ended": "2026-12-12T21:15:54.557357",
+      "outcome": "success",
+      "seconds": 0.075,
+      "duration_ms": 74
+     },
+     {
+      "name": "Choose the newest Xcode the runner has, for its SDK",
+      "id": "setup.__run",
+      "started": "2026-12-12T21:15:54.558042",
+      "ended": "2026-12-12T21:15:54.668301",
+      "outcome": "success",
+      "seconds": 0.11,
+      "duration_ms": 110
+     },
+     {
+      "name": "Look for the Swift toolchain in the cache",
+      "id": "setup.swift",
+      "started": "2026-12-12T21:15:54.668545",
+      "ended": "2026-12-12T21:16:44.633484",
+      "outcome": "success",
+      "seconds": 49.965,
+      "duration_ms": 49933
+     },
+     {
+      "name": "Install the Swift toolchain",
+      "id": "setup.__run_2",
+      "started": "2026-12-12T21:16:44.641768",
+      "ended": "2026-12-12T21:16:44.649108",
+      "outcome": "skipped",
+      "seconds": 0.007,
+      "duration_ms": 0
+     },
+     {
+      "name": "Use that toolchain in every step that follows",
+      "id": "setup.__run_3",
+      "started": "2026-12-12T21:16:44.649862",
+      "ended": "2026-12-12T21:16:45.058719",
+      "outcome": "success",
+      "seconds": 0.409,
+      "duration_ms": 408
+     },
+     {
+      "name": "Say which toolchain this is",
+      "id": "setup.toolchain",
+      "started": "2026-12-12T21:16:45.059260",
+      "ended": "2026-12-12T21:16:54.936578",
+      "outcome": "success",
+      "seconds": 9.877,
+      "duration_ms": 9871
+     },
+     {
+      "name": "Look for the mutation tool in the cache",
+      "id": "setup.mutator",
+      "started": "2026-12-12T21:16:54.945141",
+      "ended": "2026-12-12T21:16:57.410873",
+      "outcome": "success",
+      "seconds": 2.466,
+      "duration_ms": 2464
+     },
+     {
+      "name": "Build the mutation tool",
+      "id": "setup.__run_4",
+      "started": "2026-12-12T21:16:57.411631",
+      "ended": "2026-12-12T21:16:57.412827",
+      "outcome": "skipped",
+      "seconds": 0.001,
+      "duration_ms": 0
+     },
+     {
+      "name": "Say what telltale is built from",
+      "id": "setup.telltale-source",
+      "started": "2026-12-12T21:16:57.413417",
+      "ended": "2026-12-12T21:16:57.632333",
+      "outcome": "success",
+      "seconds": 0.219,
+      "duration_ms": 218
+     },
+     {
+      "name": "Look for telltale in the cache",
+      "id": "setup.telltale",
+      "started": "2026-12-12T21:16:57.632757",
+      "ended": "2026-12-12T21:16:59.059669",
+      "outcome": "success",
+      "seconds": 1.427,
+      "duration_ms": 1426
+     },
+     {
+      "name": "Build telltale",
+      "id": "setup.__run_5",
+      "started": "2026-12-12T21:16:59.059974",
+      "ended": "2026-12-12T21:16:59.060378",
+      "outcome": "skipped",
+      "seconds": 0.0,
+      "duration_ms": 0
+     },
+     {
+      "name": "Say what was made",
+      "id": "setup.made",
+      "started": "2026-12-12T21:16:59.060617",
+      "ended": "2026-12-12T21:16:59.134863",
+      "outcome": "success",
+      "seconds": 0.074,
+      "duration_ms": 74
+     }
+    ],
+    "summed": {
+     "toolchain": 60.258,
+     "mutation tool": 2.467,
+     "telltale": 1.646,
+     "the setup's other steps": 0.259
+    },
+    "the other steps are": [
+     "Choose the newest Xcode the runner has, for its SDK",
+     "Say what is pinned",
+     "Say what was made"
+    ],
+    "log, outside the inner steps": 0.031
+   },
+   "checks": {
+    "seconds, from the steps' record": 462.0,
+    "log": {
+     "the step's 'Run' line": "2026-12-12T21:16:59.223091",
+     "the line of telltale mutants": "telltale mutants ended with status 0",
+     "the line of telltale fail-before": "telltale fail-before ended with status 1"
+    },
+    "mutants": 356.781,
+    "fail-before": 104.967,
+    "the receipt": 0.057,
+    "after 'The receipt is made.', to the next step's 'Run' line": 0.043
+   },
+   "fail-before's parts": {
+    "summed by name": {
+     "git": 2.345,
+     "clone": 0.567,
+     "describe": 1.537,
+     "build": 81.219,
+     "tests": 18.742,
+     "leftOver": 0.466
+    },
+    "whole": 104.876,
+    "sum of the parts": 104.876,
+    "the log's fail-before less the whole": 0.091
+   },
+   "comment": 2.0,
+   "rest": {
+    "seconds": 19.0,
+    "steps": [
+     "1 Set up job: 2.0",
+     "2 Check out the base branch, for the tool and the configuration: 4.0",
+     "3 Check out the pull request's head commit: 3.0",
+     "4 Look for the setup in the base branch: 0.0",
+     "5 Read which checks the base branch's configuration names: 1.0",
+     "7 Say what no cache had: 0.0",
+     "8 Use the telltale of the setup: 0.0",
+     "9 Build telltale from the base branch, since its setup does not: 0.0",
+     "11 Show the receipt: 0.0",
+     "12 Mark the lines no test noticed: 0.0",
+     "14 Keep the receipt and the checks' outputs: 3.0",
+     "15 Keep the times of fail-before's parts: 1.0",
+     "16 Keep the logs of a run that failed: 0.0",
+     "30 Post Set up, from the base branch: 1.0",
+     "31 Post Check out the pull request's head commit: 1.0",
+     "32 Post Check out the base branch, for the tool and the configuration: 1.0",
+     "33 Complete job: 2.0"
+    ]
+   },
+   "sum": {
+    "setup + checks + comment + rest": 548.0,
+    "job": 552.0,
+    "job less the sum": 4.0,
+    "within five seconds": true,
+    "verdict": "pass"
+   },
+   "share of the job, from the steps' record": {
+    "setup": 0.118,
+    "checks step": 0.837,
+    "comment": 0.004,
+    "rest": 0.034
+   },
+   "caches": {
+    "made in this run": "Made in this run: nothing, the cache had all three.",
+    "telltale is from": "telltale is from the cache: a build of the manifests and Sources that d6bd1b7f9b5a842d0c072fbb29ecae3a993634dd has.",
+    "restored": [
+     "swift-6.4.2-macOS-ARM64",
+     "swift-mutator-29ed9407-macOS-ARM64-775126a7c505",
+     "telltale-373bb06aaea84c14-macOS-ARM64-775126a7c505"
+    ],
+    "not found": [],
+    "saved": [],
+    "not saved, as there was a hit": [
+     "Cache hit occurred on the primary key telltale-373bb06aaea84c14-macOS-ARM64-775126a7c505, not saving cache.",
+     "Cache hit occurred on the primary key swift-mutator-29ed9407-macOS-ARM64-775126a7c505, not saving cache.",
+     "Cache hit occurred on the primary key swift-6.4.2-macOS-ARM64, not saving cache."
+    ]
+   },
+   "pull request": 15,
+   "checks named": [
+    "fail-before",
+    "mutants"
+   ]
+  }
+ },
+ "the sum within five seconds": "4 of 4",
+ "unknown": []
+}

@@ -1,0 +1,1967 @@
+{
+  "commit" : "d6bd1b7f9b5a842d0c072fbb29ecae3a993634dd",
+  "mergeBase" : "b584f073994854c711c36a79b16c4ccd0dab49d8",
+  "schema" : "telltale.receipt/2",
+  "testArguments" : [
+
+  ],
+  "withEachLineChanged" : {
+    "coverageRead" : false,
+    "judged" : false,
+    "lines" : {
+      "blankOrComment" : 107,
+      "changed" : 367,
+      "notDeterminable" : 80,
+      "proven" : 0,
+      "unnoticed" : 0,
+      "withMutants" : 80,
+      "withoutMutants" : 180
+    },
+    "mutants" : {
+      "killed" : 0,
+      "notDeterminable" : 163,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 163
+    },
+    "notDeterminable" : [
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "clock.map { $0.timesBuild(executable, arguments) } == true",
+            "column" : 17,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "false",
+            "before" : "true",
+            "column" : 71,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "false",
+            "before" : "clock.map { $0.timesBuild(executable, arguments) } == true",
+            "column" : 75,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 61,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "let watch = clock.map { $0.timesBuild(executable, arguments) } == true"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "[]",
+            "before" : "errors.map { [$0] } ?? []",
+            "column" : 38,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "clock.map { $0.timesBuild(executable, arguments) } == true ? nil :  LineWatch(files: [output] + (errors.map { [$0] } ?? []), test: CommandClock.saysBuildComplete)",
+            "before" : "clock.map { $0.timesBuild(executable, arguments) } == true ? LineWatch(files: [output] + (errors.map { [$0] } ?? []), test: CommandClock.saysBuildComplete) : nil",
+            "column" : 109,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 62,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "? LineWatch(files: [output] + (errors.map { [$0] } ?? []), test: CommandClock.saysBuildComplete) : nil"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "watch?.start()",
+            "column" : 19,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 98,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "watch?.start()"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "_ = watch?.finish(ended: .now)",
+            "column" : 39,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 109,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "_ = watch?.finish(ended: .now)"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "clock?.ran(executable, arguments, from: begun, to: ended, built: built)",
+            "column" : 76,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 129,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "clock?.ran(executable, arguments, from: begun, to: ended, built: built)"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "false",
+            "column" : 33,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 146,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "private(set) var skipping = false"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "false",
+            "column" : 78,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 155,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "mutating func take(_ bytes: UnsafeBufferPointer<UInt8>, atTheEnd: Bool = false) -> Bool {"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "<=",
+            "before" : "<",
+            "column" : 18,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "!=",
+            "before" : "<",
+            "column" : 18,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "false",
+            "before" : "from < bytes.count",
+            "column" : 31,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 157,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "while from < bytes.count {"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "-",
+            "before" : "+",
+            "column" : 24,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "+",
+            "before" : "-",
+            "column" : 51,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 160,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "let end = from + (UnsafeRawPointer(found) - UnsafeRawPointer(tail.baseAddress!))"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "-",
+            "before" : "+",
+            "column" : 28,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 162,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "defer { from = end + 1 }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "!(skipping)",
+            "before" : "skipping",
+            "column" : 12,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 163,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "if skipping {"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "false",
+            "column" : 22,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 164,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "skipping = false"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "!(rest.isEmpty)",
+            "before" : "rest.isEmpty",
+            "column" : 12,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 167,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "if rest.isEmpty {"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "!(looksAt(line))",
+            "before" : "looksAt(line)",
+            "column" : 14,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "false",
+            "before" : "true",
+            "column" : 37,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 168,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "if looksAt(line) { return true }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "rest.append(contentsOf: line)",
+            "column" : 40,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 170,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "rest.append(contentsOf: line)"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "false",
+            "before" : "true",
+            "column" : 43,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "removed line",
+            "before" : "rest.removeAll(keepingCapacity: true)",
+            "column" : 48,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 172,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "rest.removeAll(keepingCapacity: true)"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "!(whole.withUnsafeBufferPointer({ looksAt($0) }))",
+            "before" : "whole.withUnsafeBufferPointer({ looksAt($0) })",
+            "column" : 14,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "false",
+            "before" : "true",
+            "column" : 70,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 173,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "if whole.withUnsafeBufferPointer({ looksAt($0) }) { return true }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "!(!skipping && from < bytes.count)",
+            "before" : "!skipping && from < bytes.count",
+            "column" : 10,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "||",
+            "before" : "&&",
+            "column" : 20,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "<=",
+            "before" : "<",
+            "column" : 28,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "!=",
+            "before" : "<",
+            "column" : 28,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "false",
+            "before" : "from < bytes.count",
+            "column" : 41,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 176,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "if !skipping && from < bytes.count {"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "-",
+            "before" : "+",
+            "column" : 23,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "+",
+            "before" : "-",
+            "column" : 38,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : ">=",
+            "before" : ">",
+            "column" : 46,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "!=",
+            "before" : ">",
+            "column" : 46,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "false",
+            "before" : "rest.count + (bytes.count - from) > Self.longest",
+            "column" : 60,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 177,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "if rest.count + (bytes.count - from) > Self.longest {"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "rest.removeAll()",
+            "column" : 27,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 178,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "rest.removeAll()"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "false",
+            "before" : "true",
+            "column" : 22,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 179,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "skipping = true"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "rest.append(contentsOf: UnsafeBufferPointer(rebasing: bytes[from...]))",
+            "column" : 81,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 181,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "rest.append(contentsOf: UnsafeBufferPointer(rebasing: bytes[from...]))"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "!(atTheEnd)",
+            "before" : "atTheEnd",
+            "column" : 13,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "true",
+            "before" : "false",
+            "column" : 36,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 184,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "guard atTheEnd else { return false }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "false",
+            "column" : 39,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 185,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "defer { (rest, skipping) = ([], false) }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "!skipping && rest.withUnsafeBufferPointer { looksAt($0) }",
+            "column" : 14,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "||",
+            "before" : "&&",
+            "column" : 24,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "false",
+            "before" : "!skipping && rest.withUnsafeBufferPointer { looksAt($0) }",
+            "column" : 71,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 186,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "return !skipping && rest.withUnsafeBufferPointer { looksAt($0) }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "line.count <= Self.longest",
+            "column" : 13,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "<",
+            "before" : "<=",
+            "column" : 24,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "==",
+            "before" : "<=",
+            "column" : 24,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "true",
+            "before" : "false",
+            "column" : 54,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 190,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "guard line.count <= Self.longest else { return false }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "line.last == UInt8(ascii: \"\\r\")",
+            "column" : 20,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "false",
+            "before" : "line.last == UInt8(ascii: \"\\r\")",
+            "column" : 51,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "+",
+            "before" : "-",
+            "column" : 65,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "line.last == UInt8(ascii: \"\\r\") ? line.count :  line.count - 1",
+            "before" : "line.last == UInt8(ascii: \"\\r\") ? line.count - 1 : line.count",
+            "column" : 81,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 191,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "let ending = line.last == UInt8(ascii: \"\\r\") ? line.count - 1 : line.count"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "test(UnsafeBufferPointer(rebasing: line[..<ending]))",
+            "column" : 14,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "false",
+            "before" : "test(UnsafeBufferPointer(rebasing: line[..<ending]))",
+            "column" : 66,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 192,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "return test(UnsafeBufferPointer(rebasing: line[..<ending]))"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "false",
+            "column" : 27,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 213,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "private var started = false"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "false",
+            "before" : "true",
+            "column" : 33,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "removed line",
+            "before" : "lock.withLock { started = true }",
+            "column" : 39,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 226,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "lock.withLock { started = true }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "thread.start()",
+            "column" : 21,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 229,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "thread.start()"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "ending == nil",
+            "column" : 12,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "false",
+            "before" : "ending == nil",
+            "column" : 25,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 236,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "if ending == nil { ending = ended }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "!(running)",
+            "before" : "running",
+            "column" : 10,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 239,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "if running { done.wait() }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "nil",
+            "before" : "lock.withLock { seen.map { min($0, ended) } }",
+            "column" : 14,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 240,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "return lock.withLock { seen.map { min($0, ended) } }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "descriptor >= 0",
+            "column" : 45,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : ">",
+            "before" : ">=",
+            "column" : 56,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "==",
+            "before" : ">=",
+            "column" : 56,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "removed line",
+            "before" : "close(descriptor)",
+            "column" : 81,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 248,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "for descriptor in descriptors where descriptor >= 0 { close(descriptor) }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "lock.withLock { ending } != nil",
+            "column" : 20,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "false",
+            "before" : "lock.withLock { ending } != nil",
+            "column" : 51,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 253,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "let last = lock.withLock { ending } != nil"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "false",
+            "column" : 24,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 254,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "var readSome = false"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "<=",
+            "before" : "<",
+            "column" : 33,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "!=",
+            "before" : "<",
+            "column" : 33,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "false",
+            "before" : "descriptors[index] < 0",
+            "column" : 36,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 256,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "if descriptors[index] < 0 { descriptors[index] = open(files[index].path, O_RDONLY | O_CLOEXEC) }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "descriptors[index] >= 0",
+            "column" : 17,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : ">",
+            "before" : ">=",
+            "column" : 36,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "==",
+            "before" : ">=",
+            "column" : 36,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 257,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "guard descriptors[index] >= 0 else { continue }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "!(count < 0 && errno == EINTR)",
+            "before" : "count < 0 && errno == EINTR",
+            "column" : 16,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "<=",
+            "before" : "<",
+            "column" : 22,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "!=",
+            "before" : "<",
+            "column" : 22,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "false",
+            "before" : "count < 0",
+            "column" : 25,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "||",
+            "before" : "&&",
+            "column" : 26,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "true",
+            "before" : "errno == EINTR",
+            "column" : 29,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "false",
+            "before" : "errno == EINTR",
+            "column" : 43,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 260,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "if count < 0 && errno == EINTR { continue }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : ">=",
+            "before" : ">",
+            "column" : 25,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "!=",
+            "before" : ">",
+            "column" : 25,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "false",
+            "before" : "count > 0",
+            "column" : 28,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 261,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "guard count > 0 else { break }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "false",
+            "before" : "true",
+            "column" : 24,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 262,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "readSome = true"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "!(buffer.withUnsafeBufferPointer({ scans[index].take(UnsafeBufferPointer(rebasing: $0[..<count])) }))",
+            "before" : "buffer.withUnsafeBufferPointer({ scans[index].take(UnsafeBufferPointer(rebasing: $0[..<count])) })",
+            "column" : 16,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 263,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "if buffer.withUnsafeBufferPointer({ scans[index].take(UnsafeBufferPointer(rebasing: $0[..<count])) }) {"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "note()",
+            "column" : 21,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 264,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "note()"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "!(last)",
+            "before" : "last",
+            "column" : 14,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "!(scans[index].take(UnsafeBufferPointer(start: nil, count: 0), atTheEnd: true))",
+            "before" : "scans[index].take(UnsafeBufferPointer(start: nil, count: 0), atTheEnd: true)",
+            "column" : 20,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "false",
+            "before" : "true",
+            "column" : 91,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 268,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "if last, scans[index].take(UnsafeBufferPointer(start: nil, count: 0), atTheEnd: true) {"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "note()",
+            "column" : 19,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 269,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "note()"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "!(last)",
+            "before" : "last",
+            "column" : 12,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 273,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "if last { return }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "!(!readSome)",
+            "before" : "!readSome",
+            "column" : 12,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "removed line",
+            "before" : "usleep(Self.pause)",
+            "column" : 43,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 274,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "if !readSome { usleep(Self.pause) }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "lock.withLock { seen = now }",
+            "column" : 35,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 280,
+        "path" : "Sources/TelltaleCore/Shell.swift",
+        "text" : "lock.withLock { seen = now }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "!(first.hasPrefix(\"-\"))",
+            "before" : "first.hasPrefix(\"-\")",
+            "column" : 37,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "true",
+            "before" : "first == \"-c\"",
+            "column" : 82,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "false",
+            "before" : "first == \"-c\"",
+            "column" : 95,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "first == \"-c\" ? 1 :  2",
+            "before" : "first == \"-c\" ? 2 : 1",
+            "column" : 103,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 72,
+        "path" : "Sources/TelltaleCore/Times.swift",
+        "text" : "while let first = rest.first, first.hasPrefix(\"-\") { rest = rest.dropFirst(first == \"-c\" ? 2 : 1) }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "\"\"",
+            "before" : "rest.first ?? \"\"",
+            "column" : 45,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "[\"clone\", \"checkout\"].contains(rest.first ?? \"\") ? .git :  .clone",
+            "before" : "[\"clone\", \"checkout\"].contains(rest.first ?? \"\") ? .clone : .git",
+            "column" : 78,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 73,
+        "path" : "Sources/TelltaleCore/Times.swift",
+        "text" : "return [\"clone\", \"checkout\"].contains(rest.first ?? \"\") ? .clone : .git"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "!(arguments.starts(with: [\"package\", \"describe\"]))",
+            "before" : "arguments.starts(with: [\"package\", \"describe\"])",
+            "column" : 10,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 75,
+        "path" : "Sources/TelltaleCore/Times.swift",
+        "text" : "if arguments.starts(with: [\"package\", \"describe\"]) { return .describe }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "!(arguments.starts(with: [\"test\", \"list\"]))",
+            "before" : "arguments.starts(with: [\"test\", \"list\"])",
+            "column" : 10,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 76,
+        "path" : "Sources/TelltaleCore/Times.swift",
+        "text" : "if arguments.starts(with: [\"test\", \"list\"]) { return .list }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "arguments.first == \"test\"",
+            "column" : 14,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "false",
+            "before" : "arguments.first == \"test\"",
+            "column" : 39,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "arguments.first == \"test\" ? .other :  .build",
+            "before" : "arguments.first == \"test\" ? .build : .other",
+            "column" : 57,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 77,
+        "path" : "Sources/TelltaleCore/Times.swift",
+        "text" : "return arguments.first == \"test\" ? .build : .other"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "Self.name(of: executable, arguments) == .build",
+            "column" : 5,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "false",
+            "before" : "Self.name(of: executable, arguments) == .build",
+            "column" : 51,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 86,
+        "path" : "Sources/TelltaleCore/Times.swift",
+        "text" : "Self.name(of: executable, arguments) == .build"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "line.withoutColour.wholeMatch(of: #/Build complete!( \\(.*\\))?/#) != nil",
+            "column" : 5,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "false",
+            "before" : "line.withoutColour.wholeMatch(of: #/Build complete!( \\(.*\\))?/#) != nil",
+            "column" : 76,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 91,
+        "path" : "Sources/TelltaleCore/Times.swift",
+        "text" : "line.withoutColour.wholeMatch(of: #/Build complete!( \\(.*\\))?/#) != nil"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "!(!line.isEmpty)",
+            "before" : "!line.isEmpty",
+            "column" : 40,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "true",
+            "before" : "false",
+            "column" : 68,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 97,
+        "path" : "Sources/TelltaleCore/Times.swift",
+        "text" : "guard let base = line.baseAddress, !line.isEmpty else { return false }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "memmem(base, line.count, words.baseAddress, words.count) != nil",
+            "column" : 7,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "false",
+            "before" : "memmem(base, line.count, words.baseAddress, words.count) != nil",
+            "column" : 70,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 99,
+        "path" : "Sources/TelltaleCore/Times.swift",
+        "text" : "memmem(base, line.count, words.baseAddress, words.count) != nil"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "!(holdsTheWords || memchr(base, 0x1B, line.count) != nil)",
+            "before" : "holdsTheWords || memchr(base, 0x1B, line.count) != nil",
+            "column" : 11,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "&&",
+            "before" : "||",
+            "column" : 25,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "true",
+            "before" : "memchr(base, 0x1B, line.count) != nil",
+            "column" : 28,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "false",
+            "before" : "memchr(base, 0x1B, line.count) != nil",
+            "column" : 65,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "true",
+            "before" : "false",
+            "column" : 80,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 101,
+        "path" : "Sources/TelltaleCore/Times.swift",
+        "text" : "guard holdsTheWords || memchr(base, 0x1B, line.count) != nil else { return false }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "saysBuildComplete(String(decoding: line, as: UTF8.self))",
+            "column" : 12,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "false",
+            "before" : "saysBuildComplete(String(decoding: line, as: UTF8.self))",
+            "column" : 68,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 102,
+        "path" : "Sources/TelltaleCore/Times.swift",
+        "text" : "return saysBuildComplete(String(decoding: line, as: UTF8.self))"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "name == .build",
+            "column" : 8,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "false",
+            "before" : "name == .build",
+            "column" : 22,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "true",
+            "before" : "built >= begun",
+            "column" : 35,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : ">",
+            "before" : ">=",
+            "column" : 41,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "==",
+            "before" : ">=",
+            "column" : 41,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "true",
+            "before" : "built <= ended",
+            "column" : 51,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "<",
+            "before" : "<=",
+            "column" : 57,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "==",
+            "before" : "<=",
+            "column" : 57,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 112,
+        "path" : "Sources/TelltaleCore/Times.swift",
+        "text" : "if name == .build, let built, built >= begun, built <= ended {"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "+",
+            "before" : "-",
+            "column" : 44,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "+",
+            "before" : "-",
+            "column" : 83,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 113,
+        "path" : "Sources/TelltaleCore/Times.swift",
+        "text" : "noted = [(.build, Self.seconds(built - begun)), (.tests, Self.seconds(ended - built))]"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "+",
+            "before" : "-",
+            "column" : 42,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 115,
+        "path" : "Sources/TelltaleCore/Times.swift",
+        "text" : "noted = [(name, Self.seconds(ended - begun))]"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "last.name == span.name",
+            "column" : 33,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "false",
+            "before" : "last.name == span.name",
+            "column" : 55,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 133,
+        "path" : "Sources/TelltaleCore/Times.swift",
+        "text" : "if let last = parts.last, last.name == span.name {"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "+",
+            "before" : "-",
+            "column" : 25,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 134,
+        "path" : "Sources/TelltaleCore/Times.swift",
+        "text" : "sums[sums.count - 1] += span.seconds"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "parts.append(.init(name: span.name, seconds: 0))",
+            "column" : 57,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 136,
+        "path" : "Sources/TelltaleCore/Times.swift",
+        "text" : "parts.append(.init(name: span.name, seconds: 0))"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "sums.append(span.seconds)",
+            "column" : 34,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 137,
+        "path" : "Sources/TelltaleCore/Times.swift",
+        "text" : "sums.append(span.seconds)"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "+",
+            "before" : "-",
+            "column" : 47,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 141,
+        "path" : "Sources/TelltaleCore/Times.swift",
+        "text" : "let whole = Self.rounded(Self.seconds(end - start))"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "+",
+            "before" : "-",
+            "column" : 46,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 142,
+        "path" : "Sources/TelltaleCore/Times.swift",
+        "text" : "let leftOver = Self.rounded(max(0, whole - parts.reduce(0) { $0 + $1.seconds }))"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "0",
+            "before" : "Double(duration.components.seconds) + Double(duration.components.attoseconds) / 1e18",
+            "column" : 5,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "-",
+            "before" : "+",
+            "column" : 41,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "*",
+            "before" : "/",
+            "column" : 83,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 147,
+        "path" : "Sources/TelltaleCore/Times.swift",
+        "text" : "Double(duration.components.seconds) + Double(duration.components.attoseconds) / 1e18"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "0",
+            "before" : "(seconds * 1000).rounded() / 1000",
+            "column" : 5,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "/",
+            "before" : "*",
+            "column" : 14,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "*",
+            "before" : "/",
+            "column" : 32,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 151,
+        "path" : "Sources/TelltaleCore/Times.swift",
+        "text" : "(seconds * 1000).rounded() / 1000"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "command == \"mutants\"",
+            "column" : 15,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "false",
+            "before" : "command == \"mutants\"",
+            "column" : 35,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "command == \"mutants\" ? shared + [\"--times\"] :  shared + [\"--tool\", \"--max-attempts\"]",
+            "before" : "command == \"mutants\" ? shared + [\"--tool\", \"--max-attempts\"] : shared + [\"--times\"]",
+            "column" : 98,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 170,
+        "path" : "Sources/telltale/main.swift",
+        "text" : "let allowed = command == \"mutants\" ? shared + [\"--tool\", \"--max-attempts\"] : shared + [\"--times\"]"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "times.path != out.path",
+            "column" : 9,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "false",
+            "before" : "times.path != out.path",
+            "column" : 31,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 220,
+        "path" : "Sources/telltale/main.swift",
+        "text" : "guard times.path != out.path else { fail(\"--times and --out name the same file, \\(out.path).\") }"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "lstat(times.path, &timesStatus) != 0",
+            "column" : 9,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "false",
+            "before" : "lstat(times.path, &timesStatus) != 0",
+            "column" : 45,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 222,
+        "path" : "Sources/telltale/main.swift",
+        "text" : "guard lstat(times.path, &timesStatus) != 0 else {"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "false",
+            "column" : 28,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 225,
+        "path" : "Sources/telltale/main.swift",
+        "text" : "var isFolder: ObjCBool = false"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "!(FileManager.default.fileExists(atPath: parent, isDirectory: &isFolder))",
+            "before" : "FileManager.default.fileExists(atPath: parent, isDirectory: &isFolder)",
+            "column" : 9,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "!(isFolder.boolValue)",
+            "before" : "isFolder.boolValue",
+            "column" : 81,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 227,
+        "path" : "Sources/telltale/main.swift",
+        "text" : "guard FileManager.default.fileExists(atPath: parent, isDirectory: &isFolder), isFolder.boolValue,"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "!(FileManager.default.isWritableFile(atPath: parent))",
+            "before" : "FileManager.default.isWritableFile(atPath: parent)",
+            "column" : 5,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 228,
+        "path" : "Sources/telltale/main.swift",
+        "text" : "FileManager.default.isWritableFile(atPath: parent)"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "times == nil",
+            "column" : 13,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "false",
+            "before" : "times == nil",
+            "column" : 25,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          },
+          {
+            "after" : "times == nil ? CommandClock() :  nil",
+            "before" : "times == nil ? nil : CommandClock()",
+            "column" : 48,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 232,
+        "path" : "Sources/telltale/main.swift",
+        "text" : "let clock = times == nil ? nil : CommandClock()"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "FileHandle.standardError.write(Data(\"The times were not written to \\(times.path): \\(why).\\n\".utf8))",
+            "column" : 108,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 244,
+        "path" : "Sources/telltale/main.swift",
+        "text" : "FileHandle.standardError.write(Data(\"The times were not written to \\(times.path): \\(why).\\n\".utf8))"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "FileHandle.standardError.write(Data(\"The times were not written to \\(times.path): \\(error).\\n\".utf8))",
+            "column" : 108,
+            "detail" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 247,
+        "path" : "Sources/telltale/main.swift",
+        "text" : "FileHandle.standardError.write(Data(\"The times were not written to \\(times.path): \\(error).\\n\".utf8))"
+      }
+    ],
+    "proven" : [
+
+    ],
+    "reason" : "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+    "unnoticed" : [
+
+    ]
+  },
+  "withoutTheChange" : {
+    "buildErrors" : [
+      "Tests/TelltaleCoreTests/TimesTests.swift:10: cannot find type 'FailBeforeTimes' in scope"
+    ],
+    "filesKept" : 1,
+    "filesKeptOfNoTarget" : [
+      ".github/workflows/pull-request.yml",
+      ".github/workflows/telltale.yml",
+      "AGENTS.md",
+      "PLAN.md",
+      "README.md",
+      "action/checks.sh",
+      "action/setup/action.yml",
+      "experiments/phase4-step2/ACCEPTANCE.md",
+      "experiments/phase4-step2/check.py",
+      "experiments/phase4-step2/faults/01-mutants-run-when-not-named.patch",
+      "experiments/phase4-step2/faults/02-times-change-fail-before-json.patch",
+      "experiments/phase4-step2/faults/README.md",
+      "experiments/phase4-step2/runs/b1.txt",
+      "experiments/phase4-step2/runs/b2-b3.json",
+      "experiments/phase4-step2/runs/b4.json",
+      "experiments/phase4-step2/runs/b5.json",
+      "experiments/phase4-step2/runs/b6-lint.txt",
+      "experiments/phase4-step2/runs/b7.json",
+      "experiments/phase4-step2/runs/check.txt",
+      "experiments/phase4-step2/runs/review.txt",
+      "regression/expected/receipt/fail-before-alone-does-not-build/annotations",
+      "regression/expected/receipt/fail-before-alone-does-not-build/exit-status",
+      "regression/expected/receipt/fail-before-alone-does-not-build/receipt.json",
+      "regression/expected/receipt/fail-before-alone-does-not-build/receipt.md",
+      "regression/expected/receipt/fail-before-alone-does-not-build/receipt.sarif",
+      "regression/expected/receipt/fail-before-alone-no-test-notices/annotations",
+      "regression/expected/receipt/fail-before-alone-no-test-notices/exit-status",
+      "regression/expected/receipt/fail-before-alone-no-test-notices/receipt.json",
+      "regression/expected/receipt/fail-before-alone-no-test-notices/receipt.md",
+      "regression/expected/receipt/fail-before-alone-no-test-notices/receipt.sarif",
+      "regression/expected/receipt/fail-before-alone-not-determinable/annotations",
+      "regression/expected/receipt/fail-before-alone-not-determinable/exit-status",
+      "regression/expected/receipt/fail-before-alone-not-determinable/receipt.json",
+      "regression/expected/receipt/fail-before-alone-not-determinable/receipt.md",
+      "regression/expected/receipt/fail-before-alone-not-determinable/receipt.sarif",
+      "regression/expected/receipt/fail-before-alone-tests-notice/annotations",
+      "regression/expected/receipt/fail-before-alone-tests-notice/exit-status",
+      "regression/expected/receipt/fail-before-alone-tests-notice/receipt.json",
+      "regression/expected/receipt/fail-before-alone-tests-notice/receipt.md",
+      "regression/expected/receipt/fail-before-alone-tests-notice/receipt.sarif",
+      "regression/expected/receipt/fixture/annotations",
+      "regression/expected/receipt/mixed-line/annotations",
+      "regression/expected/receipt/p3-comment-only/annotations",
+      "regression/expected/receipt/p3-source/annotations",
+      "regression/expected/receipt/p3-tests-only/annotations",
+      "regression/expected/receipt/p3-text-only/annotations",
+      "regression/run.py"
+    ],
+    "filesUndone" : 3,
+    "result" : "doesNotBuildWithoutIt",
+    "tests" : {
+      "failWithoutIt" : [
+
+      ],
+      "notReportedWithoutIt" : 168,
+      "passedWithTheChange" : 168,
+      "withTheChange" : 168
+    }
+  }
+}
