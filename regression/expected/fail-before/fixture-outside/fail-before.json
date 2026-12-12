@@ -1,0 +1,32 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "8e8fd3ffee9cb2ba3965132616026545870e0c99",
+  "filesKept" : [
+    {
+      "path" : "Fixtures/expected.txt",
+      "why" : "noTarget"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/Lib/Lib.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "aed83959b7532cb9ffe65aa2aff6c8760fe6501a",
+  "result" : "noTestNotices",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 7,
+    "withTheChange" : 7
+  }
+}

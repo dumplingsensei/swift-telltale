@@ -1,0 +1,31 @@
+# Receipt for `965c6362c`, against `c31f42bf0`
+
+No test arguments were given.
+
+## Without the change
+
+**Not shown this way.** Without the change the tests do not build, so none of them can say anything:
+
+- `Tests/LibTests/LibTests.swift:5: cannot find 'half' in scope`
+
+Files of the change undone for this: 1 of 2. The others are tests and manifests, and were kept.
+
+## With a small change on each changed line
+
+3 lines were added or changed in source files:
+
+- 0 of 3 are blank or a comment;
+- for 2 of 3 no small change was listed, which says nothing about their tests;
+- for 1 of 3 small changes were listed, 2 in all, to see whether a test fails.
+
+| Of those 1 of 3 lines | Lines |
+|---|---|
+| a test caught every change listed for the line | 1 of 1 |
+| no test noticed some change on the line | 0 of 1 |
+| neither, and some change is not determinable | 0 of 1 |
+
+| Of the changes listed, 2 in all | Changes |
+|---|---|
+| a test caught it | 2 of 2 |
+| no test noticed it | 0 of 2 |
+| not determinable | 0 of 2 |

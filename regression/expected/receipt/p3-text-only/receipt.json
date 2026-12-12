@@ -1,0 +1,58 @@
+{
+  "commit" : "70dedd2bd4e6f8b41d178bffcb7260d3246bb6a7",
+  "mergeBase" : "c31f42bf01c9d0ad53d041b4dd838fc0111b7239",
+  "schema" : "telltale.receipt/2",
+  "testArguments" : [
+
+  ],
+  "withEachLineChanged" : {
+    "coverageRead" : false,
+    "judged" : true,
+    "lines" : {
+      "blankOrComment" : 0,
+      "changed" : 0,
+      "notDeterminable" : 0,
+      "proven" : 0,
+      "unnoticed" : 0,
+      "withMutants" : 0,
+      "withoutMutants" : 0
+    },
+    "mutants" : {
+      "killed" : 0,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 0
+    },
+    "notDeterminable" : [
+
+    ],
+    "proven" : [
+
+    ],
+    "unnoticed" : [
+
+    ]
+  },
+  "withoutTheChange" : {
+    "buildErrors" : [
+
+    ],
+    "filesKept" : 0,
+    "filesKeptOfNoTarget" : [
+      "notes.txt"
+    ],
+    "filesUndone" : 0,
+    "reason" : "the change touches no file but tests, manifests and files that are no target's, so there is nothing to undo",
+    "result" : "notDeterminable",
+    "tests" : {
+      "failWithoutIt" : [
+
+      ],
+      "notReportedWithoutIt" : 0,
+      "passedWithTheChange" : 0,
+      "withTheChange" : 0
+    }
+  }
+}

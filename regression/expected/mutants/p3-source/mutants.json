@@ -1,0 +1,94 @@
+{
+  "attempts" : [
+    {
+      "ended" : "ran",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "sameInInstrumentedBuild" : true,
+    "skipped" : 0,
+    "tests" : 2
+  },
+  "commit" : "965c6362c30a91e3d8547595f762da9896532c9b",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 0,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 3,
+      "changedInTestFiles" : 1,
+      "withMutants" : 1,
+      "withoutMutants" : 2
+    },
+    "mutants" : {
+      "killed" : 2,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 2
+    }
+  },
+  "coverage" : {
+    "filesNotUsed" : [
+
+    ],
+    "read" : true
+  },
+  "files" : [
+    {
+      "changedLines" : 3,
+      "lines" : [
+        {
+          "line" : 5,
+          "mutants" : [
+            {
+              "after" : "0",
+              "before" : "value / 2",
+              "blockEntered" : true,
+              "column" : 3,
+              "mutationOperator" : "ReplaceReturnValue",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "*",
+              "before" : "/",
+              "blockEntered" : true,
+              "column" : 9,
+              "mutationOperator" : "ChangeArithmeticOperator",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "value / 2"
+        }
+      ],
+      "linesWithoutMutants" : [
+        [
+          4,
+          4
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "path" : "Sources/Lib/Lib.swift"
+    }
+  ],
+  "mergeBase" : "c31f42bf01c9d0ad53d041b4dd838fc0111b7239",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+
+  ],
+  "tool" : {
+    "executableSHA256" : "<the sha256 of the mutation tool's binary>",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407",
+    "version" : "0.1.0"
+  }
+}

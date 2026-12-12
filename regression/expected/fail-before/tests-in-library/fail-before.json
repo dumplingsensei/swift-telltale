@@ -1,0 +1,30 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "713aae4e5e90fc57f1cb1f7dfb17e0b753f9297b",
+  "filesKept" : [
+
+  ],
+  "filesPutBack" : [
+
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "180fe389e1fd622108b394e64a8d9b60c98fb0dc",
+  "reason" : "the change touches Sources/Lib/Lib.swift, which is no test target's, and it names XCTest or Testing in an import, as test code does (1 of the 1 files to undo are such). Undone, it could make other tests of those that are kept, so the two runs would not be known to be of the same tests",
+  "result" : "notDeterminable",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 8,
+    "withTheChange" : 8
+  }
+}

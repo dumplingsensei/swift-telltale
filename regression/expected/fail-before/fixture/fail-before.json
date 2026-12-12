@@ -1,0 +1,40 @@
+{
+  "buildErrors" : [
+    "Tests/LibSwiftTests/LibSwiftTests.swift:3: cannot find 'total' in scope"
+  ],
+  "commit" : "babd112583f566e36d40056e6a5975b4a034d832",
+  "filesKept" : [
+    {
+      "path" : "Tests/LibCrashTests/LibCrashTests.swift",
+      "why" : "test"
+    },
+    {
+      "path" : "Tests/LibSwiftTests/LibSwiftTests.swift",
+      "why" : "test"
+    },
+    {
+      "path" : "Tests/LibTests/LibTests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/Lib/Lib.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "30bf5dbe3f823709c6ac90b9b10927ce57749058",
+  "result" : "doesNotBuildWithoutIt",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 5,
+    "passedWithTheChange" : 5,
+    "withTheChange" : 5
+  }
+}
