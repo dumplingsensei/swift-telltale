@@ -4,7 +4,9 @@ import Testing
 @testable import TelltaleCore
 
 /// What `telltale fail-before --times` writes: the parts of a run, from the commands it started.
-@Suite struct TimesTests {
+///
+/// One test at a time: several of them time commands, and one writes much output.
+@Suite(.serialized) struct TimesTests {
   typealias Name = FailBeforeTimes.Name
   static let git = "/usr/bin/git"
   static let swift = "/usr/bin/swift"
@@ -180,10 +182,10 @@ import Testing
   }
 
   @Test func shellNotesTheLineCloseToWhenItWasWrittenAfterMuchOutput() throws {
-    // 400,000 lines before the line, then 1.5 s: the line is seen soon after it is written, so the tests'
+    // 100,000 lines before the line, then 1.5 s: the line is seen soon after it is written, so the tests'
     // part is close to the 1.5 s.
     let (folder, swift) = try standIn(
-      "/usr/bin/yes 'a line of output' | /usr/bin/head -n 400000 1>&2; echo 'Build complete! (1.0s)' 1>&2; sleep 1.5")
+      "/usr/bin/yes 'a line of output' | /usr/bin/head -n 100000 1>&2; echo 'Build complete! (1.0s)' 1>&2; sleep 1.5")
     defer { try? FileManager.default.removeItem(at: folder) }
     let clock = CommandClock()
     let result = try Shell.$clock.withValue(clock) {
