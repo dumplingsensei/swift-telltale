@@ -180,3 +180,36 @@ machine only, and says so.
   repository's own tests, which take seconds. It says where a job's
   time goes here, and not what a larger package's share would be.
 - **The times of `telltale mutants`** are not split in this step.
+
+## How B8 and B9 are run
+
+Written on 2026-12-13, after the code and its review and before any run
+of the two. Nothing above is changed.
+
+- Three branches of this repository, all from the step's commit d6bd1b7:
+  `trial-p4s2-both`, as it is; `trial-p4s2-fail-before`, with one commit
+  more that names `fail-before` alone in `.github/telltale.json`; and
+  `trial-p4s2-change`, with one commit more, a small change to
+  `Sources/TelltaleCore/Blame.swift` with its test, which step 9 of
+  Phase 3 used for its own trial and which was never merged.
+- Two pull requests from the one branch `trial-p4s2-change`, one against
+  each of the other two. So both are of one head commit and part from
+  their base at one commit, and `fail-before.json` can be the same bytes
+  in both. The second pull request's base has a commit that the head
+  does not: the run finds where the two part, as it does when a base
+  branch has moved on.
+- Each pull request's job is run twice: the run its opening starts, and
+  that run again once it has ended. No cache has a telltale of these
+  sources when the first starts, so the first of each builds it and the
+  second is expected to take it from the cache. Both are reported, and
+  which is which.
+- B8's last bullet is checked three ways: the two runs' files against
+  each other, and each against the file this machine makes for that
+  commit with `telltale fail-before --base` at the base branch's commit.
+- B9's times are read from GitHub's record of each job's steps, to the
+  second, and from the times file each run keeps.
+- The pull requests are closed without merging when the runs are read,
+  and the three branches are removed.
+- This step's own pull request is of a workflow of after the step with
+  a base branch of before it. Its run is looked at for that mix: the
+  setup is given an input it does not have.
