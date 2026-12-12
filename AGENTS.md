@@ -103,7 +103,8 @@ is unknown). It needs no network and no clone
 of another package. Its 56 cases took 12 minutes (735.2 s) in a new
 clone here, with four jobs (`experiments/phase4-step1/REPORT.md`); step
 2 of Phase 4 made them 61, which took 12.7 minutes (763.4 s) in this
-checkout (`experiments/phase4-step2/runs/b1.txt`). It ends with 0 only if
+checkout (`experiments/phase4-step2/runs/b1.txt`), and 772.2 s once the
+tests that time commands had margins of whole seconds. It ends with 0 only if
 every case is as expected, and leaves `git status` as it was.
 
 `telltale mutants` needs a SwiftMutator binary built from the commit the
@@ -116,6 +117,8 @@ With `--times <file>` it also writes, as JSON, how long each of its parts
 took, from the commands it starts, and changes nothing of its result.
 `experiments/phase4-step2/check.py` checks that, and `checks.sh` with
 each configuration of the checks; its docstring gives the commands.
+`github.py` beside it fetches what a run on GitHub left, keeps it
+trimmed, and judges that step's two trials from the kept files alone.
 Each step's `accept.py` under `experiments/phase1-step3/` to `phase1-step9/`
 runs the tool on that step's acceptance cases, the later ones with the
 helpers of the earlier; the docstrings give the commands, and some say how
