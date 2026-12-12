@@ -114,8 +114,11 @@ caught (`experiments/phase4-step1/REPORT.md`). The owner took it as
 enough to check the next step with (decision 34). Step 2 is fail-before
 by itself: a repository names the checks it wants, the setup leaves the
 mutation tool out when it is not asked for, and the check says how long
-its parts took. Its expectations are written and it is not built yet
-(`experiments/phase4-step2/ACCEPTANCE.md`). What an agent is to know before
+its parts took. It is built and passes its expectations for this
+machine, with the set of checks at 61 of 61 as expected and no file of
+what it expected before changed; a review from outside made eight
+findings, which are put right. Its two expectations for GitHub are not
+tried yet (`experiments/phase4-step2/ACCEPTANCE.md`). What an agent is to know before
 it works here is committed, in `AGENTS.md` and `CLAUDE.md` (decision
 32). A
 README is added, and a workflow from a fork now waits for the owner's
