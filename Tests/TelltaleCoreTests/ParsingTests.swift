@@ -501,6 +501,10 @@ import Testing
     #expect(Blame.switchID(above: 7, inRewritten: Self.rewritten) == nil)
     #expect(Blame.switchID(above: 9, inRewritten: Self.rewritten) == nil)
   }
+
+  @Test func blamesNoSwitchForAnErrorOnALineThatNamesOne() {
+    #expect(Blame.switchID(above: 4, inRewritten: Self.rewritten) == nil)
+  }
 }
 
 @Suite struct ShellTests {

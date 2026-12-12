@@ -46,11 +46,12 @@ public enum Blame {
   }
 
   /// The identifier of the switch on the nearest line above `line`, in the rewritten file. None if a plain
-  /// `else` is nearer: the code under it is the unchanged code, which is no mutant's.
+  /// `else` is nearer: the code under it is the unchanged code, which is no mutant's. None too if the line
+  /// itself names a switch: it ends one branch and starts the next, so which of the two it is in is not known.
   public static func switchID(above line: Int, inRewritten source: String) -> String? {
     let pattern = #/\.environment\["([^"]+)"\] != nil/#
     let lines = source.lines
-    guard line >= 2, line <= lines.count else { return nil }
+    guard line >= 2, line <= lines.count, lines[line - 1].firstMatch(of: pattern) == nil else { return nil }
     for index in stride(from: line - 2, through: 0, by: -1) {
       if lines[index].trimmingCharacters(in: .whitespaces) == "} else {" { return nil }
       if let match = lines[index].firstMatch(of: pattern) { return String(match.1) }
