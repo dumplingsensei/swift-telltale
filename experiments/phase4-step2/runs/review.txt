@@ -278,3 +278,328 @@ After (b157e0c):
 
 No probe: README.md now says that a pull request from a fork gets no comment when one check is named,
 fail-before or mutants, since the workflow for forks asks for the outputs of both.
+
+
+== The second outside review: github.py and the tests that time commands, after 54b395c ==
+
+A review from outside read experiments/phase4-step2/github.py and the tests at 54b395c and made eight
+findings, all taken after they were checked against the code:
+
+  1. (High) B8 and B9 could pass with the same runs counted twice: both runs' run.json name both pull
+     requests, which share a head branch, so "run.json names this pull request" showed nothing, and nothing
+     else said which run was whose.
+  2. (High) B9 took measurements that are missing or impossible: the five-second sum used only the steps'
+     record, and the setup's inner lines, the checks' lines and the times file were held to nothing.
+  3. (High) keep's scan read the raw text with patterns of one case: an address with its domain in
+     capitals, a path written with JSON's escapes, and bytes that are not UTF-8 went through.
+  4. (High) fetch did not see that the artifacts it downloaded were those of the attempt asked for.
+  5. (Medium) A missing attempt ended check in a KeyError; a run.json not of its attempt stood beside a
+     pass; the step's own pull request without its attempt gave 0; a record of an earlier run stayed when
+     check could not finish.
+  6. Put right in ACCEPTANCE.md, commit 54b395c.
+  7. (Medium) ShellTests' child-process tests gave the shell 0.3 s and 0.3 s of grace to start its child
+     and write the ids, and a test whose behaviour was broken left its sleep running; so did the stand-ins
+     of TimesTests.
+  8. (Low) The first trial's runs of this machine were made with --base at d6bd1b7, the commit of one base
+     branch and not of the other. The wording: put right in ACCEPTANCE.md, commit 54b395c.
+
+Probes of 1 to 5 and 8: the cases of `github.py self-test`. It makes a temporary folder laid out as this
+checkout is, with a copy of the script under test and of action/comment.sh, the kept trial1, and a control
+made from it: pull request 15 given pull request 14's fail-before.json, with its receipt made again by
+telltale receipt and its comment by action/comment.sh, so that every bullet can pass. Each case changes a
+copy of one of the two and runs the script's check on it (records into a folder that already holds a
+record of an earlier run), or its keep on the kept files made raw again, or its fetch against a stand-in
+for gh that answers from the kept files. The folder is removed at the end. No network.
+  before: git archive 54b395c experiments/phase4-step2/github.py experiments/phase4-step2/github/trial1 \
+            | tar -x -C <folder>
+          python3 experiments/phase4-step2/github.py self-test \
+            --script <folder>/experiments/phase4-step2/github.py --trial <folder>/experiments/phase4-step2/github/trial1
+  after:  python3 experiments/phase4-step2/github.py self-test
+"Before" is the script and the kept trial of 54b395c, run by this commit's self-test; "after" is this
+commit's. "wanted" is what the case asks of the script after the change, so a "before" that is NOT as it
+should be is the finding shown. The two controls and the renumbering are as they should be both times: the
+stricter checks do not refuse evidence that holds together, and the pull request of fail-before alone is
+found by its configuration whatever its number. In before, the kept trial has two runs of this machine; in
+after, three (finding 8).
+
+    SETUP_STEPS are the steps of action/setup/action.yml
+      wanted: the 12 of SETUP_STEPS, in their order
+      before: action/setup/action.yml has 12 steps  (as it should be)
+      after:  action/setup/action.yml has 12 steps  (as it should be)
+    the kept trial as it is
+      wanted: exit 1, B8 fail, B9 4 of 4, bullets {'attempt 1': {'a': 'pass', 'b': 'pass', 'c': 'pass', 'd': 'fail'}, 'attempt 2': {'a': 'pass', 'b': 'pass', 'c': 'pass', 'd': 'fail'}}, nothing unknown
+      before: exit 1; B8 fail {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "fail"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "fail"}}; B9 4 of 4; pull request 14 is B8's; 0 unknown  (as it should be)
+      after:  exit 1; B8 fail {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "fail"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "fail"}}; B9 4 of 4; pull request 14 is B8's; 0 unknown  (as it should be)
+    control: the other pull request given the same fail-before.json, its receipt and comment made again
+      wanted: exit 0, B8 pass, B9 4 of 4, pull request 14 is B8's, bullets {'attempt 1': {'a': 'pass', 'b': 'pass', 'c': 'pass', 'd': 'pass'}, 'attempt 2': {'a': 'pass', 'b': 'pass', 'c': 'pass', 'd': 'pass'}}, nothing unknown
+      before: exit 0; B8 pass {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}}; B9 4 of 4; pull request 14 is B8's; 0 unknown  (as it should be)
+      after:  exit 0; B8 pass {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}}; B9 4 of 4; pull request 14 is B8's; 0 unknown  (as it should be)
+    control renumbered: 14 as 91 and 15 as 37
+      wanted: exit 0, B8 pass, B9 4 of 4, pull request 91 is B8's, bullets {'attempt 1': {'a': 'pass', 'b': 'pass', 'c': 'pass', 'd': 'pass'}, 'attempt 2': {'a': 'pass', 'b': 'pass', 'c': 'pass', 'd': 'pass'}}, nothing unknown
+      before: exit 0; B8 pass {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}}; B9 4 of 4; pull request 91 is B8's; 0 unknown  (as it should be)
+      after:  exit 0; B8 pass {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}}; B9 4 of 4; pull request 91 is B8's; 0 unknown  (as it should be)
+    before: 7 of 32 cases as they should be.
+    after:  32 of 32 cases as they should be.
+
+-- 1. Two runs, one for each pull request --
+
+Reproduced as the reviewer saw it: each of the five gave exit 0 and B8 pass.
+
+    1: pull request 14's files copied over 15's, but for 15's configuration
+      wanted: exit 1, B8 unknown, B9 0 of 4, and says "the two pull requests' runs are two runs"
+      before: exit 0; B8 pass {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}}; B9 4 of 4; pull request 14 is B8's; 0 unknown  (NOT as it should be)
+      after:  exit 1; B8 unknown {"attempt 1": {"a": "unknown", "b": "unknown", "c": "unknown", "d": "unknown"}, "attempt 2": {"a": "unknown", "b": "unknown", "c": "unknown", "d": "unknown"}}; B9 0 of 4; pull request 14 is B8's; 24 unknown, first: "the trial: not so that the two pull requests' runs are two runs"  (as it should be)
+    1: pull request 14's attempt 2 of another run
+      wanted: exit 1, B8 unknown, B9 0 of 4, and says "a pull request's two attempts are of one run"
+      before: exit 0; B8 pass {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}}; B9 4 of 4; pull request 14 is B8's; 0 unknown  (NOT as it should be)
+      after:  exit 1; B8 unknown {"attempt 1": {"a": "unknown", "b": "unknown", "c": "unknown", "d": "unknown"}, "attempt 2": {"a": "unknown", "b": "unknown", "c": "unknown", "d": "unknown"}}; B9 0 of 4; pull request 14 is B8's; 9 unknown, first: "the trial: not so that a pull request's two attempts are of one run"  (as it should be)
+    1: pull request 15's attempt 1 of another head commit
+      wanted: exit 1, B8 unknown, B9 0 of 4, and says 'all four are of one head commit'
+      before: exit 0; B8 pass {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}}; B9 4 of 4; pull request 14 is B8's; 0 unknown  (NOT as it should be)
+      after:  exit 1; B8 unknown {"attempt 1": {"a": "unknown", "b": "unknown", "c": "unknown", "d": "unknown"}, "attempt 2": {"a": "unknown", "b": "unknown", "c": "unknown", "d": "unknown"}}; B9 0 of 4; pull request 14 is B8's; 12 unknown, first: 'the trial: not so that all four are of one head commit'  (as it should be)
+    1: pull request 14's comment said to be on 15
+      wanted: exit 1, B8 unknown, and says 'every comment is on this pull request'
+      before: exit 0; B8 pass {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}}; B9 4 of 4; pull request 14 is B8's; 0 unknown  (NOT as it should be)
+      after:  exit 1; B8 unknown {"attempt 1": {"a": "unknown", "b": "unknown", "c": "unknown", "d": "unknown"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}}; B9 3 of 4; pull request 14 is B8's; 5 unknown, first: 'pull request 14, attempt 1: not so that every comment is on this pull request'  (as it should be)
+    1: attempts 1 and 3 in place of 1 and 2
+      wanted: exit 1, B8 unknown, B9 0 of 4, and says 'each pull request has its attempts 1 and 2, and no other'
+      before: exit 0; B8 pass {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}, "attempt 3": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}}; B9 4 of 4; pull request 14 is B8's; 0 unknown  (NOT as it should be)
+      after:  exit 1; B8 unknown {"attempt 1": {"a": "unknown", "b": "unknown", "c": "unknown", "d": "unknown"}, "attempt 2": {"a": "unknown", "b": "unknown", "c": "unknown", "d": "unknown"}}; B9 0 of 4; pull request 14 is B8's; 42 unknown, first: 'the trial: not so that each pull request has its attempts 1 and 2, and no other'  (as it should be)
+
+Change: before any bullet is read, check holds the kept files to what the docstring calls EVIDENCE. For
+each attempt: run.json of the attempt, ended, naming the pull request; one job of that run, attempt and
+head commit; the log's checkouts of run.json's base branch for that pull request and then of the head
+commit; every line of the log that names the base commit naming run.json's; configuration.json read at
+that commit; every comment.sh line naming the pull request's number; every comment on that pull request,
+and the one the log says it made or changed among them; the artifacts the ones the job's log says it
+uploaded, by name and id (finding 4). Across them: attempts 1 and 2 and no other; one run for a pull
+request's two attempts and two runs for the two; four jobs; one head commit; one base branch and commit
+for a pull request's two attempts, and different ones for the two; one configuration for a pull request's
+two attempts; no comment shared. What does not hold is in "unknown", and makes every bullet read from it
+unknown, and B9's sum of every job read from it; a bullet read as fail stays fail beside it. B8 is unknown
+unless a bullet is fail. The record gives each of these as true or false.
+
+-- 2. What B9's sum rests on --
+
+Reproduced as the reviewer saw it, but for one probe: with only setup.pins' start-action line left, the
+script of 54b395c did say that an inner step had no end (exit 1, B8 still pass); with that step's start
+and end lines left, it gave what the reviewer saw: 4 of 4, no unknown, exit 0, the setup's groups 0 and
+bullet a pass with both steps of the mutation tool "did not start".
+
+    2: pull request 14's attempt 1 with a times file of no parts
+      wanted: exit 1, B8 pass, B9 3 of 4, and says 'the times file has no parts'
+      before: exit 0; B8 pass {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}}; B9 4 of 4; pull request 14 is B8's; 0 unknown; pull request 14, attempt 1: the log's fail-before less the whole 0.087, sum of the parts 0  (NOT as it should be)
+      after:  exit 1; B8 pass {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}}; B9 3 of 4; pull request 14 is B8's; 1 unknown, first: 'B9 pull request 14, attempt 1: the times file has no parts'; pull request 14, attempt 1: the log's fail-before less the whole 0.087, sum of the parts 0  (as it should be)
+    2: pull request 14's attempt 1 with attempt 2's times file
+      wanted: exit 1, B8 pass, B9 3 of 4, and says "is not within one second of fail-before's time from the log"
+      before: exit 0; B8 pass {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}}; B9 4 of 4; pull request 14 is B8's; 0 unknown; pull request 14, attempt 1: the log's fail-before less the whole -32.754, sum of the parts 165.704  (NOT as it should be)
+      after:  exit 1; B8 pass {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}}; B9 3 of 4; pull request 14 is B8's; 1 unknown, first: "B9 pull request 14, attempt 1: the times file's whole, 165.704 s, is not within one second of fail-before's time from the log, 132.95 s"; pull request 14, attempt 1: the log's fail-before less the whole -32.754, sum of the parts 165.704  (as it should be)
+    2: pull request 14's attempt 1 with only the setup's first start-action line
+      wanted: exit 1, B8 unknown, B9 3 of 4, and says 'not the 12 steps of action/setup/action.yml'
+      before: exit 1; B8 pass {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}}; B9 4 of 4; pull request 14 is B8's; 1 unknown, first: 'B9 pull request 14, attempt 1: an inner step of the setup without its end'; pull request 14, attempt 1: setup summed {'toolchain': 0, 'mutation tool': 0, 'telltale': 0, "the setup's other steps": 0}; bullet a pass, the mutation tool's steps {'Look for the mutation tool in the cache': 'did not start', 'Build the mutation tool': 'did not start'}  (NOT as it should be)
+      after:  exit 1; B8 unknown {"attempt 1": {"a": "unknown", "b": "pass", "c": "pass", "d": "pass"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}}; B9 3 of 4; pull request 14 is B8's; 3 unknown, first: 'B8 attempt 1, bullet a: unknown'; pull request 14, attempt 1: setup summed None; bullet a unknown, the mutation tool's steps {'Look for the mutation tool in the cache': 'did not start', 'Build the mutation tool': 'did not start'}  (as it should be)
+    2: pull request 14's attempt 1 with only the setup's first inner step, its start and end lines
+      wanted: exit 1, B8 unknown, B9 3 of 4, and says 'not the 12 steps of action/setup/action.yml'
+      before: exit 0; B8 pass {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}}; B9 4 of 4; pull request 14 is B8's; 0 unknown; pull request 14, attempt 1: setup summed {'toolchain': 0, 'mutation tool': 0, 'telltale': 0, "the setup's other steps": 0.058}; bullet a pass, the mutation tool's steps {'Look for the mutation tool in the cache': 'did not start', 'Build the mutation tool': 'did not start'}  (NOT as it should be)
+      after:  exit 1; B8 unknown {"attempt 1": {"a": "unknown", "b": "pass", "c": "pass", "d": "pass"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}}; B9 3 of 4; pull request 14 is B8's; 2 unknown, first: 'B8 attempt 1, bullet a: unknown'; pull request 14, attempt 1: setup summed {'toolchain': 0, 'mutation tool': 0, 'telltale': 0, "the setup's other steps": 0.058}; bullet a unknown, the mutation tool's steps {'Look for the mutation tool in the cache': 'did not start', 'Build the mutation tool': 'did not start'}  (as it should be)
+    2: pull request 14's attempt 1 with fail-before's end line before its start
+      wanted: exit 1, B8 pass, B9 3 of 4, and says "the checks step's lines are not in order"
+      before: exit 0; B8 pass {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}}; B9 4 of 4; pull request 14 is B8's; 0 unknown; pull request 14, attempt 1: fail-before -1.05 s, mutants line 'telltale mutants was not run: the configuration does not name it among the checks.'  (NOT as it should be)
+      after:  exit 1; B8 pass {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}}; B9 3 of 4; pull request 14 is B8's; 3 unknown, first: "B9 pull request 14, attempt 1: the log's lines are not in the order of their times"; pull request 14, attempt 1: fail-before -1.05 s, mutants line 'telltale mutants was not run: the configuration does not name it among the checks.'  (as it should be)
+    2: pull request 14's attempt 1 says fail-before was not run
+      wanted: exit 1, B8 pass, B9 3 of 4, and says 'the log says telltale fail-before was not run'
+      before: exit 0; B8 pass {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}}; B9 4 of 4; pull request 14 is B8's; 0 unknown; pull request 14, attempt 1: fail-before 132.95 s, mutants line 'telltale mutants was not run: the configuration does not name it among the checks.'  (NOT as it should be)
+      after:  exit 1; B8 pass {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}}; B9 3 of 4; pull request 14 is B8's; 2 unknown, first: 'B9 pull request 14, attempt 1: the log says telltale fail-before was not run, and the configuration names it'; pull request 14, attempt 1: fail-before None s, mutants line 'telltale mutants was not run: the configuration does not name it among the checks.'  (as it should be)
+    2: pull request 15's attempt 2 not kept
+      wanted: exit 1, B8 unknown, B9 3 of 4, and says 'its folder is not kept'
+      before: exit 1; the records of an earlier run are left as they were; stderr ends: KeyError: (15, 2)  (NOT as it should be)
+      after:  exit 1; B8 unknown {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "unknown"}}; B9 3 of 4; pull request 14 is B8's; 17 unknown, first: 'pull request 15, attempt 2: its folder is not kept'  (as it should be)
+
+Change (job_problems in the docstring): before the sum is judged, the log's lines are in the order of their
+times; the setup's inner steps each have one start-action and one end-action line, are the twelve steps
+of action/setup/action.yml in its order (SETUP_STEPS; the self-test sees that this is still the action's
+list), one after the other from the setup's Run line, inside the setup step as GitHub records it with a
+second either side, each within a second of its duration_ms, together within a second of the setup's time
+from the log; the checks step's four lines are there once each, in order, inside the checks step; a check
+the configuration names has "ended with status", one it does not has "was not run" and no time; the times
+file is of its schema, has parts, each a name of the schema with seconds of 0 or more, leftOver last and
+once, sums to its whole to a hundredth, and its whole is within one second of fail-before's time from the
+log. That second is the bound B3 holds the whole to on this machine; the kept jobs are 0.02 to 0.09 s
+apart; a times file of the other attempt is 32.754 s off. Every part name is not asked for: pull request
+15's attempt 2, whose tests failed with the change, has no list part and one build, and is valid. A job
+for which any of it does not hold is unknown and not met, and the count is of the four jobs expected,
+also when a job's folder is not there. Bullet a needs the positive evidence: the setup's inner steps as
+above, both steps of the mutation tool there and ended skipped (a composite action's every step has its
+two lines, also when skipped), no cache of the mutation tool, and the setup's line that it is not set up.
+
+-- 3. What keep lets through --
+
+    3: keep of the kept trial made raw again
+      wanted: exit 0 and the same files as the kept trial
+      before: exit 0; a folder kept; the same files as the kept trial  (as it should be)
+      after:  exit 0; a folder kept; the same files as the kept trial  (as it should be)
+    3: keep with an address of e-mail whose domain is in capitals, in a comment
+      wanted: exit 1 and no folder kept
+      before: exit 0; a folder kept  (NOT as it should be)
+      after:  exit 1; no folder kept; it says: pr14/attempt1/comment-7659866337.md: 'somebody@Example.INVALID'  (as it should be)
+    3: keep with a path of this machine written with JSON's escaped slash, in a value
+      wanted: exit 1 and no folder kept
+      before: exit 0; a folder kept  (NOT as it should be)
+      after:  exit 1; no folder kept; it says: pr14/attempt1/artifacts/telltale-receipt/receipt/receipt.json: '/Users/'  (as it should be)
+    3: keep with a path of this machine written with JSON's \u002F, in a key
+      wanted: exit 1 and no folder kept
+      before: exit 0; a folder kept  (NOT as it should be)
+      after:  exit 1; no folder kept; it says: pr14/attempt1/artifacts/telltale-receipt/receipt/receipt.json: '/Users/'  (as it should be)
+    3: keep with a receipt.md that is not UTF-8 (UTF-16) and holds a path of this machine
+      wanted: exit 1 and no folder kept
+      before: exit 0; a folder kept  (NOT as it should be)
+      after:  exit 1; no folder kept; it says: pr14/attempt1/artifacts/telltale-receipt/receipt/receipt.md: not UTF-8 text, and no file that is not is kept  (as it should be)
+
+(The address, Example.INVALID, and the home folder are made up for the case, and put together from pieces
+in the script. What the scan prints is the part that matched.)
+
+Change: each file is read as UTF-8, and one that is not is not kept: every file kept is JSON, Markdown,
+SARIF or plain text, so no other kind is let through to be looked at another way. The text is scanned as
+it is and with JSON's escaped slash read as a slash, and every string of a file that parses as JSON, its
+keys too, as JSON decodes it; a .json or .sarif that does not parse is not kept. The paths and the address
+are matched whatever their case.
+
+-- 4. The artifacts of the attempt asked for --
+
+    4: fetch of pull request 14's attempt 2, every answer of attempt 2
+      wanted: exit 0 and the folder kept
+      before: exit 0; a folder kept; it says: Kept attempt 2 of run 49025963538, completed success, head d803ed84d: job 2026-12-12T21:09:18Z to 2026-12-12T21:13:06Z, 1 comments, artifacts ['telltale-receipt/fail-before.json', 'telltale-receipt/receipt/receipt.json',  (as it should be)
+      after:  exit 0; a folder kept; it says: Kept attempt 2 of run 49025963538, completed success, head d803ed84d: job 2026-12-12T21:09:18Z to 2026-12-12T21:13:06Z, 1 comments, artifacts {'telltale-receipt': 16638984129, 'telltale-times': 16638899363} as the log na  (as it should be)
+    4: fetch of pull request 14's attempt 2, with the artifacts' manifest and download of attempt 1
+      wanted: exit 1 and no folder kept
+      before: exit 0; a folder kept; it says: Kept attempt 2 of run 49025963538, completed success, head d803ed84d: job 2026-12-12T21:09:18Z to 2026-12-12T21:13:06Z, 1 comments, artifacts ['telltale-receipt/fail-before.json', 'telltale-receipt/receipt/receipt.json',  (NOT as it should be)
+      after:  exit 1; no folder kept; it says: The artifacts downloaded are not shown to be those of attempt 2 of run 49025963538: artifacts.json lists {'telltale-receipt': 16638304306, 'telltale-times': 16638289365}, and the job's log says it uploaded {'telltale-rec  (as it should be)
+    4: fetch of pull request 14's attempt 2, with a log of attempt 2 that names no artifact uploaded
+      wanted: exit 1 and no folder kept
+      before: exit 0; a folder kept; it says: Kept attempt 2 of run 49025963538, completed success, head d803ed84d: job 2026-12-12T21:09:18Z to 2026-12-12T21:13:06Z, 1 comments, artifacts ['telltale-receipt/fail-before.json', 'telltale-receipt/receipt/receipt.json',  (NOT as it should be)
+      after:  exit 1; no folder kept; it says: The artifacts downloaded are not shown to be those of attempt 2 of run 49025963538: the job's log names no artifact that it uploaded; artifacts.json lists {'telltale-receipt': 16638984129, 'telltale-times': 16638899363},  (as it should be)
+    4: fetch of pull request 14's attempt 2, with a download that has another artifact's folder too
+      wanted: exit 1 and no folder kept
+      before: exit 0; a folder kept; it says: Kept attempt 2 of run 49025963538, completed success, head d803ed84d: job 2026-12-12T21:09:18Z to 2026-12-12T21:13:06Z, 1 comments, artifacts ['telltale-logs/log.txt', 'telltale-receipt/fail-before.json', 'telltale-recei  (NOT as it should be)
+      after:  exit 1; no folder kept; it says: The artifacts downloaded are not shown to be those of attempt 2 of run 49025963538: the folders of the artifacts are ['telltale-logs', 'telltale-receipt', 'telltale-times'], and artifacts.json lists ['telltale-receipt',  (as it should be)
+
+Change: fetch reads the lines of the job's log that say "Artifact <name> has been successfully uploaded!
+... Artifact ID is <id>", and keeps the folder only if they name at least one artifact and the same names
+and ids as artifacts.json, each of this run and head commit, and the folders downloaded are those names;
+it also sees that the job is of the run and attempt asked for. keep already keeps those lines and the ids;
+check holds them to each other again (finding 1). One real fetch was made, read-only, into a scratch trial
+name that was removed after: of attempt 2 of run 49025963538, pull request 14's. It ended with 1 at its
+first check, "Attempt 2 of run 49025963538 does not name pull request 14. Nothing is written.": the
+trial's pull requests are closed and their branches removed, and GitHub's record of the run no longer
+names them. So the check of the ids has not met GitHub's own answers here, only the kept ones.
+
+-- 5. A missing attempt, an attempt not shown to be itself, the own pull request, a stale record --
+
+The reviewer saw KeyError: (15, 2) with pull request 15's attempt 1 not kept; here that gave
+KeyError: (15, 1), and attempt 2 not kept gave (15, 2) (under 2 above). Each left the records of the
+earlier run as they were.
+
+    5: pull request 15's attempt 1 not kept
+      wanted: exit 1, B8 unknown, B9 3 of 4, and says 'its folder is not kept'
+      before: exit 1; the records of an earlier run are left as they were; stderr ends: KeyError: (15, 1)  (NOT as it should be)
+      after:  exit 1; B8 unknown {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "unknown"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}}; B9 3 of 4; pull request 14 is B8's; 17 unknown, first: 'pull request 15, attempt 1: its folder is not kept'  (as it should be)
+    5: pull request 14's attempt 2 with a run.json of attempt 1
+      wanted: exit 1, B8 unknown, and says 'not so that run.json is of this attempt'
+      before: exit 1; B8 pass {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}}; B9 4 of 4; pull request 14 is B8's; 1 unknown, first: 'pull request 14, attempt 2: not so that run.json is of this attempt'; pull request 14, attempt 2: what does not hold of it: ['run.json is of this attempt']  (NOT as it should be)
+      after:  exit 1; B8 unknown {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}, "attempt 2": {"a": "unknown", "b": "unknown", "c": "unknown", "d": "unknown"}}; B9 3 of 4; pull request 14 is B8's; 5 unknown, first: 'pull request 14, attempt 2: not so that run.json is of this attempt'; pull request 14, attempt 2: what does not hold of it: ['run.json is of this attempt']  (as it should be)
+    5: the step's own pull request's only attempt not kept
+      wanted: exit 1, B8 pass, B9 4 of 4, and says "the step's own pull request 13 has no attempt kept"
+      before: exit 0; B8 pass {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}}; B9 4 of 4; pull request 14 is B8's; 0 unknown  (NOT as it should be)
+      after:  exit 1; B8 pass {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}}; B9 4 of 4; pull request 14 is B8's; 1 unknown, first: "the step's own pull request 13 has no attempt kept"  (as it should be)
+
+Change: the four attempts expected are read whether their folders are there or not, and one that is not is
+unknown; the records are removed before anything is read and written only at the end, and what is not
+foreseen ends with 1, a line that says what it was, and no record. The step's own pull request must have
+an attempt, each of its run, naming that pull request.
+
+-- 7. The tests that start processes --
+
+Probe (before): in a scratch worktree of 54b395c under .work/, the shell of
+aCommandThatIgnoresTheRequestToStopIsKilledWithItsChildren started a second late ("sleep 1; " put before
+its script):
+  swift build -j 4 --build-tests
+  swift test -j 4 --skip-build --filter ShellTests/aCommandThatIgnoresTheRequestToStopIsKilledWithItsChildren
+    Test aCommandThatIgnoresTheRequestToStopIsKilledWithItsChildren() recorded an issue at
+      ParsingTests.swift:589:5: Expectation failed: !pids.isEmpty
+    Test aCommandThatIgnoresTheRequestToStopIsKilledWithItsChildren() failed after 0.761 seconds with 1 issue.
+After, the same with this commit's tests:
+    Test aCommandThatIgnoresTheRequestToStopIsKilledWithItsChildren() passed after 4.136 seconds.
+
+Probe (what is left running): in the worktree, Shell.run's three kills of the command's group made kills of
+its process alone, and the two tests of ShellTests and TimesTests' shellHoldsTheTimeLimitTheSameWithAClock
+run, then `pgrep -fl "sleep (20|30|60)"`, which found nothing before either run.
+  With the tests of 54b395c:
+    aChildLeftBehindDoesNotOutliveTheCommand: Expectation failed: allGone(pids), after 10.084 s
+    aCommandThatIgnoresTheRequestToStopIsKilledWithItsChildren: Expectation failed: allGone(pids), after 10.810 s
+    shellHoldsTheTimeLimitTheSameWithAClock: passed, after 0.846 s
+    left running: two of "sleep 20", one of "sh -c trap '' TERM; ...; sleep 20", two of "sleep 30"
+    (ended by hand)
+  With this commit's tests:
+    aChildLeftBehindDoesNotOutliveTheCommand: Expectation failed: allGone(pids), after 10.099 s
+    aCommandThatIgnoresTheRequestToStopIsKilledWithItsChildren: Expectation failed: allGone(pids), after 14.186 s
+    shellHoldsTheTimeLimitTheSameWithAClock: passed, after 0.841 s
+    left running: nothing
+The worktree was removed after.
+
+Change: the command of aCommandThatIgnoresTheRequestToStopIsKilledWithItsChildren goes on for 60 s and has a
+limit of 3 s and a grace of 1 s, so its shell and child have whole seconds to start and write both ids; it
+is to end in under 30 s and to have written two ids. It and aChildLeftBehindDoesNotOutliveTheCommand end, in
+a defer, each process whose id the command wrote and the group it leads. TimesTests' stand-in for swift
+first adds its process id, the id of its group, to a file in its folder, and every test that uses one ends
+those groups in a defer before the folder is removed.
+
+  swift test -j 4: 168 tests in 18 suites passed (168 in 18 before the change too)
+  Under load, one `yes > /dev/null` for each of the 12 cores, started just before and stopped just after
+  each loop (pgrep yes found none after each), each run under taskpolicy -b:
+    swift test -j 4 --skip-build --filter TimesTests: 20 of 20 passed
+    swift test -j 4 --skip-build --filter ShellTests: 20 of 20 passed
+
+-- 8. The runs of this machine --
+
+A third run, local/run3, made as the first two were, with this checkout's build (no change to Sources or
+Package.swift since d6bd1b7, `git diff --stat d6bd1b7 HEAD -- Sources Package.swift` empty) on the clone
+at d803ed8:
+  telltale fail-before --base 95990943e5c6c1e730ad67bd8a8a8192d8733ac3 --project <the clone> --work <run3/work>
+    --out <run3/fail-before.json> --times <run3/fail-before-times.json>
+It ended with 0, and its fail-before.json is the same bytes as run1's and run2's, sha256
+5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434. trial.json gives each run's base
+commit and head commit under localRuns: run1 and run2 d6bd1b7, run3 9599094.
+
+    8: no run of this machine against pull request 14's base commit
+      wanted: exit 1, B8 unknown, B9 4 of 4, and says 'no run of this machine was made against pull request 14'
+      before: exit 0; B8 pass {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}}; B9 4 of 4; pull request 14 is B8's; 0 unknown  (NOT as it should be)
+      after:  exit 1; B8 unknown {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "unknown"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "unknown"}}; B9 4 of 4; pull request 14 is B8's; 3 unknown, first: "B8 d: no run of this machine was made against pull request 14's base commit 95990943e5c6c1e730ad67bd8a8a8192d8733ac3"  (as it should be)
+    8: no run of this machine against pull request 15's base commit
+      wanted: exit 1, B8 unknown, B9 4 of 4, and says 'no run of this machine was made against pull request 15'
+      before: exit 0; B8 pass {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}}; B9 4 of 4; pull request 14 is B8's; 0 unknown  (NOT as it should be)
+      after:  exit 1; B8 unknown {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "unknown"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "unknown"}}; B9 4 of 4; pull request 14 is B8's; 3 unknown, first: "B8 d: no run of this machine was made against pull request 15's base commit d6bd1b7f9b5a842d0c072fbb29ecae3a993634dd"  (as it should be)
+    8: trial.json without the base commit of each run of this machine
+      wanted: exit 1, B8 unknown, B9 4 of 4, and says '(localRuns)'
+      before: exit 0; B8 pass {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "pass"}}; B9 4 of 4; pull request 14 is B8's; 0 unknown  (NOT as it should be)
+      after:  exit 1; B8 unknown {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "unknown"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "unknown"}}; B9 4 of 4; pull request 14 is B8's; 8 unknown, first: 'trial.json does not give the base commit each run of this machine was made against (localRuns)'  (as it should be)
+    8: the last run of this machine with another fail-before.json
+      wanted: exit 1, B8 fail, B9 4 of 4
+      before: exit 1; B8 fail {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "fail"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "fail"}}; B9 4 of 4; pull request 14 is B8's; 0 unknown  (as it should be)
+      after:  exit 1; B8 fail {"attempt 1": {"a": "pass", "b": "pass", "c": "pass", "d": "fail"}, "attempt 2": {"a": "pass", "b": "pass", "c": "pass", "d": "fail"}}; B9 4 of 4; pull request 14 is B8's; 0 unknown  (as it should be)
+
+Change: check takes any number of runs of this machine, each with the base commit trial.json gives for it;
+d is fail if any pair of the attempt's two files and the runs of this machine differs, unknown if a file
+cannot be read or no run of this machine was made against a pull request's own base commit, and pass
+otherwise. Every pair of the kept and local files is in the record.
+
+What `check trial1` gives now: B8 fail, attempt 1 and attempt 2 each a pass, b pass, c pass, d fail
+(pull request 15's two files differ from each other and from the other five, which are the same bytes);
+B9 4 of 4, the same numbers as before; nothing unknown; exit 1. The records gain, by key: in b8, "what says
+the kept files are of two runs, one for each pull request", "this machine's runs, each with the base
+commit it was made against", each attempt's "job"."id" and the new entries of "what says the files are of
+this attempt", a's "the setup's inner steps hold together", d's "the runs of this machine made against
+each pull request's base commit", d's "pairs" and "read from" with run3, "d: every pair of the kept and
+local fail-before.json" in place of "d: every pair of the six fail-before.json", and for the step's own
+pull request "what says the files are of this attempt" and, in its times, "checked before the sum is
+judged", with the sum now unknown (it was pass), since that run of before the step kept no times file;
+in b9, "how", "jobs not met" and each job's "checked before the sum is judged".

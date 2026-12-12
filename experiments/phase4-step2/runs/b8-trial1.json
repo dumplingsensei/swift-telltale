@@ -13,6 +13,41 @@
    "mutants"
   ]
  },
+ "what says the kept files are of two runs, one for each pull request": {
+  "trial.json names two pull requests of the trial": true,
+  "each pull request has its attempts 1 and 2, and no other": true,
+  "a pull request's two attempts are of one run": true,
+  "the two pull requests' runs are two runs": true,
+  "the four jobs are four": true,
+  "all four are of one head commit": true,
+  "a pull request's two attempts have one base branch and base commit, as run.json and the log give them": true,
+  "the two pull requests' base branches and base commits differ": true,
+  "a pull request's two attempts read one configuration": true,
+  "the two pull requests' comments are not the same comments": true
+ },
+ "this machine's runs, each with the base commit it was made against": {
+  "run1": {
+   "made against the base commit": "d6bd1b7f9b5a842d0c072fbb29ecae3a993634dd",
+   "head commit, as trial.json gives it": "d803ed84d07291bb435e59963b767b77ba24e951",
+   "sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "commit, as its fail-before.json gives it": "d803ed84d07291bb435e59963b767b77ba24e951",
+   "status": "0"
+  },
+  "run2": {
+   "made against the base commit": "d6bd1b7f9b5a842d0c072fbb29ecae3a993634dd",
+   "head commit, as trial.json gives it": "d803ed84d07291bb435e59963b767b77ba24e951",
+   "sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "commit, as its fail-before.json gives it": "d803ed84d07291bb435e59963b767b77ba24e951",
+   "status": "0"
+  },
+  "run3": {
+   "made against the base commit": "95990943e5c6c1e730ad67bd8a8a8192d8733ac3",
+   "head commit, as trial.json gives it": "d803ed84d07291bb435e59963b767b77ba24e951",
+   "sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "commit, as its fail-before.json gives it": "d803ed84d07291bb435e59963b767b77ba24e951",
+   "status": "0"
+  }
+ },
  "attempts": {
   "attempt 1": {
    "pull request 14, attempt 1": {
@@ -26,6 +61,7 @@
     "base branch's commit, as the pull request gives it": "95990943e5c6c1e730ad67bd8a8a8192d8733ac3",
     "base commit, as the log names it": "95990943e5c6c1e730ad67bd8a8a8192d8733ac3",
     "job": {
+     "id": 150798404405,
      "started_at": "2026-12-12T21:03:21Z",
      "completed_at": "2026-12-12T21:07:28Z",
      "conclusion": "success"
@@ -34,7 +70,15 @@
      "run.json is of this attempt": true,
      "run.json's run has ended": true,
      "run.json names this pull request": true,
-     "job.json's job is of this attempt": true
+     "job.json's job is of this attempt": true,
+     "job.json's job is of run.json's head commit": true,
+     "the log checks out the base branch run.json gives for this pull request, then the head commit": true,
+     "every line of the log that names the base commit names the one run.json gives for this pull request": true,
+     "configuration.json was read at that base commit": true,
+     "every line of the log that starts comment.sh names this pull request": true,
+     "every comment is on this pull request": true,
+     "the comment the log says was made or changed is in comments.json": true,
+     "the artifacts are those the job's log says it uploaded, by name and id, of this run and head commit, and the folders kept are theirs": true
     }
    },
    "pull request 15, attempt 1": {
@@ -48,6 +92,7 @@
     "base branch's commit, as the pull request gives it": "d6bd1b7f9b5a842d0c072fbb29ecae3a993634dd",
     "base commit, as the log names it": "d6bd1b7f9b5a842d0c072fbb29ecae3a993634dd",
     "job": {
+     "id": 150798430736,
      "started_at": "2026-12-12T21:03:26Z",
      "completed_at": "2026-12-12T21:08:49Z",
      "conclusion": "success"
@@ -56,7 +101,15 @@
      "run.json is of this attempt": true,
      "run.json's run has ended": true,
      "run.json names this pull request": true,
-     "job.json's job is of this attempt": true
+     "job.json's job is of this attempt": true,
+     "job.json's job is of run.json's head commit": true,
+     "the log checks out the base branch run.json gives for this pull request, then the head commit": true,
+     "every line of the log that names the base commit names the one run.json gives for this pull request": true,
+     "configuration.json was read at that base commit": true,
+     "every line of the log that starts comment.sh names this pull request": true,
+     "every comment is on this pull request": true,
+     "the comment the log says was made or changed is in comments.json": true,
+     "the artifacts are those the job's log says it uploaded, by name and id, of this run and head commit, and the folders kept are theirs": true
     }
    },
    "a": {
@@ -68,6 +121,7 @@
     "the setup says": "The mutation tool was not asked for, and is not set up.",
     "lines that name a cache of the mutation tool": [],
     "made in this run": "Made in this run: telltale.",
+    "the setup's inner steps hold together": true,
     "verdict": "pass"
    },
    "b": {
@@ -121,7 +175,16 @@
     "verdict": "pass"
    },
    "d": {
-    "read from": "the bytes of each fail-before.json: the two runs' artifacts of this attempt and this machine's two runs (local/)",
+    "read from": "the bytes of each fail-before.json: the two runs' artifacts of this attempt and every run of this machine (local/), and which base commit each of those was made against (trial.json's localRuns)",
+    "the runs of this machine made against each pull request's base commit": {
+     "14": [
+      "run3"
+     ],
+     "15": [
+      "run1",
+      "run2"
+     ]
+    },
     "pairs": [
      {
       "first": "pull request 14, attempt 1",
@@ -157,6 +220,13 @@
       "same bytes": true
      },
      {
+      "first": "pull request 14, attempt 1",
+      "second": "this machine, run3",
+      "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "same bytes": true
+     },
+     {
       "first": "pull request 15, attempt 1",
       "second": "this machine, run1",
       "first sha256": "cd5c8b448229e15c00a3764712241fb29f118e221f68192d9765bf81632696bb",
@@ -195,8 +265,41 @@
       ]
      },
      {
+      "first": "pull request 15, attempt 1",
+      "second": "this machine, run3",
+      "first sha256": "cd5c8b448229e15c00a3764712241fb29f118e221f68192d9765bf81632696bb",
+      "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "same bytes": false,
+      "what differs": [
+       {
+        "key": "tests.failWithoutIt",
+        "first": [
+         "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()",
+         "TelltaleCoreTests.TimesTests/shellHoldsTheTimeLimitTheSameWithAClock()"
+        ],
+        "second": [
+         "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()"
+        ]
+       }
+      ]
+     },
+     {
       "first": "this machine, run1",
       "second": "this machine, run2",
+      "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "same bytes": true
+     },
+     {
+      "first": "this machine, run1",
+      "second": "this machine, run3",
+      "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "same bytes": true
+     },
+     {
+      "first": "this machine, run2",
+      "second": "this machine, run3",
       "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
       "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
       "same bytes": true
@@ -218,6 +321,7 @@
       "Cache hit occurred on the primary key swift-mutator-29ed9407-macOS-ARM64-775126a7c505, not saving cache."
      ],
      "made in this run": "Made in this run: telltale.",
+     "the setup's inner steps hold together": true,
      "as the bullet would judge it, which is no verdict here": "fail"
     },
     "b, its outputs (mutants.json expected)": {
@@ -287,6 +391,7 @@
     "base branch's commit, as the pull request gives it": "95990943e5c6c1e730ad67bd8a8a8192d8733ac3",
     "base commit, as the log names it": "95990943e5c6c1e730ad67bd8a8a8192d8733ac3",
     "job": {
+     "id": 150800165850,
      "started_at": "2026-12-12T21:09:18Z",
      "completed_at": "2026-12-12T21:13:06Z",
      "conclusion": "success"
@@ -295,7 +400,15 @@
      "run.json is of this attempt": true,
      "run.json's run has ended": true,
      "run.json names this pull request": true,
-     "job.json's job is of this attempt": true
+     "job.json's job is of this attempt": true,
+     "job.json's job is of run.json's head commit": true,
+     "the log checks out the base branch run.json gives for this pull request, then the head commit": true,
+     "every line of the log that names the base commit names the one run.json gives for this pull request": true,
+     "configuration.json was read at that base commit": true,
+     "every line of the log that starts comment.sh names this pull request": true,
+     "every comment is on this pull request": true,
+     "the comment the log says was made or changed is in comments.json": true,
+     "the artifacts are those the job's log says it uploaded, by name and id, of this run and head commit, and the folders kept are theirs": true
     }
    },
    "pull request 15, attempt 2": {
@@ -309,6 +422,7 @@
     "base branch's commit, as the pull request gives it": "d6bd1b7f9b5a842d0c072fbb29ecae3a993634dd",
     "base commit, as the log names it": "d6bd1b7f9b5a842d0c072fbb29ecae3a993634dd",
     "job": {
+     "id": 150800813122,
      "started_at": "2026-12-12T21:15:44Z",
      "completed_at": "2026-12-12T21:24:56Z",
      "conclusion": "success"
@@ -317,7 +431,15 @@
      "run.json is of this attempt": true,
      "run.json's run has ended": true,
      "run.json names this pull request": true,
-     "job.json's job is of this attempt": true
+     "job.json's job is of this attempt": true,
+     "job.json's job is of run.json's head commit": true,
+     "the log checks out the base branch run.json gives for this pull request, then the head commit": true,
+     "every line of the log that names the base commit names the one run.json gives for this pull request": true,
+     "configuration.json was read at that base commit": true,
+     "every line of the log that starts comment.sh names this pull request": true,
+     "every comment is on this pull request": true,
+     "the comment the log says was made or changed is in comments.json": true,
+     "the artifacts are those the job's log says it uploaded, by name and id, of this run and head commit, and the folders kept are theirs": true
     }
    },
    "a": {
@@ -329,6 +451,7 @@
     "the setup says": "The mutation tool was not asked for, and is not set up.",
     "lines that name a cache of the mutation tool": [],
     "made in this run": "Made in this run: nothing, the cache had both.",
+    "the setup's inner steps hold together": true,
     "verdict": "pass"
    },
    "b": {
@@ -382,7 +505,16 @@
     "verdict": "pass"
    },
    "d": {
-    "read from": "the bytes of each fail-before.json: the two runs' artifacts of this attempt and this machine's two runs (local/)",
+    "read from": "the bytes of each fail-before.json: the two runs' artifacts of this attempt and every run of this machine (local/), and which base commit each of those was made against (trial.json's localRuns)",
+    "the runs of this machine made against each pull request's base commit": {
+     "14": [
+      "run3"
+     ],
+     "15": [
+      "run1",
+      "run2"
+     ]
+    },
     "pairs": [
      {
       "first": "pull request 14, attempt 2",
@@ -447,6 +579,13 @@
       "same bytes": true
      },
      {
+      "first": "pull request 14, attempt 2",
+      "second": "this machine, run3",
+      "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "same bytes": true
+     },
+     {
       "first": "pull request 15, attempt 2",
       "second": "this machine, run1",
       "first sha256": "5fb783df696b0b3fce31b2fb054cbb21643dd48b8fb8c42f00ea26bc2a7b5fc8",
@@ -543,8 +682,70 @@
       ]
      },
      {
+      "first": "pull request 15, attempt 2",
+      "second": "this machine, run3",
+      "first sha256": "5fb783df696b0b3fce31b2fb054cbb21643dd48b8fb8c42f00ea26bc2a7b5fc8",
+      "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "same bytes": false,
+      "what differs": [
+       {
+        "key": "filesKept",
+        "first": [],
+        "second": [
+         {
+          "path": "Tests/TelltaleCoreTests/ParsingTests.swift",
+          "why": "test"
+         }
+        ]
+       },
+       {
+        "key": "filesPutBack",
+        "first": [],
+        "second": [
+         "Sources/TelltaleCore/Blame.swift"
+        ]
+       },
+       {
+        "key": "reason",
+        "first": "with the change, the project does not build or its tests do not pass (swift test ended with status 1)",
+        "second": "(no such key)"
+       },
+       {
+        "key": "result",
+        "first": "notDeterminable",
+        "second": "testsNotice"
+       },
+       {
+        "key": "tests.failWithoutIt",
+        "first": [],
+        "second": [
+         "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()"
+        ]
+       },
+       {
+        "key": "tests.passedWithTheChange",
+        "first": 168,
+        "second": 169
+       }
+      ]
+     },
+     {
       "first": "this machine, run1",
       "second": "this machine, run2",
+      "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "same bytes": true
+     },
+     {
+      "first": "this machine, run1",
+      "second": "this machine, run3",
+      "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "same bytes": true
+     },
+     {
+      "first": "this machine, run2",
+      "second": "this machine, run3",
       "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
       "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
       "same bytes": true
@@ -566,6 +767,7 @@
       "Cache hit occurred on the primary key swift-mutator-29ed9407-macOS-ARM64-775126a7c505, not saving cache."
      ],
      "made in this run": "Made in this run: nothing, the cache had all three.",
+     "the setup's inner steps hold together": true,
      "as the bullet would judge it, which is no verdict here": "fail"
     },
     "b, its outputs (mutants.json expected)": {
@@ -624,7 +826,7 @@
    }
   }
  },
- "d: every pair of the six fail-before.json": [
+ "d: every pair of the kept and local fail-before.json": [
   {
    "first": "pull request 14, attempt 1",
    "second": "pull request 14, attempt 2",
@@ -714,6 +916,13 @@
    "same bytes": true
   },
   {
+   "first": "pull request 14, attempt 1",
+   "second": "this machine, run3",
+   "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "same bytes": true
+  },
+  {
    "first": "pull request 14, attempt 2",
    "second": "pull request 15, attempt 1",
    "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
@@ -795,6 +1004,13 @@
    "same bytes": true
   },
   {
+   "first": "pull request 14, attempt 2",
+   "second": "this machine, run3",
+   "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "same bytes": true
+  },
+  {
    "first": "pull request 15, attempt 1",
    "second": "pull request 15, attempt 2",
    "first sha256": "cd5c8b448229e15c00a3764712241fb29f118e221f68192d9765bf81632696bb",
@@ -882,6 +1098,25 @@
    ]
   },
   {
+   "first": "pull request 15, attempt 1",
+   "second": "this machine, run3",
+   "first sha256": "cd5c8b448229e15c00a3764712241fb29f118e221f68192d9765bf81632696bb",
+   "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "same bytes": false,
+   "what differs": [
+    {
+     "key": "tests.failWithoutIt",
+     "first": [
+      "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()",
+      "TelltaleCoreTests.TimesTests/shellHoldsTheTimeLimitTheSameWithAClock()"
+     ],
+     "second": [
+      "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()"
+     ]
+    }
+   ]
+  },
+  {
    "first": "pull request 15, attempt 2",
    "second": "this machine, run1",
    "first sha256": "5fb783df696b0b3fce31b2fb054cbb21643dd48b8fb8c42f00ea26bc2a7b5fc8",
@@ -978,8 +1213,70 @@
    ]
   },
   {
+   "first": "pull request 15, attempt 2",
+   "second": "this machine, run3",
+   "first sha256": "5fb783df696b0b3fce31b2fb054cbb21643dd48b8fb8c42f00ea26bc2a7b5fc8",
+   "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "same bytes": false,
+   "what differs": [
+    {
+     "key": "filesKept",
+     "first": [],
+     "second": [
+      {
+       "path": "Tests/TelltaleCoreTests/ParsingTests.swift",
+       "why": "test"
+      }
+     ]
+    },
+    {
+     "key": "filesPutBack",
+     "first": [],
+     "second": [
+      "Sources/TelltaleCore/Blame.swift"
+     ]
+    },
+    {
+     "key": "reason",
+     "first": "with the change, the project does not build or its tests do not pass (swift test ended with status 1)",
+     "second": "(no such key)"
+    },
+    {
+     "key": "result",
+     "first": "notDeterminable",
+     "second": "testsNotice"
+    },
+    {
+     "key": "tests.failWithoutIt",
+     "first": [],
+     "second": [
+      "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()"
+     ]
+    },
+    {
+     "key": "tests.passedWithTheChange",
+     "first": 168,
+     "second": 169
+    }
+   ]
+  },
+  {
    "first": "this machine, run1",
    "second": "this machine, run2",
+   "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "same bytes": true
+  },
+  {
+   "first": "this machine, run1",
+   "second": "this machine, run3",
+   "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "same bytes": true
+  },
+  {
+   "first": "this machine, run2",
+   "second": "this machine, run3",
    "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
    "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
    "same bytes": true
@@ -1375,6 +1672,14 @@
      "after 'The receipt is made.', to the next step's 'Run' line": 0.028
     },
     "fail-before's parts": "unknown: the artifact telltale-times has no times file that can be read",
+    "checked before the sum is judged": {
+     "the log's lines are in the order of their times": true,
+     "the setup's inner steps": true,
+     "the checks step's lines": true,
+     "the times file": [
+      "the artifact telltale-times has no times file that can be read"
+     ]
+    },
     "comment": 1.0,
     "rest": {
      "seconds": 12.0,
@@ -1403,7 +1708,11 @@
      "job": 459.0,
      "job less the sum": 4.0,
      "within five seconds": true,
-     "verdict": "pass"
+     "verdict": "unknown",
+     "as read, if what it rests on held": "pass",
+     "why": [
+      "B9 pull request 13, attempt 1: the artifact telltale-times has no times file that can be read"
+     ]
     },
     "share of the job, from the steps' record": {
      "setup": 0.074,
@@ -1427,6 +1736,16 @@
       "Cache hit occurred on the primary key swift-6.4.2-macOS-ARM64, not saving cache."
      ]
     }
+   },
+   "what says the files are of this attempt": {
+    "run.json is of this attempt": true,
+    "run.json's run has ended": true,
+    "run.json names this pull request": true,
+    "job.json's job is of this attempt": true,
+    "job.json's job is of run.json's head commit": true,
+    "every line of the log that starts comment.sh names this pull request": true,
+    "every comment is on this pull request": true,
+    "the artifacts are those the job's log says it uploaded, by name and id, of this run and head commit, and the folders kept are theirs": true
    }
   }
  ],

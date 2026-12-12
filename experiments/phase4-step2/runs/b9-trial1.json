@@ -1,6 +1,6 @@
 {
  "what": "B9 of experiments/phase4-step2/ACCEPTANCE.md, read from experiments/phase4-step2/github/trial1/ by experiments/phase4-step2/github.py check",
- "how": "Each step's seconds are from GitHub's record of the job's steps, to the second. The setup's inner steps are each from its start-action line's timestamp to its end-action line's, in the log; duration_ms is given beside. The checks step's parts are from the log's timestamps. The rest is the sum of the recorded times of every step but the setup, the checks and the comment, so that the sum is a check and not true by construction.",
+ "how": "Each step's seconds are from GitHub's record of the job's steps, to the second. The setup's inner steps are each from its start-action line's timestamp to its end-action line's, in the log; duration_ms is given beside. The checks step's parts are from the log's timestamps. The rest is the sum of the recorded times of every step but the setup, the checks and the comment, so that the sum is a check and not true by construction. Before the sum is judged, what it rests on is checked (the docstring of github.py says what); a job for which that does not hold is unknown.",
  "jobs": {
   "pull request 14, attempt 1": {
    "read from": "GitHub's record of the job's steps (job.json, to the second), the log's timestamps (log-lines.txt) and the run's times file",
@@ -326,6 +326,12 @@
     "whole": 132.863,
     "sum of the parts": 132.863,
     "the log's fail-before less the whole": 0.087
+   },
+   "checked before the sum is judged": {
+    "the log's lines are in the order of their times": true,
+    "the setup's inner steps": true,
+    "the checks step's lines": true,
+    "the times file": true
    },
    "comment": 2.0,
    "rest": {
@@ -709,6 +715,12 @@
     "sum of the parts": 165.704,
     "the log's fail-before less the whole": 0.016
    },
+   "checked before the sum is judged": {
+    "the log's lines are in the order of their times": true,
+    "the setup's inner steps": true,
+    "the checks step's lines": true,
+    "the times file": true
+   },
    "comment": 1.0,
    "rest": {
     "seconds": 11.0,
@@ -1087,6 +1099,12 @@
     "whole": 98.291,
     "sum of the parts": 98.291,
     "the log's fail-before less the whole": 0.063
+   },
+   "checked before the sum is judged": {
+    "the log's lines are in the order of their times": true,
+    "the setup's inner steps": true,
+    "the checks step's lines": true,
+    "the times file": true
    },
    "comment": 2.0,
    "rest": {
@@ -1471,6 +1489,12 @@
     "sum of the parts": 104.876,
     "the log's fail-before less the whole": 0.091
    },
+   "checked before the sum is judged": {
+    "the log's lines are in the order of their times": true,
+    "the setup's inner steps": true,
+    "the checks step's lines": true,
+    "the times file": true
+   },
    "comment": 2.0,
    "rest": {
     "seconds": 19.0,
@@ -1531,5 +1555,9 @@
   }
  },
  "the sum within five seconds": "4 of 4",
+ "jobs not met": {
+  "unknown": 0,
+  "fail": 0
+ },
  "unknown": []
 }

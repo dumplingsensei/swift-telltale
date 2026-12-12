@@ -3,5 +3,10 @@
   "what": "The runs on GitHub of B8 and B9 of experiments/phase4-step2/ACCEPTANCE.md: two pull requests of the head commit d803ed8 of the branch trial-p4s2-change, one against trial-p4s2-fail-before and one against trial-p4s2-both, each run twice; and the step's own pull request, of d6bd1b7 against main, run once.",
   "pullRequests": [14, 15],
   "ownPullRequest": 13,
-  "local": "What telltale fail-before gave on this machine for d803ed8 against d6bd1b7, the commit where the trial's head parts from both bases, run twice: run1 and run2."
+  "local": "What telltale fail-before gave on this machine for d803ed8, with this checkout's build of the tool (its Sources and Package.swift as at d6bd1b7), three times: run1 and run2 with --base d6bd1b7, the commit where the trial's head parts from both bases and the commit of trial-p4s2-both, and run3, made after the outside review of the script, with --base 9599094, the commit of trial-p4s2-fail-before. localRuns gives each run's base commit.",
+  "localRuns": {
+    "run1": {"base": "d6bd1b7f9b5a842d0c072fbb29ecae3a993634dd", "head": "d803ed84d07291bb435e59963b767b77ba24e951"},
+    "run2": {"base": "d6bd1b7f9b5a842d0c072fbb29ecae3a993634dd", "head": "d803ed84d07291bb435e59963b767b77ba24e951"},
+    "run3": {"base": "95990943e5c6c1e730ad67bd8a8a8192d8733ac3", "head": "d803ed84d07291bb435e59963b767b77ba24e951"}
+  }
 }
