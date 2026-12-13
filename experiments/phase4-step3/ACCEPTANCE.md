@@ -343,3 +343,69 @@ Two things more that this step cannot show, known beforehand:
 - At a limit the harness ends the script's session and every process
   that names the row's folder. A process that left the session and names
   no such folder would not be seen.
+
+## Addendum 3: after the review
+
+Written on 2026-12-13, before any row of the sample was run. The review
+was made again and ended this time, with six findings on the rules and
+thirteen on the harness. The six are answered here. Where this addendum
+and the text above it differ, this addendum holds.
+
+**The rows covered are named before the sample is run.** Addendum 2 had
+the owner name *m* before reading the first receipt. By then the sheet
+shows which rows have no receipt, and the same answers with *m* at 12
+and at 24 can reach different ends. So *m* is named before the first
+row of the sample is run, and kept in `covered.json`, which is
+committed before the run starts and is not changed afterwards.
+`sort.json` no longer holds it.
+
+**What must hold for the report to recommend anything.** "What decides"
+is applied only if Y1, Y2, Y4, Y5, Y6 and Y9 pass. If one of them fails
+or is unknown, the report gives every count as it is, says which
+expectation did not pass, and recommends nothing. Y3, Y7 and Y8 are
+reported and do not decide this: a clone that was changed, or a fault
+of the harness's own test, is said, and the rows' outcomes stand if the
+six hold.
+
+**What a row's outcome is, and when a row is run again.** A row has one
+of two outcomes. *A receipt*: the script ended with status 0 and left a
+receipt that is not empty. *No receipt*, with one of these reasons and
+no other: "the checks did not end in 40 minutes"; or "the script ended
+with status *n*", followed by the script's last line where it wrote
+one. A script that ended with status 0 and left no receipt, or with a
+status other than 0 and 1, has no receipt, with the second reason. A
+row without a receipt keeps none of the receipt's files, whatever the
+script had written by then.
+
+A row that has an outcome is never run again. A row has no outcome
+where the harness itself failed before the script ended: the clone
+could not be made, the run was stopped from outside, the machine went
+down, or a process could not be ended. Such a row is run again from
+nothing once the cause is put right, the harness records each such
+start with its cause, and the report lists them. If the run is stopped
+while fail-before runs its second time, the row's outcome stands as the
+first run left it, and only the second run is made again.
+
+**Two sets of counts.** What is counted by rule, from the runs' files,
+is of all the rows of the sample. What the owner answers is counted
+over the rows covered. The report gives each set also without the rows
+Phase 0's sample has, with the number of rows left as its denominator.
+"What decides" reads the owner's answers and the rows without a
+receipt over all the rows covered, the rows Phase 0's sample has
+included.
+
+**"Wrong: not looked" is not "no".** The rule under 2 of "What decides"
+counts "wrong: yes", and a row the owner did not look at for this
+cannot be one. So the ends can be reached with nothing looked at. That
+is left as it is, and named: beside any recommendation the report says
+for how many of the rows sorted the answer was "yes", "no" and "not
+looked", and a recommendation to ask an outside project says in its own
+sentence how many receipts were looked at for what is wrong in them.
+
+**The second run of fail-before.** The last point under "What this
+step cannot show" spoke of the rule before Addendum 1. As Addendum 1
+reads it, the second run is also made where fewer tests passed with the
+change than there were. That count of tests that passed leaves out a
+test that was skipped, so the second run can be made where no test
+failed. It then costs time and changes nothing: the receipt is the
+first run's.
