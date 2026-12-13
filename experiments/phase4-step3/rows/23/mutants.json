@@ -1,0 +1,68 @@
+{
+  "attempts" : [
+    {
+      "ended" : "noMutants",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "skipped" : 0,
+    "tests" : 1256
+  },
+  "commit" : "960809f9a0434a889d970af5a00c91bc963441cf",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 0,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 3,
+      "changedInTestFiles" : 32,
+      "withMutants" : 0,
+      "withoutMutants" : 3
+    },
+    "mutants" : {
+      "killed" : 0,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 0
+    }
+  },
+  "files" : [
+    {
+      "changedLines" : 3,
+      "lines" : [
+
+      ],
+      "linesWithoutMutants" : [
+        [
+          44,
+          44
+        ],
+        [
+          124,
+          124
+        ],
+        [
+          310,
+          310
+        ]
+      ],
+      "path" : "Sources/HashTreeCollections/HashNode/_HashNode+Structural merge.swift"
+    }
+  ],
+  "mergeBase" : "ddfa78f926733688a3a7b2cdcff6b19d5d412537",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections"
+  ],
+  "tool" : {
+    "executableSHA256" : "6fa643f53b31eeace9384a9ffbed99f268b128ea6248f463c5d77e392faf9eaa",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407"
+  }
+}

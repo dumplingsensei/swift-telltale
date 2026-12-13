@@ -1,0 +1,417 @@
+{
+  "commit" : "e446400ae87c29ea5462a76073ba52cd2bca8537",
+  "mergeBase" : "4661b550c55abde97d14e35b89e094084669f40a",
+  "schema" : "telltale.receipt/2",
+  "testArguments" : [
+
+  ],
+  "withEachLineChanged" : {
+    "coverageRead" : true,
+    "judged" : true,
+    "lines" : {
+      "blankOrComment" : 44,
+      "changed" : 252,
+      "notDeterminable" : 1,
+      "proven" : 20,
+      "unnoticed" : 17,
+      "withMutants" : 38,
+      "withoutMutants" : 170
+    },
+    "mutants" : {
+      "killed" : 33,
+      "notDeterminable" : 2,
+      "notReached" : 0,
+      "survived" : 17,
+      "testedButNotReported" : 20,
+      "total" : 52
+    },
+    "notDeterminable" : [
+      {
+        "changes" : [
+          {
+            "after" : "false",
+            "before" : "state.event == CMARK_EVENT_ENTER",
+            "blockEntered" : true,
+            "column" : 48,
+            "detail" : "its test run was stopped at the time limit of 20 s",
+            "ranInBaseline" : true,
+            "reason" : "timedOut",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 450,
+        "path" : "Sources/Markdown/Parser/CommonMarkConverter.swift",
+        "text" : "if state.event == CMARK_EVENT_ENTER {"
+      }
+    ],
+    "proven" : [
+      {
+        "line" : 175,
+        "path" : "Sources/Markdown/Base/RawMarkup.swift"
+      },
+      {
+        "line" : 181,
+        "path" : "Sources/Markdown/Base/RawMarkup.swift"
+      },
+      {
+        "line" : 187,
+        "path" : "Sources/Markdown/Base/RawMarkup.swift"
+      },
+      {
+        "line" : 199,
+        "path" : "Sources/Markdown/Base/RawMarkup.swift"
+      },
+      {
+        "line" : 81,
+        "path" : "Sources/Markdown/Parser/CommonMarkConverter.swift"
+      },
+      {
+        "line" : 83,
+        "path" : "Sources/Markdown/Parser/CommonMarkConverter.swift"
+      },
+      {
+        "line" : 221,
+        "path" : "Sources/Markdown/Parser/CommonMarkConverter.swift"
+      },
+      {
+        "line" : 362,
+        "path" : "Sources/Markdown/Parser/CommonMarkConverter.swift"
+      },
+      {
+        "line" : 366,
+        "path" : "Sources/Markdown/Parser/CommonMarkConverter.swift"
+      },
+      {
+        "line" : 370,
+        "path" : "Sources/Markdown/Parser/CommonMarkConverter.swift"
+      },
+      {
+        "line" : 377,
+        "path" : "Sources/Markdown/Parser/CommonMarkConverter.swift"
+      },
+      {
+        "line" : 378,
+        "path" : "Sources/Markdown/Parser/CommonMarkConverter.swift"
+      },
+      {
+        "line" : 379,
+        "path" : "Sources/Markdown/Parser/CommonMarkConverter.swift"
+      },
+      {
+        "line" : 395,
+        "path" : "Sources/Markdown/Parser/CommonMarkConverter.swift"
+      },
+      {
+        "line" : 441,
+        "path" : "Sources/Markdown/Parser/CommonMarkConverter.swift"
+      },
+      {
+        "line" : 451,
+        "path" : "Sources/Markdown/Parser/CommonMarkConverter.swift"
+      },
+      {
+        "line" : 454,
+        "path" : "Sources/Markdown/Parser/CommonMarkConverter.swift"
+      },
+      {
+        "line" : 456,
+        "path" : "Sources/Markdown/Parser/CommonMarkConverter.swift"
+      },
+      {
+        "line" : 468,
+        "path" : "Sources/Markdown/Parser/CommonMarkConverter.swift"
+      },
+      {
+        "line" : 480,
+        "path" : "Sources/Markdown/Parser/CommonMarkConverter.swift"
+      }
+    ],
+    "unnoticed" : [
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "elements.deinitialize(count: header.childCount)",
+            "blockEntered" : true,
+            "column" : 60,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 177,
+        "path" : "Sources/Markdown/Base/RawMarkup.swift",
+        "text" : "elements.deinitialize(count: header.childCount)"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "self.withUnsafeMutablePointerToElements { elements in // Retain children on a heap-allocated work stack before // deinitializing the tail allocation. Without this, releasing a // uniquely referenced child would immediately enter its deinit, // recursively cascading through the tree and potentially // overflowing the call stack for deeply nested markup. for i in 0..<header.childCount { workStack.append(elements[i]) } elements.deinitialize(count: header.childCount) }",
+            "blockEntered" : true,
+            "column" : 10,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 178,
+        "path" : "Sources/Markdown/Base/RawMarkup.swift",
+        "text" : "}"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "elements.deinitialize(count: node.header.childCount)",
+            "blockEntered" : true,
+            "column" : 69,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 189,
+        "path" : "Sources/Markdown/Base/RawMarkup.swift",
+        "text" : "elements.deinitialize(count: node.header.childCount)"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "node.withUnsafeMutablePointerToElements { elements in for i in 0..<node.header.childCount { workStack.append(elements[i]) } elements.deinitialize(count: node.header.childCount) }",
+            "blockEntered" : true,
+            "column" : 14,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 190,
+        "path" : "Sources/Markdown/Base/RawMarkup.swift",
+        "text" : "}"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "state.event == CMARK_EVENT_EXIT",
+            "blockEntered" : true,
+            "column" : 22,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 322,
+        "path" : "Sources/Markdown/Parser/CommonMarkConverter.swift",
+        "text" : "precondition(state.event == CMARK_EVENT_EXIT, \"Expected EXIT event when closing a container node.\")"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "state.nodeType == frame.nodeType",
+            "blockEntered" : true,
+            "column" : 22,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 323,
+        "path" : "Sources/Markdown/Parser/CommonMarkConverter.swift",
+        "text" : "precondition(state.nodeType == frame.nodeType, \"MarkupConverterState nodeType does not match the frame being closed.\")"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "state.pendingTableBody == nil",
+            "blockEntered" : true,
+            "column" : 30,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 396,
+        "path" : "Sources/Markdown/Parser/CommonMarkConverter.swift",
+        "text" : "precondition(state.pendingTableBody == nil)"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "false",
+            "blockEntered" : true,
+            "column" : 163,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 434,
+        "path" : "Sources/Markdown/Parser/CommonMarkConverter.swift",
+        "text" : "var state = MarkupConverterState(source: source, iterator: cmark_iter_new(rawDocument), event: CMARK_EVENT_NONE, node: nil, options: options, headerSeen: false, pendingTableBody: nil).next()"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "state.event == CMARK_EVENT_ENTER",
+            "blockEntered" : true,
+            "column" : 22,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 436,
+        "path" : "Sources/Markdown/Parser/CommonMarkConverter.swift",
+        "text" : "precondition(state.event == CMARK_EVENT_ENTER)"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "state.nodeType == .document",
+            "blockEntered" : true,
+            "column" : 22,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 437,
+        "path" : "Sources/Markdown/Parser/CommonMarkConverter.swift",
+        "text" : "precondition(state.nodeType == .document)"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "state.event == CMARK_EVENT_EXIT",
+            "blockEntered" : true,
+            "column" : 23,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          },
+          {
+            "after" : "false",
+            "before" : "state.event == CMARK_EVENT_EXIT",
+            "blockEntered" : true,
+            "column" : 54,
+            "detail" : "its test run was stopped at the time limit of 20 s",
+            "ranInBaseline" : true,
+            "reason" : "timedOut",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 460,
+        "path" : "Sources/Markdown/Parser/CommonMarkConverter.swift",
+        "text" : "} else if state.event == CMARK_EVENT_EXIT {"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "frame.node == node",
+            "blockEntered" : true,
+            "column" : 30,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 464,
+        "path" : "Sources/Markdown/Parser/CommonMarkConverter.swift",
+        "text" : "precondition(frame.node == node)"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "frame.nodeType == .document",
+            "blockEntered" : true,
+            "column" : 34,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 469,
+        "path" : "Sources/Markdown/Parser/CommonMarkConverter.swift",
+        "text" : "precondition(frame.nodeType == .document)"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "cmark_iter_free(iterator)",
+            "blockEntered" : true,
+            "column" : 46,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 472,
+        "path" : "Sources/Markdown/Parser/CommonMarkConverter.swift",
+        "text" : "cmark_iter_free(iterator)"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "cmark_node_free(rawDocument)",
+            "blockEntered" : true,
+            "column" : 49,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 473,
+        "path" : "Sources/Markdown/Parser/CommonMarkConverter.swift",
+        "text" : "cmark_node_free(rawDocument)"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "cmark_parser_free(parser)",
+            "blockEntered" : true,
+            "column" : 46,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 474,
+        "path" : "Sources/Markdown/Parser/CommonMarkConverter.swift",
+        "text" : "cmark_parser_free(parser)"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "false",
+            "before" : "nodeType == .table",
+            "blockEntered" : true,
+            "column" : 81,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 481,
+        "path" : "Sources/Markdown/Parser/CommonMarkConverter.swift",
+        "text" : "state = state.next(clearPendingTableBody: nodeType == .table)"
+      }
+    ]
+  },
+  "withoutTheChange" : {
+    "buildErrors" : [
+
+    ],
+    "filesKept" : 2,
+    "filesKeptOfNoTarget" : [
+
+    ],
+    "filesUndone" : 2,
+    "result" : "testsNotice",
+    "tests" : {
+      "failWithoutIt" : [
+        "-[MarkdownTests.CommonMarkConverterTests testTrulyDeepNestingStackUnwind]",
+        "-[MarkdownTests.RawMarkupTests testTrulyDeepNestingDeallocation]"
+      ],
+      "notReportedWithoutIt" : 0,
+      "passedWithTheChange" : 307,
+      "withTheChange" : 307
+    }
+  }
+}

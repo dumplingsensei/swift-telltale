@@ -1,0 +1,34 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "f339d8afd712d1e2e207719b163d2003f7a91a36",
+  "filesKept" : [
+    {
+      "path" : "Tests/MarkdownTests/Parsing/BacktickTests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/Markdown/Parser/CommonMarkConverter.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "2020df0a84f75ff054ad9ea7ce1f1025be6b9dbf",
+  "result" : "testsNotice",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+      "-[MarkdownTests.BacktickTests testBacktickInCodeVoiceWithDoubleBacktickDelimiters]",
+      "-[MarkdownTests.BacktickTests testBacktickInCodeVoiceWithTripleBacktickDelimiters]",
+      "-[MarkdownTests.BacktickTests testMultipleBackticksInCodeVoice]"
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 312,
+    "withTheChange" : 312
+  }
+}

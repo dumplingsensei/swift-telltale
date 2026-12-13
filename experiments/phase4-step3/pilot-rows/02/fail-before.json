@@ -1,0 +1,42 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "ddfa78f926733688a3a7b2cdcff6b19d5d412537",
+  "filesKept" : [
+    {
+      "path" : "Tests/BasicContainersTests/RigidArrayTests.swift",
+      "why" : "test"
+    },
+    {
+      "path" : "Tests/DequeTests/RigidDequeTests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/BasicContainers/RigidArray/RigidArray+Replacements.swift",
+    "Sources/BasicContainers/UniqueArray/UniqueArray+Replacements.swift",
+    "Sources/DequeModule/_UnsafeDequeHandle.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "1fafba0208bc3daf47ecd707fc41d2f40c4337e7",
+  "result" : "testsNotice",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections"
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+      "-[BasicContainersTests.RigidArrayTests test_replace_consuming_full]",
+      "-[BasicContainersTests.RigidArrayTests test_replace_consuming_partial]",
+      "-[DequeTests.RigidDequeTests test_replace_consuming_addingCount_full]",
+      "-[DequeTests.RigidDequeTests test_replace_consuming_addingCount_partial]"
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 1255,
+    "withTheChange" : 1255
+  }
+}

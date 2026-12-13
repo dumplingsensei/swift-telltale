@@ -1,0 +1,150 @@
+{
+  "attempts" : [
+    {
+      "ended" : "ran",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "sameInInstrumentedBuild" : true,
+    "skipped" : 0,
+    "tests" : 563
+  },
+  "commit" : "4ee16f217e18876787560aac1ed7d9994ac3c855",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 20,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 32,
+      "changedInTestFiles" : 219,
+      "withMutants" : 3,
+      "withoutMutants" : 9
+    },
+    "mutants" : {
+      "killed" : 3,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 1,
+      "total" : 3
+    }
+  },
+  "coverage" : {
+    "filesNotUsed" : [
+
+    ],
+    "read" : false,
+    "whyNot" : "a segment of <work>/baseline/project/Sources/ArgumentParser/Parsing/ArgumentSet.swift is not five or six values of the kinds expected"
+  },
+  "files" : [
+    {
+      "changedLines" : 18,
+      "lines" : [
+
+      ],
+      "linesWithoutMutants" : [
+        [
+          53,
+          53
+        ],
+        [
+          137,
+          137
+        ],
+        [
+          150,
+          150
+        ],
+        [
+          168,
+          168
+        ],
+        [
+          182,
+          182
+        ]
+      ],
+      "path" : "Sources/ArgumentParser/Parsable Types/CommandConfiguration.swift"
+    },
+    {
+      "changedLines" : 14,
+      "lines" : [
+        {
+          "line" : 185,
+          "mutants" : [
+            {
+              "after" : "\"\"",
+              "before" : "commandStack.getHelpBanner() ?? \"\"",
+              "blockEntered" : true,
+              "column" : 23,
+              "mutationOperator" : "ReplaceNilCoalescing",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "self.helpBanner = commandStack.getHelpBanner() ?? \"\""
+        },
+        {
+          "line" : 394,
+          "mutants" : [
+            {
+              "after" : "helpBanner.isEmpty ? helpBanner + \"\\n\\n\" :  \"\"",
+              "before" : "helpBanner.isEmpty ? \"\" : helpBanner + \"\\n\\n\"",
+              "blockEntered" : true,
+              "column" : 71,
+              "mutationOperator" : "SwapTernary",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "let renderedBanner = helpBanner.isEmpty ? \"\" : helpBanner + \"\\n\\n\""
+        },
+        {
+          "line" : 487,
+          "mutants" : [
+            {
+              "after" : "nil",
+              "before" : "self.lazy.reversed().compactMap { $0.configuration.helpBanner }.first",
+              "blockEntered" : true,
+              "column" : 5,
+              "mutationOperator" : "ReplaceReturnValue",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "self.lazy.reversed().compactMap { $0.configuration.helpBanner }.first"
+        }
+      ],
+      "linesWithoutMutants" : [
+        [
+          154,
+          154
+        ],
+        [
+          422,
+          422
+        ],
+        [
+          486,
+          486
+        ],
+        [
+          488,
+          488
+        ]
+      ],
+      "path" : "Sources/ArgumentParser/Usage/HelpGenerator.swift"
+    }
+  ],
+  "mergeBase" : "2d451995fb95a86af0179c90b77ac22d15d39c33",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+
+  ],
+  "tool" : {
+    "executableSHA256" : "6fa643f53b31eeace9384a9ffbed99f268b128ea6248f463c5d77e392faf9eaa",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407",
+    "version" : "0.1.0"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "commit" : "4ee16f217e18876787560aac1ed7d9994ac3c855",
+  "mergeBase" : "2d451995fb95a86af0179c90b77ac22d15d39c33",
+  "schema" : "telltale.receipt/2",
+  "testArguments" : [
+
+  ],
+  "withEachLineChanged" : {
+    "coverageRead" : false,
+    "judged" : true,
+    "lines" : {
+      "blankOrComment" : 20,
+      "changed" : 32,
+      "notDeterminable" : 0,
+      "proven" : 3,
+      "unnoticed" : 0,
+      "withMutants" : 3,
+      "withoutMutants" : 9
+    },
+    "mutants" : {
+      "killed" : 3,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 1,
+      "total" : 3
+    },
+    "notDeterminable" : [
+
+    ],
+    "proven" : [
+      {
+        "line" : 185,
+        "path" : "Sources/ArgumentParser/Usage/HelpGenerator.swift"
+      },
+      {
+        "line" : 394,
+        "path" : "Sources/ArgumentParser/Usage/HelpGenerator.swift"
+      },
+      {
+        "line" : 487,
+        "path" : "Sources/ArgumentParser/Usage/HelpGenerator.swift"
+      }
+    ],
+    "unnoticed" : [
+
+    ]
+  },
+  "withoutTheChange" : {
+    "buildErrors" : [
+      "Tests/ArgumentParserUnitTests/HelpGenerationTests+HelpBanner.swift:25: extra argument 'helpBanner' in call",
+      "Tests/ArgumentParserUnitTests/HelpGenerationTests+HelpBanner.swift:42: extra argument 'helpBanner' in call",
+      "Tests/ArgumentParserUnitTests/HelpGenerationTests+HelpBanner.swift:54: extra argument 'helpBanner' in call",
+      "Tests/ArgumentParserUnitTests/HelpGenerationTests+HelpBanner.swift:171: extra argument 'helpBanner' in call",
+      "Tests/ArgumentParserUnitTests/HelpGenerationTests+HelpBanner.swift:201: extra argument 'helpBanner' in call"
+    ],
+    "filesKept" : 2,
+    "filesKeptOfNoTarget" : [
+      "CHANGELOG.md"
+    ],
+    "filesUndone" : 4,
+    "result" : "doesNotBuildWithoutIt",
+    "tests" : {
+      "failWithoutIt" : [
+
+      ],
+      "notReportedWithoutIt" : 563,
+      "passedWithTheChange" : 563,
+      "withTheChange" : 563
+    }
+  }
+}

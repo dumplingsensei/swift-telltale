@@ -1,0 +1,32 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "cdc5f0c6e836de848699ae11f6480f2d99ac5ef1",
+  "filesKept" : [
+    {
+      "path" : "Tests/ArgumentParserEndToEndTests/ValidationEndToEndTests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/ArgumentParser/Parsable Types/ParsableArguments.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "22ab02ef729bef6ace6c95b9b015287461a2f77a",
+  "result" : "testsNotice",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+      "ArgumentParserEndToEndTests.ValidationEndToEndTests/validateCalledOnlyOnceViaParse()"
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 572,
+    "withTheChange" : 572
+  }
+}

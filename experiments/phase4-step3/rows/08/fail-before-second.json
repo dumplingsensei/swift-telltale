@@ -1,0 +1,33 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "b7e7794c173b7d6f4295ba9deb48d0561b50c534",
+  "filesKept" : [
+    {
+      "path" : "Tests/RopeModuleTests/TestBigString.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/RopeModule/BigString/Basics/BigString+Metrics.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "f6e749b62ddc16c1e5f16b33c9be0e437bf6de74",
+  "result" : "testsNotice",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections"
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+      "-[RopeModuleTests.TestBigString test_unicodeScalars_index_before_unaligned]"
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 1269,
+    "withTheChange" : 1269
+  }
+}

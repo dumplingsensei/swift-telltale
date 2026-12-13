@@ -1,0 +1,60 @@
+{
+  "attempts" : [
+    {
+      "ended" : "noMutants",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "skipped" : 0,
+    "tests" : 1269
+  },
+  "commit" : "b7e7794c173b7d6f4295ba9deb48d0561b50c534",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 2,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 3,
+      "changedInTestFiles" : 14,
+      "withMutants" : 0,
+      "withoutMutants" : 1
+    },
+    "mutants" : {
+      "killed" : 0,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 0
+    }
+  },
+  "files" : [
+    {
+      "changedLines" : 3,
+      "lines" : [
+
+      ],
+      "linesWithoutMutants" : [
+        [
+          160,
+          160
+        ]
+      ],
+      "path" : "Sources/RopeModule/BigString/Basics/BigString+Metrics.swift"
+    }
+  ],
+  "mergeBase" : "f6e749b62ddc16c1e5f16b33c9be0e437bf6de74",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections"
+  ],
+  "tool" : {
+    "executableSHA256" : "6fa643f53b31eeace9384a9ffbed99f268b128ea6248f463c5d77e392faf9eaa",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407"
+  }
+}

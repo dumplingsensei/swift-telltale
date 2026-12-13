@@ -1,0 +1,37 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "f29e03f4f96125cd930a045b4c17145c7bd5557a",
+  "filesKept" : [
+    {
+      "path" : "Tests/ArgumentParserEndToEndTests/EqualsEndToEndTests.swift",
+      "why" : "test"
+    },
+    {
+      "path" : "Tests/ArgumentParserUnitTests/SplitArgumentTests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/ArgumentParser/Parsing/SplitArguments.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "93c68882a28d9c82cd87be0acb7d76e35494b9b5",
+  "result" : "testsNotice",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+      "ArgumentParserEndToEndTests.EqualsEndToEndTests/longOptionEmptyValueDoesNotConsumePositional()",
+      "ArgumentParserUnitTests.SplitArgumentTests/longOptionWithEmptyValue()"
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 571,
+    "withTheChange" : 571
+  }
+}

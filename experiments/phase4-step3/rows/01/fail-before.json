@@ -1,0 +1,37 @@
+{
+  "buildErrors" : [
+    "Tests/ArgumentParserUnitTests/ParsableArgumentsValidationTests.swift:608: cannot find 'UniqueSubcommandNamesValidator' in scope",
+    "Tests/ArgumentParserUnitTests/ParsableArgumentsValidationTests.swift:611: cannot find 'UniqueSubcommandNamesValidator' in scope",
+    "Tests/ArgumentParserUnitTests/ParsableArgumentsValidationTests.swift:620: cannot find 'UniqueSubcommandNamesValidator' in scope",
+    "Tests/ArgumentParserUnitTests/ParsableArgumentsValidationTests.swift:621: cannot find type 'UniqueSubcommandNamesValidator' in scope",
+    "Tests/ArgumentParserUnitTests/ParsableArgumentsValidationTests.swift:630: cannot find 'UniqueSubcommandNamesValidator' in scope"
+  ],
+  "commit" : "38ca4eceb349155836701b88da3e0986eb9d1e1c",
+  "filesKept" : [
+    {
+      "path" : "Tests/ArgumentParserUnitTests/ParsableArgumentsValidationTests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/ArgumentParser/CMakeLists.txt",
+    "Sources/ArgumentParser/Validators/ParsableArgumentsValidation.swift"
+  ],
+  "filesRemoved" : [
+    "Sources/ArgumentParser/Validators/UniqueSubcommandNamesValidator.swift"
+  ],
+  "mergeBase" : "bd10e57565e21be23b144f3770af7f2bfb068ecf",
+  "result" : "doesNotBuildWithoutIt",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 575,
+    "passedWithTheChange" : 575,
+    "withTheChange" : 575
+  }
+}

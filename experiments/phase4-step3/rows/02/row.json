@@ -1,0 +1,74 @@
+{
+ "row": 2,
+ "package": "apple/swift-collections",
+ "pullRequest": 871,
+ "mergeCommit": "21679ba36538a71e1aa93179bd86ba220938549d",
+ "firstParent": "4f129fc95c3a09ba048b10f89e83ae9c6fb107b9",
+ "builtAgainst": false,
+ "phase0Category": null,
+ "replayedInPhase3Step7": false,
+ "receipt": true,
+ "reason": null,
+ "scriptStatus": 0,
+ "endedAtLimit": false,
+ "scriptLastLine": "The receipt is made.",
+ "scriptStarted": "2026-12-13T11:18:12.189776Z",
+ "ended": "2026-12-13T11:47:54.569029Z",
+ "failBefore": {
+  "result": "testsNotice",
+  "reason": null,
+  "testsNamed": 2,
+  "withTheChange": 1273,
+  "passedWithTheChange": 1273
+ },
+ "withEachLineChanged": {
+  "judged": true,
+  "linesChanged": 4,
+  "linesWithChanges": 1,
+  "changesListed": 1,
+  "caught": 1,
+  "unnoticed": 0,
+  "notDeterminable": 0
+ },
+ "seconds": {
+  "script": 1782.311,
+  "mutants": 1068.163,
+  "failBefore": 714.14,
+  "receipt": 0.008
+ },
+ "receiptLines": 34,
+ "receiptOver50Lines": false,
+ "secondFailBeforeRule": {
+  "runsAgain": true,
+  "why": "it names 2 tests as failing without the change"
+ },
+ "secondFailBefore": {
+  "state": "made",
+  "endedInItsLimit": true,
+  "status": 0,
+  "wroteOutput": true,
+  "readable": true,
+  "sameBytes": true,
+  "ended": "2026-12-13T11:59:32.514609Z"
+ },
+ "mutationTool": {
+  "sha256": "6fa643f53b31eeace9384a9ffbed99f268b128ea6248f463c5d77e392faf9eaa",
+  "checkout": {
+   "commit": "29ed9407732b99e739a5e5e159fa0c9afa624075",
+   "trackedFilesThatDiffer": [
+    "Package.resolved"
+   ]
+  }
+ },
+ "coveredAtStart": {
+  "rowsCovered": 24,
+  "commit": "a7ca641ee2bd62557c05a3a28cebfd046c89eca8"
+ },
+ "outputs": {
+  "mutants.json": "kept",
+  "fail-before.json": "kept",
+  "fail-before-times.json": "kept",
+  "fail-before-second.json": "kept"
+ },
+ "over446Seconds": true
+}

@@ -1,0 +1,58 @@
+{
+  "commit" : "b7e7794c173b7d6f4295ba9deb48d0561b50c534",
+  "mergeBase" : "f6e749b62ddc16c1e5f16b33c9be0e437bf6de74",
+  "schema" : "telltale.receipt/2",
+  "testArguments" : [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections"
+  ],
+  "withEachLineChanged" : {
+    "coverageRead" : false,
+    "judged" : true,
+    "lines" : {
+      "blankOrComment" : 2,
+      "changed" : 3,
+      "notDeterminable" : 0,
+      "proven" : 0,
+      "unnoticed" : 0,
+      "withMutants" : 0,
+      "withoutMutants" : 1
+    },
+    "mutants" : {
+      "killed" : 0,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 0
+    },
+    "notDeterminable" : [
+
+    ],
+    "proven" : [
+
+    ],
+    "unnoticed" : [
+
+    ]
+  },
+  "withoutTheChange" : {
+    "buildErrors" : [
+
+    ],
+    "filesKept" : 1,
+    "filesKeptOfNoTarget" : [
+
+    ],
+    "filesUndone" : 1,
+    "result" : "testsNotice",
+    "tests" : {
+      "failWithoutIt" : [
+        "-[RopeModuleTests.TestBigString test_unicodeScalars_index_before_unaligned]"
+      ],
+      "notReportedWithoutIt" : 0,
+      "passedWithTheChange" : 1269,
+      "withTheChange" : 1269
+    }
+  }
+}

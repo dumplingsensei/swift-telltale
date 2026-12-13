@@ -1,0 +1,30 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "54f29fe2f24e644abc29382f04e760b4e5da9361",
+  "filesKept" : [
+
+  ],
+  "filesPutBack" : [
+    "Sources/ArgumentParser/Parsable Properties/ArgumentDiscussion.swift",
+    "Sources/ArgumentParser/Parsable Types/CommandConfiguration.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "41a7ff22a7fea91cd7a6ec4af4317ffc07e80d27",
+  "result" : "noTestNotices",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 563,
+    "withTheChange" : 563
+  }
+}

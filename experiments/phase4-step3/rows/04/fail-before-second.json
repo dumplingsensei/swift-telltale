@@ -1,0 +1,54 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "714b140bb9ecf46bddb42ba35747a0522c1349f7",
+  "filesKept" : [
+    {
+      "path" : "Tests/ArgumentParserExampleTests/Snapshots/mathFishCompletionScript().fish",
+      "why" : "test"
+    },
+    {
+      "path" : "Tests/ArgumentParserUnitTests/CompletionScriptTests.swift",
+      "why" : "test"
+    },
+    {
+      "path" : "Tests/ArgumentParserUnitTests/Snapshots/base_Bash().bash",
+      "why" : "test"
+    },
+    {
+      "path" : "Tests/ArgumentParserUnitTests/Snapshots/base_Fish().fish",
+      "why" : "test"
+    },
+    {
+      "path" : "Tests/ArgumentParserUnitTests/Snapshots/base_Zsh().zsh",
+      "why" : "test"
+    },
+    {
+      "path" : "Tests/ArgumentParserUnitTests/Snapshots/defaultAsFlagCompletion_Fish().fish",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/ArgumentParser/Completions/FishCompletionsGenerator.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "efd239f0055b3d6b6cc122a786c46a0ea8d0235b",
+  "result" : "testsNotice",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+      "ArgumentParserExampleTests.MathExampleTests/mathFishCompletionScript()",
+      "ArgumentParserUnitTests.SerializedTests.CompletionScriptTests/base_Fish()",
+      "ArgumentParserUnitTests.SerializedTests.DefaultAsFlagCompletionTests/defaultAsFlagCompletion_Fish()"
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 572,
+    "withTheChange" : 572
+  }
+}

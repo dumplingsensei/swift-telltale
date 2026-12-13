@@ -1,0 +1,66 @@
+{
+ "row": 19,
+ "package": "apple/swift-argument-parser",
+ "pullRequest": 949,
+ "mergeCommit": "53598c34a60f0539b938146e61a8eaa6a9faf824",
+ "firstParent": "724b87a036978725475a0ea468adcf789389d54f",
+ "builtAgainst": true,
+ "phase0Category": "C",
+ "replayedInPhase3Step7": false,
+ "receipt": true,
+ "reason": null,
+ "scriptStatus": 0,
+ "endedAtLimit": false,
+ "scriptLastLine": "The receipt is made.",
+ "scriptStarted": "2026-12-13T14:54:04.183952Z",
+ "ended": "2026-12-13T14:57:38.023045Z",
+ "failBefore": {
+  "result": "notDeterminable",
+  "reason": "the change touches Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting+Tags.swift, which is no test target's, and it names XCTest or Testing in an import, as test code does (2 of the 2 files to undo are such). Undone, it could make other tests of those that are kept, so the two runs would not be known to be of the same tests",
+  "testsNamed": 0,
+  "withTheChange": 563,
+  "passedWithTheChange": 563
+ },
+ "withEachLineChanged": {
+  "judged": true,
+  "linesChanged": 167,
+  "linesWithChanges": 16,
+  "changesListed": 21,
+  "caught": 8,
+  "unnoticed": 12,
+  "notDeterminable": 1
+ },
+ "seconds": {
+  "script": 213.769,
+  "mutants": 165.614,
+  "failBefore": 48.148,
+  "receipt": 0.007
+ },
+ "receiptLines": 68,
+ "receiptOver50Lines": true,
+ "secondFailBeforeRule": {
+  "runsAgain": false,
+  "why": "it names no test as failing without the change; 563 of 563 tests passed with the change"
+ },
+ "secondFailBefore": null,
+ "mutationTool": {
+  "sha256": "6fa643f53b31eeace9384a9ffbed99f268b128ea6248f463c5d77e392faf9eaa",
+  "checkout": {
+   "commit": "29ed9407732b99e739a5e5e159fa0c9afa624075",
+   "trackedFilesThatDiffer": [
+    "Package.resolved"
+   ]
+  }
+ },
+ "coveredAtStart": {
+  "rowsCovered": 24,
+  "commit": "a7ca641ee2bd62557c05a3a28cebfd046c89eca8"
+ },
+ "outputs": {
+  "mutants.json": "kept",
+  "fail-before.json": "kept",
+  "fail-before-times.json": "kept",
+  "fail-before-second.json": "not there"
+ },
+ "over446Seconds": false
+}

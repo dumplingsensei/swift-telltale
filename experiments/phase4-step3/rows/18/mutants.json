@@ -1,0 +1,97 @@
+{
+  "attempts" : [
+    {
+      "ended" : "ran",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "sameInInstrumentedBuild" : true,
+    "skipped" : 0,
+    "tests" : 301
+  },
+  "commit" : "4661b550c55abde97d14e35b89e094084669f40a",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 1,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 12,
+      "changedInTestFiles" : 43,
+      "withMutants" : 1,
+      "withoutMutants" : 10
+    },
+    "mutants" : {
+      "killed" : 1,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 1
+    }
+  },
+  "coverage" : {
+    "filesNotUsed" : [
+
+    ],
+    "read" : true
+  },
+  "files" : [
+    {
+      "changedLines" : 12,
+      "lines" : [
+        {
+          "line" : 327,
+          "mutants" : [
+            {
+              "after" : "\"\"",
+              "before" : "self .replacingOccurrences(of: \"&\", with: \"&amp;\") .replacingOccurrences(of: \"<\", with: \"&lt;\") .replacingOccurrences(of: \">\", with: \"&gt;\")",
+              "blockEntered" : true,
+              "column" : 16,
+              "mutationOperator" : "ReplaceReturnValue",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "return self"
+        }
+      ],
+      "linesWithoutMutants" : [
+        [
+          89,
+          89
+        ],
+        [
+          225,
+          225
+        ],
+        [
+          275,
+          275
+        ],
+        [
+          325,
+          326
+        ],
+        [
+          328,
+          332
+        ]
+      ],
+      "path" : "Sources/Markdown/Walker/Walkers/HTMLFormatter.swift"
+    }
+  ],
+  "mergeBase" : "9b43984b12577548051064599c0b426d95ec4ef8",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+
+  ],
+  "tool" : {
+    "executableSHA256" : "6fa643f53b31eeace9384a9ffbed99f268b128ea6248f463c5d77e392faf9eaa",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407",
+    "version" : "0.1.0"
+  }
+}

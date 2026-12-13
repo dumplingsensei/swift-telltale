@@ -1,0 +1,52 @@
+{
+ "row": 5,
+ "package": "apple/swift-collections",
+ "pullRequest": 905,
+ "mergeCommit": "83d4c40154e67e44026df95aac7520523f71462f",
+ "firstParent": "b7e7794c173b7d6f4295ba9deb48d0561b50c534",
+ "builtAgainst": false,
+ "phase0Category": null,
+ "replayedInPhase3Step7": false,
+ "receipt": false,
+ "reason": "the checks did not end in 40 minutes",
+ "scriptStatus": null,
+ "endedAtLimit": true,
+ "scriptLastLine": "telltale mutants ended with status 0",
+ "scriptStarted": "2026-12-13T12:05:50.632867Z",
+ "ended": "2026-12-13T12:45:50.809263Z",
+ "failBefore": null,
+ "withEachLineChanged": null,
+ "seconds": {
+  "script": 2400.037,
+  "mutants": 2174.56,
+  "failBefore": null,
+  "receipt": null
+ },
+ "receiptLines": null,
+ "receiptOver50Lines": null,
+ "secondFailBeforeRule": {
+  "runsAgain": null,
+  "why": "the rule could not be read from the output: the first run wrote no fail-before.json that could be read"
+ },
+ "secondFailBefore": null,
+ "mutationTool": {
+  "sha256": "6fa643f53b31eeace9384a9ffbed99f268b128ea6248f463c5d77e392faf9eaa",
+  "checkout": {
+   "commit": "29ed9407732b99e739a5e5e159fa0c9afa624075",
+   "trackedFilesThatDiffer": [
+    "Package.resolved"
+   ]
+  }
+ },
+ "coveredAtStart": {
+  "rowsCovered": 24,
+  "commit": "a7ca641ee2bd62557c05a3a28cebfd046c89eca8"
+ },
+ "outputs": {
+  "mutants.json": "kept",
+  "fail-before.json": "not there",
+  "fail-before-times.json": "not there",
+  "fail-before-second.json": "not there"
+ },
+ "over446Seconds": true
+}
