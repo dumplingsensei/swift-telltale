@@ -268,3 +268,29 @@ it. After the owner has read a receipt, nothing here changes.
 - The second run of fail-before is made only where the first named a
   test. A test that fails by chance with the change and passes by
   chance without it in both runs is not seen.
+
+## Addendum 1: two things seen while the harness was built
+
+Written on 2026-12-13, after the harness and the sample were made and
+before any row of the pilot or of the sample was run.
+
+**When fail-before runs a second time.** The rule above says: for each
+row whose first `fail-before.json` "names at least one test, as failing
+without the change or with it". The file names the tests that fail
+without the change. Of the run with the change it gives two counts, the
+tests there were and the tests that passed, and no name. So the rule is
+read thus: fail-before runs a second time where the first output names
+a test as failing without the change, or where its count of tests that
+passed with the change is less than its count of tests with the change.
+In step 2's first trial a test that failed by chance showed in both
+ways.
+
+**Head and base.** The rule takes a pull request whose merge commit and
+first parent differ in the files GitHub lists. A rebase merge of several
+commits whose last commit touches exactly those files would pass it,
+though the two commits would not be the pull request's change. For the
+24 rows and the three of the pilot, the lines added and removed between
+the two commits were set beside the totals GitHub gives for the pull
+request: the same for 27 of 27. Those totals are not among the kept
+answers of GitHub, so `sample --check` does not repeat this, and the
+sample is as the rule made it.
