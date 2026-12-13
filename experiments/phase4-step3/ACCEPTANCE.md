@@ -294,3 +294,52 @@ the two commits were set beside the totals GitHub gives for the pull
 request: the same for 27 of 27. Those totals are not among the kept
 answers of GitHub, so `sample --check` does not repeat this, and the
 sample is as the rule made it.
+
+## Addendum 2: after a review that was cut short
+
+Written on 2026-12-13, before any row of the pilot or of the sample was
+run. A review from outside of the rules and the harness was ended by the
+reviewing service before it wrote its findings. What it had tried by
+then was read, and it showed these things in the rules. What it showed
+in the harness is put right there.
+
+**The rows covered are named before the first receipt is read.** The
+rule under "How the owner sorts" let the owner stop after any row from
+the 12th on, and took the rows up to the last one sorted as the rows
+covered. That has two faults. Rows without a receipt that come after the
+last row sorted were left out, so with receipts for rows 1 to 12 and
+none for rows 13 to 24 the count would be of 12, and half of the sample
+would be in no count. And the place to stop could be chosen with the
+answers so far in view. In its place: before reading the first receipt
+the owner says how many rows are covered, a number *m* from 12 to 24,
+and `sort.json` holds it. The rows covered are rows 1 to *m*, with a
+receipt or without. The owner sorts each of them that has a receipt. If
+an answer for one of them is missing when the owner stops, the report
+gives the counts of what was sorted and recommends nothing, as under 1
+of "What decides". If none of the rows covered has a receipt there is
+nothing to sort, and "What decides" is applied to the counts as they
+are.
+
+**More than 446 seconds** means more than 446, as the rule says, and not
+more than the quotient it was rounded from.
+
+**Y9. The mutation tool is the one the trial pinned.** The harness
+records the checksum of the mutation tool it is given and, where that
+file lies in a checkout of the mutation tool, the commit checked out
+there. Pass: the commit is `29ed9407`, the one the trial pinned
+(`experiments/phase1-step2/REPORT.md`), and no tracked file of that
+checkout but `Package.resolved` differs from it. Otherwise unknown: the
+harness cannot tell from an executable alone what it was built from.
+
+**Y3 is unknown, not pass, without a record of each of the three clones
+from before the runs and after.**
+
+Two things more that this step cannot show, known beforehand:
+
+- None of the 8 rows of `apple/swift-collections` is in Phase 0's
+  sample, and 13 of the other 16 are. So the counts "without the pull
+  requests the tool was built against" are of 11 rows, 8 of them of one
+  package, and say little apart from the counts for each package.
+- At a limit the harness ends the script's session and every process
+  that names the row's folder. A process that left the session and names
+  no such folder would not be seen.
