@@ -110,9 +110,25 @@ same bytes, and each of ten patches that put a fault into the tool
 made a case differ. Its rule is not met to the letter, in two places:
 one sentence of its third expectation was wrong, and one of the ten
 faults could not be made as worded, so 9 of 10 were produced and
-caught (`experiments/phase4-step1/REPORT.md`). Whether that is enough
-to check the next step with is the owner's to say; the step after it
-is fail-before by itself. What an agent is to know before
+caught (`experiments/phase4-step1/REPORT.md`). The owner took it as
+enough to check the next step with (decision 34). Step 2 is fail-before
+by itself: a repository names the checks it wants, the setup leaves the
+mutation tool out when it is not asked for, and the check says how long
+its parts took. It is built and passes its expectations for this
+machine, with the set of checks at 61 of 61 as expected and no file of
+what it expected before changed; a review from outside made eight
+findings, which are put right. On GitHub it took two trials. In the
+first, with fail-before alone the job ran as asked and kept the same
+output as this machine, both times, but the two runs with both checks
+kept other outputs, one of them naming a test of this step that times a
+command and failed by chance on the runner. Those tests were changed,
+and in a second trial, written down before it ran, all four runs kept
+this machine's output byte for byte. With fail-before alone the setup
+is under half of the job, 4 of 4, and the rest is the project's own two
+builds and two runs of its tests. Put to the owner: a test that fails
+by chance is named as noticing the change, and a job stopped at its
+limit of 45 minutes keeps nothing
+(`experiments/phase4-step2/REPORT.md`). What an agent is to know before
 it works here is committed, in `AGENTS.md` and `CLAUDE.md` (decision
 32). A
 README is added, and a workflow from a fork now waits for the owner's
@@ -1030,7 +1046,25 @@ had asked whether a reviewer does anything with a receipt:
    worded. A review from outside made nine findings, which are put
    right. Not in it: a real package, and a run on GitHub.
 2. Fail-before as a check that runs by itself, without the mutation
-   tool, with the time it takes on a runner split into its parts.
+   tool, with the time it takes on a runner split into its parts. Its
+   expectations are in `experiments/phase4-step2/ACCEPTANCE.md`.
+   **Built** (`experiments/phase4-step2/REPORT.md`). A repository names
+   the checks it wants under `"checks"` in `.github/telltale.json`, the
+   setup leaves the mutation tool out when it is not asked for, and
+   `telltale fail-before --times` says how long each part took. On this
+   machine every expectation passes, with the set at 61 of 61. On
+   GitHub a first trial did not meet the expectation that the check's
+   output is the same bytes in every run: 2 of 4 runs kept another,
+   because tests this step added failed by chance on the runner. The
+   tests were changed, and in a second trial 4 of 4 runs kept this
+   machine's bytes. With fail-before alone the setup was 18 to 46% of
+   the job, and the builds and tests of the check 46 to 70%. Two
+   reviews from outside made eight findings each, which are put right.
+   Open after it: fail-before believes a test that fails by chance; a
+   job stopped at its limit of 45 minutes keeps no output, receipt,
+   comment or log, as the step's own pull request showed in the
+   mutants check; a job that succeeds keeps no log of the checks; and
+   what `ACCEPTANCE.md` named beforehand as not covered.
 3. A replay of merged pull requests of public packages, with the rules
    written first, in which the owner sorts what the receipts show. No
    model sorts them.
@@ -1245,3 +1279,12 @@ Triage, for the later stage:
     the review from outside was read: a set of checks for the tool as it
     is, then fail-before by itself, then a replay that the owner sorts
     (see "Phase 4").
+
+2026-12-13:
+
+34. The set of checks of step 1 of Phase 4 is enough to check the next
+    step with, though its rule was not met to the letter in two places:
+    a sentence of its third expectation that was wrong, and one of ten
+    faults that could not be made as worded. The set is not run on
+    GitHub for each pull request for now. Reviews of a change are made
+    with a newer model of the same reviewer from here on.

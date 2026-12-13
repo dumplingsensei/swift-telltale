@@ -1,0 +1,211 @@
+{
+ "what": "B7 of experiments/phase4-step2/ACCEPTANCE.md: two faults, each in a worktree of its own",
+ "rule": "fault (a) is caught only if B4's case of fail-before alone, or of mutants alone, started the check that was not named; fault (b) only if a fail-before.json made with --times differs from the one made without it, in the set's case fail-before/printed-noticed-with-times or in B2",
+ "<the SwiftMutator binary>": "the build of experiments/phase1-step2/REPORT.md, outside the worktree",
+ "faults": [
+  {
+   "patch": "faults/01-mutants-run-when-not-named.patch",
+   "commit": "ab5fd1e7dd6807260c920fc0bb1dfb6306708526",
+   "steps": [
+    {
+     "command": "git worktree add --detach <worktree> ab5fd1e7dd6807260c920fc0bb1dfb6306708526",
+     "exit status": 0,
+     "seconds": 0.2,
+     "last lines": [
+      "HEAD is now at ab5fd1e Run the tests of the times one at a time and with less output in the one that writes much, since one that timed a command failed when they ran beside each other [skip ci]",
+      "Preparing worktree (detached HEAD ab5fd1e)"
+     ]
+    },
+    {
+     "command": "git apply <checkout>/experiments/phase4-step2/faults/01-mutants-run-when-not-named.patch",
+     "exit status": 0,
+     "seconds": 0.0,
+     "last lines": []
+    },
+    {
+     "command": "swift build -j 4",
+     "exit status": 0,
+     "seconds": 6.1,
+     "last lines": [
+      "Building for debugging...",
+      "[Planning deferred tasks]",
+      "[23 / 38]",
+      "[24 / 39] TelltaleCore",
+      "[34 / 89]",
+      "[39 / 89]",
+      "[44 / 89]",
+      "[49 / 89]",
+      "[51 / 89]",
+      "[57 / 89]",
+      "[58 / 89]",
+      "[59 / 89]",
+      "[60 / 89]",
+      "[66 / 89] TelltaleCore",
+      "[75 / 89] TelltaleCore",
+      "[76 / 89] telltale-product",
+      "[78 / 89] TelltaleCore",
+      "[80 / 89] TelltaleCore",
+      "[80 / 89]",
+      "[83 / 90]",
+      "[85 / 92] TelltaleCore",
+      "[88 / 92] telltale-product",
+      "[90 / 92] telltale-product",
+      "Build complete! (4.98 sec)"
+     ]
+    },
+    {
+     "command": "python3 experiments/phase4-step2/check.py --tool <the SwiftMutator binary> b4",
+     "exit status": 1,
+     "seconds": 206.1,
+     "last lines": [
+      "b4:",
+      "  \"checks\": [\"fail-before\"], and nothing at the path of the mutation tool: NOT met",
+      "  \"checks\": [\"mutants\"]: NOT met",
+      "  no checks key: met",
+      "  \"checks\": [\"mutants\", \"fail-before\"]: met",
+      "  \"checks\": [\"fail-before\", \"mutants\"]: met",
+      "  \"checks\": [], an empty list: met",
+      "  \"checks\": [\"fail-before\", \"coverage\"], a name that is not a check: met",
+      "  \"checks\": [\"fail-before\", \"fail-before\"], a check named twice: met",
+      "  \"checks\": \"fail-before\", a value that is no list: met",
+      "  \"checks\": [\"mutants\"], and the path of the mutation tool empty: met",
+      "",
+      "B4 FAIL: 7 of 9 cases of ACCEPTANCE.md's list met, 0 unknown",
+      "B4, beyond the list pass: 1 of 1 cases met"
+     ]
+    }
+   ],
+   "sha256 of telltale with the fault": "0478e18711c09cdd679269cf5cf10400cde537e165338104806f768257f2fb01",
+   "fault": "a",
+   "B4 there": {
+    "exit status": 1,
+    "cases": {
+     "\"checks\": [\"fail-before\"], and nothing at the path of the mutation tool": "NOT met",
+     "\"checks\": [\"mutants\"]": "NOT met",
+     "no checks key": "met",
+     "\"checks\": [\"mutants\", \"fail-before\"]": "met",
+     "\"checks\": [\"fail-before\", \"mutants\"]": "met",
+     "\"checks\": [], an empty list": "met",
+     "\"checks\": [\"fail-before\", \"coverage\"], a name that is not a check": "met",
+     "\"checks\": [\"fail-before\", \"fail-before\"], a check named twice": "met",
+     "\"checks\": \"fail-before\", a value that is no list": "met",
+     "\"checks\": [\"mutants\"], and the path of the mutation tool empty": "met"
+    }
+   },
+   "what differed": [
+    "B4: \"checks\": [\"fail-before\"], and nothing at the path of the mutation tool: not met: no telltale mutants was started",
+    "B4: \"checks\": [\"mutants\"]: not met: no telltale fail-before was started"
+   ],
+   "result": "caught",
+   "worktree removed": true
+  },
+  {
+   "patch": "faults/02-times-change-fail-before-json.patch",
+   "commit": "ab5fd1e7dd6807260c920fc0bb1dfb6306708526",
+   "steps": [
+    {
+     "command": "git worktree add --detach <worktree> ab5fd1e7dd6807260c920fc0bb1dfb6306708526",
+     "exit status": 0,
+     "seconds": 0.1,
+     "last lines": [
+      "HEAD is now at ab5fd1e Run the tests of the times one at a time and with less output in the one that writes much, since one that timed a command failed when they ran beside each other [skip ci]",
+      "Preparing worktree (detached HEAD ab5fd1e)"
+     ]
+    },
+    {
+     "command": "git apply <checkout>/experiments/phase4-step2/faults/02-times-change-fail-before-json.patch",
+     "exit status": 0,
+     "seconds": 0.0,
+     "last lines": []
+    },
+    {
+     "command": "swift build -j 4",
+     "exit status": 0,
+     "seconds": 6.2,
+     "last lines": [
+      "Building for debugging...",
+      "[Planning deferred tasks]",
+      "[23 / 38]",
+      "[24 / 39] TelltaleCore",
+      "[34 / 89]",
+      "[39 / 89]",
+      "[44 / 89]",
+      "[48 / 89]",
+      "[51 / 89]",
+      "[57 / 89]",
+      "[58 / 89]",
+      "[59 / 89]",
+      "[60 / 89]",
+      "[66 / 89] TelltaleCore",
+      "[75 / 89] telltale-product",
+      "[79 / 89] TelltaleCore",
+      "[80 / 89]",
+      "[83 / 90]",
+      "[85 / 92] telltale-product",
+      "[86 / 92] telltale-product",
+      "[87 / 92] TelltaleCore",
+      "[90 / 92] telltale-product",
+      "Build complete! (5.05 sec)"
+     ]
+    },
+    {
+     "command": "python3 regression/run.py run fail-before/printed-noticed-with-times",
+     "exit status": 1,
+     "seconds": 18.8,
+     "last lines": [
+      "differs      fail-before/printed-noticed-with-times  18.6 s  (fail-before.json differs)",
+      "",
+      "Time of each case:",
+      "     18.6 s  differs      fail-before/printed-noticed-with-times",
+      "Expected files recorded with: Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+      "As expected: 0 of 1 cases",
+      "Differ: 1 of 1 cases",
+      "Unknown: 0 of 1 cases",
+      "Time: 18.6 s for 1 cases"
+     ]
+    },
+    {
+     "command": "python3 experiments/phase4-step2/check.py b2b3",
+     "exit status": 1,
+     "seconds": 127.0,
+     "last lines": [
+      "b2b3:",
+      "  fail-before/printed-noticed: B2 NOT met, B3 met",
+      "  fail-before/printed-quiet: B2 NOT met, B3 met",
+      "  fail-before/added-file: B2 NOT met, B3 met",
+      "  fail-before/failing-with: B2 NOT met, B3 met",
+      "  fail-before/p3-text-only: B2 NOT met, B3 met",
+      "",
+      "B2 FAIL: 0 of 5 cases have the result named for them and give the same fail-before.json, exit status and printed lines with --times and without; between them they have 4 of the 4 results, and 1 of them undo nothing",
+      "B3 pass: 5 of 5 runs with --times have the parts named for them, times that sum to the whole, are within a second of the command's time, leave under a tenth over, and hold no path"
+     ]
+    }
+   ],
+   "sha256 of telltale with the fault": "e161c450df2e06c86d0081baa5f86d28666bcebd9c42d07592ce4f99478b2fc4",
+   "fault": "b",
+   "the set's case there": [
+    "differs      fail-before/printed-noticed-with-times  18.6 s  (fail-before.json differs)"
+   ],
+   "B2 there": {
+    "exit status": 1,
+    "fail-before.json the same bytes with --times and without": {
+     "fail-before/printed-noticed": false,
+     "fail-before/printed-quiet": false,
+     "fail-before/added-file": false,
+     "fail-before/failing-with": false,
+     "fail-before/p3-text-only": false
+    }
+   },
+   "what differed": [
+    "differs      fail-before/printed-noticed-with-times  18.6 s  (fail-before.json differs)",
+    "B2: fail-before/printed-noticed: fail-before.json is not the same bytes with --times and without",
+    "B2: fail-before/printed-quiet: fail-before.json is not the same bytes with --times and without",
+    "B2: fail-before/added-file: fail-before.json is not the same bytes with --times and without",
+    "B2: fail-before/failing-with: fail-before.json is not the same bytes with --times and without",
+    "B2: fail-before/p3-text-only: fail-before.json is not the same bytes with --times and without"
+   ],
+   "result": "caught",
+   "worktree removed": true
+  }
+ ]
+}

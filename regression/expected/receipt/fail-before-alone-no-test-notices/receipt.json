@@ -1,0 +1,27 @@
+{
+  "commit" : "4a45406f40a0a8c574c928ef13fdb2f82b6715b3",
+  "mergeBase" : "d77374a6d3797ef490b2c71b1c1851b0ced3e6d4",
+  "schema" : "telltale.receipt/2",
+  "testArguments" : [
+
+  ],
+  "withoutTheChange" : {
+    "buildErrors" : [
+
+    ],
+    "filesKept" : 0,
+    "filesKeptOfNoTarget" : [
+
+    ],
+    "filesUndone" : 1,
+    "result" : "noTestNotices",
+    "tests" : {
+      "failWithoutIt" : [
+
+      ],
+      "notReportedWithoutIt" : 0,
+      "passedWithTheChange" : 6,
+      "withTheChange" : 6
+    }
+  }
+}

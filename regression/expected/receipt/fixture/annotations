@@ -1,0 +1,4 @@
+::warning file=Sources/Lib/Lib.swift,line=5,title=No test noticed a change to this line::With a small change to this line, no test fails. '<' to '<=': no test fails; with nothing changed, code on this line ran
+::warning file=Sources/Lib/Lib.swift,line=16,title=No test noticed a change to this line::With a small change to this line, no test fails. '<' to '!=': no test fails; with nothing changed, code on this line ran
+::warning file=Sources/Lib/Lib.swift,line=23,title=No test noticed a change to this line::With a small change to this line, no test fails. 'x + 1' to '0': no test enters the block this is in; '+' to '-': no test enters the block this is in
+::warning file=Sources/Lib/Lib.swift,line=32,title=No test noticed a change to this line::With a small change to this line, no test fails. 'n - 1' to '0': no test fails; with nothing changed, code on this line ran

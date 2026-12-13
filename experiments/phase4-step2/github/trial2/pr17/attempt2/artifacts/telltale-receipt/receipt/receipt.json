@@ -1,0 +1,60 @@
+{
+  "commit" : "037e51b48fae573d72b0488b67cff0dc676e4315",
+  "mergeBase" : "dab0428aefd9279ab542906d9f791c6542c83b48",
+  "schema" : "telltale.receipt/2",
+  "testArguments" : [
+
+  ],
+  "withEachLineChanged" : {
+    "coverageRead" : true,
+    "judged" : true,
+    "lines" : {
+      "blankOrComment" : 6,
+      "changed" : 7,
+      "notDeterminable" : 0,
+      "proven" : 1,
+      "unnoticed" : 0,
+      "withMutants" : 1,
+      "withoutMutants" : 0
+    },
+    "mutants" : {
+      "killed" : 2,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 2
+    },
+    "notDeterminable" : [
+
+    ],
+    "proven" : [
+      {
+        "line" : 55,
+        "path" : "Sources/TelltaleCore/Blame.swift"
+      }
+    ],
+    "unnoticed" : [
+
+    ]
+  },
+  "withoutTheChange" : {
+    "buildErrors" : [
+
+    ],
+    "filesKept" : 1,
+    "filesKeptOfNoTarget" : [
+
+    ],
+    "filesUndone" : 1,
+    "result" : "testsNotice",
+    "tests" : {
+      "failWithoutIt" : [
+        "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()"
+      ],
+      "notReportedWithoutIt" : 0,
+      "passedWithTheChange" : 169,
+      "withTheChange" : 169
+    }
+  }
+}

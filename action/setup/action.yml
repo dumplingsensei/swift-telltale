@@ -8,15 +8,27 @@
 #
 # telltale is built from the repository this file is in: the base branch in a run for a pull request,
 # the default branch in the run that makes the caches.
+#
+# The mutation tool is set up unless the input mutation-tool is 'false', which a run for a pull request
+# gives when the base branch's configuration names fail-before alone. The workflows that make the caches
+# give no input, and so make the mutation tool's cache as before.
 name: Set up for telltale
 description: >-
   Chooses the runner's newest Xcode, installs the Swift release telltale's checks were made with, builds
-  the mutation tool at its pinned commit, and builds telltale from the repository this action is in. The
-  toolchain and the two tools are kept in the cache.
+  the mutation tool at its pinned commit unless it is not asked for, and builds telltale from the
+  repository this action is in. The toolchain and the two tools are kept in the cache.
+
+inputs:
+  mutation-tool:
+    description: >-
+      'true' to set up the mutation tool, which telltale mutants needs, or 'false' to leave it out: it is
+      then neither looked for in the cache nor built, and the output swift-mutator is empty.
+    required: false
+    default: 'true'
 
 outputs:
   swift-mutator:
-    description: The path of the mutation tool.
+    description: The path of the mutation tool, or nothing if it was not asked for.
     value: ${{ steps.made.outputs.mutator }}
   telltale:
     description: The path of telltale, built from the repository this action is in.
@@ -38,7 +50,14 @@ runs:
     - name: Say what is pinned
       id: pins
       shell: bash
+      env:
+        MUTATION_TOOL: ${{ inputs.mutation-tool }}
       run: |
+        # Anything but the two would leave it unclear whether the mutation tool is wanted.
+        case $MUTATION_TOOL in
+          true | false) ;;
+          *) echo "::error title=The setup was used wrongly::Its input mutation-tool is '$MUTATION_TOOL', where it takes 'true' or 'false'."; exit 1 ;;
+        esac
         # The release of Swift the checks were made and tried with.
         echo "swift=6.4.2" >> "$GITHUB_OUTPUT"
         # The commit of Joseph-Cursio/SwiftMutator that the trial pinned (experiments/phase1-step2/REPORT.md).
@@ -114,13 +133,14 @@ runs:
     # built with.
     - name: Look for the mutation tool in the cache
       id: mutator
+      if: inputs.mutation-tool == 'true'
       uses: actions/cache@v4
       with:
         path: mutator
         key: swift-mutator-${{ steps.pins.outputs.mutator }}-${{ runner.os }}-${{ runner.arch }}-${{ steps.toolchain.outputs.key }}
 
     - name: Build the mutation tool
-      if: steps.mutator.outputs.cache-hit != 'true'
+      if: inputs.mutation-tool == 'true' && steps.mutator.outputs.cache-hit != 'true'
       shell: bash
       env:
         MUTATOR_COMMIT: ${{ steps.pins.outputs.mutator }}
@@ -182,13 +202,19 @@ runs:
       shell: bash
       env:
         SWIFT_FOUND: ${{ steps.swift.outputs.cache-hit }}
+        MUTATION_TOOL: ${{ inputs.mutation-tool }}
         MUTATOR_FOUND: ${{ steps.mutator.outputs.cache-hit }}
         TELLTALE_FOUND: ${{ steps.telltale.outputs.cache-hit }}
         TELLTALE_COMMIT: ${{ steps.telltale-source.outputs.commit }}
       run: |
-        test -x "$GITHUB_WORKSPACE/mutator/swift-mutator"
         test -x "$GITHUB_WORKSPACE/telltale-tool/telltale"
-        echo "mutator=$GITHUB_WORKSPACE/mutator/swift-mutator" >> "$GITHUB_OUTPUT"
+        if [ "$MUTATION_TOOL" = true ]; then
+          test -x "$GITHUB_WORKSPACE/mutator/swift-mutator"
+          echo "mutator=$GITHUB_WORKSPACE/mutator/swift-mutator" >> "$GITHUB_OUTPUT"
+        else
+          echo "mutator=" >> "$GITHUB_OUTPUT"
+          echo "The mutation tool was not asked for, and is not set up."
+        fi
         echo "telltale=$GITHUB_WORKSPACE/telltale-tool/telltale" >> "$GITHUB_OUTPUT"
         if [ "$TELLTALE_FOUND" = true ]; then
           from="the cache: a build of the manifests and Sources that $TELLTALE_COMMIT has"
@@ -198,7 +224,7 @@ runs:
         echo "telltale-from=$from" >> "$GITHUB_OUTPUT"
         made=()
         if [ "$SWIFT_FOUND" != true ]; then made+=("the Swift toolchain"); fi
-        if [ "$MUTATOR_FOUND" != true ]; then made+=("the mutation tool"); fi
+        if [ "$MUTATION_TOOL" = true ] && [ "$MUTATOR_FOUND" != true ]; then made+=("the mutation tool"); fi
         if [ "$TELLTALE_FOUND" != true ]; then made+=("telltale"); fi
         case ${#made[@]} in
           0) built="" ;;
@@ -207,5 +233,6 @@ runs:
           *) built="${made[0]}, ${made[1]} and ${made[2]}" ;;
         esac
         echo "built=$built" >> "$GITHUB_OUTPUT"
-        echo "Made in this run: ${built:-nothing, the cache had all three}."
+        if [ "$MUTATION_TOOL" = true ]; then all="all three"; else all="both"; fi
+        echo "Made in this run: ${built:-nothing, the cache had $all}."
         echo "telltale is from $from."

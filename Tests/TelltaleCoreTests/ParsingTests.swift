@@ -504,6 +504,18 @@ import Testing
   }
   private func alive(_ pid: pid_t) -> Bool { kill(pid, 0) == 0 }
 
+  /// Whether none of the processes is there any more within 10 s. A process that was killed is there until
+  /// its parent has taken its status, and on a loaded machine that can take more than a moment; one that
+  /// was not killed goes on for the 20 s it sleeps.
+  private func allGone(_ pids: [pid_t]) -> Bool {
+    let deadline = Date().addingTimeInterval(10)
+    while pids.contains(where: alive) {
+      guard Date() < deadline else { return false }
+      usleep(50_000)
+    }
+    return true
+  }
+
   @Test func writesOutputAndErrorsToTheLog() throws {
     let log = scratch()
     defer { try? FileManager.default.removeItem(at: log) }
@@ -563,32 +575,46 @@ import Testing
     #expect(result.status == 128 + 9)
   }
 
+  /// Kills each process whose id a command wrote to the log, one to a line, and the process group it leads, if it
+  /// leads one. A test that starts what sleeps calls it in a `defer`, so that nothing it started is left running
+  /// when the behaviour under test is broken or an expectation fails.
+  private func endProcesses(namedIn log: URL) {
+    let text = (try? String(contentsOf: log, encoding: .utf8)) ?? ""
+    for pid in text.lines.compactMap({ pid_t($0) }) where pid > 1 {
+      kill(-pid, SIGKILL)
+      kill(pid, SIGKILL)
+    }
+  }
+
   @Test func aCommandThatIgnoresTheRequestToStopIsKilledWithItsChildren() throws {
     let log = scratch()
     defer { try? FileManager.default.removeItem(at: log) }
-    // The shell ignores SIGTERM, and so does the child it starts.
+    defer { endProcesses(namedIn: log) }
+    // The shell ignores SIGTERM, and so does the child it starts; the child writes the shell's id, and the shell
+    // the child's. The limit of 3 s leaves whole seconds for both to start and write them, also on a loaded
+    // machine; without it the command would go on for 60 s.
     let result = try Shell.run(
-      "/bin/sh", ["-c", "trap '' TERM; sh -c \"trap '' TERM; echo $$; sleep 20\" & echo $!; wait"],
-      in: URL(fileURLWithPath: "/"), output: log, timeout: 0.3, grace: 0.3)
+      "/bin/sh", ["-c", "trap '' TERM; sh -c \"trap '' TERM; echo $$; sleep 60\" & echo $!; wait"],
+      in: URL(fileURLWithPath: "/"), output: log, timeout: 3, grace: 1)
     #expect(result.timedOut)
-    #expect(result.seconds < 5)
+    // Stopped at its limit and killed at the end of its grace, at about 4 s: long before the 60 s it would go on for.
+    #expect(result.seconds < 30)
     let pids = try String(contentsOf: log, encoding: .utf8).lines.compactMap { pid_t($0) }
-    #expect(!pids.isEmpty)
-    usleep(200_000)
-    #expect(pids.allSatisfy { !alive($0) })
+    #expect(pids.count == 2)
+    #expect(allGone(pids))
   }
 
   @Test func aChildLeftBehindDoesNotOutliveTheCommand() throws {
     let log = scratch()
     defer { try? FileManager.default.removeItem(at: log) }
+    defer { endProcesses(namedIn: log) }
     let result = try Shell.run(
       "/bin/sh", ["-c", "sleep 20 & echo $!"], in: URL(fileURLWithPath: "/"), output: log, timeout: 10)
     #expect(result.succeeded)
     #expect(result.seconds < 5)
     let pids = try String(contentsOf: log, encoding: .utf8).lines.compactMap { pid_t($0) }
     #expect(pids.count == 1)
-    usleep(200_000)
-    #expect(pids.allSatisfy { !alive($0) })
+    #expect(allGone(pids))
   }
 }
 

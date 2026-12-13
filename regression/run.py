@@ -2,7 +2,7 @@
 """One set of checks for telltale as it is: run it after any change to the tool.
 
     swift build -j 4
-    python3 regression/run.py run --tool <swift-mutator>              # the whole set, 56 cases: about 13 minutes here
+    python3 regression/run.py run --tool <swift-mutator>              # the whole set, 61 cases: about 13 minutes here
     python3 regression/run.py run --tool <swift-mutator> fail-before  # the cases of one part
     python3 regression/run.py run fail-before/printed-skip            # one case, or several
     python3 regression/run.py record --tool <swift-mutator> [parts or cases]
@@ -36,12 +36,26 @@ Only one `run` or `record` goes at a time in one checkout: each holds a lock on
 and ends with 1 without running or judging any case.
 
 The parts are fail-before, mutants, receipt and commands. A receipt is made
-from the outputs of a mutants case and a fail-before case of this run, so
-asking for a receipt runs those two cases too, and they are counted. One
-receipt, mixed-line, is made instead from a pair of made-up outputs kept
-under regression/inputs/receipt/mixed-line/, written by hand to be what the
-two checks could write for one commit: it runs no other case and needs no
-mutation tool.
+from the outputs of a mutants case and a fail-before case of this run, or of
+a fail-before case alone, so asking for a receipt runs those cases too, and
+they are counted. One receipt, mixed-line, is made instead from a pair of
+made-up outputs kept under regression/inputs/receipt/mixed-line/, written by
+hand to be what the two checks could write for one commit: it runs no other
+case and needs no mutation tool. Of each receipt, what `telltale annotations
+--receipt receipt.json` prints on standard output is an output of the case
+too, the file `annotations`; if it does not end with 0, the file ends with a
+line that says with which status it ended.
+
+One case of fail-before, printed-noticed-with-times, runs the check with
+--times. Its outputs are compared with the expected files of the case of
+the same package without it, fail-before/printed-noticed, and it has no
+expected files of its own: nothing is recorded for it, and `record` judges
+it as `run` does. The times file is not compared by bytes, since its seconds
+are of the run: the case is as expected only if the file is there, is of
+the schema telltale.failBeforeTimes/0, has the parts the case names, by name
+and how many of each, from what the check goes through for that package,
+with what is left over last, each part's seconds and the whole's a number of
+0 or more, and its parts sum to the whole to within a hundredth of a second.
 
 It needs a Swift toolchain on PATH, a build of telltale (by default
 .build/debug/telltale of the checkout this file is in, or --telltale <file>),
@@ -602,7 +616,9 @@ class Case:
         self.arguments = fields.get("arguments", [])
         self.tool = fields.get("tool")              # "SwiftMutator" or "stand-in", for mutants
         self.environment = fields.get("environment", {})
-        self.inputs = fields.get("inputs")          # (mutants case, fail-before case), for a receipt
+        self.inputs = fields.get("inputs")          # (mutants case or None, fail-before case), for a receipt
+        self.times = fields.get("times")            # fail-before with --times: the parts it is to have, by name and number
+        self.expected_as = fields.get("expected_as")  # the case whose expected files are this one's, if not its own
         self.kept = fields.get("kept")              # or a folder of kept inputs, for a receipt
         self.command = fields.get("command")        # for a command
         self.needs = fields.get("needs", [])        # programs a command needs on PATH
@@ -623,6 +639,16 @@ for _name in NOTHING:
 # Made for the receipts: no case above has both checks on one commit with a change no test noticed, one not
 # reached and one not determinable.
 CASES.append(Case("fail-before", "fixture", "step 2's fixture package, for its receipt", package="fixture"))
+CASES.append(Case("fail-before", "printed-noticed-with-times",
+                  "printed-noticed with --times: its outputs are those expected of fail-before/printed-noticed, and its "
+                  "times have the parts it goes through and sum to the whole; added in step 2 of Phase 4", package="printed-noticed",
+                  arguments=PRINTED["printed-noticed"][2], expected_as="fail-before/printed-noticed",
+                  # The change is to a source file and its test, it is built and tested with the change and without, and
+                  # the tests notice: the setup's git commands, the clone of the commit, the description and git's look at
+                  # the change, the build and the tests with it, the description and git's look again, the listing of the
+                  # touched test target's tests, the copy without the change (a clone, git's commit, a checkout, git's look
+                  # that it is clean), its build and tests, and what is left over.
+                  times={"git": 5, "clone": 3, "describe": 2, "build": 2, "tests": 2, "list": 1, "leftOver": 1}))
 CASES.append(Case("fail-before", "ends-early-with-the-change",
                   "with the change an XCTest test's process ends with status 0 before the test does, and without it the "
                   "test fails; added after fault 5 of Q4 of step 1 of Phase 4 was seen to be caught only by a count in "
@@ -657,6 +683,13 @@ for _name in [*NOTHING, "fixture"]:
         continue  # telltale mutants writes no output there, so there is no receipt to make
     CASES.append(Case("receipt", _name, "the receipt of both checks on one commit, from this run's outputs of the two cases",
                       inputs=(f"mutants/{_name}", f"fail-before/{_name}")))
+# A receipt of fail-before's output alone, for each of its four results, from this run's outputs of a case of each.
+FAIL_BEFORE_ALONE = {"tests-notice": "printed-noticed", "no-test-notices": "printed-quiet",
+                     "does-not-build": "added-file", "not-determinable": "failing-with"}
+for _result, _name in FAIL_BEFORE_ALONE.items():
+    CASES.append(Case("receipt", f"fail-before-alone-{_result}",
+                      f"the receipt of fail-before alone, from this run's output of fail-before/{_name}; added in step 2 "
+                      "of Phase 4", inputs=(None, f"fail-before/{_name}")))
 CASES.append(Case("receipt", "mixed-line",
                   "made-up outputs kept under regression/inputs/: a line with a change no test noticed and one not "
                   "determinable, one with a change no test ran and one not determinable, one with a change caught and "
@@ -856,7 +889,7 @@ class Run:
         if case.part == "mutants" and case.tool == "stand-in" and not os.access(STAND_IN, os.X_OK):
             return f"the stand-in {STAND_IN.relative_to(ROOT)} is not executable"
         if case.part == "receipt":
-            for needed in case.inputs:
+            for needed in filter(None, case.inputs):
                 result = self.results.get(needed)
                 if result is None:
                     return f"{needed} was not run"
@@ -879,9 +912,9 @@ class Run:
             if case.kept is not None:
                 mutants, fail_before = case.kept / "mutants.json", case.kept / "fail-before.json"
             else:
-                outputs_of = [self.outputs[name] for name in case.inputs]
-                mutants, fail_before = outputs_of[0]["mutants.json"], outputs_of[1]["fail-before.json"]
-            command = [str(self.telltale), "receipt", "--mutants", str(mutants),
+                mutants = self.outputs[case.inputs[0]]["mutants.json"] if case.inputs[0] else None
+                fail_before = self.outputs[case.inputs[1]]["fail-before.json"]
+            command = [str(self.telltale), "receipt", *(["--mutants", str(mutants)] if mutants else []),
                        "--fail-before", str(fail_before), "--out-dir", str(folder / "out")]
             cwd = folder
         else:
@@ -893,6 +926,8 @@ class Run:
                        "--work", str(folder / "work"), "--out", str(out)]
             if case.part == "mutants":
                 command += ["--tool", str(self.tool if case.tool == "SwiftMutator" else STAND_IN)]
+            if case.times:
+                command += ["--times", str(folder / TIMES_FILE)]
             if case.arguments:
                 command += ["--", *case.arguments]
             cwd = folder
@@ -905,11 +940,77 @@ class Run:
             files = {path.name: path for path in sorted((folder / "out").iterdir()) if path.is_file()}
             self.outputs[case.full] = files
             outputs.update({name: path.read_bytes() for name, path in files.items()})
+        if case.part == "receipt" and status == 0 and (folder / "out" / "receipt.json").is_file():
+            printed, why = self.annotations(folder, log)
+            if printed is None:
+                return None, why
+            outputs["annotations"] = printed
         return outputs, None
+
+    def annotations(self, folder, log):
+        """What `telltale annotations` prints on standard output for the receipt in the case's folder, with a last
+        line that says its status if that is not 0; or (None, why it says nothing). What it prints on standard error
+        goes to the end of the case's log."""
+        try:
+            done = subprocess.run([str(self.telltale), "annotations", "--receipt", str(folder / "out" / "receipt.json")],
+                                  cwd=folder, capture_output=True, timeout=CASE_TIMEOUT, start_new_session=True)
+        except (OSError, subprocess.TimeoutExpired) as error:
+            return None, f"telltale annotations could not be run to its end: {error}"
+        if done.returncode < 0:
+            return None, f"telltale annotations was ended by signal {-done.returncode}"
+        with open(log, "ab") as written:
+            written.write(done.stderr)
+        return done.stdout + (f"telltale annotations ended with status {done.returncode}\n".encode()
+                              if done.returncode != 0 else b""), None
+
+
+TIMES_FILE = "times.json"
+TIMES_SCHEMA = "telltale.failBeforeTimes/0"
+TIMES_NAMES = {"git", "clone", "describe", "build", "tests", "list", "other", "leftOver"}
+
+
+def times_wrong(times, parts):
+    """None if times, read from a times file, is of the schema, has the parts of `parts` (a name and how many
+    parts of that name), each as often as that and no other, with what is left over last and once, and
+    seconds of 0 or more for each part and the whole; or what is wrong. The seconds are not compared."""
+    if not isinstance(times, dict) or times.get("schema") != TIMES_SCHEMA or set(times) != {"schema", "parts", "whole"}:
+        return f"{TIMES_FILE} is not of the schema {TIMES_SCHEMA}"
+    got, whole = times["parts"], times["whole"]
+    number = lambda value: isinstance(value, (int, float)) and not isinstance(value, bool) and value >= 0
+    if not number(whole) or not isinstance(got, list) or not got or not all(
+            isinstance(part, dict) and set(part) == {"name", "seconds"} and part["name"] in TIMES_NAMES
+            and number(part["seconds"]) for part in got):
+        return f"{TIMES_FILE} has a part or a whole that is not a name of the schema's with its seconds of 0 or more"
+    if [part["name"] == "leftOver" for part in got] != [False] * (len(got) - 1) + [True]:
+        return f"{TIMES_FILE} does not have what is left over as its last part, and only there"
+    counted = {}
+    for part in got:
+        counted[part["name"]] = counted.get(part["name"], 0) + 1
+    if counted != parts:
+        said = [f"{name} {counted.get(name, 0)} times, and not {parts.get(name, 0)}" for name in sorted(set(counted) | set(parts))
+                if counted.get(name, 0) != parts.get(name, 0)]
+        return f"{TIMES_FILE} has parts of {', '.join(said)}"
+    return None
+
+
+def times_check(case):
+    """None if the case's times file is as the docstring says, or why not."""
+    file = WORK / "cases" / case.part / case.name / TIMES_FILE
+    try:
+        times = json.loads(file.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        return f"{TIMES_FILE} cannot be read: {error}"
+    wrong = times_wrong(times, case.times)
+    if wrong:
+        return wrong
+    total = sum(part["seconds"] for part in times["parts"])
+    if abs(total - times["whole"]) > 0.01:
+        return f"the parts of {TIMES_FILE} sum to {total:.3f} s, and the whole is {times['whole']:.3f} s"
+    return None
 
 
 def expected_files(case):
-    folder = EXPECTED / case.part / case.name
+    folder = EXPECTED / (case.expected_as or case.full)
     if not folder.is_dir():
         return None
     return {path.name: path.read_bytes() for path in sorted(folder.iterdir()) if path.is_file()}
@@ -974,7 +1075,7 @@ def judge(case, outputs, run):
         return judge_command(case, outputs, log_text)
     expected = expected_files(case)
     if expected is None:
-        return "unknown", f"nothing is recorded under {(EXPECTED / case.part / case.name).relative_to(ROOT)}"
+        return "unknown", f"nothing is recorded under {(EXPECTED / (case.expected_as or case.full)).relative_to(ROOT)}"
     got = {name: set_aside(data, run.tool_hash) for name, data in outputs.items()}
     differing = sorted(name for name in set(got) | set(expected) if got.get(name) != expected.get(name))
     said = []
@@ -988,6 +1089,10 @@ def judge(case, outputs, run):
     logged = log_check(case, expected, log_text)
     if logged is not None and logged[0] == "differs":
         said.append(logged[1])
+    if case.times:
+        timed = times_check(case)
+        if timed is not None:
+            said.append(timed)
     if said:
         return "differs", "; ".join(said)
     if logged is not None:
@@ -1011,7 +1116,7 @@ def select(names):
             chosen.add(matches[0])
     for name in list(chosen):
         if BY_NAME[name].part == "receipt" and BY_NAME[name].inputs:
-            chosen |= set(BY_NAME[name].inputs)
+            chosen |= set(filter(None, BY_NAME[name].inputs))
     return [case for case in CASES if case.full in chosen]
 
 
@@ -1106,7 +1211,7 @@ def main(argv):
         else:
             hashes = {name: [hashlib.sha256(data).hexdigest(), hashlib.sha256(set_aside(data, run.tool_hash)).hexdigest()]
                       for name, data in outputs.items()}
-            if recording and case.part != "commands":
+            if recording and case.part != "commands" and case.expected_as is None:
                 logged = log_check(case, outputs, run.logs.get(case.full, ""))
                 if logged is not None:  # what its definition asks of its log is not there: nothing is recorded
                     result, reason = logged[0], logged[1] + "; nothing was recorded"
@@ -1117,8 +1222,11 @@ def main(argv):
                     for name, data in outputs.items():
                         (folder / name).write_bytes(set_aside(data, run.tool_hash))
                     result, reason = "recorded", None
-            elif recording:  # nothing is recorded of a command: it is judged as judge_command says
+            elif recording and case.part == "commands":  # nothing is recorded of a command: it is judged as judge_command says
                 result, reason = judge_command(case, outputs, run.logs.get(case.full, ""))
+                result = "recorded" if result == "as expected" else result
+            elif recording:  # nor of a case with another's expected files: it is judged as `run` judges it
+                result, reason = judge(case, outputs, run)
                 result = "recorded" if result == "as expected" else result
             else:
                 result, reason = judge(case, outputs, run)

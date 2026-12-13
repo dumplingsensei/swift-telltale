@@ -1,0 +1,53 @@
+{
+ "what": "B5 of experiments/phase4-step2/ACCEPTANCE.md, read from the expected files of the set",
+ "cases": [
+  {
+   "case": "receipt/fail-before-alone-tests-notice",
+   "checks made": {
+    "the second section is \"Not run.\" and nothing else": true,
+    "no count of small changes or of lines in receipt.md": true,
+    "receipt.sarif has no result": true,
+    "telltale annotations prints nothing": true,
+    "telltale receipt ended with 0": true,
+    "receipt.json is of fail-before's result testsNotice, and has nothing of the other check": true
+   },
+   "result": "met"
+  },
+  {
+   "case": "receipt/fail-before-alone-no-test-notices",
+   "checks made": {
+    "the second section is \"Not run.\" and nothing else": true,
+    "no count of small changes or of lines in receipt.md": true,
+    "receipt.sarif has no result": true,
+    "telltale annotations prints nothing": true,
+    "telltale receipt ended with 0": true,
+    "receipt.json is of fail-before's result noTestNotices, and has nothing of the other check": true
+   },
+   "result": "met"
+  },
+  {
+   "case": "receipt/fail-before-alone-does-not-build",
+   "checks made": {
+    "the second section is \"Not run.\" and nothing else": true,
+    "no count of small changes or of lines in receipt.md": true,
+    "receipt.sarif has no result": true,
+    "telltale annotations prints nothing": true,
+    "telltale receipt ended with 0": true,
+    "receipt.json is of fail-before's result doesNotBuildWithoutIt, and has nothing of the other check": true
+   },
+   "result": "met"
+  },
+  {
+   "case": "receipt/fail-before-alone-not-determinable",
+   "checks made": {
+    "the second section is \"Not run.\" and nothing else": true,
+    "no count of small changes or of lines in receipt.md": true,
+    "receipt.sarif has no result": true,
+    "telltale annotations prints nothing": true,
+    "telltale receipt ended with 0": true,
+    "receipt.json is of fail-before's result notDeterminable, and has nothing of the other check": true
+   },
+   "result": "met"
+  }
+ ]
+}

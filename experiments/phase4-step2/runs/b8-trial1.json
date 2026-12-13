@@ -1,0 +1,1753 @@
+{
+ "what": "B8 of experiments/phase4-step2/ACCEPTANCE.md, read from experiments/phase4-step2/github/trial1/ by experiments/phase4-step2/github.py check",
+ "trial": "The runs on GitHub of B8 and B9 of experiments/phase4-step2/ACCEPTANCE.md: two pull requests of the head commit d803ed8 of the branch trial-p4s2-change, one against trial-p4s2-fail-before and one against trial-p4s2-both, each run twice; and the step's own pull request, of d6bd1b7 against main, run once.",
+ "the pull request of fail-before alone": 14,
+ "the other pull request": 15,
+ "how they are told apart": "configuration.json of each attempt: the base branch's .github/telltale.json at the base commit the run's log names, read from git (configuration-from.txt)",
+ "checks each configuration names": {
+  "14": [
+   "fail-before"
+  ],
+  "15": [
+   "fail-before",
+   "mutants"
+  ]
+ },
+ "what says the kept files are of two runs, one for each pull request": {
+  "trial.json names two pull requests of the trial": true,
+  "each pull request has its attempts 1 and 2, and no other": true,
+  "a pull request's two attempts are of one run": true,
+  "the two pull requests' runs are two runs": true,
+  "the four jobs are four": true,
+  "all four are of one head commit": true,
+  "a pull request's two attempts have one base branch and base commit, as run.json and the log give them": true,
+  "the two pull requests' base branches and base commits differ": true,
+  "a pull request's two attempts read one configuration": true,
+  "the two pull requests' comments are not the same comments": true
+ },
+ "this machine's runs, each with the base commit it was made against": {
+  "run1": {
+   "made against the base commit": "d6bd1b7f9b5a842d0c072fbb29ecae3a993634dd",
+   "head commit, as trial.json gives it": "d803ed84d07291bb435e59963b767b77ba24e951",
+   "sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "commit, as its fail-before.json gives it": "d803ed84d07291bb435e59963b767b77ba24e951",
+   "status": "0"
+  },
+  "run2": {
+   "made against the base commit": "d6bd1b7f9b5a842d0c072fbb29ecae3a993634dd",
+   "head commit, as trial.json gives it": "d803ed84d07291bb435e59963b767b77ba24e951",
+   "sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "commit, as its fail-before.json gives it": "d803ed84d07291bb435e59963b767b77ba24e951",
+   "status": "0"
+  },
+  "run3": {
+   "made against the base commit": "95990943e5c6c1e730ad67bd8a8a8192d8733ac3",
+   "head commit, as trial.json gives it": "d803ed84d07291bb435e59963b767b77ba24e951",
+   "sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "commit, as its fail-before.json gives it": "d803ed84d07291bb435e59963b767b77ba24e951",
+   "status": "0"
+  }
+ },
+ "attempts": {
+  "attempt 1": {
+   "pull request 14, attempt 1": {
+    "run": 49025963538,
+    "attempt": 1,
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "head commit": "d803ed84d07291bb435e59963b767b77ba24e951",
+    "base branch": "trial-p4s2-fail-before",
+    "base branch's commit, as the pull request gives it": "95990943e5c6c1e730ad67bd8a8a8192d8733ac3",
+    "base commit, as the log names it": "95990943e5c6c1e730ad67bd8a8a8192d8733ac3",
+    "job": {
+     "id": 150798404405,
+     "started_at": "2026-12-12T21:03:21Z",
+     "completed_at": "2026-12-12T21:07:28Z",
+     "conclusion": "success"
+    },
+    "what says the files are of this attempt": {
+     "run.json is of this attempt": true,
+     "run.json's run has ended": true,
+     "run.json names this pull request": true,
+     "job.json's job is of this attempt": true,
+     "job.json's job is of run.json's head commit": true,
+     "the log checks out the base branch run.json gives for this pull request, then the head commit": true,
+     "every line of the log that names the base commit names the one run.json gives for this pull request": true,
+     "configuration.json was read at that base commit": true,
+     "every line of the log that starts comment.sh names this pull request": true,
+     "every comment is on this pull request": true,
+     "the comment the log says was made or changed is in comments.json": true,
+     "the artifacts are those the job's log says it uploaded, by name and id, of this run and head commit, and the folders kept are theirs": true
+    }
+   },
+   "pull request 15, attempt 1": {
+    "run": 49025971761,
+    "attempt": 1,
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "head commit": "d803ed84d07291bb435e59963b767b77ba24e951",
+    "base branch": "trial-p4s2-both",
+    "base branch's commit, as the pull request gives it": "d6bd1b7f9b5a842d0c072fbb29ecae3a993634dd",
+    "base commit, as the log names it": "d6bd1b7f9b5a842d0c072fbb29ecae3a993634dd",
+    "job": {
+     "id": 150798430736,
+     "started_at": "2026-12-12T21:03:26Z",
+     "completed_at": "2026-12-12T21:08:49Z",
+     "conclusion": "success"
+    },
+    "what says the files are of this attempt": {
+     "run.json is of this attempt": true,
+     "run.json's run has ended": true,
+     "run.json names this pull request": true,
+     "job.json's job is of this attempt": true,
+     "job.json's job is of run.json's head commit": true,
+     "the log checks out the base branch run.json gives for this pull request, then the head commit": true,
+     "every line of the log that names the base commit names the one run.json gives for this pull request": true,
+     "configuration.json was read at that base commit": true,
+     "every line of the log that starts comment.sh names this pull request": true,
+     "every comment is on this pull request": true,
+     "the comment the log says was made or changed is in comments.json": true,
+     "the artifacts are those the job's log says it uploaded, by name and id, of this run and head commit, and the folders kept are theirs": true
+    }
+   },
+   "a": {
+    "read from": "the job's log (log-lines.txt), its start-action and end-action lines of the setup and what the setup prints: GitHub's record of the job's steps lists the setup as the one step 'Set up, from the base branch', and not the steps inside it",
+    "the setup's steps of the mutation tool": {
+     "Look for the mutation tool in the cache": "started, ended skipped",
+     "Build the mutation tool": "started, ended skipped"
+    },
+    "the setup says": "The mutation tool was not asked for, and is not set up.",
+    "lines that name a cache of the mutation tool": [],
+    "made in this run": "Made in this run: telltale.",
+    "the setup's inner steps hold together": true,
+    "verdict": "pass"
+   },
+   "b": {
+    "read from": "the files of the artifacts as downloaded (artifacts/), and artifacts.json's names",
+    "artifacts named": [
+     "telltale-receipt",
+     "telltale-times"
+    ],
+    "files": [
+     "telltale-receipt/fail-before.json",
+     "telltale-receipt/receipt/receipt.json",
+     "telltale-receipt/receipt/receipt.md",
+     "telltale-receipt/receipt/receipt.sarif",
+     "telltale-times/fail-before-times.json"
+    ],
+    "missing of fail-before.json and the receipt": [],
+    "mutants.json": [],
+    "verdict": "pass"
+   },
+   "c": {
+    "read from": "comments.json and the comment's body file, the artifact's receipt/receipt.md and fail-before.json, run.json's head commit and the log's line that names the base commit",
+    "comments": [
+     {
+      "id": 7659866337,
+      "login": "github-actions[bot]",
+      "created_at": "2026-12-12T21:07:21Z",
+      "updated_at": "2026-12-12T21:07:21Z"
+     }
+    ],
+    "what the log of the comment step says, not judged": [
+     "2026-12-12T21:07:21.262472Z Made comment 7659866337"
+    ],
+    "receipt.md": {
+     "compared": "receipt.md made here (telltale receipt --fail-before <the artifact's fail-before.json> --out-dir <a temporary folder>) with the artifact's telltale-receipt/receipt/receipt.md",
+     "made here sha256": "7b3bafd4d744f3f0e23884ef0115ea66d7d9f6c1439a5520713686cee06d6ef5",
+     "artifact's sha256": "7b3bafd4d744f3f0e23884ef0115ea66d7d9f6c1439a5520713686cee06d6ef5",
+     "same bytes": true
+    },
+    "beside it, not judged: receipt.json and receipt.sarif the same bytes as made here": {
+     "receipt.json": true,
+     "receipt.sarif": true
+    },
+    "body": {
+     "compared": "the comment's body (comment-7659866337.md) with what action/comment.sh of this checkout posts from the receipt.md made here, for pull request 14, head d803ed84d07291bb435e59963b767b77ba24e951 and the tool's commit 95990943e5c6c1e730ad67bd8a8a8192d8733ac3 (the base commit the log names), against a stand-in for gh that answers that the pull request has no comment",
+     "comment.sh's sha256": "262d21e5ca51106be2883a0242740bd0c35fcdf8900b4807be160f21c70d51a9",
+     "given sha256": "ef86044d9b1effa6023f96ba3e7cd0ff93d847a6702022cb05111bb1a05592c4",
+     "expected sha256": "ef86044d9b1effa6023f96ba3e7cd0ff93d847a6702022cb05111bb1a05592c4",
+     "same bytes": true
+    },
+    "by github-actions[bot]": true,
+    "verdict": "pass"
+   },
+   "d": {
+    "read from": "the bytes of each fail-before.json: the two runs' artifacts of this attempt and every run of this machine (local/), and which base commit each of those was made against (trial.json's localRuns)",
+    "the runs of this machine made against each pull request's base commit": {
+     "14": [
+      "run3"
+     ],
+     "15": [
+      "run1",
+      "run2"
+     ]
+    },
+    "pairs": [
+     {
+      "first": "pull request 14, attempt 1",
+      "second": "pull request 15, attempt 1",
+      "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "second sha256": "cd5c8b448229e15c00a3764712241fb29f118e221f68192d9765bf81632696bb",
+      "same bytes": false,
+      "what differs": [
+       {
+        "key": "tests.failWithoutIt",
+        "first": [
+         "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()"
+        ],
+        "second": [
+         "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()",
+         "TelltaleCoreTests.TimesTests/shellHoldsTheTimeLimitTheSameWithAClock()"
+        ]
+       }
+      ]
+     },
+     {
+      "first": "pull request 14, attempt 1",
+      "second": "this machine, run1",
+      "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "same bytes": true
+     },
+     {
+      "first": "pull request 14, attempt 1",
+      "second": "this machine, run2",
+      "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "same bytes": true
+     },
+     {
+      "first": "pull request 14, attempt 1",
+      "second": "this machine, run3",
+      "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "same bytes": true
+     },
+     {
+      "first": "pull request 15, attempt 1",
+      "second": "this machine, run1",
+      "first sha256": "cd5c8b448229e15c00a3764712241fb29f118e221f68192d9765bf81632696bb",
+      "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "same bytes": false,
+      "what differs": [
+       {
+        "key": "tests.failWithoutIt",
+        "first": [
+         "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()",
+         "TelltaleCoreTests.TimesTests/shellHoldsTheTimeLimitTheSameWithAClock()"
+        ],
+        "second": [
+         "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()"
+        ]
+       }
+      ]
+     },
+     {
+      "first": "pull request 15, attempt 1",
+      "second": "this machine, run2",
+      "first sha256": "cd5c8b448229e15c00a3764712241fb29f118e221f68192d9765bf81632696bb",
+      "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "same bytes": false,
+      "what differs": [
+       {
+        "key": "tests.failWithoutIt",
+        "first": [
+         "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()",
+         "TelltaleCoreTests.TimesTests/shellHoldsTheTimeLimitTheSameWithAClock()"
+        ],
+        "second": [
+         "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()"
+        ]
+       }
+      ]
+     },
+     {
+      "first": "pull request 15, attempt 1",
+      "second": "this machine, run3",
+      "first sha256": "cd5c8b448229e15c00a3764712241fb29f118e221f68192d9765bf81632696bb",
+      "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "same bytes": false,
+      "what differs": [
+       {
+        "key": "tests.failWithoutIt",
+        "first": [
+         "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()",
+         "TelltaleCoreTests.TimesTests/shellHoldsTheTimeLimitTheSameWithAClock()"
+        ],
+        "second": [
+         "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()"
+        ]
+       }
+      ]
+     },
+     {
+      "first": "this machine, run1",
+      "second": "this machine, run2",
+      "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "same bytes": true
+     },
+     {
+      "first": "this machine, run1",
+      "second": "this machine, run3",
+      "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "same bytes": true
+     },
+     {
+      "first": "this machine, run2",
+      "second": "this machine, run3",
+      "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "same bytes": true
+     }
+    ],
+    "verdict": "fail"
+   },
+   "for comparison, pull request 15": {
+    "a, the mutation tool's steps": {
+     "read from": "the job's log (log-lines.txt), its start-action and end-action lines of the setup and what the setup prints: GitHub's record of the job's steps lists the setup as the one step 'Set up, from the base branch', and not the steps inside it",
+     "the setup's steps of the mutation tool": {
+      "Look for the mutation tool in the cache": "started, ended success",
+      "Build the mutation tool": "started, ended skipped"
+     },
+     "the setup says": null,
+     "lines that name a cache of the mutation tool": [
+      "Cache hit for: swift-mutator-29ed9407-macOS-ARM64-775126a7c505",
+      "Cache restored from key: swift-mutator-29ed9407-macOS-ARM64-775126a7c505",
+      "Cache hit occurred on the primary key swift-mutator-29ed9407-macOS-ARM64-775126a7c505, not saving cache."
+     ],
+     "made in this run": "Made in this run: telltale.",
+     "the setup's inner steps hold together": true,
+     "as the bullet would judge it, which is no verdict here": "fail"
+    },
+    "b, its outputs (mutants.json expected)": {
+     "read from": "the files of the artifacts as downloaded (artifacts/), and artifacts.json's names",
+     "artifacts named": [
+      "telltale-receipt",
+      "telltale-times"
+     ],
+     "files": [
+      "telltale-receipt/fail-before.json",
+      "telltale-receipt/mutants.json",
+      "telltale-receipt/receipt/receipt.json",
+      "telltale-receipt/receipt/receipt.md",
+      "telltale-receipt/receipt/receipt.sarif",
+      "telltale-times/fail-before-times.json"
+     ],
+     "missing of fail-before.json and the receipt": [],
+     "mutants.json": [
+      "telltale-receipt/mutants.json"
+     ],
+     "as the bullet would judge it, which is no verdict here": "pass"
+    },
+    "c, its comment (with --mutants)": {
+     "read from": "comments.json and the comment's body file, the artifact's receipt/receipt.md and fail-before.json, run.json's head commit and the log's line that names the base commit",
+     "comments": [
+      {
+       "id": 7659886126,
+       "login": "github-actions[bot]",
+       "created_at": "2026-12-12T21:08:42Z",
+       "updated_at": "2026-12-12T21:08:42Z"
+      }
+     ],
+     "what the log of the comment step says, not judged": [
+      "2026-12-12T21:08:42.374845Z Made comment 7659886126"
+     ],
+     "receipt.md": {
+      "compared": "receipt.md made here (telltale receipt --fail-before <the artifact's fail-before.json> --mutants <the artifact's mutants.json> --out-dir <a temporary folder>) with the artifact's telltale-receipt/receipt/receipt.md",
+      "made here sha256": "a3e9e7e1c5de4f478f136577f1a3a5008004642a22115a31055c9277db7f0a1d",
+      "artifact's sha256": "a3e9e7e1c5de4f478f136577f1a3a5008004642a22115a31055c9277db7f0a1d",
+      "same bytes": true
+     },
+     "beside it, not judged: receipt.json and receipt.sarif the same bytes as made here": {
+      "receipt.json": true,
+      "receipt.sarif": true
+     },
+     "body": {
+      "compared": "the comment's body (comment-7659886126.md) with what action/comment.sh of this checkout posts from the receipt.md made here, for pull request 15, head d803ed84d07291bb435e59963b767b77ba24e951 and the tool's commit d6bd1b7f9b5a842d0c072fbb29ecae3a993634dd (the base commit the log names), against a stand-in for gh that answers that the pull request has no comment",
+      "comment.sh's sha256": "262d21e5ca51106be2883a0242740bd0c35fcdf8900b4807be160f21c70d51a9",
+      "given sha256": "45fff16bdd883813d8313a8c0a8ab2c8a3cfec2fbebadac8f7c1b87c61735130",
+      "expected sha256": "45fff16bdd883813d8313a8c0a8ab2c8a3cfec2fbebadac8f7c1b87c61735130",
+      "same bytes": true
+     },
+     "by github-actions[bot]": true,
+     "as the bullet would judge it, which is no verdict here": "pass"
+    }
+   }
+  },
+  "attempt 2": {
+   "pull request 14, attempt 2": {
+    "run": 49025963538,
+    "attempt": 2,
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "head commit": "d803ed84d07291bb435e59963b767b77ba24e951",
+    "base branch": "trial-p4s2-fail-before",
+    "base branch's commit, as the pull request gives it": "95990943e5c6c1e730ad67bd8a8a8192d8733ac3",
+    "base commit, as the log names it": "95990943e5c6c1e730ad67bd8a8a8192d8733ac3",
+    "job": {
+     "id": 150800165850,
+     "started_at": "2026-12-12T21:09:18Z",
+     "completed_at": "2026-12-12T21:13:06Z",
+     "conclusion": "success"
+    },
+    "what says the files are of this attempt": {
+     "run.json is of this attempt": true,
+     "run.json's run has ended": true,
+     "run.json names this pull request": true,
+     "job.json's job is of this attempt": true,
+     "job.json's job is of run.json's head commit": true,
+     "the log checks out the base branch run.json gives for this pull request, then the head commit": true,
+     "every line of the log that names the base commit names the one run.json gives for this pull request": true,
+     "configuration.json was read at that base commit": true,
+     "every line of the log that starts comment.sh names this pull request": true,
+     "every comment is on this pull request": true,
+     "the comment the log says was made or changed is in comments.json": true,
+     "the artifacts are those the job's log says it uploaded, by name and id, of this run and head commit, and the folders kept are theirs": true
+    }
+   },
+   "pull request 15, attempt 2": {
+    "run": 49025971761,
+    "attempt": 2,
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "head commit": "d803ed84d07291bb435e59963b767b77ba24e951",
+    "base branch": "trial-p4s2-both",
+    "base branch's commit, as the pull request gives it": "d6bd1b7f9b5a842d0c072fbb29ecae3a993634dd",
+    "base commit, as the log names it": "d6bd1b7f9b5a842d0c072fbb29ecae3a993634dd",
+    "job": {
+     "id": 150800813122,
+     "started_at": "2026-12-12T21:15:44Z",
+     "completed_at": "2026-12-12T21:24:56Z",
+     "conclusion": "success"
+    },
+    "what says the files are of this attempt": {
+     "run.json is of this attempt": true,
+     "run.json's run has ended": true,
+     "run.json names this pull request": true,
+     "job.json's job is of this attempt": true,
+     "job.json's job is of run.json's head commit": true,
+     "the log checks out the base branch run.json gives for this pull request, then the head commit": true,
+     "every line of the log that names the base commit names the one run.json gives for this pull request": true,
+     "configuration.json was read at that base commit": true,
+     "every line of the log that starts comment.sh names this pull request": true,
+     "every comment is on this pull request": true,
+     "the comment the log says was made or changed is in comments.json": true,
+     "the artifacts are those the job's log says it uploaded, by name and id, of this run and head commit, and the folders kept are theirs": true
+    }
+   },
+   "a": {
+    "read from": "the job's log (log-lines.txt), its start-action and end-action lines of the setup and what the setup prints: GitHub's record of the job's steps lists the setup as the one step 'Set up, from the base branch', and not the steps inside it",
+    "the setup's steps of the mutation tool": {
+     "Look for the mutation tool in the cache": "started, ended skipped",
+     "Build the mutation tool": "started, ended skipped"
+    },
+    "the setup says": "The mutation tool was not asked for, and is not set up.",
+    "lines that name a cache of the mutation tool": [],
+    "made in this run": "Made in this run: nothing, the cache had both.",
+    "the setup's inner steps hold together": true,
+    "verdict": "pass"
+   },
+   "b": {
+    "read from": "the files of the artifacts as downloaded (artifacts/), and artifacts.json's names",
+    "artifacts named": [
+     "telltale-receipt",
+     "telltale-times"
+    ],
+    "files": [
+     "telltale-receipt/fail-before.json",
+     "telltale-receipt/receipt/receipt.json",
+     "telltale-receipt/receipt/receipt.md",
+     "telltale-receipt/receipt/receipt.sarif",
+     "telltale-times/fail-before-times.json"
+    ],
+    "missing of fail-before.json and the receipt": [],
+    "mutants.json": [],
+    "verdict": "pass"
+   },
+   "c": {
+    "read from": "comments.json and the comment's body file, the artifact's receipt/receipt.md and fail-before.json, run.json's head commit and the log's line that names the base commit",
+    "comments": [
+     {
+      "id": 7659866337,
+      "login": "github-actions[bot]",
+      "created_at": "2026-12-12T21:07:21Z",
+      "updated_at": "2026-12-12T21:07:21Z"
+     }
+    ],
+    "what the log of the comment step says, not judged": [
+     "2026-12-12T21:12:58.803235Z Changed comment 7659866337"
+    ],
+    "receipt.md": {
+     "compared": "receipt.md made here (telltale receipt --fail-before <the artifact's fail-before.json> --out-dir <a temporary folder>) with the artifact's telltale-receipt/receipt/receipt.md",
+     "made here sha256": "7b3bafd4d744f3f0e23884ef0115ea66d7d9f6c1439a5520713686cee06d6ef5",
+     "artifact's sha256": "7b3bafd4d744f3f0e23884ef0115ea66d7d9f6c1439a5520713686cee06d6ef5",
+     "same bytes": true
+    },
+    "beside it, not judged: receipt.json and receipt.sarif the same bytes as made here": {
+     "receipt.json": true,
+     "receipt.sarif": true
+    },
+    "body": {
+     "compared": "the comment's body (comment-7659866337.md) with what action/comment.sh of this checkout posts from the receipt.md made here, for pull request 14, head d803ed84d07291bb435e59963b767b77ba24e951 and the tool's commit 95990943e5c6c1e730ad67bd8a8a8192d8733ac3 (the base commit the log names), against a stand-in for gh that answers that the pull request has no comment",
+     "comment.sh's sha256": "262d21e5ca51106be2883a0242740bd0c35fcdf8900b4807be160f21c70d51a9",
+     "given sha256": "ef86044d9b1effa6023f96ba3e7cd0ff93d847a6702022cb05111bb1a05592c4",
+     "expected sha256": "ef86044d9b1effa6023f96ba3e7cd0ff93d847a6702022cb05111bb1a05592c4",
+     "same bytes": true
+    },
+    "by github-actions[bot]": true,
+    "verdict": "pass"
+   },
+   "d": {
+    "read from": "the bytes of each fail-before.json: the two runs' artifacts of this attempt and every run of this machine (local/), and which base commit each of those was made against (trial.json's localRuns)",
+    "the runs of this machine made against each pull request's base commit": {
+     "14": [
+      "run3"
+     ],
+     "15": [
+      "run1",
+      "run2"
+     ]
+    },
+    "pairs": [
+     {
+      "first": "pull request 14, attempt 2",
+      "second": "pull request 15, attempt 2",
+      "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "second sha256": "5fb783df696b0b3fce31b2fb054cbb21643dd48b8fb8c42f00ea26bc2a7b5fc8",
+      "same bytes": false,
+      "what differs": [
+       {
+        "key": "filesKept",
+        "first": [
+         {
+          "path": "Tests/TelltaleCoreTests/ParsingTests.swift",
+          "why": "test"
+         }
+        ],
+        "second": []
+       },
+       {
+        "key": "filesPutBack",
+        "first": [
+         "Sources/TelltaleCore/Blame.swift"
+        ],
+        "second": []
+       },
+       {
+        "key": "reason",
+        "first": "(no such key)",
+        "second": "with the change, the project does not build or its tests do not pass (swift test ended with status 1)"
+       },
+       {
+        "key": "result",
+        "first": "testsNotice",
+        "second": "notDeterminable"
+       },
+       {
+        "key": "tests.failWithoutIt",
+        "first": [
+         "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()"
+        ],
+        "second": []
+       },
+       {
+        "key": "tests.passedWithTheChange",
+        "first": 169,
+        "second": 168
+       }
+      ]
+     },
+     {
+      "first": "pull request 14, attempt 2",
+      "second": "this machine, run1",
+      "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "same bytes": true
+     },
+     {
+      "first": "pull request 14, attempt 2",
+      "second": "this machine, run2",
+      "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "same bytes": true
+     },
+     {
+      "first": "pull request 14, attempt 2",
+      "second": "this machine, run3",
+      "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "same bytes": true
+     },
+     {
+      "first": "pull request 15, attempt 2",
+      "second": "this machine, run1",
+      "first sha256": "5fb783df696b0b3fce31b2fb054cbb21643dd48b8fb8c42f00ea26bc2a7b5fc8",
+      "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "same bytes": false,
+      "what differs": [
+       {
+        "key": "filesKept",
+        "first": [],
+        "second": [
+         {
+          "path": "Tests/TelltaleCoreTests/ParsingTests.swift",
+          "why": "test"
+         }
+        ]
+       },
+       {
+        "key": "filesPutBack",
+        "first": [],
+        "second": [
+         "Sources/TelltaleCore/Blame.swift"
+        ]
+       },
+       {
+        "key": "reason",
+        "first": "with the change, the project does not build or its tests do not pass (swift test ended with status 1)",
+        "second": "(no such key)"
+       },
+       {
+        "key": "result",
+        "first": "notDeterminable",
+        "second": "testsNotice"
+       },
+       {
+        "key": "tests.failWithoutIt",
+        "first": [],
+        "second": [
+         "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()"
+        ]
+       },
+       {
+        "key": "tests.passedWithTheChange",
+        "first": 168,
+        "second": 169
+       }
+      ]
+     },
+     {
+      "first": "pull request 15, attempt 2",
+      "second": "this machine, run2",
+      "first sha256": "5fb783df696b0b3fce31b2fb054cbb21643dd48b8fb8c42f00ea26bc2a7b5fc8",
+      "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "same bytes": false,
+      "what differs": [
+       {
+        "key": "filesKept",
+        "first": [],
+        "second": [
+         {
+          "path": "Tests/TelltaleCoreTests/ParsingTests.swift",
+          "why": "test"
+         }
+        ]
+       },
+       {
+        "key": "filesPutBack",
+        "first": [],
+        "second": [
+         "Sources/TelltaleCore/Blame.swift"
+        ]
+       },
+       {
+        "key": "reason",
+        "first": "with the change, the project does not build or its tests do not pass (swift test ended with status 1)",
+        "second": "(no such key)"
+       },
+       {
+        "key": "result",
+        "first": "notDeterminable",
+        "second": "testsNotice"
+       },
+       {
+        "key": "tests.failWithoutIt",
+        "first": [],
+        "second": [
+         "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()"
+        ]
+       },
+       {
+        "key": "tests.passedWithTheChange",
+        "first": 168,
+        "second": 169
+       }
+      ]
+     },
+     {
+      "first": "pull request 15, attempt 2",
+      "second": "this machine, run3",
+      "first sha256": "5fb783df696b0b3fce31b2fb054cbb21643dd48b8fb8c42f00ea26bc2a7b5fc8",
+      "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "same bytes": false,
+      "what differs": [
+       {
+        "key": "filesKept",
+        "first": [],
+        "second": [
+         {
+          "path": "Tests/TelltaleCoreTests/ParsingTests.swift",
+          "why": "test"
+         }
+        ]
+       },
+       {
+        "key": "filesPutBack",
+        "first": [],
+        "second": [
+         "Sources/TelltaleCore/Blame.swift"
+        ]
+       },
+       {
+        "key": "reason",
+        "first": "with the change, the project does not build or its tests do not pass (swift test ended with status 1)",
+        "second": "(no such key)"
+       },
+       {
+        "key": "result",
+        "first": "notDeterminable",
+        "second": "testsNotice"
+       },
+       {
+        "key": "tests.failWithoutIt",
+        "first": [],
+        "second": [
+         "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()"
+        ]
+       },
+       {
+        "key": "tests.passedWithTheChange",
+        "first": 168,
+        "second": 169
+       }
+      ]
+     },
+     {
+      "first": "this machine, run1",
+      "second": "this machine, run2",
+      "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "same bytes": true
+     },
+     {
+      "first": "this machine, run1",
+      "second": "this machine, run3",
+      "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "same bytes": true
+     },
+     {
+      "first": "this machine, run2",
+      "second": "this machine, run3",
+      "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+      "same bytes": true
+     }
+    ],
+    "verdict": "fail"
+   },
+   "for comparison, pull request 15": {
+    "a, the mutation tool's steps": {
+     "read from": "the job's log (log-lines.txt), its start-action and end-action lines of the setup and what the setup prints: GitHub's record of the job's steps lists the setup as the one step 'Set up, from the base branch', and not the steps inside it",
+     "the setup's steps of the mutation tool": {
+      "Look for the mutation tool in the cache": "started, ended success",
+      "Build the mutation tool": "started, ended skipped"
+     },
+     "the setup says": null,
+     "lines that name a cache of the mutation tool": [
+      "Cache hit for: swift-mutator-29ed9407-macOS-ARM64-775126a7c505",
+      "Cache restored from key: swift-mutator-29ed9407-macOS-ARM64-775126a7c505",
+      "Cache hit occurred on the primary key swift-mutator-29ed9407-macOS-ARM64-775126a7c505, not saving cache."
+     ],
+     "made in this run": "Made in this run: nothing, the cache had all three.",
+     "the setup's inner steps hold together": true,
+     "as the bullet would judge it, which is no verdict here": "fail"
+    },
+    "b, its outputs (mutants.json expected)": {
+     "read from": "the files of the artifacts as downloaded (artifacts/), and artifacts.json's names",
+     "artifacts named": [
+      "telltale-receipt",
+      "telltale-times"
+     ],
+     "files": [
+      "telltale-receipt/fail-before.json",
+      "telltale-receipt/mutants.json",
+      "telltale-receipt/receipt/receipt.json",
+      "telltale-receipt/receipt/receipt.md",
+      "telltale-receipt/receipt/receipt.sarif",
+      "telltale-times/fail-before-times.json"
+     ],
+     "missing of fail-before.json and the receipt": [],
+     "mutants.json": [
+      "telltale-receipt/mutants.json"
+     ],
+     "as the bullet would judge it, which is no verdict here": "pass"
+    },
+    "c, its comment (with --mutants)": {
+     "read from": "comments.json and the comment's body file, the artifact's receipt/receipt.md and fail-before.json, run.json's head commit and the log's line that names the base commit",
+     "comments": [
+      {
+       "id": 7659886126,
+       "login": "github-actions[bot]",
+       "created_at": "2026-12-12T21:08:42Z",
+       "updated_at": "2026-12-12T21:24:43Z"
+      }
+     ],
+     "what the log of the comment step says, not judged": [
+      "2026-12-12T21:24:43.783247Z Changed comment 7659886126"
+     ],
+     "receipt.md": {
+      "compared": "receipt.md made here (telltale receipt --fail-before <the artifact's fail-before.json> --mutants <the artifact's mutants.json> --out-dir <a temporary folder>) with the artifact's telltale-receipt/receipt/receipt.md",
+      "made here sha256": "aa5de07f076b21f47472c763d116c49330605f0767e981f87d481416f63904e0",
+      "artifact's sha256": "aa5de07f076b21f47472c763d116c49330605f0767e981f87d481416f63904e0",
+      "same bytes": true
+     },
+     "beside it, not judged: receipt.json and receipt.sarif the same bytes as made here": {
+      "receipt.json": true,
+      "receipt.sarif": true
+     },
+     "body": {
+      "compared": "the comment's body (comment-7659886126.md) with what action/comment.sh of this checkout posts from the receipt.md made here, for pull request 15, head d803ed84d07291bb435e59963b767b77ba24e951 and the tool's commit d6bd1b7f9b5a842d0c072fbb29ecae3a993634dd (the base commit the log names), against a stand-in for gh that answers that the pull request has no comment",
+      "comment.sh's sha256": "262d21e5ca51106be2883a0242740bd0c35fcdf8900b4807be160f21c70d51a9",
+      "given sha256": "6569ddde676a728a9e429d5eb461bad7230f39af4bca954f505e7dec8e04ac43",
+      "expected sha256": "6569ddde676a728a9e429d5eb461bad7230f39af4bca954f505e7dec8e04ac43",
+      "same bytes": true
+     },
+     "by github-actions[bot]": true,
+     "as the bullet would judge it, which is no verdict here": "pass"
+    }
+   }
+  }
+ },
+ "d: every pair of the kept and local fail-before.json": [
+  {
+   "first": "pull request 14, attempt 1",
+   "second": "pull request 14, attempt 2",
+   "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "same bytes": true
+  },
+  {
+   "first": "pull request 14, attempt 1",
+   "second": "pull request 15, attempt 1",
+   "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "second sha256": "cd5c8b448229e15c00a3764712241fb29f118e221f68192d9765bf81632696bb",
+   "same bytes": false,
+   "what differs": [
+    {
+     "key": "tests.failWithoutIt",
+     "first": [
+      "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()"
+     ],
+     "second": [
+      "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()",
+      "TelltaleCoreTests.TimesTests/shellHoldsTheTimeLimitTheSameWithAClock()"
+     ]
+    }
+   ]
+  },
+  {
+   "first": "pull request 14, attempt 1",
+   "second": "pull request 15, attempt 2",
+   "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "second sha256": "5fb783df696b0b3fce31b2fb054cbb21643dd48b8fb8c42f00ea26bc2a7b5fc8",
+   "same bytes": false,
+   "what differs": [
+    {
+     "key": "filesKept",
+     "first": [
+      {
+       "path": "Tests/TelltaleCoreTests/ParsingTests.swift",
+       "why": "test"
+      }
+     ],
+     "second": []
+    },
+    {
+     "key": "filesPutBack",
+     "first": [
+      "Sources/TelltaleCore/Blame.swift"
+     ],
+     "second": []
+    },
+    {
+     "key": "reason",
+     "first": "(no such key)",
+     "second": "with the change, the project does not build or its tests do not pass (swift test ended with status 1)"
+    },
+    {
+     "key": "result",
+     "first": "testsNotice",
+     "second": "notDeterminable"
+    },
+    {
+     "key": "tests.failWithoutIt",
+     "first": [
+      "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()"
+     ],
+     "second": []
+    },
+    {
+     "key": "tests.passedWithTheChange",
+     "first": 169,
+     "second": 168
+    }
+   ]
+  },
+  {
+   "first": "pull request 14, attempt 1",
+   "second": "this machine, run1",
+   "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "same bytes": true
+  },
+  {
+   "first": "pull request 14, attempt 1",
+   "second": "this machine, run2",
+   "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "same bytes": true
+  },
+  {
+   "first": "pull request 14, attempt 1",
+   "second": "this machine, run3",
+   "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "same bytes": true
+  },
+  {
+   "first": "pull request 14, attempt 2",
+   "second": "pull request 15, attempt 1",
+   "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "second sha256": "cd5c8b448229e15c00a3764712241fb29f118e221f68192d9765bf81632696bb",
+   "same bytes": false,
+   "what differs": [
+    {
+     "key": "tests.failWithoutIt",
+     "first": [
+      "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()"
+     ],
+     "second": [
+      "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()",
+      "TelltaleCoreTests.TimesTests/shellHoldsTheTimeLimitTheSameWithAClock()"
+     ]
+    }
+   ]
+  },
+  {
+   "first": "pull request 14, attempt 2",
+   "second": "pull request 15, attempt 2",
+   "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "second sha256": "5fb783df696b0b3fce31b2fb054cbb21643dd48b8fb8c42f00ea26bc2a7b5fc8",
+   "same bytes": false,
+   "what differs": [
+    {
+     "key": "filesKept",
+     "first": [
+      {
+       "path": "Tests/TelltaleCoreTests/ParsingTests.swift",
+       "why": "test"
+      }
+     ],
+     "second": []
+    },
+    {
+     "key": "filesPutBack",
+     "first": [
+      "Sources/TelltaleCore/Blame.swift"
+     ],
+     "second": []
+    },
+    {
+     "key": "reason",
+     "first": "(no such key)",
+     "second": "with the change, the project does not build or its tests do not pass (swift test ended with status 1)"
+    },
+    {
+     "key": "result",
+     "first": "testsNotice",
+     "second": "notDeterminable"
+    },
+    {
+     "key": "tests.failWithoutIt",
+     "first": [
+      "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()"
+     ],
+     "second": []
+    },
+    {
+     "key": "tests.passedWithTheChange",
+     "first": 169,
+     "second": 168
+    }
+   ]
+  },
+  {
+   "first": "pull request 14, attempt 2",
+   "second": "this machine, run1",
+   "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "same bytes": true
+  },
+  {
+   "first": "pull request 14, attempt 2",
+   "second": "this machine, run2",
+   "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "same bytes": true
+  },
+  {
+   "first": "pull request 14, attempt 2",
+   "second": "this machine, run3",
+   "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "same bytes": true
+  },
+  {
+   "first": "pull request 15, attempt 1",
+   "second": "pull request 15, attempt 2",
+   "first sha256": "cd5c8b448229e15c00a3764712241fb29f118e221f68192d9765bf81632696bb",
+   "second sha256": "5fb783df696b0b3fce31b2fb054cbb21643dd48b8fb8c42f00ea26bc2a7b5fc8",
+   "same bytes": false,
+   "what differs": [
+    {
+     "key": "filesKept",
+     "first": [
+      {
+       "path": "Tests/TelltaleCoreTests/ParsingTests.swift",
+       "why": "test"
+      }
+     ],
+     "second": []
+    },
+    {
+     "key": "filesPutBack",
+     "first": [
+      "Sources/TelltaleCore/Blame.swift"
+     ],
+     "second": []
+    },
+    {
+     "key": "reason",
+     "first": "(no such key)",
+     "second": "with the change, the project does not build or its tests do not pass (swift test ended with status 1)"
+    },
+    {
+     "key": "result",
+     "first": "testsNotice",
+     "second": "notDeterminable"
+    },
+    {
+     "key": "tests.failWithoutIt",
+     "first": [
+      "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()",
+      "TelltaleCoreTests.TimesTests/shellHoldsTheTimeLimitTheSameWithAClock()"
+     ],
+     "second": []
+    },
+    {
+     "key": "tests.passedWithTheChange",
+     "first": 169,
+     "second": 168
+    }
+   ]
+  },
+  {
+   "first": "pull request 15, attempt 1",
+   "second": "this machine, run1",
+   "first sha256": "cd5c8b448229e15c00a3764712241fb29f118e221f68192d9765bf81632696bb",
+   "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "same bytes": false,
+   "what differs": [
+    {
+     "key": "tests.failWithoutIt",
+     "first": [
+      "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()",
+      "TelltaleCoreTests.TimesTests/shellHoldsTheTimeLimitTheSameWithAClock()"
+     ],
+     "second": [
+      "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()"
+     ]
+    }
+   ]
+  },
+  {
+   "first": "pull request 15, attempt 1",
+   "second": "this machine, run2",
+   "first sha256": "cd5c8b448229e15c00a3764712241fb29f118e221f68192d9765bf81632696bb",
+   "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "same bytes": false,
+   "what differs": [
+    {
+     "key": "tests.failWithoutIt",
+     "first": [
+      "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()",
+      "TelltaleCoreTests.TimesTests/shellHoldsTheTimeLimitTheSameWithAClock()"
+     ],
+     "second": [
+      "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()"
+     ]
+    }
+   ]
+  },
+  {
+   "first": "pull request 15, attempt 1",
+   "second": "this machine, run3",
+   "first sha256": "cd5c8b448229e15c00a3764712241fb29f118e221f68192d9765bf81632696bb",
+   "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "same bytes": false,
+   "what differs": [
+    {
+     "key": "tests.failWithoutIt",
+     "first": [
+      "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()",
+      "TelltaleCoreTests.TimesTests/shellHoldsTheTimeLimitTheSameWithAClock()"
+     ],
+     "second": [
+      "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()"
+     ]
+    }
+   ]
+  },
+  {
+   "first": "pull request 15, attempt 2",
+   "second": "this machine, run1",
+   "first sha256": "5fb783df696b0b3fce31b2fb054cbb21643dd48b8fb8c42f00ea26bc2a7b5fc8",
+   "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "same bytes": false,
+   "what differs": [
+    {
+     "key": "filesKept",
+     "first": [],
+     "second": [
+      {
+       "path": "Tests/TelltaleCoreTests/ParsingTests.swift",
+       "why": "test"
+      }
+     ]
+    },
+    {
+     "key": "filesPutBack",
+     "first": [],
+     "second": [
+      "Sources/TelltaleCore/Blame.swift"
+     ]
+    },
+    {
+     "key": "reason",
+     "first": "with the change, the project does not build or its tests do not pass (swift test ended with status 1)",
+     "second": "(no such key)"
+    },
+    {
+     "key": "result",
+     "first": "notDeterminable",
+     "second": "testsNotice"
+    },
+    {
+     "key": "tests.failWithoutIt",
+     "first": [],
+     "second": [
+      "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()"
+     ]
+    },
+    {
+     "key": "tests.passedWithTheChange",
+     "first": 168,
+     "second": 169
+    }
+   ]
+  },
+  {
+   "first": "pull request 15, attempt 2",
+   "second": "this machine, run2",
+   "first sha256": "5fb783df696b0b3fce31b2fb054cbb21643dd48b8fb8c42f00ea26bc2a7b5fc8",
+   "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "same bytes": false,
+   "what differs": [
+    {
+     "key": "filesKept",
+     "first": [],
+     "second": [
+      {
+       "path": "Tests/TelltaleCoreTests/ParsingTests.swift",
+       "why": "test"
+      }
+     ]
+    },
+    {
+     "key": "filesPutBack",
+     "first": [],
+     "second": [
+      "Sources/TelltaleCore/Blame.swift"
+     ]
+    },
+    {
+     "key": "reason",
+     "first": "with the change, the project does not build or its tests do not pass (swift test ended with status 1)",
+     "second": "(no such key)"
+    },
+    {
+     "key": "result",
+     "first": "notDeterminable",
+     "second": "testsNotice"
+    },
+    {
+     "key": "tests.failWithoutIt",
+     "first": [],
+     "second": [
+      "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()"
+     ]
+    },
+    {
+     "key": "tests.passedWithTheChange",
+     "first": 168,
+     "second": 169
+    }
+   ]
+  },
+  {
+   "first": "pull request 15, attempt 2",
+   "second": "this machine, run3",
+   "first sha256": "5fb783df696b0b3fce31b2fb054cbb21643dd48b8fb8c42f00ea26bc2a7b5fc8",
+   "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "same bytes": false,
+   "what differs": [
+    {
+     "key": "filesKept",
+     "first": [],
+     "second": [
+      {
+       "path": "Tests/TelltaleCoreTests/ParsingTests.swift",
+       "why": "test"
+      }
+     ]
+    },
+    {
+     "key": "filesPutBack",
+     "first": [],
+     "second": [
+      "Sources/TelltaleCore/Blame.swift"
+     ]
+    },
+    {
+     "key": "reason",
+     "first": "with the change, the project does not build or its tests do not pass (swift test ended with status 1)",
+     "second": "(no such key)"
+    },
+    {
+     "key": "result",
+     "first": "notDeterminable",
+     "second": "testsNotice"
+    },
+    {
+     "key": "tests.failWithoutIt",
+     "first": [],
+     "second": [
+      "TelltaleCoreTests.BlameTests/blamesNoSwitchForTheUnchangedCodeUnderTheChainsElse()"
+     ]
+    },
+    {
+     "key": "tests.passedWithTheChange",
+     "first": 168,
+     "second": 169
+    }
+   ]
+  },
+  {
+   "first": "this machine, run1",
+   "second": "this machine, run2",
+   "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "same bytes": true
+  },
+  {
+   "first": "this machine, run1",
+   "second": "this machine, run3",
+   "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "same bytes": true
+  },
+  {
+   "first": "this machine, run2",
+   "second": "this machine, run3",
+   "first sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "second sha256": "5a5a1548280e0e183fa8cfd48968f6573c3a409374b8d0b6dbe28f2a11fc4434",
+   "same bytes": true
+  }
+ ],
+ "verdicts": {
+  "attempt 1": {
+   "a": "pass",
+   "b": "pass",
+   "c": "pass",
+   "d": "fail"
+  },
+  "attempt 2": {
+   "a": "pass",
+   "b": "pass",
+   "c": "pass",
+   "d": "fail"
+  }
+ },
+ "B8": "fail",
+ "the step's own pull request": [
+  {
+   "pull request": 13,
+   "attempt": 1,
+   "run": 49025912934,
+   "head commit": "d6bd1b7f9b5a842d0c072fbb29ecae3a993634dd",
+   "base branch": "main",
+   "base commit, as the log names it": "b584f073994854c711c36a79b16c4ccd0dab49d8",
+   "verdict": "none is asked of it: the mixed case of a workflow of after the step with a base branch of before it",
+   "warnings": [
+    "##[warning]Unexpected input(s) 'mutation-tool', valid inputs are ['']",
+    "##[warning]Unexpected input(s) 'mutation-tool', valid inputs are ['']",
+    "##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/"
+   ],
+   "setup": {
+    "conclusion": "success",
+    "inner steps": [
+     "Say what is pinned: success",
+     "Choose the newest Xcode the runner has, for its SDK: success",
+     "Look for the Swift toolchain in the cache: success",
+     "Install the Swift toolchain: skipped",
+     "Use that toolchain in every step that follows: success",
+     "Say which toolchain this is: success",
+     "Look for the mutation tool in the cache: success",
+     "Build the mutation tool: skipped",
+     "Say what telltale is built from: success",
+     "Look for telltale in the cache: success",
+     "Build telltale: skipped",
+     "Say what was made: success"
+    ],
+    "says": [
+     "The mutation tool is set up: the configuration names mutants, names no checks, is not there, or is not read as checks.sh reads it.",
+     "Made in this run: nothing, the cache had all three.",
+     "telltale is from the cache: a build of the manifests and Sources that b584f073994854c711c36a79b16c4ccd0dab49d8 has.",
+     "telltale is from the cache: a build of the manifests and Sources that b584f073994854c711c36a79b16c4ccd0dab49d8 has. The base of the pull request is b584f073994854c711c36a79b16c4ccd0dab49d8."
+    ]
+   },
+   "checks, as the log gives them": [
+    "telltale mutants ended with status 1",
+    "telltale fail-before ended with status 0",
+    "The receipt is made."
+   ],
+   "outputs": {
+    "fail-before.json": {
+     "result": "doesNotBuildWithoutIt",
+     "reason": null,
+     "sha256": "e91b9cc7fec1ea7ad93e020b30b26e3b104e284fbb2ae0b5f4e6a0e2fe316a78"
+    },
+    "mutants.json": {
+     "status": "nothingJudged",
+     "reason": "the tool's baseline failed (baselineTestFailed) with no compiler error in the copy; see the tool's baseline log in the work folder",
+     "sha256": "49faa6a858bbc885ad58fae711e40c1360451d9f2519ff4eb46f31b2675071f2"
+    }
+   },
+   "a times artifact": {
+    "artifacts named": [
+     "telltale-receipt"
+    ],
+    "telltale-times there": false,
+    "what the upload said": [
+     "With the provided path, there will be 5 files uploaded",
+     "No files were found with the provided path: out/fail-before-times.json. No artifacts will be uploaded."
+    ]
+   },
+   "times": {
+    "read from": "GitHub's record of the job's steps (job.json, to the second), the log's timestamps (log-lines.txt) and the run's times file",
+    "job": {
+     "started": "2026-12-12T21:02:50Z",
+     "completed": "2026-12-12T21:10:29Z",
+     "seconds": 459.0
+    },
+    "steps": [
+     {
+      "number": 1,
+      "name": "Set up job",
+      "conclusion": "success",
+      "started": "2026-12-12T21:02:51Z",
+      "completed": "2026-12-12T21:02:52Z",
+      "seconds": 1.0
+     },
+     {
+      "number": 2,
+      "name": "Check out the base branch, for the tool and the configuration",
+      "conclusion": "success",
+      "started": "2026-12-12T21:02:52Z",
+      "completed": "2026-12-12T21:02:54Z",
+      "seconds": 2.0
+     },
+     {
+      "number": 3,
+      "name": "Check out the pull request's head commit",
+      "conclusion": "success",
+      "started": "2026-12-12T21:02:54Z",
+      "completed": "2026-12-12T21:02:56Z",
+      "seconds": 2.0
+     },
+     {
+      "number": 4,
+      "name": "Look for the setup in the base branch",
+      "conclusion": "success",
+      "started": "2026-12-12T21:02:56Z",
+      "completed": "2026-12-12T21:02:56Z",
+      "seconds": 0.0
+     },
+     {
+      "number": 5,
+      "name": "Read which checks the base branch's configuration names",
+      "conclusion": "success",
+      "started": "2026-12-12T21:02:56Z",
+      "completed": "2026-12-12T21:02:56Z",
+      "seconds": 0.0
+     },
+     {
+      "number": 6,
+      "name": "Set up, from the base branch",
+      "conclusion": "success",
+      "started": "2026-12-12T21:02:56Z",
+      "completed": "2026-12-12T21:03:30Z",
+      "seconds": 34.0
+     },
+     {
+      "number": 7,
+      "name": "Say what no cache had",
+      "conclusion": "skipped",
+      "started": "2026-12-12T21:03:30Z",
+      "completed": "2026-12-12T21:03:30Z",
+      "seconds": 0.0
+     },
+     {
+      "number": 8,
+      "name": "Use the telltale of the setup",
+      "conclusion": "success",
+      "started": "2026-12-12T21:03:30Z",
+      "completed": "2026-12-12T21:03:30Z",
+      "seconds": 0.0
+     },
+     {
+      "number": 9,
+      "name": "Build telltale from the base branch, since its setup does not",
+      "conclusion": "skipped",
+      "started": "2026-12-12T21:03:30Z",
+      "completed": "2026-12-12T21:03:30Z",
+      "seconds": 0.0
+     },
+     {
+      "number": 10,
+      "name": "Run the checks the configuration names and make the receipt",
+      "conclusion": "success",
+      "started": "2026-12-12T21:03:30Z",
+      "completed": "2026-12-12T21:10:18Z",
+      "seconds": 408.0
+     },
+     {
+      "number": 11,
+      "name": "Show the receipt",
+      "conclusion": "success",
+      "started": "2026-12-12T21:10:18Z",
+      "completed": "2026-12-12T21:10:19Z",
+      "seconds": 1.0
+     },
+     {
+      "number": 12,
+      "name": "Mark the lines no test noticed",
+      "conclusion": "success",
+      "started": "2026-12-12T21:10:19Z",
+      "completed": "2026-12-12T21:10:19Z",
+      "seconds": 0.0
+     },
+     {
+      "number": 13,
+      "name": "Post the receipt on the pull request",
+      "conclusion": "success",
+      "started": "2026-12-12T21:10:19Z",
+      "completed": "2026-12-12T21:10:20Z",
+      "seconds": 1.0
+     },
+     {
+      "number": 14,
+      "name": "Keep the receipt and the checks' outputs",
+      "conclusion": "success",
+      "started": "2026-12-12T21:10:20Z",
+      "completed": "2026-12-12T21:10:22Z",
+      "seconds": 2.0
+     },
+     {
+      "number": 15,
+      "name": "Keep the times of fail-before's parts",
+      "conclusion": "success",
+      "started": "2026-12-12T21:10:22Z",
+      "completed": "2026-12-12T21:10:22Z",
+      "seconds": 0.0
+     },
+     {
+      "number": 16,
+      "name": "Keep the logs of a run that failed",
+      "conclusion": "skipped",
+      "started": "2026-12-12T21:10:22Z",
+      "completed": "2026-12-12T21:10:22Z",
+      "seconds": 0.0
+     },
+     {
+      "number": 30,
+      "name": "Post Set up, from the base branch",
+      "conclusion": "success",
+      "started": "2026-12-12T21:10:22Z",
+      "completed": "2026-12-12T21:10:22Z",
+      "seconds": 0.0
+     },
+     {
+      "number": 31,
+      "name": "Post Check out the pull request's head commit",
+      "conclusion": "success",
+      "started": "2026-12-12T21:10:22Z",
+      "completed": "2026-12-12T21:10:23Z",
+      "seconds": 1.0
+     },
+     {
+      "number": 32,
+      "name": "Post Check out the base branch, for the tool and the configuration",
+      "conclusion": "success",
+      "started": "2026-12-12T21:10:23Z",
+      "completed": "2026-12-12T21:10:23Z",
+      "seconds": 0.0
+     },
+     {
+      "number": 33,
+      "name": "Complete job",
+      "conclusion": "success",
+      "started": "2026-12-12T21:10:23Z",
+      "completed": "2026-12-12T21:10:26Z",
+      "seconds": 3.0
+     }
+    ],
+    "setup": {
+     "seconds, from the steps' record": 34.0,
+     "log": {
+      "from": "the line '##[group]Run ./base/action/setup' to the last end-action line of the setup",
+      "seconds": 33.62
+     },
+     "inner steps, each from its start-action line's timestamp to its end-action line's": [
+      {
+       "name": "Say what is pinned",
+       "id": "setup.pins",
+       "started": "2026-12-12T21:02:57.210247",
+       "ended": "2026-12-12T21:02:57.253490",
+       "outcome": "success",
+       "seconds": 0.043,
+       "duration_ms": 43
+      },
+      {
+       "name": "Choose the newest Xcode the runner has, for its SDK",
+       "id": "setup.__run",
+       "started": "2026-12-12T21:02:57.253828",
+       "ended": "2026-12-12T21:02:57.343504",
+       "outcome": "success",
+       "seconds": 0.09,
+       "duration_ms": 89
+      },
+      {
+       "name": "Look for the Swift toolchain in the cache",
+       "id": "setup.swift",
+       "started": "2026-12-12T21:02:57.343772",
+       "ended": "2026-12-12T21:03:22.228496",
+       "outcome": "success",
+       "seconds": 24.885,
+       "duration_ms": 24884
+      },
+      {
+       "name": "Install the Swift toolchain",
+       "id": "setup.__run_2",
+       "started": "2026-12-12T21:03:22.230513",
+       "ended": "2026-12-12T21:03:22.234492",
+       "outcome": "skipped",
+       "seconds": 0.004,
+       "duration_ms": 0
+      },
+      {
+       "name": "Use that toolchain in every step that follows",
+       "id": "setup.__run_3",
+       "started": "2026-12-12T21:03:22.234933",
+       "ended": "2026-12-12T21:03:22.427005",
+       "outcome": "success",
+       "seconds": 0.192,
+       "duration_ms": 191
+      },
+      {
+       "name": "Say which toolchain this is",
+       "id": "setup.toolchain",
+       "started": "2026-12-12T21:03:22.428158",
+       "ended": "2026-12-12T21:03:29.657680",
+       "outcome": "success",
+       "seconds": 7.23,
+       "duration_ms": 7229
+      },
+      {
+       "name": "Look for the mutation tool in the cache",
+       "id": "setup.mutator",
+       "started": "2026-12-12T21:03:29.664037",
+       "ended": "2026-12-12T21:03:30.305580",
+       "outcome": "success",
+       "seconds": 0.642,
+       "duration_ms": 641
+      },
+      {
+       "name": "Build the mutation tool",
+       "id": "setup.__run_4",
+       "started": "2026-12-12T21:03:30.306144",
+       "ended": "2026-12-12T21:03:30.307036",
+       "outcome": "skipped",
+       "seconds": 0.001,
+       "duration_ms": 0
+      },
+      {
+       "name": "Say what telltale is built from",
+       "id": "setup.telltale-source",
+       "started": "2026-12-12T21:03:30.307360",
+       "ended": "2026-12-12T21:03:30.412746",
+       "outcome": "success",
+       "seconds": 0.105,
+       "duration_ms": 105
+      },
+      {
+       "name": "Look for telltale in the cache",
+       "id": "setup.telltale",
+       "started": "2026-12-12T21:03:30.413017",
+       "ended": "2026-12-12T21:03:30.775069",
+       "outcome": "success",
+       "seconds": 0.362,
+       "duration_ms": 361
+      },
+      {
+       "name": "Build telltale",
+       "id": "setup.__run_5",
+       "started": "2026-12-12T21:03:30.775340",
+       "ended": "2026-12-12T21:03:30.776912",
+       "outcome": "skipped",
+       "seconds": 0.002,
+       "duration_ms": 0
+      },
+      {
+       "name": "Say what was made",
+       "id": "setup.made",
+       "started": "2026-12-12T21:03:30.777237",
+       "ended": "2026-12-12T21:03:30.819768",
+       "outcome": "success",
+       "seconds": 0.043,
+       "duration_ms": 42
+      }
+     ],
+     "summed": {
+      "toolchain": 32.311,
+      "mutation tool": 0.643,
+      "telltale": 0.469,
+      "the setup's other steps": 0.176
+     },
+     "the other steps are": [
+      "Choose the newest Xcode the runner has, for its SDK",
+      "Say what is pinned",
+      "Say what was made"
+     ],
+     "log, outside the inner steps": 0.021
+    },
+    "checks": {
+     "seconds, from the steps' record": 408.0,
+     "log": {
+      "the step's 'Run' line": "2026-12-12T21:03:30.877015",
+      "the line of telltale mutants": "telltale mutants ended with status 1",
+      "the line of telltale fail-before": "telltale fail-before ended with status 0"
+     },
+     "mutants": 268.841,
+     "fail-before": 139.103,
+     "the receipt": 0.018,
+     "after 'The receipt is made.', to the next step's 'Run' line": 0.028
+    },
+    "fail-before's parts": "unknown: the artifact telltale-times has no times file that can be read",
+    "checked before the sum is judged": {
+     "the log's lines are in the order of their times": true,
+     "the setup's inner steps": true,
+     "the checks step's lines": true,
+     "the times file": [
+      "the artifact telltale-times has no times file that can be read"
+     ]
+    },
+    "comment": 1.0,
+    "rest": {
+     "seconds": 12.0,
+     "steps": [
+      "1 Set up job: 1.0",
+      "2 Check out the base branch, for the tool and the configuration: 2.0",
+      "3 Check out the pull request's head commit: 2.0",
+      "4 Look for the setup in the base branch: 0.0",
+      "5 Read which checks the base branch's configuration names: 0.0",
+      "7 Say what no cache had: 0.0",
+      "8 Use the telltale of the setup: 0.0",
+      "9 Build telltale from the base branch, since its setup does not: 0.0",
+      "11 Show the receipt: 1.0",
+      "12 Mark the lines no test noticed: 0.0",
+      "14 Keep the receipt and the checks' outputs: 2.0",
+      "15 Keep the times of fail-before's parts: 0.0",
+      "16 Keep the logs of a run that failed: 0.0",
+      "30 Post Set up, from the base branch: 0.0",
+      "31 Post Check out the pull request's head commit: 1.0",
+      "32 Post Check out the base branch, for the tool and the configuration: 0.0",
+      "33 Complete job: 3.0"
+     ]
+    },
+    "sum": {
+     "setup + checks + comment + rest": 455.0,
+     "job": 459.0,
+     "job less the sum": 4.0,
+     "within five seconds": true,
+     "verdict": "unknown",
+     "as read, if what it rests on held": "pass",
+     "why": [
+      "B9 pull request 13, attempt 1: the artifact telltale-times has no times file that can be read"
+     ]
+    },
+    "share of the job, from the steps' record": {
+     "setup": 0.074,
+     "checks step": 0.889,
+     "comment": 0.002,
+     "rest": 0.026
+    },
+    "caches": {
+     "made in this run": "Made in this run: nothing, the cache had all three.",
+     "telltale is from": "telltale is from the cache: a build of the manifests and Sources that b584f073994854c711c36a79b16c4ccd0dab49d8 has.",
+     "restored": [
+      "swift-6.4.2-macOS-ARM64",
+      "swift-mutator-29ed9407-macOS-ARM64-775126a7c505",
+      "telltale-030140c971a8dda1-macOS-ARM64-775126a7c505"
+     ],
+     "not found": [],
+     "saved": [],
+     "not saved, as there was a hit": [
+      "Cache hit occurred on the primary key telltale-030140c971a8dda1-macOS-ARM64-775126a7c505, not saving cache.",
+      "Cache hit occurred on the primary key swift-mutator-29ed9407-macOS-ARM64-775126a7c505, not saving cache.",
+      "Cache hit occurred on the primary key swift-6.4.2-macOS-ARM64, not saving cache."
+     ]
+    }
+   },
+   "what says the files are of this attempt": {
+    "run.json is of this attempt": true,
+    "run.json's run has ended": true,
+    "run.json names this pull request": true,
+    "job.json's job is of this attempt": true,
+    "job.json's job is of run.json's head commit": true,
+    "every line of the log that starts comment.sh names this pull request": true,
+    "every comment is on this pull request": true,
+    "the artifacts are those the job's log says it uploaded, by name and id, of this run and head commit, and the folders kept are theirs": true
+   }
+  }
+ ],
+ "unknown": []
+}

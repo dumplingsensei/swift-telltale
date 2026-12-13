@@ -1,0 +1,183 @@
+{
+ "total_count": 1,
+ "jobs": [
+  {
+   "id": 150834511503,
+   "run_id": 49036410150,
+   "run_attempt": 2,
+   "name": "receipt",
+   "workflow_name": "telltale",
+   "status": "completed",
+   "conclusion": "success",
+   "created_at": "2026-12-12T22:55:34Z",
+   "started_at": "2026-12-12T22:55:37Z",
+   "completed_at": "2026-12-12T23:00:25Z",
+   "head_sha": "037e51b48fae573d72b0488b67cff0dc676e4315",
+   "labels": [
+    "macos-15"
+   ],
+   "steps": [
+    {
+     "number": 1,
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-12T22:55:38Z",
+     "completed_at": "2026-12-12T22:55:39Z"
+    },
+    {
+     "number": 2,
+     "name": "Check out the base branch, for the tool and the configuration",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-12T22:55:39Z",
+     "completed_at": "2026-12-12T22:55:41Z"
+    },
+    {
+     "number": 3,
+     "name": "Check out the pull request's head commit",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-12T22:55:41Z",
+     "completed_at": "2026-12-12T22:55:43Z"
+    },
+    {
+     "number": 4,
+     "name": "Look for the setup in the base branch",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-12T22:55:43Z",
+     "completed_at": "2026-12-12T22:55:43Z"
+    },
+    {
+     "number": 5,
+     "name": "Read which checks the base branch's configuration names",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-12T22:55:43Z",
+     "completed_at": "2026-12-12T22:55:43Z"
+    },
+    {
+     "number": 6,
+     "name": "Set up, from the base branch",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-12T22:55:43Z",
+     "completed_at": "2026-12-12T22:56:34Z"
+    },
+    {
+     "number": 7,
+     "name": "Say what no cache had",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-12-12T22:56:34Z",
+     "completed_at": "2026-12-12T22:56:34Z"
+    },
+    {
+     "number": 8,
+     "name": "Use the telltale of the setup",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-12T22:56:34Z",
+     "completed_at": "2026-12-12T22:56:34Z"
+    },
+    {
+     "number": 9,
+     "name": "Build telltale from the base branch, since its setup does not",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-12-12T22:56:34Z",
+     "completed_at": "2026-12-12T22:56:34Z"
+    },
+    {
+     "number": 10,
+     "name": "Run the checks the configuration names and make the receipt",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-12T22:56:34Z",
+     "completed_at": "2026-12-12T23:00:13Z"
+    },
+    {
+     "number": 11,
+     "name": "Show the receipt",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-12T23:00:13Z",
+     "completed_at": "2026-12-12T23:00:14Z"
+    },
+    {
+     "number": 12,
+     "name": "Mark the lines no test noticed",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-12T23:00:14Z",
+     "completed_at": "2026-12-12T23:00:14Z"
+    },
+    {
+     "number": 13,
+     "name": "Post the receipt on the pull request",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-12T23:00:14Z",
+     "completed_at": "2026-12-12T23:00:15Z"
+    },
+    {
+     "number": 14,
+     "name": "Keep the receipt and the checks' outputs",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-12T23:00:15Z",
+     "completed_at": "2026-12-12T23:00:17Z"
+    },
+    {
+     "number": 15,
+     "name": "Keep the times of fail-before's parts",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-12T23:00:17Z",
+     "completed_at": "2026-12-12T23:00:19Z"
+    },
+    {
+     "number": 16,
+     "name": "Keep the logs of a run that failed",
+     "status": "completed",
+     "conclusion": "skipped",
+     "started_at": "2026-12-12T23:00:19Z",
+     "completed_at": "2026-12-12T23:00:19Z"
+    },
+    {
+     "number": 30,
+     "name": "Post Set up, from the base branch",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-12T23:00:19Z",
+     "completed_at": "2026-12-12T23:00:19Z"
+    },
+    {
+     "number": 31,
+     "name": "Post Check out the pull request's head commit",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-12T23:00:19Z",
+     "completed_at": "2026-12-12T23:00:20Z"
+    },
+    {
+     "number": 32,
+     "name": "Post Check out the base branch, for the tool and the configuration",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-12T23:00:20Z",
+     "completed_at": "2026-12-12T23:00:20Z"
+    },
+    {
+     "number": 33,
+     "name": "Complete job",
+     "status": "completed",
+     "conclusion": "success",
+     "started_at": "2026-12-12T23:00:20Z",
+     "completed_at": "2026-12-12T23:00:22Z"
+    }
+   ]
+  }
+ ]
+}

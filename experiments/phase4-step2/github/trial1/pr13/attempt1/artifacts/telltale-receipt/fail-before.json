@@ -1,0 +1,221 @@
+{
+  "buildErrors" : [
+    "Tests/TelltaleCoreTests/TimesTests.swift:10: cannot find type 'FailBeforeTimes' in scope"
+  ],
+  "commit" : "d6bd1b7f9b5a842d0c072fbb29ecae3a993634dd",
+  "filesKept" : [
+    {
+      "path" : ".github/workflows/pull-request.yml",
+      "why" : "noTarget"
+    },
+    {
+      "path" : ".github/workflows/telltale.yml",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "AGENTS.md",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "PLAN.md",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "README.md",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "Tests/TelltaleCoreTests/TimesTests.swift",
+      "why" : "test"
+    },
+    {
+      "path" : "action/checks.sh",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "action/setup/action.yml",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "experiments/phase4-step2/ACCEPTANCE.md",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "experiments/phase4-step2/check.py",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "experiments/phase4-step2/faults/01-mutants-run-when-not-named.patch",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "experiments/phase4-step2/faults/02-times-change-fail-before-json.patch",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "experiments/phase4-step2/faults/README.md",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "experiments/phase4-step2/runs/b1.txt",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "experiments/phase4-step2/runs/b2-b3.json",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "experiments/phase4-step2/runs/b4.json",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "experiments/phase4-step2/runs/b5.json",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "experiments/phase4-step2/runs/b6-lint.txt",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "experiments/phase4-step2/runs/b7.json",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "experiments/phase4-step2/runs/check.txt",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "experiments/phase4-step2/runs/review.txt",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "regression/expected/receipt/fail-before-alone-does-not-build/annotations",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "regression/expected/receipt/fail-before-alone-does-not-build/exit-status",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "regression/expected/receipt/fail-before-alone-does-not-build/receipt.json",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "regression/expected/receipt/fail-before-alone-does-not-build/receipt.md",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "regression/expected/receipt/fail-before-alone-does-not-build/receipt.sarif",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "regression/expected/receipt/fail-before-alone-no-test-notices/annotations",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "regression/expected/receipt/fail-before-alone-no-test-notices/exit-status",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "regression/expected/receipt/fail-before-alone-no-test-notices/receipt.json",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "regression/expected/receipt/fail-before-alone-no-test-notices/receipt.md",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "regression/expected/receipt/fail-before-alone-no-test-notices/receipt.sarif",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "regression/expected/receipt/fail-before-alone-not-determinable/annotations",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "regression/expected/receipt/fail-before-alone-not-determinable/exit-status",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "regression/expected/receipt/fail-before-alone-not-determinable/receipt.json",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "regression/expected/receipt/fail-before-alone-not-determinable/receipt.md",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "regression/expected/receipt/fail-before-alone-not-determinable/receipt.sarif",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "regression/expected/receipt/fail-before-alone-tests-notice/annotations",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "regression/expected/receipt/fail-before-alone-tests-notice/exit-status",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "regression/expected/receipt/fail-before-alone-tests-notice/receipt.json",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "regression/expected/receipt/fail-before-alone-tests-notice/receipt.md",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "regression/expected/receipt/fail-before-alone-tests-notice/receipt.sarif",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "regression/expected/receipt/fixture/annotations",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "regression/expected/receipt/mixed-line/annotations",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "regression/expected/receipt/p3-comment-only/annotations",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "regression/expected/receipt/p3-source/annotations",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "regression/expected/receipt/p3-tests-only/annotations",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "regression/expected/receipt/p3-text-only/annotations",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "regression/run.py",
+      "why" : "noTarget"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/TelltaleCore/Shell.swift",
+    "Sources/telltale/main.swift"
+  ],
+  "filesRemoved" : [
+    "Sources/TelltaleCore/Times.swift"
+  ],
+  "mergeBase" : "b584f073994854c711c36a79b16c4ccd0dab49d8",
+  "result" : "doesNotBuildWithoutIt",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 168,
+    "passedWithTheChange" : 168,
+    "withTheChange" : 168
+  }
+}

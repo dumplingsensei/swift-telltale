@@ -1,0 +1,61 @@
+{
+  "commit" : "d803ed84d07291bb435e59963b767b77ba24e951",
+  "mergeBase" : "d6bd1b7f9b5a842d0c072fbb29ecae3a993634dd",
+  "schema" : "telltale.receipt/2",
+  "testArguments" : [
+
+  ],
+  "withEachLineChanged" : {
+    "coverageRead" : true,
+    "judged" : true,
+    "lines" : {
+      "blankOrComment" : 6,
+      "changed" : 7,
+      "notDeterminable" : 0,
+      "proven" : 1,
+      "unnoticed" : 0,
+      "withMutants" : 1,
+      "withoutMutants" : 0
+    },
+    "mutants" : {
+      "killed" : 2,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 2
+    },
+    "notDeterminable" : [
+
+    ],
+    "proven" : [
+      {
+        "line" : 55,
+        "path" : "Sources/TelltaleCore/Blame.swift"
+      }
+    ],
+    "unnoticed" : [
+
+    ]
+  },
+  "withoutTheChange" : {
+    "buildErrors" : [
+
+    ],
+    "filesKept" : 0,
+    "filesKeptOfNoTarget" : [
+
+    ],
+    "filesUndone" : 0,
+    "reason" : "with the change, the project does not build or its tests do not pass (swift test ended with status 1)",
+    "result" : "notDeterminable",
+    "tests" : {
+      "failWithoutIt" : [
+
+      ],
+      "notReportedWithoutIt" : 0,
+      "passedWithTheChange" : 168,
+      "withTheChange" : 169
+    }
+  }
+}

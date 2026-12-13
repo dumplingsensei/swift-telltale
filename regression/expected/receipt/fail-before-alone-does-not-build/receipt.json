@@ -1,0 +1,27 @@
+{
+  "commit" : "edc40a6a9a51ce4c9c275386bf3f04e14680c218",
+  "mergeBase" : "7ffded17af7b1840ec85fa1c7c158fdfb4e14523",
+  "schema" : "telltale.receipt/2",
+  "testArguments" : [
+
+  ],
+  "withoutTheChange" : {
+    "buildErrors" : [
+      "Tests/LibTests/LibTests.swift:5: cannot find 'neu' in scope"
+    ],
+    "filesKept" : 1,
+    "filesKeptOfNoTarget" : [
+
+    ],
+    "filesUndone" : 1,
+    "result" : "doesNotBuildWithoutIt",
+    "tests" : {
+      "failWithoutIt" : [
+
+      ],
+      "notReportedWithoutIt" : 3,
+      "passedWithTheChange" : 3,
+      "withTheChange" : 3
+    }
+  }
+}

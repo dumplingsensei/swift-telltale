@@ -1,0 +1,29 @@
+$ .work/tools/actionlint/actionlint -version
+1.7.12
+installed by downloading from release page
+built with go1.26.1 compiler for darwin/arm64
+$ shellcheck --version
+ShellCheck - shell script analysis tool
+version: 0.11.0
+license: GNU General Public License, version 3
+website: https://www.shellcheck.net
+$ .work/tools/actionlint/actionlint .github/workflows/telltale.yml
+(exit status 0)
+$ .work/tools/actionlint/actionlint .github/workflows/pull-request.yml
+.github/workflows/pull-request.yml:59:27: property "workflow_repository" is not defined in object type {check_run_id: number; container: {id: string; network: string}; services: {string => {id: string; network: string; ports: {string => string}}}; status: string} [expression]
+   |
+59 |           REPOSITORY: ${{ job.workflow_repository }}
+   |                           ^~~~~~~~~~~~~~~~~~~~~~~
+.github/workflows/pull-request.yml:60:23: property "workflow_sha" is not defined in object type {check_run_id: number; container: {id: string; network: string}; services: {string => {id: string; network: string; ports: {string => string}}}; status: string} [expression]
+   |
+60 |           COMMIT: ${{ job.workflow_sha }}
+   |                       ^~~~~~~~~~~~~~~~
+(exit status 1)
+$ shellcheck action/*.sh   # action/checks.sh action/comment.sh
+(exit status 0)
+$ .work/tools/actionlint/actionlint   # every workflow, for information; caches-call.yml is not changed by this step
+.github/workflows/caches-call.yml:40:27: property "workflow_repository" is not defined in object type {check_run_id: number; container: {id: string; network: string}; services: {string => {id: string; network: string; ports: {string => string}}}; status: string} [expression]
+.github/workflows/caches-call.yml:41:23: property "workflow_sha" is not defined in object type {check_run_id: number; container: {id: string; network: string}; services: {string => {id: string; network: string; ports: {string => string}}}; status: string} [expression]
+.github/workflows/pull-request.yml:59:27: property "workflow_repository" is not defined in object type {check_run_id: number; container: {id: string; network: string}; services: {string => {id: string; network: string; ports: {string => string}}}; status: string} [expression]
+.github/workflows/pull-request.yml:60:23: property "workflow_sha" is not defined in object type {check_run_id: number; container: {id: string; network: string}; services: {string => {id: string; network: string; ports: {string => string}}}; status: string} [expression]
+(exit status 1)

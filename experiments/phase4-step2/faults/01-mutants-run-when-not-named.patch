@@ -1,0 +1,12 @@
+diff --git a/action/checks.sh b/action/checks.sh
+index 0151ac2..acda4c5 100755
+--- a/action/checks.sh
++++ b/action/checks.sh
+@@ -46,7 +46,6 @@ open(sys.argv[2], "w").write("".join(one + "\n" for one in checks))
+ sys.stdout.write("".join(one + "\0" for one in given))' "$configuration" "$work/checks" > "$work/arguments" 2> "$out/logs/configuration.log" \
+     || { echo "The configuration could not be read: $(tail -1 "$out/logs/configuration.log")"; exit 1; }
+   while IFS= read -r -d '' argument; do arguments+=("$argument"); done < "$work/arguments"
+-  checks=()
+   while IFS= read -r check; do checks+=("$check"); done < "$work/checks"
+ fi
+ # The two run in this order, whatever order the configuration names them in.

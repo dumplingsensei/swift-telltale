@@ -1,5 +1,6 @@
-# Runs telltale's two checks on a pull request of the repository that calls this workflow, and posts the
-# receipt as one comment. It is what telltale.yml does for this repository, for another.
+# Runs telltale's checks on a pull request of the repository that calls this workflow, and posts the
+# receipt as one comment: both checks, or the one that the caller's .github/telltale.json names under
+# "checks". It is what telltale.yml does for this repository, for another.
 #
 # The caller names this file with a commit, and the tool, its scripts and the setup are of that commit:
 #
@@ -94,9 +95,30 @@ jobs:
           path: project
           persist-credentials: false
 
+      # Before the setup, so that it leaves the mutation tool out if the checks do not need it. This step
+      # decides nothing else, and never fails: a configuration that is not there, cannot be read or names
+      # the checks wrongly gives 'true', and checks.sh then says what is wrong and stops the run. It reads
+      # the configuration as checks.sh does. The setup is of the same commit of telltale as this file.
+      - name: Read which checks the base branch's configuration names
+        id: checks
+        run: |
+          mutation_tool=$(python3 -I -c 'import json, sys
+          checks = json.load(open(sys.argv[1])).get("checks", ["mutants", "fail-before"])
+          named = isinstance(checks, list) and len(checks) > 0 and all(one in ("mutants", "fail-before") and checks.count(one) == 1 for one in checks)
+          print("false" if named and "mutants" not in checks else "true")' base/.github/telltale.json 2> /dev/null) || mutation_tool=true
+          [ "$mutation_tool" = false ] || mutation_tool=true
+          echo "mutation-tool=$mutation_tool" >> "$GITHUB_OUTPUT"
+          if [ "$mutation_tool" = false ]; then
+            echo "The configuration names fail-before alone, so the mutation tool is not set up."
+          else
+            echo "The mutation tool is set up: the configuration names mutants, names no checks, is not there, or is not read as checks.sh reads it."
+          fi
+
       - name: Set up, from that commit of telltale
         id: setup
         uses: ./telltale/action/setup
+        with:
+          mutation-tool: ${{ steps.checks.outputs.mutation-tool }}
 
       - name: Say what no cache had
         if: steps.setup.outputs.built != ''
@@ -116,7 +138,7 @@ jobs:
             echo "::notice title=No configuration::$BASE_REF has no .github/telltale.json. The checks run swift test with no arguments."
           fi
 
-      - name: Run the two checks and make the receipt
+      - name: Run the checks the configuration names and make the receipt
         env:
           TELLTALE: ${{ steps.setup.outputs.telltale }}
           MUTATOR: ${{ steps.setup.outputs.swift-mutator }}
@@ -155,6 +177,15 @@ jobs:
             out/mutants.json
             out/fail-before.json
             out/receipt
+          if-no-files-found: ignore
+
+      # Apart from telltale-receipt, which holds the checks' outputs and the receipt, as in telltale.yml.
+      - name: Keep the times of fail-before's parts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: telltale-times
+          path: out/fail-before-times.json
           if-no-files-found: ignore
 
       - name: Keep the logs of a run that failed

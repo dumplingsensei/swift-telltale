@@ -1,0 +1,341 @@
+{
+ "what": "B4 of experiments/phase4-step2/ACCEPTANCE.md, on the made package p3-source of regression/run.py",
+ "script": "action/checks.sh of this checkout; the script of before this step is git show b584f07:action/checks.sh",
+ "telltale": "this checkout's build, through a wrapper that notes each call, for both scripts",
+ "cases": [
+  {
+   "case": "\"checks\": [\"fail-before\"], and nothing at the path of the mutation tool",
+   "beyond ACCEPTANCE.md's list": false,
+   "checks made": {
+    "ends with 0": true,
+    "fail-before.json and the receipt are there": true,
+    "mutants.json is not there": true,
+    "no telltale mutants was started": true,
+    "the second section of receipt.md is \"Not run.\" and nothing else": true,
+    "the receipt is what telltale receipt --fail-before makes of that fail-before.json": true,
+    "fail-before-times.json is there and is a times file": true
+   },
+   "result": "met",
+   "what it did": {
+    "exit status": 0,
+    "telltale started as": [
+     "fail-before",
+     "receipt"
+    ],
+    "stdout": [
+     "telltale mutants was not run: the configuration does not name it among the checks.",
+     "telltale fail-before ended with status 0",
+     "The receipt is made."
+    ],
+    "stderr": [],
+    "files": [
+     "fail-before-times.json",
+     "fail-before.json",
+     "receipt/receipt.json",
+     "receipt/receipt.md",
+     "receipt/receipt.sarif"
+    ]
+   }
+  },
+  {
+   "case": "\"checks\": [\"mutants\"]",
+   "beyond ACCEPTANCE.md's list": false,
+   "checks made": {
+    "ends with 0": true,
+    "mutants.json and the receipt are there": true,
+    "fail-before.json and its times are not there": true,
+    "no telltale fail-before was started": true,
+    "the first section of receipt.md is \"Not run.\" and nothing else": true,
+    "the receipt is what telltale receipt --mutants makes of that mutants.json": true
+   },
+   "result": "met",
+   "what it did": {
+    "exit status": 0,
+    "telltale started as": [
+     "mutants",
+     "receipt"
+    ],
+    "stdout": [
+     "telltale mutants ended with status 0",
+     "telltale fail-before was not run: the configuration does not name it among the checks.",
+     "The receipt is made."
+    ],
+    "stderr": [],
+    "files": [
+     "mutants.json",
+     "receipt/receipt.json",
+     "receipt/receipt.md",
+     "receipt/receipt.sarif"
+    ]
+   }
+  },
+  {
+   "case": "no checks key",
+   "beyond ACCEPTANCE.md's list": false,
+   "checks made": {
+    "ends with 0, as the script of before does": true,
+    "the files are those of the script of before, and fail-before-times.json": true,
+    "each of those of the script of before is the same bytes, but for the hash of the mutation tool's binary": true,
+    "fail-before-times.json is there and is a times file": true,
+    "what it prints is what the script of before prints": true,
+    "telltale was started as by the script of before": true
+   },
+   "result": "met",
+   "what it did": {
+    "exit status": 0,
+    "telltale started as": [
+     "mutants",
+     "fail-before",
+     "receipt"
+    ],
+    "stdout": [
+     "telltale mutants ended with status 0",
+     "telltale fail-before ended with status 0",
+     "The receipt is made."
+    ],
+    "stderr": [],
+    "files": [
+     "fail-before-times.json",
+     "fail-before.json",
+     "mutants.json",
+     "receipt/receipt.json",
+     "receipt/receipt.md",
+     "receipt/receipt.sarif"
+    ]
+   },
+   "what the script of before did": {
+    "exit status": 0,
+    "telltale started as": [
+     "mutants",
+     "fail-before",
+     "receipt"
+    ],
+    "stdout": [
+     "telltale mutants ended with status 0",
+     "telltale fail-before ended with status 0",
+     "The receipt is made."
+    ],
+    "stderr": [],
+    "files": [
+     "fail-before.json",
+     "mutants.json",
+     "receipt/receipt.json",
+     "receipt/receipt.md",
+     "receipt/receipt.sarif"
+    ]
+   }
+  },
+  {
+   "case": "\"checks\": [\"mutants\", \"fail-before\"]",
+   "beyond ACCEPTANCE.md's list": false,
+   "checks made": {
+    "ends with 0, as the script of before does": true,
+    "the files are those of the script of before, and fail-before-times.json": true,
+    "each of those of the script of before is the same bytes, but for the hash of the mutation tool's binary": true,
+    "fail-before-times.json is there and is a times file": true,
+    "what it prints is what the script of before prints": true,
+    "telltale was started as by the script of before": true
+   },
+   "result": "met",
+   "what it did": {
+    "exit status": 0,
+    "telltale started as": [
+     "mutants",
+     "fail-before",
+     "receipt"
+    ],
+    "stdout": [
+     "telltale mutants ended with status 0",
+     "telltale fail-before ended with status 0",
+     "The receipt is made."
+    ],
+    "stderr": [],
+    "files": [
+     "fail-before-times.json",
+     "fail-before.json",
+     "mutants.json",
+     "receipt/receipt.json",
+     "receipt/receipt.md",
+     "receipt/receipt.sarif"
+    ]
+   },
+   "what the script of before did": {
+    "exit status": 0,
+    "telltale started as": [
+     "mutants",
+     "fail-before",
+     "receipt"
+    ],
+    "stdout": [
+     "telltale mutants ended with status 0",
+     "telltale fail-before ended with status 0",
+     "The receipt is made."
+    ],
+    "stderr": [],
+    "files": [
+     "fail-before.json",
+     "mutants.json",
+     "receipt/receipt.json",
+     "receipt/receipt.md",
+     "receipt/receipt.sarif"
+    ]
+   }
+  },
+  {
+   "case": "\"checks\": [\"fail-before\", \"mutants\"]",
+   "beyond ACCEPTANCE.md's list": false,
+   "checks made": {
+    "ends with 0, as the script of before does": true,
+    "the files are those of the script of before, and fail-before-times.json": true,
+    "each of those of the script of before is the same bytes, but for the hash of the mutation tool's binary": true,
+    "fail-before-times.json is there and is a times file": true,
+    "what it prints is what the script of before prints": true,
+    "telltale was started as by the script of before": true
+   },
+   "result": "met",
+   "what it did": {
+    "exit status": 0,
+    "telltale started as": [
+     "mutants",
+     "fail-before",
+     "receipt"
+    ],
+    "stdout": [
+     "telltale mutants ended with status 0",
+     "telltale fail-before ended with status 0",
+     "The receipt is made."
+    ],
+    "stderr": [],
+    "files": [
+     "fail-before-times.json",
+     "fail-before.json",
+     "mutants.json",
+     "receipt/receipt.json",
+     "receipt/receipt.md",
+     "receipt/receipt.sarif"
+    ]
+   },
+   "what the script of before did": {
+    "exit status": 0,
+    "telltale started as": [
+     "mutants",
+     "fail-before",
+     "receipt"
+    ],
+    "stdout": [
+     "telltale mutants ended with status 0",
+     "telltale fail-before ended with status 0",
+     "The receipt is made."
+    ],
+    "stderr": [],
+    "files": [
+     "fail-before.json",
+     "mutants.json",
+     "receipt/receipt.json",
+     "receipt/receipt.md",
+     "receipt/receipt.sarif"
+    ]
+   }
+  },
+  {
+   "case": "\"checks\": [], an empty list",
+   "beyond ACCEPTANCE.md's list": false,
+   "checks made": {
+    "ends with 1": true,
+    "no check was started, nor telltale at all": true,
+    "it says which": true,
+    "it wrote no output": true
+   },
+   "result": "met",
+   "what it did": {
+    "exit status": 1,
+    "telltale started as": [],
+    "stdout": [
+     "The configuration could not be read: checks is an empty list: name mutants, fail-before or both, or leave checks out for both"
+    ],
+    "stderr": [],
+    "files": []
+   }
+  },
+  {
+   "case": "\"checks\": [\"fail-before\", \"coverage\"], a name that is not a check",
+   "beyond ACCEPTANCE.md's list": false,
+   "checks made": {
+    "ends with 1": true,
+    "no check was started, nor telltale at all": true,
+    "it says which": true,
+    "it wrote no output": true
+   },
+   "result": "met",
+   "what it did": {
+    "exit status": 1,
+    "telltale started as": [],
+    "stdout": [
+     "The configuration could not be read: checks names \"coverage\", which is not a check: the checks are mutants and fail-before"
+    ],
+    "stderr": [],
+    "files": []
+   }
+  },
+  {
+   "case": "\"checks\": [\"fail-before\", \"fail-before\"], a check named twice",
+   "beyond ACCEPTANCE.md's list": false,
+   "checks made": {
+    "ends with 1": true,
+    "no check was started, nor telltale at all": true,
+    "it says which": true,
+    "it wrote no output": true
+   },
+   "result": "met",
+   "what it did": {
+    "exit status": 1,
+    "telltale started as": [],
+    "stdout": [
+     "The configuration could not be read: checks names fail-before twice"
+    ],
+    "stderr": [],
+    "files": []
+   }
+  },
+  {
+   "case": "\"checks\": \"fail-before\", a value that is no list",
+   "beyond ACCEPTANCE.md's list": false,
+   "checks made": {
+    "ends with 1": true,
+    "no check was started, nor telltale at all": true,
+    "it says which": true,
+    "it wrote no output": true
+   },
+   "result": "met",
+   "what it did": {
+    "exit status": 1,
+    "telltale started as": [],
+    "stdout": [
+     "The configuration could not be read: checks is not a list: name mutants, fail-before or both in a list, or leave checks out for both"
+    ],
+    "stderr": [],
+    "files": []
+   }
+  },
+  {
+   "case": "\"checks\": [\"mutants\"], and the path of the mutation tool empty",
+   "beyond ACCEPTANCE.md's list": true,
+   "checks made": {
+    "ends with 1": true,
+    "no check was started, nor telltale at all": true,
+    "it says which": true,
+    "it wrote no output": true
+   },
+   "result": "met",
+   "what it did": {
+    "exit status": 1,
+    "telltale started as": [],
+    "stdout": [
+     "mutants is among the checks, and no path of the mutation tool was given."
+    ],
+    "stderr": [],
+    "files": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "id": 49025912934,
+ "name": "telltale",
+ "path": ".github/workflows/telltale.yml",
+ "event": "pull_request",
+ "status": "completed",
+ "conclusion": "success",
+ "run_number": 13,
+ "run_attempt": 1,
+ "head_branch": "phase4-step2",
+ "head_sha": "d6bd1b7f9b5a842d0c072fbb29ecae3a993634dd",
+ "created_at": "2026-12-12T21:02:47Z",
+ "run_started_at": "2026-12-12T21:02:47Z",
+ "updated_at": "2026-12-12T21:10:30Z",
+ "pull_requests": [
+  {
+   "number": 13,
+   "base": {
+    "ref": "main",
+    "sha": "b584f073994854c711c36a79b16c4ccd0dab49d8"
+   },
+   "head": {
+    "ref": "phase4-step2",
+    "sha": "d6bd1b7f9b5a842d0c072fbb29ecae3a993634dd"
+   }
+  }
+ ]
+}

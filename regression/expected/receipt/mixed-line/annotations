@@ -1,0 +1,2 @@
+::warning file=Sources/Lib/Lib.swift,line=5,title=No test noticed a change to this line::With a small change to this line, no test fails. '<' to '<=': no test fails; with nothing changed, code on this line ran. 1 of the 2 changes listed for this line are not determinable
+::warning file=Sources/Lib/Lib.swift,line=18,title=No test noticed a change to this line::With a small change to this line, no test fails. '*' to '/': no test enters the block this is in. 1 of the 2 changes listed for this line are not determinable

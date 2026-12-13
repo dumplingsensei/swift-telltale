@@ -1,0 +1,912 @@
+{
+ "what": "B8 of experiments/phase4-step2/ACCEPTANCE.md, read from experiments/phase4-step2/github/trial2/ by experiments/phase4-step2/github.py check",
+ "trial": "The second trial of B8 of experiments/phase4-step2/ACCEPTANCE.md, with B9's times beside it: two pull requests of the head commit 037e51b of the branch trial2-p4s2-change, 16 against trial2-p4s2-fail-before and 17 against trial2-p4s2-both, each run twice.",
+ "the pull request of fail-before alone": 16,
+ "the other pull request": 17,
+ "how they are told apart": "configuration.json of each attempt: the base branch's .github/telltale.json at the base commit the run's log names, read from git (configuration-from.txt)",
+ "checks each configuration names": {
+  "16": [
+   "fail-before"
+  ],
+  "17": [
+   "fail-before",
+   "mutants"
+  ]
+ },
+ "what says the kept files are of two runs, one for each pull request": {
+  "trial.json names two pull requests of the trial": true,
+  "each pull request has its attempts 1 and 2, and no other": true,
+  "a pull request's two attempts are of one run": true,
+  "the two pull requests' runs are two runs": true,
+  "the four jobs are four": true,
+  "all four are of one head commit": true,
+  "a pull request's two attempts have one base branch and base commit, as run.json and the log give them": true,
+  "the two pull requests' base branches and base commits differ": true,
+  "a pull request's two attempts read one configuration": true,
+  "the two pull requests' comments are not the same comments": true
+ },
+ "this machine's runs, each with the base commit it was made against": {
+  "run1": {
+   "made against the base commit": "dab0428aefd9279ab542906d9f791c6542c83b48",
+   "head commit, as trial.json gives it": "037e51b48fae573d72b0488b67cff0dc676e4315",
+   "sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "commit, as its fail-before.json gives it": "037e51b48fae573d72b0488b67cff0dc676e4315",
+   "status": "0"
+  },
+  "run2": {
+   "made against the base commit": "dab0428aefd9279ab542906d9f791c6542c83b48",
+   "head commit, as trial.json gives it": "037e51b48fae573d72b0488b67cff0dc676e4315",
+   "sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "commit, as its fail-before.json gives it": "037e51b48fae573d72b0488b67cff0dc676e4315",
+   "status": "0"
+  },
+  "run3": {
+   "made against the base commit": "897a17afe027d700cffbcfe017d0d51fc3dc1125",
+   "head commit, as trial.json gives it": "037e51b48fae573d72b0488b67cff0dc676e4315",
+   "sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "commit, as its fail-before.json gives it": "037e51b48fae573d72b0488b67cff0dc676e4315",
+   "status": "0"
+  },
+  "run4": {
+   "made against the base commit": "897a17afe027d700cffbcfe017d0d51fc3dc1125",
+   "head commit, as trial.json gives it": "037e51b48fae573d72b0488b67cff0dc676e4315",
+   "sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "commit, as its fail-before.json gives it": "037e51b48fae573d72b0488b67cff0dc676e4315",
+   "status": "0"
+  }
+ },
+ "attempts": {
+  "attempt 1": {
+   "pull request 16, attempt 1": {
+    "run": 49036410150,
+    "attempt": 1,
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "head commit": "037e51b48fae573d72b0488b67cff0dc676e4315",
+    "base branch": "trial2-p4s2-fail-before",
+    "base branch's commit, as the pull request gives it": "897a17afe027d700cffbcfe017d0d51fc3dc1125",
+    "base commit, as the log names it": "897a17afe027d700cffbcfe017d0d51fc3dc1125",
+    "job": {
+     "id": 150832209287,
+     "started_at": "2026-12-12T22:48:15Z",
+     "completed_at": "2026-12-12T22:54:10Z",
+     "conclusion": "success"
+    },
+    "what says the files are of this attempt": {
+     "run.json is of this attempt": true,
+     "run.json's run has ended": true,
+     "run.json names this pull request": true,
+     "job.json's job is of this attempt": true,
+     "job.json's job is of run.json's head commit": true,
+     "the log checks out the base branch run.json gives for this pull request, then the head commit": true,
+     "every line of the log that names the base commit names the one run.json gives for this pull request": true,
+     "configuration.json was read at that base commit": true,
+     "every line of the log that starts comment.sh names this pull request": true,
+     "every comment is on this pull request": true,
+     "the comment the log says was made or changed is in comments.json": true,
+     "the artifacts are those the job's log says it uploaded, by name and id, of this run and head commit, and the folders kept are theirs": true
+    }
+   },
+   "pull request 17, attempt 1": {
+    "run": 49036414197,
+    "attempt": 1,
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "head commit": "037e51b48fae573d72b0488b67cff0dc676e4315",
+    "base branch": "trial2-p4s2-both",
+    "base branch's commit, as the pull request gives it": "dab0428aefd9279ab542906d9f791c6542c83b48",
+    "base commit, as the log names it": "dab0428aefd9279ab542906d9f791c6542c83b48",
+    "job": {
+     "id": 150832222526,
+     "started_at": "2026-12-12T22:48:24Z",
+     "completed_at": "2026-12-12T22:56:51Z",
+     "conclusion": "success"
+    },
+    "what says the files are of this attempt": {
+     "run.json is of this attempt": true,
+     "run.json's run has ended": true,
+     "run.json names this pull request": true,
+     "job.json's job is of this attempt": true,
+     "job.json's job is of run.json's head commit": true,
+     "the log checks out the base branch run.json gives for this pull request, then the head commit": true,
+     "every line of the log that names the base commit names the one run.json gives for this pull request": true,
+     "configuration.json was read at that base commit": true,
+     "every line of the log that starts comment.sh names this pull request": true,
+     "every comment is on this pull request": true,
+     "the comment the log says was made or changed is in comments.json": true,
+     "the artifacts are those the job's log says it uploaded, by name and id, of this run and head commit, and the folders kept are theirs": true
+    }
+   },
+   "a": {
+    "read from": "the job's log (log-lines.txt), its start-action and end-action lines of the setup and what the setup prints: GitHub's record of the job's steps lists the setup as the one step 'Set up, from the base branch', and not the steps inside it",
+    "the setup's steps of the mutation tool": {
+     "Look for the mutation tool in the cache": "started, ended skipped",
+     "Build the mutation tool": "started, ended skipped"
+    },
+    "the setup says": "The mutation tool was not asked for, and is not set up.",
+    "lines that name a cache of the mutation tool": [],
+    "made in this run": "Made in this run: telltale.",
+    "the setup's inner steps hold together": true,
+    "verdict": "pass"
+   },
+   "b": {
+    "read from": "the files of the artifacts as downloaded (artifacts/), and artifacts.json's names",
+    "artifacts named": [
+     "telltale-times",
+     "telltale-receipt"
+    ],
+    "files": [
+     "telltale-receipt/fail-before.json",
+     "telltale-receipt/receipt/receipt.json",
+     "telltale-receipt/receipt/receipt.md",
+     "telltale-receipt/receipt/receipt.sarif",
+     "telltale-times/fail-before-times.json"
+    ],
+    "missing of fail-before.json and the receipt": [],
+    "mutants.json": [],
+    "verdict": "pass"
+   },
+   "c": {
+    "read from": "comments.json and the comment's body file, the artifact's receipt/receipt.md and fail-before.json, run.json's head commit and the log's line that names the base commit",
+    "comments": [
+     {
+      "id": 7661507298,
+      "login": "github-actions[bot]",
+      "created_at": "2026-12-12T22:54:00Z",
+      "updated_at": "2026-12-12T22:54:00Z"
+     }
+    ],
+    "what the log of the comment step says, not judged": [
+     "2026-12-12T22:53:59.788328Z Made comment 7661507298"
+    ],
+    "receipt.md": {
+     "compared": "receipt.md made here (telltale receipt --fail-before <the artifact's fail-before.json> --out-dir <a temporary folder>) with the artifact's telltale-receipt/receipt/receipt.md",
+     "made here sha256": "719003c5f5a7958d48a10f557100cdda1b26b4290337ed7a89d7da0dedfb854f",
+     "artifact's sha256": "719003c5f5a7958d48a10f557100cdda1b26b4290337ed7a89d7da0dedfb854f",
+     "same bytes": true
+    },
+    "beside it, not judged: receipt.json and receipt.sarif the same bytes as made here": {
+     "receipt.json": true,
+     "receipt.sarif": true
+    },
+    "body": {
+     "compared": "the comment's body (comment-7661507298.md) with what action/comment.sh of this checkout posts from the receipt.md made here, for pull request 16, head 037e51b48fae573d72b0488b67cff0dc676e4315 and the tool's commit 897a17afe027d700cffbcfe017d0d51fc3dc1125 (the base commit the log names), against a stand-in for gh that answers that the pull request has no comment",
+     "comment.sh's sha256": "262d21e5ca51106be2883a0242740bd0c35fcdf8900b4807be160f21c70d51a9",
+     "given sha256": "74ebdab0b489adec493ed6dde65229197a157410230eef662ee36bb9b47ef009",
+     "expected sha256": "74ebdab0b489adec493ed6dde65229197a157410230eef662ee36bb9b47ef009",
+     "same bytes": true
+    },
+    "by github-actions[bot]": true,
+    "verdict": "pass"
+   },
+   "d": {
+    "read from": "the bytes of each fail-before.json: the two runs' artifacts of this attempt and every run of this machine (local/), and which base commit each of those was made against (trial.json's localRuns)",
+    "the runs of this machine made against each pull request's base commit": {
+     "16": [
+      "run3",
+      "run4"
+     ],
+     "17": [
+      "run1",
+      "run2"
+     ]
+    },
+    "pairs": [
+     {
+      "first": "pull request 16, attempt 1",
+      "second": "pull request 17, attempt 1",
+      "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "same bytes": true
+     },
+     {
+      "first": "pull request 16, attempt 1",
+      "second": "this machine, run1",
+      "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "same bytes": true
+     },
+     {
+      "first": "pull request 16, attempt 1",
+      "second": "this machine, run2",
+      "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "same bytes": true
+     },
+     {
+      "first": "pull request 16, attempt 1",
+      "second": "this machine, run3",
+      "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "same bytes": true
+     },
+     {
+      "first": "pull request 16, attempt 1",
+      "second": "this machine, run4",
+      "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "same bytes": true
+     },
+     {
+      "first": "pull request 17, attempt 1",
+      "second": "this machine, run1",
+      "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "same bytes": true
+     },
+     {
+      "first": "pull request 17, attempt 1",
+      "second": "this machine, run2",
+      "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "same bytes": true
+     },
+     {
+      "first": "pull request 17, attempt 1",
+      "second": "this machine, run3",
+      "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "same bytes": true
+     },
+     {
+      "first": "pull request 17, attempt 1",
+      "second": "this machine, run4",
+      "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "same bytes": true
+     },
+     {
+      "first": "this machine, run1",
+      "second": "this machine, run2",
+      "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "same bytes": true
+     },
+     {
+      "first": "this machine, run1",
+      "second": "this machine, run3",
+      "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "same bytes": true
+     },
+     {
+      "first": "this machine, run1",
+      "second": "this machine, run4",
+      "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "same bytes": true
+     },
+     {
+      "first": "this machine, run2",
+      "second": "this machine, run3",
+      "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "same bytes": true
+     },
+     {
+      "first": "this machine, run2",
+      "second": "this machine, run4",
+      "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "same bytes": true
+     },
+     {
+      "first": "this machine, run3",
+      "second": "this machine, run4",
+      "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "same bytes": true
+     }
+    ],
+    "verdict": "pass"
+   },
+   "for comparison, pull request 17": {
+    "a, the mutation tool's steps": {
+     "read from": "the job's log (log-lines.txt), its start-action and end-action lines of the setup and what the setup prints: GitHub's record of the job's steps lists the setup as the one step 'Set up, from the base branch', and not the steps inside it",
+     "the setup's steps of the mutation tool": {
+      "Look for the mutation tool in the cache": "started, ended success",
+      "Build the mutation tool": "started, ended skipped"
+     },
+     "the setup says": null,
+     "lines that name a cache of the mutation tool": [
+      "Cache hit for: swift-mutator-29ed9407-macOS-ARM64-775126a7c505",
+      "Cache restored from key: swift-mutator-29ed9407-macOS-ARM64-775126a7c505",
+      "Cache hit occurred on the primary key swift-mutator-29ed9407-macOS-ARM64-775126a7c505, not saving cache."
+     ],
+     "made in this run": "Made in this run: telltale.",
+     "the setup's inner steps hold together": true,
+     "as the bullet would judge it, which is no verdict here": "fail"
+    },
+    "b, its outputs (mutants.json expected)": {
+     "read from": "the files of the artifacts as downloaded (artifacts/), and artifacts.json's names",
+     "artifacts named": [
+      "telltale-receipt",
+      "telltale-times"
+     ],
+     "files": [
+      "telltale-receipt/fail-before.json",
+      "telltale-receipt/mutants.json",
+      "telltale-receipt/receipt/receipt.json",
+      "telltale-receipt/receipt/receipt.md",
+      "telltale-receipt/receipt/receipt.sarif",
+      "telltale-times/fail-before-times.json"
+     ],
+     "missing of fail-before.json and the receipt": [],
+     "mutants.json": [
+      "telltale-receipt/mutants.json"
+     ],
+     "as the bullet would judge it, which is no verdict here": "pass"
+    },
+    "c, its comment (with --mutants)": {
+     "read from": "comments.json and the comment's body file, the artifact's receipt/receipt.md and fail-before.json, run.json's head commit and the log's line that names the base commit",
+     "comments": [
+      {
+       "id": 7661544408,
+       "login": "github-actions[bot]",
+       "created_at": "2026-12-12T22:56:40Z",
+       "updated_at": "2026-12-12T22:56:40Z"
+      }
+     ],
+     "what the log of the comment step says, not judged": [
+      "2026-12-12T22:56:40.975595Z Made comment 7661544408"
+     ],
+     "receipt.md": {
+      "compared": "receipt.md made here (telltale receipt --fail-before <the artifact's fail-before.json> --mutants <the artifact's mutants.json> --out-dir <a temporary folder>) with the artifact's telltale-receipt/receipt/receipt.md",
+      "made here sha256": "157f134d54b3def086efa31ab8898f946582b1fecc336363a13474abeab1fa8c",
+      "artifact's sha256": "157f134d54b3def086efa31ab8898f946582b1fecc336363a13474abeab1fa8c",
+      "same bytes": true
+     },
+     "beside it, not judged: receipt.json and receipt.sarif the same bytes as made here": {
+      "receipt.json": true,
+      "receipt.sarif": true
+     },
+     "body": {
+      "compared": "the comment's body (comment-7661544408.md) with what action/comment.sh of this checkout posts from the receipt.md made here, for pull request 17, head 037e51b48fae573d72b0488b67cff0dc676e4315 and the tool's commit dab0428aefd9279ab542906d9f791c6542c83b48 (the base commit the log names), against a stand-in for gh that answers that the pull request has no comment",
+      "comment.sh's sha256": "262d21e5ca51106be2883a0242740bd0c35fcdf8900b4807be160f21c70d51a9",
+      "given sha256": "2e176fb3abd732a4f311c47c744ef4399688f976029d3cdc1402b61c13f88445",
+      "expected sha256": "2e176fb3abd732a4f311c47c744ef4399688f976029d3cdc1402b61c13f88445",
+      "same bytes": true
+     },
+     "by github-actions[bot]": true,
+     "as the bullet would judge it, which is no verdict here": "pass"
+    }
+   }
+  },
+  "attempt 2": {
+   "pull request 16, attempt 2": {
+    "run": 49036410150,
+    "attempt": 2,
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "head commit": "037e51b48fae573d72b0488b67cff0dc676e4315",
+    "base branch": "trial2-p4s2-fail-before",
+    "base branch's commit, as the pull request gives it": "897a17afe027d700cffbcfe017d0d51fc3dc1125",
+    "base commit, as the log names it": "897a17afe027d700cffbcfe017d0d51fc3dc1125",
+    "job": {
+     "id": 150834511503,
+     "started_at": "2026-12-12T22:55:37Z",
+     "completed_at": "2026-12-12T23:00:25Z",
+     "conclusion": "success"
+    },
+    "what says the files are of this attempt": {
+     "run.json is of this attempt": true,
+     "run.json's run has ended": true,
+     "run.json names this pull request": true,
+     "job.json's job is of this attempt": true,
+     "job.json's job is of run.json's head commit": true,
+     "the log checks out the base branch run.json gives for this pull request, then the head commit": true,
+     "every line of the log that names the base commit names the one run.json gives for this pull request": true,
+     "configuration.json was read at that base commit": true,
+     "every line of the log that starts comment.sh names this pull request": true,
+     "every comment is on this pull request": true,
+     "the comment the log says was made or changed is in comments.json": true,
+     "the artifacts are those the job's log says it uploaded, by name and id, of this run and head commit, and the folders kept are theirs": true
+    }
+   },
+   "pull request 17, attempt 2": {
+    "run": 49036414197,
+    "attempt": 2,
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "head commit": "037e51b48fae573d72b0488b67cff0dc676e4315",
+    "base branch": "trial2-p4s2-both",
+    "base branch's commit, as the pull request gives it": "dab0428aefd9279ab542906d9f791c6542c83b48",
+    "base commit, as the log names it": "dab0428aefd9279ab542906d9f791c6542c83b48",
+    "job": {
+     "id": 150835097417,
+     "started_at": "2026-12-12T22:57:45Z",
+     "completed_at": "2026-12-12T23:03:48Z",
+     "conclusion": "success"
+    },
+    "what says the files are of this attempt": {
+     "run.json is of this attempt": true,
+     "run.json's run has ended": true,
+     "run.json names this pull request": true,
+     "job.json's job is of this attempt": true,
+     "job.json's job is of run.json's head commit": true,
+     "the log checks out the base branch run.json gives for this pull request, then the head commit": true,
+     "every line of the log that names the base commit names the one run.json gives for this pull request": true,
+     "configuration.json was read at that base commit": true,
+     "every line of the log that starts comment.sh names this pull request": true,
+     "every comment is on this pull request": true,
+     "the comment the log says was made or changed is in comments.json": true,
+     "the artifacts are those the job's log says it uploaded, by name and id, of this run and head commit, and the folders kept are theirs": true
+    }
+   },
+   "a": {
+    "read from": "the job's log (log-lines.txt), its start-action and end-action lines of the setup and what the setup prints: GitHub's record of the job's steps lists the setup as the one step 'Set up, from the base branch', and not the steps inside it",
+    "the setup's steps of the mutation tool": {
+     "Look for the mutation tool in the cache": "started, ended skipped",
+     "Build the mutation tool": "started, ended skipped"
+    },
+    "the setup says": "The mutation tool was not asked for, and is not set up.",
+    "lines that name a cache of the mutation tool": [],
+    "made in this run": "Made in this run: nothing, the cache had both.",
+    "the setup's inner steps hold together": true,
+    "verdict": "pass"
+   },
+   "b": {
+    "read from": "the files of the artifacts as downloaded (artifacts/), and artifacts.json's names",
+    "artifacts named": [
+     "telltale-receipt",
+     "telltale-times"
+    ],
+    "files": [
+     "telltale-receipt/fail-before.json",
+     "telltale-receipt/receipt/receipt.json",
+     "telltale-receipt/receipt/receipt.md",
+     "telltale-receipt/receipt/receipt.sarif",
+     "telltale-times/fail-before-times.json"
+    ],
+    "missing of fail-before.json and the receipt": [],
+    "mutants.json": [],
+    "verdict": "pass"
+   },
+   "c": {
+    "read from": "comments.json and the comment's body file, the artifact's receipt/receipt.md and fail-before.json, run.json's head commit and the log's line that names the base commit",
+    "comments": [
+     {
+      "id": 7661507298,
+      "login": "github-actions[bot]",
+      "created_at": "2026-12-12T22:54:00Z",
+      "updated_at": "2026-12-12T22:54:00Z"
+     }
+    ],
+    "what the log of the comment step says, not judged": [
+     "2026-12-12T23:00:15.876646Z Changed comment 7661507298"
+    ],
+    "receipt.md": {
+     "compared": "receipt.md made here (telltale receipt --fail-before <the artifact's fail-before.json> --out-dir <a temporary folder>) with the artifact's telltale-receipt/receipt/receipt.md",
+     "made here sha256": "719003c5f5a7958d48a10f557100cdda1b26b4290337ed7a89d7da0dedfb854f",
+     "artifact's sha256": "719003c5f5a7958d48a10f557100cdda1b26b4290337ed7a89d7da0dedfb854f",
+     "same bytes": true
+    },
+    "beside it, not judged: receipt.json and receipt.sarif the same bytes as made here": {
+     "receipt.json": true,
+     "receipt.sarif": true
+    },
+    "body": {
+     "compared": "the comment's body (comment-7661507298.md) with what action/comment.sh of this checkout posts from the receipt.md made here, for pull request 16, head 037e51b48fae573d72b0488b67cff0dc676e4315 and the tool's commit 897a17afe027d700cffbcfe017d0d51fc3dc1125 (the base commit the log names), against a stand-in for gh that answers that the pull request has no comment",
+     "comment.sh's sha256": "262d21e5ca51106be2883a0242740bd0c35fcdf8900b4807be160f21c70d51a9",
+     "given sha256": "74ebdab0b489adec493ed6dde65229197a157410230eef662ee36bb9b47ef009",
+     "expected sha256": "74ebdab0b489adec493ed6dde65229197a157410230eef662ee36bb9b47ef009",
+     "same bytes": true
+    },
+    "by github-actions[bot]": true,
+    "verdict": "pass"
+   },
+   "d": {
+    "read from": "the bytes of each fail-before.json: the two runs' artifacts of this attempt and every run of this machine (local/), and which base commit each of those was made against (trial.json's localRuns)",
+    "the runs of this machine made against each pull request's base commit": {
+     "16": [
+      "run3",
+      "run4"
+     ],
+     "17": [
+      "run1",
+      "run2"
+     ]
+    },
+    "pairs": [
+     {
+      "first": "pull request 16, attempt 2",
+      "second": "pull request 17, attempt 2",
+      "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "same bytes": true
+     },
+     {
+      "first": "pull request 16, attempt 2",
+      "second": "this machine, run1",
+      "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "same bytes": true
+     },
+     {
+      "first": "pull request 16, attempt 2",
+      "second": "this machine, run2",
+      "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "same bytes": true
+     },
+     {
+      "first": "pull request 16, attempt 2",
+      "second": "this machine, run3",
+      "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "same bytes": true
+     },
+     {
+      "first": "pull request 16, attempt 2",
+      "second": "this machine, run4",
+      "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "same bytes": true
+     },
+     {
+      "first": "pull request 17, attempt 2",
+      "second": "this machine, run1",
+      "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "same bytes": true
+     },
+     {
+      "first": "pull request 17, attempt 2",
+      "second": "this machine, run2",
+      "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "same bytes": true
+     },
+     {
+      "first": "pull request 17, attempt 2",
+      "second": "this machine, run3",
+      "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "same bytes": true
+     },
+     {
+      "first": "pull request 17, attempt 2",
+      "second": "this machine, run4",
+      "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "same bytes": true
+     },
+     {
+      "first": "this machine, run1",
+      "second": "this machine, run2",
+      "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "same bytes": true
+     },
+     {
+      "first": "this machine, run1",
+      "second": "this machine, run3",
+      "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "same bytes": true
+     },
+     {
+      "first": "this machine, run1",
+      "second": "this machine, run4",
+      "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "same bytes": true
+     },
+     {
+      "first": "this machine, run2",
+      "second": "this machine, run3",
+      "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "same bytes": true
+     },
+     {
+      "first": "this machine, run2",
+      "second": "this machine, run4",
+      "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "same bytes": true
+     },
+     {
+      "first": "this machine, run3",
+      "second": "this machine, run4",
+      "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+      "same bytes": true
+     }
+    ],
+    "verdict": "pass"
+   },
+   "for comparison, pull request 17": {
+    "a, the mutation tool's steps": {
+     "read from": "the job's log (log-lines.txt), its start-action and end-action lines of the setup and what the setup prints: GitHub's record of the job's steps lists the setup as the one step 'Set up, from the base branch', and not the steps inside it",
+     "the setup's steps of the mutation tool": {
+      "Look for the mutation tool in the cache": "started, ended success",
+      "Build the mutation tool": "started, ended skipped"
+     },
+     "the setup says": null,
+     "lines that name a cache of the mutation tool": [
+      "Cache hit for: swift-mutator-29ed9407-macOS-ARM64-775126a7c505",
+      "Cache restored from key: swift-mutator-29ed9407-macOS-ARM64-775126a7c505",
+      "Cache hit occurred on the primary key swift-mutator-29ed9407-macOS-ARM64-775126a7c505, not saving cache."
+     ],
+     "made in this run": "Made in this run: nothing, the cache had all three.",
+     "the setup's inner steps hold together": true,
+     "as the bullet would judge it, which is no verdict here": "fail"
+    },
+    "b, its outputs (mutants.json expected)": {
+     "read from": "the files of the artifacts as downloaded (artifacts/), and artifacts.json's names",
+     "artifacts named": [
+      "telltale-times",
+      "telltale-receipt"
+     ],
+     "files": [
+      "telltale-receipt/fail-before.json",
+      "telltale-receipt/mutants.json",
+      "telltale-receipt/receipt/receipt.json",
+      "telltale-receipt/receipt/receipt.md",
+      "telltale-receipt/receipt/receipt.sarif",
+      "telltale-times/fail-before-times.json"
+     ],
+     "missing of fail-before.json and the receipt": [],
+     "mutants.json": [
+      "telltale-receipt/mutants.json"
+     ],
+     "as the bullet would judge it, which is no verdict here": "pass"
+    },
+    "c, its comment (with --mutants)": {
+     "read from": "comments.json and the comment's body file, the artifact's receipt/receipt.md and fail-before.json, run.json's head commit and the log's line that names the base commit",
+     "comments": [
+      {
+       "id": 7661544408,
+       "login": "github-actions[bot]",
+       "created_at": "2026-12-12T22:56:40Z",
+       "updated_at": "2026-12-12T22:56:40Z"
+      }
+     ],
+     "what the log of the comment step says, not judged": [
+      "2026-12-12T23:03:40.586383Z Changed comment 7661544408"
+     ],
+     "receipt.md": {
+      "compared": "receipt.md made here (telltale receipt --fail-before <the artifact's fail-before.json> --mutants <the artifact's mutants.json> --out-dir <a temporary folder>) with the artifact's telltale-receipt/receipt/receipt.md",
+      "made here sha256": "157f134d54b3def086efa31ab8898f946582b1fecc336363a13474abeab1fa8c",
+      "artifact's sha256": "157f134d54b3def086efa31ab8898f946582b1fecc336363a13474abeab1fa8c",
+      "same bytes": true
+     },
+     "beside it, not judged: receipt.json and receipt.sarif the same bytes as made here": {
+      "receipt.json": true,
+      "receipt.sarif": true
+     },
+     "body": {
+      "compared": "the comment's body (comment-7661544408.md) with what action/comment.sh of this checkout posts from the receipt.md made here, for pull request 17, head 037e51b48fae573d72b0488b67cff0dc676e4315 and the tool's commit dab0428aefd9279ab542906d9f791c6542c83b48 (the base commit the log names), against a stand-in for gh that answers that the pull request has no comment",
+      "comment.sh's sha256": "262d21e5ca51106be2883a0242740bd0c35fcdf8900b4807be160f21c70d51a9",
+      "given sha256": "2e176fb3abd732a4f311c47c744ef4399688f976029d3cdc1402b61c13f88445",
+      "expected sha256": "2e176fb3abd732a4f311c47c744ef4399688f976029d3cdc1402b61c13f88445",
+      "same bytes": true
+     },
+     "by github-actions[bot]": true,
+     "as the bullet would judge it, which is no verdict here": "pass"
+    }
+   }
+  }
+ },
+ "d: every pair of the kept and local fail-before.json": [
+  {
+   "first": "pull request 16, attempt 1",
+   "second": "pull request 16, attempt 2",
+   "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "same bytes": true
+  },
+  {
+   "first": "pull request 16, attempt 1",
+   "second": "pull request 17, attempt 1",
+   "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "same bytes": true
+  },
+  {
+   "first": "pull request 16, attempt 1",
+   "second": "pull request 17, attempt 2",
+   "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "same bytes": true
+  },
+  {
+   "first": "pull request 16, attempt 1",
+   "second": "this machine, run1",
+   "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "same bytes": true
+  },
+  {
+   "first": "pull request 16, attempt 1",
+   "second": "this machine, run2",
+   "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "same bytes": true
+  },
+  {
+   "first": "pull request 16, attempt 1",
+   "second": "this machine, run3",
+   "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "same bytes": true
+  },
+  {
+   "first": "pull request 16, attempt 1",
+   "second": "this machine, run4",
+   "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "same bytes": true
+  },
+  {
+   "first": "pull request 16, attempt 2",
+   "second": "pull request 17, attempt 1",
+   "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "same bytes": true
+  },
+  {
+   "first": "pull request 16, attempt 2",
+   "second": "pull request 17, attempt 2",
+   "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "same bytes": true
+  },
+  {
+   "first": "pull request 16, attempt 2",
+   "second": "this machine, run1",
+   "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "same bytes": true
+  },
+  {
+   "first": "pull request 16, attempt 2",
+   "second": "this machine, run2",
+   "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "same bytes": true
+  },
+  {
+   "first": "pull request 16, attempt 2",
+   "second": "this machine, run3",
+   "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "same bytes": true
+  },
+  {
+   "first": "pull request 16, attempt 2",
+   "second": "this machine, run4",
+   "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "same bytes": true
+  },
+  {
+   "first": "pull request 17, attempt 1",
+   "second": "pull request 17, attempt 2",
+   "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "same bytes": true
+  },
+  {
+   "first": "pull request 17, attempt 1",
+   "second": "this machine, run1",
+   "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "same bytes": true
+  },
+  {
+   "first": "pull request 17, attempt 1",
+   "second": "this machine, run2",
+   "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "same bytes": true
+  },
+  {
+   "first": "pull request 17, attempt 1",
+   "second": "this machine, run3",
+   "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "same bytes": true
+  },
+  {
+   "first": "pull request 17, attempt 1",
+   "second": "this machine, run4",
+   "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "same bytes": true
+  },
+  {
+   "first": "pull request 17, attempt 2",
+   "second": "this machine, run1",
+   "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "same bytes": true
+  },
+  {
+   "first": "pull request 17, attempt 2",
+   "second": "this machine, run2",
+   "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "same bytes": true
+  },
+  {
+   "first": "pull request 17, attempt 2",
+   "second": "this machine, run3",
+   "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "same bytes": true
+  },
+  {
+   "first": "pull request 17, attempt 2",
+   "second": "this machine, run4",
+   "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "same bytes": true
+  },
+  {
+   "first": "this machine, run1",
+   "second": "this machine, run2",
+   "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "same bytes": true
+  },
+  {
+   "first": "this machine, run1",
+   "second": "this machine, run3",
+   "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "same bytes": true
+  },
+  {
+   "first": "this machine, run1",
+   "second": "this machine, run4",
+   "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "same bytes": true
+  },
+  {
+   "first": "this machine, run2",
+   "second": "this machine, run3",
+   "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "same bytes": true
+  },
+  {
+   "first": "this machine, run2",
+   "second": "this machine, run4",
+   "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "same bytes": true
+  },
+  {
+   "first": "this machine, run3",
+   "second": "this machine, run4",
+   "first sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "second sha256": "3f840fcbddab75d86b74570cec39f9914f64028c0225e41242039d1cbfbdd7cd",
+   "same bytes": true
+  }
+ ],
+ "verdicts": {
+  "attempt 1": {
+   "a": "pass",
+   "b": "pass",
+   "c": "pass",
+   "d": "pass"
+  },
+  "attempt 2": {
+   "a": "pass",
+   "b": "pass",
+   "c": "pass",
+   "d": "pass"
+  }
+ },
+ "B8": "pass",
+ "unknown": [
+  "trial.json names no own pull request of the step"
+ ]
+}
