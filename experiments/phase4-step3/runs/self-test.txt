@@ -1,0 +1,131 @@
+as it should be: the rule: the latest by the time of merging, not by the order listed
+    gave: [90, 100]
+    wanted: [90, 100]
+as it should be: the rule: rows across packages in turn, a package with fewer than 8 leaving no gap
+    gave: 19 rows, [('apple/swift-argument-parser', 90), ('apple/swift-collections', 200), ('swiftlang/swift-markdown', 300), ('apple/swift-argument-parser', 100), ('apple/swift-collections', 201)]...
+    wanted: 19 rows in turn
+as it should be: the rule: the 9th of each package is the pilot, and none for a package with fewer than 9
+    gave: [('apple/swift-argument-parser', 113), ('swiftlang/swift-markdown', 308)]
+    wanted: 113 and 308, pilot rows 1 and 2
+as it should be: the rule: a pull request whose files differ is left out with its reason, and the next is taken
+    gave: {104: 'the files that differ between the merge commit and its first parent are not the files GitHub lists', 106: 'the merge commit and its first parent do not differ: the change had landed before'}
+    wanted: 104 and 106 left out, each with its reason; 108 taken
+as it should be: the rule: more than 10 files, no .swift file under Sources/, another base and too early are passed over
+    gave: []
+    wanted: none
+as it should be: the rule: a renamed file, listed with its previous name, does not make a pull request differ
+    gave: 105 taken: True
+    wanted: taken
+as it should be: the rule: Phase 0's category and step 7 are marked
+    gave: 108 marked A
+    wanted: 108 in Phase 0 with A, 90 not
+as it should be: the rule with git: a rename is the two names in git and in GitHub's list
+    gave: ['Sources/A/new.swift', 'Sources/A/old.swift']
+    wanted: ['Sources/A/new.swift', 'Sources/A/old.swift']
+as it should be: the sheet: each row holds its number, package, pull request with its address, and receipt or reason, and nothing else
+    gave: | 4 | apple/swift-argument-parser | [1004](https://github.com/apple/swift-argument-parser/pull/1004) | no receipt: telltale mutants could not be run. |
+    wanted: row 4: no receipt with its reason
+as it should be: the sheet: Y6 passes on the sheet the harness writes
+    gave: 6 rows, each of only the fields named, and nothing else on the sheet
+    wanted: pass
+as it should be: the sheet: Y6 fails on a sheet with a word more
+    gave: row 2 is not made only of its number, package, pull request and receipt
+    wanted: fail
+as it should be: the sheet: Y6 fails on a sheet with a line more
+    gave: 7 rows on the sheet for 6 rows of the sample
+    wanted: fail
+as it should be: the tallies: with and without the rows the tool was built against
+    gave: 6 and 5 rows
+    wanted: 6 and 5
+as it should be: tally: fewer than 12 rows covered
+    gave: end 1, m 11, largest []
+    wanted: end 1
+as it should be: tally: wrong yes for a quarter or more
+    gave: end 2, m 24, largest []
+    wanted: end 2
+as it should be: tally: act and lean half or more
+    gave: end 3, m 24, largest []
+    wanted: end 3
+as it should be: tally: otherwise, the largest named
+    gave: end 4, m 24, largest ['nothing']
+    wanted: end 4, largest ['nothing']
+as it should be: tally: a tie in the fourth, nothing and unreadable
+    gave: end 4, m 12, largest ['nothing', 'unreadable']
+    wanted: end 4, largest ['nothing', 'unreadable']
+as it should be: tally: a tie of three in the fourth
+    gave: end 4, m 12, largest ['nothing', 'unreadable', 'no receipt']
+    wanted: end 4, largest ['nothing', 'unreadable', 'no receipt']
+as it should be: tally refuses a row with a receipt before the last answered, without an answer
+    gave: refused: rows 3 have a receipt, come before row 24, the last answered, and have no answer
+    wanted: refused
+as it should be: tally refuses a first answer that is not one of the four
+    gave: refused: row 1: 'maybe' is not one of act, lean, nothing, unreadable
+    wanted: refused
+as it should be: tally refuses a second answer that is not one of the three
+    gave: refused: row 1: 'perhaps' is not one of yes, no, not looked
+    wanted: refused
+as it should be: tally refuses act without a note
+    gave: refused: row 1: act, and the note does not name the line or the sentence
+    wanted: refused
+as it should be: tally refuses yes without a note
+    gave: refused: row 1: wrong yes, and the note does not say what
+    wanted: refused
+as it should be: tally refuses an answer for a row without a receipt
+    gave: refused: row 5 has no receipt, and is not sorted
+    wanted: refused
+as it should be: tally refuses an answer for a row not in the sample
+    gave: refused: row 25 is not a row of the sample
+    wanted: refused
+as it should be: tally refuses two answers for one row
+    gave: refused: row 1 has two answers
+    wanted: refused
+as it should be: the limit: a script that does not end, with a child and a process in a group of its own, is ended with both
+    gave: 2 processes noted, 0 left, ended at the limit: True
+    wanted: 2 noted, 0 left
+as it should be: the limit: the row reads no receipt with the limit's reason
+    gave: the checks did not end in 40 minutes
+    wanted: the checks did not end in 40 minutes
+as it should be: a script that ends with 1: no receipt, and the reason is its last line
+    gave: telltale mutants could not be run. Its log is mutants.log, in the logs the run keeps when it fails.
+    wanted: the last line
+as it should be: fail-before a second time where the first names a test: the same bytes, and other bytes
+    gave: True and False
+    wanted: True and False
+as it should be: fail-before is not run again where it names no test; each check's seconds are read
+    gave: second None, seconds {'mutants': 0.012, 'failBefore': 0.002, 'receipt': 0.004}
+    wanted: none, three numbers
+as it should be: a run stopped in row 2: its processes are ended and row 2 has no result
+    gave: status 130, the child gone: True, row 2's result: False
+    wanted: ended, no result for row 2
+as it should be: started again: row 1 is not run again, row 2 is started from nothing, row 3 is run once
+    gave: the stand-in was started for rows ['1', '2', '2', '3']
+    wanted: 1, 2, 2, 3, and row 2's first files gone
+Kept 1 of 1 rows in step/rows.
+as it should be: keep: files with nothing private are kept, with row.json
+    gave: status 0
+    wanted: kept
+as it should be: keep: the name of a manifest for one version of Swift is not taken for an address
+    gave: status 0
+    wanted: kept
+as it should be: keep refuses a path of this machine in receipt.md, naming the file and the field
+    gave: status 1, named: True, kept: False
+    wanted: status 1, named, nothing kept
+as it should be: keep refuses a path in capitals in mutants.json, naming the file and the field
+    gave: status 1, named: True, kept: False
+    wanted: status 1, named, nothing kept
+as it should be: keep refuses an address of e-mail only as JSON decodes it, naming the file and the field
+    gave: status 1, named: True, kept: False
+    wanted: status 1, named, nothing kept
+as it should be: keep refuses a path with JSON's escaped slash, naming the file and the field
+    gave: status 1, named: True, kept: False
+    wanted: status 1, named, nothing kept
+as it should be: keep refuses the host's name in receipt.sarif, naming the file and the field
+    gave: status 1, named: True, kept: False
+    wanted: status 1, named, nothing kept
+as it should be: keep refuses a path under the opt folder in a key, naming the file and the field
+    gave: status 1, named: True, kept: False
+    wanted: status 1, named, nothing kept
+as it should be: keep refuses an address beside a manifest's name, naming the file and the field
+    gave: status 1, named: True, kept: False
+    wanted: status 1, named, nothing kept
+43 of 43 cases as they should be.
