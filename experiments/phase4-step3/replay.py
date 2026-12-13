@@ -44,8 +44,12 @@ with a limit of 40 minutes from its start: at the limit every process of that se
 command in a process group of its own, so the session, and not the group, is what holds them all), and the harness
 sees that none is left before it goes on. The moment each line of the script's standard output arrives is noted, and
 each check's seconds are read from them. A row whose first fail-before.json names a test as failing without the
-change runs `telltale fail-before` a second time with the same base, project and test arguments, a new work folder and
-a limit of 20 minutes, and records whether its output is the first's byte for byte. Then the row's clone and work
+change, or counts fewer tests that passed with the change than tests with the change (tests.passedWithTheChange less
+than tests.withTheChange; Addendum 1 of ACCEPTANCE.md), runs `telltale fail-before` a second time with the same base,
+project and test arguments, a new work folder and a limit of 20 minutes, and records whether its output is the first's
+byte for byte. result.json and row.json record whether the rule called for a second run and why, or that the rule
+could not be read from the output (none, or a field missing or of another type): no second run is made then, and that
+is not counted as none needed. Then the row's clone and work
 folders are removed; its outputs and logs stay in .work/phase4-step3/<sample|pilot>/<NN>/, and result.json is written
 there last. A row with a result.json is not run again; a row without one is started again from nothing. Before the
 first run of anything, and after each run, the checked-out commit and `git status --porcelain` of each clone under
@@ -681,9 +685,57 @@ def check_seconds(lines):
 
 def tests_named(fail_before):
     """The tests a fail-before.json names as failing. Its only list of tests is failWithoutIt: of a run with the change
-    it gives counts and no names."""
-    tests = (fail_before or {}).get("tests") or {}
-    return list(tests.get("failWithoutIt") or [])
+    it gives counts and no names. An output without that list, or with one of another type, names none here;
+    second_run_rule says where that is so."""
+    tests = fail_before.get("tests") if isinstance(fail_before, dict) else None
+    names = tests.get("failWithoutIt") if isinstance(tests, dict) else None
+    return list(names) if isinstance(names, list) else []
+
+
+def whole_number(value):
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def second_run_rule(fail_before):
+    """Whether fail-before runs a second time, by Addendum 1 of ACCEPTANCE.md: where the first fail-before.json names
+    a test as failing without the change (tests.failWithoutIt), or where its count of tests that passed with the change
+    is less than its count of tests with the change (tests.passedWithTheChange < tests.withTheChange). Returns
+    {"runsAgain": True, False or None, "why": text}. None is where the rule could not be read from the output: there is
+    none, or a field it reads is missing or of another type, and neither part that could be read calls for a second
+    run. It is not taken for False."""
+    if not isinstance(fail_before, dict):
+        why = ("the first run wrote no fail-before.json that could be read" if fail_before is None
+               else "the first fail-before.json is not an object")
+        return {"runsAgain": None, "why": f"the rule could not be read from the output: {why}"}
+    tests = fail_before.get("tests")
+    if not isinstance(tests, dict):
+        return {"runsAgain": None, "why": "the rule could not be read from the output: tests is "
+                                          + ("missing" if tests is None else "not an object")}
+    calls, problems, reads = [], [], []
+    names = tests.get("failWithoutIt")
+    if isinstance(names, list):
+        if names:
+            calls.append(f"it names {len(names)} test{'' if len(names) == 1 else 's'} as failing without the change")
+        else:
+            reads.append("it names no test as failing without the change")
+    else:
+        problems.append("tests.failWithoutIt is " + ("missing" if names is None else "not a list"))
+    counted, passed = tests.get("withTheChange"), tests.get("passedWithTheChange")
+    if whole_number(counted) and whole_number(passed):
+        if passed < counted:
+            calls.append(f"{passed} of {counted} tests passed with the change")
+        else:
+            reads.append(f"{passed} of {counted} tests passed with the change")
+    for key, value in (("withTheChange", counted), ("passedWithTheChange", passed)):
+        if not whole_number(value):
+            problems.append(f"tests.{key} is " + ("missing" if value is None else "not a whole number"))
+    unread = f"; the rule could not be read from the rest of the output: {', '.join(problems)}" if problems else ""
+    if calls:
+        return {"runsAgain": True, "why": "; ".join(calls) + unread}
+    if problems:
+        return {"runsAgain": None, "why": f"the rule could not be read from the output: {', '.join(problems)}"
+                                          + (f"; {'; '.join(reads)}" if reads else "")}
+    return {"runsAgain": False, "why": "; ".join(reads)}
 
 
 def read_json(path):
@@ -736,7 +788,8 @@ def run_row(row, folder, settings, scratch, test_arguments, before_file=None):
             settings.make_clone(row, project)
         except CloneFailed as why:
             result.update({"receipt": False, "status": None, "endedAtLimit": False, "seconds": None, "lines": [],
-                           "reason": f"the row's clone could not be made: {why}"})
+                           "reason": f"the row's clone could not be made: {why}",
+                           "secondRule": second_run_rule(None), "second": None})
         else:
             configuration = folder / "configuration.json"
             configuration.write_text(dump({"testArguments": test_arguments}))
@@ -761,9 +814,10 @@ def run_row(row, folder, settings, scratch, test_arguments, before_file=None):
                 result.update({"receipt": False,
                                "reason": f"the script ended with status {first['status']}, which the rule does not name"
                                          + (f"; its last line: {last}" if last else "")})
-            named = tests_named(read_json(folder / "out" / "fail-before.json"))
+            rule = second_run_rule(read_json(folder / "out" / "fail-before.json"))
+            result["secondRule"] = rule
             result["second"] = None
-            if named:
+            if rule["runsAgain"]:
                 second_folder = folder / "second"
                 second_folder.mkdir()
                 command = [str(settings.telltale), "fail-before", "--base", row["firstParent"], "--project",
@@ -917,6 +971,11 @@ def try_one(layout, package, number, tool):
     print(f"Phase 0 recorded first parent {record.get('base', '')[:9]}; the clone gives {parent[:9]}.")
     for name, seconds in (result.get("checkSeconds") or {}).items():
         print(f"  {name}: {seconds} s")
+    rule = result.get("secondRule")
+    if rule:
+        said = {True: "run", False: "not run, the rule does not call for it",
+                None: "not run, the rule could not be read"}[rule["runsAgain"]]
+        print(f"  fail-before a second time: {said} ({rule['why']})")
     if result.get("second"):
         print(f"  fail-before a second time: {result['second']}")
     kept = folder / "kept"
@@ -953,7 +1012,7 @@ def row_counts(row, result, folder):
         "replayedInPhase3Step7": bool(row.get("replayedInPhase3Step7")),
         "receipt": bool(result.get("receipt")), "reason": result.get("reason"),
         "scriptStatus": result.get("status"), "endedAtLimit": bool(result.get("endedAtLimit")),
-        "failBefore": None if fail_before is None else {
+        "failBefore": None if not isinstance(fail_before, dict) else {
             "result": fail_before.get("result"), "reason": fail_before.get("reason"),
             "testsNamed": len(tests_named(fail_before))},
         "withEachLineChanged": None if not each else {
@@ -966,6 +1025,7 @@ def row_counts(row, result, folder):
                     "failBefore": seconds.get("failBefore"), "receipt": seconds.get("receipt")},
         "over446Seconds": result.get("seconds") is not None and result["seconds"] > SLOW,
         "receiptLines": lines, "receiptOver50Lines": None if lines is None else lines > SCREEN,
+        "secondFailBeforeRule": result.get("secondRule"),
         "secondFailBefore": None if not second else {
             "endedInItsLimit": second["endedInItsLimit"], "status": second["status"],
             "wroteOutput": second["wroteOutput"], "sameBytes": second["sameBytes"]},
@@ -1423,8 +1483,9 @@ MADE_UP_RECEIPT = {"withEachLineChanged": {"judged": True,
                                                        "notDeterminable": 1}}}
 
 
-def made_up_fail_before(names=()):
-    return {"result": "testsNotice" if names else "noTestNotices", "tests": {"failWithoutIt": list(names)}}
+def made_up_fail_before(names=(), counted=7, passed=7):
+    return {"result": "testsNotice" if names else "noTestNotices",
+            "tests": {"failWithoutIt": list(names), "withTheChange": counted, "passedWithTheChange": passed}}
 
 
 def stand_in_clone(fixture):
@@ -1603,7 +1664,10 @@ def made_up_counts(number, package, receipt=True, reason=None, built=False):
             "withEachLineChanged": None, "seconds": {"script": 100.0, "mutants": 50.0, "failBefore": 40.0,
                                                      "receipt": 1.0},
             "over446Seconds": False, "receiptLines": 20 if receipt else None,
-            "receiptOver50Lines": False if receipt else None, "secondFailBefore": None}
+            "receiptOver50Lines": False if receipt else None,
+            "secondFailBeforeRule": {"runsAgain": False, "why": "it names no test as failing without the change; "
+                                                                "7 of 7 tests passed with the change"},
+            "secondFailBefore": None}
 
 
 def made_up_rows(count=24, without=()):
@@ -1744,6 +1808,17 @@ def limit_cases(root):
         {"row": 4, "package": PACKAGES[0]["repo"], "pullRequest": 4, "mergeCommit": "m", "firstParent": "p",
          "failBeforeMadeUp": made_up_fail_before(["-[T.T testA]"]), "failBeforeSecond": made_up_fail_before()},
         {"row": 5, "package": PACKAGES[0]["repo"], "pullRequest": 5, "mergeCommit": "m", "firstParent": "p"},
+        # Addendum 1: no test named and fewer passed than there were; the fields missing; fields of another type.
+        {"row": 6, "package": PACKAGES[0]["repo"], "pullRequest": 6, "mergeCommit": "m", "firstParent": "p",
+         "failBeforeMadeUp": made_up_fail_before(counted=7, passed=6)},
+        {"row": 7, "package": PACKAGES[0]["repo"], "pullRequest": 7, "mergeCommit": "m", "firstParent": "p",
+         "failBeforeMadeUp": {"result": "noTestNotices", "tests": {"failWithoutIt": []}}},
+        {"row": 8, "package": PACKAGES[0]["repo"], "pullRequest": 8, "mergeCommit": "m", "firstParent": "p",
+         "failBeforeMadeUp": {"result": "noTestNotices",
+                              "tests": {"failWithoutIt": "-[T.T testA]", "withTheChange": "7",
+                                        "passedWithTheChange": True}}},
+        {"row": 9, "package": PACKAGES[0]["repo"], "pullRequest": 9, "mergeCommit": "m", "firstParent": "p",
+         "failBeforeMadeUp": ["not", "an", "object"]},
     ]
     settings.limit = 30
     results = {one["row"]: run_row(one, layout.set_folder() / folder_name(one), settings, layout.work / "scratch",
@@ -1757,9 +1832,39 @@ def limit_cases(root):
                   f"{(results[3]['second'] or {}).get('sameBytes')} and {(results[4]['second'] or {}).get('sameBytes')}",
                   "True and False"))
     seconds = results[5]["checkSeconds"]
-    cases.append(("fail-before is not run again where it names no test; each check's seconds are read",
-                  results[5]["second"] is None and None not in seconds.values() and results[5]["receipt"] is True,
-                  f"second {results[5]['second']}, seconds {seconds}", "none, three numbers"))
+    cases.append(("fail-before is not run again where it names no test and as many passed as there were; each "
+                  "check's seconds are read",
+                  results[5]["second"] is None and None not in seconds.values() and results[5]["receipt"] is True
+                  and results[5]["secondRule"]["runsAgain"] is False,
+                  f"second {results[5]['second']}, rule {results[5]['secondRule']}, seconds {seconds}",
+                  "none, the rule False, three numbers"))
+    counts = {number: row_counts(one, results[number], layout.set_folder() / folder_name(one))
+              for number, one in ((one["row"], one) for one in rows)}
+
+    def record(number):
+        return counts[number]["secondFailBeforeRule"] or {}
+
+    cases.append(("Addendum 1: a test named, a second run, and row.json says why",
+                  results[3]["second"] is not None and record(3).get("runsAgain") is True
+                  and "names 1 test" in record(3).get("why", ""),
+                  f"second ran: {results[3]['second'] is not None}, row.json {record(3)}",
+                  "ran, runsAgain True, names 1 test"))
+    cases.append(("Addendum 1: no test named and 6 of 7 passed with the change, a second run",
+                  results[6]["second"] is not None and results[6]["second"]["sameBytes"] is True
+                  and record(6).get("runsAgain") is True and "6 of 7 tests passed" in record(6).get("why", ""),
+                  f"second {results[6]['second']}, row.json {record(6)}", "ran, the same bytes, runsAgain True"))
+    unread = [7, 8, 9]
+    cases.append(("Addendum 1: the counts missing, fields of another type, or an output that is no object: no "
+                  "crash, no second run, and the record says the rule could not be read",
+                  all(results[n]["second"] is None and results[n]["secondRule"]["runsAgain"] is None
+                      and record(n).get("runsAgain") is None
+                      and "the rule could not be read" in record(n).get("why", "") for n in unread)
+                  and "tests.withTheChange is missing" in record(7)["why"]
+                  and "tests.failWithoutIt is not a list" in record(8)["why"]
+                  and "tests.passedWithTheChange is not a whole number" in record(8)["why"]
+                  and counts[8]["failBefore"]["testsNamed"] == 0 and counts[9]["failBefore"] is None,
+                  "; ".join(f"row {n}: {record(n)}" for n in unread),
+                  "runsAgain None and 'the rule could not be read' for rows 7, 8 and 9"))
     return cases
 
 

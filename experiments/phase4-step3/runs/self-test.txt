@@ -91,9 +91,18 @@ as it should be: a script that ends with 1: no receipt, and the reason is its la
 as it should be: fail-before a second time where the first names a test: the same bytes, and other bytes
     gave: True and False
     wanted: True and False
-as it should be: fail-before is not run again where it names no test; each check's seconds are read
-    gave: second None, seconds {'mutants': 0.012, 'failBefore': 0.002, 'receipt': 0.004}
-    wanted: none, three numbers
+as it should be: fail-before is not run again where it names no test and as many passed as there were; each check's seconds are read
+    gave: second None, rule {'runsAgain': False, 'why': 'it names no test as failing without the change; 7 of 7 tests passed with the change'}, seconds {'mutants': 0.011, 'failBefore': 0.002, 'receipt': 0.003}
+    wanted: none, the rule False, three numbers
+as it should be: Addendum 1: a test named, a second run, and row.json says why
+    gave: second ran: True, row.json {'runsAgain': True, 'why': 'it names 1 test as failing without the change'}
+    wanted: ran, runsAgain True, names 1 test
+as it should be: Addendum 1: no test named and 6 of 7 passed with the change, a second run
+    gave: second {'ran': True, 'status': 0, 'endedInItsLimit': True, 'seconds': 0.008, 'wroteOutput': True, 'sameBytes': True, 'processesEnded': 0}, row.json {'runsAgain': True, 'why': '6 of 7 tests passed with the change'}
+    wanted: ran, the same bytes, runsAgain True
+as it should be: Addendum 1: the counts missing, fields of another type, or an output that is no object: no crash, no second run, and the record says the rule could not be read
+    gave: row 7: {'runsAgain': None, 'why': 'the rule could not be read from the output: tests.withTheChange is missing, tests.passedWithTheChange is missing; it names no test as failing without the change'}; row 8: {'runsAgain': None, 'why': 'the rule could not be read from the output: tests.failWithoutIt is not a list, tests.withTheChange is not a whole number, tests.passedWithTheChange is not a whole number'}; row 9: {'runsAgain': None, 'why': 'the rule could not be read from the output: the first fail-before.json is not an object'}
+    wanted: runsAgain None and 'the rule could not be read' for rows 7, 8 and 9
 as it should be: a run stopped in row 2: its processes are ended and row 2 has no result
     gave: status 130, the child gone: True, row 2's result: False
     wanted: ended, no result for row 2
@@ -128,4 +137,4 @@ as it should be: keep refuses a path under the opt folder in a key, naming the f
 as it should be: keep refuses an address beside a manifest's name, naming the file and the field
     gave: status 1, named: True, kept: False
     wanted: status 1, named, nothing kept
-43 of 43 cases as they should be.
+46 of 46 cases as they should be.
