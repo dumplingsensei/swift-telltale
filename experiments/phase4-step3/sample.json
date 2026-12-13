@@ -1,0 +1,362 @@
+{
+ "made": "2026-12-13T08:24:24Z",
+ "rule": "experiments/phase4-step3/ACCEPTANCE.md, The sample",
+ "packages": [
+  {
+   "package": "apple/swift-argument-parser",
+   "defaultBranch": "main",
+   "defaultBranchCommit": "56a2bc5f22e05cce8d3dfddda6112bd7aca01141",
+   "rows": 8
+  },
+  {
+   "package": "apple/swift-collections",
+   "defaultBranch": "main",
+   "defaultBranchCommit": "c33ed4ebffe1a598ab71ea1fe0be6d397d1180d0",
+   "rows": 8
+  },
+  {
+   "package": "swiftlang/swift-markdown",
+   "defaultBranch": "main",
+   "defaultBranchCommit": "ea1d88be47afe8a731b3971d7b3fb7a3a6db1a5a",
+   "rows": 8
+  }
+ ],
+ "rows": [
+  {
+   "row": 1,
+   "package": "apple/swift-argument-parser",
+   "pullRequest": 977,
+   "merged": "2026-10-24",
+   "mergeCommit": "38ca4eceb349155836701b88da3e0986eb9d1e1c",
+   "firstParent": "bd10e57565e21be23b144f3770af7f2bfb068ecf",
+   "changedFiles": 4,
+   "phase0": {
+    "inSample": true,
+    "category": "C"
+   },
+   "replayedInPhase3Step7": true
+  },
+  {
+   "row": 2,
+   "package": "apple/swift-collections",
+   "pullRequest": 871,
+   "merged": "2026-12-12",
+   "mergeCommit": "21679ba36538a71e1aa93179bd86ba220938549d",
+   "firstParent": "4f129fc95c3a09ba048b10f89e83ae9c6fb107b9",
+   "changedFiles": 2,
+   "phase0": {
+    "inSample": false,
+    "category": null
+   },
+   "replayedInPhase3Step7": false
+  },
+  {
+   "row": 3,
+   "package": "swiftlang/swift-markdown",
+   "pullRequest": 298,
+   "merged": "2026-11-02",
+   "mergeCommit": "ea1d88be47afe8a731b3971d7b3fb7a3a6db1a5a",
+   "firstParent": "392b73b858efe3dacec0e8a91c6e7fd19af0bb98",
+   "changedFiles": 2,
+   "phase0": {
+    "inSample": true,
+    "category": "A"
+   },
+   "replayedInPhase3Step7": false
+  },
+  {
+   "row": 4,
+   "package": "apple/swift-argument-parser",
+   "pullRequest": 966,
+   "merged": "2026-10-23",
+   "mergeCommit": "714b140bb9ecf46bddb42ba35747a0522c1349f7",
+   "firstParent": "efd239f0055b3d6b6cc122a786c46a0ea8d0235b",
+   "changedFiles": 7,
+   "phase0": {
+    "inSample": true,
+    "category": "A"
+   },
+   "replayedInPhase3Step7": true
+  },
+  {
+   "row": 5,
+   "package": "apple/swift-collections",
+   "pullRequest": 905,
+   "merged": "2026-12-12",
+   "mergeCommit": "83d4c40154e67e44026df95aac7520523f71462f",
+   "firstParent": "b7e7794c173b7d6f4295ba9deb48d0561b50c534",
+   "changedFiles": 4,
+   "phase0": {
+    "inSample": false,
+    "category": null
+   },
+   "replayedInPhase3Step7": false
+  },
+  {
+   "row": 6,
+   "package": "swiftlang/swift-markdown",
+   "pullRequest": 259,
+   "merged": "2026-07-03",
+   "mergeCommit": "f339d8afd712d1e2e207719b163d2003f7a91a36",
+   "firstParent": "2020df0a84f75ff054ad9ea7ce1f1025be6b9dbf",
+   "changedFiles": 2,
+   "phase0": {
+    "inSample": true,
+    "category": "A"
+   },
+   "replayedInPhase3Step7": false
+  },
+  {
+   "row": 7,
+   "package": "apple/swift-argument-parser",
+   "pullRequest": 970,
+   "merged": "2026-09-16",
+   "mergeCommit": "cdc5f0c6e836de848699ae11f6480f2d99ac5ef1",
+   "firstParent": "22ab02ef729bef6ace6c95b9b015287461a2f77a",
+   "changedFiles": 2,
+   "phase0": {
+    "inSample": true,
+    "category": "A"
+   },
+   "replayedInPhase3Step7": false
+  },
+  {
+   "row": 8,
+   "package": "apple/swift-collections",
+   "pullRequest": 894,
+   "merged": "2026-12-12",
+   "mergeCommit": "b7e7794c173b7d6f4295ba9deb48d0561b50c534",
+   "firstParent": "f6e749b62ddc16c1e5f16b33c9be0e437bf6de74",
+   "changedFiles": 2,
+   "phase0": {
+    "inSample": false,
+    "category": null
+   },
+   "replayedInPhase3Step7": false
+  },
+  {
+   "row": 9,
+   "package": "swiftlang/swift-markdown",
+   "pullRequest": 280,
+   "merged": "2026-07-01",
+   "mergeCommit": "2020df0a84f75ff054ad9ea7ce1f1025be6b9dbf",
+   "firstParent": "07ebc9c071b22a5d021031b798c3a84b76281213",
+   "changedFiles": 2,
+   "phase0": {
+    "inSample": true,
+    "category": "A"
+   },
+   "replayedInPhase3Step7": false
+  },
+  {
+   "row": 10,
+   "package": "apple/swift-argument-parser",
+   "pullRequest": 964,
+   "merged": "2026-09-16",
+   "mergeCommit": "22ab02ef729bef6ace6c95b9b015287461a2f77a",
+   "firstParent": "f29e03f4f96125cd930a045b4c17145c7bd5557a",
+   "changedFiles": 2,
+   "phase0": {
+    "inSample": true,
+    "category": "C"
+   },
+   "replayedInPhase3Step7": true
+  },
+  {
+   "row": 11,
+   "package": "apple/swift-collections",
+   "pullRequest": 891,
+   "merged": "2026-12-12",
+   "mergeCommit": "41c1305739d3b836364a71aaece96f3d8b6b0136",
+   "firstParent": "c1aa2bba2282bdfb459bb36ae57f8f102521dce0",
+   "changedFiles": 8,
+   "phase0": {
+    "inSample": false,
+    "category": null
+   },
+   "replayedInPhase3Step7": false
+  },
+  {
+   "row": 12,
+   "package": "swiftlang/swift-markdown",
+   "pullRequest": 278,
+   "merged": "2026-06-22",
+   "mergeCommit": "07ebc9c071b22a5d021031b798c3a84b76281213",
+   "firstParent": "e446400ae87c29ea5462a76073ba52cd2bca8537",
+   "changedFiles": 1,
+   "phase0": {
+    "inSample": false,
+    "category": null
+   },
+   "replayedInPhase3Step7": false
+  },
+  {
+   "row": 13,
+   "package": "apple/swift-argument-parser",
+   "pullRequest": 961,
+   "merged": "2026-09-14",
+   "mergeCommit": "f29e03f4f96125cd930a045b4c17145c7bd5557a",
+   "firstParent": "93c68882a28d9c82cd87be0acb7d76e35494b9b5",
+   "changedFiles": 3,
+   "phase0": {
+    "inSample": true,
+    "category": "A"
+   },
+   "replayedInPhase3Step7": false
+  },
+  {
+   "row": 14,
+   "package": "apple/swift-collections",
+   "pullRequest": 859,
+   "merged": "2026-12-12",
+   "mergeCommit": "c1aa2bba2282bdfb459bb36ae57f8f102521dce0",
+   "firstParent": "3850ba79fe7fa60ecff08ad46d8be512bebd72ed",
+   "changedFiles": 3,
+   "phase0": {
+    "inSample": false,
+    "category": null
+   },
+   "replayedInPhase3Step7": false
+  },
+  {
+   "row": 15,
+   "package": "swiftlang/swift-markdown",
+   "pullRequest": 276,
+   "merged": "2026-06-22",
+   "mergeCommit": "e446400ae87c29ea5462a76073ba52cd2bca8537",
+   "firstParent": "4661b550c55abde97d14e35b89e094084669f40a",
+   "changedFiles": 4,
+   "phase0": {
+    "inSample": true,
+    "category": "A2"
+   },
+   "replayedInPhase3Step7": false
+  },
+  {
+   "row": 16,
+   "package": "apple/swift-argument-parser",
+   "pullRequest": 968,
+   "merged": "2026-09-13",
+   "mergeCommit": "93c68882a28d9c82cd87be0acb7d76e35494b9b5",
+   "firstParent": "b53c2f0138a387f3c21d543d7bbfc9d008d6fb1d",
+   "changedFiles": 1,
+   "phase0": {
+    "inSample": false,
+    "category": null
+   },
+   "replayedInPhase3Step7": false
+  },
+  {
+   "row": 17,
+   "package": "apple/swift-collections",
+   "pullRequest": 906,
+   "merged": "2026-12-12",
+   "mergeCommit": "3850ba79fe7fa60ecff08ad46d8be512bebd72ed",
+   "firstParent": "a52920390adcb8581f4c0e884d61d9c0f3552830",
+   "changedFiles": 5,
+   "phase0": {
+    "inSample": false,
+    "category": null
+   },
+   "replayedInPhase3Step7": false
+  },
+  {
+   "row": 18,
+   "package": "swiftlang/swift-markdown",
+   "pullRequest": 274,
+   "merged": "2026-06-09",
+   "mergeCommit": "4661b550c55abde97d14e35b89e094084669f40a",
+   "firstParent": "9b43984b12577548051064599c0b426d95ec4ef8",
+   "changedFiles": 2,
+   "phase0": {
+    "inSample": true,
+    "category": "A"
+   },
+   "replayedInPhase3Step7": false
+  },
+  {
+   "row": 19,
+   "package": "apple/swift-argument-parser",
+   "pullRequest": 949,
+   "merged": "2026-09-01",
+   "mergeCommit": "53598c34a60f0539b938146e61a8eaa6a9faf824",
+   "firstParent": "724b87a036978725475a0ea468adcf789389d54f",
+   "changedFiles": 10,
+   "phase0": {
+    "inSample": true,
+    "category": "C"
+   },
+   "replayedInPhase3Step7": false
+  },
+  {
+   "row": 20,
+   "package": "apple/swift-collections",
+   "pullRequest": 903,
+   "merged": "2026-12-11",
+   "mergeCommit": "94101dff80977c3a7e4fbb0985f23070b54b9153",
+   "firstParent": "1d88aabaa01d2e32edc86cf9cbaaf53b13a2ab49",
+   "changedFiles": 2,
+   "phase0": {
+    "inSample": false,
+    "category": null
+   },
+   "replayedInPhase3Step7": false
+  },
+  {
+   "row": 21,
+   "package": "swiftlang/swift-markdown",
+   "pullRequest": 272,
+   "merged": "2026-06-02",
+   "mergeCommit": "9b43984b12577548051064599c0b426d95ec4ef8",
+   "firstParent": "ba1fbd1b242972b9aa79a3d1f213b5eed2e84921",
+   "changedFiles": 2,
+   "phase0": {
+    "inSample": true,
+    "category": "A2"
+   },
+   "replayedInPhase3Step7": false
+  },
+  {
+   "row": 22,
+   "package": "apple/swift-argument-parser",
+   "pullRequest": 933,
+   "merged": "2026-08-21",
+   "mergeCommit": "54f29fe2f24e644abc29382f04e760b4e5da9361",
+   "firstParent": "41a7ff22a7fea91cd7a6ec4af4317ffc07e80d27",
+   "changedFiles": 2,
+   "phase0": {
+    "inSample": false,
+    "category": null
+   },
+   "replayedInPhase3Step7": false
+  },
+  {
+   "row": 23,
+   "package": "apple/swift-collections",
+   "pullRequest": 896,
+   "merged": "2026-12-09",
+   "mergeCommit": "960809f9a0434a889d970af5a00c91bc963441cf",
+   "firstParent": "ddfa78f926733688a3a7b2cdcff6b19d5d412537",
+   "changedFiles": 2,
+   "phase0": {
+    "inSample": false,
+    "category": null
+   },
+   "replayedInPhase3Step7": false
+  },
+  {
+   "row": 24,
+   "package": "swiftlang/swift-markdown",
+   "pullRequest": 250,
+   "merged": "2025-11-17",
+   "mergeCommit": "b2135f426fca19029430fbf26564e953b2d0f3d3",
+   "firstParent": "f7a559ec0d1f4a6a31b82187b5cdf97c632f68f6",
+   "changedFiles": 2,
+   "phase0": {
+    "inSample": true,
+    "category": "A2"
+   },
+   "replayedInPhase3Step7": false
+  }
+ ]
+}
