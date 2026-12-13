@@ -1,6 +1,6 @@
 # swift-telltale: plan
 
-**Status (2026-12-12):** Phase 0 is done and fail-before passed its decision
+**Status (2026-12-13):** Phase 0 is done and fail-before passed its decision
 rule. Phase 1 is done in nine steps: the rebuild rule, a trial of
 SwiftMutator, the wrapper, line coverage for the wrapper, fail-before
 in the tool, two reworks of how it reads the tests' outcomes, one of how
@@ -128,7 +128,14 @@ is under half of the job, 4 of 4, and the rest is the project's own two
 builds and two runs of its tests. Put to the owner: a test that fails
 by chance is named as noticing the change, and a job stopped at its
 limit of 45 minutes keeps nothing
-(`experiments/phase4-step2/REPORT.md`). What an agent is to know before
+(`experiments/phase4-step2/REPORT.md`). Step 2 is merged, and step 3 is
+under way (decision 35): a replay of 24 merged pull requests of Phase
+0's three packages, chosen by rule, in which the owner says of each
+receipt what they would have done with it. Its rules were written
+first, with three addenda before any row was run, two of them after a
+review from outside. The rows are run: 22 of 24 gave a receipt and 2
+did not end in 40 minutes. The owner's sort is still to come, and no
+report is written (`experiments/phase4-step3/ACCEPTANCE.md`). What an agent is to know before
 it works here is committed, in `AGENTS.md` and `CLAUDE.md` (decision
 32). A
 README is added, and a workflow from a fork now waits for the owner's
@@ -1068,6 +1075,11 @@ had asked whether a reviewer does anything with a receipt:
 3. A replay of merged pull requests of public packages, with the rules
    written first, in which the owner sorts what the receipts show. No
    model sorts them.
+   **Under way** (`experiments/phase4-step3/`): the rules, the sample
+   of 24, the harness and the rows' outputs are there, 22 with a
+   receipt and 2 that did not end in 40 minutes. The owner sorts the
+   receipts from `sheet.md`; until then nothing is said of what one
+   shows.
 4. Whether an outside project is asked to try the tool: decided after
    the replay, by the owner.
 
@@ -1288,3 +1300,6 @@ Triage, for the later stage:
     faults that could not be made as worded. The set is not run on
     GitHub for each pull request for now. Reviews of a change are made
     with a newer model of the same reviewer from here on.
+35. Step 2 of Phase 4 is merged as reported, and the replay follows
+    it. The rows the owner's sort covers are all 24 of its sample,
+    named before any of them was run.

@@ -1,0 +1,79 @@
+{
+  "attempts" : [
+    {
+      "ended" : "ran",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "sameInInstrumentedBuild" : true,
+    "skipped" : 0,
+    "tests" : 1273
+  },
+  "commit" : "21679ba36538a71e1aa93179bd86ba220938549d",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 3,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 4,
+      "changedInTestFiles" : 43,
+      "withMutants" : 1,
+      "withoutMutants" : 0
+    },
+    "mutants" : {
+      "killed" : 1,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 1
+    }
+  },
+  "coverage" : {
+    "filesNotUsed" : [
+
+    ],
+    "read" : false,
+    "whyNot" : "a segment of <work>/baseline/project/Tests/_CollectionsTestSupport/AssertionContexts/Assertions.swift is not five or six values of the kinds expected"
+  },
+  "files" : [
+    {
+      "changedLines" : 4,
+      "lines" : [
+        {
+          "line" : 139,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "// Deinitialize the header. The temporary storage itself is freed // when we return. unsafe finalPointer.deinitialize(count: 1)",
+              "blockEntered" : true,
+              "column" : 51,
+              "mutationOperator" : "RemoveSideEffects",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "unsafe finalPointer.deinitialize(count: 1)"
+        }
+      ],
+      "linesWithoutMutants" : [
+
+      ],
+      "path" : "Sources/TrailingElementsModule/TrailingPadding.swift"
+    }
+  ],
+  "mergeBase" : "4f129fc95c3a09ba048b10f89e83ae9c6fb107b9",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections"
+  ],
+  "tool" : {
+    "executableSHA256" : "6fa643f53b31eeace9384a9ffbed99f268b128ea6248f463c5d77e392faf9eaa",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407",
+    "version" : "0.1.0"
+  }
+}

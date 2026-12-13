@@ -1,0 +1,56 @@
+{
+  "attempts" : [
+    {
+      "ended" : "noMutants",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "skipped" : 0,
+    "tests" : 563
+  },
+  "commit" : "93c68882a28d9c82cd87be0acb7d76e35494b9b5",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 1,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 1,
+      "changedInTestFiles" : 0,
+      "withMutants" : 0,
+      "withoutMutants" : 0
+    },
+    "mutants" : {
+      "killed" : 0,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 0
+    }
+  },
+  "files" : [
+    {
+      "changedLines" : 1,
+      "lines" : [
+
+      ],
+      "linesWithoutMutants" : [
+
+      ],
+      "path" : "Sources/ArgumentParser/Parsable Types/ParsableArguments.swift"
+    }
+  ],
+  "mergeBase" : "b53c2f0138a387f3c21d543d7bbfc9d008d6fb1d",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+
+  ],
+  "tool" : {
+    "executableSHA256" : "6fa643f53b31eeace9384a9ffbed99f268b128ea6248f463c5d77e392faf9eaa",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407"
+  }
+}

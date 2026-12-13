@@ -1,0 +1,60 @@
+{
+  "commit" : "2020df0a84f75ff054ad9ea7ce1f1025be6b9dbf",
+  "mergeBase" : "07ebc9c071b22a5d021031b798c3a84b76281213",
+  "schema" : "telltale.receipt/2",
+  "testArguments" : [
+
+  ],
+  "withEachLineChanged" : {
+    "coverageRead" : true,
+    "judged" : true,
+    "lines" : {
+      "blankOrComment" : 0,
+      "changed" : 3,
+      "notDeterminable" : 0,
+      "proven" : 1,
+      "unnoticed" : 0,
+      "withMutants" : 1,
+      "withoutMutants" : 2
+    },
+    "mutants" : {
+      "killed" : 1,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 1
+    },
+    "notDeterminable" : [
+
+    ],
+    "proven" : [
+      {
+        "line" : 94,
+        "path" : "Sources/Markdown/Walker/Walkers/HTMLFormatter.swift"
+      }
+    ],
+    "unnoticed" : [
+
+    ]
+  },
+  "withoutTheChange" : {
+    "buildErrors" : [
+
+    ],
+    "filesKept" : 1,
+    "filesKeptOfNoTarget" : [
+
+    ],
+    "filesUndone" : 1,
+    "result" : "testsNotice",
+    "tests" : {
+      "failWithoutIt" : [
+        "-[MarkdownTests.HTMLFormatterTests testFormatHeadingWithNestedMarkup]"
+      ],
+      "notReportedWithoutIt" : 0,
+      "passedWithTheChange" : 308,
+      "withTheChange" : 308
+    }
+  }
+}

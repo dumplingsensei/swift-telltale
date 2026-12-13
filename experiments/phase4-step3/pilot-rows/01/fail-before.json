@@ -1,0 +1,47 @@
+{
+  "buildErrors" : [
+    "Tests/ArgumentParserUnitTests/HelpGenerationTests+HelpBanner.swift:25: extra argument 'helpBanner' in call",
+    "Tests/ArgumentParserUnitTests/HelpGenerationTests+HelpBanner.swift:42: extra argument 'helpBanner' in call",
+    "Tests/ArgumentParserUnitTests/HelpGenerationTests+HelpBanner.swift:54: extra argument 'helpBanner' in call",
+    "Tests/ArgumentParserUnitTests/HelpGenerationTests+HelpBanner.swift:171: extra argument 'helpBanner' in call",
+    "Tests/ArgumentParserUnitTests/HelpGenerationTests+HelpBanner.swift:201: extra argument 'helpBanner' in call"
+  ],
+  "commit" : "4ee16f217e18876787560aac1ed7d9994ac3c855",
+  "filesKept" : [
+    {
+      "path" : "CHANGELOG.md",
+      "why" : "noTarget"
+    },
+    {
+      "path" : "Tests/ArgumentParserUnitTests/CMakeLists.txt",
+      "why" : "test"
+    },
+    {
+      "path" : "Tests/ArgumentParserUnitTests/HelpGenerationTests+HelpBanner.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/ArgumentParser/Documentation.docc/Articles/CustomizingCommandHelp.md",
+    "Sources/ArgumentParser/Documentation.docc/Extensions/CommandConfiguration.md",
+    "Sources/ArgumentParser/Parsable Types/CommandConfiguration.swift",
+    "Sources/ArgumentParser/Usage/HelpGenerator.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "2d451995fb95a86af0179c90b77ac22d15d39c33",
+  "result" : "doesNotBuildWithoutIt",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 563,
+    "passedWithTheChange" : 563,
+    "withTheChange" : 563
+  }
+}

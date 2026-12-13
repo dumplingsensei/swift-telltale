@@ -1,0 +1,2299 @@
+{
+ "package": "apple/swift-collections",
+ "asked": "2026-12-13T08:24:07Z",
+ "defaultBranch": "main",
+ "defaultBranchCommit": "c33ed4ebffe1a598ab71ea1fe0be6d397d1180d0",
+ "defaultBranchCommitInTheClone": "c33ed4ebffe1a598ab71ea1fe0be6d397d1180d0",
+ "pullRequests": [
+  {
+   "number": 853,
+   "mergedAt": "2026-12-12T19:19:47Z",
+   "baseRefName": "main",
+   "mergeCommit": "c33ed4ebffe1a598ab71ea1fe0be6d397d1180d0",
+   "changedFiles": 2,
+   "files": [
+    {
+     "filename": "Tests/SortedCollectionsTests/SortedDictionary/SortedDictionary Tests.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/SortedCollectionsTests/SortedSet/SortedSet Tests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 871,
+   "mergedAt": "2026-12-12T01:46:05Z",
+   "baseRefName": "main",
+   "mergeCommit": "21679ba36538a71e1aa93179bd86ba220938549d",
+   "changedFiles": 2,
+   "files": [
+    {
+     "filename": "Sources/TrailingElementsModule/TrailingPadding.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/TrailingElementsTests/TrailingElementsTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 910,
+   "mergedAt": "2026-12-12T01:42:54Z",
+   "baseRefName": "main",
+   "mergeCommit": "4f129fc95c3a09ba048b10f89e83ae9c6fb107b9",
+   "changedFiles": 3,
+   "files": [
+    {
+     "filename": "Tests/BasicContainersTests/RigidArrayTests.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/ContainersTests/Container_Algorithms_Tests.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/DequeTests/RigidDequeTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 905,
+   "mergedAt": "2026-12-12T01:40:56Z",
+   "baseRefName": "main",
+   "mergeCommit": "83d4c40154e67e44026df95aac7520523f71462f",
+   "changedFiles": 4,
+   "files": [
+    {
+     "filename": "Sources/SortedCollections/SortedDictionary/SortedDictionary+Subscripts.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/SortedCollections/SortedDictionary/SortedDictionary+Values.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/SortedCollections/SortedDictionary/SortedDictionary.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/SortedCollectionsTests/SortedDictionary/SortedDictionary Tests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 894,
+   "mergedAt": "2026-12-12T01:40:27Z",
+   "baseRefName": "main",
+   "mergeCommit": "b7e7794c173b7d6f4295ba9deb48d0561b50c534",
+   "changedFiles": 2,
+   "files": [
+    {
+     "filename": "Sources/RopeModule/BigString/Basics/BigString+Metrics.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/RopeModuleTests/TestBigString.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 893,
+   "mergedAt": "2026-12-12T01:40:13Z",
+   "baseRefName": "main",
+   "mergeCommit": "f6e749b62ddc16c1e5f16b33c9be0e437bf6de74",
+   "changedFiles": 1,
+   "files": [
+    {
+     "filename": "Tests/DequeTests/DequeFuzzTests.swift",
+     "status": "added"
+    }
+   ]
+  },
+  {
+   "number": 892,
+   "mergedAt": "2026-12-12T01:39:54Z",
+   "baseRefName": "main",
+   "mergeCommit": "ef6f2f5c0dc27395cbdb0e61aa644e0dfc8af038",
+   "changedFiles": 3,
+   "files": [
+    {
+     "filename": ".flake8",
+     "status": "added"
+    },
+    {
+     "filename": ".github/workflows/pull_request.yml",
+     "status": "modified"
+    },
+    {
+     "filename": "Utils/Debugger/test_formatters.py",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 908,
+   "mergedAt": "2026-12-12T01:39:39Z",
+   "baseRefName": "main",
+   "mergeCommit": "1d4b41ffabdfe38794c6f6dcc0f112e9ba4b2e16",
+   "changedFiles": 5,
+   "files": [
+    {
+     "filename": ".github/workflows/pull_request.yml",
+     "status": "modified"
+    },
+    {
+     "filename": "Utils/generate-docs.sh",
+     "status": "modified"
+    },
+    {
+     "filename": "Utils/run-benchmarks.sh",
+     "status": "modified"
+    },
+    {
+     "filename": "Utils/run-full-tests.sh",
+     "status": "modified"
+    },
+    {
+     "filename": "Utils/shuffle-sources.sh",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 909,
+   "mergedAt": "2026-12-12T01:36:09Z",
+   "baseRefName": "main",
+   "mergeCommit": "ecfad2c1eb2fbaf0a5e35e91cb1967b49503c01d",
+   "changedFiles": 2,
+   "files": [
+    {
+     "filename": "Tests/HashTreeCollectionsTests/TreeDictionary Tests.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/HashTreeCollectionsTests/TreeHashedCollections Fixtures.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 875,
+   "mergedAt": "2026-12-12T01:35:39Z",
+   "baseRefName": "main",
+   "mergeCommit": "05c15a4b307468286a7416d15f21d22a58fbb98b",
+   "changedFiles": 1,
+   "files": [
+    {
+     "filename": "Tests/BitCollectionsTests/BitSet.Counted Tests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 891,
+   "mergedAt": "2026-12-12T01:35:03Z",
+   "baseRefName": "main",
+   "mergeCommit": "41c1305739d3b836364a71aaece96f3d8b6b0136",
+   "changedFiles": 8,
+   "files": [
+    {
+     "filename": "Sources/SortedCollections/BTree/_BTree.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/SortedCollections/BTree/_Node.UnsafeHandle+Insertion.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/SortedCollections/SortedDictionary/SortedDictionary+Initializers.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/SortedCollections/SortedDictionary/SortedDictionary+Subscripts.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/SortedCollections/SortedDictionary/SortedDictionary.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/SortedCollections/SortedSet/SortedSet+Initializers.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/SortedCollections/SortedSet/SortedSet+SetAlgebra.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/SortedCollectionsTests/BTree/BTree Tests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 859,
+   "mergedAt": "2026-12-12T01:34:41Z",
+   "baseRefName": "main",
+   "mergeCommit": "c1aa2bba2282bdfb459bb36ae57f8f102521dce0",
+   "changedFiles": 3,
+   "files": [
+    {
+     "filename": "Sources/RopeModule/BigString/Conformances/BigString+Comparable.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/RopeModule/BigString/Views/BigSubstring.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/RopeModuleTests/TestBigString.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 906,
+   "mergedAt": "2026-12-12T01:34:06Z",
+   "baseRefName": "main",
+   "mergeCommit": "3850ba79fe7fa60ecff08ad46d8be512bebd72ed",
+   "changedFiles": 5,
+   "files": [
+    {
+     "filename": "Sources/BasicContainers/UniqueDictionary/UniqueDictionary+Lookup.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/ContainersPreview/Protocols/Drain/Drain.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/ContainersPreview/Protocols/Producer/Producer.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/HashTreeCollections/TreeDictionary/TreeDictionary+Merge.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/OrderedCollections/OrderedDictionary/OrderedDictionary.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 904,
+   "mergedAt": "2026-12-12T00:38:54Z",
+   "baseRefName": "main",
+   "mergeCommit": "a52920390adcb8581f4c0e884d61d9c0f3552830",
+   "changedFiles": 72
+  },
+  {
+   "number": 903,
+   "mergedAt": "2026-12-11T00:18:14Z",
+   "baseRefName": "main",
+   "mergeCommit": "94101dff80977c3a7e4fbb0985f23070b54b9153",
+   "changedFiles": 2,
+   "files": [
+    {
+     "filename": "Sources/BasicContainers/RigidArray/RigidArray+Formatter.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Utils/Debugger/formatter_bytecode.py",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 902,
+   "mergedAt": "2026-12-09T20:59:48Z",
+   "baseRefName": "main",
+   "mergeCommit": "1d88aabaa01d2e32edc86cf9cbaaf53b13a2ab49",
+   "changedFiles": 26
+  },
+  {
+   "number": 896,
+   "mergedAt": "2026-12-09T00:18:47Z",
+   "baseRefName": "main",
+   "mergeCommit": "960809f9a0434a889d970af5a00c91bc963441cf",
+   "changedFiles": 2,
+   "files": [
+    {
+     "filename": "Sources/HashTreeCollections/HashNode/_HashNode+Structural merge.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/HashTreeCollectionsTests/TreeDictionary Tests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 890,
+   "mergedAt": "2026-12-09T00:18:25Z",
+   "baseRefName": "main",
+   "mergeCommit": "ddfa78f926733688a3a7b2cdcff6b19d5d412537",
+   "changedFiles": 5,
+   "files": [
+    {
+     "filename": "Sources/BasicContainers/RigidArray/RigidArray+Replacements.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/BasicContainers/UniqueArray/UniqueArray+Replacements.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/DequeModule/_UnsafeDequeHandle.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/BasicContainersTests/RigidArrayTests.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/DequeTests/RigidDequeTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 889,
+   "mergedAt": "2026-11-30T21:51:31Z",
+   "baseRefName": "main",
+   "mergeCommit": "1fafba0208bc3daf47ecd707fc41d2f40c4337e7",
+   "changedFiles": 2
+  },
+  {
+   "number": 884,
+   "mergedAt": "2026-11-30T21:18:48Z",
+   "baseRefName": "main",
+   "mergeCommit": "ea11add66313361343a960c68ea48d5ec9960186",
+   "changedFiles": 5
+  },
+  {
+   "number": 876,
+   "mergedAt": "2026-11-30T20:37:37Z",
+   "baseRefName": "main",
+   "mergeCommit": "2c66f6017915d735ef3e5d35eef9915989b54359",
+   "changedFiles": 2
+  },
+  {
+   "number": 880,
+   "mergedAt": "2026-11-30T20:36:53Z",
+   "baseRefName": "main",
+   "mergeCommit": "066668f63f635ef6a0193558279ae665d751c565",
+   "changedFiles": 3
+  },
+  {
+   "number": 878,
+   "mergedAt": "2026-11-30T20:36:31Z",
+   "baseRefName": "main",
+   "mergeCommit": "1ac370cbf1a731f0ea15be75dcfaae539bb3e5a4",
+   "changedFiles": 2
+  },
+  {
+   "number": 879,
+   "mergedAt": "2026-11-30T20:31:36Z",
+   "baseRefName": "main",
+   "mergeCommit": "76f84a419c890a706828874b11fa8f2fc216d08c",
+   "changedFiles": 2
+  },
+  {
+   "number": 886,
+   "mergedAt": "2026-11-30T20:30:04Z",
+   "baseRefName": "main",
+   "mergeCommit": "71d2fa0c31211f4b1cb7320b34249ff9fd22204c",
+   "changedFiles": 2
+  },
+  {
+   "number": 887,
+   "mergedAt": "2026-11-30T20:29:19Z",
+   "baseRefName": "main",
+   "mergeCommit": "333287defc05e42b52b7081b700ee265735f1c01",
+   "changedFiles": 2
+  },
+  {
+   "number": 885,
+   "mergedAt": "2026-11-30T20:28:28Z",
+   "baseRefName": "main",
+   "mergeCommit": "02363b16ba0682d8bb063a811a7e114f382cc67b",
+   "changedFiles": 4
+  },
+  {
+   "number": 882,
+   "mergedAt": "2026-11-30T20:27:29Z",
+   "baseRefName": "main",
+   "mergeCommit": "aaba16c8c1798eaf491e0573bb8eac394bbfc19c",
+   "changedFiles": 1
+  },
+  {
+   "number": 883,
+   "mergedAt": "2026-11-30T20:27:07Z",
+   "baseRefName": "main",
+   "mergeCommit": "4420c7a52f616b4031c78ca2bb54ed414dfffcab",
+   "changedFiles": 1
+  },
+  {
+   "number": 888,
+   "mergedAt": "2026-11-30T20:26:22Z",
+   "baseRefName": "main",
+   "mergeCommit": "172e2d0efe7f24a099bc96b3b43d163eb0552e88",
+   "changedFiles": 2
+  },
+  {
+   "number": 873,
+   "mergedAt": "2026-11-30T20:15:18Z",
+   "baseRefName": "main",
+   "mergeCommit": "187c38b16987e1ac85afff1603fcead9edfbb707",
+   "changedFiles": 2
+  },
+  {
+   "number": 881,
+   "mergedAt": "2026-11-30T20:08:11Z",
+   "baseRefName": "main",
+   "mergeCommit": "7f46c6d8cc12f2bc5f7ea446eed70b4ae0527f50",
+   "changedFiles": 1
+  },
+  {
+   "number": 848,
+   "mergedAt": "2026-11-21T22:50:20Z",
+   "baseRefName": "main",
+   "mergeCommit": "3b10d15a65b1f390cb1a191b1c30ca3fad28d8d8",
+   "changedFiles": 4
+  },
+  {
+   "number": 851,
+   "mergedAt": "2026-11-19T22:16:10Z",
+   "baseRefName": "main",
+   "mergeCommit": "a807eb67ee7421ba6f1871be1ca6ae2c366b4bd1",
+   "changedFiles": 1
+  },
+  {
+   "number": 852,
+   "mergedAt": "2026-11-19T19:29:34Z",
+   "baseRefName": "main",
+   "mergeCommit": "50cce1e81816f0c13ab4ab79ad607e1c7e1b524a",
+   "changedFiles": 1
+  },
+  {
+   "number": 872,
+   "mergedAt": "2026-11-19T19:13:07Z",
+   "baseRefName": "main",
+   "mergeCommit": "8594f7618121870264b10618f3129d9e9c731368",
+   "changedFiles": 8
+  },
+  {
+   "number": 857,
+   "mergedAt": "2026-11-19T00:16:26Z",
+   "baseRefName": "main",
+   "mergeCommit": "dc97b85ef2ed3ec45cb9baa8f634ca65fda60169",
+   "changedFiles": 1
+  },
+  {
+   "number": 870,
+   "mergedAt": "2026-11-18T20:08:02Z",
+   "baseRefName": "main",
+   "mergeCommit": "43803b742a91c0d2b7f4ba3b9e5c32fdd3484d26",
+   "changedFiles": 2
+  },
+  {
+   "number": 858,
+   "mergedAt": "2026-11-18T20:07:46Z",
+   "baseRefName": "main",
+   "mergeCommit": "68388f097f4cf0a1d888a0cec7e2274b4c7eabc6",
+   "changedFiles": 4
+  },
+  {
+   "number": 869,
+   "mergedAt": "2026-11-18T04:51:23Z",
+   "baseRefName": "main",
+   "mergeCommit": "8c409d4e0649c2d64b4a7bce28a57c83d6817668",
+   "changedFiles": 3
+  },
+  {
+   "number": 846,
+   "mergedAt": "2026-11-16T22:27:25Z",
+   "baseRefName": "main",
+   "mergeCommit": "86da5fc128393754b508b7e5c1e889346de563e3",
+   "changedFiles": 4
+  },
+  {
+   "number": 856,
+   "mergedAt": "2026-11-16T22:07:34Z",
+   "baseRefName": "main",
+   "mergeCommit": "e110089b7c3fdd957388a6081b4816bd31c8fa7c",
+   "changedFiles": 7
+  },
+  {
+   "number": 855,
+   "mergedAt": "2026-11-16T22:07:17Z",
+   "baseRefName": "main",
+   "mergeCommit": "24bb9e4610ff640c7a50f15e3adbdea5483d5462",
+   "changedFiles": 8
+  },
+  {
+   "number": 847,
+   "mergedAt": "2026-11-16T22:06:28Z",
+   "baseRefName": "main",
+   "mergeCommit": "e4bf8eeccb4434404f2bcddf49cd5619a8956a21",
+   "changedFiles": 3
+  },
+  {
+   "number": 845,
+   "mergedAt": "2026-11-10T19:16:21Z",
+   "baseRefName": "main",
+   "mergeCommit": "88754449ab766a739610b660e117762115fabc9c",
+   "changedFiles": 2
+  },
+  {
+   "number": 844,
+   "mergedAt": "2026-11-10T19:15:54Z",
+   "baseRefName": "main",
+   "mergeCommit": "78be6a1820c284503b0d9b47ea9fc1e532a5667b",
+   "changedFiles": 2
+  },
+  {
+   "number": 817,
+   "mergedAt": "2026-11-10T19:01:51Z",
+   "baseRefName": "main",
+   "mergeCommit": "827fef06608ad5b8b8a8fff831f0beeb417a983e",
+   "changedFiles": 6
+  },
+  {
+   "number": 823,
+   "mergedAt": "2026-11-10T19:01:29Z",
+   "baseRefName": "main",
+   "mergeCommit": "612865a2d0547fa6a70cc0b91036d9cdf80baf5a",
+   "changedFiles": 5
+  },
+  {
+   "number": 843,
+   "mergedAt": "2026-11-09T22:07:29Z",
+   "baseRefName": "main",
+   "mergeCommit": "d01e52d04d20b8f6e83a16acfb15db3eaab6743c",
+   "changedFiles": 3
+  },
+  {
+   "number": 839,
+   "mergedAt": "2026-11-06T22:33:31Z",
+   "baseRefName": "main",
+   "mergeCommit": "9e74a3f71fecbbb459b60d36660ff5e83ddd404c",
+   "changedFiles": 1
+  },
+  {
+   "number": 837,
+   "mergedAt": "2026-11-06T22:33:12Z",
+   "baseRefName": "main",
+   "mergeCommit": "de714531cfd061c65350f98e114ce9cbba7c730c",
+   "changedFiles": 1
+  },
+  {
+   "number": 838,
+   "mergedAt": "2026-11-06T22:02:59Z",
+   "baseRefName": "main",
+   "mergeCommit": "54a1457375a49a7626ce26f7091bebe47fb7d573",
+   "changedFiles": 2
+  },
+  {
+   "number": 840,
+   "mergedAt": "2026-11-06T21:54:28Z",
+   "baseRefName": "main",
+   "mergeCommit": "af4e8c9a0e8513419f4cba1c9ed85dd0a908ccd3",
+   "changedFiles": 2
+  },
+  {
+   "number": 842,
+   "mergedAt": "2026-11-06T20:43:27Z",
+   "baseRefName": "main",
+   "mergeCommit": "9172930c0773a337a7f8581b5e08059f279cdfe9",
+   "changedFiles": 1
+  },
+  {
+   "number": 836,
+   "mergedAt": "2026-11-06T02:50:37Z",
+   "baseRefName": "main",
+   "mergeCommit": "9b328ecb9448b2c3b03d2422f486ca96a7d35cd7",
+   "changedFiles": 3
+  },
+  {
+   "number": 835,
+   "mergedAt": "2026-11-06T02:30:15Z",
+   "baseRefName": "main",
+   "mergeCommit": "1518b4eb3caaf4c4621f39198fe3ba61fe093195",
+   "changedFiles": 4
+  },
+  {
+   "number": 834,
+   "mergedAt": "2026-11-06T02:29:53Z",
+   "baseRefName": "main",
+   "mergeCommit": "79d855d427bcc734e79092835ec52776f5d0db01",
+   "changedFiles": 15
+  },
+  {
+   "number": 833,
+   "mergedAt": "2026-11-06T01:28:21Z",
+   "baseRefName": "main",
+   "mergeCommit": "25970ef4ba0ce3896b4329a46dcfd32d6864d633",
+   "changedFiles": 9
+  },
+  {
+   "number": 832,
+   "mergedAt": "2026-11-06T00:04:48Z",
+   "baseRefName": "main",
+   "mergeCommit": "e922e7ea01c37db2c2029d3829337a78b0347655",
+   "changedFiles": 1
+  },
+  {
+   "number": 830,
+   "mergedAt": "2026-11-05T22:13:23Z",
+   "baseRefName": "main",
+   "mergeCommit": "f7952f9e34b0b9a49dd07cd44a06c82811f2ab57",
+   "changedFiles": 4
+  },
+  {
+   "number": 831,
+   "mergedAt": "2026-11-05T22:13:02Z",
+   "baseRefName": "main",
+   "mergeCommit": "eaab6cbf062c86f502429e46a5e3fa991d27d7a9",
+   "changedFiles": 11
+  },
+  {
+   "number": 829,
+   "mergedAt": "2026-11-05T21:57:08Z",
+   "baseRefName": "main",
+   "mergeCommit": "54086ee4f29073f41618722ca39ce71804407812",
+   "changedFiles": 2
+  },
+  {
+   "number": 825,
+   "mergedAt": "2026-11-05T21:40:50Z",
+   "baseRefName": "main",
+   "mergeCommit": "13045ef84c29b40560dbf854a84d83ac25076204",
+   "changedFiles": 2
+  },
+  {
+   "number": 828,
+   "mergedAt": "2026-11-05T21:40:24Z",
+   "baseRefName": "main",
+   "mergeCommit": "24b919a5bad7451fcea0d18547a665bbc02c5cdb",
+   "changedFiles": 15
+  },
+  {
+   "number": 827,
+   "mergedAt": "2026-11-05T21:25:59Z",
+   "baseRefName": "main",
+   "mergeCommit": "5bfbff491382944fa96ddfcb7c23cecd623c5ec8",
+   "changedFiles": 5
+  },
+  {
+   "number": 826,
+   "mergedAt": "2026-11-05T00:50:35Z",
+   "baseRefName": "main",
+   "mergeCommit": "ed857ee877f34e4a6ae72be05f8387beda908b01",
+   "changedFiles": 1
+  },
+  {
+   "number": 790,
+   "mergedAt": "2026-11-03T22:59:14Z",
+   "baseRefName": "main",
+   "mergeCommit": "1233c97689437d43e742375c35ee9b367a48fdd4",
+   "changedFiles": 8
+  },
+  {
+   "number": 819,
+   "mergedAt": "2026-11-03T22:57:44Z",
+   "baseRefName": "main",
+   "mergeCommit": "e7d8cd220386435a33f0507579a39965aeedad2d",
+   "changedFiles": 1
+  },
+  {
+   "number": 807,
+   "mergedAt": "2026-11-03T22:22:34Z",
+   "baseRefName": "main",
+   "mergeCommit": "5bb5daddbbaa8e0f7d7f03c78e0dfbef28fe610e",
+   "changedFiles": 3
+  },
+  {
+   "number": 808,
+   "mergedAt": "2026-11-03T22:22:19Z",
+   "baseRefName": "main",
+   "mergeCommit": "9d026ae383e846658c0ded2c8fb2f4281508c342",
+   "changedFiles": 2
+  },
+  {
+   "number": 818,
+   "mergedAt": "2026-11-03T22:16:33Z",
+   "baseRefName": "main",
+   "mergeCommit": "a8b9b249a8550158ca06666d53d7b3ee0e74ddae",
+   "changedFiles": 3
+  },
+  {
+   "number": 820,
+   "mergedAt": "2026-11-03T22:16:05Z",
+   "baseRefName": "main",
+   "mergeCommit": "6898f62dd0ee8ec107cd87fdfbf5c21cae50a7c2",
+   "changedFiles": 2
+  },
+  {
+   "number": 821,
+   "mergedAt": "2026-11-03T22:15:48Z",
+   "baseRefName": "main",
+   "mergeCommit": "958b16fb02aad0c65d909d230d24880b73039098",
+   "changedFiles": 1
+  },
+  {
+   "number": 806,
+   "mergedAt": "2026-10-27T01:20:52Z",
+   "baseRefName": "main",
+   "mergeCommit": "f96b909e1a9e469620bc5037c1e24e00153f376f",
+   "changedFiles": 10
+  },
+  {
+   "number": 801,
+   "mergedAt": "2026-10-26T19:02:24Z",
+   "baseRefName": "main",
+   "mergeCommit": "a06a685e327692ba1724eb3d2a56f83ec61ad23a",
+   "changedFiles": 4
+  },
+  {
+   "number": 800,
+   "mergedAt": "2026-10-26T19:00:32Z",
+   "baseRefName": "main",
+   "mergeCommit": "37eaa973093dbcda6c3d2ed0b1e49d0ce2aeef6b",
+   "changedFiles": 1
+  },
+  {
+   "number": 804,
+   "mergedAt": "2026-10-26T18:59:43Z",
+   "baseRefName": "main",
+   "mergeCommit": "99a77991c81c839e310b03c36df483d41e29d44f",
+   "changedFiles": 1
+  },
+  {
+   "number": 803,
+   "mergedAt": "2026-10-26T18:59:23Z",
+   "baseRefName": "main",
+   "mergeCommit": "a35957e0a1187a27e5b4d74ff1873f08df2f78b2",
+   "changedFiles": 1
+  },
+  {
+   "number": 802,
+   "mergedAt": "2026-10-26T18:58:16Z",
+   "baseRefName": "main",
+   "mergeCommit": "b5f8f813e3d1f9cb4a4d13ef88a73c1905c48209",
+   "changedFiles": 1
+  },
+  {
+   "number": 805,
+   "mergedAt": "2026-10-26T18:57:44Z",
+   "baseRefName": "main",
+   "mergeCommit": "5f513e3e9398ee1e6b774685e65d3b5c1f7a0632",
+   "changedFiles": 2
+  },
+  {
+   "number": 795,
+   "mergedAt": "2026-10-23T01:10:29Z",
+   "baseRefName": "main",
+   "mergeCommit": "844289ac455816e193f1dbbe014f3c4dbe429410",
+   "changedFiles": 1
+  },
+  {
+   "number": 798,
+   "mergedAt": "2026-10-23T01:09:52Z",
+   "baseRefName": "main",
+   "mergeCommit": "885d9a7a7e6bcfc99c203903c5c9c70cfe6dc9cf",
+   "changedFiles": 2
+  },
+  {
+   "number": 799,
+   "mergedAt": "2026-10-22T23:21:11Z",
+   "baseRefName": "main",
+   "mergeCommit": "24b83c18c40f1dc2d8ef51a7f7fbc632f3623ba5",
+   "changedFiles": 3
+  },
+  {
+   "number": 797,
+   "mergedAt": "2026-10-22T23:00:28Z",
+   "baseRefName": "main",
+   "mergeCommit": "e6196f9c7afa9ae7eac57f1c2de8460affe6458f",
+   "changedFiles": 1
+  },
+  {
+   "number": 792,
+   "mergedAt": "2026-10-22T18:03:19Z",
+   "baseRefName": "main",
+   "mergeCommit": "a8a70a34951b0c674b2be3affa033f001229d548",
+   "changedFiles": 3
+  },
+  {
+   "number": 794,
+   "mergedAt": "2026-10-22T18:02:26Z",
+   "baseRefName": "main",
+   "mergeCommit": "0b514243374e6358ff22ead80f4f7f973062a639",
+   "changedFiles": 2
+  },
+  {
+   "number": 793,
+   "mergedAt": "2026-10-22T03:19:20Z",
+   "baseRefName": "main",
+   "mergeCommit": "c141f557b056d07353675d756d194fc6598cd956",
+   "changedFiles": 14
+  },
+  {
+   "number": 789,
+   "mergedAt": "2026-10-22T01:42:14Z",
+   "baseRefName": "main",
+   "mergeCommit": "da4ca36d4aed945bb8b883fd346e3ed841cc420e",
+   "changedFiles": 6
+  },
+  {
+   "number": 784,
+   "mergedAt": "2026-10-21T23:34:14Z",
+   "baseRefName": "main",
+   "mergeCommit": "a67da2273bd9bd4aa3d7e6a8ad0d2a21bde06929",
+   "changedFiles": 2
+  },
+  {
+   "number": 782,
+   "mergedAt": "2026-10-21T23:33:58Z",
+   "baseRefName": "main",
+   "mergeCommit": "83e5f26fba22aadd088b4d0a8767fa0eecc1c09d",
+   "changedFiles": 2
+  },
+  {
+   "number": 781,
+   "mergedAt": "2026-10-21T23:33:44Z",
+   "baseRefName": "main",
+   "mergeCommit": "4d092451efafe5c13d26ee94e931993f354c6326",
+   "changedFiles": 3
+  },
+  {
+   "number": 777,
+   "mergedAt": "2026-10-21T23:33:30Z",
+   "baseRefName": "main",
+   "mergeCommit": "6572a1b7f4439fcf7e5df7271c36effe55ebc1cc",
+   "changedFiles": 3
+  },
+  {
+   "number": 776,
+   "mergedAt": "2026-10-21T23:33:18Z",
+   "baseRefName": "main",
+   "mergeCommit": "1209f9e410eaad77845f402a36a1ab64bdbeeb9a",
+   "changedFiles": 2
+  },
+  {
+   "number": 769,
+   "mergedAt": "2026-10-21T23:33:02Z",
+   "baseRefName": "main",
+   "mergeCommit": "d71f913943503700407b99a214220b77c37f0001",
+   "changedFiles": 5
+  },
+  {
+   "number": 768,
+   "mergedAt": "2026-10-21T23:32:41Z",
+   "baseRefName": "main",
+   "mergeCommit": "156d116ec6726b5b91d6b89fead58ac306722922",
+   "changedFiles": 3
+  },
+  {
+   "number": 779,
+   "mergedAt": "2026-10-21T23:06:40Z",
+   "baseRefName": "main",
+   "mergeCommit": "d0ed72e8a53182f331714ca332172ebed85f7f12",
+   "changedFiles": 1
+  },
+  {
+   "number": 780,
+   "mergedAt": "2026-10-21T23:06:09Z",
+   "baseRefName": "main",
+   "mergeCommit": "45f56de8f96ee775c7b65c5182b45586301cfce3",
+   "changedFiles": 1
+  },
+  {
+   "number": 778,
+   "mergedAt": "2026-10-21T23:05:52Z",
+   "baseRefName": "main",
+   "mergeCommit": "2adb7e6f9ce1986e960ff4586dfddd319bc5036b",
+   "changedFiles": 1
+  },
+  {
+   "number": 775,
+   "mergedAt": "2026-10-21T22:56:34Z",
+   "baseRefName": "main",
+   "mergeCommit": "357a4bc876fd36e97ece5c3ae542cb0a41de1372",
+   "changedFiles": 2
+  },
+  {
+   "number": 767,
+   "mergedAt": "2026-10-21T22:42:42Z",
+   "baseRefName": "main",
+   "mergeCommit": "d6d73d786ceb423fc0e336e86ae949c6bb1879bc",
+   "changedFiles": 1
+  },
+  {
+   "number": 759,
+   "mergedAt": "2026-10-15T19:39:58Z",
+   "baseRefName": "main",
+   "mergeCommit": "b905c889ff75059b8ef0bde480fe55948147b1e6",
+   "changedFiles": 2
+  },
+  {
+   "number": 758,
+   "mergedAt": "2026-10-15T19:39:34Z",
+   "baseRefName": "main",
+   "mergeCommit": "072a7a164393c717fabbfadc80f9add16a802b94",
+   "changedFiles": 1
+  },
+  {
+   "number": 761,
+   "mergedAt": "2026-10-15T19:38:56Z",
+   "baseRefName": "main",
+   "mergeCommit": "f0c713391c03a97898e4c994da975f722a3815a9",
+   "changedFiles": 2
+  },
+  {
+   "number": 766,
+   "mergedAt": "2026-10-15T01:03:40Z",
+   "baseRefName": "main",
+   "mergeCommit": "50583b7adf2207be27e5c7de94489fe9af576baf",
+   "changedFiles": 2
+  },
+  {
+   "number": 757,
+   "mergedAt": "2026-10-12T20:35:53Z",
+   "baseRefName": "main",
+   "mergeCommit": "35a1edcb8ebd2bfe251d587f0b69e62af28f508c",
+   "changedFiles": 1
+  },
+  {
+   "number": 756,
+   "mergedAt": "2026-10-12T19:44:50Z",
+   "baseRefName": "main",
+   "mergeCommit": "ce32cbc5a24b06877aae030644e387bba5295e16",
+   "changedFiles": 13
+  },
+  {
+   "number": 755,
+   "mergedAt": "2026-10-12T19:11:48Z",
+   "baseRefName": "main",
+   "mergeCommit": "d04869f2a68064c1abd22991bc73fcba034d2cea",
+   "changedFiles": 1
+  },
+  {
+   "number": 753,
+   "mergedAt": "2026-10-09T02:08:02Z",
+   "baseRefName": "main",
+   "mergeCommit": "935f696a549abf069a2a1e4c6db2f834f7009cd3",
+   "changedFiles": 35
+  },
+  {
+   "number": 752,
+   "mergedAt": "2026-10-09T01:29:52Z",
+   "baseRefName": "main",
+   "mergeCommit": "e9da0fb277bdf3690e0ed8697e9f8b702370cf97",
+   "changedFiles": 49
+  },
+  {
+   "number": 742,
+   "mergedAt": "2026-10-09T00:33:07Z",
+   "baseRefName": "main",
+   "mergeCommit": "6c138f92d896e572c6cea9e343ddbeef251f736a",
+   "changedFiles": 2
+  },
+  {
+   "number": 746,
+   "mergedAt": "2026-10-09T00:31:52Z",
+   "baseRefName": "main",
+   "mergeCommit": "34151d7731c7c03def6155097464b8f8c8e7cdb8",
+   "changedFiles": 2
+  },
+  {
+   "number": 749,
+   "mergedAt": "2026-10-09T00:31:16Z",
+   "baseRefName": "main",
+   "mergeCommit": "260c04cc17a4ce04dfe61e1eddf580738ed5378f",
+   "changedFiles": 2
+  },
+  {
+   "number": 750,
+   "mergedAt": "2026-10-08T23:29:20Z",
+   "baseRefName": "main",
+   "mergeCommit": "c6c659c25a94b2a70ab3350d6a8a388b73520701",
+   "changedFiles": 1
+  },
+  {
+   "number": 747,
+   "mergedAt": "2026-10-01T21:18:11Z",
+   "baseRefName": "main",
+   "mergeCommit": "3b69cedbaa49957e97c092ae400bb57602ef941f",
+   "changedFiles": 332
+  },
+  {
+   "number": 745,
+   "mergedAt": "2026-09-30T01:51:35Z",
+   "baseRefName": "main",
+   "mergeCommit": "a5b094974f350628173ca1a6c4bed6a000f1c5e2",
+   "changedFiles": 58
+  },
+  {
+   "number": 744,
+   "mergedAt": "2026-09-29T23:24:26Z",
+   "baseRefName": "main",
+   "mergeCommit": "afb6141ea090fbab3d341b270afefed04e60ea5e",
+   "changedFiles": 62
+  },
+  {
+   "number": 740,
+   "mergedAt": "2026-09-25T23:44:02Z",
+   "baseRefName": "main",
+   "mergeCommit": "98ef3c98609a1e31b7e157b5b619579001a789d6",
+   "changedFiles": 2
+  },
+  {
+   "number": 739,
+   "mergedAt": "2026-09-25T22:18:20Z",
+   "baseRefName": "main",
+   "mergeCommit": "2ba0f6e59f45611a7862c4e9f9d31210739cce6f",
+   "changedFiles": 7
+  },
+  {
+   "number": 735,
+   "mergedAt": "2026-09-25T22:13:25Z",
+   "baseRefName": "main",
+   "mergeCommit": "f57d12f86ca661ae2161b400b1b7588124a31448",
+   "changedFiles": 1
+  },
+  {
+   "number": 736,
+   "mergedAt": "2026-09-25T21:07:46Z",
+   "baseRefName": "main",
+   "mergeCommit": "feef32596aa364fd9b1ef64b31ce41b85ee76b09",
+   "changedFiles": 2
+  },
+  {
+   "number": 737,
+   "mergedAt": "2026-09-25T21:07:01Z",
+   "baseRefName": "main",
+   "mergeCommit": "21807d911661ed36473048e9c7331cdd89760bb3",
+   "changedFiles": 3
+  },
+  {
+   "number": 738,
+   "mergedAt": "2026-09-25T20:34:10Z",
+   "baseRefName": "main",
+   "mergeCommit": "882169ae0066ef9e33f8acc987428c9cdc8a6652",
+   "changedFiles": 2
+  },
+  {
+   "number": 731,
+   "mergedAt": "2026-09-23T02:44:21Z",
+   "baseRefName": "main",
+   "mergeCommit": "a66de878e87ef5a3d5d390e0f6d9002aa5541a43",
+   "changedFiles": 9
+  },
+  {
+   "number": 729,
+   "mergedAt": "2026-09-22T19:42:06Z",
+   "baseRefName": "main",
+   "mergeCommit": "9bf8a9763bdb4f7b7cda67a45e57804668779403",
+   "changedFiles": 150
+  },
+  {
+   "number": 730,
+   "mergedAt": "2026-09-22T18:28:32Z",
+   "baseRefName": "main",
+   "mergeCommit": "4e0c3576d5834a537a6d9274f63775e564857b1c",
+   "changedFiles": 1
+  },
+  {
+   "number": 728,
+   "mergedAt": "2026-09-21T20:35:20Z",
+   "baseRefName": "main",
+   "mergeCommit": "79f41229ef447f338c17d6414b280dae5c4cc527",
+   "changedFiles": 20
+  },
+  {
+   "number": 720,
+   "mergedAt": "2026-09-21T19:55:00Z",
+   "baseRefName": "main",
+   "mergeCommit": "c38a7173fc51aa99dc084e32e09d3e212f7a2759",
+   "changedFiles": 2
+  },
+  {
+   "number": 721,
+   "mergedAt": "2026-09-21T19:54:45Z",
+   "baseRefName": "main",
+   "mergeCommit": "a70b97e2bf41f3296da4af44c7c045eccefd8183",
+   "changedFiles": 2
+  },
+  {
+   "number": 722,
+   "mergedAt": "2026-09-21T19:54:31Z",
+   "baseRefName": "main",
+   "mergeCommit": "c0c95f05a89ef79a2b68571eaeed7977b9aae842",
+   "changedFiles": 2
+  },
+  {
+   "number": 725,
+   "mergedAt": "2026-09-21T19:54:16Z",
+   "baseRefName": "main",
+   "mergeCommit": "45e7f633871ac04485c18cca70c22f1b45d21fb6",
+   "changedFiles": 15
+  },
+  {
+   "number": 719,
+   "mergedAt": "2026-09-21T18:02:45Z",
+   "baseRefName": "main",
+   "mergeCommit": "f959678e28128a0b8f4dfe5a7fb6ff76cb0927ed",
+   "changedFiles": 4
+  },
+  {
+   "number": 727,
+   "mergedAt": "2026-09-21T18:01:38Z",
+   "baseRefName": "main",
+   "mergeCommit": "561d10ed84575bd24501c436ceb32898b18bf929",
+   "changedFiles": 7
+  },
+  {
+   "number": 724,
+   "mergedAt": "2026-09-21T17:10:34Z",
+   "baseRefName": "main",
+   "mergeCommit": "f5db7175b348c095f25b2fd67ce354653351433c",
+   "changedFiles": 22
+  },
+  {
+   "number": 723,
+   "mergedAt": "2026-09-16T20:40:57Z",
+   "baseRefName": "main",
+   "mergeCommit": "3ceaf1ac39a624fd805fcb4beef50467176ce18e",
+   "changedFiles": 48
+  },
+  {
+   "number": 718,
+   "mergedAt": "2026-09-04T17:48:55Z",
+   "baseRefName": "main",
+   "mergeCommit": "774d6ba63114dd8302f2b509237748f54943ff2a",
+   "changedFiles": 2
+  },
+  {
+   "number": 717,
+   "mergedAt": "2026-09-03T00:12:29Z",
+   "baseRefName": "main",
+   "mergeCommit": "396fee354f16e27f0b30aa58966179982f98a5a6",
+   "changedFiles": 8
+  },
+  {
+   "number": 716,
+   "mergedAt": "2026-09-03T00:09:13Z",
+   "baseRefName": "main",
+   "mergeCommit": "e738b9b5d74a7cecaad9fb6d7d102c1440b9761e",
+   "changedFiles": 7
+  },
+  {
+   "number": 715,
+   "mergedAt": "2026-09-01T17:50:18Z",
+   "baseRefName": "main",
+   "mergeCommit": "26f299bd4932ab9b0f6fd226e5fc1084f75b22b0",
+   "changedFiles": 5
+  },
+  {
+   "number": 713,
+   "mergedAt": "2026-09-01T17:34:59Z",
+   "baseRefName": "main",
+   "mergeCommit": "920d46bc427729042e821a37cdca06f88dc3a3aa",
+   "changedFiles": 19
+  },
+  {
+   "number": 711,
+   "mergedAt": "2026-09-01T17:28:47Z",
+   "baseRefName": "main",
+   "mergeCommit": "786e4e35460bf67ac33e7ebe02acc7a6670b2d62",
+   "changedFiles": 1
+  },
+  {
+   "number": 712,
+   "mergedAt": "2026-09-01T17:28:22Z",
+   "baseRefName": "main",
+   "mergeCommit": "9fc7c65667996e64d2792db3c58347883ef5fcc7",
+   "changedFiles": 1
+  },
+  {
+   "number": 707,
+   "mergedAt": "2026-08-27T22:08:24Z",
+   "baseRefName": "main",
+   "mergeCommit": "57cf0d71d73b9fe5098f3158c47b2eeec1f1a98f",
+   "changedFiles": 133
+  },
+  {
+   "number": 705,
+   "mergedAt": "2026-08-25T21:03:00Z",
+   "baseRefName": "main",
+   "mergeCommit": "7e2a4bc76109114ddbf97f4d4b4d45157c282db6",
+   "changedFiles": 7
+  },
+  {
+   "number": 703,
+   "mergedAt": "2026-08-25T21:02:40Z",
+   "baseRefName": "main",
+   "mergeCommit": "fcfa3b00cb813dac382ffae75d3cd8d384f2c902",
+   "changedFiles": 1
+  },
+  {
+   "number": 701,
+   "mergedAt": "2026-08-25T20:50:47Z",
+   "baseRefName": "main",
+   "mergeCommit": "99b8eca1c20b55c670174415ea2996aa26b5b964",
+   "changedFiles": 20
+  },
+  {
+   "number": 706,
+   "mergedAt": "2026-08-25T20:13:32Z",
+   "baseRefName": "main",
+   "mergeCommit": "cf53c6293f7bbf76df65e33bafd464fe12557db4",
+   "changedFiles": 1
+  },
+  {
+   "number": 702,
+   "mergedAt": "2026-08-18T20:54:34Z",
+   "baseRefName": "main",
+   "mergeCommit": "f425dffd5bf70fe2a880c5eb6568bbdcade9f4f5",
+   "changedFiles": 2
+  },
+  {
+   "number": 704,
+   "mergedAt": "2026-08-18T20:48:55Z",
+   "baseRefName": "main",
+   "mergeCommit": "78798e7ae5bd8595f6a0ef6df948cc11a939d54c",
+   "changedFiles": 4
+  },
+  {
+   "number": 699,
+   "mergedAt": "2026-08-12T22:24:18Z",
+   "baseRefName": "main",
+   "mergeCommit": "f3e778f17a438371c5b8c170f15c0d997bb417ee",
+   "changedFiles": 2
+  },
+  {
+   "number": 700,
+   "mergedAt": "2026-08-12T22:02:31Z",
+   "baseRefName": "main",
+   "mergeCommit": "830f90c0d50a4c67e212f8529283529bbaa3e8ba",
+   "changedFiles": 3
+  },
+  {
+   "number": 697,
+   "mergedAt": "2026-08-11T21:25:33Z",
+   "baseRefName": "main",
+   "mergeCommit": "2dae6db88fb7e4e0b8f176370ab0d0a2cbaeb4e2",
+   "changedFiles": 4
+  },
+  {
+   "number": 688,
+   "mergedAt": "2026-08-11T21:11:17Z",
+   "baseRefName": "main",
+   "mergeCommit": "2875152465cb5e7b82b4352f9f74e75a7b0f97b5",
+   "changedFiles": 3
+  },
+  {
+   "number": 698,
+   "mergedAt": "2026-08-11T21:08:05Z",
+   "baseRefName": "main",
+   "mergeCommit": "04908ba292939ad7921a7ca87b2bff9b775f014c",
+   "changedFiles": 5
+  },
+  {
+   "number": 695,
+   "mergedAt": "2026-07-29T20:04:07Z",
+   "baseRefName": "main",
+   "mergeCommit": "ff27e3678ddb895ebf917ce513f3105395078dae",
+   "changedFiles": 87
+  },
+  {
+   "number": 694,
+   "mergedAt": "2026-07-23T16:59:37Z",
+   "baseRefName": "main",
+   "mergeCommit": "0afc8e0e16014f62108283f345a19d7eed5c8e3c",
+   "changedFiles": 5
+  },
+  {
+   "number": 691,
+   "mergedAt": "2026-07-23T02:24:37Z",
+   "baseRefName": "main",
+   "mergeCommit": "1e5be5602188ba94815a04cb850112fec7eb9acf",
+   "changedFiles": 2
+  },
+  {
+   "number": 692,
+   "mergedAt": "2026-07-23T00:14:28Z",
+   "baseRefName": "main",
+   "mergeCommit": "6cf1456327a467579c349491ea81bd34d61b4b0d",
+   "changedFiles": 5
+  },
+  {
+   "number": 682,
+   "mergedAt": "2026-07-22T20:08:26Z",
+   "baseRefName": "main",
+   "mergeCommit": "8380ca41daf48380258013e9e5e5ebc4d5543da7",
+   "changedFiles": 152
+  },
+  {
+   "number": 690,
+   "mergedAt": "2026-07-20T23:06:03Z",
+   "baseRefName": "main",
+   "mergeCommit": "82af14e8c0375f946aaf1bb78628dd596304b498",
+   "changedFiles": 1
+  },
+  {
+   "number": 689,
+   "mergedAt": "2026-07-20T23:05:47Z",
+   "baseRefName": "main",
+   "mergeCommit": "f73340e588c0856386210fe8c1969928d34acb71",
+   "changedFiles": 1
+  },
+  {
+   "number": 669,
+   "mergedAt": "2026-07-13T20:04:38Z",
+   "baseRefName": "main",
+   "mergeCommit": "899809d3f83cabe30a59a6f00223a0981270be52",
+   "changedFiles": 2
+  },
+  {
+   "number": 673,
+   "mergedAt": "2026-07-07T22:09:14Z",
+   "baseRefName": "main",
+   "mergeCommit": "90f26545ce06bbb345eca9481d0c5956890147d5",
+   "changedFiles": 4
+  },
+  {
+   "number": 674,
+   "mergedAt": "2026-07-07T22:08:52Z",
+   "baseRefName": "main",
+   "mergeCommit": "638c62cd7bf8437e64e781d9fc0336cd46395832",
+   "changedFiles": 6
+  },
+  {
+   "number": 668,
+   "mergedAt": "2026-07-07T21:44:03Z",
+   "baseRefName": "main",
+   "mergeCommit": "957813c2f47d94c185a6be64eb470a377c1c5d0e",
+   "changedFiles": 6
+  },
+  {
+   "number": 672,
+   "mergedAt": "2026-07-07T21:43:22Z",
+   "baseRefName": "main",
+   "mergeCommit": "a7172d8dbae481c7c16cc85cf738cbb77a8c0d22",
+   "changedFiles": 1
+  },
+  {
+   "number": 679,
+   "mergedAt": "2026-07-07T21:41:14Z",
+   "baseRefName": "main",
+   "mergeCommit": "337e1411ef4a913fa1cff67e1d1c69aa919e3dd2",
+   "changedFiles": 2
+  },
+  {
+   "number": 677,
+   "mergedAt": "2026-07-01T21:36:57Z",
+   "baseRefName": "main",
+   "mergeCommit": "6c12132eacd79a23b4bf9321e3afe7755d37f0c7",
+   "changedFiles": 1
+  },
+  {
+   "number": 678,
+   "mergedAt": "2026-07-01T21:36:31Z",
+   "baseRefName": "main",
+   "mergeCommit": "b481404fa71271591d79fc85c9e95829eb0cddea",
+   "changedFiles": 1
+  },
+  {
+   "number": 657,
+   "mergedAt": "2026-06-18T02:08:17Z",
+   "baseRefName": "main",
+   "mergeCommit": "f5b320c29f5af4087bc8f527ed52e0930f4f9fb4",
+   "changedFiles": 75
+  },
+  {
+   "number": 670,
+   "mergedAt": "2026-06-17T22:33:17Z",
+   "baseRefName": "main",
+   "mergeCommit": "0dcc93b2c1ea2697152325a4166ca6c238bd8b39",
+   "changedFiles": 3
+  },
+  {
+   "number": 667,
+   "mergedAt": "2026-06-17T21:26:02Z",
+   "baseRefName": "main",
+   "mergeCommit": "232e6aeacf8864f7f90b360a6897ee852152fd2f",
+   "changedFiles": 6
+  },
+  {
+   "number": 662,
+   "mergedAt": "2026-06-09T22:03:38Z",
+   "baseRefName": "main",
+   "mergeCommit": "af174fe4476842b2558069e64feae8ddc2e665ff",
+   "changedFiles": 3
+  },
+  {
+   "number": 665,
+   "mergedAt": "2026-06-08T16:58:46Z",
+   "baseRefName": "main",
+   "mergeCommit": "a0cb0954ecb21e4e31b0070e6ed5674e8556685a",
+   "changedFiles": 6
+  },
+  {
+   "number": 660,
+   "mergedAt": "2026-06-06T00:45:16Z",
+   "baseRefName": "main",
+   "mergeCommit": "5c8d97dccb8a06e54cb690b52f62343ec09a6a05",
+   "changedFiles": 8
+  },
+  {
+   "number": 664,
+   "mergedAt": "2026-06-03T01:13:56Z",
+   "baseRefName": "main",
+   "mergeCommit": "9ade2f7ba3c819a760ae177e02f902f26007863f",
+   "changedFiles": 9
+  },
+  {
+   "number": 661,
+   "mergedAt": "2026-06-03T00:04:51Z",
+   "baseRefName": "main",
+   "mergeCommit": "0e46e9ba55db61d79ed3ad767121a5b8307295b9",
+   "changedFiles": 1
+  },
+  {
+   "number": 659,
+   "mergedAt": "2026-05-27T00:00:11Z",
+   "baseRefName": "main",
+   "mergeCommit": "cef97270511a04677b2df269fd82242cf0136b78",
+   "changedFiles": 3
+  },
+  {
+   "number": 655,
+   "mergedAt": "2026-05-21T18:13:15Z",
+   "baseRefName": "main",
+   "mergeCommit": "9c02ebb097d5f8de484fa6c5b1d9f0023e42021d",
+   "changedFiles": 1
+  },
+  {
+   "number": 654,
+   "mergedAt": "2026-05-16T00:19:32Z",
+   "baseRefName": "main",
+   "mergeCommit": "fea17c02d767f46b23070fdfdacc28a03a39232a",
+   "changedFiles": 8
+  },
+  {
+   "number": 650,
+   "mergedAt": "2026-05-15T17:53:12Z",
+   "baseRefName": "main",
+   "mergeCommit": "de84ac97fe7be2d44d64f0afea7ebdbc592a86d7",
+   "changedFiles": 2
+  },
+  {
+   "number": 649,
+   "mergedAt": "2026-05-12T01:36:53Z",
+   "baseRefName": "main",
+   "mergeCommit": "7b371ce850bbca30f7dbd05ea1e38897c5e1f0e1",
+   "changedFiles": 1
+  },
+  {
+   "number": 647,
+   "mergedAt": "2026-05-07T23:47:02Z",
+   "baseRefName": "main",
+   "mergeCommit": "03cc312c2c933ed87abace34044a5dff7a3117c1",
+   "changedFiles": 14
+  },
+  {
+   "number": 646,
+   "mergedAt": "2026-05-07T17:31:34Z",
+   "baseRefName": "main",
+   "mergeCommit": "db24e1b90a046c0142be79cf2920f05cac16c068",
+   "changedFiles": 11
+  },
+  {
+   "number": 643,
+   "mergedAt": "2026-05-07T01:16:09Z",
+   "baseRefName": "main",
+   "mergeCommit": "77e99ff65ab12b3c2cd4f64b875965209f133d4c",
+   "changedFiles": 22
+  },
+  {
+   "number": 644,
+   "mergedAt": "2026-05-06T22:12:47Z",
+   "baseRefName": "main",
+   "mergeCommit": "90d87351513b69ec85099060efbaeac1ba38936f",
+   "changedFiles": 208
+  },
+  {
+   "number": 624,
+   "mergedAt": "2026-05-06T22:10:41Z",
+   "baseRefName": "main",
+   "mergeCommit": "702b6cf2180ed8312c2399d3e1f52ef43d970889",
+   "changedFiles": 1
+  },
+  {
+   "number": 640,
+   "mergedAt": "2026-05-06T00:47:42Z",
+   "baseRefName": "main",
+   "mergeCommit": "12eb78f77800ba22cea11548ff82a01590245866",
+   "changedFiles": 6
+  },
+  {
+   "number": 642,
+   "mergedAt": "2026-05-06T00:31:52Z",
+   "baseRefName": "main",
+   "mergeCommit": "bb7839ae50e6985af8c5dd4e7b7e6e9b271159a1",
+   "changedFiles": 1
+  },
+  {
+   "number": 641,
+   "mergedAt": "2026-05-05T23:37:53Z",
+   "baseRefName": "main",
+   "mergeCommit": "3942a92153a8820e6bf04ba4ca6c8ccf2bab9779",
+   "changedFiles": 11
+  },
+  {
+   "number": 639,
+   "mergedAt": "2026-05-04T18:46:10Z",
+   "baseRefName": "main",
+   "mergeCommit": "e07146a0cab6044395edd79746cc1b34728b7e03",
+   "changedFiles": 11
+  },
+  {
+   "number": 637,
+   "mergedAt": "2026-05-01T22:11:43Z",
+   "baseRefName": "main",
+   "mergeCommit": "78361bd4ac7f271ad5d7c8e0968ba529706304c2",
+   "changedFiles": 3
+  },
+  {
+   "number": 635,
+   "mergedAt": "2026-05-01T21:41:10Z",
+   "baseRefName": "main",
+   "mergeCommit": "dd50db4bb831025cb54d71884e70fbce10a37693",
+   "changedFiles": 3
+  },
+  {
+   "number": 607,
+   "mergedAt": "2026-05-01T00:35:24Z",
+   "baseRefName": "main",
+   "mergeCommit": "9364ee33b199bd8ee064cd6a3b6f63f8391a198b",
+   "changedFiles": 9
+  },
+  {
+   "number": 632,
+   "mergedAt": "2026-04-30T22:53:22Z",
+   "baseRefName": "main",
+   "mergeCommit": "215a9ac0a793a765b12f9f3e4a6268cdebf85177",
+   "changedFiles": 21
+  },
+  {
+   "number": 633,
+   "mergedAt": "2026-04-30T22:22:18Z",
+   "baseRefName": "main",
+   "mergeCommit": "9743968097b99f37c1dc6ccaae378408e0196d8a",
+   "changedFiles": 1
+  },
+  {
+   "number": 634,
+   "mergedAt": "2026-04-30T22:22:00Z",
+   "baseRefName": "main",
+   "mergeCommit": "3dc9b951e22a3f230dfb698f9cc8e9b2a667d006",
+   "changedFiles": 11
+  },
+  {
+   "number": 616,
+   "mergedAt": "2026-04-28T01:05:52Z",
+   "baseRefName": "main",
+   "mergeCommit": "6017342a4d4e8c3c57d050e498071fcbc1fdfd41",
+   "changedFiles": 4
+  },
+  {
+   "number": 625,
+   "mergedAt": "2026-04-28T01:05:18Z",
+   "baseRefName": "main",
+   "mergeCommit": "b8e1bc9444a41823301e1228a624c626aabd447d",
+   "changedFiles": 1
+  },
+  {
+   "number": 631,
+   "mergedAt": "2026-04-28T00:11:42Z",
+   "baseRefName": "main",
+   "mergeCommit": "ff4a5a3cc417daf7908a9bf14515753588a568fc",
+   "changedFiles": 3
+  },
+  {
+   "number": 630,
+   "mergedAt": "2026-04-22T23:40:03Z",
+   "baseRefName": "main",
+   "mergeCommit": "c8080d050d99013de39d61dff4584e806e91416a",
+   "changedFiles": 2
+  },
+  {
+   "number": 629,
+   "mergedAt": "2026-04-22T23:10:14Z",
+   "baseRefName": "main",
+   "mergeCommit": "6ed215dcc25c34f10286d87e3ec161c5fb60d173",
+   "changedFiles": 2
+  },
+  {
+   "number": 628,
+   "mergedAt": "2026-04-22T22:48:02Z",
+   "baseRefName": "main",
+   "mergeCommit": "b0a7a4df1dbd2b0e910cc1fb6e321e28ee6118fa",
+   "changedFiles": 2
+  },
+  {
+   "number": 627,
+   "mergedAt": "2026-04-22T22:11:15Z",
+   "baseRefName": "main",
+   "mergeCommit": "f25e1b38fe7ac9585dba84fb0d664656efd0352c",
+   "changedFiles": 4
+  },
+  {
+   "number": 626,
+   "mergedAt": "2026-04-21T23:09:52Z",
+   "baseRefName": "main",
+   "mergeCommit": "bfa0a8b306c203b426f86ac5c2dbf322a8b8edda",
+   "changedFiles": 2
+  },
+  {
+   "number": 623,
+   "mergedAt": "2026-04-20T17:37:18Z",
+   "baseRefName": "main",
+   "mergeCommit": "a8f8adedcb5297c583de4316068857241631068f",
+   "changedFiles": 7
+  },
+  {
+   "number": 622,
+   "mergedAt": "2026-04-16T21:47:50Z",
+   "baseRefName": "main",
+   "mergeCommit": "9f0cf4be8b06b6e702f1629028383f1dfb8edd89",
+   "changedFiles": 2
+  },
+  {
+   "number": 620,
+   "mergedAt": "2026-04-15T22:44:46Z",
+   "baseRefName": "main",
+   "mergeCommit": "181a432f7415ca2268a1f63266e67176eedfdddc",
+   "changedFiles": 1
+  },
+  {
+   "number": 619,
+   "mergedAt": "2026-04-09T17:30:05Z",
+   "baseRefName": "main",
+   "mergeCommit": "23da1a4c4108f7a0ec619dd963e2aec65d677a61",
+   "changedFiles": 7
+  },
+  {
+   "number": 617,
+   "mergedAt": "2026-04-04T00:38:33Z",
+   "baseRefName": "main",
+   "mergeCommit": "324c48ac6b49deedec10fed4966f447233bdbdc7",
+   "changedFiles": 6
+  },
+  {
+   "number": 614,
+   "mergedAt": "2026-04-02T23:43:33Z",
+   "baseRefName": "main",
+   "mergeCommit": "080a57943e32f4e3aa0f801842bbc3784ee2e819",
+   "changedFiles": 1
+  },
+  {
+   "number": 615,
+   "mergedAt": "2026-04-02T22:33:35Z",
+   "baseRefName": "main",
+   "mergeCommit": "265fef259bf8d67127be726341586bd5e8caa980",
+   "changedFiles": 1
+  },
+  {
+   "number": 609,
+   "mergedAt": "2026-03-27T22:25:42Z",
+   "baseRefName": "main",
+   "mergeCommit": "63bfbed01a39126550b0f1ac87ac48027697831a",
+   "changedFiles": 87
+  },
+  {
+   "number": 612,
+   "mergedAt": "2026-03-27T16:39:27Z",
+   "baseRefName": "main",
+   "mergeCommit": "6b3b96763fa6ce45fd6c8c00aa429d0c3e30e4ab",
+   "changedFiles": 1
+  },
+  {
+   "number": 610,
+   "mergedAt": "2026-03-25T21:38:10Z",
+   "baseRefName": "main",
+   "mergeCommit": "b3d681b4e31ac0082b5440020e7daefdb9ecfd4e",
+   "changedFiles": 1
+  },
+  {
+   "number": 606,
+   "mergedAt": "2026-03-18T00:10:34Z",
+   "baseRefName": "main",
+   "mergeCommit": "6675bc0ff86e61436e615df6fc5174e043e57924",
+   "changedFiles": 7
+  },
+  {
+   "number": 605,
+   "mergedAt": "2026-03-17T23:16:12Z",
+   "baseRefName": "main",
+   "mergeCommit": "f9f3c09cba4998064f89d17d6bccee010c434cba",
+   "changedFiles": 41
+  },
+  {
+   "number": 603,
+   "mergedAt": "2026-03-13T23:44:03Z",
+   "baseRefName": "main",
+   "mergeCommit": "52aca23f62c7b609d9ab7ea9bbeae57d86d78137",
+   "changedFiles": 25
+  },
+  {
+   "number": 601,
+   "mergedAt": "2026-03-11T18:01:21Z",
+   "baseRefName": "main",
+   "mergeCommit": "19e45abce5b81c31de343387a78dc0119f814949",
+   "changedFiles": 11
+  },
+  {
+   "number": 558,
+   "mergedAt": "2026-03-10T01:59:39Z",
+   "baseRefName": "main",
+   "mergeCommit": "6ff1e8e636c033bb959bc5a38c6ea5559c7671e6",
+   "changedFiles": 2
+  },
+  {
+   "number": 598,
+   "mergedAt": "2026-03-09T23:40:19Z",
+   "baseRefName": "main",
+   "mergeCommit": "41beccbd4477ff15cc820caa8f3445a27934a6e5",
+   "changedFiles": 1
+  },
+  {
+   "number": 599,
+   "mergedAt": "2026-03-09T23:37:58Z",
+   "baseRefName": "main",
+   "mergeCommit": "63030a3530cab65ea4136421a0985cd21a37013b",
+   "changedFiles": 2
+  },
+  {
+   "number": 594,
+   "mergedAt": "2026-03-09T23:35:39Z",
+   "baseRefName": "main",
+   "mergeCommit": "9c1a633c9840e06d99c1e5410d966d33a2eb55eb",
+   "changedFiles": 1
+  },
+  {
+   "number": 597,
+   "mergedAt": "2026-03-09T23:35:25Z",
+   "baseRefName": "main",
+   "mergeCommit": "b420b0d2b3793bd4214d570e09888f06fb8cbf51",
+   "changedFiles": 12
+  },
+  {
+   "number": 596,
+   "mergedAt": "2026-03-09T23:15:09Z",
+   "baseRefName": "main",
+   "mergeCommit": "7d69e780aebd7d8c9f6d20d1b2461a3e659f3dfc",
+   "changedFiles": 79
+  },
+  {
+   "number": 595,
+   "mergedAt": "2026-03-09T21:37:47Z",
+   "baseRefName": "main",
+   "mergeCommit": "fcdacbbaa2a29d2c6e13bda5c2be779396b344d9",
+   "changedFiles": 1
+  },
+  {
+   "number": 593,
+   "mergedAt": "2026-03-09T17:10:20Z",
+   "baseRefName": "main",
+   "mergeCommit": "db3cc4bacb1d00709d19fbf4afecaeba34850cc3",
+   "changedFiles": 66
+  },
+  {
+   "number": 592,
+   "mergedAt": "2026-03-07T04:30:47Z",
+   "baseRefName": "main",
+   "mergeCommit": "7ad524e4e47d5c6b56452f8bd7921cd11d86253f",
+   "changedFiles": 2
+  },
+  {
+   "number": 591,
+   "mergedAt": "2026-03-07T02:48:06Z",
+   "baseRefName": "main",
+   "mergeCommit": "e4721c4b6b9ed98b1aba34105e8d5436e76f0efa",
+   "changedFiles": 1
+  },
+  {
+   "number": 590,
+   "mergedAt": "2026-03-07T00:28:20Z",
+   "baseRefName": "main",
+   "mergeCommit": "8d9834a6189db730f6264db7556a7ffb751e99ee",
+   "changedFiles": 1
+  },
+  {
+   "number": 589,
+   "mergedAt": "2026-03-06T20:07:24Z",
+   "baseRefName": "main",
+   "mergeCommit": "d5711fea62b738542ce33935a03e76112260cea9",
+   "changedFiles": 4
+  },
+  {
+   "number": 588,
+   "mergedAt": "2026-03-06T04:16:50Z",
+   "baseRefName": "main",
+   "mergeCommit": "49d0082ecea38f1fe2aee14c0cfa9b9c40433929",
+   "changedFiles": 704
+  },
+  {
+   "number": 587,
+   "mergedAt": "2026-03-06T01:15:34Z",
+   "baseRefName": "main",
+   "mergeCommit": "334dcb07d799cfdc1d0fe0abe483a251085950be",
+   "changedFiles": 1
+  },
+  {
+   "number": 586,
+   "mergedAt": "2026-03-04T17:41:15Z",
+   "baseRefName": "main",
+   "mergeCommit": "ae4e6f850e76c8ecc5ea15cd8bf1a7be0ec46254",
+   "changedFiles": 58
+  },
+  {
+   "number": 541,
+   "mergedAt": "2026-03-03T00:56:36Z",
+   "baseRefName": "main",
+   "mergeCommit": "01661b66945f3e0fda901e5bce0317b680614f87",
+   "changedFiles": 28
+  },
+  {
+   "number": 585,
+   "mergedAt": "2026-03-03T00:35:16Z",
+   "baseRefName": "main",
+   "mergeCommit": "7d6a6e3ec02a8df1327c6a627bcf2f44dcda3703",
+   "changedFiles": 3
+  },
+  {
+   "number": 538,
+   "mergedAt": "2026-03-03T00:15:31Z",
+   "baseRefName": "main",
+   "mergeCommit": "624bf2ce6a3df641cec4e545d9305dc06512e51f",
+   "changedFiles": 2
+  },
+  {
+   "number": 581,
+   "mergedAt": "2026-03-02T21:53:03Z",
+   "baseRefName": "main",
+   "mergeCommit": "aa337b4caf39ff36ef5598b78240a3ebda71c590",
+   "changedFiles": 27
+  },
+  {
+   "number": 573,
+   "mergedAt": "2026-02-27T23:55:13Z",
+   "baseRefName": "main",
+   "mergeCommit": "50978111dc11acfc04562b58a027d66ec063077c",
+   "changedFiles": 106
+  },
+  {
+   "number": 576,
+   "mergedAt": "2026-02-25T03:15:46Z",
+   "baseRefName": "main",
+   "mergeCommit": "871438aa0b2334c59409395b38d4b379129dddbd",
+   "changedFiles": 1
+  },
+  {
+   "number": 578,
+   "mergedAt": "2026-02-25T03:15:01Z",
+   "baseRefName": "main",
+   "mergeCommit": "ecafd9e9477cf960879ac9a6414713e3915d16e6",
+   "changedFiles": 2
+  },
+  {
+   "number": 577,
+   "mergedAt": "2026-02-25T00:52:37Z",
+   "baseRefName": "main",
+   "mergeCommit": "9d0eb3fe136d3cdb819807ad4d4ad845f5ee37e2",
+   "changedFiles": 1
+  },
+  {
+   "number": 575,
+   "mergedAt": "2026-02-17T01:21:25Z",
+   "baseRefName": "main",
+   "mergeCommit": "3e505b97bbabd1e3f6431b65fbe73a04b5f94442",
+   "changedFiles": 16
+  },
+  {
+   "number": 570,
+   "mergedAt": "2026-02-17T01:14:44Z",
+   "baseRefName": "main",
+   "mergeCommit": "934ad786d2f8caaa320d1065bb797c508bbe33fb",
+   "changedFiles": 13
+  },
+  {
+   "number": 574,
+   "mergedAt": "2026-02-17T01:07:05Z",
+   "baseRefName": "main",
+   "mergeCommit": "92dd52203582426b061a2ef9d3ccb70585a5f496",
+   "changedFiles": 3
+  },
+  {
+   "number": 571,
+   "mergedAt": "2026-02-13T22:09:43Z",
+   "baseRefName": "main",
+   "mergeCommit": "a446b47d6e847aa25c2a5bbcd0efc6315c8c7bee",
+   "changedFiles": 4
+  },
+  {
+   "number": 572,
+   "mergedAt": "2026-02-13T22:09:12Z",
+   "baseRefName": "main",
+   "mergeCommit": "6f73f935bb68c7879ed59af84c364cdd1d7fd3a1",
+   "changedFiles": 4
+  },
+  {
+   "number": 569,
+   "mergedAt": "2026-02-06T01:03:48Z",
+   "baseRefName": "main",
+   "mergeCommit": "324439ab7916b2594ccf459b172f17309b41b3a1",
+   "changedFiles": 94
+  },
+  {
+   "number": 567,
+   "mergedAt": "2026-02-03T02:26:40Z",
+   "baseRefName": "main",
+   "mergeCommit": "6741fb960b770d26e416a472e32c23077ed181e7",
+   "changedFiles": 2
+  },
+  {
+   "number": 566,
+   "mergedAt": "2026-01-30T22:48:51Z",
+   "baseRefName": "main",
+   "mergeCommit": "b2fa2f8946abd7b744345d2f837591f12ef4c3d2",
+   "changedFiles": 10
+  },
+  {
+   "number": 557,
+   "mergedAt": "2026-01-29T23:52:18Z",
+   "baseRefName": "main",
+   "mergeCommit": "534c0cbbfef9d2f6e7a6519930967d75f7c60336",
+   "changedFiles": 109
+  },
+  {
+   "number": 565,
+   "mergedAt": "2026-01-29T22:18:30Z",
+   "baseRefName": "main",
+   "mergeCommit": "d8cf5082bcf56683022b1e72019eab33abb4cf78",
+   "changedFiles": 5
+  },
+  {
+   "number": 563,
+   "mergedAt": "2026-01-28T00:58:42Z",
+   "baseRefName": "main",
+   "mergeCommit": "ead06d898311f6ec3ed1ca465c3dae8456c76ff0",
+   "changedFiles": 1
+  },
+  {
+   "number": 560,
+   "mergedAt": "2026-01-27T20:26:46Z",
+   "baseRefName": "main",
+   "mergeCommit": "905c015a0ca6bf05d5fadcaccfa6a0f5de9fd991",
+   "changedFiles": 2
+  },
+  {
+   "number": 562,
+   "mergedAt": "2026-01-27T20:25:32Z",
+   "baseRefName": "main",
+   "mergeCommit": "cc3b2b26cf24a3fcd639d6c5c1eacd3e78a3914d",
+   "changedFiles": 3
+  },
+  {
+   "number": 543,
+   "mergedAt": "2026-01-17T07:55:22Z",
+   "baseRefName": "main",
+   "mergeCommit": "39b83a1f44289d67e422b6030c498b8a2c6ff7ce",
+   "changedFiles": 31
+  },
+  {
+   "number": 549,
+   "mergedAt": "2025-12-18T00:16:39Z",
+   "baseRefName": "main",
+   "mergeCommit": "ec3fef18992a1ffdf89f3babc88c6a1a5c8d3c7b",
+   "changedFiles": 1
+  },
+  {
+   "number": 550,
+   "mergedAt": "2025-12-18T00:16:09Z",
+   "baseRefName": "main",
+   "mergeCommit": "3e306a23f1e26d2f74f16573871eebdc81312647",
+   "changedFiles": 2
+  },
+  {
+   "number": 551,
+   "mergedAt": "2025-12-18T00:15:52Z",
+   "baseRefName": "main",
+   "mergeCommit": "4c06858e2c2fb6253dec40341587208e85206b9b",
+   "changedFiles": 1
+  },
+  {
+   "number": 553,
+   "mergedAt": "2025-12-18T00:14:30Z",
+   "baseRefName": "main",
+   "mergeCommit": "464d529f2a6cebe7e58bb62c468773347794508a",
+   "changedFiles": 1
+  },
+  {
+   "number": 554,
+   "mergedAt": "2025-12-17T23:09:19Z",
+   "baseRefName": "main",
+   "mergeCommit": "077984f74c9a63de8c646502ae79e76410eedcfd",
+   "changedFiles": 4
+  },
+  {
+   "number": 540,
+   "mergedAt": "2025-11-07T20:53:45Z",
+   "baseRefName": "main",
+   "mergeCommit": "8e5e4a8f3617283b556064574651fc0869943c9a",
+   "changedFiles": 1
+  },
+  {
+   "number": 539,
+   "mergedAt": "2025-10-14T17:26:36Z",
+   "baseRefName": "main",
+   "mergeCommit": "b36ba8b4294f1d978be2ad99dcba1eedeae5c067",
+   "changedFiles": 1
+  },
+  {
+   "number": 537,
+   "mergedAt": "2025-10-10T23:46:33Z",
+   "baseRefName": "main",
+   "mergeCommit": "fb59949fccef71711d011ec1e9a3b1d7b410cd69",
+   "changedFiles": 7
+  },
+  {
+   "number": 534,
+   "mergedAt": "2025-10-03T02:15:33Z",
+   "baseRefName": "main",
+   "mergeCommit": "359726d1c1149b30fc92c53ea99180837f8e7844",
+   "changedFiles": 1
+  },
+  {
+   "number": 533,
+   "mergedAt": "2025-10-03T01:29:50Z",
+   "baseRefName": "main",
+   "mergeCommit": "5ffb580feeffd8f0e039b7a531054ee66854b41f",
+   "changedFiles": 67
+  },
+  {
+   "number": 488,
+   "mergedAt": "2025-10-02T18:56:21Z",
+   "baseRefName": "main",
+   "mergeCommit": "03cb4dac6e1acee9ff70de3661441662ae22be48",
+   "changedFiles": 53
+  },
+  {
+   "number": 531,
+   "mergedAt": "2025-09-30T21:28:13Z",
+   "baseRefName": "main",
+   "mergeCommit": "f9669dc4186220345d8a856550386492aae74e5c",
+   "changedFiles": 1
+  },
+  {
+   "number": 526,
+   "mergedAt": "2025-09-29T20:53:38Z",
+   "baseRefName": "main",
+   "mergeCommit": "82bd4f2d20e145e552ea392e5235de022979fe74",
+   "changedFiles": 42
+  },
+  {
+   "number": 527,
+   "mergedAt": "2025-09-29T20:53:20Z",
+   "baseRefName": "main",
+   "mergeCommit": "864ef273beece54187da6be0a95130cd174e6edf",
+   "changedFiles": 3
+  },
+  {
+   "number": 525,
+   "mergedAt": "2025-09-29T17:01:27Z",
+   "baseRefName": "main",
+   "mergeCommit": "7b847a3b7008b2dc2f47ca3110d8c782fb2e5c7e",
+   "changedFiles": 5
+  },
+  {
+   "number": 524,
+   "mergedAt": "2025-09-29T07:50:24Z",
+   "baseRefName": "main",
+   "mergeCommit": "bf71f066673cb47e77d61f585eacfcea260c7d1f",
+   "changedFiles": 47
+  },
+  {
+   "number": 505,
+   "mergedAt": "2025-09-27T06:51:17Z",
+   "baseRefName": "main",
+   "mergeCommit": "bdfaffbba691f037100b115d9aa801f05e3d7fe8",
+   "changedFiles": 4
+  },
+  {
+   "number": 520,
+   "mergedAt": "2025-09-27T06:29:57Z",
+   "baseRefName": "main",
+   "mergeCommit": "de074f2c4dfb2140accb6f8665d3c6b1d5ef63ef",
+   "changedFiles": 2
+  },
+  {
+   "number": 523,
+   "mergedAt": "2025-09-27T06:29:55Z",
+   "baseRefName": "main",
+   "mergeCommit": "de074f2c4dfb2140accb6f8665d3c6b1d5ef63ef",
+   "changedFiles": 48
+  },
+  {
+   "number": 517,
+   "mergedAt": "2025-09-18T18:59:30Z",
+   "baseRefName": "main",
+   "mergeCommit": "0374dfc621af0ce0abdab1fc64360bbc1a71fc40",
+   "changedFiles": 1
+  },
+  {
+   "number": 516,
+   "mergedAt": "2025-09-17T22:59:30Z",
+   "baseRefName": "main",
+   "mergeCommit": "c5059a58aac5511ab9574a368e365c42828ee9e5",
+   "changedFiles": 13
+  },
+  {
+   "number": 515,
+   "mergedAt": "2025-09-16T16:48:58Z",
+   "baseRefName": "main",
+   "mergeCommit": "1fd30364b5fa57fd9345500e736531a5515b8406",
+   "changedFiles": 1
+  },
+  {
+   "number": 513,
+   "mergedAt": "2025-09-12T22:11:22Z",
+   "baseRefName": "main",
+   "mergeCommit": "4cfab5d3f1ac8eff260152ad51aada68dfc61e97",
+   "changedFiles": 8
+  },
+  {
+   "number": 514,
+   "mergedAt": "2025-09-12T17:49:08Z",
+   "baseRefName": "main",
+   "mergeCommit": "cb5b73104cae6437c1ff54279d580f71873a4819",
+   "changedFiles": 1
+  },
+  {
+   "number": 508,
+   "mergedAt": "2025-08-30T01:23:24Z",
+   "baseRefName": "main",
+   "mergeCommit": "b5fc030a8e0bbcdc014f563528289a0dba4a8f1f",
+   "changedFiles": 122
+  },
+  {
+   "number": 509,
+   "mergedAt": "2025-08-20T08:46:57Z",
+   "baseRefName": "main",
+   "mergeCommit": "868884d743cafe055c151c75bd790b88928f1974",
+   "changedFiles": 1
+  },
+  {
+   "number": 507,
+   "mergedAt": "2025-08-18T04:32:31Z",
+   "baseRefName": "main",
+   "mergeCommit": "dc55a17401a8f462fbfe54a5938973346f8c3215",
+   "changedFiles": 2
+  },
+  {
+   "number": 506,
+   "mergedAt": "2025-08-18T04:32:12Z",
+   "baseRefName": "main",
+   "mergeCommit": "b115390475922b9fe5cfa9ddd93d2b0ad9c9590a",
+   "changedFiles": 2
+  },
+  {
+   "number": 501,
+   "mergedAt": "2025-08-12T00:29:38Z",
+   "baseRefName": "main",
+   "mergeCommit": "e7ffe90ae7321d77ddd928dc2bdef7accf2ab56f",
+   "changedFiles": 8
+  },
+  {
+   "number": 502,
+   "mergedAt": "2025-08-12T00:29:25Z",
+   "baseRefName": "main",
+   "mergeCommit": "990d4b30fbd369683f99c286f8c02498d039a1e7",
+   "changedFiles": 2
+  },
+  {
+   "number": 503,
+   "mergedAt": "2025-08-12T00:29:12Z",
+   "baseRefName": "main",
+   "mergeCommit": "0713f4ebaa8a43f31494c8ce1b748a2bf77cca0c",
+   "changedFiles": 1
+  },
+  {
+   "number": 495,
+   "mergedAt": "2025-07-23T16:44:33Z",
+   "baseRefName": "main",
+   "mergeCommit": "f59018672090df532c27c6e77ef6ac63d8ec59ee",
+   "changedFiles": 1
+  },
+  {
+   "number": 494,
+   "mergedAt": "2025-07-22T22:39:56Z",
+   "baseRefName": "main",
+   "mergeCommit": "8fb8949d1397b59b53f6d781c9e2b03c2eaed074",
+   "changedFiles": 48
+  },
+  {
+   "number": 491,
+   "mergedAt": "2025-07-09T00:30:17Z",
+   "baseRefName": "main",
+   "mergeCommit": "dcee718843cf2806c9dd9f5ad8eac2c1e81b26ed",
+   "changedFiles": 1
+  },
+  {
+   "number": 493,
+   "mergedAt": "2025-07-07T23:33:59Z",
+   "baseRefName": "main",
+   "mergeCommit": "df19207b2cc0f1f9e970d63cf8822976b7e3d33c",
+   "changedFiles": 1
+  },
+  {
+   "number": 490,
+   "mergedAt": "2025-07-03T21:28:16Z",
+   "baseRefName": "main",
+   "mergeCommit": "c1b1ea99823e4b7dd8f1e09ac7918bf2735176d9",
+   "changedFiles": 1
+  },
+  {
+   "number": 483,
+   "mergedAt": "2025-06-24T23:37:21Z",
+   "baseRefName": "main",
+   "mergeCommit": "b45c41445b04344ebdd2751f083e79ac128b959e",
+   "changedFiles": 1
+  },
+  {
+   "number": 487,
+   "mergedAt": "2025-06-24T23:37:03Z",
+   "baseRefName": "main",
+   "mergeCommit": "437c51730233c8a2b8c70577f21a303bf07935b7",
+   "changedFiles": 6
+  },
+  {
+   "number": 482,
+   "mergedAt": "2025-06-24T22:28:04Z",
+   "baseRefName": "main",
+   "mergeCommit": "98a5744e8936d68ff9a56505fb6bee98243cc3f7",
+   "changedFiles": 2
+  }
+ ]
+}

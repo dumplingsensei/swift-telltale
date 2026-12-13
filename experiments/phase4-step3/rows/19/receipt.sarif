@@ -1,0 +1,295 @@
+{
+  "$schema" : "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs" : [
+    {
+      "results" : [
+        {
+          "level" : "warning",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 151
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'expectEqualStrings( actual: errorActual + outputActual, expected: expected, sourceLocation: sourceLocation)' to 'removed line': no test fails; a test enters the block this is in, and whether code on this line ran is not known."
+          },
+          "ruleId" : "survived"
+        },
+        {
+          "level" : "warning",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 155
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'process.terminationStatus == exitCode.rawValue' to 'true': no test fails; a test enters the block this is in, and whether code on this line ran is not known."
+          },
+          "ruleId" : "survived"
+        },
+        {
+          "level" : "warning",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 182
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'ProcessInfo.processInfo.environment\\[\"RECORD_SNAPSHOTS\"\\] != nil' to 'false': no test fails; a test enters the block this is in, and whether code on this line ran is not known."
+          },
+          "ruleId" : "survived"
+        },
+        {
+          "level" : "warning",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 184
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '||' to '&&': no test fails; a test enters the block this is in, and whether code on this line ran is not known."
+          },
+          "ruleId" : "survived"
+        },
+        {
+          "level" : "warning",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 184
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing '||' to '&&': no test fails; a test enters the block this is in, and whether code on this line ran is not known."
+          },
+          "ruleId" : "survived"
+        },
+        {
+          "level" : "warning",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 188
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'true' to 'false': no test enters the block this is in."
+          },
+          "ruleId" : "notReached"
+        },
+        {
+          "level" : "warning",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 189
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'try FileManager.default.createDirectory( at: snapshotDirectoryURL, withIntermediateDirectories: true, attributes: nil)' to 'removed line': no test enters the block this is in."
+          },
+          "ruleId" : "notReached"
+        },
+        {
+          "level" : "warning",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 191
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'true' to 'false': no test enters the block this is in."
+          },
+          "ruleId" : "notReached"
+        },
+        {
+          "level" : "warning",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 191
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'try recordedValue.write( to: snapshotFileURL, atomically: true, encoding: .utf8)' to 'removed line': no test enters the block this is in."
+          },
+          "ruleId" : "notReached"
+        },
+        {
+          "level" : "warning",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 192
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'Issue.record(\"Recorded new baseline\", sourceLocation: sourceLocation)' to 'removed line': no test enters the block this is in."
+          },
+          "ruleId" : "notReached"
+        },
+        {
+          "level" : "warning",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 199
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'expectEqualStrings( actual: actual, expected: expected, sourceLocation: sourceLocation)' to 'removed line': no test fails; a test enters the block this is in, and whether code on this line ran is not known."
+          },
+          "ruleId" : "survived"
+        },
+        {
+          "level" : "warning",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 200
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'expected' to 'nil': no test fails; a test enters the block this is in, and whether code on this line ran is not known."
+          },
+          "ruleId" : "survived"
+        },
+        {
+          "level" : "note",
+          "locations" : [
+            {
+              "physicalLocation" : {
+                "artifactLocation" : {
+                  "uri" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting+Tags.swift",
+                  "uriBaseId" : "%SRCROOT%"
+                },
+                "region" : {
+                  "startLine" : 30
+                }
+              }
+            }
+          ],
+          "message" : {
+            "text" : "Changing 'true' to 'false' gave no answer: the tests are reported as passing, but its log does not hold every test of the baseline, each with the outcome it had (563 tests named, the baseline has 563)."
+          },
+          "ruleId" : "notDeterminable"
+        }
+      ],
+      "tool" : {
+        "driver" : {
+          "name" : "telltale",
+          "rules" : [
+            {
+              "id" : "survived",
+              "shortDescription" : {
+                "text" : "A small change to this line made no test fail, though a test enters the block it is in."
+              }
+            },
+            {
+              "id" : "notReached",
+              "shortDescription" : {
+                "text" : "A small change to this line made no test fail, and no test is seen to run it."
+              }
+            },
+            {
+              "id" : "notDeterminable",
+              "shortDescription" : {
+                "text" : "A small change to this line gave no answer."
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "version" : "2.1.0"
+}

@@ -1,0 +1,57 @@
+{
+  "commit" : "cdc5f0c6e836de848699ae11f6480f2d99ac5ef1",
+  "mergeBase" : "22ab02ef729bef6ace6c95b9b015287461a2f77a",
+  "schema" : "telltale.receipt/2",
+  "testArguments" : [
+
+  ],
+  "withEachLineChanged" : {
+    "coverageRead" : false,
+    "judged" : true,
+    "lines" : {
+      "blankOrComment" : 0,
+      "changed" : 1,
+      "notDeterminable" : 0,
+      "proven" : 0,
+      "unnoticed" : 0,
+      "withMutants" : 0,
+      "withoutMutants" : 1
+    },
+    "mutants" : {
+      "killed" : 0,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 0
+    },
+    "notDeterminable" : [
+
+    ],
+    "proven" : [
+
+    ],
+    "unnoticed" : [
+
+    ]
+  },
+  "withoutTheChange" : {
+    "buildErrors" : [
+
+    ],
+    "filesKept" : 1,
+    "filesKeptOfNoTarget" : [
+
+    ],
+    "filesUndone" : 1,
+    "result" : "testsNotice",
+    "tests" : {
+      "failWithoutIt" : [
+        "ArgumentParserEndToEndTests.ValidationEndToEndTests/validateCalledOnlyOnceViaParse()"
+      ],
+      "notReportedWithoutIt" : 0,
+      "passedWithTheChange" : 572,
+      "withTheChange" : 572
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "960809f9a0434a889d970af5a00c91bc963441cf",
+  "filesKept" : [
+    {
+      "path" : "Tests/HashTreeCollectionsTests/TreeDictionary Tests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/HashTreeCollections/HashNode/_HashNode+Structural merge.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "ddfa78f926733688a3a7b2cdcff6b19d5d412537",
+  "result" : "testsNotice",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections"
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+      "-[HashTreeCollectionsTests.TreeDictionaryTests test_merge_keeps_self_keys]"
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 1256,
+    "withTheChange" : 1256
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "attempts" : [
+    {
+      "ended" : "ran",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "sameInInstrumentedBuild" : true,
+    "skipped" : 0,
+    "tests" : 299
+  },
+  "commit" : "b2135f426fca19029430fbf26564e953b2d0f3d3",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 0,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 1,
+      "changedInTestFiles" : 55,
+      "withMutants" : 1,
+      "withoutMutants" : 0
+    },
+    "mutants" : {
+      "killed" : 1,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 1
+    }
+  },
+  "coverage" : {
+    "filesNotUsed" : [
+
+    ],
+    "read" : true
+  },
+  "files" : [
+    {
+      "changedLines" : 1,
+      "lines" : [
+        {
+          "line" : 1034,
+          "mutants" : [
+            {
+              "after" : "0",
+              "before" : "finalColumnWidths.dropFirst(column).prefix(colspan).reduce(0, +)",
+              "blockEntered" : true,
+              "column" : 13,
+              "mutationOperator" : "ReplaceReturnValue",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "finalColumnWidths.dropFirst(column).prefix(colspan).reduce(0, +)"
+        }
+      ],
+      "linesWithoutMutants" : [
+
+      ],
+      "path" : "Sources/Markdown/Walker/Walkers/MarkupFormatter.swift"
+    }
+  ],
+  "mergeBase" : "f7a559ec0d1f4a6a31b82187b5cdf97c632f68f6",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+
+  ],
+  "tool" : {
+    "executableSHA256" : "6fa643f53b31eeace9384a9ffbed99f268b128ea6248f463c5d77e392faf9eaa",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407",
+    "version" : "0.1.0"
+  }
+}

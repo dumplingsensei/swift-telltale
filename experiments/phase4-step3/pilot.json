@@ -1,0 +1,48 @@
+{
+ "made": "2026-12-13T08:24:24Z",
+ "rule": "experiments/phase4-step3/ACCEPTANCE.md, The sample: the 9th of each package",
+ "rows": [
+  {
+   "pilot": 1,
+   "package": "apple/swift-argument-parser",
+   "pullRequest": 942,
+   "merged": "2026-08-20",
+   "mergeCommit": "4ee16f217e18876787560aac1ed7d9994ac3c855",
+   "firstParent": "2d451995fb95a86af0179c90b77ac22d15d39c33",
+   "changedFiles": 7,
+   "phase0": {
+    "inSample": true,
+    "category": "C"
+   },
+   "replayedInPhase3Step7": false
+  },
+  {
+   "pilot": 2,
+   "package": "apple/swift-collections",
+   "pullRequest": 890,
+   "merged": "2026-12-09",
+   "mergeCommit": "ddfa78f926733688a3a7b2cdcff6b19d5d412537",
+   "firstParent": "1fafba0208bc3daf47ecd707fc41d2f40c4337e7",
+   "changedFiles": 5,
+   "phase0": {
+    "inSample": false,
+    "category": null
+   },
+   "replayedInPhase3Step7": false
+  },
+  {
+   "pilot": 3,
+   "package": "swiftlang/swift-markdown",
+   "pullRequest": 249,
+   "merged": "2025-11-05",
+   "mergeCommit": "f7a559ec0d1f4a6a31b82187b5cdf97c632f68f6",
+   "firstParent": "679b5310afb846d975e1fed73739b9f7046887c1",
+   "changedFiles": 2,
+   "phase0": {
+    "inSample": true,
+    "category": "C"
+   },
+   "replayedInPhase3Step7": false
+  }
+ ]
+}

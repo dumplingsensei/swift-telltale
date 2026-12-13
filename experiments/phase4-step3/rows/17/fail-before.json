@@ -1,0 +1,34 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "3850ba79fe7fa60ecff08ad46d8be512bebd72ed",
+  "filesKept" : [
+
+  ],
+  "filesPutBack" : [
+    "Sources/BasicContainers/UniqueDictionary/UniqueDictionary+Lookup.swift",
+    "Sources/ContainersPreview/Protocols/Drain/Drain.swift",
+    "Sources/ContainersPreview/Protocols/Producer/Producer.swift",
+    "Sources/HashTreeCollections/TreeDictionary/TreeDictionary+Merge.swift",
+    "Sources/OrderedCollections/OrderedDictionary/OrderedDictionary.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "a52920390adcb8581f4c0e884d61d9c0f3552830",
+  "result" : "noTestNotices",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections"
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 1262,
+    "withTheChange" : 1262
+  }
+}

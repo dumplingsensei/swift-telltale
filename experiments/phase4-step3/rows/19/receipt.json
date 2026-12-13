@@ -1,0 +1,245 @@
+{
+  "commit" : "53598c34a60f0539b938146e61a8eaa6a9faf824",
+  "mergeBase" : "724b87a036978725475a0ea468adcf789389d54f",
+  "schema" : "telltale.receipt/2",
+  "testArguments" : [
+
+  ],
+  "withEachLineChanged" : {
+    "coverageRead" : false,
+    "judged" : true,
+    "lines" : {
+      "blankOrComment" : 37,
+      "changed" : 167,
+      "notDeterminable" : 1,
+      "proven" : 5,
+      "unnoticed" : 10,
+      "withMutants" : 16,
+      "withoutMutants" : 114
+    },
+    "mutants" : {
+      "killed" : 8,
+      "notDeterminable" : 1,
+      "notReached" : 5,
+      "survived" : 7,
+      "testedButNotReported" : 2,
+      "total" : 21
+    },
+    "notDeterminable" : [
+      {
+        "changes" : [
+          {
+            "after" : "false",
+            "before" : "true",
+            "blockEntered" : true,
+            "column" : 25,
+            "detail" : "the tests are reported as passing, but its log does not hold every test of the baseline, each with the outcome it had (563 tests named, the baseline has 563)",
+            "reason" : "testRunNotTheBaselines",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 30,
+        "path" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting+Tags.swift",
+        "text" : "return .enabled(if: true)"
+      }
+    ],
+    "proven" : [
+      {
+        "line" : 22,
+        "path" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift"
+      },
+      {
+        "line" : 88,
+        "path" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift"
+      },
+      {
+        "line" : 125,
+        "path" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift"
+      },
+      {
+        "line" : 157,
+        "path" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift"
+      },
+      {
+        "line" : 167,
+        "path" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift"
+      }
+    ],
+    "unnoticed" : [
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "expectEqualStrings( actual: errorActual + outputActual, expected: expected, sourceLocation: sourceLocation)",
+            "blockEntered" : true,
+            "column" : 38,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 151,
+        "path" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift",
+        "text" : "sourceLocation: sourceLocation)"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "true",
+            "before" : "process.terminationStatus == exitCode.rawValue",
+            "blockEntered" : true,
+            "column" : 5,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 155,
+        "path" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift",
+        "text" : "process.terminationStatus == exitCode.rawValue,"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "false",
+            "before" : "ProcessInfo.processInfo.environment[\"RECORD_SNAPSHOTS\"] != nil",
+            "blockEntered" : true,
+            "column" : 67,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 182,
+        "path" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift",
+        "text" : "ProcessInfo.processInfo.environment[\"RECORD_SNAPSHOTS\"] != nil"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "&&",
+            "before" : "||",
+            "blockEntered" : true,
+            "column" : 13,
+            "verdict" : "survived"
+          },
+          {
+            "after" : "&&",
+            "before" : "||",
+            "blockEntered" : true,
+            "column" : 34,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 184,
+        "path" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift",
+        "text" : "if record || recordEnvironment || !snapshotExists {"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "false",
+            "before" : "true",
+            "blockEntered" : false,
+            "column" : 36,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 188,
+        "path" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift",
+        "text" : "withIntermediateDirectories: true,"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "try FileManager.default.createDirectory( at: snapshotDirectoryURL, withIntermediateDirectories: true, attributes: nil)",
+            "blockEntered" : false,
+            "column" : 23,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 189,
+        "path" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift",
+        "text" : "attributes: nil)"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "false",
+            "before" : "true",
+            "blockEntered" : false,
+            "column" : 40,
+            "verdict" : "notReached"
+          },
+          {
+            "after" : "removed line",
+            "before" : "try recordedValue.write( to: snapshotFileURL, atomically: true, encoding: .utf8)",
+            "blockEntered" : false,
+            "column" : 62,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 191,
+        "path" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift",
+        "text" : "to: snapshotFileURL, atomically: true, encoding: .utf8)"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "Issue.record(\"Recorded new baseline\", sourceLocation: sourceLocation)",
+            "blockEntered" : false,
+            "column" : 74,
+            "verdict" : "notReached"
+          }
+        ],
+        "line" : 192,
+        "path" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift",
+        "text" : "Issue.record(\"Recorded new baseline\", sourceLocation: sourceLocation)"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "expectEqualStrings( actual: actual, expected: expected, sourceLocation: sourceLocation)",
+            "blockEntered" : true,
+            "column" : 38,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 199,
+        "path" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift",
+        "text" : "sourceLocation: sourceLocation)"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "nil",
+            "before" : "expected",
+            "blockEntered" : true,
+            "column" : 12,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 200,
+        "path" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift",
+        "text" : "return expected"
+      }
+    ]
+  },
+  "withoutTheChange" : {
+    "buildErrors" : [
+
+    ],
+    "filesKept" : 8,
+    "filesKeptOfNoTarget" : [
+
+    ],
+    "filesUndone" : 0,
+    "reason" : "the change touches Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting+Tags.swift, which is no test target's, and it names XCTest or Testing in an import, as test code does (2 of the 2 files to undo are such). Undone, it could make other tests of those that are kept, so the two runs would not be known to be of the same tests",
+    "result" : "notDeterminable",
+    "tests" : {
+      "failWithoutIt" : [
+
+      ],
+      "notReportedWithoutIt" : 0,
+      "passedWithTheChange" : 563,
+      "withTheChange" : 563
+    }
+  }
+}

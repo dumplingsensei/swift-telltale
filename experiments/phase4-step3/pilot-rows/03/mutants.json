@@ -1,0 +1,389 @@
+{
+  "attempts" : [
+    {
+      "ended" : "ran",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "sameInInstrumentedBuild" : true,
+    "skipped" : 0,
+    "tests" : 295
+  },
+  "commit" : "f7a559ec0d1f4a6a31b82187b5cdf97c632f68f6",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 13,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 48,
+      "changedInTestFiles" : 54,
+      "withMutants" : 13,
+      "withoutMutants" : 22
+    },
+    "mutants" : {
+      "killed" : 20,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 1,
+      "testedButNotReported" : 9,
+      "total" : 21
+    }
+  },
+  "coverage" : {
+    "filesNotUsed" : [
+
+    ],
+    "read" : true
+  },
+  "files" : [
+    {
+      "changedLines" : 48,
+      "lines" : [
+        {
+          "line" : 39,
+          "mutants" : [
+            {
+              "after" : ">=",
+              "before" : ">",
+              "blockEntered" : true,
+              "column" : 41,
+              "mutationOperator" : "RelationalBoundary",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "!=",
+              "before" : ">",
+              "blockEntered" : true,
+              "column" : 41,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "false",
+              "before" : "indexInParent > 0",
+              "blockEntered" : true,
+              "column" : 44,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "guard let parent, indexInParent > 0 else {"
+        },
+        {
+          "line" : 43,
+          "mutants" : [
+            {
+              "after" : "nil",
+              "before" : "parent.child(at: indexInParent - 1)",
+              "blockEntered" : true,
+              "column" : 16,
+              "mutationOperator" : "ReplaceReturnValue",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "+",
+              "before" : "-",
+              "blockEntered" : true,
+              "column" : 47,
+              "mutationOperator" : "ChangeArithmeticOperator",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "return parent.child(at: indexInParent - 1)"
+        },
+        {
+          "line" : 48,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "self is DoxygenDiscussion || self is DoxygenNote || self is DoxygenAbstract || self is DoxygenParameter || self is DoxygenReturns",
+              "blockEntered" : true,
+              "column" : 16,
+              "mutationOperator" : "ReplaceBooleanValue",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "&&",
+              "before" : "||",
+              "blockEntered" : true,
+              "column" : 42,
+              "mutationOperator" : "ChangeLogicalConnector",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "&&",
+              "before" : "||",
+              "blockEntered" : true,
+              "column" : 65,
+              "mutationOperator" : "ChangeLogicalConnector",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "&&",
+              "before" : "||",
+              "blockEntered" : true,
+              "column" : 91,
+              "mutationOperator" : "ChangeLogicalConnector",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "return self is DoxygenDiscussion || self is DoxygenNote || self is DoxygenAbstract"
+        },
+        {
+          "line" : 49,
+          "mutants" : [
+            {
+              "after" : "&&",
+              "before" : "||",
+              "blockEntered" : true,
+              "column" : 41,
+              "mutationOperator" : "ChangeLogicalConnector",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "false",
+              "before" : "self is DoxygenDiscussion || self is DoxygenNote || self is DoxygenAbstract || self is DoxygenParameter || self is DoxygenReturns",
+              "blockEntered" : true,
+              "column" : 66,
+              "mutationOperator" : "ReplaceBooleanValue",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "|| self is DoxygenParameter || self is DoxygenReturns"
+        },
+        {
+          "line" : 1209,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "formattingOptions.adjacentDoxygenCommandsSpacing == .singleNewline",
+              "blockEntered" : true,
+              "column" : 15,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "false",
+              "before" : "formattingOptions.adjacentDoxygenCommandsSpacing == .singleNewline",
+              "blockEntered" : true,
+              "column" : 81,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "guard formattingOptions.adjacentDoxygenCommandsSpacing == .singleNewline else {"
+        },
+        {
+          "line" : 1210,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "ensurePrecedingNewlineCount(atLeast: 2)",
+              "blockEntered" : true,
+              "column" : 52,
+              "mutationOperator" : "RemoveSideEffects",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "ensurePrecedingNewlineCount(atLeast: 2)"
+        },
+        {
+          "line" : 1214,
+          "mutants" : [
+            {
+              "after" : "previousSibling.isDoxygenCommand ? 2 :  1",
+              "before" : "previousSibling.isDoxygenCommand ? 1 : 2",
+              "blockEntered" : true,
+              "column" : 68,
+              "mutationOperator" : "SwapTernary",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "let newlineCount = previousSibling.isDoxygenCommand ? 1 : 2"
+        },
+        {
+          "line" : 1215,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "ensurePrecedingNewlineCount(atLeast: newlineCount)",
+              "blockEntered" : true,
+              "column" : 59,
+              "mutationOperator" : "RemoveSideEffects",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "ensurePrecedingNewlineCount(atLeast: newlineCount)"
+        },
+        {
+          "line" : 1219,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "ensureDoxygenCommandPrecedingNewline(for: doxygenDiscussion)",
+              "blockEntered" : true,
+              "column" : 69,
+              "mutationOperator" : "RemoveSideEffects",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "ensureDoxygenCommandPrecedingNewline(for: doxygenDiscussion)"
+        },
+        {
+          "line" : 1225,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "ensureDoxygenCommandPrecedingNewline(for: doxygenAbstract)",
+              "blockEntered" : true,
+              "column" : 67,
+              "mutationOperator" : "RemoveSideEffects",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "ensureDoxygenCommandPrecedingNewline(for: doxygenAbstract)"
+        },
+        {
+          "line" : 1231,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "ensureDoxygenCommandPrecedingNewline(for: doxygenNote)",
+              "blockEntered" : true,
+              "column" : 63,
+              "mutationOperator" : "RemoveSideEffects",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "ensureDoxygenCommandPrecedingNewline(for: doxygenNote)"
+        },
+        {
+          "line" : 1237,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "ensureDoxygenCommandPrecedingNewline(for: doxygenParam)",
+              "blockEntered" : true,
+              "column" : 64,
+              "mutationOperator" : "RemoveSideEffects",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "ensureDoxygenCommandPrecedingNewline(for: doxygenParam)"
+        },
+        {
+          "line" : 1244,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "ensureDoxygenCommandPrecedingNewline(for: doxygenReturns)",
+              "blockEntered" : true,
+              "column" : 66,
+              "mutationOperator" : "RemoveSideEffects",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "ensureDoxygenCommandPrecedingNewline(for: doxygenReturns)"
+        }
+      ],
+      "linesWithoutMutants" : [
+        [
+          38,
+          38
+        ],
+        [
+          40,
+          41
+        ],
+        [
+          44,
+          44
+        ],
+        [
+          47,
+          47
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          258,
+          258
+        ],
+        [
+          260,
+          260
+        ],
+        [
+          263,
+          264
+        ],
+        [
+          280,
+          280
+        ],
+        [
+          298,
+          298
+        ],
+        [
+          311,
+          312
+        ],
+        [
+          327,
+          327
+        ],
+        [
+          1204,
+          1207
+        ],
+        [
+          1211,
+          1212
+        ],
+        [
+          1216,
+          1216
+        ]
+      ],
+      "path" : "Sources/Markdown/Walker/Walkers/MarkupFormatter.swift"
+    }
+  ],
+  "mergeBase" : "679b5310afb846d975e1fed73739b9f7046887c1",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+
+  ],
+  "tool" : {
+    "executableSHA256" : "6fa643f53b31eeace9384a9ffbed99f268b128ea6248f463c5d77e392faf9eaa",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407",
+    "version" : "0.1.0"
+  }
+}

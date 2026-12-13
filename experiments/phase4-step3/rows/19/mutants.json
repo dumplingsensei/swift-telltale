@@ -1,0 +1,449 @@
+{
+  "attempts" : [
+    {
+      "ended" : "ran",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "sameInInstrumentedBuild" : true,
+    "skipped" : 0,
+    "tests" : 563
+  },
+  "commit" : "53598c34a60f0539b938146e61a8eaa6a9faf824",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 37,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 167,
+      "changedInTestFiles" : 114,
+      "withMutants" : 16,
+      "withoutMutants" : 114
+    },
+    "mutants" : {
+      "killed" : 8,
+      "notDeterminable" : 1,
+      "notReached" : 5,
+      "survived" : 7,
+      "testedButNotReported" : 2,
+      "total" : 21
+    }
+  },
+  "coverage" : {
+    "filesNotUsed" : [
+
+    ],
+    "read" : false,
+    "whyNot" : "a segment of <work>/baseline/project/Sources/ArgumentParser/Parsing/ArgumentSet.swift is not five or six values of the kinds expected"
+  },
+  "files" : [
+    {
+      "changedLines" : 33,
+      "lines" : [
+        {
+          "line" : 30,
+          "mutants" : [
+            {
+              "after" : "false",
+              "before" : "true",
+              "blockEntered" : true,
+              "column" : 25,
+              "detail" : "the tests are reported as passing, but its log does not hold every test of the baseline, each with the outcome it had (563 tests named, the baseline has 563)",
+              "mutationOperator" : "FlipBooleanLiteral",
+              "reason" : "testRunNotTheBaselines",
+              "verdict" : "notDeterminable"
+            }
+          ],
+          "text" : "return .enabled(if: true)"
+        }
+      ],
+      "linesWithoutMutants" : [
+        [
+          12,
+          12
+        ],
+        [
+          24,
+          29
+        ],
+        [
+          31,
+          33
+        ]
+      ],
+      "path" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting+Tags.swift"
+    },
+    {
+      "changedLines" : 134,
+      "lines" : [
+        {
+          "line" : 22,
+          "mutants" : [
+            {
+              "after" : "bundleURL.lastPathComponent.hasSuffix(\"xctest\") ? bundleURL :  bundleURL.deletingLastPathComponent()",
+              "before" : "bundleURL.lastPathComponent.hasSuffix(\"xctest\") ? bundleURL.deletingLastPathComponent() : bundleURL",
+              "blockEntered" : true,
+              "column" : 16,
+              "mutationOperator" : "SwapTernary",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : ": bundleURL"
+        },
+        {
+          "line" : 88,
+          "mutants" : [
+            {
+              "after" : "\"\"",
+              "before" : "try requireExecuteCommand( command: command.split(separator: \" \").map(String.init), expected: expected, exitCode: exitCode, environment: environment, sourceLocation: sourceLocation)",
+              "blockEntered" : true,
+              "column" : 3,
+              "mutationOperator" : "ReplaceReturnValue",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "try requireExecuteCommand("
+        },
+        {
+          "line" : 125,
+          "mutants" : [
+            {
+              "after" : "!(!environment.isEmpty)",
+              "before" : "!environment.isEmpty",
+              "blockEntered" : true,
+              "column" : 6,
+              "mutationOperator" : "NegateConditional",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "if !environment.isEmpty {"
+        },
+        {
+          "line" : 151,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "expectEqualStrings( actual: errorActual + outputActual, expected: expected, sourceLocation: sourceLocation)",
+              "blockEntered" : true,
+              "column" : 38,
+              "mutationOperator" : "RemoveSideEffects",
+              "verdict" : "survived"
+            }
+          ],
+          "text" : "sourceLocation: sourceLocation)"
+        },
+        {
+          "line" : 155,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "process.terminationStatus == exitCode.rawValue",
+              "blockEntered" : true,
+              "column" : 5,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "verdict" : "survived"
+            },
+            {
+              "after" : "false",
+              "before" : "process.terminationStatus == exitCode.rawValue",
+              "blockEntered" : true,
+              "column" : 51,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "process.terminationStatus == exitCode.rawValue,"
+        },
+        {
+          "line" : 157,
+          "mutants" : [
+            {
+              "after" : "\"\"",
+              "before" : "outputActual",
+              "blockEntered" : true,
+              "column" : 10,
+              "mutationOperator" : "ReplaceReturnValue",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "return outputActual"
+        },
+        {
+          "line" : 167,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "false",
+              "blockEntered" : true,
+              "column" : 18,
+              "mutationOperator" : "FlipBooleanLiteral",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "record: Bool = false,"
+        },
+        {
+          "line" : 182,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "ProcessInfo.processInfo.environment[\"RECORD_SNAPSHOTS\"] != nil",
+              "blockEntered" : true,
+              "column" : 5,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "verdict" : "killed"
+            },
+            {
+              "after" : "false",
+              "before" : "ProcessInfo.processInfo.environment[\"RECORD_SNAPSHOTS\"] != nil",
+              "blockEntered" : true,
+              "column" : 67,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "verdict" : "survived"
+            }
+          ],
+          "text" : "ProcessInfo.processInfo.environment[\"RECORD_SNAPSHOTS\"] != nil"
+        },
+        {
+          "line" : 184,
+          "mutants" : [
+            {
+              "after" : "!(record || recordEnvironment || !snapshotExists)",
+              "before" : "record || recordEnvironment || !snapshotExists",
+              "blockEntered" : true,
+              "column" : 6,
+              "mutationOperator" : "NegateConditional",
+              "verdict" : "killed"
+            },
+            {
+              "after" : "&&",
+              "before" : "||",
+              "blockEntered" : true,
+              "column" : 13,
+              "mutationOperator" : "ChangeLogicalConnector",
+              "verdict" : "survived"
+            },
+            {
+              "after" : "&&",
+              "before" : "||",
+              "blockEntered" : true,
+              "column" : 34,
+              "mutationOperator" : "ChangeLogicalConnector",
+              "verdict" : "survived"
+            }
+          ],
+          "text" : "if record || recordEnvironment || !snapshotExists {"
+        },
+        {
+          "line" : 188,
+          "mutants" : [
+            {
+              "after" : "false",
+              "before" : "true",
+              "blockEntered" : false,
+              "column" : 36,
+              "mutationOperator" : "FlipBooleanLiteral",
+              "verdict" : "notReached"
+            }
+          ],
+          "text" : "withIntermediateDirectories: true,"
+        },
+        {
+          "line" : 189,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "try FileManager.default.createDirectory( at: snapshotDirectoryURL, withIntermediateDirectories: true, attributes: nil)",
+              "blockEntered" : false,
+              "column" : 23,
+              "mutationOperator" : "RemoveSideEffects",
+              "verdict" : "notReached"
+            }
+          ],
+          "text" : "attributes: nil)"
+        },
+        {
+          "line" : 191,
+          "mutants" : [
+            {
+              "after" : "false",
+              "before" : "true",
+              "blockEntered" : false,
+              "column" : 40,
+              "mutationOperator" : "FlipBooleanLiteral",
+              "verdict" : "notReached"
+            },
+            {
+              "after" : "removed line",
+              "before" : "try recordedValue.write( to: snapshotFileURL, atomically: true, encoding: .utf8)",
+              "blockEntered" : false,
+              "column" : 62,
+              "mutationOperator" : "RemoveSideEffects",
+              "verdict" : "notReached"
+            }
+          ],
+          "text" : "to: snapshotFileURL, atomically: true, encoding: .utf8)"
+        },
+        {
+          "line" : 192,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "Issue.record(\"Recorded new baseline\", sourceLocation: sourceLocation)",
+              "blockEntered" : false,
+              "column" : 74,
+              "mutationOperator" : "RemoveSideEffects",
+              "verdict" : "notReached"
+            }
+          ],
+          "text" : "Issue.record(\"Recorded new baseline\", sourceLocation: sourceLocation)"
+        },
+        {
+          "line" : 199,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "expectEqualStrings( actual: actual, expected: expected, sourceLocation: sourceLocation)",
+              "blockEntered" : true,
+              "column" : 38,
+              "mutationOperator" : "RemoveSideEffects",
+              "verdict" : "survived"
+            }
+          ],
+          "text" : "sourceLocation: sourceLocation)"
+        },
+        {
+          "line" : 200,
+          "mutants" : [
+            {
+              "after" : "nil",
+              "before" : "expected",
+              "blockEntered" : true,
+              "column" : 12,
+              "mutationOperator" : "ReplaceReturnValue",
+              "verdict" : "survived"
+            }
+          ],
+          "text" : "return expected"
+        }
+      ],
+      "linesWithoutMutants" : [
+        [
+          13,
+          13
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          18,
+          21
+        ],
+        [
+          23,
+          23
+        ],
+        [
+          80,
+          87
+        ],
+        [
+          89,
+          94
+        ],
+        [
+          96,
+          114
+        ],
+        [
+          116,
+          118
+        ],
+        [
+          120,
+          123
+        ],
+        [
+          126,
+          132
+        ],
+        [
+          134,
+          139
+        ],
+        [
+          141,
+          142
+        ],
+        [
+          144,
+          145
+        ],
+        [
+          147,
+          150
+        ],
+        [
+          152,
+          152
+        ],
+        [
+          154,
+          154
+        ],
+        [
+          156,
+          156
+        ],
+        [
+          158,
+          161
+        ],
+        [
+          163,
+          166
+        ],
+        [
+          168,
+          177
+        ],
+        [
+          179,
+          181
+        ],
+        [
+          185,
+          187
+        ],
+        [
+          190,
+          190
+        ],
+        [
+          193,
+          198
+        ],
+        [
+          201,
+          202
+        ]
+      ],
+      "path" : "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift"
+    }
+  ],
+  "mergeBase" : "724b87a036978725475a0ea468adcf789389d54f",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+
+  ],
+  "tool" : {
+    "executableSHA256" : "6fa643f53b31eeace9384a9ffbed99f268b128ea6248f463c5d77e392faf9eaa",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407",
+    "version" : "0.1.0"
+  }
+}

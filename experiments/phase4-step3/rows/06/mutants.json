@@ -1,0 +1,111 @@
+{
+  "attempts" : [
+    {
+      "ended" : "ran",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "sameInInstrumentedBuild" : true,
+    "skipped" : 0,
+    "tests" : 312
+  },
+  "commit" : "f339d8afd712d1e2e207719b163d2003f7a91a36",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 0,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 2,
+      "changedInTestFiles" : 61,
+      "withMutants" : 2,
+      "withoutMutants" : 0
+    },
+    "mutants" : {
+      "killed" : 2,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 2,
+      "testedButNotReported" : 0,
+      "total" : 4
+    }
+  },
+  "coverage" : {
+    "filesNotUsed" : [
+
+    ],
+    "read" : true
+  },
+  "files" : [
+    {
+      "changedLines" : 2,
+      "lines" : [
+        {
+          "line" : 267,
+          "mutants" : [
+            {
+              "after" : ">=",
+              "before" : ">",
+              "blockEntered" : true,
+              "column" : 54,
+              "mutationOperator" : "RelationalBoundary",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "!=",
+              "before" : ">",
+              "blockEntered" : true,
+              "column" : 54,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "false",
+              "before" : "cmark_node_get_backtick_count(state.node) > 1",
+              "blockEntered" : true,
+              "column" : 57,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "cmark_node_get_backtick_count(state.node) > 1,"
+        },
+        {
+          "line" : 268,
+          "mutants" : [
+            {
+              "after" : "!(!literalContent.contains(\"`\"))",
+              "before" : "!literalContent.contains(\"`\")",
+              "blockEntered" : true,
+              "column" : 12,
+              "mutationOperator" : "NegateConditional",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "!literalContent.contains(\"`\") {"
+        }
+      ],
+      "linesWithoutMutants" : [
+
+      ],
+      "path" : "Sources/Markdown/Parser/CommonMarkConverter.swift"
+    }
+  ],
+  "mergeBase" : "2020df0a84f75ff054ad9ea7ce1f1025be6b9dbf",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+
+  ],
+  "tool" : {
+    "executableSHA256" : "6fa643f53b31eeace9384a9ffbed99f268b128ea6248f463c5d77e392faf9eaa",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407",
+    "version" : "0.1.0"
+  }
+}

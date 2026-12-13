@@ -1,0 +1,33 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "b2135f426fca19029430fbf26564e953b2d0f3d3",
+  "filesKept" : [
+    {
+      "path" : "Tests/MarkdownTests/Visitors/MarkupFormatterTests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/Markdown/Walker/Walkers/MarkupFormatter.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "f7a559ec0d1f4a6a31b82187b5cdf97c632f68f6",
+  "result" : "testsNotice",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+      "-[MarkdownTests.MarkupFormatterTableTests testColSpanOverflowMisformatted]",
+      "-[MarkdownTests.MarkupFormatterTableTests testColSpanOverflowTooManyIndicators]"
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 299,
+    "withTheChange" : 299
+  }
+}

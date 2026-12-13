@@ -1,0 +1,69 @@
+{
+  "commit" : "f29e03f4f96125cd930a045b4c17145c7bd5557a",
+  "mergeBase" : "93c68882a28d9c82cd87be0acb7d76e35494b9b5",
+  "schema" : "telltale.receipt/2",
+  "testArguments" : [
+
+  ],
+  "withEachLineChanged" : {
+    "coverageRead" : false,
+    "judged" : true,
+    "lines" : {
+      "blankOrComment" : 4,
+      "changed" : 8,
+      "notDeterminable" : 0,
+      "proven" : 3,
+      "unnoticed" : 0,
+      "withMutants" : 3,
+      "withoutMutants" : 1
+    },
+    "mutants" : {
+      "killed" : 4,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 4
+    },
+    "notDeterminable" : [
+
+    ],
+    "proven" : [
+      {
+        "line" : 23,
+        "path" : "Sources/ArgumentParser/Parsing/SplitArguments.swift"
+      },
+      {
+        "line" : 33,
+        "path" : "Sources/ArgumentParser/Parsing/SplitArguments.swift"
+      },
+      {
+        "line" : 35,
+        "path" : "Sources/ArgumentParser/Parsing/SplitArguments.swift"
+      }
+    ],
+    "unnoticed" : [
+
+    ]
+  },
+  "withoutTheChange" : {
+    "buildErrors" : [
+
+    ],
+    "filesKept" : 2,
+    "filesKeptOfNoTarget" : [
+
+    ],
+    "filesUndone" : 1,
+    "result" : "testsNotice",
+    "tests" : {
+      "failWithoutIt" : [
+        "ArgumentParserEndToEndTests.EqualsEndToEndTests/longOptionEmptyValueDoesNotConsumePositional()",
+        "ArgumentParserUnitTests.SplitArgumentTests/longOptionWithEmptyValue()"
+      ],
+      "notReportedWithoutIt" : 0,
+      "passedWithTheChange" : 571,
+      "withTheChange" : 571
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "commit" : "ddfa78f926733688a3a7b2cdcff6b19d5d412537",
+  "mergeBase" : "1fafba0208bc3daf47ecd707fc41d2f40c4337e7",
+  "schema" : "telltale.receipt/2",
+  "testArguments" : [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections"
+  ],
+  "withEachLineChanged" : {
+    "coverageRead" : false,
+    "judged" : true,
+    "lines" : {
+      "blankOrComment" : 12,
+      "changed" : 14,
+      "notDeterminable" : 0,
+      "proven" : 2,
+      "unnoticed" : 0,
+      "withMutants" : 2,
+      "withoutMutants" : 0
+    },
+    "mutants" : {
+      "killed" : 2,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 2
+    },
+    "notDeterminable" : [
+
+    ],
+    "proven" : [
+      {
+        "line" : 181,
+        "path" : "Sources/BasicContainers/RigidArray/RigidArray+Replacements.swift"
+      },
+      {
+        "line" : 1521,
+        "path" : "Sources/DequeModule/_UnsafeDequeHandle.swift"
+      }
+    ],
+    "unnoticed" : [
+
+    ]
+  },
+  "withoutTheChange" : {
+    "buildErrors" : [
+
+    ],
+    "filesKept" : 2,
+    "filesKeptOfNoTarget" : [
+
+    ],
+    "filesUndone" : 3,
+    "result" : "testsNotice",
+    "tests" : {
+      "failWithoutIt" : [
+        "-[BasicContainersTests.RigidArrayTests test_replace_consuming_full]",
+        "-[BasicContainersTests.RigidArrayTests test_replace_consuming_partial]",
+        "-[DequeTests.RigidDequeTests test_replace_consuming_addingCount_full]",
+        "-[DequeTests.RigidDequeTests test_replace_consuming_addingCount_partial]"
+      ],
+      "notReportedWithoutIt" : 0,
+      "passedWithTheChange" : 1255,
+      "withTheChange" : 1255
+    }
+  }
+}

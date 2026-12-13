@@ -1,0 +1,112 @@
+{
+  "attempts" : [
+    {
+      "ended" : "ran",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "sameInInstrumentedBuild" : true,
+    "skipped" : 0,
+    "tests" : 1255
+  },
+  "commit" : "ddfa78f926733688a3a7b2cdcff6b19d5d412537",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 12,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 14,
+      "changedInTestFiles" : 4,
+      "withMutants" : 2,
+      "withoutMutants" : 0
+    },
+    "mutants" : {
+      "killed" : 2,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 2
+    }
+  },
+  "coverage" : {
+    "filesNotUsed" : [
+
+    ],
+    "read" : false,
+    "whyNot" : "a segment of <work>/baseline/project/Tests/_CollectionsTestSupport/AssertionContexts/Assertions.swift is not five or six values of the kinds expected"
+  },
+  "files" : [
+    {
+      "changedLines" : 7,
+      "lines" : [
+        {
+          "line" : 181,
+          "mutants" : [
+            {
+              "after" : "!(!subrange.isEmpty)",
+              "before" : "!subrange.isEmpty",
+              "blockEntered" : true,
+              "column" : 8,
+              "mutationOperator" : "NegateConditional",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "if !subrange.isEmpty {"
+        }
+      ],
+      "linesWithoutMutants" : [
+
+      ],
+      "path" : "Sources/BasicContainers/RigidArray/RigidArray+Replacements.swift"
+    },
+    {
+      "changedLines" : 6,
+      "lines" : [
+
+      ],
+      "linesWithoutMutants" : [
+
+      ],
+      "path" : "Sources/BasicContainers/UniqueArray/UniqueArray+Replacements.swift"
+    },
+    {
+      "changedLines" : 1,
+      "lines" : [
+        {
+          "line" : 1521,
+          "mutants" : [
+            {
+              "after" : "!(!subrange.isEmpty)",
+              "before" : "!subrange.isEmpty",
+              "blockEntered" : true,
+              "column" : 8,
+              "mutationOperator" : "NegateConditional",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "if !subrange.isEmpty {"
+        }
+      ],
+      "linesWithoutMutants" : [
+
+      ],
+      "path" : "Sources/DequeModule/_UnsafeDequeHandle.swift"
+    }
+  ],
+  "mergeBase" : "1fafba0208bc3daf47ecd707fc41d2f40c4337e7",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections"
+  ],
+  "tool" : {
+    "executableSHA256" : "6fa643f53b31eeace9384a9ffbed99f268b128ea6248f463c5d77e392faf9eaa",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407",
+    "version" : "0.1.0"
+  }
+}

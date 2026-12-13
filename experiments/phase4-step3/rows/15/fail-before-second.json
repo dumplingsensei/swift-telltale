@@ -1,0 +1,38 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "e446400ae87c29ea5462a76073ba52cd2bca8537",
+  "filesKept" : [
+    {
+      "path" : "Tests/MarkdownTests/Base/RawMarkupTests.swift",
+      "why" : "test"
+    },
+    {
+      "path" : "Tests/MarkdownTests/Parsing/CommonMarkConverterTests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/Markdown/Base/RawMarkup.swift",
+    "Sources/Markdown/Parser/CommonMarkConverter.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "4661b550c55abde97d14e35b89e094084669f40a",
+  "result" : "testsNotice",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+      "-[MarkdownTests.CommonMarkConverterTests testTrulyDeepNestingStackUnwind]",
+      "-[MarkdownTests.RawMarkupTests testTrulyDeepNestingDeallocation]"
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 307,
+    "withTheChange" : 307
+  }
+}

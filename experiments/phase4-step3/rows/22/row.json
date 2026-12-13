@@ -1,0 +1,66 @@
+{
+ "row": 22,
+ "package": "apple/swift-argument-parser",
+ "pullRequest": 933,
+ "mergeCommit": "54f29fe2f24e644abc29382f04e760b4e5da9361",
+ "firstParent": "41a7ff22a7fea91cd7a6ec4af4317ffc07e80d27",
+ "builtAgainst": false,
+ "phase0Category": null,
+ "replayedInPhase3Step7": false,
+ "receipt": true,
+ "reason": null,
+ "scriptStatus": 0,
+ "endedAtLimit": false,
+ "scriptLastLine": "The receipt is made.",
+ "scriptStarted": "2026-12-13T15:16:08.190430Z",
+ "ended": "2026-12-13T15:18:24.352069Z",
+ "failBefore": {
+  "result": "noTestNotices",
+  "reason": null,
+  "testsNamed": 0,
+  "withTheChange": 563,
+  "passedWithTheChange": 563
+ },
+ "withEachLineChanged": {
+  "judged": true,
+  "linesChanged": 7,
+  "linesWithChanges": 0,
+  "changesListed": 0,
+  "caught": 0,
+  "unnoticed": 0,
+  "notDeterminable": 0
+ },
+ "seconds": {
+  "script": 136.091,
+  "mutants": 36.62,
+  "failBefore": 99.464,
+  "receipt": 0.007
+ },
+ "receiptLines": 17,
+ "receiptOver50Lines": false,
+ "secondFailBeforeRule": {
+  "runsAgain": false,
+  "why": "it names no test as failing without the change; 563 of 563 tests passed with the change"
+ },
+ "secondFailBefore": null,
+ "mutationTool": {
+  "sha256": "6fa643f53b31eeace9384a9ffbed99f268b128ea6248f463c5d77e392faf9eaa",
+  "checkout": {
+   "commit": "29ed9407732b99e739a5e5e159fa0c9afa624075",
+   "trackedFilesThatDiffer": [
+    "Package.resolved"
+   ]
+  }
+ },
+ "coveredAtStart": {
+  "rowsCovered": 24,
+  "commit": "a7ca641ee2bd62557c05a3a28cebfd046c89eca8"
+ },
+ "outputs": {
+  "mutants.json": "kept",
+  "fail-before.json": "kept",
+  "fail-before-times.json": "kept",
+  "fail-before-second.json": "not there"
+ },
+ "over446Seconds": false
+}

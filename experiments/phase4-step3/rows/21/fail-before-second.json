@@ -1,0 +1,32 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "9b43984b12577548051064599c0b426d95ec4ef8",
+  "filesKept" : [
+    {
+      "path" : "Tests/MarkdownTests/Interpretive Nodes/AsideTests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/Markdown/Interpretive Nodes/Aside.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "ba1fbd1b242972b9aa79a3d1f213b5eed2e84921",
+  "result" : "testsNotice",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+      "-[MarkdownTests.AsideTests testDoesNotCrashParsingTagWithEnDashAndListItemContent]"
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 300,
+    "withTheChange" : 300
+  }
+}

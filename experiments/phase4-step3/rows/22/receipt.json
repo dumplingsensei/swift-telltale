@@ -1,0 +1,57 @@
+{
+  "commit" : "54f29fe2f24e644abc29382f04e760b4e5da9361",
+  "mergeBase" : "41a7ff22a7fea91cd7a6ec4af4317ffc07e80d27",
+  "schema" : "telltale.receipt/2",
+  "testArguments" : [
+
+  ],
+  "withEachLineChanged" : {
+    "coverageRead" : false,
+    "judged" : true,
+    "lines" : {
+      "blankOrComment" : 7,
+      "changed" : 7,
+      "notDeterminable" : 0,
+      "proven" : 0,
+      "unnoticed" : 0,
+      "withMutants" : 0,
+      "withoutMutants" : 0
+    },
+    "mutants" : {
+      "killed" : 0,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 0
+    },
+    "notDeterminable" : [
+
+    ],
+    "proven" : [
+
+    ],
+    "unnoticed" : [
+
+    ]
+  },
+  "withoutTheChange" : {
+    "buildErrors" : [
+
+    ],
+    "filesKept" : 0,
+    "filesKeptOfNoTarget" : [
+
+    ],
+    "filesUndone" : 2,
+    "result" : "noTestNotices",
+    "tests" : {
+      "failWithoutIt" : [
+
+      ],
+      "notReportedWithoutIt" : 0,
+      "passedWithTheChange" : 563,
+      "withTheChange" : 563
+    }
+  }
+}

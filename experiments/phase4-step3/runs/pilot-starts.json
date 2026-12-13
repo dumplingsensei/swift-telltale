@@ -1,0 +1,42 @@
+[
+ {
+  "pilot": 1,
+  "package": "apple/swift-argument-parser",
+  "pullRequest": 942,
+  "part": "the checks",
+  "started": "2026-12-13T10:33:51.593034Z",
+  "outcome": "a receipt",
+  "cause": null,
+  "ended": "2026-12-13T10:36:39.584781Z"
+ },
+ {
+  "pilot": 2,
+  "package": "apple/swift-collections",
+  "pullRequest": 890,
+  "part": "the checks",
+  "started": "2026-12-13T10:36:41.015407Z",
+  "outcome": "a receipt",
+  "cause": null,
+  "ended": "2026-12-13T11:01:18.091557Z"
+ },
+ {
+  "pilot": 2,
+  "package": "apple/swift-collections",
+  "pullRequest": 890,
+  "part": "fail-before a second time",
+  "started": "2026-12-13T11:01:18.093138Z",
+  "outcome": "made",
+  "cause": null,
+  "ended": "2026-12-13T11:12:19.404814Z"
+ },
+ {
+  "pilot": 3,
+  "package": "swiftlang/swift-markdown",
+  "pullRequest": 249,
+  "part": "the checks",
+  "started": "2026-12-13T11:12:24.158197Z",
+  "outcome": "a receipt",
+  "cause": null,
+  "ended": "2026-12-13T11:15:31.228169Z"
+ }
+]

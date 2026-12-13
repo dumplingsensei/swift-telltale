@@ -1,0 +1,58 @@
+{
+  "commit" : "960809f9a0434a889d970af5a00c91bc963441cf",
+  "mergeBase" : "ddfa78f926733688a3a7b2cdcff6b19d5d412537",
+  "schema" : "telltale.receipt/2",
+  "testArguments" : [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections"
+  ],
+  "withEachLineChanged" : {
+    "coverageRead" : false,
+    "judged" : true,
+    "lines" : {
+      "blankOrComment" : 0,
+      "changed" : 3,
+      "notDeterminable" : 0,
+      "proven" : 0,
+      "unnoticed" : 0,
+      "withMutants" : 0,
+      "withoutMutants" : 3
+    },
+    "mutants" : {
+      "killed" : 0,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 0
+    },
+    "notDeterminable" : [
+
+    ],
+    "proven" : [
+
+    ],
+    "unnoticed" : [
+
+    ]
+  },
+  "withoutTheChange" : {
+    "buildErrors" : [
+
+    ],
+    "filesKept" : 1,
+    "filesKeptOfNoTarget" : [
+
+    ],
+    "filesUndone" : 1,
+    "result" : "testsNotice",
+    "tests" : {
+      "failWithoutIt" : [
+        "-[HashTreeCollectionsTests.TreeDictionaryTests test_merge_keeps_self_keys]"
+      ],
+      "notReportedWithoutIt" : 0,
+      "passedWithTheChange" : 1256,
+      "withTheChange" : 1256
+    }
+  }
+}

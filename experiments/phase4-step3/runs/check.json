@@ -1,0 +1,30 @@
+{
+ "Y1": {
+  "verdict": "pass",
+  "seen": "3 of 3 files are what the rule gives with no network; sample.json is in commit afe062814, changed by no later commit, and the first commit with a run's output, bd4f28a91, comes after it; covered.json (m = 24) is in commit a7ca641ee, changed by no later commit, and is an ancestor of the first commit that holds a kept row, bd4f28a91; 24 kept rows were run with it"
+ },
+ "Y2": {
+  "verdict": "pass",
+  "seen": "of 24 rows: 22 with a receipt, 2 no receipt at the limit, 0 no receipt with the script's status"
+ },
+ "Y3": {
+  "verdict": "pass",
+  "seen": "3 of 3 clones recorded in full before and after; changed: none; not recorded in full: none; the record from after is later than the last row end; outside this step's folder git status shows 0 paths"
+ },
+ "Y4": {
+  "verdict": "pass",
+  "seen": "nothing changed under Sources, action, .github, regression since d03ed8adb, files not committed included"
+ },
+ "Y5": {
+  "verdict": "pass",
+  "seen": "206 files kept here, replay.py and runs/check.json aside, hold no path of this machine, address, host's name or token, and the sample's files have no key of a title or a person, whatever its case"
+ },
+ "Y6": {
+  "verdict": "pass",
+  "seen": "24 rows, the sample's in its order, each of only the fields named, and nothing else"
+ },
+ "Y9": {
+  "verdict": "pass",
+  "seen": "each of 24 rows was run with the mutation tool of SHA-256 6fa643f53b31, in a checkout at commit 29ed94077, tracked files that differ: Package.resolved"
+ }
+}
