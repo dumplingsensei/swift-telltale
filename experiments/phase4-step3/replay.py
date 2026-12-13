@@ -340,6 +340,14 @@ PUBLIC = [
     # machine or its network.
     re.compile(r"(?i)(?<![A-Za-z0-9])https?://[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}(?::\d+)?"
                r"(?:[/?#][^\s\"'<>()\[\]{}|\\^`]*)?"),
+    # A path under the tool's own placeholder for its work folder, such as <work>/baseline/project/Sources/A/b.swift:
+    # telltale writes "<work>" in place of the folder it clones and builds in (Scrubber, in
+    # Sources/TelltaleCore/MutantsRun.swift), so the path names nothing of this machine. Only the exact token "<work>"
+    # directly followed by "/", with nothing of a name joined to it before, and only up to the first space or quote; a
+    # path with a ".." part anywhere in it is not let through at all, so <work>/../../Users/x is still read. What is
+    # left after it, a second absolute path among it, is read as any other text.
+    re.compile(r"(?<![^\s\"'`(\[{=])<work>/(?![^\s\"'<>|()\[\]{}`,;]*(?<![^/])\.\.(?![^/\s\"'<>|()\[\]{}`,;]))"
+               r"[^\s\"'<>|()\[\]{}`,;]*"),
 ]
 # Any absolute path: a "/" that starts a path of two parts or more (/a/b, /tmp/), where nothing of a name is joined to
 # it before (Sources/A/b.swift and ../a/b are relative). It reads every folder alike; no list of folders is trusted.
@@ -347,6 +355,10 @@ ABSOLUTE_PATH = re.compile(r"(?<![A-Za-z0-9_.%+\-])/[^/\s\"'<>|()\[\]{}`,;]+/")
 LOCAL_PART = r"(?:\"[^\"\r\n]*\"|[A-Za-z0-9._%+\-!#$&'*/=?^`{|}~]+)"
 PRIVATE = [
     (PATH, ABSOLUTE_PATH),
+    # The tool's placeholder for its work folder in any form PUBLIC does not let through, whatever its case
+    # (<Work>/x, <work>x/y, x<work>/y, <work> alone): it is not what the tool writes, and may be a path made to look
+    # like one.
+    (PATH, re.compile(r"(?i)<work>")),
     (PATH, re.compile(r"(?i)(?<![A-Za-z0-9])file:/")),              # a file: address, file:///Applications/X.app
     # The local part as RFC 5322 allows it unquoted, or quoted ("qa"@example.invalid); the domain a name with a dot,
     # or a literal in brackets (qa@[192.0.2.1], qa@[IPv6:2001:db8::1]).
@@ -3209,6 +3221,22 @@ def scan_cases():
         "a path in a JSON string that is itself JSON, with escaped slashes": (dump({"detail": inner}), True),
         "the host's name of two letters": ("it was built on qz today", False),
         "the host's name of two letters, in capitals and joined": ("QZ-build.log", False),
+        "the tool's placeholder followed by a space and an absolute path": ("of <work> /Users/fixture/x", False),
+        "the tool's placeholder in another case": ("of <Work>/baseline/project/Sources/A/b.swift", False),
+        "the tool's placeholder in capitals": ("of <WORK>/baseline/project/Sources/A/b.swift", False),
+        "the tool's placeholder joined to a name before it": ("of x<work>/baseline/project/Sources/A/b.swift", False),
+        "the tool's placeholder joined to a name after it": ("of <work>x/baseline/project/Sources/A/b.swift", False),
+        "the tool's placeholder with a second absolute path later in the line":
+            ("of <work>/baseline/project/Sources/A/b.swift and of /Users/fixture/x", False),
+        "the tool's placeholder with a second absolute path later in a string that is itself JSON":
+            (dump({"detail": dump({"whyNot": "a segment of <work>/baseline/project/A.swift is not read; see "
+                                             "/Users/fixture/x"})}), True),
+        "the tool's placeholder with a second absolute path joined by a space-free separator":
+            ("of <work>/baseline/a.swift,/Users/fixture/x", False),
+        "the tool's placeholder with a .. part, upwards to a path of this machine": ("of <work>/../../Users/fixture/x",
+                                                                                     False),
+        "the tool's placeholder with a .. part after a folder": ("of <work>/baseline/../../../Users/fixture/x", False),
+        "the tool's placeholder with a .. part at its end": ("of <work>/baseline/..", False),
     }
     cases = []
     names = host_names(gethostname=lambda: "qz.local", ask=lambda key: {"ComputerName": "Q"}.get(key))
@@ -3230,6 +3258,15 @@ def scan_cases():
         "a day written with slashes": "12/13/2026",
         "a word with a slash": "and/or, lines changed / lines",
         "the schema of SARIF": '{"$schema": "https://json.schemastore.org/sarif-2.1.0.json"}',
+        # What the tool wrote in mutants.json, coverage.whyNot, in the pilot (Scrubber, Sources/TelltaleCore/
+        # MutantsRun.swift, writes <work> for its work folder).
+        "the tool's placeholder for its work folder, as the tool writes it":
+            "a segment of <work>/baseline/project/Sources/ArgumentParser/Parsing/ArgumentSet.swift is not five or six "
+            "values of the kinds expected",
+        "the tool's placeholder for its work folder, in a JSON string":
+            dump({"coverage": {"whyNot": "a segment of <work>/baseline/project/Sources/ArgumentParser/Parsing/"
+                                         "ArgumentSet.swift is not five or six values of the kinds expected"}}),
+        "the tool's placeholder with a dotted name in its path": "<work>/baseline/project/.build/a..b/x.swift",
     }
     for name, text in allowed.items():
         hits = private_hits_in_text(text, "made-up.json" if text.startswith("{") else "made-up.txt", patterns,

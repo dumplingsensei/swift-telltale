@@ -67,6 +67,39 @@ as it should be: B1: the scan refuses the host's name of two letters
 as it should be: B1: the scan refuses the host's name of two letters, in capitals and joined
     gave: 1 hits, fields ['line 1']
     wanted: refused
+as it should be: B1: the scan refuses the tool's placeholder followed by a space and an absolute path
+    gave: 1 hits, fields ['line 1']
+    wanted: refused
+as it should be: B1: the scan refuses the tool's placeholder in another case
+    gave: 1 hits, fields ['line 1']
+    wanted: refused
+as it should be: B1: the scan refuses the tool's placeholder in capitals
+    gave: 1 hits, fields ['line 1']
+    wanted: refused
+as it should be: B1: the scan refuses the tool's placeholder joined to a name before it
+    gave: 1 hits, fields ['line 1']
+    wanted: refused
+as it should be: B1: the scan refuses the tool's placeholder joined to a name after it
+    gave: 1 hits, fields ['line 1']
+    wanted: refused
+as it should be: B1: the scan refuses the tool's placeholder with a second absolute path later in the line
+    gave: 1 hits, fields ['line 1']
+    wanted: refused
+as it should be: B1: the scan refuses the tool's placeholder with a second absolute path later in a string that is itself JSON
+    gave: 3 hits, fields ['$.detail', '$.detail (as JSON).whyNot', 'line 2']
+    wanted: refused, in a field read as JSON
+as it should be: B1: the scan refuses the tool's placeholder with a second absolute path joined by a space-free separator
+    gave: 1 hits, fields ['line 1']
+    wanted: refused
+as it should be: B1: the scan refuses the tool's placeholder with a .. part, upwards to a path of this machine
+    gave: 1 hits, fields ['line 1']
+    wanted: refused
+as it should be: B1: the scan refuses the tool's placeholder with a .. part after a folder
+    gave: 1 hits, fields ['line 1']
+    wanted: refused
+as it should be: B1: the scan refuses the tool's placeholder with a .. part at its end
+    gave: 1 hits, fields ['line 1']
+    wanted: refused
 as it should be: B1: the scan lets through a web address on GitHub with a path
     gave: 0 hits []
     wanted: none
@@ -92,6 +125,15 @@ as it should be: B1: the scan lets through a word with a slash
     gave: 0 hits []
     wanted: none
 as it should be: B1: the scan lets through the schema of SARIF
+    gave: 0 hits []
+    wanted: none
+as it should be: B1: the scan lets through the tool's placeholder for its work folder, as the tool writes it
+    gave: 0 hits []
+    wanted: none
+as it should be: B1: the scan lets through the tool's placeholder for its work folder, in a JSON string
+    gave: 0 hits []
+    wanted: none
+as it should be: B1: the scan lets through the tool's placeholder with a dotted name in its path
     gave: 0 hits []
     wanted: none
 as it should be: A1: covered.json is refused where it has not there
@@ -134,7 +176,7 @@ as it should be: A1: covered.json with m from 12 to the sample's rows and a day 
     gave: {'rowsCovered': 24, 'named': '2026-12-13'}
     wanted: rowsCovered 24
 as it should be: A1: run's gate: covered.json not there, not committed, staged only, or changed after its commit is refused; committed, it gives m and the commit
-    gave: not there: covered.json is not there: the owner names the rows covered in it, and it is committed, before the sample is run (Addendum 3); not committed: covered.json is not committed: commit it before the sample is run (Addendum 3); staged and not committed: covered.json is not as committed: it differs from HEAD, staged or not; committed: {'rowsCovered': 24, 'commit': 'cd4443160ac01f8d6d9eb49d5cdb3c6993e045e2'}; changed after the commit: covered.json is not as committed: it differs from HEAD, staged or not
+    gave: not there: covered.json is not there: the owner names the rows covered in it, and it is committed, before the sample is run (Addendum 3); not committed: covered.json is not committed: commit it before the sample is run (Addendum 3); staged and not committed: covered.json is not as committed: it differs from HEAD, staged or not; committed: {'rowsCovered': 24, 'commit': 'dadb233d732df41b65e2dc19896961e264ee2ddc'}; changed after the commit: covered.json is not as committed: it differs from HEAD, staged or not
     wanted: refused, refused, refused, m 24 with the commit, refused
 as it should be: A1: run refuses to start a row of the sample without covered.json, and says what is missing; the pilot is not refused for it
     gave: sample: Nothing is run: covered.json is not there: the owner names the rows covered in it, and it ; pilot: Nothing is run: give the mutation tool with --tool <swift-mu
@@ -313,13 +355,13 @@ as it should be: fail-before a second time where the first names a test: the sam
     gave: True and False
     wanted: True and False
 as it should be: fail-before is not run again where it names no test and as many passed as there were; each check's seconds are read
-    gave: second None, rule {'runsAgain': False, 'why': 'it names no test as failing without the change; 7 of 7 tests passed with the change'}, seconds {'mutants': 0.034, 'failBefore': 0.0, 'receipt': 0.0}
+    gave: second None, rule {'runsAgain': False, 'why': 'it names no test as failing without the change; 7 of 7 tests passed with the change'}, seconds {'mutants': 0.033, 'failBefore': 0.0, 'receipt': 0.0}
     wanted: none, the rule False, three numbers
 as it should be: Addendum 1: a test named, a second run, and row.json says why
     gave: second ran: True, row.json {'runsAgain': True, 'why': 'it names 1 test as failing without the change'}
     wanted: ran, runsAgain True, names 1 test
 as it should be: Addendum 1: no test named and 6 of 7 passed with the change, a second run
-    gave: second {'state': 'made', 'ran': True, 'status': 0, 'endedInItsLimit': True, 'seconds': 0.032, 'wroteOutput': True, 'readable': True, 'sameBytes': True, 'processesEnded': 0, 'ended': '2026-12-13T10:28:39.018671Z'}, row.json {'runsAgain': True, 'why': '6 of 7 tests passed with the change'}
+    gave: second {'state': 'made', 'ran': True, 'status': 0, 'endedInItsLimit': True, 'seconds': 0.031, 'wroteOutput': True, 'readable': True, 'sameBytes': True, 'processesEnded': 0, 'ended': '2026-12-13T10:31:53.760989Z'}, row.json {'runsAgain': True, 'why': '6 of 7 tests passed with the change'}
     wanted: ran, the same bytes, runsAgain True
 as it should be: B8: run takes the record of the mutation tool for every row, just before its script starts, and keep's row.json has it with the script's start
     gave: 10 records for 10 rows
@@ -334,7 +376,7 @@ as it should be: the limit: a process that cannot be ended gives the row no outc
     gave: status 1, printed 't has no outcome, and is run again from nothing once this is put right: a process the script started could not be ended.', rows started ['10', '10', '11'], first start a process the script started could not be ended
     wanted: status 1, row 10 stopped, row 11 not started
 as it should be: B11: a later run refuses while a process recorded in left.json is there, and once it is gone the row is run again from nothing
-    gave: while there: 1 'ft.json are still there ([93359]): nothing is started while they may be running.'; after: 0, rows started ['10', '10', '11']
+    gave: while there: 1 'ft.json are still there ([94954]): nothing is started while they may be running.'; after: 0, rows started ['10', '10', '11']
     wanted: 1 while there, then 0 with rows 10 and 11
 as it should be: B11: a pid recorded with another start is another process, and does not stop a run
     gave: None
@@ -527,4 +569,4 @@ as it should be: a second run while one holds the lock refuses, and a run that w
 as it should be: B12: try prints the first parent Phase 0 recorded, beside the clone's
     gave: Phase 0 recorded first parent bbbbbbbbb; the clone gives bbbbbbbbb.
     wanted: bbbbbbbbb beside bbbbbbbbb
-169 of 169 cases as they should be.
+183 of 183 cases as they should be.
