@@ -22,9 +22,129 @@ as it should be: the rule: Phase 0's category and step 7 are marked
 as it should be: the rule with git: a rename is the two names in git and in GitHub's list
     gave: ['Sources/A/new.swift', 'Sources/A/old.swift']
     wanted: ['Sources/A/new.swift', 'Sources/A/old.swift']
+as it should be: B1: the host's names are kept whatever their length, one letter or two
+    gave: ['Q', 'qz', 'qz.local']
+    wanted: ['Q', 'qz', 'qz.local']
+as it should be: B1: the scan refuses a path under the tmp folder
+    gave: 1 hits, fields ['line 1']
+    wanted: refused
+as it should be: B1: the scan refuses a path under the Library folder
+    gave: 1 hits, fields ['line 1']
+    wanted: refused
+as it should be: B1: the scan refuses a path under the var folder
+    gave: 1 hits, fields ['line 1']
+    wanted: refused
+as it should be: B1: the scan refuses a path in the home folder's short form
+    gave: 1 hits, fields ['line 1']
+    wanted: refused
+as it should be: B1: the scan refuses a file: address
+    gave: 1 hits, fields ['line 1']
+    wanted: refused
+as it should be: B1: the scan refuses a web address of this machine's own
+    gave: 1 hits, fields ['line 1']
+    wanted: refused
+as it should be: B1: the scan refuses a web address of an address of digits
+    gave: 1 hits, fields ['line 1']
+    wanted: refused
+as it should be: B1: the scan refuses an address with a domain literal
+    gave: 1 hits, fields ['line 1']
+    wanted: refused
+as it should be: B1: the scan refuses an address with an IPv6 literal
+    gave: 1 hits, fields ['line 1']
+    wanted: refused
+as it should be: B1: the scan refuses an address with its at sign as an HTML reference
+    gave: 1 hits, fields ["line 1, with HTML's references read"]
+    wanted: refused
+as it should be: B1: the scan refuses an address with its at sign as a %-escape
+    gave: 1 hits, fields ['line 1, with %-escapes read']
+    wanted: refused
+as it should be: B1: the scan refuses a path in a JSON string that is itself JSON, with escaped slashes
+    gave: 5 hits, fields ['$.detail', '$.detail (as JSON).path', "$.detail, with JSON's escapes read", 'line 2', "line 2, with JSON's escapes read"]
+    wanted: refused, in a field read as JSON
+as it should be: B1: the scan refuses the host's name of two letters
+    gave: 1 hits, fields ['line 1']
+    wanted: refused
+as it should be: B1: the scan refuses the host's name of two letters, in capitals and joined
+    gave: 1 hits, fields ['line 1']
+    wanted: refused
+as it should be: B1: the scan lets through a web address on GitHub with a path
+    gave: 0 hits []
+    wanted: none
+as it should be: B1: the scan lets through a link in a table of the sheet
+    gave: 0 hits []
+    wanted: none
+as it should be: B1: the scan lets through a path of a package's file
+    gave: 0 hits []
+    wanted: none
+as it should be: B1: the scan lets through a manifest for one version of Swift
+    gave: 0 hits []
+    wanted: none
+as it should be: B1: the scan lets through a test's name
+    gave: 0 hits []
+    wanted: none
+as it should be: B1: the scan lets through a relative path upwards
+    gave: 0 hits []
+    wanted: none
+as it should be: B1: the scan lets through a day written with slashes
+    gave: 0 hits []
+    wanted: none
+as it should be: B1: the scan lets through a word with a slash
+    gave: 0 hits []
+    wanted: none
+as it should be: B1: the scan lets through the schema of SARIF
+    gave: 0 hits []
+    wanted: none
+as it should be: A1: covered.json is refused where it has not there
+    gave: refused: covered.json is not there: the owner names the rows covered in it, and it is committed, before the sample is run (Addendum 3)
+    wanted: refused
+as it should be: A1: covered.json is refused where it has not JSON
+    gave: refused: covered.json is not JSON
+    wanted: refused
+as it should be: A1: covered.json is refused where it has not an object
+    gave: refused: covered.json is not {"rowsCovered": m, "named": "YYYY-MM-DD"}
+    wanted: refused
+as it should be: A1: covered.json is refused where it has no rowsCovered
+    gave: refused: covered.json's rowsCovered is None, and is to be a whole number from 12 to 24
+    wanted: refused
+as it should be: A1: covered.json is refused where it has rowsCovered 11
+    gave: refused: covered.json's rowsCovered is 11, and is to be a whole number from 12 to 24
+    wanted: refused
+as it should be: A1: covered.json is refused where it has rowsCovered 25, more than the sample's rows
+    gave: refused: covered.json's rowsCovered is 25, and is to be a whole number from 12 to 24
+    wanted: refused
+as it should be: A1: covered.json is refused where it has rowsCovered that is true
+    gave: refused: covered.json's rowsCovered is True, and is to be a whole number from 12 to 24
+    wanted: refused
+as it should be: A1: covered.json is refused where it has rowsCovered 12.0
+    gave: refused: covered.json's rowsCovered is 12.0, and is to be a whole number from 12 to 24
+    wanted: refused
+as it should be: A1: covered.json is refused where it has no day named
+    gave: refused: covered.json's named is not the day the owner named the rows covered, as YYYY-MM-DD
+    wanted: refused
+as it should be: A1: covered.json is refused where it has a day that is not one
+    gave: refused: covered.json's named is not the day the owner named the rows covered, as YYYY-MM-DD
+    wanted: refused
+as it should be: A1: covered.json is refused where it has a field of its own
+    gave: refused: covered.json gives 'note', which is not one of its fields (rowsCovered, named)
+    wanted: refused
+as it should be: A1: covered.json is refused where it has a key given twice
+    gave: refused: an object in covered.json gives 'rowsCovered' twice, so which one the owner meant is not clear
+    wanted: refused
+as it should be: A1: covered.json with m from 12 to the sample's rows and a day is read
+    gave: {'rowsCovered': 24, 'named': '2026-12-13'}
+    wanted: rowsCovered 24
+as it should be: A1: run's gate: covered.json not there, not committed, staged only, or changed after its commit is refused; committed, it gives m and the commit
+    gave: not there: covered.json is not there: the owner names the rows covered in it, and it is committed, before the sample is run (Addendum 3); not committed: covered.json is not committed: commit it before the sample is run (Addendum 3); staged and not committed: covered.json is not as committed: it differs from HEAD, staged or not; committed: {'rowsCovered': 24, 'commit': 'cd4443160ac01f8d6d9eb49d5cdb3c6993e045e2'}; changed after the commit: covered.json is not as committed: it differs from HEAD, staged or not
+    wanted: refused, refused, refused, m 24 with the commit, refused
+as it should be: A1: run refuses to start a row of the sample without covered.json, and says what is missing; the pilot is not refused for it
+    gave: sample: Nothing is run: covered.json is not there: the owner names the rows covered in it, and it ; pilot: Nothing is run: give the mutation tool with --tool <swift-mu
+    wanted: the sample refused for covered.json; the pilot not for it
+as it should be: A3: a receipt needs status 0 and a receipt.md that is not empty; otherwise the limit's reason or 'the script ended with status n' with its last line where there is one
+    gave: {'status 0 and a receipt': (True, None), 'status 0 and an empty receipt.md': (False, 'the script ended with status 0: The receipt is made.'), 'status 0 and a receipt.md of white space': (False, 'the script ended with status 0: The receipt is made.'), 'status 0 and no receipt.md': (False, 'the script ended with status 0: The receipt is made.'), 'status 1 with a last line': (False, 'the script ended with status 1: it failed'), 'status 1 with no line': (False, 'the script ended with status 1'), 'status 2': (False, 'the script ended with status 2: a line'), 'the limit': (False, 'the checks did not end in 40 minutes')}
+    wanted: {'status 0 and a receipt': (True, None), 'status 0 and an empty receipt.md': (False, 'the script ended with status 0: The receipt is made.'), 'status 0 and a receipt.md of white space': (False, 'the script ended with status 0: The receipt is made.'), 'status 0 and no receipt.md': (False, 'the script ended with status 0: The receipt is made.'), 'status 1 with a last line': (False, 'the script ended with status 1: it failed'), 'status 1 with no line': (False, 'the script ended with status 1'), 'status 2': (False, 'the script ended with status 2: a line'), 'the limit': (False, 'the checks did not end in 40 minutes')}
 as it should be: the sheet: each row holds its number, package, pull request with its address, and receipt or reason, and nothing else
-    gave: | 4 | apple/swift-argument-parser | [1004](https://github.com/apple/swift-argument-parser/pull/1004) | no receipt: telltale mutants could not be run. |
-    wanted: row 4: no receipt with its reason
+    gave: | 4 | apple/swift-argument-parser | [1004](https://github.com/apple/swift-argument-parser/pull/1004) | no receipt: the script ended with status 1: telltale mutants could not be run. |
+    wanted: row 4: no receipt with the rule's reason
 as it should be: the sheet: Y6 passes on the sheet the harness writes
     gave: 6 rows, the sample's in its order, each of only the fields named, and nothing else
     wanted: pass
@@ -34,40 +154,81 @@ as it should be: the sheet: Y6 fails on a sheet with a word more
 as it should be: the sheet: Y6 fails on a sheet with a line more
     gave: 7 rows on the sheet for 6 rows of the sample
     wanted: fail
-as it should be: the tallies: with and without the rows the tool was built against
+as it should be: A5: the tallies, with and without the rows Phase 0's sample has, each count with its denominator
     gave: 6 and 5 rows
     wanted: 6 and 5
 as it should be: Addendum 2: a row of 446.05 seconds took more than 446, and one of 446 did not
     gave: {446.0: False, 446.05: True}
     wanted: {446.0: False, 446.05: True}
-as it should be: the sheet: the limit's reason, and the script's last line where it ended with 1, are the rows' reasons
-    gave: status 0
-    wanted: the sheet is written with both reasons
-as it should be: the sheet is not written where a row's reason is not the rule's: the row's clone could not be made
-    gave: status 1, sheet written: False
-    wanted: status 1, no sheet, row 4 named
-as it should be: the sheet is not written where a row's reason is not the rule's: a reason that is not the script's last line
-    gave: status 1, sheet written: False
-    wanted: status 1, no sheet, row 4 named
-as it should be: the sheet is not written where a row's reason is not the rule's: status 2 with its last line
-    gave: status 1, sheet written: False
-    wanted: status 1, no sheet, row 4 named
-as it should be: the sheet is not written where a row's reason is not the rule's: another reason where the limit ended it
-    gave: status 1, sheet written: False
-    wanted: status 1, no sheet, row 4 named
+as it should be: A3: the limit's reason, and 'the script ended with status n' with its last line for status 1, 2 and 0 without a receipt, are the rows' reasons on the sheet
+    gave: status 0: Wrote sheet.md and tallies.json for 5 rows: 1 with a receipt; no record of the starts is kept.
+    wanted: the sheet is written with the four reasons
+as it should be: B3: a reason that is missing: sheet and tally refuse, and Y2 does not pass
+    gave: sheet 1, tally 1, Y2 fail: e's rows as the rule reads them:
+  rows/04: its reason is not the rule's for a script that ended with status 1
+    wanted: 1, 1, not pass
+as it should be: B3: a reason that is not the rule's: sheet and tally refuse, and Y2 does not pass
+    gave: sheet 1, tally 1, Y2 fail: e's rows as the rule reads them:
+  rows/04: its reason is not the rule's for a script that ended with status 1
+    wanted: 1, 1, not pass
+as it should be: B3: no status where the limit did not end it: sheet and tally refuse, and Y2 does not pass
+    gave: sheet 1, tally 1, Y2 fail: s not the sample's rows as the rule reads them:
+  rows/04: it has no receipt and gives no status of the script
+    wanted: 1, 1, not pass
+as it should be: B3: another reason where the limit ended it: sheet and tally refuse, and Y2 does not pass
+    gave: sheet 1, tally 1, Y2 fail: sample's rows as the rule reads them:
+  rows/04: the limit ended the script, and its reason is not the limit's
+    wanted: 1, 1, not pass
+as it should be: B3: a receipt flag that is not true or false: sheet and tally refuse, and Y2 does not pass
+    gave: sheet 1, tally 1, Y2 fail: sample's rows as the rule reads them:
+  rows/04: it does not say with true or false whether there is a receipt
+    wanted: 1, 1, not pass
+as it should be: B3: a receipt and the limit too: sheet and tally refuse, and Y2 does not pass
+    gave: sheet 1, tally 1, Y2 fail: mple's rows as the rule reads them:
+  rows/04: it says there is a receipt, and that the limit ended the script
+    wanted: 1, 1, not pass
+as it should be: B3: a receipt and a status that is not 0: sheet and tally refuse, and Y2 does not pass
+    gave: sheet 1, tally 1, Y2 fail:  sample's rows as the rule reads them:
+  rows/04: it says there is a receipt, and the script's status is not 0
+    wanted: 1, 1, not pass
+as it should be: B3: a receipt whose receipt.md is not there: sheet and tally refuse, and Y2 does not pass
+    gave: sheet 1, tally 1, Y2 fail: 's rows as the rule reads them:
+  rows/04: it says there is a receipt, and receipt.md is not there or is empty
+    wanted: 1, 1, not pass
+as it should be: B3: a receipt whose receipt.md is empty: sheet and tally refuse, and Y2 does not pass
+    gave: sheet 1, tally 1, Y2 fail: 's rows as the rule reads them:
+  rows/04: it says there is a receipt, and receipt.md is not there or is empty
+    wanted: 1, 1, not pass
+as it should be: B3: no receipt, and a receipt.md kept: sheet and tally refuse, and Y2 does not pass
+    gave: sheet 1, tally 1, Y2 fail: ple's rows as the rule reads them:
+  rows/04: it has no receipt, and a file of the receipt is kept: receipt.md
+    wanted: 1, 1, not pass
+as it should be: B3: a second run the rule called for, not made: sheet and tally refuse, and Y2 does not pass
+    gave: sheet 1, tally 1, Y2 fail: 's rows as the rule reads them:
+  rows/04: the rule called for a second run of fail-before, and it is not made
+    wanted: 1, 1, not pass
 as it should be: the sheet is not written where two kept rows both say they are row 1
     gave: status 1, sheet written: False
     wanted: status 1, no sheet, 02 named
 as it should be: the sheet is not written where a folder under rows/ is no row's of the sample
     gave: status 1
     wanted: status 1, no sheet, 07 named
+as it should be: B13: a refused sheet leaves no sheet.md and no tallies.json, earlier ones included
+    gave: first 0 (written True), then 1, left: sheet False, tallies False
+    wanted: 0 and written, then 1 and neither
+as it should be: B10: a missing failWithoutIt, or a list holding null, names an unknown number of tests, not 0 or 1; 2 of 1 passed is unknown; a verdict that is not text is unknown
+    gave: {'failWithoutIt missing': {'result': 'noTestNotices', 'reason': None, 'testsNamed': None, 'withTheChange': 7, 'passedWithTheChange': 7}, 'a list holding null': {'result': 'testsNotice', 'reason': None, 'testsNamed': None, 'withTheChange': 7, 'passedWithTheChange': 7}, '2 of 1 tests passed': {'result': 'noTestNotices', 'reason': None, 'testsNamed': 0, 'withTheChange': None, 'passedWithTheChange': None}, 'a verdict that is not text': {'result': None, 'reason': None, 'testsNamed': 1, 'withTheChange': 7, 'passedWithTheChange': 7}}; rule {'failWithoutIt missing': None, 'a list holding null': None, '2 of 1 tests passed': None, 'a verdict that is not text': True}
+    wanted: None, None, None and None, None; the rule unread for the first three
+as it should be: B10: tallies.json counts the tests named over the rows they could be read for, and gives fail-before's reasons beside its verdicts
+    gave: {'sum': 2, 'rows': 5, 'of': 6}, {'n': 1, 'of': 5}, {'rows': {'n': 1, 'of': 6}, 'reasons': {'the build failed': {'n': 1, 'of': 1}}}
+    wanted: 2 over 5 of 6 rows; 1 of 5 naming a test; the reason beside notDeterminable
 as it should be: tally: a covered row with a receipt and no answer is not refused: end 1's kind, the sort not complete, the rows missing named
     gave: end 1 (the sort is not complete: the counts of ), m 24, largest [], not sorted [12, 13, 14, 15]
     wanted: end 1
 as it should be: tally: wrong yes for a quarter or more
     gave: end 2 (wrong: yes for a quarter of the rows cov), m 24, largest [], not sorted []
     wanted: end 2
-as it should be: tally: act and lean half or more
+as it should be: A6: act and lean half or more: end 3, whose sentence says how many receipts were looked at for what is wrong, and the yes, no and not looked of the rows sorted beside it
     gave: end 3 (act and lean together are half of the ro), m 24, largest [], not sorted []
     wanted: end 3
 as it should be: tally: otherwise, the largest named
@@ -88,6 +249,9 @@ as it should be: Addendum 2: no covered row has a receipt, no answer: What decid
 as it should be: tally: fewer than 12 rows covered, in a sample of 10
     gave: end 1 (fewer than 12 rows covered: the counts, ), m 10, largest [], not sorted []
     wanted: end 1
+as it should be: A5: decision.json counts the rows covered for all, without the rows Phase 0's sample has, and for each package, each with its denominator; What decides reads them all
+    gave: end 4 (otherwise: no outside project is asked y), m 24, largest ['nothing'], not sorted []
+    wanted: end 4, largest ['nothing']
 as it should be: tally refuses a first answer that is not one of the four
     gave: refused: row 1: 'maybe' is not one of act, lean, nothing, unreadable
     wanted: refused
@@ -109,85 +273,133 @@ as it should be: tally refuses an answer for a row without a receipt
 as it should be: tally refuses an answer for a row not in the sample
     gave: refused: row 25 is not a row of the sample
     wanted: refused
-as it should be: tally refuses an answer for a row beyond the rows covered
-    gave: refused: row 13 is beyond the 12 rows covered, and is not sorted
-    wanted: refused
 as it should be: tally refuses two answers for one row
     gave: refused: row 1 has two answers
     wanted: refused
 as it should be: tally refuses a row that is true and not a number
     gave: refused: an answer has no row number: {'row': True, 'do': 'nothing', 'wrong': 'no', 'note': ''}
     wanted: refused
-as it should be: tally refuses no rowsCovered
-    gave: refused: sort.json's rowsCovered is None, and is to be a whole number from 12 to 24, named before the first receipt is read
+as it should be: tally refuses A1: a sort.json that gives its own rowsCovered
+    gave: refused: sort.json gives rowsCovered: the rows covered are named in covered.json alone (Addendum 3)
     wanted: refused
-as it should be: tally refuses rowsCovered 11
-    gave: refused: sort.json's rowsCovered is 11, and is to be a whole number from 12 to 24, named before the first receipt is read
-    wanted: refused
-as it should be: tally refuses rowsCovered 25, more than the sample's rows
-    gave: refused: sort.json's rowsCovered is 25, and is to be a whole number from 12 to 24, named before the first receipt is read
-    wanted: refused
-as it should be: tally refuses rowsCovered that is true
-    gave: refused: sort.json's rowsCovered is True, and is to be a whole number from 12 to 24, named before the first receipt is read
-    wanted: refused
-as it should be: tally refuses rowsCovered 12.0
-    gave: refused: sort.json's rowsCovered is 12.0, and is to be a whole number from 12 to 24, named before the first receipt is read
+as it should be: tally refuses an answer for a row beyond the rows covered
+    gave: refused: row 13 is beyond the 12 rows covered, and is not sorted
     wanted: refused
 as it should be: tally refuses an answer that gives a key twice
     gave: refused: an object in sort.json gives 'do' twice, so which one the owner meant is not clear
     wanted: refused
-as it should be: tally: a refused tally leaves no decision.json, an earlier one included
-    gave: first 0 (written True), then 1, decision.json left: False
-    wanted: 0 and written, then 1 and none
-as it should be: the limit: a script that does not end, with a child, a process in a group of its own, one in a session of its own, and one that left the script's tree and session and names the row's folder, is ended with all four, and the record says so
-    gave: 4 processes noted, 0 left, ended at the limit: True, ended 6, left []
+as it should be: A1: tally reads m from covered.json, refuses without it, and refuses a sort.json that gives its own; a refused tally leaves no decision.json, an earlier one included
+    gave: without covered.json 1, then 0 (written True), with its own m 1, then 1, decision.json left: False
+    wanted: 1, 0 and written, 1, 1 and none
+as it should be: A2: where Y4 is unknown, decision.json gives every count, recommends nothing and names Y4; Y3 and Y7 do not decide it
+    gave: all pass: end 3; Y4 unknown: end {'number': None, 'says': 'recommends nothing: Y4 did not pass, and What decides is applied only if Y1, Y2, Y4, Y5, Y6, Y9 pass'}, not passed ['Y4']; Y3 and Y7 fail: end 3
+    wanted: end 3; end none, recommends nothing, Y4; end 3
+as it should be: A2: tally judges the six from the files: all pass and it recommends; without sheet.md Y6 is unknown and it recommends nothing, a check.json that says pass notwithstanding
+    gave: first: not passed [], end 3 (12 rows covered; end 3: act and lean together are half of th); without the sheet: not passed ['Y6']
+    wanted: [] and end 3; then ['Y6'] and no end
+as it should be: B4: the limit: a script that does not end, with a child, a process in a group of its own, one in a session of its own, and one that left its tree and session after it was seen below it, is ended with all four, and the record says so
+    gave: 4 processes noted, 0 left, ended at the limit: True, ended 6
     wanted: 4 noted, 0 left
 as it should be: the limit: the row reads no receipt with the limit's reason
     gave: the checks did not end in 40 minutes
     wanted: the checks did not end in 40 minutes
-as it should be: a script that ends with 1: no receipt, and the reason is its last line
-    gave: telltale mutants could not be run. Its log is mutants.log, in the logs the run keeps when it fails.
-    wanted: the last line
+as it should be: A3: a script that ends with 1: no receipt, and the reason is 'the script ended with status 1' with its last line
+    gave: the script ended with status 1: telltale mutants could not be run. Its log is mutants.log, in the logs the run keeps when it fails.
+    wanted: the script ended with status 1: its last line
+as it should be: A3: a script that ends with 0 and leaves an empty receipt.md has no receipt, with the second reason
+    gave: the script ended with status 0: The receipt is made.
+    wanted: the script ended with status 0: The receipt is made.
 as it should be: fail-before a second time where the first names a test: the same bytes, and other bytes
     gave: True and False
     wanted: True and False
 as it should be: fail-before is not run again where it names no test and as many passed as there were; each check's seconds are read
-    gave: second None, rule {'runsAgain': False, 'why': 'it names no test as failing without the change; 7 of 7 tests passed with the change'}, seconds {'mutants': 0.011, 'failBefore': 0.002, 'receipt': 0.003}
+    gave: second None, rule {'runsAgain': False, 'why': 'it names no test as failing without the change; 7 of 7 tests passed with the change'}, seconds {'mutants': 0.034, 'failBefore': 0.0, 'receipt': 0.0}
     wanted: none, the rule False, three numbers
 as it should be: Addendum 1: a test named, a second run, and row.json says why
     gave: second ran: True, row.json {'runsAgain': True, 'why': 'it names 1 test as failing without the change'}
     wanted: ran, runsAgain True, names 1 test
 as it should be: Addendum 1: no test named and 6 of 7 passed with the change, a second run
-    gave: second {'ran': True, 'status': 0, 'endedInItsLimit': True, 'seconds': 0.009, 'wroteOutput': True, 'sameBytes': True, 'processesEnded': 0, 'processesLeft': []}, row.json {'runsAgain': True, 'why': '6 of 7 tests passed with the change'}
+    gave: second {'state': 'made', 'ran': True, 'status': 0, 'endedInItsLimit': True, 'seconds': 0.032, 'wroteOutput': True, 'readable': True, 'sameBytes': True, 'processesEnded': 0, 'ended': '2026-12-13T10:28:39.018671Z'}, row.json {'runsAgain': True, 'why': '6 of 7 tests passed with the change'}
     wanted: ran, the same bytes, runsAgain True
-as it should be: Y9: run records the mutation tool in result.json, and keep's row.json has it
-    gave: {'sha256': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'checkout': {'commit': '29ed9407bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 'trackedFilesThatDiffer': ['Package.resolved']}}
-    wanted: {'sha256': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'checkout': {'commit': '29ed9407bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 'trackedFilesThatDiffer': ['Package.resolved']}}
-as it should be: Addendum 1: the counts missing, fields of another type, or an output that is no object: no crash, no second run, and the record says the rule could not be read
-    gave: row 7: {'runsAgain': None, 'why': 'the rule could not be read from the output: tests.withTheChange is missing, tests.passedWithTheChange is missing; it names no test as failing without the change'}; row 8: {'runsAgain': None, 'why': 'the rule could not be read from the output: tests.failWithoutIt is not a list, tests.withTheChange is not a whole number, tests.passedWithTheChange is not a whole number'}; row 9: {'runsAgain': None, 'why': 'the rule could not be read from the output: the first fail-before.json is not an object'}
-    wanted: runsAgain None and 'the rule could not be read' for rows 7, 8 and 9
+as it should be: B8: run takes the record of the mutation tool for every row, just before its script starts, and keep's row.json has it with the script's start
+    gave: 10 records for 10 rows
+    wanted: 10 records
+as it should be: Addendum 1 and B10: the counts missing, fields of another type, an output that is no object, or 2 of 1 passed: no crash, no second run, the record says the rule could not be read, and the tests named are unknown
+    gave: row 7: {'runsAgain': None, 'why': 'the rule could not be read from the output: tests.withTheChange is missing, tests.passedWithTheChange is missing; it names no test as failing without the change'}; row 8: {'runsAgain': None, 'why': 'the rule could not be read from the output: tests.failWithoutIt is not a list of names, tests.withTheChange is not a whole number from 0, tests.passedWithTheChange is not a whole number from 0'}; row 9: {'runsAgain': None, 'why': 'the rule could not be read from the output: the first fail-before.json is not an object'}; row 11: {'runsAgain': None, 'why': 'the rule could not be read from the output: tests.passedWithTheChange is more than tests.withTheChange; it names no test as failing without the change'}
+    wanted: runsAgain None and 'the rule could not be read' for rows 7, 8, 9 and 11
 as it should be: the limit: where noting the script's session fails, the script and its child are ended before the error goes up
     gave: the error went up: True, the child gone: True, the script gone: True
     wanted: the error goes up, nothing left
-as it should be: the limit: a process that cannot be ended stops the run with a line that says so, and the next row is not started
-    gave: status 1, printed 'Stopped at row 10: 1 processes that the script of 10 started could not be ended ([50811]): the next row is not started while they may be running.', rows started ['10', 'hang']
-    wanted: status 1, 'Stopped at row 10 ... could not be ended', row 11 not started
-as it should be: a run stopped in row 2: its processes are ended and row 2 has no result
-    gave: status 130, the child gone: True, row 2's result: False
+as it should be: the limit: a process that cannot be ended gives the row no outcome, the start is recorded with its cause, the run stops with a line that says so, and the next row is not started
+    gave: status 1, printed 't has no outcome, and is run again from nothing once this is put right: a process the script started could not be ended.', rows started ['10', '10', '11'], first start a process the script started could not be ended
+    wanted: status 1, row 10 stopped, row 11 not started
+as it should be: B11: a later run refuses while a process recorded in left.json is there, and once it is gone the row is run again from nothing
+    gave: while there: 1 'ft.json are still there ([93359]): nothing is started while they may be running.'; after: 0, rows started ['10', '10', '11']
+    wanted: 1 while there, then 0 with rows 10 and 11
+as it should be: B11: a pid recorded with another start is another process, and does not stop a run
+    gave: None
+    wanted: None
+as it should be: a result.json of an earlier harness, with no start of its script, is not taken for an outcome: the run stops and says so
+    gave: status 1: "is one does not take for an outcome: remove the row's folder under .work/ to run it again."
+    wanted: status 1, an earlier harness named
+as it should be: B4: a reader that names the row's folder and was never the script's is not ended; it is recorded, the run stops with a line that says so, the outcome stands, and the next row waits until it is gone
+    gave: status 1, the reader alive: True, recorded ["not the script's"], then 1 and 0, rows started ['20', '21']
+    wanted: 1, alive, recorded, 1, then 0; rows 20 and 21 each once
+as it should be: B5: where the table cannot be read, the script's group and session are ended by signal (a child in the group, and one in a group of its own), the row has no outcome with 'could not be seen' as its cause, and the run stops
+    gave: status 1, the child gone: True, 0.2 s, causes ["the processes could not be seen, so whether any of the script's is left is not known"]
+    wanted: 1, gone, no result, could not be seen
+as it should be: B5: ps that ends with another status than 0, or gives nothing, is not read as no process
+    gave: {'ps that fails': 'unreadable', 'ps that gives nothing': 'unreadable'}
+    wanted: unreadable, unreadable
+as it should be: B5: the end of a script that cannot be ended waits with a limit and gives it back as left
+    gave: left True, 2.3 s
+    wanted: left, in less than 15 s
+as it should be: B5: the self-test's own look takes only 'no such process' or a zombie for gone
+    gave: a live process gone: False
+    wanted: False, then True
+as it should be: A3: a clone that cannot be made gives the row no outcome and no result; the start is recorded with its cause and no path; the run stops
+    gave: status 1, no result True, starts [(1, "the row's clone could not be made")]
+    wanted: 1, no result, one start of row 1 with the clone's cause
+as it should be: A3: the row is then run from nothing; keep copies the starts to runs/starts.json, and tallies.json counts the starts that gave no outcome
+    gave: run 0, 3 starts, keep 0, sheet 0: {'starts': 3, 'withoutAnOutcome': {'n': 1, 'of': 3}, 'causes': {"the row's clone could not be made": {'n': 1, 'of': 1}}, 'rowsWithoutAnOutcomeOnce': [1]}
+    wanted: 0, 3 starts, kept, 1 of 3 without an outcome
+as it should be: B9: a row ended at the limit with a cut fail-before.json and half a receipt.md: no receipt file and no unreadable output is kept, row.json says it was unreadable, and Y2 passes; a receipt.md put beside it makes Y2 fail
+    gave: run 0, keep 0 'Kept 1 of 1 rows in step/rows, 1 of them new.', files ['row.json'], outputs {'mutants.json': 'not there', 'fail-before.json': 'unreadable', 'fail-before-times.json': 'not there', 'fail-before-second.json': 'not there'}, Y2 pass then fail
+    wanted: kept without them, unreadable, pass then fail
+as it should be: a run stopped in row 2: its processes are ended, row 2 has no outcome, and its start is recorded as stopped from outside
+    gave: status 130, the child gone: True, row 2's result: False, last start [(2, 'the run was stopped from outside')]
     wanted: ended, no result for row 2
+as it should be: A4: a run stopped during the second fail-before leaves row 4's outcome and files as the first run made them, with the second run still to be made
+    gave: status 130, receipt True, second {'state': 'to be made'}, last two starts [('the checks', 'a receipt'), ('fail-before a second time', 'the run was stopped from outside')]
+    wanted: 130, the receipt, the second to be made
 as it should be: started again: row 1 is not run again, row 2 is started from nothing, row 3 is run once
-    gave: the stand-in was started for rows ['1', '2', '2', '3']
+    gave: the stand-in was started for rows ['1', '2', '2', '3', '4']
     wanted: 1, 2, 2, 3, and row 2's first files gone
+as it should be: A4: started again after a stop in the second run, only the second run is made again, and the outcome stands
+    gave: checks for row 4: 1, second runs ['second 4', 'second 4'], second made
+    wanted: the checks once, the second twice, made
 as it should be: keep: files with nothing private are kept, with row.json and the record of the clones
     gave: status 0
     wanted: kept
+as it should be: B6: keep again with nothing changed is fine; after a file under .work/ changed, keep refuses, names the row and the file, and the kept row is as it was
+    gave: again 0, after the change 1: 'en: a kept row is not changed.\n  row 1 (folder 01): mutants.json differs from what is kept', unchanged True
+    wanted: 0, then 1 naming row 1 and mutants.json, unchanged
+as it should be: B6: keep refuses while a run holds the lock
+    gave: status 1
+    wanted: refused
+as it should be: B6: a runs/clones.json does not stand when the records under .work/ are gone
+    gave: status 0, clones.json there: False
+    wanted: removed
 as it should be: keep: the name of a manifest for one version of Swift, alone, in a path or at a sentence's end, is not taken for an address
-    gave: status 0 Kept 1 of 1 rows in step/rows, and the record of the clones in runs/clones.json.
+    gave: status 0 Kept 1 of 1 rows in step/rows, 1 of them new, with the record of the clones.
     wanted: kept
 as it should be: keep refuses a path of this machine in receipt.md, naming the file and the field, and writes nothing
     gave: status 1, named: True, written: False
     wanted: status 1, named, nothing written
 as it should be: keep refuses a path in capitals in mutants.json, naming the file and the field, and writes nothing
+    gave: status 1, named: True, written: False
+    wanted: status 1, named, nothing written
+as it should be: keep refuses a path under the tmp folder in mutants.json, naming the file and the field, and writes nothing
     gave: status 1, named: True, written: False
     wanted: status 1, named, nothing written
 as it should be: keep refuses an address of e-mail only as JSON decodes it, naming the file and the field, and writes nothing
@@ -199,7 +411,7 @@ as it should be: keep refuses a path with JSON's escaped slash, naming the file 
 as it should be: keep refuses the host's name in receipt.sarif, naming the file and the field, and writes nothing
     gave: status 1, named: True, written: False
     wanted: status 1, named, nothing written
-as it should be: keep refuses a path under the opt folder in a key, naming the file and the field, and writes nothing
+as it should be: keep refuses a path in a key, naming the file and the field, and writes nothing
     gave: status 1, named: True, written: False
     wanted: status 1, named, nothing written
 as it should be: keep refuses an address beside a manifest's name, naming the file and the field, and writes nothing
@@ -211,9 +423,6 @@ as it should be: keep refuses an address in a clone's git status, in runs/clones
 as it should be: keep refuses the host's name in another case, joined by hyphens, naming the file and the field, and writes nothing
     gave: status 1, named: True, written: False
     wanted: status 1, named, nothing written
-as it should be: keep refuses the host's name in the name of a receipt's file, naming the file and the field, and writes nothing
-    gave: status 1, named: True, written: False
-    wanted: status 1, named, nothing written
 as it should be: keep refuses an address whose local part is quoted, naming the file and the field, and writes nothing
     gave: status 1, named: True, written: False
     wanted: status 1, named, nothing written
@@ -223,12 +432,34 @@ as it should be: keep refuses a manifest's name with a domain joined to it, nami
 as it should be: keep refuses a path behind a key given twice and escapes, naming the file and the field, and writes nothing
     gave: status 1, named: True, written: False
     wanted: status 1, named, nothing written
-as it should be: keep refuses the script's last line holding a path, as the reason of a row without a receipt, naming the file and the field, and writes nothing
+as it should be: keep refuses the script's last line holding a path, in the reason of a row without a receipt, naming the file and the field, and writes nothing
     gave: status 1, named: True, written: False
     wanted: status 1, named, nothing written
+as it should be: B2: keep refuses a file in the receipt folder that the tool does not write, and names it
+    gave: status 1: 'lder 01): out/receipt/notes.txt is not a file the tool writes in its receipt folder, and is not kept'
+    wanted: status 1, notes.txt named
+as it should be: A3 and B9: a row without a receipt keeps no file of the receipt folder and no output that does not parse, and row.json says which was unreadable
+    gave: status 0, files ['fail-before-times.json', 'mutants.json', 'row.json'], outputs {'mutants.json': 'kept', 'fail-before.json': 'unreadable', 'fail-before-times.json': 'kept', 'fail-before-second.json': 'not there'}
+    wanted: row.json and mutants.json and the times
 as it should be: keep refuses a result that says there is a receipt where receipt.md is not there, saying which row
     gave: status 1: Not kept, nothing is written:
-  row 1 (folder 01): its result.json says there is a receipt, and out/receipt/receipt.md is not there
+  row 1 (folder 01): its result.json gives an outcome that its status, its last line and its receipt.md do not give
+    wanted: status 1, row 1 named
+as it should be: keep refuses a result that says there is a receipt where receipt.md is empty, saying which row
+    gave: status 1: Not kept, nothing is written:
+  row 1 (folder 01): its result.json gives an outcome that its status, its last line and its receipt.md do not give
+    wanted: status 1, row 1 named
+as it should be: keep refuses a result that gives a reason that is not the rule's, saying which row
+    gave: status 1: Not kept, nothing is written:
+  row 1 (folder 01): its result.json gives an outcome that its status, its last line and its receipt.md do not give
+    wanted: status 1, row 1 named
+as it should be: keep refuses a result whose second run is still to be made, saying which row
+    gave: status 1: Not kept, nothing is written:
+  row 1 (folder 01): its second run of fail-before is still to be made: run it again first
+    wanted: status 1, row 1 named
+as it should be: keep refuses a result that does not say when its script started, saying which row
+    gave: status 1: Not kept, nothing is written:
+  row 1 (folder 01): its result.json does not say when its script started (a record of an earlier harness)
     wanted: status 1, row 1 named
 as it should be: keep refuses a result that names another merge commit, saying which row
     gave: status 1: Not kept, nothing is written:
@@ -255,7 +486,7 @@ as it should be: keep refuses a result whose row is true, saying which row
   row 1 (folder 01): its result.json names another row than the sample's row 1
     wanted: status 1, row 1 named
 as it should be: check: an exception with a path of this machine in it is not written, Y1 is unknown, and a second check gives Y5 as the first did
-    gave: Y1 {'verdict': 'unknown', 'seen': 'the rule could not be applied again, or the history of sample.json could not be read'}, Y5 pass then pass
+    gave: Y1 unknown, Y5 pass then pass
     wanted: no path written, Y1 unknown, Y5 pass both times
 as it should be: check: a note that would hold a path is not written, and Y5 reads what is written
     gave: what was seen is not written: it would hold what may not be kept
@@ -264,24 +495,36 @@ as it should be: check: Y1 takes from sample --check only its count of files, an
     gave: (None, '`sample --check` gave no count of the files (it ended with 1): the rule could not be applied')
     wanted: None, then True and False
 as it should be: check: Y2 and Y6 pass on kept rows that are the sample's, with the sheet the harness writes
-    gave: Y2 {'verdict': 'pass', 'seen': "of 6 rows: 5 with a receipt, 0 no receipt at the limit, 1 no receipt with the script's last line (status 1)"}, Y6 {'verdict': 'pass', 'seen': "6 rows, the sample's in its order, each of only the fields named, and nothing else"}
+    gave: Y2 {'verdict': 'pass', 'seen': "of 6 rows: 5 with a receipt, 0 no receipt at the limit, 1 no receipt with the script's status"}, Y6 {'verdict': 'pass', 'seen': "6 rows, the sample's in its order, each of only the fields named, and nothing else"}
     wanted: pass and pass
+as it should be: B1: check does not copy a path from a record of the mutation tool into check.json; Y9 is unknown and says a value was refused
+    gave: Y9 unknown: SHA-256 aaaaaaaaaaaa, commit 29ed9407b: 1 tracked files other than Package.resolved differ; Y5 fail
+    wanted: no path written, Y9 unknown, Y5 fail (the kept row holds it)
+as it should be: B2: Y5 fails on a key of a title in sample.json whatever its case
+    gave: 0 files and fields hold what may not be kept (); keys of a title or a person: ['sample.json: $.rows[
+    wanted: fail
 as it should be: check: two kept rows that both say they are row 1: Y2 and Y6 do not pass
     gave: Y2 fail, Y6 {'verdict': 'fail', 'seen': "line 2 of the sheet's table is not the sample's row 2"}
     wanted: fail and fail
-as it should be: Y3: unknown with no clone or two of three recorded, pass with all three the same, fail where one changed
-    gave: {'no clone recorded': 'unknown', 'two of three': 'unknown', 'none before': 'unknown', 'all three, the same': 'pass', 'one changed': 'fail', 'a path outside the step': 'fail'}
-    wanted: unknown, unknown, unknown, pass, fail, fail
-as it should be: Y9: pass with the record at the commit pinned and only Package.resolved differing; else unknown, never fail
-    gave: {'pinned, Package.resolved differs': 'pass', 'pinned, nothing differs': 'pass', 'no record': 'unknown', 'no record for one row': 'unknown', 'in no checkout': 'unknown', 'another commit': 'unknown', 'another file differs': 'unknown', 'what differs not read': 'unknown', 'two tools': 'unknown', 'a row not kept': 'unknown'}
-    wanted: {'pinned, Package.resolved differs': 'pass', 'pinned, nothing differs': 'pass', 'no record': 'unknown', 'no record for one row': 'unknown', 'in no checkout': 'unknown', 'another commit': 'unknown', 'another file differs': 'unknown', 'what differs not read': 'unknown', 'two tools': 'unknown', 'a row not kept': 'unknown'}
+as it should be: B7: Y3 is unknown with empty records, a commit not full, no status, two of three, an after-record not later than the last row's end or with no time; pass in full; fail where one changed
+    gave: {'no clone recorded': 'unknown', 'three empty records': 'unknown', 'a commit that is not full': 'unknown', 'no status': 'unknown', 'two of three': 'unknown', "the after-record before the last row's end": 'unknown', 'no end of the rows': 'unknown', 'an earlier form with no time': 'unknown', 'all three in full, after the end': 'pass', 'one changed': 'fail', 'a path outside the step': 'fail'}
+    wanted: {'no clone recorded': 'unknown', 'three empty records': 'unknown', 'a commit that is not full': 'unknown', 'no status': 'unknown', 'two of three': 'unknown', "the after-record before the last row's end": 'unknown', 'no end of the rows': 'unknown', 'an earlier form with no time': 'unknown', 'all three in full, after the end': 'pass', 'one changed': 'fail', 'a path outside the step': 'fail'}
+as it should be: B8: Y9 passes with the record of each started row at the commit pinned, in full, a checksum of 64 hexadecimal digits and only Package.resolved differing; else unknown, never fail
+    gave: {'pinned, Package.resolved differs': 'pass', 'pinned, nothing differs': 'pass', 'no record': 'unknown', 'no record for one row': 'unknown', 'no checksum': 'unknown', 'a checksum of x': 'unknown', 'a commit 29ed9407oops': 'unknown', 'a short commit of the pin': 'unknown', 'a row whose script was not started': 'unknown', 'in no checkout': 'unknown', 'another commit': 'unknown', 'another file differs': 'unknown', 'what differs not read': 'unknown', 'two tools': 'unknown', 'a row not kept': 'unknown'}
+    wanted: {'pinned, Package.resolved differs': 'pass', 'pinned, nothing differs': 'pass', 'no record': 'unknown', 'no record for one row': 'unknown', 'no checksum': 'unknown', 'a checksum of x': 'unknown', 'a commit 29ed9407oops': 'unknown', 'a short commit of the pin': 'unknown', 'a row whose script was not started': 'unknown', 'in no checkout': 'unknown', 'another commit': 'unknown', 'another file differs': 'unknown', 'what differs not read': 'unknown', 'two tools': 'unknown', 'a row not kept': 'unknown'}
+as it should be: A1: Y1's part for covered.json: pass where it was committed before the first kept row and each row was run with it; fail where the rows came first, it changed after, or a row was run without it; unknown before it is committed
+    gave: {'in order': 'pass', 'rows before covered.json': 'fail', 'changed after': 'fail', 'not committed': 'unknown', 'rows run without it': 'fail'}; Y1 pass
+    wanted: {'in order': 'pass', 'rows before covered.json': 'fail', 'changed after': 'fail', 'not committed': 'unknown', 'rows run without it': 'fail'}
 as it should be: Y9: the record holds the checksum, the commit and the tracked files that differ, untracked ones aside, relative to the checkout
-    gave: {'commit': 'e2de1c284033ab7aa88ab0159647c790f89b350f', 'trackedFilesThatDiffer': []}, ['Package.resolved'], ['Package.resolved', 'Package.swift', 'Renamed.swift', 'Sources/x.swift']
+    gave: [], ['Package.resolved'], ['Package.resolved', 'Package.swift', 'Renamed.swift', 'Sources/x.swift']
     wanted: [], [Package.resolved], four names
 as it should be: Y9: a file in no git checkout is recorded with its checksum and no checkout; no record holds a path
-    gave: {'sha256': '3ba066057e30665851a5092b132626b4e5ae805c89c2380a273b3990d058ca7c', 'checkout': None, 'seen': 'the file lies in no git checkout'}
+    gave: checkout None
     wanted: no checkout, no path
 as it should be: a second run while one holds the lock refuses, and a run that was killed leaves the lock free
     gave: refused while held: True, free after the holder was killed: True
     wanted: refused, then free
-93 of 93 cases as they should be.
+as it should be: B12: try prints the first parent Phase 0 recorded, beside the clone's
+    gave: Phase 0 recorded first parent bbbbbbbbb; the clone gives bbbbbbbbb.
+    wanted: bbbbbbbbb beside bbbbbbbbb
+169 of 169 cases as they should be.
