@@ -1,7 +1,7 @@
 {
  "Y1": {
   "verdict": "pass",
-  "seen": "3 of 3 files are what the rule gives with no network; sample.json is in commit afe062814, changed by no later commit, and no commit holds a run's output yet; covered.json (m = 24) is in commit a7ca641ee, changed by no later commit, and no commit holds a kept row yet; 24 kept rows were run with it"
+  "seen": "3 of 3 files are what the rule gives with no network; sample.json is in commit afe062814, changed by no later commit, and the first commit with a run's output, bd4f28a91, comes after it; covered.json (m = 24) is in commit a7ca641ee, changed by no later commit, and is an ancestor of the first commit that holds a kept row, bd4f28a91; 24 kept rows were run with it"
  },
  "Y2": {
   "verdict": "pass",
