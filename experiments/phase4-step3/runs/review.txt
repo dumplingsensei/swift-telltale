@@ -1,0 +1,90 @@
+The outside review of step 3 of Phase 4: the rules (ACCEPTANCE.md) and the harness (replay.py), read before
+any row of the pilot or of the sample was run. It was made twice. Each point below is what the reviewer
+showed, then where it was put right. The harness's points each have a case in `replay.py self-test`, which
+failed on the harness before the change and passes after; runs/self-test.txt is its last output, 183 of 183.
+No row was run between the two reviews or before the second was answered.
+
+== First review: ended by the reviewing service before it wrote its findings ==
+
+Range: d03ed8a to 4b4772d. The service stopped it at its usage limit after under three minutes. No other
+reviewer was put in its place. What it had tried by then was read, and gave these 18 points. The four on the
+rules are answered in Addendum 2; all are put right in the harness in 8d57c68.
+
+Rules:
+   1. The last row sorted set the rows covered, so rows without a receipt after it were in no count, and the
+      place to stop could be chosen with the answers in view. The rows covered, m, are named beforehand
+      (Addendum 2; moved again by the second review, R1).
+   2. "More than 446 seconds" was read as more than 2400/5.38, so a row of 446.05 seconds was not counted.
+   3. Nothing said which mutation tool a row was run with. Y9 was added: the tool's checksum, its checkout's
+      commit and the tracked files that differ.
+   4. Y3 passed with no clone recorded. It is unknown without a full record of each clone before and after.
+
+Keeping and privacy:
+   5. `keep` copied the record of the clones without scanning it: an address in a clone's status was kept.
+   6. The host's name was matched with regard to case.
+   7. An address with a quoted local part was kept, and the form let through for a manifest's name let an
+      address through that began with it.
+   8. JSON that gives a key twice hid a path from the scan.
+   9. A row that said it had a receipt was kept without `receipt.md`, and the sheet linked to no file.
+  10. A row's result was not held against the sample's row of that number.
+  11. `check` wrote an exception's text, with a path of this machine, into its own file after Y5 had passed.
+  12. Two kept rows that both said they were row 1 were accepted by `sheet` and by Y2 and Y6.
+  13. The reason of a row without a receipt could be other than the rule's two, and a last line of the
+      script with a path of this machine was not refused.
+
+The owner's answers:
+  14. `tally` took `"row": true` for row 1.
+  15. A `tally` that refused left an earlier decision.json in place.
+
+The limit:
+  16. A process the script started in a session of its own lived on after the limit, and the harness said
+      everything was ended.
+  17. If noting the script's session failed, the script was left running.
+  18. Two runs at once could run a row at the same time. A run now holds a lock.
+
+== Second review: ended, six findings on the rules and thirteen on the harness ==
+
+Range: d03ed8a to 8d57c68. The six on the rules are answered in Addendum 3; the harness follows it, and the
+thirteen are put right, in 6cbd314.
+
+Rules:
+  R1. m named before the first receipt is read can still be chosen with the sheet in view, which shows which
+      rows have no receipt. It is named before the sample is run, in covered.json, committed before the run.
+  R2. Nothing said what must hold for the report to recommend anything. Y1, Y2, Y4, Y5, Y6 and Y9 must pass.
+  R3. A row's outcomes were not all given a place: status 0 without a receipt, a status other than 0 and 1,
+      a failure of the harness itself, a stop during fail-before's second run. A row has one of two outcomes;
+      a row with an outcome is never run again; each start without an outcome is recorded with its cause.
+  R4. Two denominators were mixed. What is counted by rule is of all the sample's rows; the owner's answers
+      are counted over the rows covered; each is also given without the rows Phase 0's sample has.
+  R5. "Wrong: not looked" could stand for "no". The report says beside any recommendation how many of the
+      rows sorted were "yes", "no" and "not looked".
+  R6. The second run of fail-before can be made where a test was skipped and none failed. Said.
+
+Harness:
+  H1. Private text got past `keep` and Y5: paths outside five prefixes, a `file:` address, an address with a
+      domain literal, JSON inside a JSON string, a host name of two letters. The scan refuses any absolute
+      path, with a short list of what is let through.
+  H2. `keep` copied every file of a receipt's folder. It keeps only the files named.
+  H3. `tally` reached an end from rows that did not hold: a reason missing, a receipt file missing, a flag
+      that was not true or false, a receipt together with the limit. One validator of a row is now used by
+      `keep`, `sheet`, `tally` and Y2.
+  H4. The cleanup ended any process that named the row's folder, the script's or not. It ends only the
+      script's; another process that names the folder stops the run and is recorded.
+  H5. A look at the processes that failed was read as "none", and one wait had no limit.
+  H6. A second `keep` replaced a kept row. A kept row's files are not changed.
+  H7. Y3 passed with three empty records.
+  H8. Y9 passed with a checksum missing or malformed, and for a row whose script never started.
+  H9. What a script ended at the limit left half written was kept, or made `keep` refuse everything.
+  H10. Unknown was read as zero: a missing list of tests as no test named, a null as one test.
+  H11. A process recorded as left over was forgotten at the next start.
+  H12. `try` printed an empty value where Phase 0's record should be.
+  H13. A `sheet` that refused left the earlier sheet in place.
+
+After each review: the reviewer's worktree was clean and on the commit it read, this checkout and the remote
+were as before, and the worktree and its branch were removed.
+
+== Not reviewed ==
+
+The changes made after the second review had no review of their own: 6cbd314 itself, and e7634df, which lets
+the scan through the tool's own placeholder `<work>/` for its work folder, the one form the stricter scan of
+H1 refused in the pilot's real outputs. Neither had the sort, the counts made from it, or REPORT.md.
