@@ -5,13 +5,20 @@ the measurement below is run. It is a proposal: the owner has not yet
 said which parts are built. If an expectation turns out to be wrong, the
 report says so. It is not changed here after the fact.
 
+A review from outside read the first form of this file and of
+`profile.py`, and made 17 findings before anything was built or run.
+This is the form after them. What they changed most: what an early end
+loses is named and put to the owner, a limit covers both checks and not
+one, and the measurement decides on two ideas and only reports on the
+others.
+
 ## Why
 
 Step 3's rule ended at "no outside project is asked yet", and "nothing"
 was the largest count, 16 of 24, so this step is about which pull
 requests the checks are worth running on. Two rows had no receipt, both
-of `apple/swift-collections`, where every row took 15 minutes or more.
-And the owner found one thing wrong, in the way a removed call of
+of `apple/swift-collections`, where every row took about 15 minutes or
+more. And the owner found one thing wrong, in the way a removed call of
 several lines is shown.
 
 What this step cannot show: that a reviewer acts more often. Neither
@@ -25,11 +32,11 @@ built against, which is a later step and the owner's to ask for.
 
 From the kept rows and the clones, with no build and no row run again.
 
-- **The filter.** Of the 24 rows, the changed files a check would look
-  at differ in blank and comment lines alone, on both sides of the diff,
-  in 4: rows 14, 16, 17 and 22. The owner's answer was "nothing" to 4 of
-  4. In row 16 the file also holds `"""`, inside which a line that
-  starts with `//` is text and not a comment.
+- **The filter.** Of the 24 rows, the source files differ in blank and
+  comment lines alone, on both sides of the diff, in 4: rows 14, 16, 17
+  and 22. The owner's answer was "nothing" to 4 of 4. In row 16 the file
+  also holds `"""`, inside which a line that starts with `//` is text
+  and not a comment.
 - **Nothing listed.** 10 of 22 receipts list no small change, those 4
   among them. In each, `telltale mutants` built the project and ran all
   its tests before it asked the mutation tool what there was to change.
@@ -41,96 +48,137 @@ From the kept rows and the clones, with no build and no row run again.
   916 seconds: at most 3,058 of 13,465 (23%), before what the listing
   itself takes. Neither row without a receipt is among them.
 - **Whole runs of the tests.** `telltale mutants` runs all the tests
-  once if nothing is listed, and 3 + n times for n changes listed: its
-  own first run, the mutation tool's first run, a run the tool times,
-  and one for each change. At about 240 seconds a run that gives 265
-  seconds for none, 1,010 for one and 2,210 for six, builds counted. The
-  rows took 255 to 288, 1,068 and 2,175. So the number of whole runs
-  explains the time, and what is not known is what makes one run take
-  240 to 330 seconds and what would make it shorter.
+  once if nothing is listed, and about 3 + n times if n changes are
+  tried: its own first run, the mutation tool's first run, a run the
+  tool times, and one for each change, those on lines that did not
+  change included. At about 240 seconds a run that gives 265 seconds for
+  none, 1,010 for one and 2,210 for six, builds counted. The rows with
+  none took 256 to 288, the one with one 1,068 and the one with six
+  2,175. Fail-before is two builds and two runs: they are 98% of its
+  seconds or more in 6 of 6 rows of that package. So the number of whole
+  runs explains the time, and what is not known is what makes one run
+  take 240 to 330 seconds and what would make it shorter.
 - **The removed call.** The mutation tool's record holds where the call
-  ends and its text with the line ends taken out. Read backwards from
+  ends, and its text with the line ends taken out. Read backwards from
   that end in the file, leaving out white space, the text matches
-  exactly for 29 of the 29 removals in the kept rows, and 7 of them
-  start on an earlier line: the 7 the report of step 3 counts.
+  exactly for 29 of the 29 removals in the kept rows. In 8 the matched
+  text begins on an earlier line. In one of the 8, row 2, that is a
+  comment above the call, and the call is on one line. The other 7 are
+  the 7 the report of step 3 counts.
 
 ## Part A: which pull requests, and what the receipt says first
 
 Of the two ways the report of step 3 names, both are built, each small.
 The filter alone leaves the 5 receipts with an unnoticed change as they
-are, with the finding 32 to 37 lines down. The receipt alone leaves 17
-minutes spent on a change of comments.
+are, with the first such line of source on their line 33 to 40. The
+receipt alone leaves 17 minutes spent on a change of comments.
 
 **A1. A change of comments alone ends early.** Both checks end without
-a build when each file they would look at was changed, not added,
-removed or renamed, is a Swift file, and every line the change added to
-it *and every line it took away* is blank or starts with `//`. A file
-that holds `"""`, `/*`, `#/` or `#sourceLocation` on either side is
-never such a file, since there a line that looks like a comment may not
-be one: the checks then run as before. The output says that nothing was
-built and why. It never says that a test passes.
+a build when every file they would look at is one of which all this
+holds, and otherwise run as before:
+
+- it was changed, and not added, removed or renamed;
+- the package's description names it among the sources of a target that
+  is no test target, and not among any target's resources;
+- every line the change added to it *and every line it took away* is
+  blank or starts with `//`;
+- on neither side does it hold `"""`, `/*`, `#/`, `#line`, `#column`,
+  `#sourceLocation`, or a carriage return with no line feed after it.
+
+The output says that every changed line of a source file is blank or a
+comment, so nothing was built and no test was run. It is an unmeasured
+change, and never one that passed.
+
+*What is lost, for the owner to accept or not:* what fail-before can say
+where a test depends on a source's text or on where its lines stand,
+with none of the marks above in the file: a test that reads the source,
+a macro that reads its comments, or a function elsewhere that takes the
+line it is called from. A rule on text cannot rule these out. If that is
+not accepted, fail-before runs as before for such a change, and only
+`telltale mutants`, which has nothing to change in a comment, ends
+early.
 
 This turns round S5 of step 3 of Phase 3, which had such a change built
 and tested, and the case `p3-comment-only` that holds it.
 
-**A2. The mutation tool is asked for its list first.** If it lists
-nothing on a changed line, `telltale mutants` ends there, with no build
-and no run of the tests. One thing is lost: a project whose own tests
-fail is no longer found out by this check when there is nothing to
-change. The output says that the tests were not run.
+**A2. The mutation tool is asked for its list first.** If its first
+list, with no line left out, holds nothing on a changed line, `telltale
+mutants` ends there, with no build and no run of the tests. A list that
+fails or cannot be read is a reason for "nothing was judged", as now,
+and never an empty list. An empty list after a build failed and lines
+were left out is another case, and keeps what the failed builds showed.
+What is lost: that the project's own tests fail, run out of time, are
+none, or leave a log that cannot be read is no longer found out by this
+check when there is nothing to change. The output says that the tests
+were not run.
 
 **A3. The receipt leads with what no test noticed.** After the title,
-before everything else, one of these, in words the owner is to settle:
+before everything else, one of these, in words the owner is to settle.
+The count is of changes listed on changed lines, as the receipt has it
+today:
 
-- *some unnoticed*: "**No test noticed 2 of the 4 small changes tried,
+- *some unnoticed*: "**No test noticed 2 of the 4 small changes listed,
   on 1 of the 2 changed lines:**" and the list that today stands last,
-  with its closing sentences;
-- *some tried, none unnoticed*: "**4 small changes were tried, on 2 of
-  the 3 changed lines, and a test caught each.** Nothing is said of the
-  other line.", or how many are not determinable;
-- *none tried*: "**No small change was tried on any of the 3 changed
-  lines, so nothing is said of them here.**";
+  with its closing sentences, and how many are not determinable, if any;
+- *some listed, none unnoticed*: "**A test caught 4 of the 4 small
+  changes listed, on 2 of the 3 changed lines.** Nothing is said of the
+  other line.", and how many are not determinable, if any;
+- *listed, and none could be determined*: that, and no other count, as
+  L2 of step 8 of Phase 3 has it;
+- *none listed*: "**No small change was listed on any of the 3 changed
+  lines, so nothing is said here of whether a test would notice one.**";
 - *nothing judged, or not run*: the reason, as now.
 
-Then fail-before's section, then the counts. The tables are left out
-when nothing was tried. Every count keeps its denominator. A comment is
-still posted when there is nothing to judge: silence would read as pass.
+Then fail-before's section, then the counts and tables, which are left
+out where they are today. A comment is still posted when there is
+nothing to judge: silence would read as pass.
 
-**Files.** `MutantsRun.swift` (the early end, the order of the list and
+**Files.** `MutantsRun.swift` (the early end, and the first list before
 the first run), `FailBefore.swift` (`plan()` and its early end),
 `Git.swift` (the lines a diff takes away, which it does not keep today),
-`Compose.swift`, `Receipt.swift` (`markdown()` alone), `Report.swift`.
-`action/` is not changed for this part. In `regression/`:
-`p3-comment-only` changes in all three parts, the 10 kept `receipt.md`
-change, and new cases are added for what must *not* end early.
+`Compose.swift`, `Report.swift`, and `Receipt.swift` (`markdown()`
+alone), with their tests in `Tests/`, of which `ReceiptTests.swift`
+holds the receipt's words. `action/` is not changed for this part. In
+`regression/`: `p3-comment-only` changes in all three parts, the 10 kept
+`receipt.md` change, and the cases of Z2 are new.
 
 **Expectations.**
 
-- **Z1.** By git alone, over the 24 rows: rows 14, 17 and 22 are changes
-  of comments alone, and 0 of the other 21 is, row 16 among them.
-- **Z2.** New cases of the set, each built as before, n of n: a comment
-  added where code was taken away; a `//` line inside `"""`; inside
-  `/* */`; a comment beside a changed resource; a renamed file.
+- **Z1.** By git and the package's description alone, over the 24 rows:
+  rows 14, 17 and 22 are changes of comments alone, and 0 of the other
+  21 is, row 16 among them.
+- **Z2.** New cases that must not be taken for comments alone, each
+  judged for each of the two filters apart, n of n: a comment added
+  where code was taken away; a `//` line inside `"""`; one inside
+  `/* */`; a comment above a `#line`; a comment beside a changed
+  resource; a Swift file that is itself a resource; a bare carriage
+  return after a `//`; a renamed file. And for A2: a list that fails; a
+  plan that cannot be read; a plan with changes on unchanged lines
+  alone; an empty list after lines were left out.
 - **Z3.** For a change of comments alone, and for one with nothing
   listed, no build and no run of the tests is started by the check that
   has nothing to judge, seen from the commands it starts and not from
   what it prints.
-- **Z4.** The receipts of the 22 rows made again from the kept outputs,
-  into a scratch folder: in 5 of 5 with an unnoticed change, the first
-  such line of source is within the first 10 lines; 0 of 22 is longer
-  than it was; and `receipt.json`, `receipt.sarif` and the annotations
-  are the same bytes in 22 of 22.
-- **Z5.** No sentence of a receipt that tried nothing says or implies
-  that a test passed or that the change is covered. The owner reads the
-  four forms before they are merged.
+- **Z4.** With A3 and before C3: the receipts of the 22 rows made again
+  from the kept outputs, into a scratch folder. In 5 of 5 with an
+  unnoticed change, the first such line of source is within the first 10
+  lines; 0 of 22 is longer than it was; and `receipt.json`,
+  `receipt.sarif` and the annotations are the same bytes in 22 of 22.
+- **Z5.** Where no small change was listed, or the check was not run, no
+  sentence of that check's part says or implies that a test passed or
+  that the change is covered. Fail-before's own result stands beside it
+  unchanged. Cases: each of the five forms above, with fail-before
+  noticing and not run. The owner reads the forms before they are
+  merged.
 
 ## Part B: where the time goes on a large package
 
 `profile.py`, beside this file, on another machine than the owner's. It
-changes nothing of the tool, and writes only under the folder it is
-given. It runs none of the replay's rows: it takes
-`apple/swift-collections` at c33ed4eb, which is the merge commit of no
-row and not of the pilot, and changes made up for the purpose on top.
+changes nothing of the tool, commits only in clones it makes under the
+folder it is given, and pushes nothing. It runs none of the replay's
+rows: it takes `apple/swift-collections` at c33ed4eb, which is the merge
+commit of no row and not of the pilot, and changes made up for the
+purpose on top.
 
 **Stages**, in this order, each kept as soon as it ends:
 
@@ -143,7 +191,7 @@ row and not of the pilot, and changes made up for the purpose on top.
    files, the seconds of each test and of each test target.
 4. `target`: the tests of `TrailingElementsTests` alone.
 5. `listing`: the mutation tool's list for a change with nothing to
-   change and for one with one change listed.
+   change, for one with one change listed and for one with three.
 6. `tool-one`: `telltale mutants` as it is, on the change with one small
    change, with each `swift` and `git` it starts timed from outside, and
    the mutation tool's own record of its times.
@@ -156,89 +204,116 @@ what needs it is unknown. Not measured beforehand: how long the whole
 takes. By the seconds the replay kept, about an hour and a half on that
 machine; a runner was 2.2 to 5.4 times slower.
 
-**The ideas, and what each is judged by.** The time of both checks is
-put together from the measured parts for a change with 0, 1 and 6 small
-changes listed:
+**The model.** The time of both checks is put together from the measured
+parts, for 0, 1 and 6 small changes tried:
 
     fail-before = 2 x (plain build + workers1)
     mutants     = coverage build + coverage run
-                  + (if n > 0) plain build + (2 + n) x serial
+                  + plain build + (2 + n) x serial     (nothing tried: the
+                                                        listing alone)
+
+That is the tool with A2 built, since A2 is part of this step whatever
+is measured: an idea is not to be let through for what A2 saves already.
+Today's time stands beside it. The arithmetic of each idea is in
+`model()` in `profile.py`, written before the run.
+
+**Two ideas are decided by this run:**
 
 | Idea | Measured by |
 |---|---|
-| I1 list first (A2) | `listing` against the first run |
-| I2 no coverage until a change survives | `coverage` against `serial` |
 | I3 four test processes in fail-before | `workers4` against `workers1` |
-| I4 four workers in the mutation tool | `tool-workers` |
-| I5 the package's tests in release, by configuration alone | `release` against `serial` |
-| I6 first the test targets that can reach the change | `target`, and the seconds by target |
-| I7 one first run for both checks | the model alone |
-
-`model()` in `profile.py` has the arithmetic of each, written before the
-run. Three of them are estimates, and are reported as that: the mutation
-tool uses no more workers than there are changes, so I4's ratio is of
-three at a time and is taken to hold for six; I5's is measured on
-`serial` and is taken to hold for the other ways; and I2 leaves out the
-one run with coverage that a change no test noticed would still need.
-
-**What decides**, for each idea:
+| I4 four workers in the mutation tool | `tool-workers`, with what more workers cost outside the changes' own runs |
 
 1. It takes a quarter or more off the time of both checks for a change
-   with 0, 1 or 6 listed. For I1 to I7 the same arithmetic, in
-   `profile.py`, before it is run.
-2. Where it runs the same tests in another way (I2 to I5), each test has
-   the same outcome by name as in the way it replaces, and for I4 each
-   small change has the same verdict. The package turns on randomised
-   tests, so if two runs *of one way* differ, this is unknown, and not
-   failed. I7 would run the tests in a way this does not measure, with
-   coverage and as fail-before runs them, so for it this is unknown.
+   with 1 or 6 tried. The mutation tool uses no more workers than there
+   are changes, so I4's figure for 6 is an estimate from three at a
+   time, and is reported as that. No number is rounded before it is
+   compared.
+2. For I3, each test has the same outcome by name as in the way it
+   replaces, and no test fails in either; for I4, each of the three
+   small changes has the same verdict in the mutation tool's own record,
+   and none timed out or was tried again. The package turns on
+   randomised tests, so if two runs *of one way* differ, this is
+   unknown. So it is if a name cannot be told from another.
 3. It undoes no rule in `PLAN.md` and no earlier decision.
 
 All three: it is built in this step. 1 and 2 but not 3: it is put to the
 owner with the numbers. Not 1, or 2 unknown or failed: it is not built,
 and the report says so. The quarter is this session's choice and follows
-from nothing measured.
+from nothing measured. Known beforehand under 3: I3 goes against the
+reason fail-before runs one test at a time (step 6 of Phase 1), so at
+most it becomes something a project asks for in its configuration.
 
-Known beforehand under 3: I3 goes against the reason fail-before runs
-one test at a time (step 6 of Phase 1), so at most it becomes something
-a project asks for in its configuration. I6 can never decide alone. The
-tests of `apple/swift-argument-parser` start programs the package
-builds, and `ArgumentParserExampleTests` does not declare that it
-depends on them, so "no test target that depends on it" is not "no test
-that runs it". A test that fails in a smaller run is still a test that
-fails, so I6 may be a first pass, and what survives it needs all tests.
+**Five are reported and not decided:**
 
-If, with every idea that passes, a change with 6 listed still takes more
-than 35 minutes in the model, the report says that both checks do not
-fit a job for this package, and the advice for one like it is
-`"checks": ["fail-before"]`. Seconds are of the machine that ran it, and
-neither the owner's nor a runner's; the shares are what is compared.
+- *I1, the list first.* Built as A2. What it saves is reported.
+- *I2, coverage only once a change survives.* Where one survives, the
+  run with coverage is only put off, and takes a build of its own, so it
+  costs time whatever is measured. Where none does, it saves what
+  coverage adds to one build and one run. Both are reported.
+- *I5, the tests in release.* Not a change of the tool: a project can
+  ask for it in its configuration today, and this package's own CI runs
+  its tests that way too. Release can change which code and which tests
+  there are, and one way of running is measured, not each.
+- *I6, first the test targets that can reach the change,* for the runs
+  of the small changes alone: the first runs and fail-before stay whole.
+  Reported: the time if every change is caught there, the time if none
+  is, and the share caught at which it starts to pay. It could only ever
+  be a first pass. The tests of `apple/swift-argument-parser` start
+  programs the package builds, and `ArgumentParserExampleTests` does not
+  declare that it depends on them, so "no test target that depends on
+  it" is not "no test that runs it".
+- *I7, one first run for both checks.* That run would be with coverage
+  and as fail-before runs its tests, which is not measured here.
 
-- **Z6.** Every stage has an outcome, 7 of 7, and the model's time for
-  one small change is within a quarter of what `tool-one` took. If it is
-  not, the model is wrong, and no idea is judged by it.
+Seconds are of the machine that ran it, and neither the owner's nor a
+runner's; the shares are what is compared. So this run cannot say that a
+change does or does not fit a job on GitHub.
+
+- **Z6.** Every command of the seven stages ended, n of n. And the
+  model's time for `telltale mutants` on one small change, as the tool
+  is today, is within a quarter of what `tool-one` took. If it is not,
+  the model is wrong, and no idea is let through. The model of
+  fail-before rests on the replay's kept times, above, and not on this.
 
 ## Part C: the small ones, in order
 
 1. **A job that runs out of time keeps nothing**, and 2 of 24 rows had
-   no receipt for that. Built whatever part B shows: fail-before runs
-   first, since its time is bounded and the other's is not;
-   `telltale mutants` takes a limit for the whole of its run, and at the
-   limit gives its output with the reason, as it does today when the
-   mutation tool runs over; and `checks.sh` gives it what is left of a
-   time the configuration names, 35 minutes without one.
-   **Z7:** with a limit it cannot meet, on a small made package,
-   `checks.sh` ends with 0, and the receipt has fail-before's answer and
-   the reason under the other heading, with no count of caught changes.
+   no receipt for that. Built whatever part B shows. One deadline covers
+   both checks: each command takes `--time-limit`, of the whole of its
+   run and not of one part, and at the limit writes its output with that
+   as the reason. Fail-before runs first, since the time of the other
+   grows with the change. `checks.sh` gives each what is left, and keeps
+   back what the receipt and its upload need. The workflow counts from
+   the start of the job, so that a slow setup is counted too. A check
+   with no time left is not started, and the receipt says so.
+   **Z7,** on small made packages, each ending with 0 and a receipt that
+   gives the reason and no count for what did not end: mutants over the
+   limit; fail-before over it; nothing left for mutants; each check
+   alone; and a limit that comes while a command's own children run, and
+   none of them left running after it.
 2. **A job that succeeds keeps its log.** The logs are uploaded always,
-   as the receipt is. **Z8:** the step's own pull request shows it.
+   as the receipt is, in both forms of the workflow, and with them the
+   tests' own logs, which stay in the work folder today, so that which
+   test failed can be read. **Z8:** `checks.sh` leaves them after a run
+   that succeeds, here; and on GitHub the first pull request after the
+   merge has them, since a pull request runs the default branch's tool
+   and scripts.
 3. **A removed call of several lines** is shown with the line it starts
    on: "lines 167 to 178", and the first line's text. The start is found
-   as above, and only by an exact match; without one the line is shown
-   as now. `mutants.json` gains a field for such a change alone, and
-   which lines count as changed stays as it is. **Z9:** 29 of 29 matched
-   and 7 of 29 with an earlier start on the kept rows; a new case of the
-   set; no other expected file of `mutants` changes.
+   as above, and only by an exact match: the first line of the matched
+   text that is not blank or a comment. Without one the line is shown as
+   now. `mutants.json` gains a field for such a change alone, and the
+   receipt's own data and `receipt.json` carry it. Which lines count as
+   changed stays as it is, and so does the line in SARIF and in the
+   annotations. **Z9:** 29 of 29 matched, 7 of 29 with an earlier start,
+   and row 2 not among them; a call with characters of more than one
+   byte before its end; one that starts above the changed lines; two
+   that end on one line and start on others; and no other expected file
+   of `mutants` changes.
+   Decision 13 adds a column to SARIF "if the output of `telltale
+   mutants` changes for another reason", which this is: the owner's to
+   say whether it is added now.
 4. **What fail-before's verdict covers.** One sentence after the count
    of files, when tests fail without the change: "They were undone
    together, so this is of the change as a whole, and not of each file
@@ -256,13 +331,17 @@ the receipt to be told of the configuration; a fork's pull request under
 one check, which is a change to the workflow with rights to write, and a
 step of its own; the caches' workflow making the mutation tool's for a
 repository that never asks; and a trial on GitHub of the form another
-repository calls, which is the owner's to ask for.
+repository calls, which is the owner's to ask for. Of what step 2 saw
+and left: the signal mask a command inherits is looked at in C1, whose
+limit rests on ending commands; the wait of 50 ms, a folder given for
+`--tool`, and the time GitHub shows on an unchanged comment stay left.
 
 **Z10.** Nothing else changes: the whole set of `regression/`, run at
 the commit this step starts from on the machine it will be run on, and
 again after each change below. Every case that no part above names is as
-expected. A case the first run finds different there is the machine's,
-and is named before any code is changed.
+the kept files have it. A case the first run finds different is looked
+into before any code is changed, and is unknown, and not the machine's
+fault, until its cause is shown.
 
 **Z11.** Nothing private in what the step keeps.
 
@@ -276,7 +355,7 @@ outside, and the set run on the other machine before it is merged.
 3. A3 and C4: the owner settles the words first.
 4. C1 and C2.
 5. C3.
-6. Those of I2 to I7 that the rule lets through, if any.
+6. Those of I3 and I4 that the rule lets through, if any.
 
 Then the report. After it, C5 and a second sort are the two candidates
 for what comes next.

@@ -1,6 +1,6 @@
 # swift-telltale: plan
 
-**Status (2026-12-21):** Phase 0 is done and fail-before passed its decision
+**Status (2026-12-22):** Phase 0 is done and fail-before passed its decision
 rule. Phase 1 is done in nine steps: the rebuild rule, a trial of
 SwiftMutator, the wrapper, line coverage for the wrapper, fail-before
 in the tool, two reworks of how it reads the tests' outcomes, one of how
@@ -128,8 +128,8 @@ is under half of the job, 4 of 4, and the rest is the project's own two
 builds and two runs of its tests. Put to the owner: a test that fails
 by chance is named as noticing the change, and a job stopped at its
 limit of 45 minutes keeps nothing
-(`experiments/phase4-step2/REPORT.md`). Step 2 is merged, and step 3 is
-done and waits for the owner (decision 35): a replay of 24 merged pull
+(`experiments/phase4-step2/REPORT.md`). Step 2 is merged, and so is step
+3 (decision 35): a replay of 24 merged pull
 requests of Phase 0's three packages, chosen by rule, in which the
 owner says of each receipt what they would have done with it. Its
 rules were written first, with three addenda before any row was run,
@@ -137,9 +137,12 @@ two of them after a review from outside. 22 of 24 rows gave a receipt
 and 2 did not end in 40 minutes. The owner would act on 3 of 24, read
 less for 3, and do nothing with 16, and found something wrong in 1. By
 the rule no outside project is asked yet, and the next step is about
-which pull requests the checks are worth running on; whether one is
-asked is the owner's to decide
-(`experiments/phase4-step3/REPORT.md`). What an agent is to know before
+which pull requests the checks are worth running on
+(`experiments/phase4-step3/REPORT.md`; decision 36). Step 4 is that
+step. It is proposed, and nothing of it is built or run: its scope, its
+expectations and the script that measures where the time goes on a large
+package are in `experiments/phase4-step4/`, and the owner is to say
+which parts are built. What an agent is to know before
 it works here is committed, in `AGENTS.md` and `CLAUDE.md` (decision
 32). A
 README is added, and a workflow from a fork now waits for the owner's
@@ -1079,7 +1082,7 @@ had asked whether a reviewer does anything with a receipt:
 3. A replay of merged pull requests of public packages, with the rules
    written first, in which the owner sorts what the receipts show. No
    model sorts them.
-   **Done, and with the owner** (2026-12-21,
+   **Done** (2026-12-21,
    `experiments/phase4-step3/REPORT.md`): 24 rows, 22 with a receipt
    and 2, both of `apple/swift-collections`, that did not end in 40
    minutes. The owner's answers over the 24: act 3, lean 3, nothing 16,
@@ -1098,7 +1101,12 @@ had asked whether a reviewer does anything with a receipt:
    fail-before's verdict is of all it undoes together, and not of each
    part, which the receipt does not say.
 4. Whether an outside project is asked to try the tool: decided after
-   the replay, by the owner.
+   the replay, by the owner. Not yet (decision 36). Before it comes a
+   step that ends early where there is nothing to judge, has the receipt
+   lead with what no test noticed, measures where the time goes on a
+   large package, and puts right the small things steps 2 and 3 left
+   open. **Proposed** (2026-12-22,
+   `experiments/phase4-step4/ACCEPTANCE.md`).
 
 **Later, not now.**
 
@@ -1320,3 +1328,9 @@ Triage, for the later stage:
 35. Step 2 of Phase 4 is merged as reported, and the replay follows
     it. The rows the owner's sort covers are all 24 of its sample,
     named before any of them was run.
+
+2026-12-22:
+
+36. Step 3 of Phase 4 is merged as reported, and its rule is followed:
+    no outside project is asked yet, and the next step is about which
+    pull requests the checks are worth running on.
