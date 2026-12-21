@@ -1,0 +1,250 @@
+{
+ "rowsCovered": 24,
+ "sortComplete": true,
+ "rowsNotSorted": [],
+ "counts": {
+  "rowsCovered": 24,
+  "act": {
+   "n": 3,
+   "of": 24
+  },
+  "lean": {
+   "n": 3,
+   "of": 24
+  },
+  "nothing": {
+   "n": 16,
+   "of": 24
+  },
+  "unreadable": {
+   "n": 0,
+   "of": 24
+  },
+  "noReceipt": {
+   "n": 2,
+   "of": 24
+  },
+  "notSorted": {
+   "n": 0,
+   "of": 24
+  },
+  "wrongYes": {
+   "n": 1,
+   "of": 24
+  },
+  "wrongNo": {
+   "n": 21,
+   "of": 24
+  },
+  "wrongNotLooked": {
+   "n": 0,
+   "of": 24
+  }
+ },
+ "withoutBuiltAgainst": {
+  "rowsCovered": 11,
+  "act": {
+   "n": 0,
+   "of": 11
+  },
+  "lean": {
+   "n": 1,
+   "of": 11
+  },
+  "nothing": {
+   "n": 8,
+   "of": 11
+  },
+  "unreadable": {
+   "n": 0,
+   "of": 11
+  },
+  "noReceipt": {
+   "n": 2,
+   "of": 11
+  },
+  "notSorted": {
+   "n": 0,
+   "of": 11
+  },
+  "wrongYes": {
+   "n": 0,
+   "of": 11
+  },
+  "wrongNo": {
+   "n": 9,
+   "of": 11
+  },
+  "wrongNotLooked": {
+   "n": 0,
+   "of": 11
+  }
+ },
+ "byPackage": {
+  "apple/swift-argument-parser": {
+   "rowsCovered": 8,
+   "act": {
+    "n": 1,
+    "of": 8
+   },
+   "lean": {
+    "n": 2,
+    "of": 8
+   },
+   "nothing": {
+    "n": 5,
+    "of": 8
+   },
+   "unreadable": {
+    "n": 0,
+    "of": 8
+   },
+   "noReceipt": {
+    "n": 0,
+    "of": 8
+   },
+   "notSorted": {
+    "n": 0,
+    "of": 8
+   },
+   "wrongYes": {
+    "n": 0,
+    "of": 8
+   },
+   "wrongNo": {
+    "n": 8,
+    "of": 8
+   },
+   "wrongNotLooked": {
+    "n": 0,
+    "of": 8
+   }
+  },
+  "apple/swift-collections": {
+   "rowsCovered": 8,
+   "act": {
+    "n": 0,
+    "of": 8
+   },
+   "lean": {
+    "n": 1,
+    "of": 8
+   },
+   "nothing": {
+    "n": 5,
+    "of": 8
+   },
+   "unreadable": {
+    "n": 0,
+    "of": 8
+   },
+   "noReceipt": {
+    "n": 2,
+    "of": 8
+   },
+   "notSorted": {
+    "n": 0,
+    "of": 8
+   },
+   "wrongYes": {
+    "n": 0,
+    "of": 8
+   },
+   "wrongNo": {
+    "n": 6,
+    "of": 8
+   },
+   "wrongNotLooked": {
+    "n": 0,
+    "of": 8
+   }
+  },
+  "swiftlang/swift-markdown": {
+   "rowsCovered": 8,
+   "act": {
+    "n": 2,
+    "of": 8
+   },
+   "lean": {
+    "n": 0,
+    "of": 8
+   },
+   "nothing": {
+    "n": 6,
+    "of": 8
+   },
+   "unreadable": {
+    "n": 0,
+    "of": 8
+   },
+   "noReceipt": {
+    "n": 0,
+    "of": 8
+   },
+   "notSorted": {
+    "n": 0,
+    "of": 8
+   },
+   "wrongYes": {
+    "n": 1,
+    "of": 8
+   },
+   "wrongNo": {
+    "n": 7,
+    "of": 8
+   },
+   "wrongNotLooked": {
+    "n": 0,
+    "of": 8
+   }
+  }
+ },
+ "wrongAmongSorted": {
+  "yes": {
+   "n": 1,
+   "of": 22
+  },
+  "no": {
+   "n": 21,
+   "of": 22
+  },
+  "not looked": {
+   "n": 0,
+   "of": 22
+  }
+ },
+ "end": {
+  "number": 4,
+  "says": "otherwise: no outside project is asked yet; the largest of nothing, unreadable and no receipt says what the next step is about"
+ },
+ "largest": [
+  "nothing"
+ ],
+ "expectations": {
+  "Y1": {
+   "verdict": "pass",
+   "seen": "3 of 3 files are what the rule gives with no network; sample.json is in commit afe062814, changed by no later commit, and the first commit with a run's output, bd4f28a91, comes after it; covered.json (m = 24) is in commit a7ca641ee, changed by no later commit, and is an ancestor of the first commit that holds a kept row, bd4f28a91; 24 kept rows were run with it"
+  },
+  "Y2": {
+   "verdict": "pass",
+   "seen": "of 24 rows: 22 with a receipt, 2 no receipt at the limit, 0 no receipt with the script's status"
+  },
+  "Y4": {
+   "verdict": "pass",
+   "seen": "nothing changed under Sources, action, .github, regression since d03ed8adb, files not committed included"
+  },
+  "Y5": {
+   "verdict": "pass",
+   "seen": "211 files kept here, replay.py aside, hold no path of this machine, address, host's name or token, and the sample's files have no key of a title or a person, whatever its case"
+  },
+  "Y6": {
+   "verdict": "pass",
+   "seen": "24 rows, the sample's in its order, each of only the fields named, and nothing else"
+  },
+  "Y9": {
+   "verdict": "pass",
+   "seen": "each of 24 rows was run with the mutation tool of SHA-256 6fa643f53b31, in a checkout at commit 29ed94077, tracked files that differ: Package.resolved"
+  }
+ },
+ "expectationsNotPassed": []
+}
