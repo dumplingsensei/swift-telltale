@@ -1,0 +1,20 @@
+{
+ "made": "2026-12-13T08:24:24Z",
+ "rule": "experiments/phase4-step3/ACCEPTANCE.md, The sample: Head and base",
+ "leftOut": [
+  {
+   "package": "apple/swift-argument-parser",
+   "pullRequest": 983,
+   "merged": "2026-10-05",
+   "mergeCommit": "0c8d2fc3b358d83e440bf7b7c7ca45d4b19fd970",
+   "firstParent": "1021ac8cea2a15420588e21a6497b264b56fa09c",
+   "mergeCommitParents": 1,
+   "reason": "the merge commit and its first parent do not differ: the change had landed before",
+   "onlyInGit": [],
+   "onlyOnGitHub": [
+    "Sources/ArgumentParser/Parsable Types/ParsableArguments.swift",
+    "Tests/ArgumentParserEndToEndTests/ValidationEndToEndTests.swift"
+   ]
+  }
+ ]
+}

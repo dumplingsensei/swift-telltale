@@ -1,0 +1,1041 @@
+{
+ "package": "apple/swift-argument-parser",
+ "asked": "2026-12-13T08:24:00Z",
+ "defaultBranch": "main",
+ "defaultBranchCommit": "56a2bc5f22e05cce8d3dfddda6112bd7aca01141",
+ "defaultBranchCommitInTheClone": "56a2bc5f22e05cce8d3dfddda6112bd7aca01141",
+ "pullRequests": [
+  {
+   "number": 1013,
+   "mergedAt": "2026-11-30T16:39:56Z",
+   "baseRefName": "main",
+   "mergeCommit": "56a2bc5f22e05cce8d3dfddda6112bd7aca01141",
+   "changedFiles": 2,
+   "files": [
+    {
+     "filename": ".github/workflows/pull_request.yml",
+     "status": "modified"
+    },
+    {
+     "filename": ".github/workflows/pull_request_dependency_check.yaml",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 1008,
+   "mergedAt": "2026-11-20T15:11:54Z",
+   "baseRefName": "main",
+   "mergeCommit": "d225b6fe8aed45478d1e36e770bf269c5d48d3a9",
+   "changedFiles": 2,
+   "files": [
+    {
+     "filename": ".github/workflows/pull_request.yml",
+     "status": "modified"
+    },
+    {
+     "filename": ".github/workflows/pull_request_dependency_check.yaml",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 1001,
+   "mergedAt": "2026-11-13T19:56:48Z",
+   "baseRefName": "main",
+   "mergeCommit": "d7b6cebecb27311771a3249275259edaccf61972",
+   "changedFiles": 1,
+   "files": [
+    {
+     "filename": "CMakeLists.txt",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 977,
+   "mergedAt": "2026-10-24T16:11:36Z",
+   "baseRefName": "main",
+   "mergeCommit": "38ca4eceb349155836701b88da3e0986eb9d1e1c",
+   "changedFiles": 4,
+   "files": [
+    {
+     "filename": "Sources/ArgumentParser/CMakeLists.txt",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/ArgumentParser/Validators/ParsableArgumentsValidation.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/ArgumentParser/Validators/UniqueSubcommandNamesValidator.swift",
+     "status": "added"
+    },
+    {
+     "filename": "Tests/ArgumentParserUnitTests/ParsableArgumentsValidationTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 997,
+   "mergedAt": "2026-10-23T21:23:45Z",
+   "baseRefName": "main",
+   "mergeCommit": "bd10e57565e21be23b144f3770af7f2bfb068ecf",
+   "changedFiles": 2,
+   "files": [
+    {
+     "filename": ".github/workflows/pull_request.yml",
+     "status": "modified"
+    },
+    {
+     "filename": ".github/workflows/pull_request_dependency_check.yaml",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 935,
+   "mergedAt": "2026-10-23T16:43:57Z",
+   "baseRefName": "main",
+   "mergeCommit": "867b9a12c1ee339cf199a5b2bbf9d9a7896b9b63",
+   "changedFiles": 2,
+   "files": [
+    {
+     "filename": "Sources/ArgumentParser/Documentation.docc/ArgumentParser.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/ArgumentParser/Documentation.docc/Articles/UsingArgumentParserTools.md",
+     "status": "added"
+    }
+   ]
+  },
+  {
+   "number": 966,
+   "mergedAt": "2026-10-23T05:55:09Z",
+   "baseRefName": "main",
+   "mergeCommit": "714b140bb9ecf46bddb42ba35747a0522c1349f7",
+   "changedFiles": 7,
+   "files": [
+    {
+     "filename": "Sources/ArgumentParser/Completions/FishCompletionsGenerator.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/ArgumentParserExampleTests/Snapshots/mathFishCompletionScript().fish",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/ArgumentParserUnitTests/CompletionScriptTests.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/ArgumentParserUnitTests/Snapshots/base_Bash().bash",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/ArgumentParserUnitTests/Snapshots/base_Fish().fish",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/ArgumentParserUnitTests/Snapshots/base_Zsh().zsh",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/ArgumentParserUnitTests/Snapshots/defaultAsFlagCompletion_Fish().fish",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 982,
+   "mergedAt": "2026-10-05T04:25:18Z",
+   "baseRefName": "main",
+   "mergeCommit": "efd239f0055b3d6b6cc122a786c46a0ea8d0235b",
+   "changedFiles": 1,
+   "files": [
+    {
+     "filename": "Sources/ArgumentParser/Documentation.docc/Articles/ManualParsing.md",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 983,
+   "mergedAt": "2026-10-05T02:58:23Z",
+   "baseRefName": "main",
+   "mergeCommit": "0c8d2fc3b358d83e440bf7b7c7ca45d4b19fd970",
+   "changedFiles": 2,
+   "files": [
+    {
+     "filename": "Sources/ArgumentParser/Parsable Types/ParsableArguments.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/ArgumentParserEndToEndTests/ValidationEndToEndTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 978,
+   "mergedAt": "2026-09-25T20:37:31Z",
+   "baseRefName": "main",
+   "mergeCommit": "1021ac8cea2a15420588e21a6497b264b56fa09c",
+   "changedFiles": 1,
+   "files": [
+    {
+     "filename": "CODE_OF_CONDUCT.md",
+     "status": "removed"
+    }
+   ]
+  },
+  {
+   "number": 970,
+   "mergedAt": "2026-09-16T21:47:36Z",
+   "baseRefName": "main",
+   "mergeCommit": "cdc5f0c6e836de848699ae11f6480f2d99ac5ef1",
+   "changedFiles": 2,
+   "files": [
+    {
+     "filename": "Sources/ArgumentParser/Parsable Types/ParsableArguments.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/ArgumentParserEndToEndTests/ValidationEndToEndTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 964,
+   "mergedAt": "2026-09-16T21:28:37Z",
+   "baseRefName": "main",
+   "mergeCommit": "22ab02ef729bef6ace6c95b9b015287461a2f77a",
+   "changedFiles": 2,
+   "files": [
+    {
+     "filename": "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/ArgumentParserEndToEndTests/SubcommandEndToEndTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 961,
+   "mergedAt": "2026-09-14T22:08:25Z",
+   "baseRefName": "main",
+   "mergeCommit": "f29e03f4f96125cd930a045b4c17145c7bd5557a",
+   "changedFiles": 3,
+   "files": [
+    {
+     "filename": "Sources/ArgumentParser/Parsing/SplitArguments.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/ArgumentParserEndToEndTests/EqualsEndToEndTests.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/ArgumentParserUnitTests/SplitArgumentTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 968,
+   "mergedAt": "2026-09-13T18:51:06Z",
+   "baseRefName": "main",
+   "mergeCommit": "93c68882a28d9c82cd87be0acb7d76e35494b9b5",
+   "changedFiles": 1,
+   "files": [
+    {
+     "filename": "Sources/ArgumentParser/Parsable Types/ParsableArguments.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 960,
+   "mergedAt": "2026-09-02T01:24:59Z",
+   "baseRefName": "main",
+   "mergeCommit": "b53c2f0138a387f3c21d543d7bbfc9d008d6fb1d",
+   "changedFiles": 2,
+   "files": [
+    {
+     "filename": ".github/workflows/pull_request.yml",
+     "status": "modified"
+    },
+    {
+     "filename": ".github/workflows/pull_request_dependency_check.yaml",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 949,
+   "mergedAt": "2026-09-01T01:59:46Z",
+   "baseRefName": "main",
+   "mergeCommit": "53598c34a60f0539b938146e61a8eaa6a9faf824",
+   "changedFiles": 10,
+   "files": [
+    {
+     "filename": "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting+Tags.swift",
+     "status": "added"
+    },
+    {
+     "filename": "Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/ArgumentParserExampleTests/CountLinesExampleTests.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/ArgumentParserExampleTests/MathExampleTests.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/ArgumentParserExampleTests/RepeatExampleTests.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/ArgumentParserExampleTests/RollDiceExampleTests.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/ArgumentParserExampleTests/Snapshots/mathBashCompletionScript().bash",
+     "status": "added"
+    },
+    {
+     "filename": "Tests/ArgumentParserExampleTests/Snapshots/mathFishCompletionScript().fish",
+     "status": "added"
+    },
+    {
+     "filename": "Tests/ArgumentParserExampleTests/Snapshots/mathZshCompletionScript().zsh",
+     "status": "added"
+    },
+    {
+     "filename": "Tests/ArgumentParserUnitTests/HelpGenerationTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 948,
+   "mergedAt": "2026-08-31T20:22:41Z",
+   "baseRefName": "main",
+   "mergeCommit": "724b87a036978725475a0ea468adcf789389d54f",
+   "changedFiles": 7,
+   "files": [
+    {
+     "filename": "Tests/ArgumentParserEndToEndTests/AsyncCommandEndToEndTests.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/ArgumentParserEndToEndTests/EnumEndToEndTests.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/ArgumentParserEndToEndTests/EqualsEndToEndTests.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/ArgumentParserEndToEndTests/RawRepresentableEndToEndTests.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/ArgumentParserEndToEndTests/SingleValueParsingStrategyTests.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/ArgumentParserUnitTests/InputOriginTests.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/ArgumentParserUnitTests/SendableTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 947,
+   "mergedAt": "2026-08-21T21:11:37Z",
+   "baseRefName": "main",
+   "mergeCommit": "e24941a11359a745b38f5e69fae358d6f0ad88d3",
+   "changedFiles": 2,
+   "files": [
+    {
+     "filename": ".github/workflows/pull_request.yml",
+     "status": "modified"
+    },
+    {
+     "filename": ".github/workflows/pull_request_dependency_check.yaml",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 933,
+   "mergedAt": "2026-08-21T18:49:38Z",
+   "baseRefName": "main",
+   "mergeCommit": "54f29fe2f24e644abc29382f04e760b4e5da9361",
+   "changedFiles": 2,
+   "files": [
+    {
+     "filename": "Sources/ArgumentParser/Parsable Properties/ArgumentDiscussion.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/ArgumentParser/Parsable Types/CommandConfiguration.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 946,
+   "mergedAt": "2026-08-21T18:47:27Z",
+   "baseRefName": "main",
+   "mergeCommit": "41a7ff22a7fea91cd7a6ec4af4317ffc07e80d27",
+   "changedFiles": 1,
+   "files": [
+    {
+     "filename": ".github/workflows/pull_request.yml",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 939,
+   "mergedAt": "2026-08-21T04:42:29Z",
+   "baseRefName": "main",
+   "mergeCommit": "c02b9d981774b54e265b35f8bef2d3deb2a73f07",
+   "changedFiles": 2,
+   "files": [
+    {
+     "filename": "Tests/ArgumentParserGenerateManualTests/Snapshots/testMathSinglePageManual().mdoc",
+     "status": "modified"
+    },
+    {
+     "filename": "Tools/generate-manual/DSL/SinglePageDescription.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 942,
+   "mergedAt": "2026-08-20T21:47:24Z",
+   "baseRefName": "main",
+   "mergeCommit": "4ee16f217e18876787560aac1ed7d9994ac3c855",
+   "changedFiles": 7,
+   "files": [
+    {
+     "filename": "CHANGELOG.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/ArgumentParser/Documentation.docc/Articles/CustomizingCommandHelp.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/ArgumentParser/Documentation.docc/Extensions/CommandConfiguration.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/ArgumentParser/Parsable Types/CommandConfiguration.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/ArgumentParser/Usage/HelpGenerator.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/ArgumentParserUnitTests/CMakeLists.txt",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/ArgumentParserUnitTests/HelpGenerationTests+HelpBanner.swift",
+     "status": "added"
+    }
+   ]
+  },
+  {
+   "number": 944,
+   "mergedAt": "2026-08-20T19:00:31Z",
+   "baseRefName": "main",
+   "mergeCommit": "2d451995fb95a86af0179c90b77ac22d15d39c33",
+   "changedFiles": 1
+  },
+  {
+   "number": 928,
+   "mergedAt": "2026-08-10T19:42:08Z",
+   "baseRefName": "main",
+   "mergeCommit": "25fa69e8eab18c6034e7a050edf96dbf9a0490f4",
+   "changedFiles": 3
+  },
+  {
+   "number": 927,
+   "mergedAt": "2026-08-10T19:41:33Z",
+   "baseRefName": "main",
+   "mergeCommit": "bc95ce3c893df7864e0e96d1268814b25ef83078",
+   "changedFiles": 7
+  },
+  {
+   "number": 923,
+   "mergedAt": "2026-08-10T17:28:16Z",
+   "baseRefName": "main",
+   "mergeCommit": "bb6218a669405b605f78cf4fb9d6f0db3de96932",
+   "changedFiles": 3
+  },
+  {
+   "number": 930,
+   "mergedAt": "2026-07-17T19:08:04Z",
+   "baseRefName": "main",
+   "mergeCommit": "2f77f2fccb6e84fecff338c37b199e33e7dfd119",
+   "changedFiles": 1
+  },
+  {
+   "number": 926,
+   "mergedAt": "2026-07-17T17:06:34Z",
+   "baseRefName": "main",
+   "mergeCommit": "bc3b2e0ba9bb44547ec0ca67fe83297541eb8ade",
+   "changedFiles": 2
+  },
+  {
+   "number": 924,
+   "mergedAt": "2026-07-17T17:06:02Z",
+   "baseRefName": "main",
+   "mergeCommit": "bada79c5da12039abb68886c2795e5e11d5813a7",
+   "changedFiles": 2
+  },
+  {
+   "number": 921,
+   "mergedAt": "2026-07-17T16:58:58Z",
+   "baseRefName": "main",
+   "mergeCommit": "892f7562a399b9582e18efe3e2d0ced4e075a054",
+   "changedFiles": 3
+  },
+  {
+   "number": 929,
+   "mergedAt": "2026-07-17T16:57:53Z",
+   "baseRefName": "main",
+   "mergeCommit": "2d54cd6ec44d4356444036aa91d0dbdd74791744",
+   "changedFiles": 1
+  },
+  {
+   "number": 925,
+   "mergedAt": "2026-07-17T16:36:33Z",
+   "baseRefName": "main",
+   "mergeCommit": "0f776d5fde698bb63f4f35a32a5dd6330be8d7f5",
+   "changedFiles": 1
+  },
+  {
+   "number": 920,
+   "mergedAt": "2026-07-17T16:32:06Z",
+   "baseRefName": "main",
+   "mergeCommit": "8e4b90ca688ad0562d84d5109e43827e1f1d5a68",
+   "changedFiles": 33
+  },
+  {
+   "number": 922,
+   "mergedAt": "2026-07-16T17:07:10Z",
+   "baseRefName": "main",
+   "mergeCommit": "8d220407756534854cd2d9e1244955befa9577eb",
+   "changedFiles": 1
+  },
+  {
+   "number": 919,
+   "mergedAt": "2026-07-08T22:31:15Z",
+   "baseRefName": "main",
+   "mergeCommit": "e579882f95579e7d7eb8c8068a5925c65d361e91",
+   "changedFiles": 1
+  },
+  {
+   "number": 918,
+   "mergedAt": "2026-07-08T18:02:42Z",
+   "baseRefName": "main",
+   "mergeCommit": "c1594d2f5e1c9a32b888120a5410a3857115d532",
+   "changedFiles": 1
+  },
+  {
+   "number": 917,
+   "mergedAt": "2026-07-03T19:11:17Z",
+   "baseRefName": "main",
+   "mergeCommit": "7bdae67e174856a31931db7078069665943c1d32",
+   "changedFiles": 1
+  },
+  {
+   "number": 916,
+   "mergedAt": "2026-06-19T20:54:59Z",
+   "baseRefName": "main",
+   "mergeCommit": "8122bc5941426c9494c78ff5ad01951e81c02f53",
+   "changedFiles": 1
+  },
+  {
+   "number": 914,
+   "mergedAt": "2026-06-04T19:02:32Z",
+   "baseRefName": "main",
+   "mergeCommit": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+   "changedFiles": 1
+  },
+  {
+   "number": 911,
+   "mergedAt": "2026-06-04T15:41:27Z",
+   "baseRefName": "main",
+   "mergeCommit": "2c37ef80b8dcaa37f88dcc92b639975d1dfd8d34",
+   "changedFiles": 4
+  },
+  {
+   "number": 913,
+   "mergedAt": "2026-05-31T21:44:43Z",
+   "baseRefName": "main",
+   "mergeCommit": "955d761a94362fc83c2ac763184ddeee62db6862",
+   "changedFiles": 1
+  },
+  {
+   "number": 912,
+   "mergedAt": "2026-05-27T13:21:17Z",
+   "baseRefName": "main",
+   "mergeCommit": "ca37474853a4b5f59a22c74bfdd449b1f6bc4cc2",
+   "changedFiles": 1
+  },
+  {
+   "number": 906,
+   "mergedAt": "2026-05-27T12:28:10Z",
+   "baseRefName": "main",
+   "mergeCommit": "d59e839147aaa87115dd4686b1d8f11770440574",
+   "changedFiles": 1
+  },
+  {
+   "number": 910,
+   "mergedAt": "2026-05-27T12:27:06Z",
+   "baseRefName": "main",
+   "mergeCommit": "bec021b271fc17ee348046a26d46cb18d28e6757",
+   "changedFiles": 3
+  },
+  {
+   "number": 908,
+   "mergedAt": "2026-05-27T01:17:36Z",
+   "baseRefName": "main",
+   "mergeCommit": "043bca1136bc24f9b4fdcba3d0157d4bf2654041",
+   "changedFiles": 5
+  },
+  {
+   "number": 904,
+   "mergedAt": "2026-05-25T17:22:38Z",
+   "baseRefName": "main",
+   "mergeCommit": "5e0406d68a4937f21ae5f670b8f89dad1d156a1c",
+   "changedFiles": 1
+  },
+  {
+   "number": 903,
+   "mergedAt": "2026-05-25T17:14:59Z",
+   "baseRefName": "main",
+   "mergeCommit": "2ba6fc95a78a80d00767fc9f8401fefac47e1fcc",
+   "changedFiles": 1
+  },
+  {
+   "number": 745,
+   "mergedAt": "2026-05-23T17:43:42Z",
+   "baseRefName": "main",
+   "mergeCommit": "af51a49d377f2876edfb431747e9f6164e9a536d",
+   "changedFiles": 6
+  },
+  {
+   "number": 897,
+   "mergedAt": "2026-05-08T16:22:08Z",
+   "baseRefName": "main",
+   "mergeCommit": "6ea3782fb94216b4eb34b89c23501acf64f818eb",
+   "changedFiles": 1
+  },
+  {
+   "number": 892,
+   "mergedAt": "2026-04-23T20:57:05Z",
+   "baseRefName": "main",
+   "mergeCommit": "a544331c431f0e7aabbd2b3a50fee2e43c6526e6",
+   "changedFiles": 1
+  },
+  {
+   "number": 891,
+   "mergedAt": "2026-04-22T16:38:50Z",
+   "baseRefName": "main",
+   "mergeCommit": "63958cf15f2db37de51bf91fa9d7b444b2033db7",
+   "changedFiles": 5
+  },
+  {
+   "number": 890,
+   "mergedAt": "2026-04-17T19:08:02Z",
+   "baseRefName": "main",
+   "mergeCommit": "16cae937c10694f083336310f44cb365fc3d18ff",
+   "changedFiles": 1
+  },
+  {
+   "number": 889,
+   "mergedAt": "2026-04-17T07:22:42Z",
+   "baseRefName": "main",
+   "mergeCommit": "3a282f0ec083d7c0d9bd7c1073cae7d8a88e9a0e",
+   "changedFiles": 1
+  },
+  {
+   "number": 888,
+   "mergedAt": "2026-04-10T23:10:17Z",
+   "baseRefName": "main",
+   "mergeCommit": "e552972329c1250a494a2d95cbf4a05042979ea0",
+   "changedFiles": 1
+  },
+  {
+   "number": 855,
+   "mergedAt": "2026-04-06T18:44:48Z",
+   "baseRefName": "main",
+   "mergeCommit": "d6f4e7a371cbd322a89305ae831d36a47d0e3357",
+   "changedFiles": 10
+  },
+  {
+   "number": 886,
+   "mergedAt": "2026-04-04T18:27:16Z",
+   "baseRefName": "main",
+   "mergeCommit": "aeb51bc98246a7609cf99a21e4ac37483e6c3695",
+   "changedFiles": 1
+  },
+  {
+   "number": 887,
+   "mergedAt": "2026-04-04T18:26:57Z",
+   "baseRefName": "main",
+   "mergeCommit": "11c1ea916546b46b0c0821371eef6974b6ae036f",
+   "changedFiles": 1
+  },
+  {
+   "number": 830,
+   "mergedAt": "2026-03-23T19:47:27Z",
+   "baseRefName": "main",
+   "mergeCommit": "a78d98b92de85189c82f131153b12041229a4487",
+   "changedFiles": 23
+  },
+  {
+   "number": 882,
+   "mergedAt": "2026-03-22T22:47:55Z",
+   "baseRefName": "main",
+   "mergeCommit": "747565c049774eba2741509cfc147d18a20e6596",
+   "changedFiles": 17
+  },
+  {
+   "number": 883,
+   "mergedAt": "2026-03-22T00:48:16Z",
+   "baseRefName": "main",
+   "mergeCommit": "4babd31a39bb20919d740ea6d5496400b7376b61",
+   "changedFiles": 9
+  },
+  {
+   "number": 880,
+   "mergedAt": "2026-03-20T21:26:46Z",
+   "baseRefName": "main",
+   "mergeCommit": "626b5b7b2f45e1b0b1c6f4a309296d1d21d7311b",
+   "changedFiles": 1
+  },
+  {
+   "number": 879,
+   "mergedAt": "2026-03-20T20:58:06Z",
+   "baseRefName": "main",
+   "mergeCommit": "60bdd0737373dc42eec97bddb46272c8cd2f4ea3",
+   "changedFiles": 1
+  },
+  {
+   "number": 825,
+   "mergedAt": "2026-03-20T20:51:58Z",
+   "baseRefName": "main",
+   "mergeCommit": "58680b47f3152d8f9dc30dd6397456d7e89e7d7f",
+   "changedFiles": 1
+  },
+  {
+   "number": 853,
+   "mergedAt": "2026-03-20T19:48:48Z",
+   "baseRefName": "main",
+   "mergeCommit": "e4f8f4a609423b7c5a0bf801cf70375e52030689",
+   "changedFiles": 1
+  },
+  {
+   "number": 843,
+   "mergedAt": "2026-03-20T17:28:18Z",
+   "baseRefName": "main",
+   "mergeCommit": "07c25195b067f43378ca423f051f9c8b4fb92c9d",
+   "changedFiles": 1
+  },
+  {
+   "number": 859,
+   "mergedAt": "2026-03-20T17:27:47Z",
+   "baseRefName": "main",
+   "mergeCommit": "157750ee990481d004634936abfdcc27e74e4b42",
+   "changedFiles": 3
+  },
+  {
+   "number": 864,
+   "mergedAt": "2026-03-20T16:39:50Z",
+   "baseRefName": "main",
+   "mergeCommit": "9b5a0e730f72521a938d510d98f6ee09684d0ed0",
+   "changedFiles": 3
+  },
+  {
+   "number": 875,
+   "mergedAt": "2026-03-20T15:49:29Z",
+   "baseRefName": "main",
+   "mergeCommit": "fb6f6b9cb874195594792ae420d74a5c5876ba43",
+   "changedFiles": 2
+  },
+  {
+   "number": 866,
+   "mergedAt": "2026-03-20T12:04:38Z",
+   "baseRefName": "main",
+   "mergeCommit": "4453aa97f3f9c6b58fab3361265f7688b59855d2",
+   "changedFiles": 2
+  },
+  {
+   "number": 876,
+   "mergedAt": "2026-03-19T15:01:02Z",
+   "baseRefName": "main",
+   "mergeCommit": "37244c3bbd38cfc57d386861d8b1605ff81b03dd",
+   "changedFiles": 1
+  },
+  {
+   "number": 873,
+   "mergedAt": "2026-03-19T15:00:11Z",
+   "baseRefName": "main",
+   "mergeCommit": "650976fa15e98b6eac6b685aeb2db857eb23cc7f",
+   "changedFiles": 2
+  },
+  {
+   "number": 874,
+   "mergedAt": "2026-03-18T21:14:49Z",
+   "baseRefName": "main",
+   "mergeCommit": "d18164c338c739668c82a5c080cbc12766322a5a",
+   "changedFiles": 4
+  },
+  {
+   "number": 877,
+   "mergedAt": "2026-03-18T21:02:38Z",
+   "baseRefName": "main",
+   "mergeCommit": "38c079bf1a90a3625c5d302d814181e32f8beb64",
+   "changedFiles": 1
+  },
+  {
+   "number": 857,
+   "mergedAt": "2026-01-16T19:18:22Z",
+   "baseRefName": "main",
+   "mergeCommit": "1e77425a27b864b97501c78511382bd0a0500520",
+   "changedFiles": 1
+  },
+  {
+   "number": 856,
+   "mergedAt": "2026-01-16T19:06:47Z",
+   "baseRefName": "main",
+   "mergeCommit": "042535adae44ef74adf3f8b826b00d8895bad71b",
+   "changedFiles": 1
+  },
+  {
+   "number": 813,
+   "mergedAt": "2026-01-12T17:36:33Z",
+   "baseRefName": "main",
+   "mergeCommit": "bbf95b73d9f5c433d79724dcfa35d19c9941eb9f",
+   "changedFiles": 6
+  },
+  {
+   "number": 839,
+   "mergedAt": "2026-01-06T15:11:03Z",
+   "baseRefName": "main",
+   "mergeCommit": "5d8546fff2b5136201e4bc009b6d58002bc93aa8",
+   "changedFiles": 2
+  },
+  {
+   "number": 838,
+   "mergedAt": "2025-12-18T18:36:01Z",
+   "baseRefName": "main",
+   "mergeCommit": "d56133d94a81f2c863d05a3fabf7a30ac7efb198",
+   "changedFiles": 4
+  },
+  {
+   "number": 844,
+   "mergedAt": "2025-12-17T20:58:00Z",
+   "baseRefName": "main",
+   "mergeCommit": "cc61a4c1647c41b73969f731c2587a7cdaf2259b",
+   "changedFiles": 1
+  },
+  {
+   "number": 842,
+   "mergedAt": "2025-12-17T17:39:27Z",
+   "baseRefName": "main",
+   "mergeCommit": "c5d11a805e765f52ba34ec7284bd4fcd6ba68615",
+   "changedFiles": 1
+  },
+  {
+   "number": 837,
+   "mergedAt": "2025-12-17T17:17:51Z",
+   "baseRefName": "main",
+   "mergeCommit": "a836797cd58d4dfe499ed45dd5abc7713b3a83ff",
+   "changedFiles": 2
+  },
+  {
+   "number": 808,
+   "mergedAt": "2025-12-17T14:41:19Z",
+   "baseRefName": "main",
+   "mergeCommit": "6d473eaa0ab01ac255c0864acf24df377ff246c9",
+   "changedFiles": 8
+  },
+  {
+   "number": 841,
+   "mergedAt": "2025-12-15T16:00:30Z",
+   "baseRefName": "main",
+   "mergeCommit": "edbe114b61e756664a3527db78fbcc0a0d3ff0f1",
+   "changedFiles": 2
+  },
+  {
+   "number": 828,
+   "mergedAt": "2025-10-20T11:38:22Z",
+   "baseRefName": "main",
+   "mergeCommit": "1fb5308335f6eba91aed9764525542a48780c428",
+   "changedFiles": 1
+  },
+  {
+   "number": 822,
+   "mergedAt": "2025-10-01T18:06:50Z",
+   "baseRefName": "main",
+   "mergeCommit": "3633633642a299bd80e198861267d232e6517d91",
+   "changedFiles": 1
+  },
+  {
+   "number": 823,
+   "mergedAt": "2025-10-01T18:06:31Z",
+   "baseRefName": "main",
+   "mergeCommit": "530fb6530d1f1587899952256ad4e419a939c33d",
+   "changedFiles": 1
+  },
+  {
+   "number": 821,
+   "mergedAt": "2025-10-01T15:02:17Z",
+   "baseRefName": "main",
+   "mergeCommit": "84babd683b234be8f0dabc61bdf9e2128b589b72",
+   "changedFiles": 4
+  },
+  {
+   "number": 811,
+   "mergedAt": "2025-09-19T17:39:07Z",
+   "baseRefName": "main",
+   "mergeCommit": "04695ec5448962bcd5e4616ed184b8a2168751e7",
+   "changedFiles": 7
+  },
+  {
+   "number": 628,
+   "mergedAt": "2025-09-12T19:32:40Z",
+   "baseRefName": "main",
+   "mergeCommit": "e9051489bbf57424df25ea0ee3b44219c4ff5e88",
+   "changedFiles": 1
+  },
+  {
+   "number": 802,
+   "mergedAt": "2025-09-12T19:15:40Z",
+   "baseRefName": "main",
+   "mergeCommit": "05cfc384b9346613704331497de50d9d531906f6",
+   "changedFiles": 5
+  },
+  {
+   "number": 805,
+   "mergedAt": "2025-09-12T00:15:44Z",
+   "baseRefName": "main",
+   "mergeCommit": "d1ddac82d70f0ffc1b3dad8f87ddafb28c3d0dcb",
+   "changedFiles": 1
+  },
+  {
+   "number": 804,
+   "mergedAt": "2025-09-11T23:44:31Z",
+   "baseRefName": "main",
+   "mergeCommit": "6924db870dae99d2abf8b78a81eed46da1638b09",
+   "changedFiles": 26
+  },
+  {
+   "number": 801,
+   "mergedAt": "2025-09-09T18:43:32Z",
+   "baseRefName": "main",
+   "mergeCommit": "c94be10e103ecefca8c67f8fb9a604be98ed8783",
+   "changedFiles": 7
+  },
+  {
+   "number": 803,
+   "mergedAt": "2025-09-08T18:05:36Z",
+   "baseRefName": "main",
+   "mergeCommit": "4f680a7e9c702b6a1086f891a9520b4320a664ca",
+   "changedFiles": 15
+  },
+  {
+   "number": 800,
+   "mergedAt": "2025-09-02T17:10:08Z",
+   "baseRefName": "main",
+   "mergeCommit": "91662e3e69a8af6aad78c72aee0cac127a31d7da",
+   "changedFiles": 1
+  },
+  {
+   "number": 791,
+   "mergedAt": "2025-08-19T16:54:03Z",
+   "baseRefName": "main",
+   "mergeCommit": "c3bdeba7aa42ca42df3ec29c3cb98356bf2394cd",
+   "changedFiles": 11
+  },
+  {
+   "number": 787,
+   "mergedAt": "2025-08-18T19:29:17Z",
+   "baseRefName": "main",
+   "mergeCommit": "83ad8da9d0c7bb97d103e579a6a3d1e001e88b68",
+   "changedFiles": 8
+  },
+  {
+   "number": 794,
+   "mergedAt": "2025-07-07T19:46:17Z",
+   "baseRefName": "main",
+   "mergeCommit": "d075877f3a7a06e75d46b3c3275dcba0ac9c9f9b",
+   "changedFiles": 3
+  },
+  {
+   "number": 795,
+   "mergedAt": "2025-07-07T17:15:26Z",
+   "baseRefName": "main",
+   "mergeCommit": "6f1a02905524bf228e90b57d6242011b88c1f465",
+   "changedFiles": 1
+  },
+  {
+   "number": 793,
+   "mergedAt": "2025-07-01T15:34:39Z",
+   "baseRefName": "main",
+   "mergeCommit": "309a47b2b1d9b5e991f36961c983ecec72275be3",
+   "changedFiles": 1
+  },
+  {
+   "number": 792,
+   "mergedAt": "2025-07-01T15:31:18Z",
+   "baseRefName": "main",
+   "mergeCommit": "f1576513d1ebafa1e05048b8e21e6af1a5501c22",
+   "changedFiles": 2
+  },
+  {
+   "number": 790,
+   "mergedAt": "2025-06-30T23:05:39Z",
+   "baseRefName": "main",
+   "mergeCommit": "852f74ca63a9fb9903d311ffc5379d42dd52ed5f",
+   "changedFiles": 1
+  },
+  {
+   "number": 789,
+   "mergedAt": "2025-06-27T20:48:04Z",
+   "baseRefName": "main",
+   "mergeCommit": "cf0f6b1d704ea937a2f65f2c4cb107dd769d96ff",
+   "changedFiles": 7
+  },
+  {
+   "number": 764,
+   "mergedAt": "2025-06-08T20:44:34Z",
+   "baseRefName": "main",
+   "mergeCommit": "932e6cdd2a8bd2286e52ccfee18a2f04c173835d",
+   "changedFiles": 30
+  }
+ ]
+}

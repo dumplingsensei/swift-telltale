@@ -1,0 +1,32 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "2020df0a84f75ff054ad9ea7ce1f1025be6b9dbf",
+  "filesKept" : [
+    {
+      "path" : "Tests/MarkdownTests/Visitors/HTMLFormatterTests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/Markdown/Walker/Walkers/HTMLFormatter.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "07ebc9c071b22a5d021031b798c3a84b76281213",
+  "result" : "testsNotice",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+      "-[MarkdownTests.HTMLFormatterTests testFormatHeadingWithNestedMarkup]"
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 308,
+    "withTheChange" : 308
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "c1aa2bba2282bdfb459bb36ae57f8f102521dce0",
+  "filesKept" : [
+    {
+      "path" : "Tests/RopeModuleTests/TestBigString.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/RopeModule/BigString/Conformances/BigString+Comparable.swift",
+    "Sources/RopeModule/BigString/Views/BigSubstring.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "3850ba79fe7fa60ecff08ad46d8be512bebd72ed",
+  "result" : "noTestNotices",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections"
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 1263,
+    "withTheChange" : 1263
+  }
+}

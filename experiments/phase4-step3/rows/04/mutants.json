@@ -1,0 +1,59 @@
+{
+  "attempts" : [
+    {
+      "ended" : "noMutants",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "skipped" : 0,
+    "tests" : 572
+  },
+  "commit" : "714b140bb9ecf46bddb42ba35747a0522c1349f7",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 0,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 7,
+      "changedInTestFiles" : 3,
+      "withMutants" : 0,
+      "withoutMutants" : 7
+    },
+    "mutants" : {
+      "killed" : 0,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 0
+    }
+  },
+  "files" : [
+    {
+      "changedLines" : 7,
+      "lines" : [
+
+      ],
+      "linesWithoutMutants" : [
+        [
+          201,
+          207
+        ]
+      ],
+      "path" : "Sources/ArgumentParser/Completions/FishCompletionsGenerator.swift"
+    }
+  ],
+  "mergeBase" : "efd239f0055b3d6b6cc122a786c46a0ea8d0235b",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+
+  ],
+  "tool" : {
+    "executableSHA256" : "6fa643f53b31eeace9384a9ffbed99f268b128ea6248f463c5d77e392faf9eaa",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407"
+  }
+}

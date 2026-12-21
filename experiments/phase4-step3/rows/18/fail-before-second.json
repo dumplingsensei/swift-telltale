@@ -1,0 +1,32 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "4661b550c55abde97d14e35b89e094084669f40a",
+  "filesKept" : [
+    {
+      "path" : "Tests/MarkdownTests/Visitors/HTMLFormatterTests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/Markdown/Walker/Walkers/HTMLFormatter.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "9b43984b12577548051064599c0b426d95ec4ef8",
+  "result" : "testsNotice",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+      "-[MarkdownTests.HTMLFormatterTests testHtmlEscaping]"
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 301,
+    "withTheChange" : 301
+  }
+}

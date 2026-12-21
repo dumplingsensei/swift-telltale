@@ -1,0 +1,1465 @@
+{
+ "all": {
+  "rows": 24,
+  "receipt": {
+   "n": 22,
+   "of": 24
+  },
+  "noReceipt": {
+   "n": 2,
+   "of": 24,
+   "atTheLimit": {
+    "n": 2,
+    "of": 24
+   },
+   "byStatus": {},
+   "reasons": {
+    "the checks did not end in 40 minutes": {
+     "n": 2,
+     "of": 24
+    }
+   }
+  },
+  "failBefore": {
+   "rowsWithAnOutput": {
+    "n": 22,
+    "of": 24
+   },
+   "verdicts": {
+    "doesNotBuildWithoutIt": {
+     "rows": {
+      "n": 1,
+      "of": 22
+     },
+     "reasons": {
+      "(none given)": {
+       "n": 1,
+       "of": 1
+      }
+     }
+    },
+    "noTestNotices": {
+     "rows": {
+      "n": 6,
+      "of": 22
+     },
+     "reasons": {
+      "(none given)": {
+       "n": 6,
+       "of": 6
+      }
+     }
+    },
+    "notDeterminable": {
+     "rows": {
+      "n": 2,
+      "of": 22
+     },
+     "reasons": {
+      "the change touches Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting+Tags.swift, which is no test target's, and it names XCTest or Testing in an import, as test code does (2 of the 2 files to undo are such). Undone, it could make other tests of those that are kept, so the two runs would not be known to be of the same tests": {
+       "n": 1,
+       "of": 2
+      },
+      "the change touches Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift, which is no test target's, and it names XCTest or Testing in an import, as test code does (1 of the 1 files to undo are such). Undone, it could make other tests of those that are kept, so the two runs would not be known to be of the same tests": {
+       "n": 1,
+       "of": 2
+      }
+     }
+    },
+    "testsNotice": {
+     "rows": {
+      "n": 13,
+      "of": 22
+     },
+     "reasons": {
+      "(none given)": {
+       "n": 13,
+       "of": 13
+      }
+     }
+    }
+   },
+   "testsNamed": {
+    "sum": 21,
+    "rows": 22,
+    "of": 24
+   },
+   "rowsNamingATest": {
+    "n": 13,
+    "of": 22
+   }
+  },
+  "withEachLineChanged": {
+   "rowsWithCounts": {
+    "n": 22,
+    "of": 24
+   },
+   "linesChanged": {
+    "sum": 640,
+    "rows": 22,
+    "of": 24
+   },
+   "linesWithChanges": {
+    "sum": 75,
+    "rows": 22,
+    "of": 24
+   },
+   "changesListed": {
+    "sum": 102,
+    "rows": 22,
+    "of": 24
+   },
+   "caught": {
+    "sum": 65,
+    "rows": 22,
+    "of": 24
+   },
+   "unnoticed": {
+    "sum": 34,
+    "rows": 22,
+    "of": 24
+   },
+   "notDeterminable": {
+    "sum": 3,
+    "rows": 22,
+    "of": 24
+   }
+  },
+  "seconds": {
+   "script": {
+    "sum": 13464.768,
+    "rows": 24,
+    "of": 24,
+    "most": 2400.037
+   },
+   "mutants": {
+    "sum": 5662.227,
+    "rows": 23,
+    "of": 24
+   },
+   "failBefore": {
+    "sum": 5176.837,
+    "rows": 22,
+    "of": 24
+   },
+   "receipt": {
+    "sum": 0.18,
+    "rows": 22,
+    "of": 24
+   }
+  },
+  "over446Seconds": {
+   "n": 8,
+   "of": 24
+  },
+  "receiptLines": {
+   "sum": 693,
+   "rows": 22,
+   "of": 22,
+   "most": 81,
+   "over50": {
+    "n": 2,
+    "of": 22
+   }
+  },
+  "failBeforeTwice": {
+   "ran": {
+    "n": 13,
+    "of": 24
+   },
+   "sameBytes": {
+    "n": 13,
+    "of": 13
+   },
+   "differ": {
+    "n": 0,
+    "of": 13
+   },
+   "notCompared": {
+    "n": 0,
+    "of": 13
+   },
+   "didNotEndInItsLimit": {
+    "n": 0,
+    "of": 13
+   },
+   "wroteNoOutput": {
+    "n": 0,
+    "of": 13
+   },
+   "outputUnreadable": {
+    "n": 0,
+    "of": 13
+   }
+  }
+ },
+ "withoutBuiltAgainst": {
+  "rows": 11,
+  "receipt": {
+   "n": 9,
+   "of": 11
+  },
+  "noReceipt": {
+   "n": 2,
+   "of": 11,
+   "atTheLimit": {
+    "n": 2,
+    "of": 11
+   },
+   "byStatus": {},
+   "reasons": {
+    "the checks did not end in 40 minutes": {
+     "n": 2,
+     "of": 11
+    }
+   }
+  },
+  "failBefore": {
+   "rowsWithAnOutput": {
+    "n": 9,
+    "of": 11
+   },
+   "verdicts": {
+    "noTestNotices": {
+     "rows": {
+      "n": 6,
+      "of": 9
+     },
+     "reasons": {
+      "(none given)": {
+       "n": 6,
+       "of": 6
+      }
+     }
+    },
+    "testsNotice": {
+     "rows": {
+      "n": 3,
+      "of": 9
+     },
+     "reasons": {
+      "(none given)": {
+       "n": 3,
+       "of": 3
+      }
+     }
+    }
+   },
+   "testsNamed": {
+    "sum": 4,
+    "rows": 9,
+    "of": 11
+   },
+   "rowsNamingATest": {
+    "n": 3,
+    "of": 9
+   }
+  },
+  "withEachLineChanged": {
+   "rowsWithCounts": {
+    "n": 9,
+    "of": 11
+   },
+   "linesChanged": {
+    "sum": 94,
+    "rows": 9,
+    "of": 11
+   },
+   "linesWithChanges": {
+    "sum": 1,
+    "rows": 9,
+    "of": 11
+   },
+   "changesListed": {
+    "sum": 1,
+    "rows": 9,
+    "of": 11
+   },
+   "caught": {
+    "sum": 1,
+    "rows": 9,
+    "of": 11
+   },
+   "unnoticed": {
+    "sum": 0,
+    "rows": 9,
+    "of": 11
+   },
+   "notDeterminable": {
+    "sum": 0,
+    "rows": 9,
+    "of": 11
+   }
+  },
+  "seconds": {
+   "script": {
+    "sum": 11692.868,
+    "rows": 11,
+    "of": 11,
+    "most": 2400.037
+   },
+   "mutants": {
+    "sum": 4710.001,
+    "rows": 10,
+    "of": 11
+   },
+   "failBefore": {
+    "sum": 4357.275,
+    "rows": 9,
+    "of": 11
+   },
+   "receipt": {
+    "sum": 0.074,
+    "rows": 9,
+    "of": 11
+   }
+  },
+  "over446Seconds": {
+   "n": 8,
+   "of": 11
+  },
+  "receiptLines": {
+   "sum": 179,
+   "rows": 9,
+   "of": 9,
+   "most": 34,
+   "over50": {
+    "n": 0,
+    "of": 9
+   }
+  },
+  "failBeforeTwice": {
+   "ran": {
+    "n": 3,
+    "of": 11
+   },
+   "sameBytes": {
+    "n": 3,
+    "of": 3
+   },
+   "differ": {
+    "n": 0,
+    "of": 3
+   },
+   "notCompared": {
+    "n": 0,
+    "of": 3
+   },
+   "didNotEndInItsLimit": {
+    "n": 0,
+    "of": 3
+   },
+   "wroteNoOutput": {
+    "n": 0,
+    "of": 3
+   },
+   "outputUnreadable": {
+    "n": 0,
+    "of": 3
+   }
+  }
+ },
+ "byPackage": {
+  "apple/swift-argument-parser": {
+   "all": {
+    "rows": 8,
+    "receipt": {
+     "n": 8,
+     "of": 8
+    },
+    "noReceipt": {
+     "n": 0,
+     "of": 8,
+     "atTheLimit": {
+      "n": 0,
+      "of": 8
+     },
+     "byStatus": {},
+     "reasons": {}
+    },
+    "failBefore": {
+     "rowsWithAnOutput": {
+      "n": 8,
+      "of": 8
+     },
+     "verdicts": {
+      "doesNotBuildWithoutIt": {
+       "rows": {
+        "n": 1,
+        "of": 8
+       },
+       "reasons": {
+        "(none given)": {
+         "n": 1,
+         "of": 1
+        }
+       }
+      },
+      "noTestNotices": {
+       "rows": {
+        "n": 2,
+        "of": 8
+       },
+       "reasons": {
+        "(none given)": {
+         "n": 2,
+         "of": 2
+        }
+       }
+      },
+      "notDeterminable": {
+       "rows": {
+        "n": 2,
+        "of": 8
+       },
+       "reasons": {
+        "the change touches Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting+Tags.swift, which is no test target's, and it names XCTest or Testing in an import, as test code does (2 of the 2 files to undo are such). Undone, it could make other tests of those that are kept, so the two runs would not be known to be of the same tests": {
+         "n": 1,
+         "of": 2
+        },
+        "the change touches Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift, which is no test target's, and it names XCTest or Testing in an import, as test code does (1 of the 1 files to undo are such). Undone, it could make other tests of those that are kept, so the two runs would not be known to be of the same tests": {
+         "n": 1,
+         "of": 2
+        }
+       }
+      },
+      "testsNotice": {
+       "rows": {
+        "n": 3,
+        "of": 8
+       },
+       "reasons": {
+        "(none given)": {
+         "n": 3,
+         "of": 3
+        }
+       }
+      }
+     },
+     "testsNamed": {
+      "sum": 6,
+      "rows": 8,
+      "of": 8
+     },
+     "rowsNamingATest": {
+      "n": 3,
+      "of": 8
+     }
+    },
+    "withEachLineChanged": {
+     "rowsWithCounts": {
+      "n": 8,
+      "of": 8
+     },
+     "linesChanged": {
+      "sum": 279,
+      "rows": 8,
+      "of": 8
+     },
+     "linesWithChanges": {
+      "sum": 29,
+      "rows": 8,
+      "of": 8
+     },
+     "changesListed": {
+      "sum": 40,
+      "rows": 8,
+      "of": 8
+     },
+     "caught": {
+      "sum": 24,
+      "rows": 8,
+      "of": 8
+     },
+     "unnoticed": {
+      "sum": 15,
+      "rows": 8,
+      "of": 8
+     },
+     "notDeterminable": {
+      "sum": 1,
+      "rows": 8,
+      "of": 8
+     }
+    },
+    "seconds": {
+     "script": {
+      "sum": 949.157,
+      "rows": 8,
+      "of": 8,
+      "most": 213.769
+     },
+     "mutants": {
+      "sum": 499.863,
+      "rows": 8,
+      "of": 8
+     },
+     "failBefore": {
+      "sum": 449.227,
+      "rows": 8,
+      "of": 8
+     },
+     "receipt": {
+      "sum": 0.064,
+      "rows": 8,
+      "of": 8
+     }
+    },
+    "over446Seconds": {
+     "n": 0,
+     "of": 8
+    },
+    "receiptLines": {
+     "sum": 258,
+     "rows": 8,
+     "of": 8,
+     "most": 68,
+     "over50": {
+      "n": 1,
+      "of": 8
+     }
+    },
+    "failBeforeTwice": {
+     "ran": {
+      "n": 3,
+      "of": 8
+     },
+     "sameBytes": {
+      "n": 3,
+      "of": 3
+     },
+     "differ": {
+      "n": 0,
+      "of": 3
+     },
+     "notCompared": {
+      "n": 0,
+      "of": 3
+     },
+     "didNotEndInItsLimit": {
+      "n": 0,
+      "of": 3
+     },
+     "wroteNoOutput": {
+      "n": 0,
+      "of": 3
+     },
+     "outputUnreadable": {
+      "n": 0,
+      "of": 3
+     }
+    }
+   },
+   "withoutBuiltAgainst": {
+    "rows": 2,
+    "receipt": {
+     "n": 2,
+     "of": 2
+    },
+    "noReceipt": {
+     "n": 0,
+     "of": 2,
+     "atTheLimit": {
+      "n": 0,
+      "of": 2
+     },
+     "byStatus": {},
+     "reasons": {}
+    },
+    "failBefore": {
+     "rowsWithAnOutput": {
+      "n": 2,
+      "of": 2
+     },
+     "verdicts": {
+      "noTestNotices": {
+       "rows": {
+        "n": 2,
+        "of": 2
+       },
+       "reasons": {
+        "(none given)": {
+         "n": 2,
+         "of": 2
+        }
+       }
+      }
+     },
+     "testsNamed": {
+      "sum": 0,
+      "rows": 2,
+      "of": 2
+     },
+     "rowsNamingATest": {
+      "n": 0,
+      "of": 2
+     }
+    },
+    "withEachLineChanged": {
+     "rowsWithCounts": {
+      "n": 2,
+      "of": 2
+     },
+     "linesChanged": {
+      "sum": 8,
+      "rows": 2,
+      "of": 2
+     },
+     "linesWithChanges": {
+      "sum": 0,
+      "rows": 2,
+      "of": 2
+     },
+     "changesListed": {
+      "sum": 0,
+      "rows": 2,
+      "of": 2
+     },
+     "caught": {
+      "sum": 0,
+      "rows": 2,
+      "of": 2
+     },
+     "unnoticed": {
+      "sum": 0,
+      "rows": 2,
+      "of": 2
+     },
+     "notDeterminable": {
+      "sum": 0,
+      "rows": 2,
+      "of": 2
+     }
+    },
+    "seconds": {
+     "script": {
+      "sum": 220.45,
+      "rows": 2,
+      "of": 2,
+      "most": 136.091
+     },
+     "mutants": {
+      "sum": 66.558,
+      "rows": 2,
+      "of": 2
+     },
+     "failBefore": {
+      "sum": 153.876,
+      "rows": 2,
+      "of": 2
+     },
+     "receipt": {
+      "sum": 0.015,
+      "rows": 2,
+      "of": 2
+     }
+    },
+    "over446Seconds": {
+     "n": 0,
+     "of": 2
+    },
+    "receiptLines": {
+     "sum": 34,
+     "rows": 2,
+     "of": 2,
+     "most": 17,
+     "over50": {
+      "n": 0,
+      "of": 2
+     }
+    },
+    "failBeforeTwice": {
+     "ran": {
+      "n": 0,
+      "of": 2
+     },
+     "sameBytes": {
+      "n": 0,
+      "of": 0
+     },
+     "differ": {
+      "n": 0,
+      "of": 0
+     },
+     "notCompared": {
+      "n": 0,
+      "of": 0
+     },
+     "didNotEndInItsLimit": {
+      "n": 0,
+      "of": 0
+     },
+     "wroteNoOutput": {
+      "n": 0,
+      "of": 0
+     },
+     "outputUnreadable": {
+      "n": 0,
+      "of": 0
+     }
+    }
+   }
+  },
+  "apple/swift-collections": {
+   "all": {
+    "rows": 8,
+    "receipt": {
+     "n": 6,
+     "of": 8
+    },
+    "noReceipt": {
+     "n": 2,
+     "of": 8,
+     "atTheLimit": {
+      "n": 2,
+      "of": 8
+     },
+     "byStatus": {},
+     "reasons": {
+      "the checks did not end in 40 minutes": {
+       "n": 2,
+       "of": 8
+      }
+     }
+    },
+    "failBefore": {
+     "rowsWithAnOutput": {
+      "n": 6,
+      "of": 8
+     },
+     "verdicts": {
+      "noTestNotices": {
+       "rows": {
+        "n": 3,
+        "of": 6
+       },
+       "reasons": {
+        "(none given)": {
+         "n": 3,
+         "of": 3
+        }
+       }
+      },
+      "testsNotice": {
+       "rows": {
+        "n": 3,
+        "of": 6
+       },
+       "reasons": {
+        "(none given)": {
+         "n": 3,
+         "of": 3
+        }
+       }
+      }
+     },
+     "testsNamed": {
+      "sum": 4,
+      "rows": 6,
+      "of": 8
+     },
+     "rowsNamingATest": {
+      "n": 3,
+      "of": 6
+     }
+    },
+    "withEachLineChanged": {
+     "rowsWithCounts": {
+      "n": 6,
+      "of": 8
+     },
+     "linesChanged": {
+      "sum": 85,
+      "rows": 6,
+      "of": 8
+     },
+     "linesWithChanges": {
+      "sum": 1,
+      "rows": 6,
+      "of": 8
+     },
+     "changesListed": {
+      "sum": 1,
+      "rows": 6,
+      "of": 8
+     },
+     "caught": {
+      "sum": 1,
+      "rows": 6,
+      "of": 8
+     },
+     "unnoticed": {
+      "sum": 0,
+      "rows": 6,
+      "of": 8
+     },
+     "notDeterminable": {
+      "sum": 0,
+      "rows": 6,
+      "of": 8
+     }
+    },
+    "seconds": {
+     "script": {
+      "sum": 11373.276,
+      "rows": 8,
+      "of": 8,
+      "most": 2400.037
+     },
+     "mutants": {
+      "sum": 4618.232,
+      "rows": 7,
+      "of": 8
+     },
+     "failBefore": {
+      "sum": 4129.478,
+      "rows": 6,
+      "of": 8
+     },
+     "receipt": {
+      "sum": 0.05,
+      "rows": 6,
+      "of": 8
+     }
+    },
+    "over446Seconds": {
+     "n": 8,
+     "of": 8
+    },
+    "receiptLines": {
+     "sum": 128,
+     "rows": 6,
+     "of": 6,
+     "most": 34,
+     "over50": {
+      "n": 0,
+      "of": 6
+     }
+    },
+    "failBeforeTwice": {
+     "ran": {
+      "n": 3,
+      "of": 8
+     },
+     "sameBytes": {
+      "n": 3,
+      "of": 3
+     },
+     "differ": {
+      "n": 0,
+      "of": 3
+     },
+     "notCompared": {
+      "n": 0,
+      "of": 3
+     },
+     "didNotEndInItsLimit": {
+      "n": 0,
+      "of": 3
+     },
+     "wroteNoOutput": {
+      "n": 0,
+      "of": 3
+     },
+     "outputUnreadable": {
+      "n": 0,
+      "of": 3
+     }
+    }
+   },
+   "withoutBuiltAgainst": {
+    "rows": 8,
+    "receipt": {
+     "n": 6,
+     "of": 8
+    },
+    "noReceipt": {
+     "n": 2,
+     "of": 8,
+     "atTheLimit": {
+      "n": 2,
+      "of": 8
+     },
+     "byStatus": {},
+     "reasons": {
+      "the checks did not end in 40 minutes": {
+       "n": 2,
+       "of": 8
+      }
+     }
+    },
+    "failBefore": {
+     "rowsWithAnOutput": {
+      "n": 6,
+      "of": 8
+     },
+     "verdicts": {
+      "noTestNotices": {
+       "rows": {
+        "n": 3,
+        "of": 6
+       },
+       "reasons": {
+        "(none given)": {
+         "n": 3,
+         "of": 3
+        }
+       }
+      },
+      "testsNotice": {
+       "rows": {
+        "n": 3,
+        "of": 6
+       },
+       "reasons": {
+        "(none given)": {
+         "n": 3,
+         "of": 3
+        }
+       }
+      }
+     },
+     "testsNamed": {
+      "sum": 4,
+      "rows": 6,
+      "of": 8
+     },
+     "rowsNamingATest": {
+      "n": 3,
+      "of": 6
+     }
+    },
+    "withEachLineChanged": {
+     "rowsWithCounts": {
+      "n": 6,
+      "of": 8
+     },
+     "linesChanged": {
+      "sum": 85,
+      "rows": 6,
+      "of": 8
+     },
+     "linesWithChanges": {
+      "sum": 1,
+      "rows": 6,
+      "of": 8
+     },
+     "changesListed": {
+      "sum": 1,
+      "rows": 6,
+      "of": 8
+     },
+     "caught": {
+      "sum": 1,
+      "rows": 6,
+      "of": 8
+     },
+     "unnoticed": {
+      "sum": 0,
+      "rows": 6,
+      "of": 8
+     },
+     "notDeterminable": {
+      "sum": 0,
+      "rows": 6,
+      "of": 8
+     }
+    },
+    "seconds": {
+     "script": {
+      "sum": 11373.276,
+      "rows": 8,
+      "of": 8,
+      "most": 2400.037
+     },
+     "mutants": {
+      "sum": 4618.232,
+      "rows": 7,
+      "of": 8
+     },
+     "failBefore": {
+      "sum": 4129.478,
+      "rows": 6,
+      "of": 8
+     },
+     "receipt": {
+      "sum": 0.05,
+      "rows": 6,
+      "of": 8
+     }
+    },
+    "over446Seconds": {
+     "n": 8,
+     "of": 8
+    },
+    "receiptLines": {
+     "sum": 128,
+     "rows": 6,
+     "of": 6,
+     "most": 34,
+     "over50": {
+      "n": 0,
+      "of": 6
+     }
+    },
+    "failBeforeTwice": {
+     "ran": {
+      "n": 3,
+      "of": 8
+     },
+     "sameBytes": {
+      "n": 3,
+      "of": 3
+     },
+     "differ": {
+      "n": 0,
+      "of": 3
+     },
+     "notCompared": {
+      "n": 0,
+      "of": 3
+     },
+     "didNotEndInItsLimit": {
+      "n": 0,
+      "of": 3
+     },
+     "wroteNoOutput": {
+      "n": 0,
+      "of": 3
+     },
+     "outputUnreadable": {
+      "n": 0,
+      "of": 3
+     }
+    }
+   }
+  },
+  "swiftlang/swift-markdown": {
+   "all": {
+    "rows": 8,
+    "receipt": {
+     "n": 8,
+     "of": 8
+    },
+    "noReceipt": {
+     "n": 0,
+     "of": 8,
+     "atTheLimit": {
+      "n": 0,
+      "of": 8
+     },
+     "byStatus": {},
+     "reasons": {}
+    },
+    "failBefore": {
+     "rowsWithAnOutput": {
+      "n": 8,
+      "of": 8
+     },
+     "verdicts": {
+      "noTestNotices": {
+       "rows": {
+        "n": 1,
+        "of": 8
+       },
+       "reasons": {
+        "(none given)": {
+         "n": 1,
+         "of": 1
+        }
+       }
+      },
+      "testsNotice": {
+       "rows": {
+        "n": 7,
+        "of": 8
+       },
+       "reasons": {
+        "(none given)": {
+         "n": 7,
+         "of": 7
+        }
+       }
+      }
+     },
+     "testsNamed": {
+      "sum": 11,
+      "rows": 8,
+      "of": 8
+     },
+     "rowsNamingATest": {
+      "n": 7,
+      "of": 8
+     }
+    },
+    "withEachLineChanged": {
+     "rowsWithCounts": {
+      "n": 8,
+      "of": 8
+     },
+     "linesChanged": {
+      "sum": 276,
+      "rows": 8,
+      "of": 8
+     },
+     "linesWithChanges": {
+      "sum": 45,
+      "rows": 8,
+      "of": 8
+     },
+     "changesListed": {
+      "sum": 61,
+      "rows": 8,
+      "of": 8
+     },
+     "caught": {
+      "sum": 40,
+      "rows": 8,
+      "of": 8
+     },
+     "unnoticed": {
+      "sum": 19,
+      "rows": 8,
+      "of": 8
+     },
+     "notDeterminable": {
+      "sum": 2,
+      "rows": 8,
+      "of": 8
+     }
+    },
+    "seconds": {
+     "script": {
+      "sum": 1142.335,
+      "rows": 8,
+      "of": 8,
+      "most": 268.463
+     },
+     "mutants": {
+      "sum": 544.132,
+      "rows": 8,
+      "of": 8
+     },
+     "failBefore": {
+      "sum": 598.132,
+      "rows": 8,
+      "of": 8
+     },
+     "receipt": {
+      "sum": 0.066,
+      "rows": 8,
+      "of": 8
+     }
+    },
+    "over446Seconds": {
+     "n": 0,
+     "of": 8
+    },
+    "receiptLines": {
+     "sum": 307,
+     "rows": 8,
+     "of": 8,
+     "most": 81,
+     "over50": {
+      "n": 1,
+      "of": 8
+     }
+    },
+    "failBeforeTwice": {
+     "ran": {
+      "n": 7,
+      "of": 8
+     },
+     "sameBytes": {
+      "n": 7,
+      "of": 7
+     },
+     "differ": {
+      "n": 0,
+      "of": 7
+     },
+     "notCompared": {
+      "n": 0,
+      "of": 7
+     },
+     "didNotEndInItsLimit": {
+      "n": 0,
+      "of": 7
+     },
+     "wroteNoOutput": {
+      "n": 0,
+      "of": 7
+     },
+     "outputUnreadable": {
+      "n": 0,
+      "of": 7
+     }
+    }
+   },
+   "withoutBuiltAgainst": {
+    "rows": 1,
+    "receipt": {
+     "n": 1,
+     "of": 1
+    },
+    "noReceipt": {
+     "n": 0,
+     "of": 1,
+     "atTheLimit": {
+      "n": 0,
+      "of": 1
+     },
+     "byStatus": {},
+     "reasons": {}
+    },
+    "failBefore": {
+     "rowsWithAnOutput": {
+      "n": 1,
+      "of": 1
+     },
+     "verdicts": {
+      "noTestNotices": {
+       "rows": {
+        "n": 1,
+        "of": 1
+       },
+       "reasons": {
+        "(none given)": {
+         "n": 1,
+         "of": 1
+        }
+       }
+      }
+     },
+     "testsNamed": {
+      "sum": 0,
+      "rows": 1,
+      "of": 1
+     },
+     "rowsNamingATest": {
+      "n": 0,
+      "of": 1
+     }
+    },
+    "withEachLineChanged": {
+     "rowsWithCounts": {
+      "n": 1,
+      "of": 1
+     },
+     "linesChanged": {
+      "sum": 1,
+      "rows": 1,
+      "of": 1
+     },
+     "linesWithChanges": {
+      "sum": 0,
+      "rows": 1,
+      "of": 1
+     },
+     "changesListed": {
+      "sum": 0,
+      "rows": 1,
+      "of": 1
+     },
+     "caught": {
+      "sum": 0,
+      "rows": 1,
+      "of": 1
+     },
+     "unnoticed": {
+      "sum": 0,
+      "rows": 1,
+      "of": 1
+     },
+     "notDeterminable": {
+      "sum": 0,
+      "rows": 1,
+      "of": 1
+     }
+    },
+    "seconds": {
+     "script": {
+      "sum": 99.142,
+      "rows": 1,
+      "of": 1,
+      "most": 99.142
+     },
+     "mutants": {
+      "sum": 25.211,
+      "rows": 1,
+      "of": 1
+     },
+     "failBefore": {
+      "sum": 73.921,
+      "rows": 1,
+      "of": 1
+     },
+     "receipt": {
+      "sum": 0.009,
+      "rows": 1,
+      "of": 1
+     }
+    },
+    "over446Seconds": {
+     "n": 0,
+     "of": 1
+    },
+    "receiptLines": {
+     "sum": 17,
+     "rows": 1,
+     "of": 1,
+     "most": 17,
+     "over50": {
+      "n": 0,
+      "of": 1
+     }
+    },
+    "failBeforeTwice": {
+     "ran": {
+      "n": 0,
+      "of": 1
+     },
+     "sameBytes": {
+      "n": 0,
+      "of": 0
+     },
+     "differ": {
+      "n": 0,
+      "of": 0
+     },
+     "notCompared": {
+      "n": 0,
+      "of": 0
+     },
+     "didNotEndInItsLimit": {
+      "n": 0,
+      "of": 0
+     },
+     "wroteNoOutput": {
+      "n": 0,
+      "of": 0
+     },
+     "outputUnreadable": {
+      "n": 0,
+      "of": 0
+     }
+    }
+   }
+  }
+ },
+ "phase0BesideFailBefore": [
+  {
+   "row": 1,
+   "package": "apple/swift-argument-parser",
+   "pullRequest": 977,
+   "phase0Category": "C",
+   "failBefore": "doesNotBuildWithoutIt",
+   "failBeforeTestsNamed": 0
+  },
+  {
+   "row": 3,
+   "package": "swiftlang/swift-markdown",
+   "pullRequest": 298,
+   "phase0Category": "A",
+   "failBefore": "testsNotice",
+   "failBeforeTestsNamed": 1
+  },
+  {
+   "row": 4,
+   "package": "apple/swift-argument-parser",
+   "pullRequest": 966,
+   "phase0Category": "A",
+   "failBefore": "testsNotice",
+   "failBeforeTestsNamed": 3
+  },
+  {
+   "row": 6,
+   "package": "swiftlang/swift-markdown",
+   "pullRequest": 259,
+   "phase0Category": "A",
+   "failBefore": "testsNotice",
+   "failBeforeTestsNamed": 3
+  },
+  {
+   "row": 7,
+   "package": "apple/swift-argument-parser",
+   "pullRequest": 970,
+   "phase0Category": "A",
+   "failBefore": "testsNotice",
+   "failBeforeTestsNamed": 1
+  },
+  {
+   "row": 9,
+   "package": "swiftlang/swift-markdown",
+   "pullRequest": 280,
+   "phase0Category": "A",
+   "failBefore": "testsNotice",
+   "failBeforeTestsNamed": 1
+  },
+  {
+   "row": 10,
+   "package": "apple/swift-argument-parser",
+   "pullRequest": 964,
+   "phase0Category": "C",
+   "failBefore": "notDeterminable",
+   "failBeforeTestsNamed": 0
+  },
+  {
+   "row": 13,
+   "package": "apple/swift-argument-parser",
+   "pullRequest": 961,
+   "phase0Category": "A",
+   "failBefore": "testsNotice",
+   "failBeforeTestsNamed": 2
+  },
+  {
+   "row": 15,
+   "package": "swiftlang/swift-markdown",
+   "pullRequest": 276,
+   "phase0Category": "A2",
+   "failBefore": "testsNotice",
+   "failBeforeTestsNamed": 2
+  },
+  {
+   "row": 18,
+   "package": "swiftlang/swift-markdown",
+   "pullRequest": 274,
+   "phase0Category": "A",
+   "failBefore": "testsNotice",
+   "failBeforeTestsNamed": 1
+  },
+  {
+   "row": 19,
+   "package": "apple/swift-argument-parser",
+   "pullRequest": 949,
+   "phase0Category": "C",
+   "failBefore": "notDeterminable",
+   "failBeforeTestsNamed": 0
+  },
+  {
+   "row": 21,
+   "package": "swiftlang/swift-markdown",
+   "pullRequest": 272,
+   "phase0Category": "A2",
+   "failBefore": "testsNotice",
+   "failBeforeTestsNamed": 1
+  },
+  {
+   "row": 24,
+   "package": "swiftlang/swift-markdown",
+   "pullRequest": 250,
+   "phase0Category": "A2",
+   "failBefore": "testsNotice",
+   "failBeforeTestsNamed": 2
+  }
+ ],
+ "starts": {
+  "starts": 37,
+  "withoutAnOutcome": {
+   "n": 0,
+   "of": 37
+  },
+  "causes": {},
+  "rowsWithoutAnOutcomeOnce": []
+ }
+}

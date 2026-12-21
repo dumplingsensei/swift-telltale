@@ -1,0 +1,62 @@
+{
+  "commit" : "21679ba36538a71e1aa93179bd86ba220938549d",
+  "mergeBase" : "4f129fc95c3a09ba048b10f89e83ae9c6fb107b9",
+  "schema" : "telltale.receipt/2",
+  "testArguments" : [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections"
+  ],
+  "withEachLineChanged" : {
+    "coverageRead" : false,
+    "judged" : true,
+    "lines" : {
+      "blankOrComment" : 3,
+      "changed" : 4,
+      "notDeterminable" : 0,
+      "proven" : 1,
+      "unnoticed" : 0,
+      "withMutants" : 1,
+      "withoutMutants" : 0
+    },
+    "mutants" : {
+      "killed" : 1,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 1
+    },
+    "notDeterminable" : [
+
+    ],
+    "proven" : [
+      {
+        "line" : 139,
+        "path" : "Sources/TrailingElementsModule/TrailingPadding.swift"
+      }
+    ],
+    "unnoticed" : [
+
+    ]
+  },
+  "withoutTheChange" : {
+    "buildErrors" : [
+
+    ],
+    "filesKept" : 1,
+    "filesKeptOfNoTarget" : [
+
+    ],
+    "filesUndone" : 1,
+    "result" : "testsNotice",
+    "tests" : {
+      "failWithoutIt" : [
+        "TrailingElementsTests.TrailingElementsTests/paddingOnStackReleasesHeader()",
+        "TrailingElementsTests.TrailingElementsTests/paddingOnStackReleasesHeaderWhenBodyThrows()"
+      ],
+      "notReportedWithoutIt" : 0,
+      "passedWithTheChange" : 1273,
+      "withTheChange" : 1273
+    }
+  }
+}

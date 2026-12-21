@@ -1,0 +1,33 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "94101dff80977c3a7e4fbb0985f23070b54b9153",
+  "filesKept" : [
+    {
+      "path" : "Utils/Debugger/formatter_bytecode.py",
+      "why" : "noTarget"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/BasicContainers/RigidArray/RigidArray+Formatter.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "1d88aabaa01d2e32edc86cf9cbaaf53b13a2ab49",
+  "result" : "noTestNotices",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections"
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 1256,
+    "withTheChange" : 1256
+  }
+}

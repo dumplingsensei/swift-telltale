@@ -1,0 +1,280 @@
+{
+ "package": "swiftlang/swift-markdown",
+ "asked": "2026-12-13T08:24:24Z",
+ "defaultBranch": "main",
+ "defaultBranchCommit": "ea1d88be47afe8a731b3971d7b3fb7a3a6db1a5a",
+ "defaultBranchCommitInTheClone": "ea1d88be47afe8a731b3971d7b3fb7a3a6db1a5a",
+ "pullRequests": [
+  {
+   "number": 298,
+   "mergedAt": "2026-11-02T17:55:38Z",
+   "baseRefName": "main",
+   "mergeCommit": "ea1d88be47afe8a731b3971d7b3fb7a3a6db1a5a",
+   "changedFiles": 2,
+   "files": [
+    {
+     "filename": "Sources/Markdown/Walker/Walkers/HTMLFormatter.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/MarkdownTests/Visitors/HTMLFormatterTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 293,
+   "mergedAt": "2026-09-24T14:56:51Z",
+   "baseRefName": "main",
+   "mergeCommit": "392b73b858efe3dacec0e8a91c6e7fd19af0bb98",
+   "changedFiles": 1,
+   "files": [
+    {
+     "filename": "CMakeLists.txt",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 292,
+   "mergedAt": "2026-09-08T18:04:40Z",
+   "baseRefName": "main",
+   "mergeCommit": "75e3df1d7b664ef3c96595de36c243b98599b3bc",
+   "changedFiles": 1,
+   "files": [
+    {
+     "filename": "cmake/modules/SwiftSupport.cmake",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 281,
+   "mergedAt": "2026-07-06T17:36:52Z",
+   "baseRefName": "main",
+   "mergeCommit": "27b7fc1a19068bcea3d2072db0ce86360d1400ed",
+   "changedFiles": 1,
+   "files": [
+    {
+     "filename": "cmake/modules/CMakeLists.txt",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 259,
+   "mergedAt": "2026-07-03T23:41:47Z",
+   "baseRefName": "main",
+   "mergeCommit": "f339d8afd712d1e2e207719b163d2003f7a91a36",
+   "changedFiles": 2,
+   "files": [
+    {
+     "filename": "Sources/Markdown/Parser/CommonMarkConverter.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/MarkdownTests/Parsing/BacktickTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 280,
+   "mergedAt": "2026-07-01T13:07:57Z",
+   "baseRefName": "main",
+   "mergeCommit": "2020df0a84f75ff054ad9ea7ce1f1025be6b9dbf",
+   "changedFiles": 2,
+   "files": [
+    {
+     "filename": "Sources/Markdown/Walker/Walkers/HTMLFormatter.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/MarkdownTests/Visitors/HTMLFormatterTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 278,
+   "mergedAt": "2026-06-22T09:06:40Z",
+   "baseRefName": "main",
+   "mergeCommit": "07ebc9c071b22a5d021031b798c3a84b76281213",
+   "changedFiles": 1,
+   "files": [
+    {
+     "filename": "Sources/Markdown/Interpretive Nodes/Aside.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 276,
+   "mergedAt": "2026-06-22T08:08:06Z",
+   "baseRefName": "main",
+   "mergeCommit": "e446400ae87c29ea5462a76073ba52cd2bca8537",
+   "changedFiles": 4,
+   "files": [
+    {
+     "filename": "Sources/Markdown/Base/RawMarkup.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/Markdown/Parser/CommonMarkConverter.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/MarkdownTests/Base/RawMarkupTests.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/MarkdownTests/Parsing/CommonMarkConverterTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 274,
+   "mergedAt": "2026-06-09T13:32:46Z",
+   "baseRefName": "main",
+   "mergeCommit": "4661b550c55abde97d14e35b89e094084669f40a",
+   "changedFiles": 2,
+   "files": [
+    {
+     "filename": "Sources/Markdown/Walker/Walkers/HTMLFormatter.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/MarkdownTests/Visitors/HTMLFormatterTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 272,
+   "mergedAt": "2026-06-02T14:10:00Z",
+   "baseRefName": "main",
+   "mergeCommit": "9b43984b12577548051064599c0b426d95ec4ef8",
+   "changedFiles": 2,
+   "files": [
+    {
+     "filename": "Sources/Markdown/Interpretive Nodes/Aside.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/MarkdownTests/Interpretive Nodes/AsideTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 267,
+   "mergedAt": "2026-05-07T20:30:54Z",
+   "baseRefName": "main",
+   "mergeCommit": "ba1fbd1b242972b9aa79a3d1f213b5eed2e84921",
+   "changedFiles": 2,
+   "files": [
+    {
+     "filename": "Package.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Package@swift-5.7.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 266,
+   "mergedAt": "2026-05-07T19:45:01Z",
+   "baseRefName": "main",
+   "mergeCommit": "01409d2e9b8564d355ffd367c5a80385f3ff5474",
+   "changedFiles": 2,
+   "files": [
+    {
+     "filename": "Package.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Package@swift-5.7.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 257,
+   "mergedAt": "2026-01-27T06:20:22Z",
+   "baseRefName": "main",
+   "mergeCommit": "55d66d9a9e8d4fd3f48d111b0d437e82fe451903",
+   "changedFiles": 1,
+   "files": [
+    {
+     "filename": ".github/CODEOWNERS",
+     "status": "added"
+    }
+   ]
+  },
+  {
+   "number": 250,
+   "mergedAt": "2025-11-17T16:05:22Z",
+   "baseRefName": "main",
+   "mergeCommit": "b2135f426fca19029430fbf26564e953b2d0f3d3",
+   "changedFiles": 2,
+   "files": [
+    {
+     "filename": "Sources/Markdown/Walker/Walkers/MarkupFormatter.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/MarkdownTests/Visitors/MarkupFormatterTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 249,
+   "mergedAt": "2025-11-05T23:54:25Z",
+   "baseRefName": "main",
+   "mergeCommit": "f7a559ec0d1f4a6a31b82187b5cdf97c632f68f6",
+   "changedFiles": 2,
+   "files": [
+    {
+     "filename": "Sources/Markdown/Walker/Walkers/MarkupFormatter.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/MarkdownTests/Visitors/MarkupFormatterTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 248,
+   "mergedAt": "2025-10-30T16:01:36Z",
+   "baseRefName": "main",
+   "mergeCommit": "679b5310afb846d975e1fed73739b9f7046887c1",
+   "changedFiles": 2
+  },
+  {
+   "number": 237,
+   "mergedAt": "2025-10-29T23:01:07Z",
+   "baseRefName": "main",
+   "mergeCommit": "3bc74b6014cc5219fa704cee144aa43cba2926e4",
+   "changedFiles": 2
+  },
+  {
+   "number": 245,
+   "mergedAt": "2025-09-25T22:23:59Z",
+   "baseRefName": "main",
+   "mergeCommit": "0186e808140db5eb5ba9b052e86fbe15b88f7975",
+   "changedFiles": 2
+  },
+  {
+   "number": 240,
+   "mergedAt": "2025-09-17T14:33:21Z",
+   "baseRefName": "main",
+   "mergeCommit": "8ad5dcc94ee06c835152f183898464b6a068d6cd",
+   "changedFiles": 1
+  }
+ ]
+}

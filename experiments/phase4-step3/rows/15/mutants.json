@@ -1,0 +1,1022 @@
+{
+  "attempts" : [
+    {
+      "ended" : "ran",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "sameInInstrumentedBuild" : true,
+    "skipped" : 0,
+    "tests" : 307
+  },
+  "commit" : "e446400ae87c29ea5462a76073ba52cd2bca8537",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 44,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 252,
+      "changedInTestFiles" : 120,
+      "withMutants" : 38,
+      "withoutMutants" : 170
+    },
+    "mutants" : {
+      "killed" : 33,
+      "notDeterminable" : 2,
+      "notReached" : 0,
+      "survived" : 17,
+      "testedButNotReported" : 20,
+      "total" : 52
+    }
+  },
+  "coverage" : {
+    "filesNotUsed" : [
+
+    ],
+    "read" : true
+  },
+  "files" : [
+    {
+      "changedLines" : 35,
+      "lines" : [
+        {
+          "line" : 175,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "workStack.append(elements[i])",
+              "blockEntered" : true,
+              "column" : 46,
+              "mutationOperator" : "RemoveSideEffects",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "workStack.append(elements[i])"
+        },
+        {
+          "line" : 177,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "elements.deinitialize(count: header.childCount)",
+              "blockEntered" : true,
+              "column" : 60,
+              "mutationOperator" : "RemoveSideEffects",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            }
+          ],
+          "text" : "elements.deinitialize(count: header.childCount)"
+        },
+        {
+          "line" : 178,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "self.withUnsafeMutablePointerToElements { elements in // Retain children on a heap-allocated work stack before // deinitializing the tail allocation. Without this, releasing a // uniquely referenced child would immediately enter its deinit, // recursively cascading through the tree and potentially // overflowing the call stack for deeply nested markup. for i in 0..<header.childCount { workStack.append(elements[i]) } elements.deinitialize(count: header.childCount) }",
+              "blockEntered" : true,
+              "column" : 10,
+              "mutationOperator" : "RemoveSideEffects",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            }
+          ],
+          "text" : "}"
+        },
+        {
+          "line" : 181,
+          "mutants" : [
+            {
+              "after" : "!(isKnownUniquelyReferenced(&node))",
+              "before" : "isKnownUniquelyReferenced(&node)",
+              "blockEntered" : true,
+              "column" : 19,
+              "mutationOperator" : "NegateConditional",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "guard isKnownUniquelyReferenced(&node) else {"
+        },
+        {
+          "line" : 187,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "workStack.append(elements[i])",
+              "blockEntered" : true,
+              "column" : 50,
+              "mutationOperator" : "RemoveSideEffects",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "workStack.append(elements[i])"
+        },
+        {
+          "line" : 189,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "elements.deinitialize(count: node.header.childCount)",
+              "blockEntered" : true,
+              "column" : 69,
+              "mutationOperator" : "RemoveSideEffects",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            }
+          ],
+          "text" : "elements.deinitialize(count: node.header.childCount)"
+        },
+        {
+          "line" : 190,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "node.withUnsafeMutablePointerToElements { elements in for i in 0..<node.header.childCount { workStack.append(elements[i]) } elements.deinitialize(count: node.header.childCount) }",
+              "blockEntered" : true,
+              "column" : 14,
+              "mutationOperator" : "RemoveSideEffects",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            }
+          ],
+          "text" : "}"
+        },
+        {
+          "line" : 199,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "node.withUnsafeMutablePointerToHeader { headerPtr in headerPtr.pointee = RawMarkupHeader( data: node.header.data, childCount: 0, subtreeCount: node.header.subtreeCount, parsedRange: node.header.parsedRange ) }",
+              "blockEntered" : true,
+              "column" : 14,
+              "mutationOperator" : "RemoveSideEffects",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "}"
+        }
+      ],
+      "linesWithoutMutants" : [
+        [
+          165,
+          165
+        ],
+        [
+          167,
+          167
+        ],
+        [
+          174,
+          174
+        ],
+        [
+          176,
+          176
+        ],
+        [
+          180,
+          180
+        ],
+        [
+          182,
+          183
+        ],
+        [
+          185,
+          186
+        ],
+        [
+          188,
+          188
+        ],
+        [
+          192,
+          198
+        ]
+      ],
+      "path" : "Sources/Markdown/Base/RawMarkup.swift"
+    },
+    {
+      "changedLines" : 217,
+      "lines" : [
+        {
+          "line" : 81,
+          "mutants" : [
+            {
+              "after" : "false",
+              "before" : "true",
+              "blockEntered" : true,
+              "column" : 20,
+              "mutationOperator" : "FlipBooleanLiteral",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "return true"
+        },
+        {
+          "line" : 83,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "false",
+              "blockEntered" : true,
+              "column" : 20,
+              "mutationOperator" : "FlipBooleanLiteral",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "return false"
+        },
+        {
+          "line" : 221,
+          "mutants" : [
+            {
+              "after" : "language.isEmpty ? language :  nil",
+              "before" : "language.isEmpty ? nil : language",
+              "blockEntered" : true,
+              "column" : 108,
+              "mutationOperator" : "SwapTernary",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "return .codeBlock(parsedRange: parsedRange, code: code, language: language.isEmpty ? nil : language)"
+        },
+        {
+          "line" : 322,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "state.event == CMARK_EVENT_EXIT",
+              "blockEntered" : true,
+              "column" : 22,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "false",
+              "before" : "state.event == CMARK_EVENT_EXIT",
+              "blockEntered" : true,
+              "column" : 53,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "precondition(state.event == CMARK_EVENT_EXIT, \"Expected EXIT event when closing a container node.\")"
+        },
+        {
+          "line" : 323,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "state.nodeType == frame.nodeType",
+              "blockEntered" : true,
+              "column" : 22,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "false",
+              "before" : "state.nodeType == frame.nodeType",
+              "blockEntered" : true,
+              "column" : 54,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "precondition(state.nodeType == frame.nodeType, \"MarkupConverterState nodeType does not match the frame being closed.\")"
+        },
+        {
+          "line" : 362,
+          "mutants" : [
+            {
+              "after" : "destination.isEmpty ? destination :  nil",
+              "before" : "destination.isEmpty ? nil : destination",
+              "blockEntered" : true,
+              "column" : 78,
+              "mutationOperator" : "SwapTernary",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "title.isEmpty ? title :  nil",
+              "before" : "title.isEmpty ? nil : title",
+              "blockEntered" : true,
+              "column" : 114,
+              "mutationOperator" : "SwapTernary",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "return .link(destination: destination.isEmpty ? nil : destination, title: title.isEmpty ? nil : title, parsedRange: parsedRange, children)"
+        },
+        {
+          "line" : 366,
+          "mutants" : [
+            {
+              "after" : "source.isEmpty ? source :  nil",
+              "before" : "source.isEmpty ? nil : source",
+              "blockEntered" : true,
+              "column" : 64,
+              "mutationOperator" : "SwapTernary",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "title.isEmpty ? title :  nil",
+              "before" : "title.isEmpty ? nil : title",
+              "blockEntered" : true,
+              "column" : 100,
+              "mutationOperator" : "SwapTernary",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "return .image(source: source.isEmpty ? nil : source, title: title.isEmpty ? nil : title, parsedRange: parsedRange, children)"
+        },
+        {
+          "line" : 370,
+          "mutants" : [
+            {
+              "after" : "cmark_gfm_extensions_get_tasklist_item_checked(node) ? .unchecked :  .checked",
+              "before" : "cmark_gfm_extensions_get_tasklist_item_checked(node) ? .checked : .unchecked",
+              "blockEntered" : true,
+              "column" : 114,
+              "mutationOperator" : "SwapTernary",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "let checkbox: Checkbox = cmark_gfm_extensions_get_tasklist_item_checked(node) ? .checked : .unchecked"
+        },
+        {
+          "line" : 377,
+          "mutants" : [
+            {
+              "after" : "nil",
+              "before" : ".left",
+              "blockEntered" : true,
+              "column" : 34,
+              "mutationOperator" : "ReplaceReturnValue",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "case \"l\": return .left"
+        },
+        {
+          "line" : 378,
+          "mutants" : [
+            {
+              "after" : "nil",
+              "before" : ".right",
+              "blockEntered" : true,
+              "column" : 34,
+              "mutationOperator" : "ReplaceReturnValue",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "case \"r\": return .right"
+        },
+        {
+          "line" : 379,
+          "mutants" : [
+            {
+              "after" : "nil",
+              "before" : ".center",
+              "blockEntered" : true,
+              "column" : 34,
+              "mutationOperator" : "ReplaceReturnValue",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "case \"c\": return .center"
+        },
+        {
+          "line" : 395,
+          "mutants" : [
+            {
+              "after" : "!(mutableChildren.isEmpty)",
+              "before" : "mutableChildren.isEmpty",
+              "blockEntered" : true,
+              "column" : 16,
+              "mutationOperator" : "NegateConditional",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "if mutableChildren.isEmpty {"
+        },
+        {
+          "line" : 396,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "state.pendingTableBody == nil",
+              "blockEntered" : true,
+              "column" : 30,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "false",
+              "before" : "state.pendingTableBody == nil",
+              "blockEntered" : true,
+              "column" : 59,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "precondition(state.pendingTableBody == nil)"
+        },
+        {
+          "line" : 434,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "false",
+              "blockEntered" : true,
+              "column" : 163,
+              "mutationOperator" : "FlipBooleanLiteral",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            }
+          ],
+          "text" : "var state = MarkupConverterState(source: source, iterator: cmark_iter_new(rawDocument), event: CMARK_EVENT_NONE, node: nil, options: options, headerSeen: false, pendingTableBody: nil).next()"
+        },
+        {
+          "line" : 436,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "state.event == CMARK_EVENT_ENTER",
+              "blockEntered" : true,
+              "column" : 22,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "false",
+              "before" : "state.event == CMARK_EVENT_ENTER",
+              "blockEntered" : true,
+              "column" : 54,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "precondition(state.event == CMARK_EVENT_ENTER)"
+        },
+        {
+          "line" : 437,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "state.nodeType == .document",
+              "blockEntered" : true,
+              "column" : 22,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "false",
+              "before" : "state.nodeType == .document",
+              "blockEntered" : true,
+              "column" : 49,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "precondition(state.nodeType == .document)"
+        },
+        {
+          "line" : 441,
+          "mutants" : [
+            {
+              "after" : "false",
+              "before" : "state.event != CMARK_EVENT_DONE",
+              "blockEntered" : true,
+              "column" : 46,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "while state.event != CMARK_EVENT_DONE {"
+        },
+        {
+          "line" : 450,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "state.event == CMARK_EVENT_ENTER",
+              "blockEntered" : true,
+              "column" : 16,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "false",
+              "before" : "state.event == CMARK_EVENT_ENTER",
+              "blockEntered" : true,
+              "column" : 48,
+              "detail" : "its test run was stopped at the time limit of 20 s",
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "reason" : "timedOut",
+              "verdict" : "notDeterminable"
+            }
+          ],
+          "text" : "if state.event == CMARK_EVENT_ENTER {"
+        },
+        {
+          "line" : 451,
+          "mutants" : [
+            {
+              "after" : "!(nodeType.isLeaf)",
+              "before" : "nodeType.isLeaf",
+              "blockEntered" : true,
+              "column" : 20,
+              "mutationOperator" : "NegateConditional",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "if nodeType.isLeaf {"
+        },
+        {
+          "line" : 454,
+          "mutants" : [
+            {
+              "after" : "+",
+              "before" : "-",
+              "blockEntered" : true,
+              "column" : 39,
+              "mutationOperator" : "ChangeArithmeticOperator",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "removed line",
+              "before" : "stack[stack.count - 1].children.append(leaf)",
+              "blockEntered" : true,
+              "column" : 65,
+              "mutationOperator" : "RemoveSideEffects",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "stack[stack.count - 1].children.append(leaf)"
+        },
+        {
+          "line" : 456,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "stack.append(ParsingFrame(node: node, nodeType: nodeType, parsedRange: parsedRange))",
+              "blockEntered" : true,
+              "column" : 105,
+              "mutationOperator" : "RemoveSideEffects",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "stack.append(ParsingFrame(node: node, nodeType: nodeType, parsedRange: parsedRange))"
+        },
+        {
+          "line" : 460,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "state.event == CMARK_EVENT_EXIT",
+              "blockEntered" : true,
+              "column" : 23,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "false",
+              "before" : "state.event == CMARK_EVENT_EXIT",
+              "blockEntered" : true,
+              "column" : 54,
+              "detail" : "its test run was stopped at the time limit of 20 s",
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "reason" : "timedOut",
+              "verdict" : "notDeterminable"
+            }
+          ],
+          "text" : "} else if state.event == CMARK_EVENT_EXIT {"
+        },
+        {
+          "line" : 464,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "frame.node == node",
+              "blockEntered" : true,
+              "column" : 30,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "false",
+              "before" : "frame.node == node",
+              "blockEntered" : true,
+              "column" : 48,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "precondition(frame.node == node)"
+        },
+        {
+          "line" : 468,
+          "mutants" : [
+            {
+              "after" : "!(stack.isEmpty)",
+              "before" : "stack.isEmpty",
+              "blockEntered" : true,
+              "column" : 20,
+              "mutationOperator" : "NegateConditional",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "if stack.isEmpty {"
+        },
+        {
+          "line" : 469,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "frame.nodeType == .document",
+              "blockEntered" : true,
+              "column" : 34,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "false",
+              "before" : "frame.nodeType == .document",
+              "blockEntered" : true,
+              "column" : 61,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "precondition(frame.nodeType == .document)"
+        },
+        {
+          "line" : 472,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "cmark_iter_free(iterator)",
+              "blockEntered" : true,
+              "column" : 46,
+              "mutationOperator" : "RemoveSideEffects",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            }
+          ],
+          "text" : "cmark_iter_free(iterator)"
+        },
+        {
+          "line" : 473,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "cmark_node_free(rawDocument)",
+              "blockEntered" : true,
+              "column" : 49,
+              "mutationOperator" : "RemoveSideEffects",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            }
+          ],
+          "text" : "cmark_node_free(rawDocument)"
+        },
+        {
+          "line" : 474,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "cmark_parser_free(parser)",
+              "blockEntered" : true,
+              "column" : 46,
+              "mutationOperator" : "RemoveSideEffects",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            }
+          ],
+          "text" : "cmark_parser_free(parser)"
+        },
+        {
+          "line" : 480,
+          "mutants" : [
+            {
+              "after" : "+",
+              "before" : "-",
+              "blockEntered" : true,
+              "column" : 39,
+              "mutationOperator" : "ChangeArithmeticOperator",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "removed line",
+              "before" : "stack[stack.count - 1].children.append(container)",
+              "blockEntered" : true,
+              "column" : 70,
+              "mutationOperator" : "RemoveSideEffects",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "stack[stack.count - 1].children.append(container)"
+        },
+        {
+          "line" : 481,
+          "mutants" : [
+            {
+              "after" : "true",
+              "before" : "nodeType == .table",
+              "blockEntered" : true,
+              "column" : 63,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            },
+            {
+              "after" : "false",
+              "before" : "nodeType == .table",
+              "blockEntered" : true,
+              "column" : 81,
+              "mutationOperator" : "RelationalOperatorReplacement",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            }
+          ],
+          "text" : "state = state.next(clearPendingTableBody: nodeType == .table)"
+        }
+      ],
+      "linesWithoutMutants" : [
+        [
+          73,
+          73
+        ],
+        [
+          78,
+          80
+        ],
+        [
+          82,
+          82
+        ],
+        [
+          84,
+          85
+        ],
+        [
+          147,
+          147
+        ],
+        [
+          189,
+          189
+        ],
+        [
+          192,
+          192
+        ],
+        [
+          196,
+          196
+        ],
+        [
+          199,
+          199
+        ],
+        [
+          202,
+          202
+        ],
+        [
+          215,
+          215
+        ],
+        [
+          224,
+          224
+        ],
+        [
+          229,
+          229
+        ],
+        [
+          232,
+          232
+        ],
+        [
+          236,
+          236
+        ],
+        [
+          239,
+          239
+        ],
+        [
+          244,
+          244
+        ],
+        [
+          247,
+          247
+        ],
+        [
+          251,
+          251
+        ],
+        [
+          254,
+          254
+        ],
+        [
+          258,
+          258
+        ],
+        [
+          261,
+          261
+        ],
+        [
+          268,
+          268
+        ],
+        [
+          270,
+          270
+        ],
+        [
+          274,
+          274
+        ],
+        [
+          279,
+          279
+        ],
+        [
+          282,
+          282
+        ],
+        [
+          287,
+          287
+        ],
+        [
+          291,
+          313
+        ],
+        [
+          321,
+          321
+        ],
+        [
+          324,
+          326
+        ],
+        [
+          328,
+          342
+        ],
+        [
+          344,
+          361
+        ],
+        [
+          363,
+          365
+        ],
+        [
+          367,
+          369
+        ],
+        [
+          371,
+          376
+        ],
+        [
+          380,
+          382
+        ],
+        [
+          385,
+          386
+        ],
+        [
+          388,
+          393
+        ],
+        [
+          397,
+          412
+        ],
+        [
+          439,
+          439
+        ],
+        [
+          442,
+          445
+        ],
+        [
+          447,
+          448
+        ],
+        [
+          452,
+          453
+        ],
+        [
+          455,
+          455
+        ],
+        [
+          457,
+          458
+        ],
+        [
+          461,
+          461
+        ],
+        [
+          463,
+          463
+        ],
+        [
+          466,
+          466
+        ],
+        [
+          470,
+          470
+        ],
+        [
+          476,
+          477
+        ],
+        [
+          479,
+          479
+        ],
+        [
+          482,
+          484
+        ],
+        [
+          486,
+          486
+        ]
+      ],
+      "path" : "Sources/Markdown/Parser/CommonMarkConverter.swift"
+    }
+  ],
+  "mergeBase" : "4661b550c55abde97d14e35b89e094084669f40a",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+
+  ],
+  "tool" : {
+    "executableSHA256" : "6fa643f53b31eeace9384a9ffbed99f268b128ea6248f463c5d77e392faf9eaa",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407",
+    "version" : "0.1.0"
+  }
+}

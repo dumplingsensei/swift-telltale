@@ -1,0 +1,61 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "53598c34a60f0539b938146e61a8eaa6a9faf824",
+  "filesKept" : [
+    {
+      "path" : "Tests/ArgumentParserExampleTests/CountLinesExampleTests.swift",
+      "why" : "test"
+    },
+    {
+      "path" : "Tests/ArgumentParserExampleTests/MathExampleTests.swift",
+      "why" : "test"
+    },
+    {
+      "path" : "Tests/ArgumentParserExampleTests/RepeatExampleTests.swift",
+      "why" : "test"
+    },
+    {
+      "path" : "Tests/ArgumentParserExampleTests/RollDiceExampleTests.swift",
+      "why" : "test"
+    },
+    {
+      "path" : "Tests/ArgumentParserExampleTests/Snapshots/mathBashCompletionScript().bash",
+      "why" : "test"
+    },
+    {
+      "path" : "Tests/ArgumentParserExampleTests/Snapshots/mathFishCompletionScript().fish",
+      "why" : "test"
+    },
+    {
+      "path" : "Tests/ArgumentParserExampleTests/Snapshots/mathZshCompletionScript().zsh",
+      "why" : "test"
+    },
+    {
+      "path" : "Tests/ArgumentParserUnitTests/HelpGenerationTests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "724b87a036978725475a0ea468adcf789389d54f",
+  "reason" : "the change touches Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting+Tags.swift, which is no test target's, and it names XCTest or Testing in an import, as test code does (2 of the 2 files to undo are such). Undone, it could make other tests of those that are kept, so the two runs would not be known to be of the same tests",
+  "result" : "notDeterminable",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 563,
+    "withTheChange" : 563
+  }
+}

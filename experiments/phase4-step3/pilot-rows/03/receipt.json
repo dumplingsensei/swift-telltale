@@ -1,0 +1,121 @@
+{
+  "commit" : "f7a559ec0d1f4a6a31b82187b5cdf97c632f68f6",
+  "mergeBase" : "679b5310afb846d975e1fed73739b9f7046887c1",
+  "schema" : "telltale.receipt/2",
+  "testArguments" : [
+
+  ],
+  "withEachLineChanged" : {
+    "coverageRead" : true,
+    "judged" : true,
+    "lines" : {
+      "blankOrComment" : 13,
+      "changed" : 48,
+      "notDeterminable" : 0,
+      "proven" : 12,
+      "unnoticed" : 1,
+      "withMutants" : 13,
+      "withoutMutants" : 22
+    },
+    "mutants" : {
+      "killed" : 20,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 1,
+      "testedButNotReported" : 9,
+      "total" : 21
+    },
+    "notDeterminable" : [
+
+    ],
+    "proven" : [
+      {
+        "line" : 43,
+        "path" : "Sources/Markdown/Walker/Walkers/MarkupFormatter.swift"
+      },
+      {
+        "line" : 48,
+        "path" : "Sources/Markdown/Walker/Walkers/MarkupFormatter.swift"
+      },
+      {
+        "line" : 49,
+        "path" : "Sources/Markdown/Walker/Walkers/MarkupFormatter.swift"
+      },
+      {
+        "line" : 1209,
+        "path" : "Sources/Markdown/Walker/Walkers/MarkupFormatter.swift"
+      },
+      {
+        "line" : 1210,
+        "path" : "Sources/Markdown/Walker/Walkers/MarkupFormatter.swift"
+      },
+      {
+        "line" : 1214,
+        "path" : "Sources/Markdown/Walker/Walkers/MarkupFormatter.swift"
+      },
+      {
+        "line" : 1215,
+        "path" : "Sources/Markdown/Walker/Walkers/MarkupFormatter.swift"
+      },
+      {
+        "line" : 1219,
+        "path" : "Sources/Markdown/Walker/Walkers/MarkupFormatter.swift"
+      },
+      {
+        "line" : 1225,
+        "path" : "Sources/Markdown/Walker/Walkers/MarkupFormatter.swift"
+      },
+      {
+        "line" : 1231,
+        "path" : "Sources/Markdown/Walker/Walkers/MarkupFormatter.swift"
+      },
+      {
+        "line" : 1237,
+        "path" : "Sources/Markdown/Walker/Walkers/MarkupFormatter.swift"
+      },
+      {
+        "line" : 1244,
+        "path" : "Sources/Markdown/Walker/Walkers/MarkupFormatter.swift"
+      }
+    ],
+    "unnoticed" : [
+      {
+        "changes" : [
+          {
+            "after" : "!=",
+            "before" : ">",
+            "blockEntered" : true,
+            "column" : 41,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 39,
+        "path" : "Sources/Markdown/Walker/Walkers/MarkupFormatter.swift",
+        "text" : "guard let parent, indexInParent > 0 else {"
+      }
+    ]
+  },
+  "withoutTheChange" : {
+    "buildErrors" : [
+      "Tests/MarkdownTests/Visitors/MarkupFormatterTests.swift:1642: extra argument 'adjacentDoxygenCommandsSpacing' in call",
+      "Tests/MarkdownTests/Visitors/MarkupFormatterTests.swift:1642: cannot infer contextual base in reference to member 'singleNewline'",
+      "Tests/MarkdownTests/Visitors/MarkupFormatterTests.swift:1671: extra argument 'adjacentDoxygenCommandsSpacing' in call",
+      "Tests/MarkdownTests/Visitors/MarkupFormatterTests.swift:1671: cannot infer contextual base in reference to member 'separateParagraphs'"
+    ],
+    "filesKept" : 1,
+    "filesKeptOfNoTarget" : [
+
+    ],
+    "filesUndone" : 1,
+    "result" : "doesNotBuildWithoutIt",
+    "tests" : {
+      "failWithoutIt" : [
+
+      ],
+      "notReportedWithoutIt" : 295,
+      "passedWithTheChange" : 295,
+      "withTheChange" : 295
+    }
+  }
+}

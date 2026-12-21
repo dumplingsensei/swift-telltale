@@ -1,0 +1,59 @@
+{
+  "commit" : "714b140bb9ecf46bddb42ba35747a0522c1349f7",
+  "mergeBase" : "efd239f0055b3d6b6cc122a786c46a0ea8d0235b",
+  "schema" : "telltale.receipt/2",
+  "testArguments" : [
+
+  ],
+  "withEachLineChanged" : {
+    "coverageRead" : false,
+    "judged" : true,
+    "lines" : {
+      "blankOrComment" : 0,
+      "changed" : 7,
+      "notDeterminable" : 0,
+      "proven" : 0,
+      "unnoticed" : 0,
+      "withMutants" : 0,
+      "withoutMutants" : 7
+    },
+    "mutants" : {
+      "killed" : 0,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 0
+    },
+    "notDeterminable" : [
+
+    ],
+    "proven" : [
+
+    ],
+    "unnoticed" : [
+
+    ]
+  },
+  "withoutTheChange" : {
+    "buildErrors" : [
+
+    ],
+    "filesKept" : 6,
+    "filesKeptOfNoTarget" : [
+
+    ],
+    "filesUndone" : 1,
+    "result" : "testsNotice",
+    "tests" : {
+      "failWithoutIt" : [
+        "ArgumentParserExampleTests.MathExampleTests/mathFishCompletionScript()",
+        "ArgumentParserUnitTests.SerializedTests.CompletionScriptTests/base_Fish()",
+        "ArgumentParserUnitTests.SerializedTests.DefaultAsFlagCompletionTests/defaultAsFlagCompletion_Fish()"
+      ],
+      "notReportedWithoutIt" : 0,
+      "passedWithTheChange" : 572,
+      "withTheChange" : 572
+    }
+  }
+}

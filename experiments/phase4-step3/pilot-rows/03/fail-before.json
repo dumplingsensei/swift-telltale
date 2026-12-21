@@ -1,0 +1,35 @@
+{
+  "buildErrors" : [
+    "Tests/MarkdownTests/Visitors/MarkupFormatterTests.swift:1642: extra argument 'adjacentDoxygenCommandsSpacing' in call",
+    "Tests/MarkdownTests/Visitors/MarkupFormatterTests.swift:1642: cannot infer contextual base in reference to member 'singleNewline'",
+    "Tests/MarkdownTests/Visitors/MarkupFormatterTests.swift:1671: extra argument 'adjacentDoxygenCommandsSpacing' in call",
+    "Tests/MarkdownTests/Visitors/MarkupFormatterTests.swift:1671: cannot infer contextual base in reference to member 'separateParagraphs'"
+  ],
+  "commit" : "f7a559ec0d1f4a6a31b82187b5cdf97c632f68f6",
+  "filesKept" : [
+    {
+      "path" : "Tests/MarkdownTests/Visitors/MarkupFormatterTests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/Markdown/Walker/Walkers/MarkupFormatter.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "679b5310afb846d975e1fed73739b9f7046887c1",
+  "result" : "doesNotBuildWithoutIt",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 295,
+    "passedWithTheChange" : 295,
+    "withTheChange" : 295
+  }
+}

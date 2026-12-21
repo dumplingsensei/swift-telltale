@@ -1,0 +1,66 @@
+{
+ "row": 10,
+ "package": "apple/swift-argument-parser",
+ "pullRequest": 964,
+ "mergeCommit": "22ab02ef729bef6ace6c95b9b015287461a2f77a",
+ "firstParent": "f29e03f4f96125cd930a045b4c17145c7bd5557a",
+ "builtAgainst": true,
+ "phase0Category": "C",
+ "replayedInPhase3Step7": true,
+ "receipt": true,
+ "reason": null,
+ "scriptStatus": 0,
+ "endedAtLimit": false,
+ "scriptLastLine": "The receipt is made.",
+ "scriptStarted": "2026-12-13T13:23:25.927639Z",
+ "ended": "2026-12-13T13:24:58.241963Z",
+ "failBefore": {
+  "result": "notDeterminable",
+  "reason": "the change touches Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift, which is no test target's, and it names XCTest or Testing in an import, as test code does (1 of the 1 files to undo are such). Undone, it could make other tests of those that are kept, so the two runs would not be known to be of the same tests",
+  "testsNamed": 0,
+  "withTheChange": 571,
+  "passedWithTheChange": 571
+ },
+ "withEachLineChanged": {
+  "judged": true,
+  "linesChanged": 32,
+  "linesWithChanges": 4,
+  "changesListed": 4,
+  "caught": 2,
+  "unnoticed": 2,
+  "notDeterminable": 0
+ },
+ "seconds": {
+  "script": 92.246,
+  "mutants": 64.53,
+  "failBefore": 27.708,
+  "receipt": 0.007
+ },
+ "receiptLines": 38,
+ "receiptOver50Lines": false,
+ "secondFailBeforeRule": {
+  "runsAgain": false,
+  "why": "it names no test as failing without the change; 571 of 571 tests passed with the change"
+ },
+ "secondFailBefore": null,
+ "mutationTool": {
+  "sha256": "6fa643f53b31eeace9384a9ffbed99f268b128ea6248f463c5d77e392faf9eaa",
+  "checkout": {
+   "commit": "29ed9407732b99e739a5e5e159fa0c9afa624075",
+   "trackedFilesThatDiffer": [
+    "Package.resolved"
+   ]
+  }
+ },
+ "coveredAtStart": {
+  "rowsCovered": 24,
+  "commit": "a7ca641ee2bd62557c05a3a28cebfd046c89eca8"
+ },
+ "outputs": {
+  "mutants.json": "kept",
+  "fail-before.json": "kept",
+  "fail-before-times.json": "kept",
+  "fail-before-second.json": "not there"
+ },
+ "over446Seconds": false
+}

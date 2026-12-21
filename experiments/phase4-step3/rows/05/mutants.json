@@ -1,0 +1,174 @@
+{
+  "attempts" : [
+    {
+      "ended" : "ran",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "sameInInstrumentedBuild" : true,
+    "skipped" : 0,
+    "tests" : 1270
+  },
+  "commit" : "83d4c40154e67e44026df95aac7520523f71462f",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 1,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 10,
+      "changedInTestFiles" : 30,
+      "withMutants" : 6,
+      "withoutMutants" : 3
+    },
+    "mutants" : {
+      "killed" : 2,
+      "notDeterminable" : 0,
+      "notReached" : 1,
+      "survived" : 3,
+      "testedButNotReported" : 0,
+      "total" : 6
+    }
+  },
+  "coverage" : {
+    "filesNotUsed" : [
+
+    ],
+    "read" : false,
+    "whyNot" : "a segment of <work>/baseline/project/Tests/_CollectionsTestSupport/AssertionContexts/Assertions.swift is not five or six values of the kinds expected"
+  },
+  "files" : [
+    {
+      "changedLines" : 2,
+      "lines" : [
+        {
+          "line" : 37,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "self._root.invalidateIndices()",
+              "blockEntered" : true,
+              "column" : 37,
+              "mutationOperator" : "RemoveSideEffects",
+              "verdict" : "survived"
+            }
+          ],
+          "text" : "self._root.invalidateIndices()"
+        },
+        {
+          "line" : 105,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "self._root.invalidateIndices()",
+              "blockEntered" : true,
+              "column" : 37,
+              "mutationOperator" : "RemoveSideEffects",
+              "verdict" : "survived"
+            }
+          ],
+          "text" : "self._root.invalidateIndices()"
+        }
+      ],
+      "linesWithoutMutants" : [
+
+      ],
+      "path" : "Sources/SortedCollections/SortedDictionary/SortedDictionary+Subscripts.swift"
+    },
+    {
+      "changedLines" : 1,
+      "lines" : [
+        {
+          "line" : 233,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "self._base._root.invalidateIndices()",
+              "blockEntered" : false,
+              "column" : 43,
+              "mutationOperator" : "RemoveSideEffects",
+              "verdict" : "notReached"
+            }
+          ],
+          "text" : "self._base._root.invalidateIndices()"
+        }
+      ],
+      "linesWithoutMutants" : [
+
+      ],
+      "path" : "Sources/SortedCollections/SortedDictionary/SortedDictionary+Values.swift"
+    },
+    {
+      "changedLines" : 7,
+      "lines" : [
+        {
+          "line" : 115,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "self._root.invalidateIndices()",
+              "blockEntered" : true,
+              "column" : 35,
+              "mutationOperator" : "RemoveSideEffects",
+              "verdict" : "survived"
+            }
+          ],
+          "text" : "self._root.invalidateIndices()"
+        },
+        {
+          "line" : 118,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "unsafe cursor.apply(to: &self._root)",
+              "blockEntered" : true,
+              "column" : 50,
+              "mutationOperator" : "RemoveSideEffects",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "defer { unsafe cursor.apply(to: &self._root) }"
+        },
+        {
+          "line" : 128,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "unsafe cursor.insertElement((key, value), capacity: self._root.internalCapacity)",
+              "blockEntered" : true,
+              "column" : 85,
+              "mutationOperator" : "RemoveSideEffects",
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "unsafe cursor.insertElement((key, value), capacity: self._root.internalCapacity)"
+        }
+      ],
+      "linesWithoutMutants" : [
+        [
+          121,
+          121
+        ],
+        [
+          126,
+          127
+        ]
+      ],
+      "path" : "Sources/SortedCollections/SortedDictionary/SortedDictionary.swift"
+    }
+  ],
+  "mergeBase" : "b7e7794c173b7d6f4295ba9deb48d0561b50c534",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections"
+  ],
+  "tool" : {
+    "executableSHA256" : "6fa643f53b31eeace9384a9ffbed99f268b128ea6248f463c5d77e392faf9eaa",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407",
+    "version" : "0.1.0"
+  }
+}

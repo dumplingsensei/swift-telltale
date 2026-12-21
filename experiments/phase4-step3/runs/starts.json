@@ -1,0 +1,372 @@
+[
+ {
+  "row": 1,
+  "package": "apple/swift-argument-parser",
+  "pullRequest": 977,
+  "part": "the checks",
+  "started": "2026-12-13T11:16:05.189694Z",
+  "outcome": "a receipt",
+  "cause": null,
+  "ended": "2026-12-13T11:18:10.005721Z"
+ },
+ {
+  "row": 2,
+  "package": "apple/swift-collections",
+  "pullRequest": 871,
+  "part": "the checks",
+  "started": "2026-12-13T11:18:11.857461Z",
+  "outcome": "a receipt",
+  "cause": null,
+  "ended": "2026-12-13T11:47:54.570719Z"
+ },
+ {
+  "row": 2,
+  "package": "apple/swift-collections",
+  "pullRequest": 871,
+  "part": "fail-before a second time",
+  "started": "2026-12-13T11:47:54.571408Z",
+  "outcome": "made",
+  "cause": null,
+  "ended": "2026-12-13T11:59:32.515824Z"
+ },
+ {
+  "row": 3,
+  "package": "swiftlang/swift-markdown",
+  "pullRequest": 298,
+  "part": "the checks",
+  "started": "2026-12-13T11:59:37.693565Z",
+  "outcome": "a receipt",
+  "cause": null,
+  "ended": "2026-12-13T12:01:55.964406Z"
+ },
+ {
+  "row": 3,
+  "package": "swiftlang/swift-markdown",
+  "pullRequest": 298,
+  "part": "fail-before a second time",
+  "started": "2026-12-13T12:01:55.964919Z",
+  "outcome": "made",
+  "cause": null,
+  "ended": "2026-12-13T12:03:18.190949Z"
+ },
+ {
+  "row": 4,
+  "package": "apple/swift-argument-parser",
+  "pullRequest": 966,
+  "part": "the checks",
+  "started": "2026-12-13T12:03:21.052285Z",
+  "outcome": "a receipt",
+  "cause": null,
+  "ended": "2026-12-13T12:04:51.834105Z"
+ },
+ {
+  "row": 4,
+  "package": "apple/swift-argument-parser",
+  "pullRequest": 966,
+  "part": "fail-before a second time",
+  "started": "2026-12-13T12:04:51.834826Z",
+  "outcome": "made",
+  "cause": null,
+  "ended": "2026-12-13T12:05:48.197527Z"
+ },
+ {
+  "row": 5,
+  "package": "apple/swift-collections",
+  "pullRequest": 905,
+  "part": "the checks",
+  "started": "2026-12-13T12:05:50.314701Z",
+  "outcome": "no receipt",
+  "cause": null,
+  "ended": "2026-12-13T12:45:50.816856Z"
+ },
+ {
+  "row": 6,
+  "package": "swiftlang/swift-markdown",
+  "pullRequest": 259,
+  "part": "the checks",
+  "started": "2026-12-13T12:46:02.265756Z",
+  "outcome": "a receipt",
+  "cause": null,
+  "ended": "2026-12-13T12:48:18.292351Z"
+ },
+ {
+  "row": 6,
+  "package": "swiftlang/swift-markdown",
+  "pullRequest": 259,
+  "part": "fail-before a second time",
+  "started": "2026-12-13T12:48:18.293708Z",
+  "outcome": "made",
+  "cause": null,
+  "ended": "2026-12-13T12:49:34.910542Z"
+ },
+ {
+  "row": 7,
+  "package": "apple/swift-argument-parser",
+  "pullRequest": 970,
+  "part": "the checks",
+  "started": "2026-12-13T12:49:38.371143Z",
+  "outcome": "a receipt",
+  "cause": null,
+  "ended": "2026-12-13T12:51:05.769922Z"
+ },
+ {
+  "row": 7,
+  "package": "apple/swift-argument-parser",
+  "pullRequest": 970,
+  "part": "fail-before a second time",
+  "started": "2026-12-13T12:51:05.771280Z",
+  "outcome": "made",
+  "cause": null,
+  "ended": "2026-12-13T12:52:01.634965Z"
+ },
+ {
+  "row": 8,
+  "package": "apple/swift-collections",
+  "pullRequest": 894,
+  "part": "the checks",
+  "started": "2026-12-13T12:52:04.633648Z",
+  "outcome": "a receipt",
+  "cause": null,
+  "ended": "2026-12-13T13:08:28.638842Z"
+ },
+ {
+  "row": 8,
+  "package": "apple/swift-collections",
+  "pullRequest": 894,
+  "part": "fail-before a second time",
+  "started": "2026-12-13T13:08:28.641932Z",
+  "outcome": "made",
+  "cause": null,
+  "ended": "2026-12-13T13:19:58.939484Z"
+ },
+ {
+  "row": 9,
+  "package": "swiftlang/swift-markdown",
+  "pullRequest": 280,
+  "part": "the checks",
+  "started": "2026-12-13T13:20:02.833404Z",
+  "outcome": "a receipt",
+  "cause": null,
+  "ended": "2026-12-13T13:22:07.887252Z"
+ },
+ {
+  "row": 9,
+  "package": "swiftlang/swift-markdown",
+  "pullRequest": 280,
+  "part": "fail-before a second time",
+  "started": "2026-12-13T13:22:07.888554Z",
+  "outcome": "made",
+  "cause": null,
+  "ended": "2026-12-13T13:23:21.863860Z"
+ },
+ {
+  "row": 10,
+  "package": "apple/swift-argument-parser",
+  "pullRequest": 964,
+  "part": "the checks",
+  "started": "2026-12-13T13:23:25.762526Z",
+  "outcome": "a receipt",
+  "cause": null,
+  "ended": "2026-12-13T13:24:58.244740Z"
+ },
+ {
+  "row": 11,
+  "package": "apple/swift-collections",
+  "pullRequest": 891,
+  "part": "the checks",
+  "started": "2026-12-13T13:24:59.540528Z",
+  "outcome": "no receipt",
+  "cause": null,
+  "ended": "2026-12-13T14:05:00.046709Z"
+ },
+ {
+  "row": 12,
+  "package": "swiftlang/swift-markdown",
+  "pullRequest": 278,
+  "part": "the checks",
+  "started": "2026-12-13T14:05:09.723073Z",
+  "outcome": "a receipt",
+  "cause": null,
+  "ended": "2026-12-13T14:06:49.117166Z"
+ },
+ {
+  "row": 13,
+  "package": "apple/swift-argument-parser",
+  "pullRequest": 961,
+  "part": "the checks",
+  "started": "2026-12-13T14:06:50.672347Z",
+  "outcome": "a receipt",
+  "cause": null,
+  "ended": "2026-12-13T14:08:51.394060Z"
+ },
+ {
+  "row": 13,
+  "package": "apple/swift-argument-parser",
+  "pullRequest": 961,
+  "part": "fail-before a second time",
+  "started": "2026-12-13T14:08:51.395070Z",
+  "outcome": "made",
+  "cause": null,
+  "ended": "2026-12-13T14:09:49.100549Z"
+ },
+ {
+  "row": 14,
+  "package": "apple/swift-collections",
+  "pullRequest": 859,
+  "part": "the checks",
+  "started": "2026-12-13T14:09:51.673688Z",
+  "outcome": "a receipt",
+  "cause": null,
+  "ended": "2026-12-13T14:26:25.458570Z"
+ },
+ {
+  "row": 15,
+  "package": "swiftlang/swift-markdown",
+  "pullRequest": 276,
+  "part": "the checks",
+  "started": "2026-12-13T14:26:28.096258Z",
+  "outcome": "a receipt",
+  "cause": null,
+  "ended": "2026-12-13T14:30:56.802203Z"
+ },
+ {
+  "row": 15,
+  "package": "swiftlang/swift-markdown",
+  "pullRequest": 276,
+  "part": "fail-before a second time",
+  "started": "2026-12-13T14:30:56.803270Z",
+  "outcome": "made",
+  "cause": null,
+  "ended": "2026-12-13T14:32:12.955125Z"
+ },
+ {
+  "row": 16,
+  "package": "apple/swift-argument-parser",
+  "pullRequest": 968,
+  "part": "the checks",
+  "started": "2026-12-13T14:32:17.380504Z",
+  "outcome": "a receipt",
+  "cause": null,
+  "ended": "2026-12-13T14:33:41.979207Z"
+ },
+ {
+  "row": 17,
+  "package": "apple/swift-collections",
+  "pullRequest": 906,
+  "part": "the checks",
+  "started": "2026-12-13T14:33:43.372792Z",
+  "outcome": "a receipt",
+  "cause": null,
+  "ended": "2026-12-13T14:50:36.091356Z"
+ },
+ {
+  "row": 18,
+  "package": "swiftlang/swift-markdown",
+  "pullRequest": 274,
+  "part": "the checks",
+  "started": "2026-12-13T14:50:38.833166Z",
+  "outcome": "a receipt",
+  "cause": null,
+  "ended": "2026-12-13T14:52:48.596548Z"
+ },
+ {
+  "row": 18,
+  "package": "swiftlang/swift-markdown",
+  "pullRequest": 274,
+  "part": "fail-before a second time",
+  "started": "2026-12-13T14:52:48.596966Z",
+  "outcome": "made",
+  "cause": null,
+  "ended": "2026-12-13T14:54:00.892788Z"
+ },
+ {
+  "row": 19,
+  "package": "apple/swift-argument-parser",
+  "pullRequest": 949,
+  "part": "the checks",
+  "started": "2026-12-13T14:54:04.018773Z",
+  "outcome": "a receipt",
+  "cause": null,
+  "ended": "2026-12-13T14:57:38.025837Z"
+ },
+ {
+  "row": 20,
+  "package": "apple/swift-collections",
+  "pullRequest": 903,
+  "part": "the checks",
+  "started": "2026-12-13T14:57:39.232958Z",
+  "outcome": "a receipt",
+  "cause": null,
+  "ended": "2026-12-13T15:12:36.693759Z"
+ },
+ {
+  "row": 21,
+  "package": "swiftlang/swift-markdown",
+  "pullRequest": 272,
+  "part": "the checks",
+  "started": "2026-12-13T15:12:49.033747Z",
+  "outcome": "a receipt",
+  "cause": null,
+  "ended": "2026-12-13T15:14:52.618760Z"
+ },
+ {
+  "row": 21,
+  "package": "swiftlang/swift-markdown",
+  "pullRequest": 272,
+  "part": "fail-before a second time",
+  "started": "2026-12-13T15:14:52.619728Z",
+  "outcome": "made",
+  "cause": null,
+  "ended": "2026-12-13T15:16:04.881577Z"
+ },
+ {
+  "row": 22,
+  "package": "apple/swift-argument-parser",
+  "pullRequest": 933,
+  "part": "the checks",
+  "started": "2026-12-13T15:16:08.023630Z",
+  "outcome": "a receipt",
+  "cause": null,
+  "ended": "2026-12-13T15:18:24.354698Z"
+ },
+ {
+  "row": 23,
+  "package": "apple/swift-collections",
+  "pullRequest": 896,
+  "part": "the checks",
+  "started": "2026-12-13T15:18:26.019291Z",
+  "outcome": "a receipt",
+  "cause": null,
+  "ended": "2026-12-13T15:33:30.870971Z"
+ },
+ {
+  "row": 23,
+  "package": "apple/swift-collections",
+  "pullRequest": 896,
+  "part": "fail-before a second time",
+  "started": "2026-12-13T15:33:30.872295Z",
+  "outcome": "made",
+  "cause": null,
+  "ended": "2026-12-13T15:44:13.496936Z"
+ },
+ {
+  "row": 24,
+  "package": "swiftlang/swift-markdown",
+  "pullRequest": 250,
+  "part": "the checks",
+  "started": "2026-12-13T15:44:17.884160Z",
+  "outcome": "a receipt",
+  "cause": null,
+  "ended": "2026-12-13T15:46:21.350683Z"
+ },
+ {
+  "row": 24,
+  "package": "swiftlang/swift-markdown",
+  "pullRequest": 250,
+  "part": "fail-before a second time",
+  "started": "2026-12-13T15:46:21.352268Z",
+  "outcome": "made",
+  "cause": null,
+  "ended": "2026-12-13T15:47:34.913567Z"
+ }
+]

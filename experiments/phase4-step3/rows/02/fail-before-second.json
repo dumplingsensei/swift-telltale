@@ -1,0 +1,34 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "21679ba36538a71e1aa93179bd86ba220938549d",
+  "filesKept" : [
+    {
+      "path" : "Tests/TrailingElementsTests/TrailingElementsTests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+    "Sources/TrailingElementsModule/TrailingPadding.swift"
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "4f129fc95c3a09ba048b10f89e83ae9c6fb107b9",
+  "result" : "testsNotice",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+    "--traits",
+    "UnstableHashedContainers,UnstableContainersPreview,UnstableSortedCollections"
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+      "TrailingElementsTests.TrailingElementsTests/paddingOnStackReleasesHeader()",
+      "TrailingElementsTests.TrailingElementsTests/paddingOnStackReleasesHeaderWhenBodyThrows()"
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 1273,
+    "withTheChange" : 1273
+  }
+}

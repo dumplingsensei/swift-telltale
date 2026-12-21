@@ -1,0 +1,85 @@
+{
+  "attempts" : [
+    {
+      "ended" : "ran",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "sameInInstrumentedBuild" : true,
+    "skipped" : 0,
+    "tests" : 308
+  },
+  "commit" : "2020df0a84f75ff054ad9ea7ce1f1025be6b9dbf",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 0,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 3,
+      "changedInTestFiles" : 43,
+      "withMutants" : 1,
+      "withoutMutants" : 2
+    },
+    "mutants" : {
+      "killed" : 1,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 1
+    }
+  },
+  "coverage" : {
+    "filesNotUsed" : [
+
+    ],
+    "read" : true
+  },
+  "files" : [
+    {
+      "changedLines" : 3,
+      "lines" : [
+        {
+          "line" : 94,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "descendInto(heading)",
+              "blockEntered" : true,
+              "column" : 29,
+              "mutationOperator" : "RemoveSideEffects",
+              "ranInBaseline" : true,
+              "verdict" : "killed"
+            }
+          ],
+          "text" : "descendInto(heading)"
+        }
+      ],
+      "linesWithoutMutants" : [
+        [
+          93,
+          93
+        ],
+        [
+          95,
+          95
+        ]
+      ],
+      "path" : "Sources/Markdown/Walker/Walkers/HTMLFormatter.swift"
+    }
+  ],
+  "mergeBase" : "07ebc9c071b22a5d021031b798c3a84b76281213",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+
+  ],
+  "tool" : {
+    "executableSHA256" : "6fa643f53b31eeace9384a9ffbed99f268b128ea6248f463c5d77e392faf9eaa",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407",
+    "version" : "0.1.0"
+  }
+}
