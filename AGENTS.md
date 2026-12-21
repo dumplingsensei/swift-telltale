@@ -120,9 +120,10 @@ each configuration of the checks; its docstring gives the commands.
 `github.py` beside it fetches what a run on GitHub left, keeps it
 trimmed, and judges that step's two trials from the kept files alone.
 `experiments/phase4-step3/replay.py` is the harness of the replay the
-owner sorted. Its `tally` and `check` read the kept files and need no
-network, clone or build; its rows are not run again, and its docstring
-says how each was run.
+owner sorted. Its `tally` and `check` read the kept files and the
+clones of its three packages under `.work/repos/`, and need no network
+or build; its rows are not run again, and its docstring says how each
+was run.
 Each step's `accept.py` under `experiments/phase1-step3/` to `phase1-step9/`
 runs the tool on that step's acceptance cases, the later ones with the
 helpers of the earlier; the docstrings give the commands, and some say how

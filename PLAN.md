@@ -1091,11 +1091,12 @@ had asked whether a reviewer does anything with a receipt:
    listed a change that no test noticed, in 3 of 5 such receipts and 0
    of the other 17, and every "act" is in a pull request the tool was
    built against. Open after it: all 8 rows of
-   `apple/swift-collections` took longer than a row may on this machine
-   if it is to end in a job's time on a runner; the removal of a call
-   of several lines is shown under the call's last line, which is what
-   the owner found wrong; and fail-before's verdict is of the change as
-   a whole, which the receipt does not say.
+   `apple/swift-collections` took more than 446 seconds here, the time
+   beyond which a row might not end in a job's time on a runner, at the
+   largest ratio seen; the removal of a call of several lines is shown
+   under the call's last line, which is what the owner found wrong; and
+   fail-before's verdict is of all it undoes together, and not of each
+   part, which the receipt does not say.
 4. Whether an outside project is asked to try the tool: decided after
    the replay, by the owner.
 

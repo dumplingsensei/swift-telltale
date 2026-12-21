@@ -2,7 +2,9 @@ The outside review of step 3 of Phase 4: the rules (ACCEPTANCE.md) and the harne
 any row of the pilot or of the sample was run. It was made twice. Each point below is what the reviewer
 showed, then where it was put right. The harness's points each have a case in `replay.py self-test`, which
 failed on the harness before the change and passes after; runs/self-test.txt is its last output, 183 of 183.
-No row was run between the two reviews or before the second was answered.
+No row of the sample was run before the second review was answered. The pilot was first run with the harness
+of 8d57c68, after the first review's points were put right and before the second's; it was run again with
+the harness the sample was run with, and only that run is kept. A third review read the report, below.
 
 == First review: ended by the reviewing service before it wrote its findings ==
 
@@ -83,8 +85,42 @@ Harness:
 After each review: the reviewer's worktree was clean and on the commit it read, this checkout and the remote
 were as before, and the worktree and its branch were removed.
 
+== Third review: the sort, the counts made from it, the report and the plan ==
+
+Range: 24474c3 to eef8680, read before it was pushed. The reviewer counted everything again from the kept
+files and found as the files give them: the 24 lines of the report's table, the owner's counts for all, for
+each package and without Phase 0's rows, the end reached, each count made after the sort, the comparison
+with the model's reading (18 of 22 and 21 of 22), 13 of 13 second outputs the same bytes, 37 of 37 starts
+with an outcome. sort.json has one well-formed answer for each of the 22 receipts and none for the two rows
+without. `tally` and `check` gave decision.json and runs/check.json again byte for byte, and the self-test
+183 of 183. It found nothing private. Nine findings, each put right in the commit after eef8680:
+
+  1. `tally` and `check` were said to need no clone. Both apply the sample's rule again from the clones of
+     the three packages; without them Y1 is unknown and no end is given. Said in the report and AGENTS.md.
+  2. The removal filed under a call's last line was said to be at 4 lines in 2 receipts. The receipts show
+     it at 6: lines 189 and 191 of row 19's file, not reached, were left out. Looking again found a seventh,
+     line 199 of row 15's file, which was caught and which a receipt does not list.
+  3. Counts that "What is counted by rule" and Addendum 3 ask for were missing: each check's seconds,
+     fail-before's reasons, and most of the set without Phase 0's rows. Added from tallies.json.
+  4. The report said the pilot was run before the second review's changes, and this file said no row was
+     run before the second review was answered. The report was right and this file wrong; and the first
+     run's files are not kept, so the comparison of the two runs cannot be made again. Both now say so.
+  5. Four changes were called changes of comments alone. That holds of their source files; row 14 also adds
+     a test.
+  6. Fail-before was said to undo the whole change. It undoes the changed files of the targets that are not
+     tests, and keeps the tests and a file that is no target's.
+  7. Row 5 has no receipt and an empty line in the table, but its mutants.json is kept and has counts; and
+     the rule for a second run of fail-before could be read for 22 rows, not 24. Said.
+  8. The plan read 446 seconds as a limit. It is the time beyond which a row might not end on a runner, at
+     the largest ratio seen.
+  9. "No model sorted a receipt" at the report's head stood beside a model's reading of all 22. The head now
+     says whose the sort is and that the model's reading is counted nowhere.
+
+What it could not check, as it said: the notes' wording against what the owner wrote, the order in which the
+owner sorted and the model read, and the pilot's first run.
+
 == Not reviewed ==
 
-The changes made after the second review had no review of their own: 6cbd314 itself, and e7634df, which lets
-the scan through the tool's own placeholder `<work>/` for its work folder, the one form the stricter scan of
-H1 refused in the pilot's real outputs. Neither had the sort, the counts made from it, or REPORT.md.
+The harness's changes made after the second review had no review of their own: 6cbd314 itself, and e7634df,
+which lets the scan through the tool's own placeholder `<work>/` for its work folder, the one form the
+stricter scan of H1 refused in the pilot's real outputs. Nor had the commit that answers the third review.

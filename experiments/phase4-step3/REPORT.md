@@ -5,7 +5,9 @@ requests of three public packages, chosen by a rule, and the owner read
 each receipt as that pull request's reviewer would and said what they
 would have done with it. The rules are in `ACCEPTANCE.md`, written
 before the run, with three addenda written before any row of the sample
-was run. No model sorted a receipt.
+was run. The sort is the owner's alone. A model read the same receipts
+after the owner had sorted them, and its reading is kept and counted
+nowhere ("How the sort was given").
 
 ## Result
 
@@ -43,17 +45,22 @@ Each row was run once, on 2026-12-13, in a new clone: `action/checks.sh`
 with the tool as merged (nothing under `Sources/`, `action/`, `.github/`
 or `regression/` differs from the commit this branch starts at) and the
 mutation tool at the commit the trial pinned, four jobs, a limit of 40
-minutes. Fail-before was run a second time in 13 of 24 rows, where the
-rule asks for it, and its output was the same bytes as the first in 13
-of 13. Of 37 starts, 24 of the checks and 13 of the second run, 0 gave
+minutes. The rule for a second run of fail-before could be read for the
+22 rows with a first output and not for the 2 without a receipt. It
+asks for one in 13 of the 22, and there the second output was the same
+bytes as the first in 13 of 13. Of 37 starts, 24 of the checks and 13 of the second run, 0 gave
 no outcome (`runs/starts.json`), so no row was run again.
 
 The pilot's 3 rows each gave a receipt, in 168, 1,477 and 187 seconds
-(`pilot-rows/`). It was run twice: once before the second review's
-changes to the harness and once after, since the records had changed
-form. The two runs' outputs of the tool were the same bytes in 9 of 9
-files compared. Nothing of the sample, the limits or the configurations
-was changed for what the pilot showed.
+(`pilot-rows/`). That is its second run. It was first run with the
+harness as it was after the first review, before the second review's
+findings were put right; those changed the form of the records, so it
+was run again with the harness the sample was run with, and that run is
+the one kept. This session compared the two runs' outputs of the tool,
+the same bytes in 9 of 9 files, but the first run's files are scratch
+and not kept, so that cannot be checked from here. Nothing of the
+sample, the limits or the configurations was changed for what the pilot
+showed.
 
 The rows covered, 24, were named by the owner and committed in
 `covered.json` before the first row of the sample was run.
@@ -96,7 +103,11 @@ determined ("n.d."). "Named" is the number of tests fail-before names.
 
 In row 5 the script's last line says that `telltale mutants` had ended,
 after 2,175 seconds, and fail-before had not ended when the limit came.
-In row 11 `telltale mutants` had not ended.
+In row 11 `telltale mutants` had not ended. Row 5 made no receipt, so
+its line is empty and it is in no sum of the receipts' counts below,
+but its `mutants.json` is kept: 10 changed lines, 1 of them blank or a
+comment, and 6 small changes listed, of which a test caught 2, none
+noticed 3 and 1 was not reached.
 
 ## The owner's answers
 
@@ -140,9 +151,10 @@ checks are worth running on.
   one: act 3, nothing 2. The other 17 list none: act 0, lean 3, nothing
   14.
 - **No small change listed at all.** 10 of 22 receipts: lean 2, nothing
-  8. In 4 of those 10 every changed line is blank or a comment (rows
-  14, 16, 17 and 22), and two of the four took 993 and 1,012 seconds.
-  The 10 rows took 5,288 seconds together.
+  8. In 4 of those 10 every changed line of a source file is blank or
+  a comment (rows 14, 16, 17 and 22); row 14 also changes 23 lines of a
+  test file, and the other three change nothing else. Two of the four
+  took 993 and 1,012 seconds. The 10 rows took 5,288 seconds together.
 - **Changes listed and every one caught.** 7 of 22 receipts: lean 1,
   nothing 6.
 - **The size of the change.** 16 of 22 receipts are of a change of 12
@@ -157,7 +169,11 @@ From `tallies.json`, of all 24 rows.
   by the script's status.
 - **Fail-before**, of the 22 rows with its output: tests notice 13, no
   test notices 6, not determinable 2, does not build without it 1. It
-  names 21 tests in all, in 13 rows.
+  names 21 tests in all, in 13 rows. It gives a reason with "not
+  determinable" alone, and the same one in both rows, 10 and 19: the
+  change touches a file that is no test target's and imports a testing
+  library, as test code does, so with it undone the two runs would not
+  be known to be of the same tests.
 - **With each line changed**, summed over the 22 rows: 640 lines
   changed, 75 of them with a small change listed, 102 changes listed,
   of which a test caught 65, none noticed 34 and 3 were not
@@ -165,24 +181,31 @@ From `tallies.json`, of all 24 rows.
 - **Seconds:** 13,465 for the 24 scripts, 11,373 of them for the 8 rows
   of `apple/swift-collections`, 949 for `apple/swift-argument-parser`
   and 1,142 for `swiftlang/swift-markdown`. The longest is 2,400, the
-  limit.
+  limit. Of the two checks, `telltale mutants` took 5,662 in the 23
+  rows where it ended and fail-before 5,177 in the 22 where it did;
+  making the receipt took 0.2 in all.
 - **More than 446 seconds:** 8 of 24, which are 8 of 8 rows of
   `apple/swift-collections` and none of the other 16. That is the time
   beyond which a row might not end in a job's time on a runner, by step
   7 of Phase 3's largest ratio.
 - **The receipt's lines:** 693 in 22 receipts, the longest 81. Over 50
   lines, step 7's bound for one screen: 2 of 22 (rows 15 and 19).
-- **Fail-before twice:** ran in 13 of 24 rows, the same bytes in 13 of
-  13.
+- **Fail-before twice:** ran in 13 of the 22 rows with a first output,
+  the same bytes in 13 of 13.
 - **Phase 0's category beside fail-before's verdict**, for the 13 rows
   Phase 0's sample has: where Phase 0 had A or A2 (10 rows) fail-before
   says tests notice in 10 of 10; where it had C (3 rows), fail-before
   says does not build without it in 1 and not determinable in 2. A
   table and not an expectation, as `ACCEPTANCE.md` says.
 
-Without the rows Phase 0's sample has, 11 rows: 9 with a receipt;
-fail-before says no test notices in 6 of 9 and tests notice in 3 of 9;
-1 small change is listed over 94 changed lines, and it was caught.
+Without the rows Phase 0's sample has, 11 rows: 9 with a receipt and 2
+without, at the limit. Fail-before says no test notices in 6 of 9 and
+tests notice in 3 of 9, and names 4 tests, in 3 rows. Over the 9, 94
+lines changed and 1 small change is listed, which was caught. Seconds:
+11,693 for the 11 scripts, `telltale mutants` 4,710 in 10 rows and
+fail-before 4,357 in 9. More than 446 seconds: 8 of 11. The receipt's
+lines: 179 in 9 receipts, the longest 34, none over 50. Fail-before
+twice: 3 rows, the same bytes in 3 of 3.
 
 ## What the owner found wrong
 
@@ -196,7 +219,11 @@ line, whose text is the closing brace. The same holds in row 19, at
 lines 151 and 199 of
 `Sources/ArgumentParserTestHelpers/TestHelpers+SwiftTesting.swift`,
 where the last line of the call reads `sourceLocation:
-sourceLocation)`. The owner's answer for row 19 is "no". Asked about it
+sourceLocation)`, and at lines 189 and 191, in a block no test enters.
+So the receipts show it at 6 lines in 2 receipts: 4 where no test
+noticed the removal and 2 where it was not reached. A seventh, line 199
+of the file in row 15, was caught, and a receipt does not list those.
+The owner's answer for row 19 is "no". Asked about it
 once the answers were in, the owner left both as given, so the count is
 1 of 24 and not 2. Either count is under the quarter. Whether the line
 comes from the mutation tool's record or from how the tool reads it was
@@ -248,10 +275,21 @@ The rules and the harness were reviewed before any row was run
   must hold for the rule to be applied, so six expectations must pass;
   and the harness could count from rows that did not hold together.
 
-The changes made after the second review were not reviewed: the commit
-that puts its findings right, and one that lets the privacy scan
-through the tool's own placeholder for its work folder. Neither were
-the sort, the counts made from it, or this report.
+- **A third review read this report**, with the sort, the counts made
+  from it and the changes to the plan, before they were pushed. It
+  recomputed every count and found the table of rows, the owner's
+  counts, the end reached and the counts made after the sort as the
+  files give them, and nothing private. Its nine findings are on what
+  the report said beside the counts, and each is put right here: what
+  `tally` and `check` need, how many lines the removal is shown under,
+  the counts by rule that were missing, what is kept of the pilot's
+  first run, a change called one of comments alone that also adds a
+  test, what fail-before undoes, what row 5 kept, a time read as a
+  limit in the plan, and how the model's reading is named at the top.
+
+The harness's changes made after the second review were not reviewed:
+the commit that puts its findings right, and one that lets the privacy
+scan through the tool's own placeholder for its work folder.
 
 ## What decides
 
@@ -279,8 +317,8 @@ nothing measured (`ACCEPTANCE.md`). The result is not near either.
    sort shows, with the counts above: the owner acted only where a
    receipt listed a change that no test noticed, 3 of 5 such receipts
    and 0 of the other 17. A receipt that lists no small change at all
-   was "nothing" in 8 of 10, and 4 of those 10 are changes of comments
-   alone. A next step could have the tool say early, and cheaply, that
+   was "nothing" in 8 of 10, and in 4 of those 10 no changed line of
+   a source file is code. A next step could have the tool say early, and cheaply, that
    a change holds nothing for it to judge, or have the receipt lead
    with the lines no test noticed and say little else. Which, if
    either, is a step to plan.
@@ -292,12 +330,14 @@ nothing measured (`ACCEPTANCE.md`). The result is not near either.
    job's time there. This joins the point left open in step 2, that a
    job that runs out of time keeps nothing.
 4. **The removal of a call of several lines is shown under its last
-   line** (above). Seen at 4 lines in 2 receipts.
-5. **What fail-before's verdict covers.** It undoes the whole change at
-   once. In row 23 the change is one assignment in each of three
-   branches, and one test fails without it: that shows the change as a
-   whole is noticed, and not each of the three. The receipt does not
-   say so. The model's remarks raised it (`model-reading.md`); it is
+   line** (above). Seen at 6 lines in 2 receipts.
+5. **What fail-before's verdict covers.** It undoes together every
+   file it undoes: the changed files of the package's targets that are
+   not tests, and not the tests or a file that is no target's, which
+   the receipt says. In row 23 that is one file, with one assignment
+   added in each of three branches, and one test fails without them:
+   that shows the three together are noticed, and not each of them. The
+   receipt does not say that. The model's remarks raised it (`model-reading.md`); it is
    true of the tool as built.
 6. From step 2, unchanged: a test that fails by chance is named as
    noticing the change (here the second run of fail-before differed in
@@ -341,8 +381,10 @@ python3 experiments/phase4-step3/replay.py tally    # decision.json from sort.js
 python3 experiments/phase4-step3/replay.py check    # runs/check.json
 ```
 
-`tally` and `check` read the kept files and need no network, no clone
-and no build. The rows themselves are not to be run again: a row that
+`tally` and `check` read the kept files and need no network and no
+build. Both apply the sample's rule again, which reads the clones of
+the three packages under `.work/repos/`: without them Y1 is unknown, so
+`tally` gives the counts and no end, and `check` ends with 1. The rows themselves are not to be run again: a row that
 has an outcome is never run again, and `keep` refuses to change a kept
 row. `replay.py`'s docstring says how a row was run, with which
 arguments, and what each file under `rows/` is.
