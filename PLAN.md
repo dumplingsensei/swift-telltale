@@ -141,10 +141,12 @@ which pull requests the checks are worth running on
 (`experiments/phase4-step3/REPORT.md`; decision 36). Step 4 is that
 step (`experiments/phase4-step4/ACCEPTANCE.md`), and the owner took its
 scope and order as proposed (decisions 37 to 39). Four parts of it are
-being built on the branch `phase4-step4`: an early end where there is
+built on the branch `phase4-step4`: an early end where there is
 nothing to judge, a receipt that leads with what no test noticed, one
 deadline for both checks with the logs always kept, and the line a
-removed call starts on. The two ideas for speed wait for a machine that
+removed call starts on. Next: the whole set of `regression/` on another
+machine, the owner's reading of the receipt's words, the pull request
+and the report. The two ideas for speed wait for a machine that
 runs macOS 27, since the one the measurement ran on could not load the
 large package's tests. What an agent is to know before
 it works here is committed, in `AGENTS.md` and `CLAUDE.md` (decision
@@ -1109,7 +1111,7 @@ had asked whether a reviewer does anything with a receipt:
    step that ends early where there is nothing to judge, has the receipt
    lead with what no test noticed, measures where the time goes on a
    large package, and puts right the small things steps 2 and 3 left
-   open. **Being built** (2026-12-23,
+   open. **Built and not yet merged** (2026-12-23,
    `experiments/phase4-step4/ACCEPTANCE.md`), but for the speed: of the
    measurement on another machine only the builds and the lists ended.
 
