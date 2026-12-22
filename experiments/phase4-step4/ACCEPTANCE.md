@@ -498,3 +498,54 @@ the mutation tool.
 **C3.** Two removed calls that end on one line and start on different
 ones are two items in the receipt. The heading's count of lines is of
 lines, as before, and not of items.
+
+## Addendum 3: what the review of the built parts changed
+
+Written on 2026-12-23, after the four parts were built and reviewed from
+outside, and before what the review found is put right. Nothing above is
+changed. Where this differs from Addendum 2, this holds.
+
+The review was made twice by one reviewer. The first was cut short by
+the reviewing service and left one finding. The second was asked about
+correctness alone, and not about security, and made eight.
+
+**The receipt's words.**
+
+- *"Is blank or a comment" was more than is known.* What is counted is a
+  text rule: a line that is blank or starts with `//`. Inside `"""` such
+  a line is text, and in the case `comment-in-text` a test fails for it.
+  So the receipt says "is blank or starts with `//`", in the lead and in
+  the paragraph that divides the lines.
+- *Some listed, none unnoticed:* "**A test caught k of the m small
+  changes listed for l of the c changed lines.**", and not "listed, on
+  l of", which could be read as that a change was caught on each of
+  those lines.
+- *None listed, and nothing built:* "Nothing was built for this check
+  and no test was run." stands at the end of the paragraph under "With a
+  small change on each changed line", where the heading says which check
+  that is, and not in the lead. There it could stand right above a run
+  of the tests by the other check.
+- *Nothing judged, one change listed:* its reason is pointed to as the
+  reason above, as it is for several, and not given twice.
+
+**The reason of a change of comments alone** was "every line the change
+touches … is blank or a comment". Where comments move past a line of
+code, git can give that line as removed and added, though it is the
+same. It says instead that the change alters the files in blank and
+comment lines alone, which is what A1 holds it to.
+
+**Two findings change no code.**
+
+- A command that ends by itself in the 50 ms between two looks at it
+  keeps its result, also where the limit came in between. What it gave
+  is whole and true, no other command is started after it, and to throw
+  it away would lose an answer for some milliseconds. The documents say
+  so.
+- The start of a removed call is looked for with white space left out,
+  also inside a string. The text and the file are of one commit, so a
+  difference in white space alone does not come up, and it could not
+  move the line that is found.
+
+**An expectation that was wrong.** Z9 says that no other expected file of
+`mutants` changes. One does: `mutants/resumed` holds a removed statement
+on lines 3 to 5, and now has the line it starts on, as C3 asks.
