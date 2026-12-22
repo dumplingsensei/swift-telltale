@@ -58,7 +58,9 @@ when the state changes.
   tool out. The workflow keeps fail-before's times as an artifact of their
   own, `telltale-times`, and the logs, of a run that succeeds too, as
   `telltale-logs`: `checks.sh` copies into them what each run of the tests
-  and of the mutation tool wrote. Fail-before runs first. The workflow's
+  and of the mutation tool wrote, 500 files at most, the last 5 MB of each
+  and 100 MB in all, and says how many of how many it cut or left out.
+  Fail-before runs first. The workflow's
   first step sets a deadline for both checks, 41 of the job's 45 minutes,
   in `TELLTALE_DEADLINE`, and `checks.sh` gives each check what is left of
   it; a check that runs out of time says so in the receipt.
@@ -160,7 +162,8 @@ all but `receipt.md`; it needs this checkout's build and no clone.
 `z9` holds the rule for the line a removed call starts on
 (`Sources/TelltaleCore/RemovedCall.swift`) to the 29 such calls in the
 kept rows; it needs the clones, `--repos <folder>` if they are elsewhere,
-and builds no package.
+and builds no package. `z12` holds the limit on the kept logs with a
+stand-in for telltale, and needs no build and no mutation tool.
 Each step's `accept.py` under `experiments/phase1-step3/` to `phase1-step9/`
 runs the tool on that step's acceptance cases, the later ones with the
 helpers of the earlier; the docstrings give the commands, and some say how

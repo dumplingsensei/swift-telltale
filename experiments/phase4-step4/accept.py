@@ -6,6 +6,7 @@
     swift build -j 4 && python3 experiments/phase4-step4/accept.py z7 --tool <swift-mutator>
     swift build -j 4 && python3 experiments/phase4-step4/accept.py z8 --tool <swift-mutator>
     python3 experiments/phase4-step4/accept.py z9 [--repos <folder>]
+    python3 experiments/phase4-step4/accept.py z12
 
 Each prints one line for each thing it checks and a last line with how many of them pass, and ends with 0 only if all
 do. What cannot be checked is unknown, with its reason, and does not pass. Scratch goes under .work/phase4-step4/,
@@ -57,6 +58,14 @@ for `z1` and are only read, and the call's end and text as they were recorded. E
 file, 7 of them are to start on an earlier line than they end on, and those are to be the 7 below, by row, line and
 start: row 2, where a comment stands above a call of one line, is not among them. It builds no package and needs no
 network.
+
+`z12` holds action/checks.sh to the limit on the logs it keeps, under /bin/bash and with a script in the place of
+telltale that builds nothing: it leaves files in the work folder as the checks do, and ends as it is told. The large ones
+are sparse. The files kept are 500 at most, the last 5 MB of each and 100 MB in all, and the line that says so is held to
+what is there: so many of how many whole, cut and left out. No name of a file is in what the script prints, also where
+one cannot be copied; only the folders of attempts are taken; no process is started for a file that is left out, by the
+commands counted; and the status and the rest of what is printed are the same with all this as with no file at all. It
+needs no build, no mutation tool and no git, and takes some seconds.
 """
 import importlib.util
 import json
@@ -646,7 +655,184 @@ def z9(arguments):
     ]
 
 
-COMMANDS = {"z1": z1, "z4": z4, "z7": z7, "z8": z8, "z9": z9}
+# ---------------------------------------------------------------------------
+# Z12
+# ---------------------------------------------------------------------------
+
+BASH = Path("/bin/bash")
+MOST_FILES, MOST_OF_A_FILE, MOST_IN_ALL = 500, 5_000_000, 100_000_000
+# In the place of telltale. It leaves the files its plan names in the work folder of its check, each so many bytes long
+# with its own number at the end, and ends with the status the plan gives the check, with an output unless that is 3.
+LEAVES_FILES = """#!%s -I
+import json, os, sys
+command, given = sys.argv[1], dict(zip(sys.argv[2::2], sys.argv[3::2]))
+plan = json.load(open(os.environ["Z12_PLAN"]))
+if command == "receipt":
+    os.makedirs(given["--out-dir"])
+    sys.exit(0)
+for number, (path, size) in enumerate(plan["files"]):
+    check, _, path = path.partition("/")
+    if check != command:
+        continue
+    path = os.path.join(given["--work"], path)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    if size == "a link":
+        os.symlink("/etc/hosts", path)
+    elif size == "a pipe":
+        os.mkfifo(path)
+    else:
+        end = b"%%08d" %% number
+        with open(path, "wb") as file:
+            file.seek(size - len(end))
+            file.write(end)
+    if path.endswith("not readable.log"):
+        os.chmod(path, 0)
+status = plan["statuses"][command]
+if status != 3:
+    for one in ("--out", "--times"):
+        if one in given:
+            open(given[one], "w").write("{}")
+sys.exit(status)
+"""
+# The commands a copy could start, each in the place of itself: it adds a line to a file, and becomes the real one.
+COUNTED = ["basename", "cat", "cp", "dd", "head", "ls", "mkdir", "mv", "python3", "rm", "sed", "stat", "tail", "tr", "wc"]
+CHANGES = "mutants/attempt-1/Made_muter_logs/logs"
+
+
+class Leaves:
+    """One run of checks.sh whose checks leave the files given: (where in the work folder, how many bytes)."""
+
+    def __init__(self, name, files, statuses=(0, 0), counted=False):
+        folder = WORK / "z12" / name
+        shutil.rmtree(folder, ignore_errors=True)
+        (folder / "Made").mkdir(parents=True)
+        (folder / "bin").mkdir()
+        telltale, plan, self.out = folder / "telltale", folder / "plan.json", folder / "out"
+        telltale.write_text(LEAVES_FILES % sys.executable)
+        telltale.chmod(0o755)
+        plan.write_text(json.dumps({"files": files, "statuses": dict(zip(("fail-before", "mutants"), statuses))}))
+        for command in COUNTED if counted else []:
+            (folder / "bin" / command).write_text(f'#!/bin/sh\necho {command} >> "$Z12_COUNT"\nexec {shutil.which(command)} "$@"\n')
+            (folder / "bin" / command).chmod(0o755)
+        environment = {**os.environ, "Z12_PLAN": str(plan), "Z12_COUNT": str(folder / "count"),
+                       "PATH": f"{folder / 'bin'}{os.pathsep}{os.environ['PATH']}"}
+        environment.pop("TELLTALE_DEADLINE", None)
+        began = time.time()
+        done = subprocess.run([str(BASH), str(CHECKS_SH), str(telltale), str(telltale), str(folder / "Made"), "base",
+                               str(folder / "no configuration"), str(self.out), str(folder / "work")], capture_output=True, env=environment)
+        self.took, self.status = time.time() - began, done.returncode
+        self.printed = (done.stdout + done.stderr).decode("utf-8", errors="replace")
+        self.said = [line for line in self.printed.splitlines() if line.startswith("Not all logs are kept")]
+        self.rest = [line for line in self.printed.splitlines() if not line.startswith("Not all logs are kept")]
+        self.commands = (folder / "count").read_text().splitlines() if (folder / "count").exists() else []
+        logs = self.out / "logs"
+        # Those of the checks are in folders. Beside these are the script's own.
+        self.kept = {str(path.relative_to(logs)): path for path in logs.rglob("*") if path.is_file() and path.parent != logs}
+        self.copying = logs / "copying.log"
+        shutil.rmtree(folder / "work")
+
+    def sizes(self):
+        return [path.stat().st_size for path in self.kept.values()]
+
+    def ends(self):
+        """The number each kept file ends with, which is its place in the plan."""
+        out = []
+        for path in self.kept.values():
+            with open(path, "rb") as file:
+                file.seek(-8, os.SEEK_END)
+                out.append(int(file.read()))
+        return sorted(out)
+
+
+def not_all(files, whole, cut, left):
+    def count(number, word=""):
+        return f"{number} {'is' if number == 1 else 'are'}{word}"
+    return [f"Not all logs are kept: of the {files} file{'' if files == 1 else 's'}, {count(whole)} whole, "
+            f"{count(cut, ' cut to')} {'its' if cut == 1 else 'their'} last 5 MB and {count(left)} left out."]
+
+
+def z12(arguments):
+    if arguments:
+        sys.exit(__doc__)
+    if not BASH.is_file():
+        raise Unknown(f"there is no {BASH}")
+    checks = []
+
+    def judged(name, expected, runs):
+        """`expected`: what is to hold, by name."""
+        wrong = [what for what, holds in expected.items() if not holds]
+        checks.append((name, "FAIL" if wrong else "pass", f"{len(expected) - len(wrong)} of {len(expected)} hold"
+                       + (f"; not: {'; '.join(wrong)}" if wrong else "") + "".join(f"; {line}" for run in runs for line in run.said)
+                       + f"; {sum(run.took for run in runs):.1f} s"))
+
+    few = [("fail-before/with.log", 100), ("fail-before/with.err", 100), ("fail-before/without.xml", 100), ("fail-before/list.txt", 100),
+           ("mutants/baseline.log", 100), ("mutants/attempt-1/plan.log", MOST_OF_A_FILE), ("mutants/attempt-1/Made/run.log", 100),
+           ("mutants/attempt-12/run.log", 100), ("mutants/list-of-other-lines/plan.log", 100), (CHANGES + "/a change.log", 100)]
+    run = Leaves("few", few)
+    judged("within the limit", {
+        "it ends with 0": run.status == 0, "it says nothing of logs left out": not run.said,
+        "each log is at its place, and no other file": set(run.kept) == {
+            "fail-before/with.log", "fail-before/with.err", "fail-before/without.xml", "mutants/baseline.log", "mutants/attempt-1/plan.log",
+            "mutants/attempt-12/run.log", "mutants/list-of-other-lines/plan.log", "mutants/attempt-1/changes/a change.log"},
+        "each is whole": sorted(run.sizes()) == [100] * 7 + [MOST_OF_A_FILE], "nothing is said of the copying": not run.copying.exists(),
+    }, [run])
+
+    # The first is longer than 5 MB, and there are 612 in all; and then a thousand more.
+    def many(count):
+        return [("fail-before/with.log", 60_000_000_000)] + [(f"{CHANGES}/{number:04}.log", 100) for number in range(1, count)]
+    run, more = Leaves("many", many(612), counted=True), Leaves("more", many(1612), counted=True)
+    copies = [one.commands.count("tail") for one in (run, more)]
+    judged("more files than the limit", {
+        "both end with 0": run.status == more.status == 0,
+        "112 of 612 are left out": run.said == not_all(612, 499, 1, 112), "1112 of 1612 are left out": more.said == not_all(1612, 499, 1, 1112),
+        "500 of each are there, the first of them": run.ends() == more.ends() == list(range(500)),
+        "the long one is its last 5 MB": max(run.sizes()) == MOST_OF_A_FILE == run.kept["fail-before/with.log"].stat().st_size,
+        "one copy is made for each file kept": copies == [500, 500],
+        "a thousand more files start no more commands": len(run.commands) == len(more.commands) > 0,
+    }, [run, more])
+
+    run = Leaves("large", [(f"{CHANGES}/{number:04}.log", 8_000_000 if number % 2 else MOST_OF_A_FILE) for number in range(30)])
+    judged("more bytes than the limit", {
+        "it ends with 0": run.status == 0, "10 of 30 are left out": run.said == not_all(30, 10, 10, 10),
+        "the first 20 are there": run.ends() == list(range(20)), "they are 100 MB": sum(run.sizes()) == MOST_IN_ALL,
+    }, [run])
+
+    # Each character an upload does not take, and what a runner would read as a command.
+    marks = ['"', ":", "<", ">", "|", "*", "?", "\r", "\n", "\\"]
+    names = [f"MARK{mark}{number}.log" for number, mark in enumerate(marks)] \
+        + ["MARK\n::error::MARK.log", "MARK\r\n::add-mask::MARK\n", "MARK::error::MARK", "MARK same?.log", "MARK same*.log", "-MARK [é] $(x) `y`"]
+    unreadable = "MARK\n::error::not readable.log"
+    folders = ["attempt-", "attempt-1x", "attempt-MARK", "attempt-2\n::error::MARK", "attempt-1::error::MARK", "attempt--1"]
+    run = Leaves("names", [(f"{CHANGES}/{name}", 100) for name in names + [unreadable]]
+                 + [(f"mutants/{folder}/plan.log", 100) for folder in folders]
+                 + [(f"{CHANGES}/link", "a link"), (f"{CHANGES}/pipe", "a pipe"), ("mutants/attempt-34/run.log", 100)])
+    written = {re.sub(r'[":<>|*?\r\n\\]', "_", name) for name in names} | {"2-MARK same_.log"}
+    judged("names with line ends and other characters", {
+        "it ends with 0": run.status == 0, f"{len(names) + 1} of {len(names) + 2} are whole, and the unreadable one is left out":
+            run.said == not_all(len(names) + 2, len(names) + 1, 0, 1),
+        "each of the 10 characters is written as _": {Path(name).name for name in run.kept if "changes/" in name} == written,
+        "two that are then the same are both there": len([name for name in run.kept if name.endswith("MARK same_.log")]) == 2,
+        "only the folders of attempts are taken": {Path(name).parts[1] for name in run.kept} == {"attempt-1", "attempt-34"},
+        "no name is printed": "MARK" not in run.printed and "::" not in run.printed and "readable" not in run.printed,
+        "a file among the logs says why one was not copied": run.copying.is_file() and "denied" in run.copying.read_text(errors="replace"),
+    }, [run])
+
+    # What each check ends with, and whether checks.sh is to end with 0: 0 and 1 leave an output, 2 is a check that could
+    # not be run, and 3 one that wrote none.
+    lost = [(f"{CHANGES}/{number:03}.log", 100) for number in range(520)] + [(f"{CHANGES}/not readable.log", 100)]
+    expected, seen = {}, []
+    for statuses, wanted in (((0, 0), 0), ((1, 1), 0), ((2, 0), 1), ((0, 2), 1), ((0, 3), 1)):
+        none, all_of_them = Leaves("status-none", [], statuses), Leaves("status-all", lost, statuses)
+        seen.append(all_of_them)
+        expected[f"{wanted} for checks that end with {statuses[0]} and {statuses[1]}, and nothing else is printed"] = \
+            none.status == all_of_them.status == wanted and none.rest == all_of_them.rest and not none.said and len(all_of_them.said) == 1
+    judged("the status", expected, seen[:1])
+    if all(state == "pass" for _, state, _ in checks):
+        shutil.rmtree(WORK / "z12")  # it holds the 100 MB
+    return checks
+
+
+COMMANDS = {"z1": z1, "z4": z4, "z7": z7, "z8": z8, "z9": z9, "z12": z12}
 
 
 def main(argv):

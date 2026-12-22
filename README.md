@@ -60,7 +60,9 @@ check that runs out of time ends there and judges nothing, and the receipt
 says so with the limit.
 
 Every run keeps its logs as the artifact `telltale-logs`, with what each
-run of the tests wrote, so that what a failed test said can be read.
+run of the tests wrote, so that what a failed test said can be read. Of
+the files the checks leave, 500 at most are kept, the last 5 MB of each and
+100 MB in all, and the run says how many of how many are cut or left out.
 
 ## Building and running
 

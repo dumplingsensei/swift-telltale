@@ -25,7 +25,8 @@
 # a line of it for a command. However it ends, it copies there what the checks wrote in the work folder of
 # their commands: in logs/fail-before, each run of the tests and the test runner's reports of it, in which
 # the tests that failed are named; in logs/mutants, the run of the unchanged project's tests, and for each
-# attempt the mutation tool's list and its run, with the log of each change it tried in changes/.
+# attempt the mutation tool's list and its run, with the log of each change it tried in changes/. Of those it
+# keeps 500 files at most, the last 5 MB of each and 100 MB in all, and says so where that is not all of them.
 set -u
 telltale=$1 mutator=$2 project=$3 base=$4 configuration=$5 out=$6 work=$7
 
@@ -35,39 +36,76 @@ for earlier in "$out/mutants.json" "$out/fail-before.json" "$out/fail-before-tim
 done
 mkdir -p "$out/logs" "$work" || { echo "The folders for the results and the work could not be made."; exit 1; }
 
+# The most that is kept of the logs in the work folder: how many files, how many bytes of the end of each, and how
+# many bytes in all. The three numbers are a choice, and follow from nothing measured.
+most_files=500
+most_of_a_file=5000000
+most_in_all=100000000
+# How many files there are, how many of them were to be kept, how many are whole and cut, and their bytes.
+found=0 taken=0 whole=0 cut=0 bytes=0
+
 # Copies the files given into a folder: those that are there and are files, and no link. A name can hold what
 # an upload of artifacts does not take, as a file of the project's has it, and that is written as "_". A name
-# that is taken gets a number, so that no file is written over another.
+# that is taken gets a number, so that no file is written over another. A file that is left out is counted and
+# starts no process, since there can be any number of them: so the last files are left out as soon as less is
+# left of the bytes than one of them may take, and their sizes are not looked at.
 keep() {
-  local folder=$1 file name to number
+  local folder=$1 file name to number size
   shift
   for file in "$@"; do
     { [ -f "$file" ] && [ ! -L "$file" ]; } || continue
-    mkdir -p "$folder" || return
-    # The last "_" is of the line end that basename puts behind the name. \134 is a backslash.
-    name=$(basename "$file" | tr '":<>|*?\r\n\134' '_')
-    name=${name%_}
+    found=$((found + 1))
+    { [ "$taken" -lt "$most_files" ] && [ $((bytes + most_of_a_file)) -le "$most_in_all" ]; } || continue
+    taken=$((taken + 1))
+    [ -d "$folder" ] || mkdir -p "$folder" || continue
+    name=${file##*/}
+    name=${name//[\":<>|*?$'\r\n'\\]/_}
     to=$folder/$name
     number=2
     while [ -e "$to" ]; do
       to=$folder/$number-$name
       number=$((number + 1))
     done
-    cp "$file" "$to"
+    if ! { size=$(wc -c < "$file") && tail -c "$most_of_a_file" < "$file" > "$to"; }; then
+      rm -f "$to"
+      continue
+    fi
+    if [ "$size" -gt "$most_of_a_file" ]; then
+      cut=$((cut + 1)) size=$most_of_a_file
+    else
+      whole=$((whole + 1))
+    fi
+    bytes=$((bytes + size))
   done
 }
 # The logs the checks left in the work folder, each by its place there: beside them are the clones and the
 # builds, which are not kept, and a clone can hold files of the same names.
-keep_logs() {
-  local status=$? name attempt
+copy_logs() {
+  local name attempt left
   keep "$out/logs/fail-before" "$work/fail-before"/*.log "$work/fail-before"/*.err "$work/fail-before"/*.xml
   keep "$out/logs/mutants" "$work/mutants"/*.log "$work/mutants"/*.err
   # The mutation tool keeps its logs in a folder named after the clone's, which has the project's name.
   name=$(basename "$(cd "$project" 2> /dev/null && pwd -P)")
   for attempt in "$work/mutants"/attempt-* "$work/mutants/list-of-other-lines"; do
-    keep "$out/logs/mutants/$(basename "$attempt")" "$attempt/plan.log" "$attempt/run.log"
-    keep "$out/logs/mutants/$(basename "$attempt")/changes" "$attempt/${name}_muter_logs"/*/*
+    # An attempt's folder has a number behind the word, and no other is one.
+    case ${attempt##*/} in attempt- | attempt-*[!0123456789]*) continue ;; esac
+    keep "$out/logs/mutants/${attempt##*/}" "$attempt/plan.log" "$attempt/run.log"
+    keep "$out/logs/mutants/${attempt##*/}/changes" "$attempt/${name}_muter_logs"/*/*
   done
+  left=$((found - whole - cut))
+  [ $((cut + left)) -gt 0 ] || return 0
+  echo "Not all logs are kept: of the $found $([ "$found" -eq 1 ] && echo file || echo files), $whole $(are "$whole") whole," \
+    "$cut $(are "$cut") cut to $([ "$cut" -eq 1 ] && echo its || echo their) last $((most_of_a_file / 1000000)) MB and" \
+    "$left $(are "$left") left out."
+}
+are() { [ "$1" -eq 1 ] && echo is || echo are; }
+# What the copying has to say of a file can name it, and a name can hold anything, so it goes to a file and is not
+# printed. It is of the files that were to be kept alone, so it has an end. However the copying goes, in a shell of
+# its own, the status stays what it was.
+keep_logs() {
+  local status=$? said=$out/logs/copying.log
+  (copy_logs) 2> "$said"
+  [ -s "$said" ] || rm -f "$said"
   exit "$status"
 }
 trap keep_logs EXIT
