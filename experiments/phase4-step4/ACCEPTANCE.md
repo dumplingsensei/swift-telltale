@@ -549,3 +549,80 @@ comment lines alone, which is what A1 holds it to.
 **An expectation that was wrong.** Z9 says that no other expected file of
 `mutants` changes. One does: `mutants/resumed` holds a removed statement
 on lines 3 to 5, and now has the line it starts on, as C3 asks.
+
+## Addendum 4: what the review of a fork's pull request changes
+
+Written on 2026-12-23, after the whole set was run on the other machine
+at `d97bda8` (84 of 84 cases as expected; Z4, Z7 and Z8 as expected) and
+after a second review, by another reviewer, of what a pull request from
+a fork can do to the parts built here. It found eight things, none of
+them of a token, a secret or code run in the workflow with rights to
+write. Seven are put right, and this was written before any of them was.
+Nothing above is changed. Where this differs, this holds.
+
+**1. The receipt says which lines it counts, and which files were
+kept.** A change of a manifest and one comment was led by a sentence on
+"the 1 changed line", and the manifest was named nowhere.
+
+- In the lead, "changed lines" becomes "changed lines of Swift source
+  files" wherever lines are counted, and "the 1 changed line of a Swift
+  source file" for one of one. The paragraph below says "added or
+  changed in Swift source files, tests and manifests not counted". The
+  sentence for a change with no such line says "Swift source file" too.
+- Fail-before keeps manifests and tests as they are. A manifest that
+  changed is always named, since nothing that changed in it is tried:
+  "The others were kept: the manifest `Package.swift`, and tests. A
+  manifest is not undone, so what changed in it was not tried." With no
+  manifest among them, "The others are tests, and were kept."
+- Where fail-before is not determinable the receipt said nothing of the
+  files kept. It now names them: "Kept and not undone: the manifest
+  `Package.swift`, and the test file `Tests/…`. What changed in them is
+  not judged here." Two test files at most, and how many more.
+- The names are in `fail-before.json` already, so `receipt.json` does
+  not change, and Z4 holds as it is: the same bytes, and 0 of 22 longer.
+
+The early end itself stays: with the manifest kept in both, the two
+builds would be of the same code.
+
+**2. Runs of backticks in recorded text are shortened** before the text
+is put in a code span, so that the fence stays short whatever the text
+holds. A run of more than 8 becomes 8 and "…".
+
+**3. A path is read as the path it is.** Every path given to git for a
+file of a commit is literal, and what git answers with has to be that
+path.
+
+**4. The logs kept have a limit:** 500 files, the last 5 MB of each, and
+100 MB in all, in the order the checks ran. If something is cut or left
+out, `checks.sh` says how many of how many. These numbers are a choice
+and follow from nothing measured.
+
+**5. No name of a file is printed by `checks.sh`.** What copying the
+logs has to say goes to a file among the logs, and only folders named
+`attempt-` and a number are taken for the mutation tool's attempts.
+
+**6. An output that contradicts itself is refused,** as one whose counts
+do not add up is: a small change tried and nothing built; a result for a
+small change and nothing judged; lines or changes given and the lines
+said not to be counted.
+
+**7. The first list of the receipt leaves room for what follows it.** At
+most 5 changes of a line are shown, those no test noticed first, and
+then how many more of how many. The list takes at most 30,000 bytes, and
+the lines left out are counted. A comment is cut at 60,000.
+
+**Left for a later step.** A comment in the source can tell the mutation
+tool to leave code out. The list is then empty and the check ends early,
+and the receipt says that nothing was listed and not why. It says of no
+test that it passed. It is to say why.
+
+- **Z12.** `checks.sh` with a stand-in for `telltale` that builds
+  nothing: more files than the limit, one longer than its limit, and
+  more in all than the limit, each with what was left out said as n of
+  m; names of files with line ends and other characters, with none of
+  them in what the script prints; a folder whose name only begins as an
+  attempt's, which is not taken; and a status that is the same as
+  without all this.
+- The words above change expected receipts of the set, and Addendum 4
+  changes nothing else in it: no `receipt.json`, no `receipt.sarif` and
+  no output of a check.
