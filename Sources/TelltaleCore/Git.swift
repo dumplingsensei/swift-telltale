@@ -70,22 +70,36 @@ public struct Git {
     try rootNames(at: commit).contains { $0.lowercased() == name.lowercased() }
   }
 
+  /// Given before git's own command, these have a path read as the path it is: not as a pattern, and with
+  /// its characters as they were given, which git may otherwise compose on macOS.
+  private static let literal = ["--literal-pathspecs", "-c", "core.precomposeUnicode=false"]
+
+  /// What a commit's tree has at a path, of any type, or nil if it has nothing there. The name git gives with
+  /// it has to be the path, byte for byte: to Swift two texts of other bytes can be equal.
+  private func listed(_ path: String, at commit: String) throws -> (mode: String, type: String, object: String)? {
+    // "<mode> <type> <object>\t<path>\0"
+    for entry in try raw(Self.literal + ["ls-tree", "-z", commit, "--", path]).utf8.split(separator: 0) {
+      let fields = entry.prefix { $0 != UInt8(ascii: "\t") }
+      guard entry.dropFirst(fields.count + 1).elementsEqual(path.utf8) else { continue }
+      let parts = fields.split(separator: UInt8(ascii: " ")).map { String(decoding: $0, as: UTF8.self) }
+      return parts.count == 3 ? (parts[0], parts[1], parts[2]) : nil
+    }
+    return nil
+  }
+
   /// Whether a path is a file the commit holds.
   public func tracks(_ path: String, at commit: String) throws -> Bool {
-    !(try text("ls-tree", commit, "--", path)).isEmpty
+    try listed(path, at: commit) != nil
   }
 
   /// A file as a commit holds it: its mode, and its bytes with no filter
   /// applied. Nil if the path is not an ordinary file there: a symbolic
   /// link, a submodule, a folder, or nothing.
   public func file(_ path: String, at commit: String) throws -> (mode: String, object: String, bytes: Data)? {
-    // "<mode> <type> <object>\t<path>"
-    let entry = try text("ls-tree", commit, "--", path)
-    let fields = entry.prefix { $0 != "\t" }.split(separator: " ")
-    guard fields.count == 3, fields[1] == "blob", fields[0] == "100644" || fields[0] == "100755" else { return nil }
+    guard let entry = try listed(path, at: commit), entry.type == "blob", entry.mode == "100644" || entry.mode == "100755"
+    else { return nil }
     return (
-      String(fields[0]), String(fields[2]),
-      try Shell.captureData(executable, Self.fixed + ["cat-file", "blob", String(fields[2])], in: directory)
+      entry.mode, entry.object, try Shell.captureData(executable, Self.fixed + ["cat-file", "blob", entry.object], in: directory)
     )
   }
 
@@ -139,11 +153,8 @@ public struct Git {
   /// What a commit holds at a path: a file, a symbolic link or a submodule,
   /// with its mode and object. Nil for a folder or for nothing.
   public func entry(_ path: String, at commit: String) throws -> (mode: String, type: String, object: String)? {
-    // "<mode> <type> <object>\t<path>", for the path itself and not for what a pattern would match.
-    let listed = try raw(["--literal-pathspecs", "ls-tree", commit, "--", path]).lines.first { !$0.isEmpty } ?? ""
-    let fields = listed.prefix { $0 != "\t" }.split(separator: " ")
-    guard fields.count == 3, fields[1] != "tree" else { return nil }
-    return (String(fields[0]), String(fields[1]), String(fields[2]))
+    guard let entry = try listed(path, at: commit), entry.type != "tree" else { return nil }
+    return entry
   }
 
   /// A commit on top of `head` whose tree is `head`'s, but for `paths`,
@@ -160,12 +171,12 @@ public struct Git {
     _ = try raw(["read-tree", head], environment: withIndex)
     // Every path goes first, so that a file may take the place of a folder, or the other way round.
     for path in paths {
-      _ = try raw(["--literal-pathspecs", "update-index", "--force-remove", "--", path], environment: withIndex)
+      _ = try raw(Self.literal + ["update-index", "--force-remove", "--", path], environment: withIndex)
     }
     for path in paths {
       guard let entry = try entry(path, at: base) else { continue }
       _ = try raw(
-        ["update-index", "--add", "--replace", "--cacheinfo", "\(entry.mode),\(entry.object),\(path)"],
+        Self.literal + ["update-index", "--add", "--replace", "--cacheinfo", "\(entry.mode),\(entry.object),\(path)"],
         environment: withIndex)
     }
     let tree = try raw(["write-tree"], environment: withIndex).trimmingCharacters(in: .whitespacesAndNewlines)
@@ -248,7 +259,7 @@ public struct Git {
       }
       try Offer.without(numbers, in: file.bytes).write(to: scratch)
       let blob = try text("hash-object", "-w", "--no-filters", scratch.path)
-      _ = try raw(["update-index", "--cacheinfo", "\(file.mode),\(blob),\(path)"], environment: withIndex)
+      _ = try raw(Self.literal + ["update-index", "--cacheinfo", "\(file.mode),\(blob),\(path)"], environment: withIndex)
     }
     let baseTree = try raw(["write-tree"], environment: withIndex).trimmingCharacters(in: .whitespacesAndNewlines)
     let base = try raw(

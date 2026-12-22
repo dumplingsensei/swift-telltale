@@ -265,9 +265,9 @@ import Testing
   }
 
   @Test func theSummarySaysWhyNothingWasBuilt() {
-    #expect(report(attempts: []).summary().contains("The change alters source files in blank and comment lines alone, " + Self.notTested))
+    #expect(report(attempts: []).summary().contains("The change alters Swift source files in blank and comment lines alone, " + Self.notTested))
     let nothingListed = report(attempts: ["noMutants"])
-    #expect(nothingListed.summary().contains("The mutation tool lists no mutant on a line added or changed in a source file, " + Self.notTested))
+    #expect(nothingListed.summary().contains("The mutation tool lists no mutant on a line added or changed in a Swift source file, " + Self.notTested))
     var failed = report(attempts: ["failed"], status: .nothingJudged)
     failed.reason = "the tool could not list the mutants"
     #expect(failed.summary().contains("No mutant was judged: the tool could not list the mutants."))
@@ -284,7 +284,7 @@ import Testing
       No mutant was judged: the tool could not list the mutants.
 
       The run ended before the unchanged project was built, so nothing was built, no test was run and no line was tried.
-      Lines added or changed in source files: 5
+      Lines added or changed in Swift source files: 5
         blank, or starts with //:  2
         code:                      3  (no mutant is given for them, since nothing was judged)
 
@@ -328,7 +328,7 @@ import Testing
     #expect(
       judged.summary().contains(
         """
-        Lines added or changed in source files: 4
+        Lines added or changed in Swift source files: 4
           blank, or starts with //:  1
           with at least one mutant:  0
           code, but no mutant made:  3  (says nothing about their tests)

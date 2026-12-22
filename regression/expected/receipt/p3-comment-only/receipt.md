@@ -1,6 +1,7 @@
 # Receipt for `5c6de8c6c`, against `c31f42bf0`
 
-**The 1 changed line is blank or starts with `//`, so no small change was listed, and nothing is said here of whether a test would notice one.**
+**The 1 changed line of a Swift source file is blank or starts with `//`, so no small change was listed, and nothing is said here of whether a test
+would notice one.**
 
 No test arguments were given.
 
@@ -10,5 +11,5 @@ No test arguments were given.
 
 ## With a small change on each changed line
 
-1 line was added or changed in source files: 1 of 1 is blank or starts with `//`; 0 of 1 are other lines with no small change listed; 0 of 1 have a
-small change listed. Nothing was built for this check and no test was run.
+1 line was added or changed in Swift source files, tests and manifests not counted: 1 of 1 is blank or starts with `//`; 0 of 1 are other lines with
+no small change listed; 0 of 1 have a small change listed. Nothing was built for this check and no test was run.

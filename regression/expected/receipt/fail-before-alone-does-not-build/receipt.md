@@ -10,7 +10,7 @@ No test arguments were given.
 
 - `Tests/LibTests/LibTests.swift:5: cannot find 'neu' in scope`
 
-Files of the change undone for this: 1 of 2. The other is a test or a manifest, and was kept.
+Files of the change undone for this: 1 of 2. The other is a test, and was kept.
 
 ## With a small change on each changed line
 

@@ -143,7 +143,7 @@ import Testing
     let said = "no test fails; a test enters the block this is in, and whether code on this line ran is not known"
     // The last item is longer than a line of the receipt, and is broken in two.
     #expect(receipt.markdown().replacingOccurrences(of: "\n    ", with: " ").contains("""
-      **No test noticed 3 of the 3 small changes listed, on 1 of the 2 changed lines:**
+      **No test noticed 3 of the 3 small changes listed, on 1 of the 2 changed lines of Swift source files:**
 
       - `S.swift:5` `b(); c() } }`
         - `c()` to `removed line`: \(said)
@@ -194,7 +194,7 @@ import Testing
     report.counts.lines = .init(changedInSourceFiles: 25, withMutants: 25)
     report.counts.mutants = .init(total: 75, survived: 75)
     let markdown = try Receipt(mutants: report, failBefore: nil).markdown()
-    #expect(markdown.contains("on 25 of the 25 changed lines:**"))
+    #expect(markdown.contains("on 25 of the 25 changed lines of Swift source files:**"))
     #expect(markdown.lines.filter { $0.hasPrefix("- `S.swift:") }.count == 60)
     #expect(markdown.contains("- `S.swift:30`, lines 2 to 30: ") && !markdown.contains("S.swift:31"))
     #expect(markdown.contains("- and 5 more of these 25 lines, in `receipt.json`"))

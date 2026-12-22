@@ -48,7 +48,12 @@ import Testing
     #expect(receipt.withoutTheChange?.result == .testsNotice)
     #expect(receipt.withEachLineChanged?.lines.unnoticed == 8)
     #expect(receipt.withEachLineChanged?.lines.proven == 2)
-    #expect(try JSONDecoder().decode(Receipt.self, from: receipt.json()) == receipt)
+    // Read again it is the same but for the names of the files kept, which are fail-before.json's to give.
+    var read = try JSONDecoder().decode(Receipt.self, from: receipt.json())
+    #expect(read.withoutTheChange?.testsKept == [] && receipt.withoutTheChange?.testsKept == ["Tests/LibTests/LibTests.swift"])
+    read.withoutTheChange?.testsKept = ["Tests/LibTests/LibTests.swift"]
+    #expect(read == receipt)
+    #expect(!String(decoding: try receipt.json(), as: UTF8.self).contains("LibTests.swift"))
     #expect(try receipt.json() == Receipt(mutants: Self.mutants("885"), failBefore: Self.failBefore("885")).json())
     let markdown = receipt.markdown()
     #expect(markdown.contains("**Tests fail without the change.** With the change, 129 of 129 tests pass. Without it, of those 129 by name:"))
@@ -58,11 +63,11 @@ import Testing
   }
 
   @Test func aKeptFileThatIsNoTargetsIsNamed() throws {
-    // Tests and manifests only: the summary is as it was.
+    // Tests only: no file of no target is spoken of.
     let plain = try Receipt(mutants: nil, failBefore: Self.failBefore("885"))
     #expect(plain.withoutTheChange?.filesKeptOfNoTarget == [])
     #expect(plain.markdown().contains("Files of the change undone for this: 1 of 2. What changed in it was undone together"))
-    #expect(plain.markdown().hasPrefix("# Receipt for ") && plain.markdown().contains("The\nother is a test or a manifest, and was kept."))
+    #expect(plain.markdown().hasPrefix("# Receipt for ") && plain.markdown().contains("The\nother is a test, and was kept."))
     // A file of no target is kept too, and the reader is told which and why.
     var report = try Self.failBefore("885")
     report.filesKept += ["Fixtures/expected.txt", "README.md", "Docs/a.md", "Docs/b.md"].map { .init(path: $0, why: "noTarget") }
@@ -73,7 +78,7 @@ import Testing
     #expect(
       markdown.contains(
         "Files of the change undone for this: 1 of 6. What changed in it was undone together, so this is of the change as a whole, and "
-          + "not of each line. Kept: 1 of 6 as tests or manifests, and 4 of 6 as no target's:"))
+          + "not of each line. Kept: 1 of 6 as tests, and 4 of 6 as no target's:"))
     #expect(markdown.contains("`Docs/a.md` `Docs/b.md` and 2 more of these 4. A file that is no target's is not undone, since what it is for"))
     // Of a result that is not determinable too, where nothing is said of what was undone.
     var unknown = try Self.failBefore("tests-only")
@@ -208,8 +213,8 @@ import Testing
     // The sentence is all there is of that check, once and first, and no heading stands with nothing under it.
     #expect(
       markdown.replacingOccurrences(of: "\n", with: " ").hasPrefix(
-        "# Receipt for `6dad01a6f`, against `40ea5405e`  No line was added or changed in a source file, so there was no line to try a "
-          + "small change on, and this check, which looks at source lines only, says nothing of the other files of the change.  "))
+        "# Receipt for `6dad01a6f`, against `40ea5405e`  No line was added or changed in a Swift source file, so there was no line to try a "
+          + "small change on, and this check, which looks at such lines only, says nothing of the other files of the change.  "))
     #expect(times("No line was added or changed", in: markdown) == 1 && !markdown.contains("## With a small change"))
     // One sentence, as the step's expectations have it: one full stop, at its end.
     #expect(Receipt.noSourceLine.filter { $0 == "." }.count == 1 && Receipt.noSourceLine.hasSuffix("."))
@@ -223,7 +228,7 @@ import Testing
     mutants.reason = "the unchanged project does not build or its tests do not pass (swift test ended with status 1)"
     let refused = try Receipt(mutants: mutants, failBefore: nil).markdown()
     #expect(refused.contains("**No small change to a changed line was judged.** `the unchanged project does not build"))
-    #expect(refused.contains("No line was added or changed in a source file") && !refused.contains("|"))
+    #expect(refused.contains("No line was added or changed in a Swift source file") && !refused.contains("|"))
 
     // With one line in a source file, the lines are divided, whatever the line is. With no small change listed for it
     // there is no table.
@@ -232,7 +237,7 @@ import Testing
     mutants.counts.lines.changedInSourceFiles = 1
     mutants.counts.lines.blankOrComment = 1
     let counted = try Receipt(mutants: mutants, failBefore: nil).markdown()
-    #expect(counted.contains("\n1 line was added or changed in source files: 1 of 1 is blank or starts with `//`;"))
+    #expect(counted.contains("\n1 line was added or changed in Swift source files, tests and manifests not counted: 1 of 1 is blank or starts with `//`;"))
     #expect(!counted.contains("No line was added or changed") && !counted.contains("|") && !counted.contains("None of"))
   }
 
@@ -264,6 +269,67 @@ import Testing
 
   /// How many times a text is in another.
   private func times(_ text: String, in markdown: String) -> Int { markdown.components(separatedBy: text).count - 1 }
+
+  /// The lengths of the runs of backticks in a text, counted as Markdown counts them, one Unicode scalar each.
+  private func runs(_ text: String) -> [Int] {
+    var (lengths, run) = ([Int](), 0)
+    for scalar in text.unicodeScalars {
+      if scalar == "`" { run += 1; continue }
+      if run > 0 { lengths.append(run) }
+      run = 0
+    }
+    return run > 0 ? lengths + [run] : lengths
+  }
+
+  @Test(arguments: [1, 7, 8, 9, 40, 1000]) func aLongRunOfBackticksIsShortenedSoThatItsFenceStaysShort(_ length: Int) throws {
+    let run = String(repeating: "`", count: length)
+    let shown = String(repeating: "`", count: min(length, 8)) + (length > 8 ? "…" : "")
+    let fence = String(repeating: "`", count: min(length, 8) + 1)
+    #expect(Receipt.code("a \(run) b") == "\(fence)a \(shown) b\(fence)")
+    // At an end of the text too, with a combining mark behind it, and where the text is cut after it or in it.
+    let words = Array(repeating: "word", count: 40).joined(separator: " ")
+    for text in [run, run + " a", "a " + run, "a \(run)\u{301} b", "a \(run) \(words)", words.prefix(85) + run + words, run + "x" + run] {
+      for limit in [20, 60, 90, 140] {
+        let span = Receipt.code(text, atMost: limit)
+        #expect(runs(span).max()! <= 9 && spansEnd(span) && runs(span).first == runs(span).last)
+        // The span is one, whole: no run inside it is as long as its fence.
+        #expect(runs(span).dropFirst().dropLast().allSatisfy { $0 < runs(span)[0] && $0 <= 8 })
+      }
+      // In a reason that is cut into several spans, a change, and a line that is broken between them.
+      let reason = [words, text, words].joined(separator: " ")
+      for line in [Receipt.quoted(reason), Receipt.reasonLine("**Not determinable.** ", reason), Receipt.change(text + "a", text + "b")] {
+        #expect(runs(line).max()! <= 9 && spansEnd(line))
+        #expect(Receipt.wrapped(line).allSatisfy(spansEnd))
+      }
+    }
+    // What stands behind a long run is not lost to it.
+    #expect(Receipt.quoted("a \(run) and its end").contains("and its end"))
+    #expect(Receipt.change(run + "a", run + "b").contains("a") && Receipt.change(run + "a", run + "b").contains("b"))
+
+    // Every kind of recorded text the receipt shows.
+    var mutants = try Self.mutants("fixture")
+    mutants.testArguments = ["--filter", run]
+    for file in mutants.files.indices {
+      mutants.files[file].path = "Sources/\(run).swift"
+      for line in mutants.files[file].lines.indices {
+        mutants.files[file].lines[line].text = "a \(run)"
+        for mutant in mutants.files[file].lines[line].mutants.indices {
+          mutants.files[file].lines[line].mutants[mutant].before = run + "a"
+          mutants.files[file].lines[line].mutants[mutant].after = run + "b"
+          mutants.files[file].lines[line].mutants[mutant].detail = "\(words) \(run) \(line)"
+        }
+      }
+    }
+    var failBefore = try Self.failBefore("fixture")
+    failBefore.testArguments = mutants.testArguments
+    failBefore.tests.failWithoutIt = [run]
+    failBefore.filesKept = [("\(run)A.swift", "test"), ("\(run)B.swift", "manifest"), ("\(run)C.md", "noTarget")].map { .init(path: $0, why: $1) }
+    for result in [FailBeforeReport.Result.testsNotice, .notDeterminable] {
+      (failBefore.result, failBefore.reason) = (result, result == .notDeterminable ? "\(run) \(words)" : nil)
+      let markdown = try Receipt(mutants: mutants, failBefore: failBefore).markdown()
+      #expect(runs(markdown).max() == min(length, 8) + 1 && markdown.lines.allSatisfy(spansEnd))
+    }
+  }
 
   @Test func aReasonEveryChangeListedHasIsGivenOnceWithTheHeading() throws {
     let reason = "its test run was stopped at the time limit of 20 s"
@@ -322,7 +388,7 @@ import Testing
     let markdown = receipt.markdown()
     #expect(
       markdown.contains(
-        "\n\n**None of the 4 small changes listed gave an answer:** they are not determinable, on 3 of the 3 changed lines.\n\n"))
+        "\n\n**None of the 4 small changes listed gave an answer:** they are not determinable, on 3 of the 3 changed lines of Swift source files.\n\n"))
     // It is said once: below are the lines, and what is known of each change.
     #expect(markdown.contains("4 in all, to see whether a test fails.\n\n**Not determinable on 3 of 3 lines:**"))
     #expect(!markdown.contains("4 of 4"))
@@ -759,7 +825,7 @@ import Testing
     - 0 are in no report of the tests, which shows nothing either way
 
     Files of the change undone for this: 2 of 4. They were undone together, so this is of the change as a whole, and not of each file or line. The others
-    are tests and manifests, and were kept.
+    were kept: the manifest `Package.swift`, and a test. A manifest is not undone, so what changed in it was not tried.
     """
 
   /// A whole receipt: what comes first, what fail-before says, and what is under the other check's heading, if it is there.
@@ -797,7 +863,7 @@ import Testing
       testDescription: "some unnoticed, and some not determinable",
       report: report([[survived, caught], [notReached, mutant(.notDeterminable, timedOut)], [mutant(.notDeterminable, timedOut)]], blank: 1, other: 2),
       lead: """
-        **No test noticed 2 of the 5 small changes listed, on 2 of the 6 changed lines:**
+        **No test noticed 2 of the 5 small changes listed, on 2 of the 6 changed lines of Swift source files:**
 
         - `Sources/Lib/Lib.swift:1` `a < b`
           - `<` to `<=`: no test fails; with nothing changed, code on this line ran
@@ -808,8 +874,8 @@ import Testing
         A change no test noticed is not proof of a missing test. Some changes cannot alter what the code does. 2 of the 5 are not determinable.
         """,
       part: """
-        6 lines were added or changed in source files: 1 of 6 is blank or starts with `//`; 2 of 6 are other lines with no small change listed, which says
-        nothing about their tests; 3 of 6 have small changes listed, 5 in all, to see whether a test fails.
+        6 lines were added or changed in Swift source files, tests and manifests not counted: 1 of 6 is blank or starts with `//`; 2 of 6 are other lines with
+        no small change listed, which says nothing about their tests; 3 of 6 have small changes listed, 5 in all, to see whether a test fails.
 
         | Of those 3 of 6 lines | Lines |
         |---|---|
@@ -831,20 +897,20 @@ import Testing
     Form(
       testDescription: "each caught, and one line with none listed",
       report: report([[caught, caught], [caught]], other: 1),
-      lead: "**A test caught 3 of the 3 small changes listed for 2 of the 3 changed lines.** Nothing is said of the other line.",
+      lead: "**A test caught 3 of the 3 small changes listed for 2 of the 3 changed lines of Swift source files.** Nothing is said of the other line.",
       part: """
-        3 lines were added or changed in source files: 0 of 3 are blank or start with `//`; 1 of 3 is another line with no small change listed, which says
-        nothing about its tests; 2 of 3 have small changes listed, 3 in all, to see whether a test fails.
+        3 lines were added or changed in Swift source files, tests and manifests not counted: 0 of 3 are blank or start with `//`; 1 of 3 is another line with
+        no small change listed, which says nothing about its tests; 2 of 3 have small changes listed, 3 in all, to see whether a test fails.
 
         \(tablesOfNoughtForUnnoticed)
         """, judgedSome: true),
     Form(
       testDescription: "some caught, one not determinable, and no other line",
       report: report([[caught], [mutant(.notDeterminable, timedOut)]]),
-      lead: "**A test caught 1 of the 2 small changes listed for 2 of the 2 changed lines.** 1 of the 2 is not determinable.",
+      lead: "**A test caught 1 of the 2 small changes listed for 2 of the 2 changed lines of Swift source files.** 1 of the 2 is not determinable.",
       part: """
-        2 lines were added or changed in source files: 0 of 2 are blank or start with `//`; 0 of 2 are other lines with no small change listed; 2 of 2 have
-        small changes listed, 2 in all, to see whether a test fails.
+        2 lines were added or changed in Swift source files, tests and manifests not counted: 0 of 2 are blank or start with `//`; 0 of 2 are other lines with
+        no small change listed; 2 of 2 have small changes listed, 2 in all, to see whether a test fails.
 
         | Of those 2 of 2 lines | Lines |
         |---|---|
@@ -866,10 +932,10 @@ import Testing
     Form(
       testDescription: "listed, and none determinable",
       report: report([[mutant(.notDeterminable, timedOut)], [mutant(.notDeterminable, timedOut)]], other: 1),
-      lead: "**None of the 2 small changes listed gave an answer:** they are not determinable, on 2 of the 3 changed lines.",
+      lead: "**None of the 2 small changes listed gave an answer:** they are not determinable, on 2 of the 3 changed lines of Swift source files.",
       part: """
-        3 lines were added or changed in source files: 0 of 3 are blank or start with `//`; 1 of 3 is another line with no small change listed, which says
-        nothing about its tests; 2 of 3 have small changes listed, 2 in all, to see whether a test fails.
+        3 lines were added or changed in Swift source files, tests and manifests not counted: 0 of 3 are blank or start with `//`; 1 of 3 is another line with
+        no small change listed, which says nothing about its tests; 2 of 3 have small changes listed, 2 in all, to see whether a test fails.
 
         **Not determinable on 2 of 2 lines, each change for one reason:** `its test run was stopped at the time limit of 20 s`
 
@@ -881,49 +947,49 @@ import Testing
     Form(
       testDescription: "none listed for lines of code, after a build",
       report: report(blank: 1, other: 2),
-      lead: "**No small change was listed on any of the 3 changed lines, so nothing is said here of whether a test would notice one.**",
+      lead: "**No small change was listed on any of the 3 changed lines of Swift source files, so nothing is said here of whether a test would notice one.**",
       part: """
-        3 lines were added or changed in source files: 1 of 3 is blank or starts with `//`; 2 of 3 are other lines with no small change listed, which says
-        nothing about their tests; 0 of 3 have a small change listed.
+        3 lines were added or changed in Swift source files, tests and manifests not counted: 1 of 3 is blank or starts with `//`; 2 of 3 are other lines with
+        no small change listed, which says nothing about their tests; 0 of 3 have a small change listed.
         """),
     Form(
       testDescription: "none listed for lines of code, with no build",
       report: report(blank: 1, other: 2, built: false),
       lead: """
-        **No small change was listed on any of the 3 changed lines, so nothing is said here of whether a test would notice one.**
+        **No small change was listed on any of the 3 changed lines of Swift source files, so nothing is said here of whether a test would notice one.**
         """,
       part: """
-        3 lines were added or changed in source files: 1 of 3 is blank or starts with `//`; 2 of 3 are other lines with no small change listed, which says
-        nothing about their tests; 0 of 3 have a small change listed. Nothing was built for this check and no test was run.
+        3 lines were added or changed in Swift source files, tests and manifests not counted: 1 of 3 is blank or starts with `//`; 2 of 3 are other lines with
+        no small change listed, which says nothing about their tests; 0 of 3 have a small change listed. Nothing was built for this check and no test was run.
         """),
     Form(
       testDescription: "none listed for comments alone, after a build",
       report: report(blank: 3),
       lead: """
-        **Each of the 3 changed lines is blank or starts with `//`, so no small change was listed, and nothing is said here of whether a test would notice
-        one.**
+        **Each of the 3 changed lines of Swift source files is blank or starts with `//`, so no small change was listed, and nothing is said here of whether a
+        test would notice one.**
         """,
       part: """
-        3 lines were added or changed in source files: 3 of 3 are blank or start with `//`; 0 of 3 are other lines with no small change listed; 0 of 3 have a
-        small change listed.
+        3 lines were added or changed in Swift source files, tests and manifests not counted: 3 of 3 are blank or start with `//`; 0 of 3 are other lines with
+        no small change listed; 0 of 3 have a small change listed.
         """),
     Form(
       testDescription: "none listed for comments alone, with no build",
       report: report(blank: 3, built: false),
       lead: """
-        **Each of the 3 changed lines is blank or starts with `//`, so no small change was listed, and nothing is said here of whether a test would notice
-        one.**
+        **Each of the 3 changed lines of Swift source files is blank or starts with `//`, so no small change was listed, and nothing is said here of whether a
+        test would notice one.**
         """,
       part: """
-        3 lines were added or changed in source files: 3 of 3 are blank or start with `//`; 0 of 3 are other lines with no small change listed; 0 of 3 have a
-        small change listed. Nothing was built for this check and no test was run.
+        3 lines were added or changed in Swift source files, tests and manifests not counted: 3 of 3 are blank or start with `//`; 0 of 3 are other lines with
+        no small change listed; 0 of 3 have a small change listed. Nothing was built for this check and no test was run.
         """),
     Form(
-      testDescription: "no line in a source file",
+      testDescription: "no line in a Swift source file",
       report: report(built: false),
       lead: """
-        No line was added or changed in a source file, so there was no line to try a small change on, and this check, which looks at source lines only, says
-        nothing of the other files of the change.
+        No line was added or changed in a Swift source file, so there was no line to try a small change on, and this check, which looks at such lines only,
+        says nothing of the other files of the change.
         """,
       part: nil),
     Form(
@@ -931,8 +997,8 @@ import Testing
       report: report(blank: 1, other: 2, judged: false, reason: "the list of the mutation tool could not be read", built: false),
       lead: "**No small change to a changed line was judged.** `the list of the mutation tool could not be read`",
       part: """
-        3 lines were added or changed in source files: 1 of 3 is blank or starts with `//`; 2 of 3 are other lines, for which no small change is given, since
-        nothing was judged.
+        3 lines were added or changed in Swift source files, tests and manifests not counted: 1 of 3 is blank or starts with `//`; 2 of 3 are other lines, for
+        which no small change is given, since nothing was judged.
         """),
     Form(
       testDescription: "nothing judged, with changes listed",
@@ -941,8 +1007,8 @@ import Testing
         other: 1, judged: false, reason: "the build failed"),
       lead: "**No small change to a changed line was judged.** `the build failed`",
       part: """
-        3 lines were added or changed in source files: 0 of 3 are blank or start with `//`; 1 of 3 is another line with no small change listed, which says
-        nothing about its tests; 2 of 3 have small changes listed, 3 in all, to see whether a test fails.
+        3 lines were added or changed in Swift source files, tests and manifests not counted: 0 of 3 are blank or start with `//`; 1 of 3 is another line with
+        no small change listed, which says nothing about its tests; 2 of 3 have small changes listed, 3 in all, to see whether a test fails.
 
         None of them gave an answer: 3 of 3 changes are not determinable, on 2 of 2 lines.
 
@@ -959,8 +1025,8 @@ import Testing
       report: report([[mutant(.notDeterminable, "the time was up")]], judged: false, reason: "the time was up"),
       lead: "**No small change to a changed line was judged.** `the time was up`",
       part: """
-        1 line was added or changed in source files: 0 of 1 are blank or start with `//`; 0 of 1 are other lines with no small change listed; 1 of 1 has a
-        small change listed, to see whether a test fails.
+        1 line was added or changed in Swift source files, tests and manifests not counted: 0 of 1 are blank or start with `//`; 0 of 1 are other lines with
+        no small change listed; 1 of 1 has a small change listed, to see whether a test fails.
 
         It gave no answer: 1 of 1 change is not determinable, on 1 of 1 line.
 
@@ -974,8 +1040,8 @@ import Testing
       report: report([[mutant(.notDeterminable, "the build failed at its code")]], judged: false, reason: "the build failed"),
       lead: "**No small change to a changed line was judged.** `the build failed`",
       part: """
-        1 line was added or changed in source files: 0 of 1 are blank or start with `//`; 0 of 1 are other lines with no small change listed; 1 of 1 has a
-        small change listed, to see whether a test fails.
+        1 line was added or changed in Swift source files, tests and manifests not counted: 0 of 1 are blank or start with `//`; 0 of 1 are other lines with
+        no small change listed; 1 of 1 has a small change listed, to see whether a test fails.
 
         It gave no answer: 1 of 1 change is not determinable, on 1 of 1 line.
 
@@ -985,13 +1051,13 @@ import Testing
           - `<` to `<=`: not determinable: `the build failed at its code`
         """),
     Form(
-      testDescription: "nothing judged, and no line in a source file",
+      testDescription: "nothing judged, and no line in a Swift source file",
       report: report(judged: false, reason: "the build failed", built: false),
       lead: """
         **No small change to a changed line was judged.** `the build failed`
 
-        No line was added or changed in a source file, so there was no line to try a small change on, and this check, which looks at source lines only, says
-        nothing of the other files of the change.
+        No line was added or changed in a Swift source file, so there was no line to try a small change on, and this check, which looks at such lines only,
+        says nothing of the other files of the change.
         """,
       part: nil),
     Form(
@@ -1043,30 +1109,30 @@ import Testing
       try Receipt(mutants: report, failBefore: nil).markdown().replacingOccurrences(of: "\n\n", with: "\0")
         .replacingOccurrences(of: "\n", with: " ").split(separator: "\0").map(String.init)
     }
-    let one = "1 line was added or changed in source files: 0 of 1 are blank or start with `//`; "
+    let one = "1 line was added or changed in Swift source files, tests and manifests not counted: 0 of 1 are blank or start with `//`; "
     let listed = one + "0 of 1 are other lines with no small change listed; 1 of 1 has a small change listed, to see whether a test fails."
 
     let unnoticed = try summary(Self.report([[Self.survived]]))
-    #expect(unnoticed[1] == "**No test noticed the 1 small change listed, on the 1 changed line:**" && unnoticed.contains(listed))
-    #expect(try summary(Self.report([[Self.survived, Self.caught]]))[1] == "**No test noticed 1 of the 2 small changes listed, on the 1 changed line:**")
+    #expect(unnoticed[1] == "**No test noticed the 1 small change listed, on the 1 changed line of a Swift source file:**" && unnoticed.contains(listed))
+    #expect(try summary(Self.report([[Self.survived, Self.caught]]))[1] == "**No test noticed 1 of the 2 small changes listed, on the 1 changed line of a Swift source file:**")
     let caught = try summary(Self.report([[Self.caught]]))
-    #expect(caught[1] == "**A test caught the 1 small change listed for the 1 changed line.**" && caught.contains(listed))
+    #expect(caught[1] == "**A test caught the 1 small change listed for the 1 changed line of a Swift source file.**" && caught.contains(listed))
     #expect(
       try summary(Self.report([[Self.caught]], other: 2))[1]
-        == "**A test caught the 1 small change listed for 1 of the 3 changed lines.** Nothing is said of the other 2 lines.")
+        == "**A test caught the 1 small change listed for 1 of the 3 changed lines of Swift source files.** Nothing is said of the other 2 lines.")
     let unknown = try summary(Self.report([[Self.mutant(.notDeterminable, Self.timedOut)]], other: 2))
-    #expect(unknown[1] == "**The 1 small change listed gave no answer:** it is not determinable, on 1 of the 3 changed lines.")
+    #expect(unknown[1] == "**The 1 small change listed gave no answer:** it is not determinable, on 1 of the 3 changed lines of Swift source files.")
     #expect(unknown.contains("**Not determinable on 1 of 1 line:**"))
     let refused = try summary(Self.report([[Self.mutant(.notDeterminable, "no")]], judged: false, reason: "no"))
     #expect(refused.contains("It gave no answer: 1 of 1 change is not determinable, on 1 of 1 line."))
     #expect(refused.contains("**Not determinable on 1 of 1 line, for the reason above:**"))
     let code = try summary(Self.report(other: 1))
-    #expect(code[1] == "**No small change was listed on the 1 changed line, so nothing is said here of whether a test would notice one.**")
+    #expect(code[1] == "**No small change was listed on the 1 changed line of a Swift source file, so nothing is said here of whether a test would notice one.**")
     #expect(code.last == one + "1 of 1 is another line with no small change listed, which says nothing about its tests; 0 of 1 have a small change listed. ")
     let comment = try summary(Self.report(blank: 1))
     #expect(
-      comment[1] == "**The 1 changed line is blank or starts with `//`, so no small change was listed, and nothing is said here of whether a test would notice one.**")
-    #expect(comment.last?.hasPrefix("1 line was added or changed in source files: 1 of 1 is blank or starts with `//`; ") == true)
+      comment[1] == "**The 1 changed line of a Swift source file is blank or starts with `//`, so no small change was listed, and nothing is said here of whether a test would notice one.**")
+    #expect(comment.last?.hasPrefix("1 line was added or changed in Swift source files, tests and manifests not counted: 1 of 1 is blank or starts with `//`; ") == true)
 
     var elsewhere = Self.report([[Self.caught, Self.caught]])
     elsewhere.counts.mutants.testedButNotReported = 1
@@ -1088,12 +1154,33 @@ import Testing
     let one = " What changed in it was undone together, so this is of the change as a whole, and not of each line."
     let more = " They were undone together, so this is of the change as a whole, and not of each file or line."
     #expect(try files(undone: 1, kept: 0) == "Files of the change undone for this: 1 of 1." + one)
-    #expect(try files(undone: 1, kept: 1) == "Files of the change undone for this: 1 of 2." + one + " The other is a test or a manifest, and was kept.")
-    #expect(try files(undone: 2, kept: 2) == "Files of the change undone for this: 2 of 4." + more + " The others are tests and manifests, and were kept.")
+    #expect(try files(undone: 1, kept: 1) == "Files of the change undone for this: 1 of 2." + one + " The other is a test, and was kept.")
+    #expect(try files(undone: 2, kept: 2) == "Files of the change undone for this: 2 of 4." + more + " The others are tests, and were kept.")
     // "They" are the files undone, and what was kept is counted of all the files, so that no word stands for both.
     #expect(
       try files(undone: 2, kept: 1, apart: 1).hasPrefix(
-        "Files of the change undone for this: 2 of 4." + more + " Kept: 1 of 4 as tests or manifests, and 1 of 4 as no target's: `0.md`."))
+        "Files of the change undone for this: 2 of 4." + more + " Kept: 1 of 4 as tests, and 1 of 4 as no target's: `0.md`."))
+    #expect(try files(undone: 1, kept: 0, apart: 1).contains(one + " Kept: 1 of 2 as no target's: `0.md`. A file that is no target's is not undone"))
+    // A manifest is always named, and it is said that what changed in it was not tried.
+    let notTried = " A manifest is not undone, so what changed in it was not tried."
+    func kept(_ manifests: [String], tests: Int = 0, apart: Int = 0) throws -> String {
+      let said = try files(undone: 1, kept: tests, apart: apart) { $0.filesKept += manifests.map { .init(path: $0, why: "manifest") } }
+      #expect(said.contains(one))
+      return String(said.components(separatedBy: one).last ?? "")
+    }
+    #expect(try kept(["Package.swift"]) == " The other was kept: the manifest `Package.swift`." + notTried)
+    #expect(try kept(["Package.swift"], tests: 1) == " The others were kept: the manifest `Package.swift`, and a test." + notTried)
+    #expect(try kept(["Package.swift"], tests: 2) == " The others were kept: the manifest `Package.swift`, and tests." + notTried)
+    #expect(try kept(["Package.resolved", "Package.swift"]) == " The others were kept: the manifests `Package.resolved` `Package.swift`." + notTried)
+    let seven = (1...7).map { "Package@swift-\($0).swift" }
+    #expect(
+      try kept(seven, tests: 3) == " The others were kept: the manifests " + seven.prefix(5).map { "`\($0)`" }.joined(separator: " ")
+        + " and 2 more of these 7, and tests." + notTried)
+    #expect(try kept([String(repeating: "x", count: 100)]).contains("the manifest `" + String(repeating: "x", count: 59) + "…`."))
+    #expect(
+      try kept(["Package.swift"], tests: 2, apart: 1).hasPrefix(
+        " Kept: 2 of 5 as tests, 1 of 5 as manifests (`Package.swift`), and 1 of 5 as no target's: `0.md`. A file that is no target's"))
+    #expect(try kept(["Package.swift"], apart: 1).hasPrefix(" Kept: 1 of 3 as manifests (`Package.swift`), and 1 of 3 as no target's: `0.md`."))
     // Only where a test fails is there something that is said of the change as a whole.
     for result in [FailBeforeReport.Result.noTestNotices, .doesNotBuildWithoutIt] {
       let said = try files(undone: 2, kept: 0) {
@@ -1103,6 +1190,217 @@ import Testing
       }
       #expect(said.trimmingCharacters(in: .whitespaces) == "Files of the change undone for this: 2 of 2.")
     }
+  }
+
+  @Test func whatWasKeptIsNamedWhereNothingCouldBeDetermined() throws {
+    func said(manifests: [String] = [], tests: Int = 0, apart: Int = 0) throws -> [String] {
+      var report = FailBeforeReport(result: .notDeterminable, reason: "no", commit: "c", mergeBase: "b", testArguments: [])
+      report.filesKept =
+        manifests.map { .init(path: $0, why: "manifest") } + (0..<tests).map { .init(path: "Tests/\($0).swift", why: "test") }
+        + (0..<apart).map { .init(path: "\($0).md", why: "noTarget") }
+      let markdown = try Receipt(mutants: nil, failBefore: report).markdown()
+      let part = try #require(markdown.components(separatedBy: "## Without the change\n\n").last?.components(separatedBy: "\n\n## ").first)
+      return part.components(separatedBy: "\n\n").map { $0.replacingOccurrences(of: "\n", with: " ") }
+    }
+    let first = "**Not determinable.** `no`"
+    #expect(try said() == [first])
+    #expect(try said(tests: 1) == [first, "Kept and not undone: the test file `Tests/0.swift`. What changed in it is not judged here."])
+    #expect(try said(manifests: ["Package.swift"]) == [first, "Kept and not undone: the manifest `Package.swift`. What changed in it is not judged here."])
+    #expect(
+      try said(manifests: ["Package.swift"], tests: 5) == [
+        first,
+        "Kept and not undone: the manifest `Package.swift`, and the test files `Tests/0.swift` `Tests/1.swift` and 3 more of these 5. What changed "
+          + "in them is not judged here.",
+      ])
+    #expect(
+      try said(manifests: ["Package.resolved", "Package.swift"], tests: 1) == [
+        first,
+        "Kept and not undone: the manifests `Package.resolved` `Package.swift`, and the test file `Tests/0.swift`. What changed in them is not "
+          + "judged here.",
+      ])
+    // Files that are no target's have a paragraph of their own, after it.
+    let both = try said(tests: 2, apart: 1)
+    #expect(both.count == 3 && both[1] == "Kept and not undone: the test files `Tests/0.swift` `Tests/1.swift`. What changed in them is not judged here.")
+    #expect(both.last?.hasPrefix("1 of the files of the change is no target's: `0.md`. ") == true)
+    #expect(try said(apart: 1).count == 2)
+  }
+
+  @Test func aChangeOfAManifestATestAndOneCommentNamesWhatWasNotTried() throws {
+    var failBefore = FailBeforeReport(
+      result: .notDeterminable, reason: FailBeforeRun.commentsAlone, commit: "c", mergeBase: "b", testArguments: [])
+    failBefore.filesKept = [.init(path: "Package.swift", why: "manifest"), .init(path: "Tests/LibTests/LibTests.swift", why: "test")]
+    #expect(
+      try Receipt(mutants: Self.report(blank: 1, built: false), failBefore: failBefore).markdown() == """
+        # Receipt for `c`, against `b`
+
+        **The 1 changed line of a Swift source file is blank or starts with `//`, so no small change was listed, and nothing is said here of whether a test
+        would notice one.**
+
+        No test arguments were given.
+
+        ## Without the change
+
+        **Not determinable.** `the change alters the files to undo in blank and comment lines alone, so nothing was built and no test was run`
+
+        Kept and not undone: the manifest `Package.swift`, and the test file `Tests/LibTests/LibTests.swift`. What changed in them is not judged here.
+
+        ## With a small change on each changed line
+
+        1 line was added or changed in Swift source files, tests and manifests not counted: 1 of 1 is blank or starts with `//`; 0 of 1 are other lines with
+        no small change listed; 0 of 1 have a small change listed. Nothing was built for this check and no test was run.
+
+        """)
+  }
+
+  @Test func aChangeOfACTargetBesideACommentDoesNotCountTheCAsAChangedLine() throws {
+    var failBefore = Self.noticing
+    (failBefore.filesPutBack, failBefore.filesKept) = (["Sources/CLib/half.c", "Sources/Lib/Lib.swift"], [])
+    (failBefore.result, failBefore.tests.failWithoutIt) = (.noTestNotices, [])
+    #expect(
+      try Receipt(mutants: Self.report(blank: 1, built: false), failBefore: failBefore).markdown() == """
+        # Receipt for `c`, against `b`
+
+        **The 1 changed line of a Swift source file is blank or starts with `//`, so no small change was listed, and nothing is said here of whether a test
+        would notice one.**
+
+        No test arguments were given.
+
+        ## Without the change
+
+        **No test fails without the change.** With the change, 8 of 8 tests pass. Without it, every one of them is reported again and none failed.
+
+        Files of the change undone for this: 2 of 2.
+
+        ## With a small change on each changed line
+
+        1 line was added or changed in Swift source files, tests and manifests not counted: 1 of 1 is blank or starts with `//`; 0 of 1 are other lines with
+        no small change listed; 0 of 1 have a small change listed. Nothing was built for this check and no test was run.
+
+        """)
+  }
+
+  @Test func anOutputThatContradictsItselfIsRefused() throws {
+    func isRefused(_ report: MutantsReport) -> Bool {
+      do {
+        _ = try Receipt(mutants: report, failBefore: nil)
+        return false
+      } catch { return error is Receipt.Mismatch }
+    }
+    // A small change listed, or tried on another line, and nothing built.
+    #expect(isRefused(Self.report([[Self.survived]], built: false)) && !isRefused(Self.report([[Self.survived]])))
+    #expect(isRefused(Self.report([[Self.mutant(.notDeterminable, "no")]], built: false)))
+    var elsewhere = Self.report(other: 1, built: false)
+    #expect(!isRefused(elsewhere))
+    elsewhere.counts.mutants.testedButNotReported = 1
+    #expect(isRefused(elsewhere))
+    // A result for a small change, and nothing judged.
+    for result in [Self.caught, Self.survived, Self.notReached] {
+      #expect(isRefused(Self.report([[Self.mutant(.notDeterminable, "no"), result]], judged: false, reason: "no")))
+    }
+    // With changes listed and none judged there may be no build: the list was made, and what followed failed.
+    #expect(!isRefused(Self.report([[Self.mutant(.notDeterminable, "no")]], judged: false, reason: "no", built: false)))
+    // Lines said not to be counted, and a result, a line, a change or a file.
+    var uncounted = Self.report(judged: false, reason: "the time was up", built: false)
+    (uncounted.linesNotCounted, uncounted.files) = (true, [])
+    #expect(!isRefused(uncounted))
+    let edits: [(inout MutantsReport) -> Void] = [
+      { $0.status = .judged },
+      { $0.counts.lines.changedInTestFiles = 1 },
+      { ($0.counts.lines.changedInSourceFiles, $0.counts.lines.blankOrComment) = (1, 1) },
+      { $0.counts.mutants.testedButNotReported = 1 },
+      { $0.files = [.init(path: "A.swift", changedLines: 1, lines: [], linesWithoutMutants: [])] },
+    ]
+    for edit in edits {
+      var wrong = uncounted
+      edit(&wrong)
+      #expect(isRefused(wrong))
+    }
+  }
+
+  /// The list that comes first, as it is written.
+  private func firstList(_ markdown: String) throws -> String {
+    let after = try #require(markdown.components(separatedBy: ":**\n\n").dropFirst().first)
+    return try #require(after.components(separatedBy: "\n\nA change no test noticed").first) + "\n"
+  }
+
+  /// On which byte the part that follows the first list begins.
+  private func next(_ markdown: String) throws -> Int {
+    let at = try #require(markdown.range(of: "\n## Without the change\n"))
+    return markdown[..<at.lowerBound].utf8.count
+  }
+
+  @Test func ofManyChangesOnOneLineFiveAreShownAndThoseNoTestNoticedFirst() throws {
+    // Five are all shown, in the order they have.
+    let unknown = Self.mutant(.notDeterminable, Self.timedOut)
+    let five = try firstList(Receipt(mutants: Self.report([[unknown, Self.survived, unknown, Self.notReached, unknown]]), failBefore: nil).markdown())
+    #expect(five.lines.filter { $0.contains("`<` to `<=`: ") }.map { $0.contains("not determinable") } == [true, false, true, false, true])
+    #expect(!five.contains("more of these"))
+    // Of eight, those no test noticed come first, and the rest is counted.
+    let eight = [unknown, unknown, Self.survived, unknown, unknown, Self.notReached, unknown, unknown]
+    #expect(
+      try firstList(Receipt(mutants: Self.report([eight]), failBefore: nil).markdown()) == """
+        - `Sources/Lib/Lib.swift:1` `a < b`
+          - `<` to `<=`: no test fails; with nothing changed, code on this line ran
+          - `<` to `<=`: no test enters the block this is in
+          - `<` to `<=`: not determinable: `its test run was stopped at the time limit of 20 s`
+          - `<` to `<=`: not determinable: `its test run was stopped at the time limit of 20 s`
+          - `<` to `<=`: not determinable: `its test run was stopped at the time limit of 20 s`
+          - and 3 more of these 8 on this line, in `receipt.json`
+
+        """)
+    // They are counted over all the items of a line, those of calls that start further up too.
+    var further = Self.report([[], Array(repeating: Self.survived, count: 7)])
+    further.files[0].lines.removeFirst()
+    (further.counts.lines.changedInSourceFiles, further.counts.lines.withMutants) = (1, 1)
+    for index in 3..<7 { further.files[0].lines[0].mutants[index].startsOn = .init(line: 1, text: "each {") }
+    let items = try firstList(Receipt(mutants: further, failBefore: nil).markdown())
+    #expect(items.lines.filter { $0.contains("`<` to `<=`: ") }.count == 5 && items.lines.filter { $0.contains(", lines 1 to 2: ") }.count == 2)
+    #expect(items.hasSuffix("  - and 2 more of these 7 on this line, in `receipt.json`\n"))
+    // The list of lines that are not determinable is held to the same.
+    let below = try Receipt(mutants: Self.report([[Self.caught], Array(repeating: unknown, count: 9)]), failBefore: nil).markdown()
+    #expect(below.hasSuffix("  - `<` to `<=`\n  - and 4 more of these 9 on this line, in `receipt.json`\n"))
+
+    let many = try Receipt(mutants: Self.report([Array(repeating: Self.survived, count: 7000)]), failBefore: Self.noticing).markdown()
+    #expect(many.contains("\n  - and 6995 more of these 7000 on this line, in `receipt.json`\n"))
+    #expect(try next(many) < 40_000)
+  }
+
+  @Test func theFirstListLeavesRoomForWhatFollowsItAndCountsWhatItLeavesOut() throws {
+    // Texts of characters of several bytes, each with combining marks, on as many lines and changes as a list shows.
+    let long = String(repeating: "\u{1F680}\u{301}\u{302} 語\u{301}", count: 60)
+    func report(_ lines: Int, _ text: String) -> MutantsReport {
+      var report = Self.report(Array(repeating: Array(repeating: Self.survived, count: 5), count: lines))
+      for line in 0..<lines {
+        report.files[0].lines[line].text = text
+        for index in 0..<5 {
+          (report.files[0].lines[line].mutants[index].before, report.files[0].lines[line].mutants[index].after) = (text, "\(index)" + text)
+        }
+      }
+      return report
+    }
+    let twenty = try Receipt(mutants: report(20, long), failBefore: Self.noticing).markdown()
+    let list = try firstList(twenty)
+    let shown = list.lines.filter { $0.hasPrefix("- `Sources/") }.count
+    #expect(shown > 0 && shown < 20 && list.utf8.count <= Receipt.leadBytes)
+    #expect(list.hasSuffix("\n- and \(20 - shown) more of these 20 lines, in `receipt.json`\n"))
+    // No line in part: each has its five changes. And one line more would not have fitted.
+    #expect(list.lines.filter { $0.hasPrefix("  - ") }.count == shown * 5)
+    let ofOne = try firstList(Receipt(mutants: report(1, long), failBefore: nil).markdown()).utf8.count
+    #expect(list.utf8.count + ofOne + 2 > Receipt.leadBytes)
+    #expect(try next(twenty) < 40_000)
+
+    // Not even the first fits: one character can have any number of marks.
+    let marks = "a" + String(repeating: "\u{301}", count: 20_000)
+    for (count, said) in [(1, "- the 1 line is in `receipt.json`\n"), (4, "- the 4 lines are in `receipt.json`\n")] {
+      let none = try Receipt(mutants: report(count, marks), failBefore: Self.noticing).markdown()
+      #expect(try firstList(none) == said && next(none) < 40_000)
+    }
+
+    // A small list is as it was, line by line, and one of more than twenty says how many more there are.
+    let small = try firstList(Receipt(mutants: Self.report(Array(repeating: [Self.survived], count: 21)), failBefore: nil).markdown())
+    #expect(
+      small == (1...20).map { "- `Sources/Lib/Lib.swift:\($0)` `a < b`\n  - `<` to `<=`: no test fails; with nothing changed, code on this line ran\n" }
+        .joined() + "- and 1 more of these 21 lines, in `receipt.json`\n")
   }
 
   @Test func oneTestIsInTheSingular() throws {
