@@ -359,3 +359,75 @@ outside, and the set run on the other machine before it is merged.
 
 Then the report. After it, C5 and a second sort are the two candidates
 for what comes next.
+
+## Addendum 1: what the owner said, the other machine's run, and the form of each part
+
+Written on 2026-12-23, before any code of the tool is changed. Nothing
+above is changed.
+
+**The owner's answers** (decisions 37 to 39 in `PLAN.md`): the scope and
+the order stand; a change of comments alone leaves fail-before out too;
+no column is added to SARIF now. The four parts that part B does not
+decide are built one after the other on one branch, `phase4-step4`, and
+reviewed from outside once at its end, and not as a pull request each.
+
+**The other machine's run**, as it was told to this session. The files
+are not kept here yet, so the report is to say what they hold.
+
+- *The set at the starting commit* (Z10): 60 of 61 cases as expected, 0
+  that differ, and 1 unknown, `commands/phase3-step9-accept`, in whose
+  check K4 `sandbox-exec` was ended by signal 9. Why is not known, so it
+  is unknown there and not that machine's fault.
+- *`profile.py`*: 10 of 22 commands ended. The builds and the lists did.
+  No run of the tests did: the machine has macOS 26.6.2 and the SDK of
+  Xcode 27.2, and the 12 test bundles of `apple/swift-collections` did
+  not load there, for want of the symbol `_swift_dereferenceBorrow`. So
+  Z6 is not met, I3 and I4 are unknown, and by the rule neither is
+  built. They wait for a machine that runs macOS 27.
+
+**A1 is held to by the files' bytes, not by a diff.** A file is of
+comments alone if, with its blank lines and its lines that start with
+`//` left out, the version before and the one after are the same lines,
+byte for byte and in order. That is what "every line added and every
+line taken away" says, and no setting of git's can hide a line from it.
+`Git.swift` then need not keep the lines a diff takes away. Both
+versions are ordinary files of one mode. One mark is added to the list:
+`#_sourceLocation`, which gives a line's number as `#line` does.
+
+**A1 and A2 in the outputs.** No schema changes. `mutants.json` of a run
+that built nothing has no `baseline`, as it has none today where no
+source line changed, and is `judged` with 0 changes listed.
+`fail-before.json` is `notDeterminable`, with the reason. The receipt
+says that nothing was built only where `mutants.json` has no `baseline`,
+so that a receipt made from an older output does not say it.
+
+**A3, what stays and what goes.** Everything a receipt says today it
+still says, once. To keep it no longer than it was, the three bullets
+that divide the changed lines become one paragraph, with the same counts
+and denominators; the line of the test arguments moves below what comes
+first. With one file undone, C4's sentence reads "What changed in it was
+undone together, so this is of the change as a whole, and not of each
+line."
+
+**C1, the forms.** `--time-limit <seconds>` is of the whole command,
+from its start. A command `telltale` started is ended at that time with
+everything of its session, and not of its process group alone, since the
+mutation tool gives what it starts groups of their own; and it starts
+with no signal held back. With 0, or with a time already past, nothing
+is built, and the output says that no time was left. `checks.sh` reads
+the deadline from the environment, `TELLTALE_DEADLINE`, in seconds since
+1970, and without it sets no limit, as today: so a workflow and a base
+branch of different commits still go together. The workflow notes the
+time at its first step, and gives 41 of the job's 45 minutes. The other
+4 are for the receipt, the comment and what is kept; that number is this
+session's choice and follows from nothing measured.
+
+**C3, the form.** In `mutants.json` and `receipt.json`, a removed call
+that starts on an earlier line has `startsOn`, with the line's number
+and its text. In the receipt it is an item of its own, "`path:178`,
+lines 167 to 178: `self.withUnsafe…`".
+
+**What is run where.** On the owner's machine: the unit tests, single
+new or changed cases of the set, and the checks of Z1, Z4, Z7 and Z9,
+which read kept files or build packages of a few lines. On the other
+machine: the whole set.

@@ -1,6 +1,6 @@
 # swift-telltale: plan
 
-**Status (2026-12-22):** Phase 0 is done and fail-before passed its decision
+**Status (2026-12-23):** Phase 0 is done and fail-before passed its decision
 rule. Phase 1 is done in nine steps: the rebuild rule, a trial of
 SwiftMutator, the wrapper, line coverage for the wrapper, fail-before
 in the tool, two reworks of how it reads the tests' outcomes, one of how
@@ -139,10 +139,14 @@ less for 3, and do nothing with 16, and found something wrong in 1. By
 the rule no outside project is asked yet, and the next step is about
 which pull requests the checks are worth running on
 (`experiments/phase4-step3/REPORT.md`; decision 36). Step 4 is that
-step. It is proposed, and nothing of it is built or run: its scope, its
-expectations and the script that measures where the time goes on a large
-package are in `experiments/phase4-step4/`, and the owner is to say
-which parts are built. What an agent is to know before
+step (`experiments/phase4-step4/ACCEPTANCE.md`), and the owner took its
+scope and order as proposed (decisions 37 to 39). Four parts of it are
+being built on the branch `phase4-step4`: an early end where there is
+nothing to judge, a receipt that leads with what no test noticed, one
+deadline for both checks with the logs always kept, and the line a
+removed call starts on. The two ideas for speed wait for a machine that
+runs macOS 27, since the one the measurement ran on could not load the
+large package's tests. What an agent is to know before
 it works here is committed, in `AGENTS.md` and `CLAUDE.md` (decision
 32). A
 README is added, and a workflow from a fork now waits for the owner's
@@ -1105,8 +1109,9 @@ had asked whether a reviewer does anything with a receipt:
    step that ends early where there is nothing to judge, has the receipt
    lead with what no test noticed, measures where the time goes on a
    large package, and puts right the small things steps 2 and 3 left
-   open. **Proposed** (2026-12-22,
-   `experiments/phase4-step4/ACCEPTANCE.md`).
+   open. **Being built** (2026-12-23,
+   `experiments/phase4-step4/ACCEPTANCE.md`), but for the speed: of the
+   measurement on another machine only the builds and the lists ended.
 
 **Later, not now.**
 
@@ -1334,3 +1339,21 @@ Triage, for the later stage:
 36. Step 3 of Phase 4 is merged as reported, and its rule is followed:
     no outside project is asked yet, and the next step is about which
     pull requests the checks are worth running on.
+37. The scope and the order of step 4 of Phase 4 are taken as proposed:
+    the set of checks and the measurement on another machine, the early
+    end, the receipt, the deadline and the logs, the removed call of
+    several lines, and then what the measurement lets through.
+38. For a change of comments alone fail-before is left out too, and not
+    only the check that changes lines. What that loses, a test that
+    reads a source's text or a line's number, is accepted, and the
+    output says that no test was run. This turns round S5 of step 3 of
+    Phase 3.
+39. No column is added to SARIF now, though the output of `telltale
+    mutants` changes in step 4, which decision 13 named as the time to
+    add it.
+
+2026-12-23:
+
+40. Four test processes in fail-before, and four workers in the mutation
+    tool, wait until the measurement can be made on a machine that runs
+    macOS 27. The other four parts are built without it.
