@@ -431,3 +431,70 @@ lines 167 to 178: `self.withUnsafe…`".
 new or changed cases of the set, and the checks of Z1, Z4, Z7 and Z9,
 which read kept files or build packages of a few lines. On the other
 machine: the whole set.
+
+## Addendum 2: the receipt's words, and the limit and the start of a call in detail
+
+Written on 2026-12-23, after A1 and A2 were built and before any code of
+A3, C1, C2, C3 or C4 is changed. Nothing above is changed. The owner
+reads the receipt's words before anything is merged.
+
+**A3, the words that come first**, n, m and so on being counts, and the
+singular where a count is one:
+
+- *some unnoticed*: "**No test noticed n of the m small changes listed,
+  on l of the c changed lines:**", the list, "A change no test noticed
+  is not proof of a missing test. Some changes cannot alter what the
+  code does.", and, if any is not determinable, "d of the m are not
+  determinable."
+- *some listed, none unnoticed*: "**A test caught k of the m small
+  changes listed, on l of the c changed lines.**", where l is the lines
+  that a change is listed for; "d of the m are not determinable." if any
+  is; and "Nothing is said of the other o lines." if there are others.
+- *listed, and none could be determined*: "**None of the m small changes
+  listed gave an answer:** they are not determinable, on l of the c
+  changed lines." No count of noughts beside it.
+- *none listed*: "**No small change was listed on any of the c changed
+  lines, so nothing is said here of whether a test would notice one.**"
+  With every one of them blank or a comment, that is said in place of
+  "on any of": "**Each of the c changed lines is blank or a comment, so
+  no small change was listed, and nothing is said here of whether a test
+  would notice one.**" After either, "Nothing was built for this and no
+  test was run." where that is so, and only there.
+- *no line in a source file*: the sentence of today, and it is not said
+  again below.
+- *nothing judged*: "**No small change to a changed line was judged.**"
+  and the reason.
+- *not run*: "**Whether a test would notice a small change to a changed
+  line was not looked at:** that check was not run."
+
+**A3, what comes below.** The line of the test arguments, then "Without
+the change" as today with C4's sentence, then "With a small change on
+each changed line": the changed lines divided, in one paragraph; the
+tables, where they are today; the note on changes tried on other lines;
+and the list of those not determinable. A check that was not run has
+"Not run." under its heading, as today, and nothing else.
+
+**One thing a receipt says today is wrong, and is put right here.**
+Where nothing was judged and no change is listed, it says that for some
+lines "no small change was listed, which says nothing about their
+tests", as if the mutation tool had been asked and had found none. It
+may not have been asked, or may have failed. It then says that no small
+change is given for those lines since nothing was judged.
+
+**Z4 holds rows and not every receipt to "no longer than it was".** A
+receipt with a check not run gains the line that says so first.
+
+**C1.** At the limit the command ends the check: what was judged until
+then is not reported in part, and every change listed is not
+determinable, for that reason. Git's own first commands, which find the
+two commits, are not under the limit, so that there is always an output
+that names them. A command that `telltale` ends at the limit gets the
+same ten seconds between being asked and being killed as today.
+
+**C2.** The logs kept are `checks.sh`'s own and, copied from the work
+folder at its end however it ends, those of each run of the tests and of
+the mutation tool.
+
+**C3.** Two removed calls that end on one line and start on different
+ones are two items in the receipt. The heading's count of lines is of
+lines, as before, and not of items.
