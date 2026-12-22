@@ -7,13 +7,14 @@
 
   ],
   "filesPutBack" : [
-    "Sources/Lib/Lib.swift"
+
   ],
   "filesRemoved" : [
 
   ],
   "mergeBase" : "c31f42bf01c9d0ad53d041b4dd838fc0111b7239",
-  "result" : "noTestNotices",
+  "reason" : "every line the change touches in the files to undo is blank or a comment, so nothing was built and no test was run",
+  "result" : "notDeterminable",
   "schema" : "telltale.failBefore/2",
   "testArguments" : [
 
@@ -23,7 +24,7 @@
 
     ],
     "notReportedWithoutIt" : 0,
-    "passedWithTheChange" : 1,
-    "withTheChange" : 1
+    "passedWithTheChange" : 0,
+    "withTheChange" : 0
   }
 }

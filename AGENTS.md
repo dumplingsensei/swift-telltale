@@ -44,7 +44,7 @@ when the state changes.
   `regression/run.py` makes its own small packages, runs the tool on them
   and compares each output byte for byte with the files under
   `regression/expected/`; `regression/stand_in.py` stands in for the
-  mutation tool in two of its cases. Its docstring says how to run one
+  mutation tool in two of its cases, and `stand_in_lists.py` in four. Its docstring says how to run one
   part or one case, and how the expected files are recorded again.
 - `AGENTS.md` and `CLAUDE.md`: what an agent is to know before it works
   here.
@@ -104,17 +104,23 @@ of another package. Its 56 cases took 12 minutes (735.2 s) in a new
 clone here, with four jobs (`experiments/phase4-step1/REPORT.md`); step
 2 of Phase 4 made them 61, which took 12.7 minutes (763.4 s) in this
 checkout (`experiments/phase4-step2/runs/b1.txt`), and 772.2 s once the
-tests that time commands had margins of whole seconds. It ends with 0 only if
+tests that time commands had margins of whole seconds. Step 4 of Phase 4
+makes them 74, whose time is not measured yet. It ends with 0 only if
 every case is as expected, and leaves `git status` as it was.
 
 `telltale mutants` needs a SwiftMutator binary built from the commit the
 trial pinned (`experiments/phase1-step2/REPORT.md` says how). It clones the
 project into a work folder and builds there, so the project's own checkout
-and build folder are left alone. `telltale fail-before` works the same way
+and build folder are left alone. It asks that tool for its list first, and
+builds nothing if the list holds nothing on a changed line. `telltale
+fail-before` works the same way
 and needs no other tool. It runs the tests with `--parallel --num-workers 1
 --xunit-output` and reads which failed from the report files that writes.
-With `--times <file>` it also writes, as JSON, how long each of its parts
-took, from the commands it starts, and changes nothing of its result.
+Neither builds anything for a change of source files in blank and comment
+lines alone, by the rule in `Sources/TelltaleCore/CommentsAlone.swift`.
+With `--times <file>` fail-before also writes, as JSON, how long each of
+its parts took, from the commands it starts, and changes nothing of its
+result.
 `experiments/phase4-step2/check.py` checks that, and `checks.sh` with
 each configuration of the checks; its docstring gives the commands.
 `github.py` beside it fetches what a run on GitHub left, keeps it
@@ -124,6 +130,9 @@ owner sorted. Its `tally` and `check` read the kept files and the
 clones of its three packages under `.work/repos/`, and need no network
 or build; its rows are not run again, and its docstring says how each
 was run.
+`experiments/phase4-step4/accept.py` has the checks of that step that need
+only kept files, clones and small packages: `z1` holds the rule on
+comments to the 24 rows of the replay, and builds nothing.
 Each step's `accept.py` under `experiments/phase1-step3/` to `phase1-step9/`
 runs the tool on that step's acceptance cases, the later ones with the
 helpers of the earlier; the docstrings give the commands, and some say how
@@ -142,7 +151,8 @@ as are the comparisons with an older tool in steps 4, 6 and 8 of Phase 1
 and step 3 of Phase 3. The runner's `check` writes `outputs/` and
 `acceptance.json` in its folder again, which are committed files: look
 at `git status` afterwards. `experiments/phase3-step3/accept.py` has the cases of a change with
-nothing for the checks to look at.
+nothing for the checks to look at. Its S5 has a change of comments alone
+built and tested, which step 4 of Phase 4 turned round.
 `experiments/phase2-step2/accept.py` has the receipt's checks. Step 9's
 runner runs four of its six, W1, W2, W3 and W5, on receipts made from
 its own outputs of fail-before. Run by itself it stops

@@ -302,7 +302,7 @@ private let logs: [String: TestLog] = [
   @Test func theSummarySaysWhenNoSourceLineChanged() {
     // Written out, and not taken from the code: a test that read the sentence from where the code keeps
     // it would pass whatever the sentence said.
-    let sentence = "No line was added or changed in a source file, so nothing was built and no line was tried."
+    let sentence = "No line was added or changed in a source file, so nothing was built, no test was run and no line was tried."
 
     // What `telltale mutants` gives for a change to a test file only: judged, with no run of the unchanged
     // project and no line in a source file.

@@ -77,6 +77,10 @@ public struct Receipt: Codable, Sendable, Equatable {
     public var proven: [Place]
     public var unnoticed: [Line]
     public var notDeterminable: [Line]
+    /// True where the check judged, a line changed in a source file, and nothing was built and no test was
+    /// run, since there was no small change to try. Absent otherwise. A change with no line in a source file
+    /// is told by `lines.changed`, and a check that judged nothing gives its reason.
+    public var noTestRun: Bool?
   }
 
   /// `/0` had, of the check without the change, the tests cut short and the tests not run.
@@ -207,7 +211,8 @@ public struct Receipt: Codable, Sendable, Equatable {
     else { throw Mismatch(description: "the mutants output's counts are not what its lines and mutants add up to") }
     return WithEachLineChanged(
       judged: report.status == .judged, reason: report.reason, lines: lines, mutants: counts,
-      coverageRead: report.coverage?.read ?? false, proven: proven, unnoticed: unnoticed, notDeterminable: notDeterminable)
+      coverageRead: report.coverage?.read ?? false, proven: proven, unnoticed: unnoticed, notDeterminable: notDeterminable,
+      noTestRun: report.status == .judged && report.nothingWasBuilt && lines.changed > 0 ? true : nil)
   }
 
   public func json() throws -> Data {
@@ -473,6 +478,10 @@ extension Receipt {
     out.append("- for \(lines.withoutMutants) of \(lines.changed) no small change was listed, which says nothing about their tests;")
     out.append("- for \(lines.withMutants) of \(lines.changed) small changes were listed, \(mutants.total) in all, to see whether a test fails.")
     out.append("")
+    if check.noTestRun == true {
+      out.append("So nothing was built for this check and no test was run.")
+      out.append("")
+    }
     // With no change listed the line above has said so, and two tables of noughts would say nothing more. With every
     // change not determinable they would give the same count twice and noughts for the rest, which one sentence says.
     if mutants.total > 0 && mutants.notDeterminable == mutants.total {

@@ -10,8 +10,10 @@ import Foundation
 public struct MutantsReport: Codable, Sendable, Equatable {
   public enum Status: String, Codable, Sendable {
     /// Mutants were judged. Some may still be not determinable, one by one. Also the status of a change
-    /// with no line in a source file: there is then no mutant to judge, nothing was built, and `baseline`
-    /// is absent and `attempts` empty.
+    /// with no mutant to judge, for which nothing was built and no test was run: `baseline` is then
+    /// absent. `attempts` is empty if the tool was not asked for its list, since the change has no line in
+    /// a source file or alters source files in blank and comment lines alone, and it has one entry,
+    /// `noMutants`, if the tool's list held nothing on a changed line.
     case judged
     /// No mutant was judged. `reason` says why.
     case nothingJudged
@@ -141,6 +143,12 @@ public struct MutantsReport: Codable, Sendable, Equatable {
   public var counts = Counts()
   public var files: [File] = []
 
+  /// Whether the run ended before anything was built, so that no test was run.
+  ///
+  /// A run that judged has a baseline if it built one. One that judged nothing has none either way, and is
+  /// known by its attempts: a first list that failed is recorded there, and a baseline that failed is not.
+  public var nothingWasBuilt: Bool { baseline == nil && (status == .judged || !attempts.isEmpty) }
+
   public func json() throws -> Data {
     let encoder = JSONEncoder()
     encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
@@ -157,8 +165,13 @@ public struct MutantsReport: Codable, Sendable, Equatable {
       out.append("")
     }
     let lines = counts.lines
-    if status == .judged, baseline == nil, lines.changedInSourceFiles == 0 {
-      out.append("No line was added or changed in a source file, so nothing was built and no line was tried.")
+    if nothingWasBuilt {
+      let why =
+        status == .nothingJudged ? "The run ended before the unchanged project was built"
+        : lines.changedInSourceFiles == 0 ? "No line was added or changed in a source file"
+        : attempts.isEmpty ? "Every line added or changed in a source file is blank or a comment"
+        : "The mutation tool lists no mutant on a line added or changed in a source file"
+      out.append("\(why), so nothing was built, no test was run and no line was tried.")
     }
     out.append("Lines added or changed in source files: \(lines.changedInSourceFiles)")
     out.append("  blank or comment only:     \(lines.blankOrComment)")

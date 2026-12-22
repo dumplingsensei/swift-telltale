@@ -117,6 +117,25 @@ public struct Git {
     return stride(from: 0, to: fields.count - 1, by: 2).map { (fields[$0], fields[$0 + 1]) }
   }
 
+  /// Whether each of some files is one that a change altered in blank and comment lines alone. For both
+  /// checks, a change is of comments alone if this holds of every file they would look at.
+  ///
+  /// It holds of a file that was changed, and not added, removed or renamed; that is Swift; that the
+  /// package has as code to build and as nothing else (`PackageLayout.isCodeAlone`); that is an ordinary
+  /// file of one mode in both commits; and whose two versions differ in such lines alone, by their bytes
+  /// as the commits hold them (`CommentsAlone`). No setting of git's can hide a line from that. Of no file
+  /// at all it does not hold: that is another case, and each check has its own answer to it.
+  func changedCommentsAlone(in paths: [String], from base: String, to head: String, layout: PackageLayout) throws -> Bool {
+    guard !paths.isEmpty else { return false }
+    let changedInPlace = Set(try changedPaths(from: base, to: head).filter { $0.status == "M" }.map(\.path))
+    return try paths.allSatisfy { path in
+      guard changedInPlace.contains(path), path.hasSuffix(".swift"), layout.isCodeAlone(path),
+        let before = try file(path, at: base), let after = try file(path, at: head), before.mode == after.mode
+      else { return false }
+      return CommentsAlone.holds(before: Array(before.bytes), after: Array(after.bytes))
+    }
+  }
+
   /// What a commit holds at a path: a file, a symbolic link or a submodule,
   /// with its mode and object. Nil for a folder or for nothing.
   public func entry(_ path: String, at commit: String) throws -> (mode: String, type: String, object: String)? {
@@ -402,6 +421,11 @@ public struct PackageLayout: Sendable {
   private let owners: [String: Int]
   /// Folders named as resources, with the target that names them.
   private let resourceFolders: [(path: String, target: Int)]
+  /// The sources of targets that are no test targets, less those a test target names too.
+  private let codeSources: Set<String>
+  /// Whether the description names a resource and not where the package is, so that which file of the
+  /// package the resource is cannot be told.
+  private let hasUnplacedResource: Bool
   /// For each target, the targets of the package it depends on, by name.
   private let dependencies: [String: [String]]
   public let targets: [Target]
@@ -412,6 +436,7 @@ public struct PackageLayout: Sendable {
     var kinds: [String: FileKind] = [:]
     var owners: [String: Int] = [:]
     var resourceFolders: [(path: String, target: Int)] = []
+    var (codeSources, testSources) = (Set<String>(), Set<String>())
     for (index, target) in description.targets.enumerated() {
       let kind: FileKind
       switch target.type {
@@ -424,6 +449,7 @@ public struct PackageLayout: Sendable {
         let path = target.path == "." ? source : "\(target.path)/\(source)"
         kinds[path] = kind
         owners[path] = index
+        if kind == .test { testSources.insert(path) } else { codeSources.insert(path) }
       }
       // A resource is given by its place on this machine. It is a file, or a folder with all that is in it.
       for resource in target.resources ?? [] {
@@ -437,6 +463,8 @@ public struct PackageLayout: Sendable {
     self.kinds = kinds
     self.owners = owners
     self.resourceFolders = resourceFolders
+    self.codeSources = codeSources.subtracting(testSources)
+    hasUnplacedResource = root == nil && description.targets.contains { $0.resources?.isEmpty == false }
     dependencies = Dictionary(description.targets.map { ($0.name, $0.target_dependencies ?? []) }, uniquingKeysWith: { one, _ in one })
     targets = description.targets.map {
       Target(name: $0.name, module: $0.c99name ?? $0.name, isTest: $0.type == "test", path: $0.path)
@@ -446,6 +474,15 @@ public struct PackageLayout: Sendable {
   /// A file that belongs to no target, such as `Package.swift`, is `other`.
   public func kind(of path: String) -> FileKind {
     kinds[path] ?? .other
+  }
+
+  /// Whether the package has a file as code to build and as nothing else: the description names it among
+  /// the sources of a target that is no test target, and neither among a test target's nor as a resource
+  /// of any target, by itself or in a folder. A file can be named as both a source and a resource, and
+  /// what reads a resource sees its comments.
+  func isCodeAlone(_ path: String) -> Bool {
+    codeSources.contains(path) && !hasUnplacedResource
+      && !resourceFolders.contains { path == $0.path || path.hasPrefix($0.path + "/") }
   }
 
   /// Whose a path is. A target's source or resource is that target's. Any

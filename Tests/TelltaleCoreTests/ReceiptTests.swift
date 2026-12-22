@@ -228,7 +228,10 @@ import Testing
     mutants.counts.lines.blankOrComment = 1
     let counted = try Receipt(mutants: mutants, failBefore: nil).markdown()
     #expect(counted.contains("1 lines were added or changed in source files:"))
-    #expect(counted.hasSuffix("- for 0 of 1 small changes were listed, 0 in all, to see whether a test fails.\n"))
+    #expect(
+      counted.hasSuffix(
+        "- for 0 of 1 small changes were listed, 0 in all, to see whether a test fails.\n\n"
+          + "So nothing was built for this check and no test was run.\n"))
     #expect(!counted.contains("No line was added or changed") && !counted.contains("|") && !counted.contains("None of them"))
   }
 
