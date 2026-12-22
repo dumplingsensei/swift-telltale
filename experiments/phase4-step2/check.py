@@ -460,9 +460,13 @@ def b5(paths):
             wanted = {"tests-notice": "testsNotice", "no-test-notices": "noTestNotices", "does-not-build": "doesNotBuildWithoutIt",
                       "not-determinable": "notDeterminable"}[result]
             heading = "## With a small change on each changed line"
+            # Since step 4 of Phase 4 a receipt says of a check that was not run, first of all, that it was not. That
+            # names a small change and counts none, as the heading does.
+            lead = "**Whether a test would notice a small change to a changed line was not looked at:** that check was not run."
             checks = {
                 "the second section is \"Not run.\" and nothing else": section(md, 2) == "Not run.",
-                "no count of small changes or of lines in receipt.md": heading in md and not COUNTS.search(md.replace(heading, "")),
+                "no count of small changes or of lines in receipt.md": heading in md and not COUNTS.search(
+                    md.replace(heading, "").replace(lead, "")),
                 "receipt.sarif has no result": all(not run.get("results") for run in sarif.get("runs", [])),
                 "telltale annotations prints nothing": annotations == b"",
                 "telltale receipt ended with 0": (folder / "exit-status").read_text() == "0\n",

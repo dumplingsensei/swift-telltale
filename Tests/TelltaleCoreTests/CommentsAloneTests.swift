@@ -303,11 +303,11 @@ import Testing
   }
 
   @Test func theReceiptCanTellThatNoTestWasRun() throws {
-    let said = "So nothing was built for this check and no test was run."
+    let said = "Nothing was built for this and no test was run."
     for attempts in [[], ["noMutants"]] {
       let receipt = try Receipt(mutants: report(attempts: attempts), failBefore: nil)
       #expect(receipt.withEachLineChanged?.noTestRun == true)
-      #expect(receipt.markdown().contains(said))
+      #expect(receipt.markdown().replacingOccurrences(of: "\n", with: " ").contains(said))
       #expect(try JSONDecoder().decode(Receipt.self, from: receipt.json()) == receipt)
     }
     // A baseline ran, no source line changed, or nothing was judged: the field is not there, and the receipt is
@@ -318,7 +318,7 @@ import Testing
       let receipt = try Receipt(mutants: other, failBefore: nil)
       #expect(receipt.withEachLineChanged?.noTestRun == nil)
       #expect(!String(decoding: try receipt.json(), as: UTF8.self).contains("noTestRun"))
-      #expect(!receipt.markdown().contains(said))
+      #expect(!receipt.markdown().replacingOccurrences(of: "\n", with: " ").contains(said))
     }
   }
 }

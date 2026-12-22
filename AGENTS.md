@@ -132,7 +132,10 @@ or build; its rows are not run again, and its docstring says how each
 was run.
 `experiments/phase4-step4/accept.py` has the checks of that step that need
 only kept files, clones and small packages: `z1` holds the rule on
-comments to the 24 rows of the replay, and builds nothing.
+comments to the 24 rows of the replay, and builds nothing. `z4` makes the
+receipts of the 22 rows that have one again from the kept outputs, and
+holds them to what comes first, to their length, and to the same bytes in
+all but `receipt.md`; it needs this checkout's build and no clone.
 Each step's `accept.py` under `experiments/phase1-step3/` to `phase1-step9/`
 runs the tool on that step's acceptance cases, the later ones with the
 helpers of the earlier; the docstrings give the commands, and some say how

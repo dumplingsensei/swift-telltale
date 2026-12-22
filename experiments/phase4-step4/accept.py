@@ -2,6 +2,7 @@
 """Step 4 of Phase 4: the expectations of ACCEPTANCE.md that are checked from kept files and small made packages.
 
     python3 experiments/phase4-step4/accept.py z1 [--repos <folder>]
+    swift build -j 4 && python3 experiments/phase4-step4/accept.py z4
 
 Each prints one line for each thing it checks and a last line with how many of them pass, and ends with 0 only if all
 do. What cannot be checked is unknown, with its reason, and does not pass. Scratch goes under .work/phase4-step4/,
@@ -22,6 +23,13 @@ the other check the source files with a line that was added or changed. Both are
 are to be of comments alone for both, and the other 21 for neither.
 
 It needs git, a Swift toolchain, and the network only if a package's description does.
+
+`z4` holds the order of the receipt (A3) to the rows of step 3 that have one, 22 of 24. From each row's kept
+mutants.json and fail-before.json, this checkout's build of telltale makes the receipt again, under
+.work/phase4-step4/z4/, and it is compared with the receipt that is kept: (a) where some change was noticed by no test,
+in 5 rows, the first such line of source is within the first 10 lines of receipt.md; (b) no receipt.md has more lines
+than it had; (c) receipt.json, receipt.sarif and what `telltale annotations` prints for the new and the kept
+receipt.json are the same bytes. The kept rows are only read. It builds nothing and needs no clone.
 """
 import json
 import os
@@ -199,7 +207,81 @@ def z1(arguments):
     return checks
 
 
-COMMANDS = {"z1": z1}
+# ---------------------------------------------------------------------------
+# Z4
+# ---------------------------------------------------------------------------
+
+TELLTALE = ROOT / ".build" / "debug" / "telltale"
+WITH_A_RECEIPT, WITH_ONE_UNNOTICED, FIRST_LINES = 22, 5, 10
+
+
+def first_unnoticed(kept, lines):
+    """On which line of a receipt.md, from 1, the first line of source that receipt.json has a change unnoticed for is
+    shown as an item of a list: 0 if on none. None if receipt.json has no such line."""
+    unnoticed = json.loads(kept)["withEachLineChanged"]["unnoticed"]
+    if not unnoticed:
+        return None
+    item = f"- `{unnoticed[0]['path']}:{unnoticed[0]['line']}` "
+    return next((number for number, line in enumerate(lines, 1) if line.startswith(item)), 0)
+
+
+def again(row, folder):
+    """A row's receipt made again: (on which line its first unnoticed line is, or None; how many lines receipt.md had and
+    has; which outputs are not the same bytes)."""
+    out = folder / row.name
+    try:
+        kept = {name: (row / name).read_bytes() for name in ("receipt.md", "receipt.json", "receipt.sarif")}
+        run([TELLTALE, "receipt", "--mutants", row / "mutants.json", "--fail-before", row / "fail-before.json", "--out-dir", out], folder)
+        made = {name: (out / name).read_bytes() for name in kept}
+    except OSError as error:
+        raise Unknown(f"{Path(error.filename).name} could not be read or run: {error.strerror}")
+    for files, receipt in ((kept, row / "receipt.json"), (made, out / "receipt.json")):
+        files["the annotations"] = run([TELLTALE, "annotations", "--receipt", receipt], folder)
+    lines = made["receipt.md"].decode("utf-8").splitlines()
+    return (first_unnoticed(kept["receipt.json"], lines), (len(kept["receipt.md"].decode("utf-8").splitlines()), len(lines)),
+            [name for name in kept if name != "receipt.md" and kept[name] != made[name]])
+
+
+def z4(arguments):
+    if arguments:
+        sys.exit(__doc__)
+    if not TELLTALE.is_file():
+        raise Unknown("there is no build of telltale in this checkout")
+    folder = WORK / "z4"
+    shutil.rmtree(folder, ignore_errors=True)
+    folder.mkdir(parents=True)
+    rows = [row for row in sorted(ROWS.iterdir()) if (row / "receipt.md").exists()]
+    seen, unknown = {}, []
+    for row in rows:
+        try:
+            seen[row.name] = again(row, folder)
+        except Unknown as why:
+            unknown.append(f"row {row.name}: {why}")
+    places = {name: place for name, (place, _, _) in seen.items() if place is not None}
+    lengths = {name: lines for name, (_, lines, _) in seen.items()}
+    others = {name: files for name, (_, _, files) in seen.items()}
+
+    def judged(name, good, expected, said):
+        """One expectation: `good` has, for each row looked at, whether it holds there."""
+        met, wrong = sum(good.values()), [row for row, holds in good.items() if not holds]
+        state = "FAIL" if wrong else "unknown" if unknown else "pass" if met == expected else "FAIL"
+        return (name, state, f"{met} of {expected} {said}" + (f"; not in row {', '.join(wrong)}" if wrong else "")
+                + (f"; {'; '.join(unknown)}" if unknown else ""))
+
+    return [
+        ("the rows", "pass" if len(rows) == WITH_A_RECEIPT else "FAIL",
+         f"{len(rows)} rows have a receipt, where {WITH_A_RECEIPT} are to have one"),
+        judged("(a)", {row: 0 < place <= FIRST_LINES for row, place in places.items()}, WITH_ONE_UNNOTICED,
+               f"with an unnoticed change show its first line of source within {FIRST_LINES} lines: "
+               + ", ".join(f"row {row} on line {place}" for row, place in places.items())),
+        judged("(b)", {row: new <= old for row, (old, new) in lengths.items()}, WITH_A_RECEIPT,
+               "are no longer than they were, in lines: " + ", ".join(f"{old} to {new}" for old, new in lengths.values())),
+        judged("(c)", {row: not files for row, files in others.items()}, WITH_A_RECEIPT,
+               "have the same bytes in receipt.json, receipt.sarif and the annotations"),
+    ]
+
+
+COMMANDS = {"z1": z1, "z4": z4}
 
 
 def main(argv):

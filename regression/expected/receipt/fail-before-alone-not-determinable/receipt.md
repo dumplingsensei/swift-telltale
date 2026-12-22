@@ -1,5 +1,7 @@
 # Receipt for `943eb4ac4`, against `7ffded17a`
 
+**Whether a test would notice a small change to a changed line was not looked at:** that check was not run.
+
 No test arguments were given.
 
 ## Without the change
