@@ -44,7 +44,9 @@ when the state changes.
   `regression/run.py` makes its own small packages, runs the tool on them
   and compares each output byte for byte with the files under
   `regression/expected/`; `regression/stand_in.py` stands in for the
-  mutation tool in two of its cases, and `stand_in_lists.py` in four. Its docstring says how to run one
+  mutation tool in two of its cases, and `stand_in_lists.py` in four;
+  `stand_in_waits.py` stands in for that tool and for `swift` in the six
+  of a time limit. Its docstring says how to run one
   part or one case, and how the expected files are recorded again.
 - `AGENTS.md` and `CLAUDE.md`: what an agent is to know before it works
   here.
@@ -54,7 +56,13 @@ when the state changes.
   to run under `"checks"`: `mutants`, `fail-before` or both, and both
   without the key. With `fail-before` alone the setup leaves the mutation
   tool out. The workflow keeps fail-before's times as an artifact of their
-  own, `telltale-times`. `action/setup/` is what a runner needs for them,
+  own, `telltale-times`, and the logs, of a run that succeeds too, as
+  `telltale-logs`: `checks.sh` copies into them what each run of the tests
+  and of the mutation tool wrote. Fail-before runs first. The workflow's
+  first step sets a deadline for both checks, 41 of the job's 45 minutes,
+  in `TELLTALE_DEADLINE`, and `checks.sh` gives each check what is left of
+  it; a check that runs out of time says so in the receipt.
+  `action/setup/` is what a runner needs for them,
   with the pins and the caches' keys, and a second workflow runs it on the
   default branch to make the caches every pull request reads. A third,
   `telltale-fork-comment.yml`, posts the receipt of a pull request from
@@ -82,6 +90,7 @@ swift run -j 4 telltale mutants --base <ref> --tool <swift-mutator> \
   --project <clean checkout> -- <swift test arguments>
 swift run -j 4 telltale fail-before --base <ref> \
   --project <clean checkout> [--times <file>] -- <swift test arguments>
+# both take --time-limit <seconds>, of the whole command
 swift run -j 4 telltale receipt --mutants <file> --fail-before <file> \
   --out-dir <folder>
 ```
@@ -96,8 +105,8 @@ python3 regression/run.py run --tool <swift-mutator>
 It needs a Swift toolchain, this checkout's build of telltale, the
 SwiftMutator binary below for the cases that use it (without `--tool`
 those cases, and the receipts made from their outputs, are unknown and
-the run ends with 1; the cases of `telltale mutants` that use a stand-in
-need none), and `cmark-gfm` on PATH and macOS's `sandbox-exec` for its
+the run ends with 1; the cases that use a stand-in need none), and
+`cmark-gfm` on PATH and macOS's `sandbox-exec` for its
 case of `experiments/phase3-step9/accept.py` (without either, that case
 is unknown). It needs no network and no clone
 of another package. Its 56 cases took 12 minutes (735.2 s) in a new
@@ -105,7 +114,7 @@ clone here, with four jobs (`experiments/phase4-step1/REPORT.md`); step
 2 of Phase 4 made them 61, which took 12.7 minutes (763.4 s) in this
 checkout (`experiments/phase4-step2/runs/b1.txt`), and 772.2 s once the
 tests that time commands had margins of whole seconds. Step 4 of Phase 4
-makes them 74, whose time is not measured yet. It ends with 0 only if
+makes them 82, whose time is not measured yet. It ends with 0 only if
 every case is as expected, and leaves `git status` as it was.
 
 `telltale mutants` needs a SwiftMutator binary built from the commit the
@@ -118,11 +127,16 @@ and needs no other tool. It runs the tests with `--parallel --num-workers 1
 --xunit-output` and reads which failed from the report files that writes.
 Neither builds anything for a change of source files in blank and comment
 lines alone, by the rule in `Sources/TelltaleCore/CommentsAlone.swift`.
+With `--time-limit <seconds>` either check ends when that time is over:
+what it started is ended, everything of its session, and the output judges
+nothing and gives the limit as its reason.
 With `--times <file>` fail-before also writes, as JSON, how long each of
 its parts took, from the commands it starts, and changes nothing of its
 result.
 `experiments/phase4-step2/check.py` checks that, and `checks.sh` with
-each configuration of the checks; its docstring gives the commands.
+each configuration of the checks; its docstring gives the commands. Of its
+B4, the three cases of both checks compare with the script of before that
+step, which ran mutants first, and so no longer hold.
 `github.py` beside it fetches what a run on GitHub left, keeps it
 trimmed, and judges that step's two trials from the kept files alone.
 `experiments/phase4-step3/replay.py` is the harness of the replay the
@@ -132,7 +146,10 @@ or build; its rows are not run again, and its docstring says how each
 was run.
 `experiments/phase4-step4/accept.py` has the checks of that step that need
 only kept files, clones and small packages: `z1` holds the rule on
-comments to the 24 rows of the replay, and builds nothing. `z4` makes the
+comments to the 24 rows of the replay, and builds nothing. `z7` runs
+`checks.sh` on small packages with too little time, and `z8` looks at the
+logs it leaves; both take `--tool <swift-mutator>`, and about 3 minutes
+and one. `z4` makes the
 receipts of the 22 rows that have one again from the kept outputs, and
 holds them to what comes first, to their length, and to the same bytes in
 all but `receipt.md`; it needs this checkout's build and no clone.

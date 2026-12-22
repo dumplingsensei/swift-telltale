@@ -93,7 +93,7 @@ import Testing
   }
 
   /// A stand-in for `swift` in a folder of its own, which writes what it is given and then sleeps. Each run of it
-  /// first adds its process id to `pids` in the folder: Shell.run gives it a process group of its own, of that id,
+  /// first adds its process id to `pids` in the folder: Shell.run gives it a session and a process group of its own, of that id,
   /// so `endStandIns(in:)` can end whatever it started.
   private func standIn(_ script: String) throws -> (folder: URL, swift: String) {
     let folder = scratch()
@@ -182,14 +182,7 @@ import Testing
         swift, ["test"], in: folder, output: folder.appendingPathComponent("\(name).out"),
         errors: folder.appendingPathComponent("\(name).err"), timeout: 0.3)
     }
-    // The test runner's threads hold SIGTERM back, and a command started from one would inherit that and not
-    // stop when asked to. This thread lets it through for the length of the two runs, as the tool's own does.
-    var term = sigset_t()
-    var held = sigset_t()
-    sigemptyset(&term)
-    sigaddset(&term, SIGTERM)
-    pthread_sigmask(SIG_UNBLOCK, &term, &held)
-    defer { pthread_sigmask(SIG_SETMASK, &held, nil) }
+    // The test runner's threads hold SIGTERM back. A command does not inherit that, and stops when asked to.
     let without = try run("without")
     let clock = CommandClock()
     let with = try Shell.$clock.withValue(clock) { try run("with") }

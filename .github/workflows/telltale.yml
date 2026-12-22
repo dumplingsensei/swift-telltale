@@ -36,6 +36,13 @@ jobs:
     env:
       HEAD_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
+      # The very first step, so that a setup that takes long is taken from the checks' time and not from
+      # what comes after them. The job is stopped at its timeout-minutes, 45, and then keeps nothing. The
+      # checks are to have ended 41 minutes from now, and what is left is for the receipt, the comment and
+      # what the run keeps. That number is a choice, and follows from nothing measured.
+      - name: Note by when the checks are to have ended
+        run: echo "TELLTALE_DEADLINE=$(($(date +%s) + 41 * 60))" >> "$GITHUB_ENV"
+
       # The base branch as it is now, by its name. The commit the event names as the base is the one the
       # pull request was opened against, and does not move when the base branch does: a run would use a
       # tool and a configuration that the base branch has since changed.
@@ -168,8 +175,10 @@ jobs:
           path: out/fail-before-times.json
           if-no-files-found: ignore
 
-      - name: Keep the logs of a run that failed
-        if: failure()
+      # Of a run that succeeds too: the receipt names a test that failed, and what the test said is in the logs.
+      # Apart from telltale-receipt, for the reason above.
+      - name: Keep the logs
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: telltale-logs

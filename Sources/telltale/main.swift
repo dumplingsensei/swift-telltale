@@ -1,6 +1,9 @@
 import Foundation
 import TelltaleCore
 
+// The time a check may take counts from here, the start of the process.
+let started = ContinuousClock.now
+
 let usage = """
   telltale mutants --base <ref> --tool <path> [options] [-- <swift test arguments>]
 
@@ -21,6 +24,9 @@ let usage = """
     --out <file>          Where the JSON result is written. It must not be there yet.
                           Default: mutants.json or fail-before.json in the work folder.
     --jobs <n>            Build jobs. Default: TELLTALE_JOBS, or 4.
+    --time-limit <n>      How many seconds the whole command may take, from its start. When they are over,
+                          what it started is ended, and the result says so and judges nothing.
+                          Whole seconds, 0 or more. Default: no limit.
     -- <arguments>        What follows `swift test`, such as --traits or --filter.
 
   telltale receipt [--mutants <file>] [--fail-before <file>] --out-dir <folder>
@@ -166,7 +172,7 @@ if let separator = arguments.firstIndex(of: "--") {
   arguments = Array(arguments[..<separator])
 }
 
-let shared = ["--base", "--project", "--work", "--out", "--jobs"]
+let shared = ["--base", "--project", "--work", "--out", "--jobs", "--time-limit"]
 let allowed = command == "mutants" ? shared + ["--tool", "--max-attempts"] : shared + ["--times"]
 var values: [String: String] = [:]
 var index = 0
@@ -189,6 +195,13 @@ func url(_ path: String) -> URL { URL(fileURLWithPath: path, relativeTo: current
 guard let base = values["--base"] else { fail("--base is needed.\n\n\(usage)") }
 guard let jobs = Int(values["--jobs"] ?? environment["TELLTALE_JOBS"] ?? "4"), jobs >= 1 else {
   fail("--jobs needs a number of 1 or more.")
+}
+var limit: TimeLimit?
+if let given = values["--time-limit"] {
+  guard !given.isEmpty, given.utf8.allSatisfy((UInt8(ascii: "0")...UInt8(ascii: "9")).contains), let seconds = Int(given) else {
+    fail("--time-limit needs a whole number of seconds, 0 or more.")
+  }
+  limit = TimeLimit(seconds: seconds, from: started)
 }
 guard let swift = Shell.find("swift") else { fail("No swift was found in PATH.") }
 
@@ -271,11 +284,13 @@ do {
       project: project, base: base, tool: url(toolPath), swift: swift, testArguments: testArguments, jobs: jobs,
       work: work)
     options.maxAttempts = maxAttempts
+    options.limit = limit
     let report = try MutantsRun(options: options, progress: say).run()
     finish(summary: report.summary(), json: try report.json(), gaveAResult: report.status == .judged)
   } else {
-    let options = FailBeforeOptions(
+    var options = FailBeforeOptions(
       project: project, base: base, swift: swift, testArguments: testArguments, jobs: jobs, work: work)
+    options.limit = limit
     let report = try Shell.$clock.withValue(clock) { try FailBeforeRun(options: options, progress: say).run() }
     finish(summary: report.summary(), json: try report.json(), gaveAResult: report.result != .notDeterminable)
   }

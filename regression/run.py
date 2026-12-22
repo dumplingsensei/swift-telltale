@@ -2,7 +2,7 @@
 """One set of checks for telltale as it is: run it after any change to the tool.
 
     swift build -j 4
-    python3 regression/run.py run --tool <swift-mutator>              # the whole set, 74 cases
+    python3 regression/run.py run --tool <swift-mutator>              # the whole set, 82 cases
     python3 regression/run.py run --tool <swift-mutator> fail-before  # the cases of one part
     python3 regression/run.py run fail-before/printed-skip            # one case, or several
     python3 regression/run.py record --tool <swift-mutator> [parts or cases]
@@ -62,8 +62,8 @@ It needs a Swift toolchain on PATH, a build of telltale (by default
 and, for the cases of `telltale mutants` that use it and the receipts made
 from them, the SwiftMutator binary that step 2 of Phase 1 pinned, given with
 --tool (experiments/phase1-step2/REPORT.md says how it is built). The cases
-of a stand-in for that tool (stand_in.py and stand_in_lists.py) need no path,
-and nor does the receipt of kept inputs. A case of the part commands
+of a stand-in for that tool (stand_in.py, stand_in_lists.py and
+stand_in_waits.py) need no path, and nor does the receipt of kept inputs. A case of the part commands
 is as expected when its command ends with 0, and differs otherwise, with one
 exception: when experiments/phase3-step9/accept.py ends with 1 and its own
 lines say that no expectation of its own is not met and at least one is
@@ -93,6 +93,16 @@ something is, `swift test` must have been started. So
 that no build and no run of the tests was started is seen from the commands,
 and not from what telltale says of itself.
 
+The cases of a time limit (`limit`) run the check with --time-limit, and have
+stand_in_waits.py in the place of both `swift` and the mutation tool: nothing is
+built, and one command, the one the case names, does not end. So the step the
+limit falls in does not rest on how fast the machine is, as long as what comes
+before it, git's commands and some starts of Python, takes less than the limit.
+They are judged too by what was started (`waiting`): as many processes as the case
+names have written down their ids, half of them in a process group of their own,
+and none of them runs any more; and with a limit of 0 no command of `swift` was
+started at all.
+
 The packages' commits are the same on any machine: their author, committer,
 dates and messages are fixed, and git runs with no system or user
 configuration, no user's file of ignores or attributes, and a home folder and
@@ -119,7 +129,8 @@ ROOT = HERE.parent
 WORK = ROOT / ".work" / "regression"
 EXPECTED = HERE / "expected"
 TOOLCHAIN = EXPECTED / "toolchain.txt"
-STAND_INS = {"stand-in": HERE / "stand_in.py", "stand-in for lists": HERE / "stand_in_lists.py"}
+STAND_INS = {"stand-in": HERE / "stand_in.py", "stand-in for lists": HERE / "stand_in_lists.py",
+             "stand-in that waits": HERE / "stand_in_waits.py"}
 DEFAULT_TELLTALE = ROOT / ".build" / "debug" / "telltale"
 CASE_TIMEOUT = 1800
 PARTS = ["fail-before", "mutants", "receipt", "commands"]
@@ -689,6 +700,8 @@ class Case:
         self.needs = fields.get("needs", [])        # programs a command needs on PATH
         self.log_holds = fields.get("log_holds")    # a piece of text the case's log must hold, the same on any machine
         self.builds = fields.get("builds")          # whether anything is to be built, by the commands started; None: not asked
+        self.limit = fields.get("limit")            # the check's time limit in seconds, with the stand-in that waits
+        self.waiting = fields.get("waiting", 0)     # with a limit: how many processes are to have been waiting at it
         self.verdicts = fields.get("verdicts")      # "accept.py": the command's own lines of its verdicts are read
 
     @property
@@ -768,6 +781,22 @@ for _name in NOT_COMMENTS:
     CASES.append(Case("mutants", _name, "the check that changes lines, on a change of step 4 of Phase 4 with no line to change",
                       package=_name, tool="SwiftMutator", builds=False))
 
+# Step 4 of Phase 4: the time limit of a whole check. Nothing is built for these (stand_in_waits.py).
+LIMIT = 12
+for _part in ("fail-before", "mutants"):
+    CASES.append(Case(_part, "over-the-limit", "step 4 of Phase 4: the time limit comes while the project's tests run",
+                      package="fixture", tool="stand-in that waits", environment={"FAKE_TOOL_MODE": "tests"}, limit=LIMIT, waiting=2))
+    CASES.append(Case(_part, "no-time-left", "step 4 of Phase 4: a time limit of 0, so nothing is started",
+                      package="fixture", tool="stand-in that waits", environment={"FAKE_TOOL_MODE": "tests"}, limit=0))
+CASES += [
+    Case("mutants", "over-the-limit-in-the-tool", "step 4 of Phase 4: the time limit comes in the mutation tool's run, which "
+         "has listed a change", package="fixture", tool="stand-in that waits", environment={"FAKE_TOOL_MODE": "tool"}, limit=LIMIT,
+         waiting=2),
+    Case("mutants", "over-the-limit-in-coverage", "step 4 of Phase 4: the time limit comes after a change was judged, while "
+         "coverage is looked for: nothing is judged, and it is not a judged run without coverage",
+         package="fixture", tool="stand-in that waits", environment={"FAKE_TOOL_MODE": "coverage"}, limit=LIMIT, waiting=2),
+]
+
 for _name in [*NOTHING, "fixture"]:
     if _name == "p3-broken-manifest":
         continue  # telltale mutants writes no output there, so there is no receipt to make
@@ -780,6 +809,12 @@ for _result, _name in FAIL_BEFORE_ALONE.items():
     CASES.append(Case("receipt", f"fail-before-alone-{_result}",
                       f"the receipt of fail-before alone, from this run's output of fail-before/{_name}; added in step 2 "
                       "of Phase 4", inputs=(None, f"fail-before/{_name}")))
+CASES += [
+    Case("receipt", "over-the-limit", "step 4 of Phase 4: the receipt of two checks that each ran out of time",
+         inputs=("mutants/over-the-limit-in-the-tool", "fail-before/over-the-limit")),
+    Case("receipt", "no-time-left", "step 4 of Phase 4: the receipt of two checks that had no time left",
+         inputs=("mutants/no-time-left", "fail-before/no-time-left")),
+]
 CASES.append(Case("receipt", "mixed-line",
                   "made-up outputs kept under regression/inputs/: a line with a change no test noticed and one not "
                   "determinable, one with a change no test ran and one not determinable, one with a change caught and "
@@ -937,15 +972,16 @@ exec "$REGRESSION_SWIFT" "$@"
 """
 
 
-def logging_swift(folder):
-    """What the environment of a case is to have so that each command `swift` is given in it is written down."""
+def logging_swift(folder, real=None):
+    """What the environment of a case is to have so that each command `swift` is given in it is written down, and is
+    then given to `real`, by default the first `swift` on PATH."""
     script = folder / "bin" / "swift"
     script.parent.mkdir()
     script.write_text(SWIFT_LOG_SCRIPT)
     script.chmod(0o755)
     (folder / SWIFT_COMMANDS).touch()
     return {"PATH": f"{script.parent}{os.pathsep}{os.environ.get('PATH', os.defpath)}",
-            "REGRESSION_SWIFT": shutil.which("swift"), "REGRESSION_SWIFT_COMMANDS": str(folder / SWIFT_COMMANDS)}
+            "REGRESSION_SWIFT": str(real or shutil.which("swift")), "REGRESSION_SWIFT_COMMANDS": str(folder / SWIFT_COMMANDS)}
 
 
 def only_reads(command):
@@ -975,6 +1011,36 @@ def builds_check(case):
         return f"nothing was to be built, and `swift {' '.join(others[0])}` was started"
     modules = sorted(path.relative_to(folder) for path in folder.rglob("*.swiftmodule"))
     return f"nothing was to be built, and there is a compiled module, {modules[0]}" if modules else None
+
+
+WAITING = "waiting.txt"
+STAND_IN_THAT_WAITS = STAND_INS["stand-in that waits"]
+
+
+def waiting_check(folder, expected):
+    """None if as many processes as expected wrote down their ids in the folder, and none of them runs any more; or what
+    is wrong. One that still runs is ended here. An id is looked up with what runs under it, since the system can give
+    it to another process once its own has ended."""
+    noted = folder / WAITING
+    ids = noted.read_text().split() if noted.is_file() else []
+    left = []
+    for one in ids:
+        said = subprocess.run(["ps", "-o", "command=", "-p", one], capture_output=True, text=True).stdout
+        if STAND_IN_THAT_WAITS.stem in said:
+            left.append(one)
+            os.kill(int(one), signal.SIGKILL)
+    if len(ids) != expected:
+        return f"{len(ids)} processes were waiting at the time limit, where {expected} were to be"
+    return f"{len(left)} of the {len(ids)} processes that were waiting at the time limit still ran after the check" if left else None
+
+
+def limit_check(case):
+    """None if what a case with a time limit started and left is as its definition says, or why not."""
+    folder = WORK / "cases" / case.part / case.name
+    wrong = waiting_check(folder, case.waiting)
+    if wrong is None and case.limit == 0 and (folder / SWIFT_COMMANDS).read_text():
+        return "no time was left, and a command of swift was started"
+    return wrong
 
 
 class Run:
@@ -1030,7 +1096,7 @@ class Run:
             if not (self.tool.is_file() and os.access(self.tool, os.X_OK)):
                 return f"the mutation tool given is not an executable file: {self.tool}"
         stand_in = STAND_INS.get(case.tool)
-        if case.part == "mutants" and stand_in and not os.access(stand_in, os.X_OK):
+        if stand_in and not os.access(stand_in, os.X_OK):
             return f"the stand-in {stand_in.relative_to(ROOT)} is not executable"
         if case.part == "receipt":
             for needed in filter(None, case.inputs):
@@ -1072,6 +1138,9 @@ class Run:
                 command += ["--tool", str(self.tool if case.tool == "SwiftMutator" else STAND_INS[case.tool])]
             if case.builds is not None:
                 environment.update(logging_swift(folder))
+            if case.limit is not None:
+                environment.update(logging_swift(folder, STAND_IN_THAT_WAITS), REGRESSION_WAITING=str(folder / WAITING))
+                command += ["--time-limit", str(case.limit)]
             if case.times:
                 command += ["--times", str(folder / TIMES_FILE)]
             if case.arguments:
@@ -1215,7 +1284,8 @@ def log_check(case, outputs, log_text):
 
 def beside_check(case):
     """None if what a case is judged by beside its outputs and its log is as its definition says, or why not."""
-    return (times_check(case) if case.times else None) or (builds_check(case) if case.builds is not None else None)
+    return ((times_check(case) if case.times else None) or (builds_check(case) if case.builds is not None else None)
+            or (limit_check(case) if case.limit is not None else None))
 
 
 def judge(case, outputs, run):

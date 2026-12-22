@@ -65,8 +65,10 @@ public struct FailBeforeReport: Codable, Sendable, Equatable {
   /// Whether the check ended before it built anything, so that no test was run. It is for the summary, and
   /// is not written: the reason says it in the output where it is not plain from what was to be undone.
   var nothingBuilt = false
+  /// Whether the time limit ended the check. For the summary too: the reason says it in the output.
+  var endedAtTheLimit = false
 
-  /// Every field but `nothingBuilt`.
+  /// Every field but those two.
   enum CodingKeys: String, CodingKey {
     case schema, result, reason, commit, mergeBase, testArguments, filesPutBack, filesRemoved, filesKept, tests, buildErrors
   }
@@ -93,11 +95,12 @@ public struct FailBeforeReport: Codable, Sendable, Equatable {
         "Of the \(files) file(s) of the change: \(filesPutBack.count) put back and \(filesRemoved.count) removed, to undo them; "
           + "\(filesKept.count - apart) kept as tests and manifests, and \(apart) kept as no target's.")
     }
-    out.append(
-      nothingBuilt
-        ? "Nothing was built and no test was run."
-        : "Tests with the change: \(tests.withTheChange), of which \(tests.passedWithTheChange) passed.")
-    out.append("")
+    if nothingBuilt {
+      out.append("Nothing was built and no test was run.")
+    } else if tests.withTheChange > 0 || !endedAtTheLimit {  // a run of the tests that the limit cut short has no count
+      out.append("Tests with the change: \(tests.withTheChange), of which \(tests.passedWithTheChange) passed.")
+    }
+    if out.last != "" { out.append("") }
     switch result {
     case .testsNotice:
       out.append("Tests fail without the change. Of the \(tests.passedWithTheChange) that passed with it:")
@@ -131,6 +134,8 @@ public struct FailBeforeOptions: Sendable {
   public var jobs: Int
   public var work: URL
   public var timeout: TimeInterval = 3600
+  /// How long the whole check may take, if there is a limit.
+  public var limit: TimeLimit?
 
   public init(project: URL, base: String, swift: String, testArguments: [String], jobs: Int, work: URL) {
     self.project = project
@@ -157,6 +162,9 @@ public struct FailBeforeOptions: Sendable {
 ///    package manifests, and files that are no target's. Built from nothing
 ///    and tested.
 /// 4. The two runs are compared test by test, by name.
+///
+/// With a time limit, every step is held to it from the clone on. If it is
+/// reached, the check ends there and is not determinable.
 ///
 /// Which tests there are and which failed is read from the report files
 /// `swift test` writes (see `TestReport`), and not from the console. For
@@ -194,13 +202,25 @@ public struct FailBeforeRun {
     let setup = try RunSetup(
       project: options.project, base: options.base, work: options.work, testArguments: options.testArguments,
       jobs: options.jobs, reserved: [".build"])
-    let (git, head, mergeBase, work) = (setup.git, setup.head, setup.mergeBase, setup.work)
     var report = FailBeforeReport(
-      result: .notDeterminable, commit: head, mergeBase: mergeBase, testArguments: options.testArguments)
-    // Whether the commit without the change was checked out. Until then nothing is undone.
-    var undid = false
+      result: .notDeterminable, commit: setup.head, mergeBase: setup.mergeBase, testArguments: options.testArguments)
+    report.nothingBuilt = true
+    // The setup's commands are not under the limit, so that there is always an output that names the commits.
+    let ended = Result { try Shell.$limit.withValue(options.limit) { try check(setup, &report) } }
+
+    // Here, and only here, it is asked whether the check ran out of time: an error of the limit may have been turned
+    // into something else on its way.
+    guard let why = options.limit?.reason else { return try ended.get() }
+    (report.result, report.reason, report.buildErrors) = (.notDeterminable, why, [])
+    report.endedAtTheLimit = true
+    report.scrub(with: setup.scrubber)
+    return report
+  }
+
+  /// The check itself, from the clone on.
+  private func check(_ setup: RunSetup, _ report: inout FailBeforeReport) throws -> FailBeforeReport {
+    let (git, head, mergeBase, work) = (setup.git, setup.head, setup.mergeBase, setup.work)
     func finish(_ result: FailBeforeReport.Result, _ reason: String? = nil) -> FailBeforeReport {
-      if !undid { (report.filesPutBack, report.filesRemoved) = ([], []) }
       report.result = result
       report.reason = reason
       report.scrub(with: setup.scrubber)
@@ -208,6 +228,7 @@ public struct FailBeforeRun {
     }
 
     // The clone with the change.
+    options.limit?.now("the project was copied and its changed files were sorted")
     let name = setup.project.lastPathComponent
     let withClone = work.appendingPathComponent("with").appendingPathComponent(name)
     _ = try git.clone(to: withClone, at: head)
@@ -235,12 +256,15 @@ public struct FailBeforeRun {
       let ofCommentsAlone = (try? git.changedCommentsAlone(in: early.undo, from: mergeBase, to: head, layout: layout)) ?? false
       if early.undo.isEmpty || ofCommentsAlone {
         report.filesKept = early.kept
-        report.nothingBuilt = true
         return finish(.notDeterminable, ofCommentsAlone ? Self.commentsAlone : nothingToUndo(early))
       }
     }
 
+    try options.limit?.check()
+
     progress("Building and testing with the change")
+    options.limit?.now("the project was built and tested with the change")
+    report.nothingBuilt = false
     // The tests' lines go to standard output, and the build's and SwiftPM's own messages to standard error.
     // They are kept apart: in one file, a message can land in the middle of a test's line and hide its outcome.
     let withLog = work.appendingPathComponent("with.log")
@@ -271,8 +295,9 @@ public struct FailBeforeRun {
 
     // What to undo, again: the run above could have changed nothing of it, and the order of what is
     // said stays what it was.
+    options.limit?.now("it was worked out what is to be undone")
     let planned = try plan().plan
-    (report.filesKept, report.filesRemoved, report.filesPutBack) = (planned.kept, planned.removed, planned.putBack)
+    report.filesKept = planned.kept
     if let stop = planned.stop { return finish(.notDeterminable, stop) }
     let (undo, testCode, touched) = (planned.undo, planned.testCode, planned.touched)
     guard !undo.isEmpty else { return finish(.notDeterminable, nothingToUndo(planned)) }
@@ -303,6 +328,7 @@ public struct FailBeforeRun {
     // The commit without its change is made from git's objects and then checked out into an empty folder
     // by git. So no path is written through a link, and every file is written as that commit's own
     // settings say, which a file put back into a checkout of the other commit would not be.
+    options.limit?.now("the change was undone in a copy of the project")
     let withoutClone = work.appendingPathComponent("without").appendingPathComponent(name)
     let without = try git.cloneWithoutCheckout(to: withoutClone)
     let undone = try without.commit(of: head, withPaths: undo, asAt: mergeBase)
@@ -319,12 +345,13 @@ public struct FailBeforeRun {
       return finish(.notDeterminable, "without the change the project tracks .build, by some spelling, which the build writes")
     }
     try without.checkOut(undone)
-    undid = true
+    (report.filesRemoved, report.filesPutBack) = (planned.removed, planned.putBack)
     guard try without.uncommitted().isEmpty else {
       return finish(.notDeterminable, "git does not check the commit without the change out as it stores it (a line-ending or filter setting)")
     }
 
     progress("Building and testing without the change")
+    options.limit?.now("the project was built and tested without the change")
     let withoutLog = work.appendingPathComponent("without.log")
     let withoutErrors = work.appendingPathComponent("without.err")
     let withoutFile = work.appendingPathComponent("without.xml")

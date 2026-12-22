@@ -3,6 +3,8 @@
 
     python3 experiments/phase4-step4/accept.py z1 [--repos <folder>]
     swift build -j 4 && python3 experiments/phase4-step4/accept.py z4
+    swift build -j 4 && python3 experiments/phase4-step4/accept.py z7 --tool <swift-mutator>
+    swift build -j 4 && python3 experiments/phase4-step4/accept.py z8 --tool <swift-mutator>
 
 Each prints one line for each thing it checks and a last line with how many of them pass, and ends with 0 only if all
 do. What cannot be checked is unknown, with its reason, and does not pass. Scratch goes under .work/phase4-step4/,
@@ -30,13 +32,31 @@ mutants.json and fail-before.json, this checkout's build of telltale makes the r
 in 5 rows, the first such line of source is within the first 10 lines of receipt.md; (b) no receipt.md has more lines
 than it had; (c) receipt.json, receipt.sarif and what `telltale annotations` prints for the new and the kept
 receipt.json are the same bytes. The kept rows are only read. It builds nothing and needs no clone.
+
+`z7` runs action/checks.sh of this checkout, with TELLTALE_DEADLINE in its environment, on small packages made with the
+helpers of regression/run.py under .work/phase4-step4/z7/. Each case is to end with 0, to say what each check was given,
+and to make a receipt that gives the reason and no count of what did not end; and nothing the checks started may run
+after it. In three cases `swift`, and in one of them the mutation tool too, is regression/stand_in_waits.py, which builds
+nothing and starts a child in a process group of its own. Three build a package for real, with the mutation tool given
+by --tool: they are unknown without it. The last has a deadline that is no number, and is to end with 1 and say so. One of them has a test that waits for ten minutes once its code was changed
+by the mutation tool, so that the limit comes while a change is tested. How long the checks take on this machine is
+measured first, in a run with no deadline, and the deadlines of the two rest on that. If the limit still comes in
+another step, the case is unknown.
+
+`z8` runs action/checks.sh in the same way, with no deadline, on that package, one test of which fails without the
+change. The logs its comment names are to be in out/logs, with the name of that test in those of the run without the
+change, and nothing else is to be there: no clone, no build, and no log the project holds itself.
+
+Both say after each case how long it took. They need git, a Swift toolchain and this checkout's build of telltale.
 """
+import importlib.util
 import json
 import os
 import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -281,7 +301,277 @@ def z4(arguments):
     ]
 
 
-COMMANDS = {"z1": z1, "z4": z4}
+# ---------------------------------------------------------------------------
+# Z7 and Z8
+# ---------------------------------------------------------------------------
+
+CHECKS_SH = ROOT / "action" / "checks.sh"
+WAITS = "TELLTALE_Z7_WAITS"
+NOTICED = "testTwice"
+# A change that one test notices, with lines the mutation tool can change. In a run with WAITS in its environment the
+# test waits where `twice` gives neither what it gives with the change nor what it gave before, as after each of the
+# four changes the tool makes to the last line. The tool stops each after 20 s, and at the first test that fails, so
+# the other test, which comes first, passes whatever is changed. The project holds files named as the checks' own logs.
+OLD_LIB = "public func twice(_ value: Int) -> Int {\n  value + 1\n}\n"
+NEW_LIB = """public func twice(_ value: Int) -> Int {
+  if value < 0 {
+    return 0 - twice(0 - value)
+  }
+  return value * 4 - value * 2
+}
+"""
+TESTS = """import Foundation
+import XCTest
+import Lib
+final class LibTests: XCTestCase {
+  func testTwice() {
+    if ![3, 4].contains(twice(2)), ProcessInfo.processInfo.environment["%s"] != nil { Thread.sleep(forTimeInterval: 600) }
+    XCTAssertEqual(twice(2), 4)
+  }
+  func testNothing() { XCTAssertEqual(twice(0) - twice(0), 0) }
+}
+""" % WAITS
+OWN_LOGS = {"with.log": "the project's own\n", "run.log": "the project's own\n", "Logs/plan.log": "the project's own\n"}
+
+
+def the_set():
+    """regression/run.py as a module, whose packages are made in this step's folder."""
+    spec = importlib.util.spec_from_file_location("regression_run", ROOT / "regression" / "run.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    module.WORK = WORK / "packages"
+    module.PACKAGES["noticed"] = ("Made", [
+        ("base", {**module.NOTHING_BASE, **OWN_LOGS, "Sources/Lib/Lib.swift": OLD_LIB, "Tests/LibTests/LibTests.swift": TESTS}),
+        ("change", {"Sources/Lib/Lib.swift": NEW_LIB})])
+    return module
+
+
+class Checks:
+    """One run of checks.sh, in a folder of its own."""
+
+    def __init__(self, folder, project, tool, seconds=None, checks=None, environment=None, telltale=None, deadline=None):
+        shutil.rmtree(folder, ignore_errors=True)
+        folder.mkdir(parents=True)
+        self.folder, self.out = folder, folder / "out"
+        configuration = folder / "telltale.json"
+        configuration.write_text(json.dumps({"testArguments": [], **({"checks": checks} if checks else {})}))
+        base = git(project, "rev-parse", "HEAD^").decode().strip()
+        environment = {**os.environ, "TELLTALE_JOBS": "4", **(environment or {})}
+        environment.pop("TELLTALE_DEADLINE", None)
+        began = time.time()
+        if seconds is not None:
+            deadline = int(began) + seconds
+        if deadline is not None:
+            environment["TELLTALE_DEADLINE"] = str(deadline)
+        done = subprocess.run(["bash", str(CHECKS_SH), str(telltale or TELLTALE), str(tool), str(project), base, str(configuration),
+                               str(self.out), str(folder / "work")], capture_output=True, text=True, env=environment)
+        self.took = time.time() - began
+        self.status, self.said = done.returncode, done.stdout + done.stderr
+        receipt = self.out / "receipt" / "receipt.json"
+        self.receipt = json.loads(receipt.read_text(encoding="utf-8")) if receipt.is_file() else {}
+        markdown = self.out / "receipt" / "receipt.md"
+        self.markdown = markdown.read_text(encoding="utf-8") if markdown.is_file() else ""
+
+    def part(self, check):
+        return self.receipt.get({"fail-before": "withoutTheChange", "mutants": "withEachLineChanged"}[check])
+
+    def given(self, check):
+        """The time limit checks.sh says it gave the check, in seconds; or None if it says it gave none."""
+        found = re.search(rf"^telltale {check} is given a time limit of (\d+) s", self.said, re.M)
+        return int(found.group(1)) if found else None
+
+    def cut(self, check, words):
+        """What is wrong with what the receipt has of a check that is to have ended for want of time; `words` begin the
+        reason, or are in it."""
+        part = self.part(check)
+        if part is None:
+            return [f"the receipt has nothing of {check}"]
+        reason, wrong = part.get("reason") or "", []
+        limit = self.given(check)
+        if limit is None or f"{limit} s" not in reason or words not in reason:
+            wrong.append(f"{check}'s reason is {reason!r}, and it was given {limit} s")
+        if " ".join(reason.split()) not in " ".join(self.markdown.replace("`", " ").split()):
+            wrong.append(f"receipt.md does not give {check}'s reason")
+        if check == "fail-before":
+            tests = part["tests"]
+            if part["result"] != "notDeterminable" or tests["failWithoutIt"] or tests["withTheChange"] or tests["notReportedWithoutIt"]:
+                wrong.append("fail-before has a result or a count of tests")
+            if re.search(r"\d+ of \d+", section(self.markdown, "Without the change")):
+                wrong.append("receipt.md has a count under fail-before's heading")
+        else:
+            counts = part["mutants"]
+            if part["judged"] or counts["killed"] or counts["survived"] or counts["notReached"] or counts["notDeterminable"] != counts["total"]:
+                wrong.append("mutants has a verdict on some change")
+            if "| a test caught" in self.markdown or "A test caught" in self.markdown or "No test noticed" in self.markdown:
+                wrong.append("receipt.md has a count of what tests caught")
+        return wrong
+
+    def left_running(self):
+        """What is wrong if a process that names a path in this run's folder still runs. It is ended here."""
+        listed = subprocess.run(["ps", "-axww", "-o", "pid=,command="], capture_output=True, text=True).stdout.splitlines()
+        left = [line.split(None, 1) for line in listed if str(self.folder) in line]
+        for pid, _ in left:
+            subprocess.run(["kill", "-9", pid])
+        return [f"{len(left)} processes of the run still ran after it: {left[0][1][:120]}"] if left else []
+
+
+def section(markdown, heading):
+    return markdown.partition(f"## {heading}\n")[2].partition("\n## ")[0]
+
+
+def tool_given(arguments):
+    if arguments and not (arguments[0] == "--tool" and len(arguments) == 2):
+        sys.exit(__doc__)
+    if not TELLTALE.is_file():
+        raise Unknown("there is no build of telltale in this checkout")
+    return Path(arguments[1]).expanduser().absolute() if arguments else None
+
+
+def with_stand_in(module, folder, project, mode, seconds, checks=None):
+    """checks.sh with the stand-in that waits in the place of `swift` and of the mutation tool."""
+    stand_in = module.STAND_IN_THAT_WAITS
+    helpers = folder.parent / f"{folder.name}-swift"
+    shutil.rmtree(helpers, ignore_errors=True)
+    (helpers / "bin").mkdir(parents=True)
+    (helpers / "bin" / "swift").symlink_to(stand_in)
+    run = Checks(folder, project, stand_in, seconds, checks, {
+        "PATH": f"{helpers / 'bin'}{os.pathsep}{os.environ['PATH']}", "FAKE_TOOL_MODE": mode,
+        "REGRESSION_WAITING": str(helpers / module.WAITING)})
+    wrong = module.waiting_check(helpers, 2)
+    return run, ([wrong] if wrong else [])
+
+
+SLEEPS_TO_THE_DEADLINE = """#!/bin/bash
+# telltale, but that fail-before ends only at the deadline.
+"$REAL_TELLTALE" "$@"
+status=$?
+if [ "$1" = fail-before ]; then while [ "$(date +%s)" -lt "$TELLTALE_DEADLINE" ]; do sleep 1; done; fi
+exit "$status"
+"""
+TRIED, NO_TIME = "was reached while the small changes were tried", "no time was left for this check"
+
+
+def z7(arguments):
+    tool, module, checks = tool_given(arguments), the_set(), []
+    folder = WORK / "z7"
+    shutil.rmtree(folder, ignore_errors=True)
+    folder.mkdir(parents=True)
+
+    def judged(name, run, wrong, seen):
+        wrong = ([f"checks.sh ended with {run.status}: {run.said.strip()[-200:]}"] if run.status != 0 else []) + wrong + run.left_running()
+        checks.append((name, "FAIL" if wrong else "pass", ("; ".join(wrong) if wrong else seen) + f"; {run.took:.1f} s"))
+
+    # With the stand-in, so that the limit comes where it is to come on any machine.
+    fixture = module.make_package("fixture")
+    limit = module.LIMIT
+    run, wrong = with_stand_in(module, folder / "fail-before-over", fixture, "tests", limit)
+    judged("fail-before over the limit, and what is left for mutants", run,
+           wrong + run.cut("fail-before", "was reached while the project was built and tested with the change")
+           + run.cut("mutants", NO_TIME if run.given("mutants") == 0 else "the time limit"),
+           f"fail-before had {run.given('fail-before')} s, mutants {run.given('mutants')} s, and none of the 2 processes waiting runs")
+    run, wrong = with_stand_in(module, folder / "fail-before-alone", fixture, "tests", limit, ["fail-before"])
+    judged("fail-before alone, over the limit", run,
+           wrong + run.cut("fail-before", "was reached while the project was built and tested with the change")
+           + (["the receipt has something of mutants"] if run.part("mutants") else []),
+           f"it had {run.given('fail-before')} s, and none of the 2 processes waiting runs")
+    run, wrong = with_stand_in(module, folder / "mutants-alone", fixture, "tool", limit, ["mutants"])
+    judged("mutants alone, over the limit", run,
+           wrong + run.cut("mutants", TRIED) + (["the receipt has something of fail-before"] if run.part("fail-before") else [])
+           + ([] if (run.part("mutants") or {}).get("mutants", {}).get("total") == 1 else ["the 1 change listed is not in the receipt"]),
+           f"it had {run.given('mutants')} s, its 1 change is not determinable, and none of the 2 processes waiting runs")
+
+    # A deadline that is no number stops the script before any check.
+    run = Checks(folder / "no-number", fixture, "nothing", deadline="soon")
+    good = run.status == 1 and "TELLTALE_DEADLINE is not a whole number" in run.said and not (run.out / "fail-before.json").exists()
+    checks.append(("a deadline that is no number", "pass" if good else "FAIL",
+                   f"checks.sh ended with {run.status} and said: {run.said.strip()}; {run.took:.1f} s"))
+
+    # For real.
+    names = ["no deadline", "mutants over the limit, while the mutation tool tests a change", "nothing left for mutants"]
+    if tool is None or not os.access(tool, os.X_OK):
+        return checks + [(name, "unknown", "no mutation tool was given (--tool)") for name in names]
+    noticed = module.make_package("noticed")
+    run = Checks(folder / "no-deadline", noticed, tool)
+    before, whole = failing_without(run), run.took
+    judged(names[0], run, before + ([] if run.given("fail-before") is None is run.given("mutants") and
+                                    run.said.count("is given no time limit") == 2 else ["a check was given a time limit"])
+           + ([] if (run.part("mutants") or {}).get("judged") else ["mutants judged nothing"]),
+           "neither check was given a limit, and both gave a result")
+    if run.status != 0 or not (run.out / "fail-before-times.json").is_file():
+        return checks + [(name, "unknown", "the run with no deadline did not end well") for name in names[1:]]
+    first = json.loads((run.out / "fail-before-times.json").read_text())["whole"]
+
+    # Half as long again as the whole took, and some seconds. The changes the test waits at take longer than that.
+    run = Checks(folder / "mutants-over", noticed, tool, int(whole * 1.5) + 10, environment={WAITS: "1"})
+    reason = (run.part("mutants") or {}).get("reason") or ""
+    if run.status == 0 and "was reached while" in reason + ((run.part("fail-before") or {}).get("reason") or "") and TRIED not in reason:
+        run.left_running()
+        checks.append((names[1], "unknown", f"the limit came in another step: {reason}; {run.took:.1f} s"))
+    else:
+        logs = list((run.out / "logs" / "mutants" / "attempt-1" / "changes").glob("*.log"))
+        judged(names[1], run, failing_without(run) + run.cut("mutants", TRIED)
+               + ([] if (run.part("mutants") or {}).get("mutants", {}).get("total") else ["no change is listed"])
+               + ([] if any(log.name == "baseline run.log" for log in logs) else ["the tool did not get to the changes"]),
+               f"fail-before gave its result, mutants had {run.given('mutants')} s and its "
+               f"{(run.part('mutants') or {}).get('mutants', {}).get('total')} changes are not determinable, and nothing of the run runs")
+
+    # fail-before gives its result, and the deadline has come when it is the other's turn.
+    late = folder / "late-telltale"
+    late.write_text(SLEEPS_TO_THE_DEADLINE)
+    late.chmod(0o755)
+    run = Checks(folder / "nothing-left", noticed, tool, int(first * 2) + 10, environment={"REAL_TELLTALE": str(TELLTALE)}, telltale=late)
+    if run.status == 0 and "was reached while" in ((run.part("fail-before") or {}).get("reason") or ""):
+        checks.append((names[2], "unknown", f"fail-before itself ran out of time; {run.took:.1f} s"))
+    else:
+        judged(names[2], run, failing_without(run) + run.cut("mutants", NO_TIME)
+               + ([] if run.given("mutants") == 0 else [f"mutants was given {run.given('mutants')} s"]),
+               "fail-before gave its result, and mutants had 0 s and started nothing")
+    return checks
+
+
+def failing_without(run):
+    """What is wrong if fail-before does not say that the one test noticed the change."""
+    part = run.part("fail-before") or {}
+    good = part.get("result") == "testsNotice" and [name for name in part["tests"]["failWithoutIt"] if NOTICED in name]
+    return [] if good else [f"fail-before did not say that {NOTICED} fails without the change"]
+
+
+def z8(arguments):
+    tool, module = tool_given(arguments), the_set()
+    if tool is None or not os.access(tool, os.X_OK):
+        raise Unknown("no mutation tool was given (--tool)")
+    run = Checks(WORK / "z8", module.make_package("noticed"), tool)
+    logs = run.out / "logs"
+    there = {str(path.relative_to(logs)) for path in logs.rglob("*") if not path.is_dir()}
+    texts = {name: (logs / name).read_text(encoding="utf-8", errors="replace") for name in there}
+    total = ((run.part("mutants") or {}).get("mutants") or {}).get("total", 0)
+    attempts = json.loads((run.out / "mutants.json").read_text())["attempts"] if (run.out / "mutants.json").is_file() else []
+    changes = [name for name in there if re.fullmatch(r"mutants/attempt-\d+/changes/.*\.log", name)]
+    tried = [name for name in changes if texts[name].startswith("Mutant:")]
+    expected = {"configuration.log", "fail-before.log", "mutants.log", "receipt.log", "mutants/baseline.log", "mutants/baseline.err"} \
+        | {f"fail-before/{name}.{ending}" for name in ("with", "without") for ending in ("log", "err", "xml")} \
+        | {f"mutants/attempt-{number}/{name}" for number in range(1, len(attempts) + 1)
+           for name in ("plan.log", "run.log", "changes/results.jsonl", "changes/baseline run.log")}
+    failed = [name for name in ("fail-before/without.log", "fail-before/without.xml") if NOTICED in texts.get(name, "")]
+    says = re.search(rf"error: .*{NOTICED}.*", texts.get("fail-before/without.log", "") + texts.get("fail-before/without.err", ""))
+    odd = [name for name in there if "the project's own" in texts[name] or name.endswith((".swift", ".swiftmodule"))
+           or re.search(r'[":<>|*?\r\n\\]', name)]
+    missing = sorted(expected - there)
+    good = lambda holds: "pass" if holds else "FAIL"
+    return [
+        ("the run", good(run.status == 0 and not failing_without(run) and total), f"checks.sh ended with {run.status}, {total} changes listed; {run.took:.1f} s"),
+        ("the logs", good(there and not missing), f"{len(expected) - len(missing)} of {len(expected)} files are there"
+         + (f"; missing: {', '.join(missing)}" if missing else "")),
+        ("the log of each change", good(total and len(tried) >= total), f"{len(tried)} logs of a change are there, for {total} changes"),
+        ("the failed test", good(len(failed) == 2 and says), f"{NOTICED} is named in {len(failed)} of 2 files of the run without the "
+         f"change, and what it said is {'there: ' + says.group(0)[-90:] if says else 'not there'}"),
+        ("nothing else", good(there and not odd), f"{len(odd)} of {len(there)} files are the project's own, of a build, or have a name an "
+         "upload does not take" + (f": {', '.join(odd[:3])}" if odd else "")),
+        ("no process left", good(not run.left_running()), "none of the run's processes runs after it"),
+    ]
+
+
+COMMANDS = {"z1": z1, "z4": z4, "z7": z7, "z8": z8}
 
 
 def main(argv):

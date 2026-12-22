@@ -23,6 +23,8 @@ public struct MutantsOptions: Sendable {
   public var maxAttempts = 4
   public var baselineTimeout: TimeInterval = 3600
   public var toolTimeout: TimeInterval = 6 * 3600
+  /// How long the whole check may take, if there is a limit.
+  public var limit: TimeLimit?
 
   public init(project: URL, base: String, tool: URL, swift: String, testArguments: [String], jobs: Int, work: URL) {
     self.project = project
@@ -118,6 +120,10 @@ public struct MutantsOptions: Sendable {
 /// 6. The tool's baseline, in the build with the switches in it, has to hold
 ///    the tests of step 3 with the same outcomes. If not, nothing is judged.
 /// 7. Each mutant is judged from its result line and its own test log.
+///
+/// With a time limit, every step is held to it from the clone on. If it is
+/// reached, the check ends there and nothing is judged: what was judged until
+/// then is not given in part.
 public struct MutantsRun {
   public let options: MutantsOptions
   public let progress: @Sendable (String) -> Void
@@ -167,23 +173,74 @@ public struct MutantsRun {
     let setup = try RunSetup(
       project: options.project, base: options.base, work: options.work, testArguments: options.testArguments,
       jobs: options.jobs, reserved: ["muter-mappings.json", ".build"])
+    var report = MutantsReport(
+      status: .nothingJudged, commit: setup.head, mergeBase: setup.mergeBase, testArguments: options.testArguments)
+    report.tool.executableSHA256 = try Self.sha256(of: options.tool)
+    var known = Known()
+    // The setup's commands are not under the limit, so that there is always an output that names the commits.
+    let ended = Result { try Shell.$limit.withValue(options.limit) { try check(setup, &report, &known) } }
+
+    // Here, and only here, it is asked whether the check ran out of time: an error of the limit may have been turned
+    // into something else on its way.
+    guard let why = options.limit?.reason else { return try ended.get() }
+    report.status = .nothingJudged
+    report.reason = why
+    (report.coverage, report.counts, report.files) = (nil, .init(), [])
+    if let leftOut = known.attempt { report.attempts.append(.init(linesLeftOut: leftOut, ended: "timeLimit")) }
+    if let kinds = known.kinds {
+      let clone = Self.baselineClone(of: setup)
+      Compose.fill(
+        &report, changed: known.changed, kind: { kinds[$0] ?? .other },
+        source: { try? String(contentsOf: clone.appendingPathComponent($0), encoding: .utf8) },
+        judgements: Self.unknown(known.listed ?? [], why))
+    } else {
+      report.linesNotCounted = true
+    }
+    report.scrub(with: setup.scrubber)
+    return report
+  }
+
+  /// What a run has found out so far, for the output if the time limit ends it.
+  private struct Known {
+    /// By file, the lines the change added or changed.
+    var changed: [String: [Int]] = [:]
+    /// What kind of file each is, once they were sorted.
+    var kinds: [String: FileKind]?
+    /// The mutants of the first plan that are on a changed line, once there is one.
+    var listed: [MutantKey]?
+    /// The lines left out of the attempt that is under way and not yet in the report. The first is under way from the
+    /// start, but not while the unchanged project is built and tested, so that a report with an attempt and no
+    /// baseline is one of a run that built nothing.
+    var attempt: [MutantsReport.Attempt.LeftOut]? = []
+  }
+
+  /// The clone the unchanged project is built and tested in.
+  private static func baselineClone(of setup: RunSetup) -> URL {
+    setup.work.appendingPathComponent("baseline").appendingPathComponent(setup.project.lastPathComponent)
+  }
+
+  /// Each of the mutants as not determinable for one reason.
+  private static func unknown(_ mutants: [MutantKey], _ why: String) -> [MutantKey: Judgement] {
+    Dictionary(uniqueKeysWithValues: Set(mutants).map { ($0, Judgement.unknown(.runNotUsable, why)) })
+  }
+
+  /// The check itself, from the clone on.
+  private func check(_ setup: RunSetup, _ report: inout MutantsReport, _ known: inout Known) throws -> MutantsReport {
     let (project, git, head, mergeBase) = (setup.project, setup.git, setup.head, setup.mergeBase)
     let (work, scrubber, testArguments) = (setup.work, setup.scrubber, setup.testArguments)
+    options.limit?.now("the project was copied and its changed files were sorted")
     let changed = try git.changedSwiftLines(from: mergeBase, to: head)
-    var report = MutantsReport(
-      status: .nothingJudged, commit: head, mergeBase: mergeBase, testArguments: options.testArguments)
-    report.tool.executableSHA256 = try Self.sha256(of: options.tool)
+    known.changed = changed
 
     let name = project.lastPathComponent
-    let baselineClone = work.appendingPathComponent("baseline").appendingPathComponent(name)
+    let baselineClone = Self.baselineClone(of: setup)
     _ = try git.clone(to: baselineClone, at: head)
 
-    var kinds: [String: FileKind] = [:]
     var ranInBaseline: [MutantKey: Bool] = [:]
     var blockEntered: [MutantKey: Bool] = [:]
     func finish(_ judgements: [MutantKey: Judgement]) -> MutantsReport {
       Compose.fill(
-        &report, changed: changed, kind: { kinds[$0] ?? .other },
+        &report, changed: changed, kind: { known.kinds?[$0] ?? .other },
         source: { try? String(contentsOf: baselineClone.appendingPathComponent($0), encoding: .utf8) },
         judgements: judgements, ranInBaseline: ranInBaseline, blockEntered: blockEntered)
       report.scrub(with: scrubber)
@@ -192,7 +249,7 @@ public struct MutantsRun {
     func refuse(_ why: String, _ mutants: [MutantKey] = []) -> MutantsReport {
       report.status = .nothingJudged
       report.reason = why
-      return finish(Dictionary(uniqueKeysWithValues: Set(mutants).map { ($0, Judgement.unknown(.runNotUsable, why)) }))
+      return finish(Self.unknown(mutants, why))
     }
     /// The package as its description has it, which takes no build.
     func describedPackage() throws -> PackageLayout {
@@ -213,11 +270,12 @@ public struct MutantsRun {
       let kinds = try Self.kinds(of: changed.keys, at: head, git: git, layout: layout)
       return (kinds, try Self.changesCommentsAlone(kinds, from: mergeBase, to: head, git: git, layout: layout))
     }()
+    try options.limit?.check()
     // A change with no line in a source file has no line for this check, whatever a build would show, and one of
     // comments alone has no line that a mutant could be made of. So nothing is built for either, and the
     // mutation tool is not run.
     if let early, early.ofCommentsAlone || !early.kinds.values.contains(.source) {
-      kinds = early.kinds
+      known.kinds = early.kinds
       report.status = .judged
       return finish([:])
     }
@@ -225,21 +283,23 @@ public struct MutantsRun {
     let configuration = work.appendingPathComponent("swift-mutator.yml")
     try toolConfiguration(testArguments: testArguments).write(to: configuration, atomically: true, encoding: .utf8)
     let firstFolder = work.appendingPathComponent("attempt-1")
-    var listed: [MutantKey]?
 
     // The first list, before anything is built. With nothing on it, the run of the unchanged project would have
     // nothing to be compared with, so it is not made. A list that fails is a reason for nothing judged, and
     // never an empty one.
     var first: (planned: Planned, lines: [String: Set<Int>])?
     if let early {
-      kinds = early.kinds
-      let lines = sourceLines(kinds)
+      known.kinds = early.kinds
+      let lines = sourceLines(early.kinds)
       progress("Listing mutants")
+      options.limit?.now("the small changes were listed")
       let listing: Listing
       do {
         listing = try list(
           folder: firstFolder, name: name, git: git, head: head, configuration: configuration, changedSource: lines,
-          leftOut: [:], listed: &listed)
+          leftOut: [:], listed: &known.listed)
+      } catch let reached as TimeLimit.Reached {
+        throw reached
       } catch {
         listing = .failed("\(error)")
       }
@@ -250,13 +310,15 @@ public struct MutantsRun {
         return finish([:])
       case .failed(let why):
         report.attempts.append(.init(linesLeftOut: [], ended: "failed", detail: why))
-        return refuse(why, listed ?? [])
+        return refuse(why, known.listed ?? [])
       case .planned(let planned): first = (planned, lines)
       }
     }
 
     // The unchanged project, built from nothing.
     progress("Building and testing the unchanged project")
+    options.limit?.now("the unchanged project was built and tested")
+    known.attempt = nil
     let baselineLog = work.appendingPathComponent("baseline.log")
     // The same run gives line coverage, which is what can tell a survivor a test ran from one no test got to.
     // If the user's arguments say either way, they stand.
@@ -268,7 +330,9 @@ public struct MutantsRun {
       options.swift, ["test"] + testArguments + withCoverage, in: baselineClone, output: baselineLog,
       errors: work.appendingPathComponent("baseline.err"), timeout: options.baselineTimeout)
     let ownBaseline = TestLog.parse((try? String(contentsOf: baselineLog, encoding: .utf8)) ?? "")
-    kinds = try Self.kinds(of: changed.keys, at: head, git: git, layout: try describedPackage())
+    options.limit?.now("the changed files were sorted again")
+    let kinds = try Self.kinds(of: changed.keys, at: head, git: git, layout: try describedPackage())
+    known.kinds = kinds
     let changedSource = sourceLines(kinds)
 
     if baselineRun.timedOut {
@@ -293,7 +357,7 @@ public struct MutantsRun {
     // The files are sorted otherwise after the build than before it, as when a test writes over the manifest. The
     // first list is then of other lines than these, so it is put aside and made again.
     if let made = first, made.lines != changedSource {
-      (first, listed) = (nil, nil)
+      (first, known.listed) = (nil, nil)
       try FileManager.default.moveItem(at: firstFolder, to: work.appendingPathComponent("list-of-other-lines"))
     }
 
@@ -309,7 +373,10 @@ public struct MutantsRun {
       let leftOutList = leftOut.flatMap { path, lines in
         lines.map { MutantsReport.Attempt.LeftOut(path: path, line: $0) }
       }.sorted { ($0.path, $0.line) < ($1.path, $1.line) }
+      known.attempt = leftOutList
+      options.limit?.now("the small changes were tried")
       func record(_ ended: String, _ detail: String? = nil) {
+        known.attempt = nil
         report.attempts.append(.init(linesLeftOut: leftOutList, ended: ended, detail: detail))
       }
 
@@ -321,13 +388,15 @@ public struct MutantsRun {
         } else {
           listing = try list(
             folder: work.appendingPathComponent("attempt-\(attempt)"), name: name, git: git, head: head,
-            configuration: configuration, changedSource: changedSource, leftOut: leftOut, listed: &listed)
+            configuration: configuration, changedSource: changedSource, leftOut: leftOut, listed: &known.listed)
         }
         switch listing {
         case .nothing: end = .noMutants
         case .failed(let why): end = .failed(why)
         case .planned(let planned): end = try runPlan(planned, configuration: configuration)
         }
+      } catch let reached as TimeLimit.Reached {
+        throw reached
       } catch {
         end = .failed("\(error)")
       }
@@ -339,12 +408,12 @@ public struct MutantsRun {
         // With lines left out, what is known of the mutants listed before is what the failed builds showed.
         return finish(
           Compose.judgements(
-            listed: listed ?? [], tested: [], results: [], log: { _ in nil }, baseline: ownBaseline,
+            listed: known.listed ?? [], tested: [], results: [], log: { _ in nil }, baseline: ownBaseline,
             blamed: blamed, timeoutSeconds: nil))
 
       case .failed(let why):
         record("failed", why)
-        return refuse(why, listed ?? [])
+        return refuse(why, known.listed ?? [])
 
       case .buildFailed(let newlyBlamed):
         record(
@@ -358,24 +427,24 @@ public struct MutantsRun {
         }
         guard progressMade else {
           return refuse(
-            "the build with the switches in it failed again at a line that was already left out", listed ?? [])
+            "the build with the switches in it failed again at a line that was already left out", known.listed ?? [])
         }
 
       case .ran(let ran):
         record("ran")
         report.tool.version = ran.results.toolVersion
         guard ran.results.toolSHA256 == nil || ran.results.toolSHA256 == report.tool.executableSHA256 else {
-          return refuse("the tool reports another executable than the one this run started", listed ?? ran.tested)
+          return refuse("the tool reports another executable than the one this run started", known.listed ?? ran.tested)
         }
         if let difference = Compose.difference(ownBaseline: ownBaseline, toolBaseline: ran.baseline) {
           report.baseline?.sameInInstrumentedBuild = false
-          return refuse(difference, listed ?? ran.tested)
+          return refuse(difference, known.listed ?? ran.tested)
         }
         report.baseline?.sameInInstrumentedBuild = true
         report.counts.mutants.testedButNotReported = ran.onOtherLines
         report.status = .judged
         let judged = Compose.judgements(
-            listed: listed ?? ran.tested, tested: ran.tested, results: ran.results.mutants,
+            listed: known.listed ?? ran.tested, tested: ran.tested, results: ran.results.mutants,
             log: { result in
               // The log a result names has to be that mutant's own, by what its first lines say.
               guard let name = result.log,
@@ -394,6 +463,7 @@ public struct MutantsRun {
         }
 
         // Line coverage of the unchanged project's run, checked against what the mutants themselves show.
+        options.limit?.now("it was looked up which lines the tests ran")
         var note = MutantsReport.CoverageNote(read: false)
         do {
           let coverage = try Coverage(
@@ -412,6 +482,8 @@ public struct MutantsRun {
           note.read = true
           note.filesNotUsed = checked.notUsed.sorted { $0.key < $1.key }.map { .init(path: $0.key, why: $0.value) }
           ranInBaseline = checked.ran
+        } catch let reached as TimeLimit.Reached {
+          throw reached
         } catch {
           note.whyNot = scrubber.message("\(error)")
         }
@@ -420,7 +492,7 @@ public struct MutantsRun {
       }
     }
     return refuse(
-      "the build with the switches in it still failed after \(options.maxAttempts) attempts", listed ?? [])
+      "the build with the switches in it still failed after \(options.maxAttempts) attempts", known.listed ?? [])
   }
 
   /// Each changed Swift file's kind, by the package's description. A source file that the commit holds as

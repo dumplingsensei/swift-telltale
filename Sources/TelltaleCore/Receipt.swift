@@ -81,6 +81,9 @@ public struct Receipt: Codable, Sendable, Equatable {
     /// run, since there was no small change to try. Absent otherwise. A change with no line in a source file
     /// is told by `lines.changed`, and a check that judged nothing gives its reason.
     public var noTestRun: Bool?
+    /// True where the check ended before it was known which of the changed lines are of source files. Every count
+    /// of lines is then 0 for want of an answer. Absent otherwise.
+    public var linesNotCounted: Bool?
   }
 
   /// `/0` had, of the check without the change, the tests cut short and the tests not run.
@@ -212,7 +215,8 @@ public struct Receipt: Codable, Sendable, Equatable {
     return WithEachLineChanged(
       judged: report.status == .judged, reason: report.reason, lines: lines, mutants: counts,
       coverageRead: report.coverage?.read ?? false, proven: proven, unnoticed: unnoticed, notDeterminable: notDeterminable,
-      noTestRun: report.status == .judged && report.nothingWasBuilt && lines.changed > 0 ? true : nil)
+      noTestRun: report.status == .judged && report.nothingWasBuilt && lines.changed > 0 ? true : nil,
+      linesNotCounted: report.linesNotCounted == true ? true : nil)
   }
 
   public func json() throws -> Data {
@@ -445,7 +449,7 @@ extension Receipt {
     // Nothing was judged.
     if !check.judged {
       let reason = Self.reasonLine("**No small change to a changed line was judged.** ", check.reason ?? "no reason was recorded")
-      return lines.changed == 0 ? [reason, "", Self.noSourceLine] : [reason]
+      return lines.changed == 0 && check.linesNotCounted != true ? [reason, "", Self.noSourceLine] : [reason]
     }
     // Some change was noticed by no test.
     if !check.unnoticed.isEmpty {

@@ -51,6 +51,17 @@ for the other, and the workflow does not set the mutation tool up unless
 check is named, fail-before or mutants: the workflow that posts for a fork
 asks for the outputs of both.
 
+## Time and logs
+
+A job on GitHub that is stopped at its limit keeps nothing. So the
+workflow gives the two checks 41 of its 45 minutes, counted from the job's
+start. Fail-before runs first and the other check has what is left. A
+check that runs out of time ends there and judges nothing, and the receipt
+says so with the limit.
+
+Every run keeps its logs as the artifact `telltale-logs`, with what each
+run of the tests wrote, so that what a failed test said can be read.
+
 ## Building and running
 
 It needs a Swift toolchain (the workflow pins 6.4.2), `git`, and for
@@ -77,7 +88,9 @@ and `//` comment lines alone, and for `telltale mutants` also one for which
 the mutation tool lists nothing on a changed line. The output says so. Such a
 change was not measured, and is not one that passed.
 
-With `--times`, fail-before also writes how long each of its parts took:
+With `--time-limit <seconds>`, a check takes no longer than that, but for
+the seconds in which what it started is ended. With `--times`, fail-before
+also writes how long each of its parts took:
 git's commands, each build, each run and listing of the tests, what is
 left over, and the whole.
 

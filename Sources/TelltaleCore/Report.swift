@@ -45,7 +45,7 @@ public struct MutantsReport: Codable, Sendable, Equatable {
     }
     /// Lines left out of this attempt because an earlier build failed at a mutant on them.
     public var linesLeftOut: [LeftOut]
-    /// `ran`, `noMutants`, `buildFailed` or `failed`.
+    /// `ran`, `noMutants`, `buildFailed` or `failed`, or `timeLimit` if the time limit of the whole check ended it.
     public var ended: String
     public var detail: String?
   }
@@ -142,11 +142,16 @@ public struct MutantsReport: Codable, Sendable, Equatable {
   public var attempts: [Attempt] = []
   public var counts = Counts()
   public var files: [File] = []
+  /// True where the time limit ended the run before the changed files were sorted, so that which of the changed
+  /// lines are of source files is not known. Every count is then 0 for want of an answer, and no file is listed.
+  /// Absent otherwise.
+  public var linesNotCounted: Bool?
 
   /// Whether the run ended before anything was built, so that no test was run.
   ///
   /// A run that judged has a baseline if it built one. One that judged nothing has none either way, and is
-  /// known by its attempts: a first list that failed is recorded there, and a baseline that failed is not.
+  /// known by its attempts: a first list that failed, or that the time limit ended or came before, is recorded
+  /// there, and a baseline that failed, or that the limit ended, is not.
   public var nothingWasBuilt: Bool { baseline == nil && (status == .judged || !attempts.isEmpty) }
 
   public func json() throws -> Data {
@@ -165,6 +170,10 @@ public struct MutantsReport: Codable, Sendable, Equatable {
       out.append("")
     }
     let lines = counts.lines
+    if linesNotCounted == true {
+      if nothingWasBuilt { out.append("Nothing was built and no test was run.") }
+      return out.joined(separator: "\n") + "\n"
+    }
     if nothingWasBuilt {
       let why =
         status == .nothingJudged ? "The run ended before the unchanged project was built"
@@ -184,21 +193,24 @@ public struct MutantsReport: Codable, Sendable, Equatable {
     }
     out.append("")
     let mutants = counts.mutants
-    out.append("Mutants on those lines: \(mutants.total)")
-    out.append("  killed            \(mutants.killed)  a test failed when the code was changed")
-    out.append("  survived          \(mutants.survived)  a test entered the block it is in, and every test still passed")
-    out.append("  not reached       \(mutants.notReached)  no test entered the block it is in, or none ran its line")
-    out.append("  not determinable  \(mutants.notDeterminable)")
-    if let coverage, !coverage.read {
-      out.append("  Coverage was not read (\(coverage.whyNot ?? "no reason recorded")), so a survivor may be a change no test ran.")
-    }
-    for file in coverage?.filesNotUsed ?? [] {
-      out.append("  Coverage of \(file.path) was not used: \(file.why).")
-    }
-    if mutants.testedButNotReported > 0 {
-      out.append(
-        "  (\(mutants.testedButNotReported) more were tested that start on a line that did not change, and are not reported)"
-      )
+    // With nothing judged and nothing listed, noughts would read as the count of a list that was made.
+    if status == .judged || mutants.total > 0 {
+      out.append("Mutants on those lines: \(mutants.total)")
+      out.append("  killed            \(mutants.killed)  a test failed when the code was changed")
+      out.append("  survived          \(mutants.survived)  a test entered the block it is in, and every test still passed")
+      out.append("  not reached       \(mutants.notReached)  no test entered the block it is in, or none ran its line")
+      out.append("  not determinable  \(mutants.notDeterminable)")
+      if let coverage, !coverage.read {
+        out.append("  Coverage was not read (\(coverage.whyNot ?? "no reason recorded")), so a survivor may be a change no test ran.")
+      }
+      for file in coverage?.filesNotUsed ?? [] {
+        out.append("  Coverage of \(file.path) was not used: \(file.why).")
+      }
+      if mutants.testedButNotReported > 0 {
+        out.append(
+          "  (\(mutants.testedButNotReported) more were tested that start on a line that did not change, and are not reported)"
+        )
+      }
     }
 
     func list(_ title: String, _ verdict: Verdict) {
@@ -233,7 +245,7 @@ public struct MutantsReport: Codable, Sendable, Equatable {
         }
       }
     }
-    for (index, attempt) in attempts.enumerated() where attempt.ended != "ran" && attempt.ended != "noMutants" {
+    for (index, attempt) in attempts.enumerated() where !["ran", "noMutants", "timeLimit"].contains(attempt.ended) {
       out.append("")
       out.append("Attempt \(index + 1) ended with \(attempt.ended): \(attempt.detail ?? "")")
     }
