@@ -144,9 +144,10 @@ scope and order as proposed (decisions 37 to 39). Four parts of it are
 built on the branch `phase4-step4`: an early end where there is
 nothing to judge, a receipt that leads with what no test noticed, one
 deadline for both checks with the logs always kept, and the line a
-removed call starts on. Next: the whole set of `regression/` on another
-machine, the owner's reading of the receipt's words, the pull request
-and the report. The two ideas for speed wait for a machine that
+removed call starts on. They had one review from outside, of
+correctness and not of security, and what it found is put right. Next:
+the whole set of `regression/` on another machine, the owner's reading
+of the receipt's words, the pull request and the report. The two ideas for speed wait for a machine that
 runs macOS 27, since the one the measurement ran on could not load the
 large package's tests. What an agent is to know before
 it works here is committed, in `AGENTS.md` and `CLAUDE.md` (decision
