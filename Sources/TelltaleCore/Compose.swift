@@ -129,7 +129,17 @@ public enum Compose {
       case .other: lines.changedInOtherSwiftFiles += changedLines.count
       case .source:
         lines.changedInSourceFiles += changedLines.count
-        let text = source(path)?.lines
+        let whole = source(path)
+        let text = whole?.lines
+        let bytes = whole.map { Array($0.utf8) } ?? []
+        // Where a removed call starts, if that is above the line it ends on, which is the one it is listed under.
+        func start(of key: MutantKey) -> MutantsReport.Start? {
+          guard key.mutationOperator == "RemoveSideEffects", let text,
+            let line = RemovedCall.startLine(in: bytes, endLine: key.line, endColumn: key.column, text: Array(key.before.utf8)),
+            line < key.line
+          else { return nil }
+          return .init(line: line, text: text[line - 1].trimmingCharacters(in: .whitespaces))
+        }
         let byLine = byFileAndLine[path] ?? [:]
         var withMutants: [MutantsReport.Line] = []
         var without: [Int] = []
@@ -144,7 +154,7 @@ public enum Compose {
                   return MutantsReport.Mutant(
                     column: key.column, mutationOperator: key.mutationOperator, before: key.before,
                     after: key.after, verdict: judgement.verdict, reason: judgement.reason, detail: judgement.detail,
-                    blockEntered: blockEntered[key], ranInBaseline: ranInBaseline[key])
+                    blockEntered: blockEntered[key], ranInBaseline: ranInBaseline[key], startsOn: start(of: key))
                 }))
           } else if let lineText, isBlankOrComment(lineText) {
             lines.blankOrComment += 1

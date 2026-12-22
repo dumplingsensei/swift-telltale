@@ -559,9 +559,10 @@ public struct MutantsRun {
     guard Set(keys).count == keys.count else {
       return .failed("the tool listed two mutants with the same place, operator and text")
     }
-    // A mutant is reported under the line it starts on. One that starts on a line that did not change is
-    // tested and counted, and not reported: it is on a line that only reads the same as a changed one, or
-    // its code starts above the changed line it covers.
+    // A mutant is reported under the line the tool records it at. That is where a removed call ends, and where
+    // most others start. One recorded at a line that did not change is tested and counted, and not reported: it is
+    // on a line that only reads the same as a changed one, or its code covers a changed line and is recorded at
+    // another.
     let tested = keys.filter { changedSource[$0.path]?.contains($0.line) ?? false }
     if let listed {
       guard Set(tested).isSubset(of: listed) else {

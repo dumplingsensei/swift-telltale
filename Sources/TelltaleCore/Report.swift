@@ -69,14 +69,22 @@ public struct MutantsReport: Codable, Sendable, Equatable {
       public var notReached = 0
       public var notDeterminable = 0
       /// Mutants the tool tested that are not in `total`, because the line
-      /// they start on did not change: it reads the same as a line that did
-      /// (see `Offer`), or the mutant's code starts above the changed line
-      /// it covers. They are tested only if some mutant starts on a changed
-      /// line; if none does, the tool is not run and this is 0.
+      /// it records them at did not change: that line reads the same as one
+      /// that did (see `Offer`), or the mutant's code covers a changed line
+      /// and is recorded at another. A removed call is recorded where it
+      /// ends, and most others where they start. They are tested only if
+      /// some mutant is recorded at a changed line; if none is, the tool is
+      /// not run and this is 0.
       public var testedButNotReported = 0
     }
     public var lines = Lines()
     public var mutants = Mutants()
+  }
+
+  /// The line a removed call starts on.
+  public struct Start: Codable, Sendable, Equatable {
+    public var line: Int
+    public var text: String
   }
 
   public struct Mutant: Codable, Sendable, Equatable {
@@ -93,7 +101,7 @@ public struct MutantsReport: Codable, Sendable, Equatable {
     /// false rests on the tool's record. One with this true rests on
     /// coverage, which is the weaker of the two: see `ranInBaseline`.
     public var blockEntered: Bool?
-    /// Whether code on the line it starts on ran in the unchanged project's
+    /// Whether code on the line it is listed under ran in the unchanged project's
     /// test run, by coverage: true if any did, false if none did. Absent if
     /// coverage was not read, has no count for part of the line, or was not
     /// used for this file. True says something on the line ran, not that
@@ -101,6 +109,11 @@ public struct MutantsReport: Codable, Sendable, Equatable {
     /// around the line may run at another time than it is written in, as
     /// far as a test on the text can tell (see `Coverage.lineRan`).
     public var ranInBaseline: Bool?
+    /// For a removed call that starts on an earlier line than the one it is
+    /// listed under, which is the line it ends on: where it starts. Absent
+    /// for every other mutant, and where the start could not be read from
+    /// the file (see `RemovedCall`).
+    public var startsOn: Start?
   }
 
   /// What became of the line coverage of the unchanged project's test run.
@@ -208,7 +221,7 @@ public struct MutantsReport: Codable, Sendable, Equatable {
       }
       if mutants.testedButNotReported > 0 {
         out.append(
-          "  (\(mutants.testedButNotReported) more were tested that start on a line that did not change, and are not reported)"
+          "  (\(mutants.testedButNotReported) more were tested at a line that did not change, and are not reported)"
         )
       }
     }
@@ -218,7 +231,8 @@ public struct MutantsReport: Codable, Sendable, Equatable {
       for file in files {
         for line in file.lines {
           for mutant in line.mutants where mutant.verdict == verdict {
-            var row = "  \(file.path):\(line.line):\(mutant.column)  \(mutant.before) → \(mutant.after)"
+            let lines = mutant.startsOn.map { ", lines \($0.line) to \(line.line)" } ?? ""
+            var row = "  \(file.path):\(line.line):\(mutant.column)\(lines)  \(mutant.before) → \(mutant.after)"
             if let detail = mutant.detail { row += "\n      \(detail)" }
             rows.append(row)
           }

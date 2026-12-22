@@ -33,6 +33,8 @@ public struct Receipt: Codable, Sendable, Equatable {
     public var detail: String?
     public var blockEntered: Bool?
     public var ranInBaseline: Bool?
+    /// Where a removed call starts, if that is on an earlier line than the one it is listed under.
+    public var startsOn: MutantsReport.Start?
   }
 
   public struct Line: Codable, Sendable, Equatable {
@@ -176,12 +178,19 @@ public struct Receipt: Codable, Sendable, Equatable {
         guard !line.mutants.isEmpty else {
           throw Mismatch(description: "the mutants output lists \(file.path):\(line.line) with no mutant on it")
         }
-        for mutant in line.mutants { tally[mutant.verdict, default: 0] += 1 }
+        for mutant in line.mutants {
+          tally[mutant.verdict, default: 0] += 1
+          if let start = mutant.startsOn, start.line < 1 || start.line >= line.line {
+            throw Mismatch(
+              description: "the mutants output has a change listed at \(file.path):\(line.line) that starts on line \(start.line), "
+                + "which is no line above it")
+          }
+        }
         // Every change a test did not catch is listed with its line, whichever list the line is in.
         let notCaught = line.mutants.filter { $0.verdict != .killed }.map {
           Change(
             column: $0.column, before: $0.before, after: $0.after, verdict: $0.verdict, reason: $0.reason,
-            detail: $0.detail, blockEntered: $0.blockEntered, ranInBaseline: $0.ranInBaseline)
+            detail: $0.detail, blockEntered: $0.blockEntered, ranInBaseline: $0.ranInBaseline, startsOn: $0.startsOn)
         }
         // A line is as its worst change: unnoticed before not determinable, and that before proven.
         if notCaught.contains(where: { $0.verdict == .survived || $0.verdict == .notReached }) {
@@ -403,9 +412,16 @@ extension Receipt {
   }
 
   /// A line no test caught every change of, with what is known of each such change, or without it where a heading gives it.
+  /// A removed call that starts further up is an item of its own, with the line it starts on: the text of the line it
+  /// ends on, often a brace alone, does not say what was removed.
   private static func listed(_ line: Line, saying: Bool = true) -> [String] {
-    ["- " + code("\(line.path):\(line.line)", atMost: 120) + " " + code(line.text)]
-      + line.changes.map { "  - " + change($0.before, $0.after) + (saying ? ": " + said(of: $0) : "") }
+    let place = "- " + code("\(line.path):\(line.line)", atMost: 120)
+    func item(_ one: Change) -> String { "  - " + change(one.before, one.after) + (saying ? ": " + said(of: one) : "") }
+    let here = line.changes.filter { $0.startsOn == nil }
+    return (here.isEmpty ? [] : [place + " " + code(line.text)] + here.map(item))
+      + line.changes.flatMap { one in
+        one.startsOn.map { [place + ", lines \($0.line) to \(line.line): " + code($0.text), item(one)] } ?? []
+      }
   }
 
   /// The word that goes with a count: the first for one, and the second for any other.

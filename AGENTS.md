@@ -114,7 +114,7 @@ clone here, with four jobs (`experiments/phase4-step1/REPORT.md`); step
 2 of Phase 4 made them 61, which took 12.7 minutes (763.4 s) in this
 checkout (`experiments/phase4-step2/runs/b1.txt`), and 772.2 s once the
 tests that time commands had margins of whole seconds. Step 4 of Phase 4
-makes them 82, whose time is not measured yet. It ends with 0 only if
+makes them 84, whose time is not measured yet. It ends with 0 only if
 every case is as expected, and leaves `git status` as it was.
 
 `telltale mutants` needs a SwiftMutator binary built from the commit the
@@ -153,6 +153,10 @@ and one. `z4` makes the
 receipts of the 22 rows that have one again from the kept outputs, and
 holds them to what comes first, to their length, and to the same bytes in
 all but `receipt.md`; it needs this checkout's build and no clone.
+`z9` holds the rule for the line a removed call starts on
+(`Sources/TelltaleCore/RemovedCall.swift`) to the 29 such calls in the
+kept rows; it needs the clones, `--repos <folder>` if they are elsewhere,
+and builds no package.
 Each step's `accept.py` under `experiments/phase1-step3/` to `phase1-step9/`
 runs the tool on that step's acceptance cases, the later ones with the
 helpers of the earlier; the docstrings give the commands, and some say how

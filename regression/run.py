@@ -2,7 +2,7 @@
 """One set of checks for telltale as it is: run it after any change to the tool.
 
     swift build -j 4
-    python3 regression/run.py run --tool <swift-mutator>              # the whole set, 82 cases
+    python3 regression/run.py run --tool <swift-mutator>              # the whole set, 84 cases
     python3 regression/run.py run --tool <swift-mutator> fail-before  # the cases of one part
     python3 regression/run.py run fail-before/printed-skip            # one case, or several
     python3 regression/run.py record --tool <swift-mutator> [parts or cases]
@@ -37,7 +37,7 @@ and ends with 1 without running or judging any case.
 
 The parts are fail-before, mutants, receipt and commands. A receipt is made
 from the outputs of a mutants case and a fail-before case of this run, or of
-a fail-before case alone, so asking for a receipt runs those cases too, and
+one of the two alone, so asking for a receipt runs those cases too, and
 they are counted. One receipt, mixed-line, is made instead from a pair of
 made-up outputs kept under regression/inputs/receipt/mixed-line/, written by
 hand to be what the two checks could write for one commit: it runs no other
@@ -653,6 +653,48 @@ final class LibTests: XCTestCase {
 }
 """
 
+# Step 4 of Phase 4: removed calls that no test notices. The mutation tool records each where it ends. The change alters
+# the last line alone of one of them, behind a character of more than one byte, so that the call starts above the
+# changed lines. The other function is new, and three calls in it end on one line: one is on that line alone, and the
+# other two start further up, one of them below a comment.
+CALLS_LIB = """public final class Log {
+  public private(set) var lines: [String] = []
+  public init() {}
+  public func note(_ text: String, times: Int) {
+    for _ in 0..<times { lines += [text] }
+  }
+  public func each(_ times: Int, _ body: () -> Void) {
+    for _ in 0..<times { body() }
+  }
+}
+
+public func greet(_ log: Log) {
+  log.note(
+    "h\u00e9llo", times: 1)
+}
+"""
+CALLS_NESTED = """
+public func nest(_ log: Log) {
+  // Twice.
+  log.each(2) {
+    log.each(3) {
+      log.note("one", times: 1)
+    }
+    log.each(3) {
+      log.note("two", times: 1)
+      log.note("three", times: 1) } }
+}
+"""
+CALLS_TESTS = """import XCTest
+import Lib
+final class LibTests: XCTestCase {
+  func testNothingOfTheLog() {
+    greet(Log())
+    nest(Log())
+  }
+}
+"""
+
 # name: (the folder the package is made in, its commits)
 PACKAGES = {
     "fixture": ("Fixture", FIXTURE),
@@ -672,6 +714,10 @@ for _name, (_base, _change) in NOT_COMMENTS.items():
 PACKAGES["sorted-otherwise"] = ("Made", [
     ("base", {**NOTHING_BASE, "Sources/Extra/Extra.swift": "// Nothing yet.\n", "Tests/LibTests/LibTests.swift": REWRITES}),
     ("change", {"Sources/Lib/Lib.swift": NOTHING_LIB + HALF, "Sources/Extra/Extra.swift": HALF})])
+PACKAGES["removed-calls"] = ("Made", [
+    ("base", {**NOTHING_BASE, "Sources/Lib/Lib.swift": CALLS_LIB, "Tests/LibTests/LibTests.swift": "import XCTest\n"}),
+    ("change", {"Sources/Lib/Lib.swift": CALLS_LIB.replace("times: 1)\n}", "times: 2)\n}") + CALLS_NESTED,
+                "Tests/LibTests/LibTests.swift": CALLS_TESTS})])
 PACKAGES["ends-early-with-the-change"] = ("Printed", [("base", ENDS_EARLY_WITH[0]), ("change", ENDS_EARLY_WITH[1])])
 
 # Kept inputs of a receipt, which builds nothing: a pair of made-up outputs of the two checks, under
@@ -692,7 +738,7 @@ class Case:
         self.arguments = fields.get("arguments", [])
         self.tool = fields.get("tool")              # "SwiftMutator" or a name in STAND_INS, for mutants
         self.environment = fields.get("environment", {})
-        self.inputs = fields.get("inputs")          # (mutants case or None, fail-before case), for a receipt
+        self.inputs = fields.get("inputs")          # (mutants case or None, fail-before case or None), for a receipt
         self.times = fields.get("times")            # fail-before with --times: the parts it is to have, by name and number
         self.expected_as = fields.get("expected_as")  # the case whose expected files are this one's, if not its own
         self.kept = fields.get("kept")              # or a folder of kept inputs, for a receipt
@@ -768,6 +814,9 @@ CASES += [
     Case("mutants", "sorted-otherwise", "step 4 of Phase 4: the first run of the tests writes over the manifest, so the changed "
          "files are sorted otherwise after it, and the list is made again", package="sorted-otherwise", tool="SwiftMutator",
          builds=True),
+    Case("mutants", "removed-calls", "step 4 of Phase 4: removed calls over several lines that no test notices, one that starts "
+         "above the changed lines and ends behind a character of more than one byte, and two that end on one line",
+         package="removed-calls", tool="SwiftMutator"),
 ]
 # telltale mutants writes no output on the package whose manifest does not compile, and ends with 2: the package's
 # description cannot be had (experiments/phase3-step3/REPORT.md, "The manifest that does not compile"). Its exit
@@ -814,6 +863,8 @@ CASES += [
          inputs=("mutants/over-the-limit-in-the-tool", "fail-before/over-the-limit")),
     Case("receipt", "no-time-left", "step 4 of Phase 4: the receipt of two checks that had no time left",
          inputs=("mutants/no-time-left", "fail-before/no-time-left")),
+    Case("receipt", "removed-calls", "step 4 of Phase 4: the receipt of telltale mutants alone, with the line each removed call "
+         "starts on", inputs=("mutants/removed-calls", None)),
 ]
 CASES.append(Case("receipt", "mixed-line",
                   "made-up outputs kept under regression/inputs/: a line with a change no test noticed and one not "
@@ -1123,9 +1174,9 @@ class Run:
                 mutants, fail_before = case.kept / "mutants.json", case.kept / "fail-before.json"
             else:
                 mutants = self.outputs[case.inputs[0]]["mutants.json"] if case.inputs[0] else None
-                fail_before = self.outputs[case.inputs[1]]["fail-before.json"]
+                fail_before = self.outputs[case.inputs[1]]["fail-before.json"] if case.inputs[1] else None
             command = [str(self.telltale), "receipt", *(["--mutants", str(mutants)] if mutants else []),
-                       "--fail-before", str(fail_before), "--out-dir", str(folder / "out")]
+                       *(["--fail-before", str(fail_before)] if fail_before else []), "--out-dir", str(folder / "out")]
             cwd = folder
         else:
             project, why = self.package(case.package)

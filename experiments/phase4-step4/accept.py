@@ -5,6 +5,7 @@
     swift build -j 4 && python3 experiments/phase4-step4/accept.py z4
     swift build -j 4 && python3 experiments/phase4-step4/accept.py z7 --tool <swift-mutator>
     swift build -j 4 && python3 experiments/phase4-step4/accept.py z8 --tool <swift-mutator>
+    python3 experiments/phase4-step4/accept.py z9 [--repos <folder>]
 
 Each prints one line for each thing it checks and a last line with how many of them pass, and ends with 0 only if all
 do. What cannot be checked is unknown, with its reason, and does not pass. Scratch goes under .work/phase4-step4/,
@@ -48,6 +49,14 @@ change. The logs its comment names are to be in out/logs, with the name of that 
 change, and nothing else is to be there: no clone, no build, and no log the project holds itself.
 
 Both say after each case how long it took. They need git, a Swift toolchain and this checkout's build of telltale.
+
+`z9` holds the rule for the line a removed call starts on (C3) to every removed call in the kept mutants.json of the 24
+rows: 29 in all. The rule is Sources/TelltaleCore/RemovedCall.swift itself, compiled by itself with a main of a few
+lines. It is given each file as it is at the row's merge commit, read with git from the packages' clones, which are as
+for `z1` and are only read, and the call's end and text as they were recorded. Each of the 29 is to be found in its
+file, 7 of them are to start on an earlier line than they end on, and those are to be the 7 below, by row, line and
+start: row 2, where a comment stands above a call of one line, is not among them. It builds no package and needs no
+network.
 """
 import importlib.util
 import json
@@ -88,18 +97,25 @@ def git(folder, *arguments):
 # ---------------------------------------------------------------------------
 
 OF_COMMENTS_ALONE = {14, 17, 22}
-MAIN = """import Foundation
+COMMENTS_MAIN = """import Foundation
 let files = CommandLine.arguments.dropFirst().map { [UInt8](FileManager.default.contents(atPath: $0)!) }
 print(CommentsAlone.holds(before: files[0], after: files[1]) ? "yes" : "no")
 """
 
 
-def the_rule(folder):
-    """The rule of the tool, compiled by itself: a program that is given the two versions of a file."""
-    (folder / "main.swift").write_text(MAIN)
-    program = folder / "comments-alone"
-    run(["swiftc", "-o", program, ROOT / "Sources" / "TelltaleCore" / "CommentsAlone.swift", folder / "main.swift"], folder)
+def the_rule(folder, file, main):
+    """A rule of the tool, compiled by itself: the program of its file and this main."""
+    (folder / "main.swift").write_text(main)
+    program = folder / "the-rule"
+    run(["swiftc", "-o", program, ROOT / "Sources" / "TelltaleCore" / file, folder / "main.swift"], folder)
     return program
+
+
+def repos_given(arguments):
+    """The folder of the packages' clones."""
+    if arguments and not (arguments[0] == "--repos" and len(arguments) == 2):
+        sys.exit(__doc__)
+    return Path(arguments[1]).expanduser().absolute() if arguments else ROOT / ".work" / "repos"
 
 
 def clone(repos, package, folder):
@@ -198,17 +214,14 @@ def look(folder, rule, base, commit):
 
 
 def z1(arguments):
-    repos = Path(arguments[1]).expanduser().absolute() if arguments[:1] == ["--repos"] and len(arguments) == 2 else None
-    if arguments and repos is None:
-        sys.exit(__doc__)
-    repos = repos or ROOT / ".work" / "repos"
+    repos = repos_given(arguments)
     folder = WORK / "z1"
     shutil.rmtree(folder, ignore_errors=True)
     folder.mkdir(parents=True)
     rows = [json.loads((one / "row.json").read_text(encoding="utf-8")) for one in sorted(ROWS.iterdir())]
     numbers = [row["row"] for row in rows]
     checks = [("the rows", "pass" if numbers == list(range(1, 25)) else "FAIL", f"{len(rows)} rows are kept, where 24 are to be")]
-    rule = the_rule(folder)
+    rule = the_rule(folder, "CommentsAlone.swift", COMMENTS_MAIN)
     clones = {}
     for row in rows:
         name, package = f"row {row['row']}", row["package"]
@@ -571,7 +584,69 @@ def z8(arguments):
     ]
 
 
-COMMANDS = {"z1": z1, "z4": z4, "z7": z7, "z8": z8}
+# ---------------------------------------------------------------------------
+# Z9
+# ---------------------------------------------------------------------------
+
+REMOVED = 29
+# The removed calls that start on an earlier line than they end on: (row, the line each ends on): the line it starts on.
+EARLIER = {(15, 178): 167, (15, 190): 185, (15, 199): 192, (19, 151): 148, (19, 189): 186, (19, 191): 190, (19, 199): 196}
+REMOVED_MAIN = """import Foundation
+let given = CommandLine.arguments
+let text = [UInt8](FileHandle.standardInput.readDataToEndOfFile())
+let file = [UInt8](FileManager.default.contents(atPath: given[1])!)
+let start = RemovedCall.startLine(in: file, endLine: Int(given[2])!, endColumn: Int(given[3])!, text: text)
+print(start.map(String.init) ?? "none")
+"""
+
+
+def z9(arguments):
+    repos = repos_given(arguments)
+    folder = WORK / "z9"
+    shutil.rmtree(folder, ignore_errors=True)
+    folder.mkdir(parents=True)
+    rule = the_rule(folder, "RemovedCall.swift", REMOVED_MAIN)
+    removed, starts, unknown = 0, {}, []
+    for kept in sorted(ROWS.glob("*/mutants.json")):
+        row = json.loads((kept.parent / "row.json").read_text(encoding="utf-8"))
+        for file in json.loads(kept.read_text(encoding="utf-8"))["files"]:
+            calls = [(line["line"], mutant) for line in file["lines"] for mutant in line["mutants"]
+                     if mutant["mutationOperator"] == "RemoveSideEffects"]
+            removed += len(calls)
+            try:
+                if calls:
+                    clone_of = repos / row["package"].split("/")[1]
+                    if not (clone_of / ".git").exists():
+                        raise Unknown(f"there is no clone named {clone_of.name} in the folder of the packages' clones")
+                    (folder / "file").write_bytes(git(clone_of, "cat-file", "blob", f"{row['mergeCommit']}:{file['path']}"))
+                for line, mutant in calls:
+                    said = run([rule, folder / "file", line, mutant["column"]], folder, mutant["before"].encode()).decode().strip()
+                    starts[(row["row"], file["path"], line, mutant["column"])] = None if said == "none" else int(said)
+            except Unknown as why:
+                unknown.append(f"row {row['row']}: {why}")
+    unknown = list(dict.fromkeys(unknown))  # a row's reason once, however many files of it there are
+    found = {place: start for place, start in starts.items() if start is not None}
+    earlier = {(row, line): start for (row, _, line, _), start in found.items() if start < line}
+    second = [start == line for (row, _, line, _), start in found.items() if row == 2]
+
+    def judged(name, wrong, good, seen):
+        """`wrong`: whether what was looked at shows by itself that it does not hold, whatever is unknown."""
+        state = "FAIL" if wrong else "unknown" if unknown else "pass" if good else "FAIL"
+        return (name, state, seen + (f"; {'; '.join(unknown)}" if unknown else ""))
+
+    lost = [f"row {row} line {line}" for (row, _, line, _), start in starts.items() if start is None]
+    return [
+        ("the removed calls", "pass" if removed == REMOVED else "FAIL", f"{removed} are kept, where {REMOVED} are to be"),
+        judged("the text is in the file", bool(lost), len(found) == removed == REMOVED,
+               f"{len(found)} of {removed} are found right before their end" + (f"; not {', '.join(lost)}" if lost else "")),
+        judged("an earlier start", not earlier.items() <= EARLIER.items(), earlier == EARLIER,
+               f"{len(earlier)} of {removed}, where {len(EARLIER)} are to have one"
+               + "".join(f"; row {row} lines {start} to {line}" for (row, line), start in earlier.items())),
+        judged("row 2", False in second, second == [True], f"{sum(second)} of {len(second)} start on the line they end on, below their comment"),
+    ]
+
+
+COMMANDS = {"z1": z1, "z4": z4, "z7": z7, "z8": z8, "z9": z9}
 
 
 def main(argv):
