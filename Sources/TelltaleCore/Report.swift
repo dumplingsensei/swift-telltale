@@ -54,7 +54,7 @@ public struct MutantsReport: Codable, Sendable, Equatable {
     public struct Lines: Codable, Sendable, Equatable {
       /// Lines the change added or changed in Swift files of library, executable and macro targets.
       public var changedInSourceFiles = 0
-      /// Of those, lines that are blank or hold only a `//` comment.
+      /// Of those, lines that are blank or start with `//`, by their text alone.
       public var blankOrComment = 0
       public var withMutants = 0
       /// Code lines no mutant was made for. This says nothing about their tests.
@@ -184,21 +184,28 @@ public struct MutantsReport: Codable, Sendable, Equatable {
     }
     let lines = counts.lines
     if linesNotCounted == true {
-      if nothingWasBuilt { out.append("Nothing was built and no test was run.") }
+      // The reason of a check that had no time left says this itself.
+      let isSaid = reason?.hasSuffix("nothing was built and no test was run") == true
+      if nothingWasBuilt && !isSaid { out.append("Nothing was built and no test was run.") } else { out.removeLast() }
       return out.joined(separator: "\n") + "\n"
     }
     if nothingWasBuilt {
       let why =
         status == .nothingJudged ? "The run ended before the unchanged project was built"
         : lines.changedInSourceFiles == 0 ? "No line was added or changed in a source file"
-        : attempts.isEmpty ? "Every line added or changed in a source file is blank or a comment"
+        : attempts.isEmpty ? "The change alters source files in blank and comment lines alone"
         : "The mutation tool lists no mutant on a line added or changed in a source file"
       out.append("\(why), so nothing was built, no test was run and no line was tried.")
     }
     out.append("Lines added or changed in source files: \(lines.changedInSourceFiles)")
-    out.append("  blank or comment only:     \(lines.blankOrComment)")
-    out.append("  with at least one mutant:  \(lines.withMutants)")
-    out.append("  code, but no mutant made:  \(lines.withoutMutants)  (says nothing about their tests)")
+    out.append("  blank, or starts with //:  \(lines.blankOrComment)")
+    if status == .nothingJudged && counts.mutants.total == 0 {
+      // The tool may not have been asked for its list, or may have failed, so it is not said to have made none.
+      out.append("  code:                      \(lines.withoutMutants)  (no mutant is given for them, since nothing was judged)")
+    } else {
+      out.append("  with at least one mutant:  \(lines.withMutants)")
+      out.append("  code, but no mutant made:  \(lines.withoutMutants)  (says nothing about their tests)")
+    }
     if lines.changedInTestFiles + lines.changedInOtherSwiftFiles > 0 {
       out.append(
         "  not counted: \(lines.changedInTestFiles) in test files, \(lines.changedInOtherSwiftFiles) in other Swift files"
@@ -261,7 +268,9 @@ public struct MutantsReport: Codable, Sendable, Equatable {
     }
     for (index, attempt) in attempts.enumerated() where !["ran", "noMutants", "timeLimit"].contains(attempt.ended) {
       out.append("")
-      out.append("Attempt \(index + 1) ended with \(attempt.ended): \(attempt.detail ?? "")")
+      // What ended the last attempt can be the reason that nothing was judged, which is given above.
+      let isAbove = status == .nothingJudged && attempt.detail != nil && attempt.detail == reason
+      out.append("Attempt \(index + 1) ended with \(attempt.ended)" + (isAbove ? ", for the reason above." : ": \(attempt.detail ?? "")"))
     }
     return out.joined(separator: "\n") + "\n"
   }

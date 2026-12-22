@@ -460,7 +460,7 @@ extension Receipt {
       mutants.notDeterminable == 0
       ? "" : " \(mutants.notDeterminable) of the \(mutants.total) \(Self.word(mutants.notDeterminable, "is", "are")) not determinable."
     func changes(_ count: Int) -> String { Self.share(count, of: mutants.total, "small change listed", "small changes listed") }
-    func onLines(_ count: Int) -> String { "on " + Self.share(count, of: lines.changed, "changed line", "changed lines") }
+    func ofLines(_ count: Int) -> String { Self.share(count, of: lines.changed, "changed line", "changed lines") }
 
     // Nothing was judged.
     if !check.judged {
@@ -469,15 +469,16 @@ extension Receipt {
     }
     // Some change was noticed by no test.
     if !check.unnoticed.isEmpty {
-      return ["**No test noticed \(changes(mutants.survived + mutants.notReached)), \(onLines(lines.unnoticed)):**", ""]
+      return ["**No test noticed \(changes(mutants.survived + mutants.notReached)), on \(ofLines(lines.unnoticed)):**", ""]
         + Self.some(check.unnoticed) { Self.listed($0) }
         + ["", "A change no test noticed is not proof of a missing test. Some changes cannot alter what the code does." + unknown]
     }
-    // Some change was caught, and none was noticed by no test.
+    // Some change was caught, and none was noticed by no test. The lines are those a change is listed for: one may have
+    // been caught on fewer of them.
     if mutants.killed > 0 {
       let others = lines.changed - lines.withMutants
       return [
-        "**A test caught \(changes(mutants.killed)), \(onLines(lines.withMutants)).**" + unknown
+        "**A test caught \(changes(mutants.killed)) for \(ofLines(lines.withMutants)).**" + unknown
           + (others == 0 ? "" : " Nothing is said of the other \(Self.word(others, "line", "\(others) lines")).")
       ]
     }
@@ -487,19 +488,20 @@ extension Receipt {
         (mutants.total == 1
           ? "**The 1 small change listed gave no answer:** it is"
           : "**None of the \(mutants.total) small changes listed gave an answer:** they are")
-          + " not determinable, \(onLines(lines.notDeterminable))."
+          + " not determinable, on \(ofLines(lines.notDeterminable))."
       ]
     }
     // No line of a source file changed.
     if lines.changed == 0 { return [Self.noSourceLine] }
-    // No change was listed.
-    let none =
+    // No change was listed. That nothing was built for it is said below, under this check's own heading: here it could
+    // stand right above what the other check says of its runs of the tests.
+    return [
       lines.blankOrComment == lines.changed
-      ? "**\(Self.word(lines.changed, "The 1 changed line", "Each of the \(lines.changed) changed lines")) is blank or a comment, so no "
-        + "small change was listed, and nothing is said here of whether a test would notice one.**"
-      : "**No small change was listed on \(Self.word(lines.changed, "the 1 changed line", "any of the \(lines.changed) changed lines")), "
-        + "so nothing is said here of whether a test would notice one.**"
-    return [none + (check.noTestRun == true ? " Nothing was built for this and no test was run." : "")]
+        ? "**\(Self.word(lines.changed, "The 1 changed line", "Each of the \(lines.changed) changed lines")) is blank or starts with `//`, so no "
+          + "small change was listed, and nothing is said here of whether a test would notice one.**"
+        : "**No small change was listed on \(Self.word(lines.changed, "the 1 changed line", "any of the \(lines.changed) changed lines")), "
+          + "so nothing is said here of whether a test would notice one.**"
+    ]
   }
 
   /// What is under the heading of the check that undoes the change.
@@ -611,16 +613,19 @@ extension Receipt {
       let heading =
         "**Not determinable on \(check.notDeterminable.count) of \(lines.withMutants) \(Self.word(lines.withMutants, "line", "lines"))"
       // A reason that every change of the list has, those of lines past what is shown too, is given once with the
-      // heading, and not again for each change. If it is the reason given above for nothing judged, it is pointed to.
+      // heading, and not again for each change. If it is the reason given above for nothing judged, it is pointed to,
+      // also for one change alone, whose reason otherwise stands beside it.
       // Only a recorded reason is: a change with none is not said to share one, nor to have the one above, though the
       // words the receipt uses for "none" may be a recorded reason's too.
       let details = check.notDeterminable.flatMap(\.changes).map(\.detail)
       let recorded = details.compactMap { $0 }
-      if details.count > 1, recorded.count == details.count, Set(recorded).count == 1, let reason = recorded.first {
-        let above = check.judged ? nil : check.reason
+      let shared = recorded.count == details.count && Set(recorded).count == 1 ? recorded.first : nil
+      let isAbove = !check.judged && shared == check.reason
+      if let shared, isAbove || details.count > 1 {
         paragraphs.append([
-          reason == above
-            ? heading + ", each change for the reason above:**" : Self.reasonLine(heading + ", each change for one reason:** ", reason)
+          isAbove
+            ? heading + Self.word(details.count, ", for the reason above:**", ", each change for the reason above:**")
+            : Self.reasonLine(heading + ", each change for one reason:** ", shared)
         ])
         paragraphs.append(Self.some(check.notDeterminable) { Self.listed($0, saying: false) })
       } else {
@@ -631,12 +636,13 @@ extension Receipt {
     return Array(paragraphs.joined(separator: [""]))
   }
 
-  /// How the changed lines divide, in one paragraph: each count is of all the lines that changed.
+  /// How the changed lines divide, in one paragraph: each count is of all the lines that changed. A line that is blank
+  /// or starts with `//` is told by its text alone, and is not called a comment: in a string of several lines it is none.
   private static func divided(_ check: WithEachLineChanged) -> String {
     let (lines, mutants) = (check.lines, check.mutants)
     let start =
       "\(lines.changed) \(word(lines.changed, "line was", "lines were")) added or changed in source files: "
-      + "\(lines.blankOrComment) of \(lines.changed) \(word(lines.blankOrComment, "is", "are")) blank or a comment; "
+      + "\(lines.blankOrComment) of \(lines.changed) \(word(lines.blankOrComment, "is blank or starts", "are blank or start")) with `//`; "
       + "\(lines.withoutMutants) of \(lines.changed) \(word(lines.withoutMutants, "is another line", "are other lines"))"
     // Where nothing was judged and nothing is listed, the mutation tool may not have been asked for its list, or may
     // have failed, so it is not said to have found nothing to change.
@@ -652,6 +658,7 @@ extension Receipt {
     }
     return start + " with no small change listed"
       + (lines.withoutMutants == 0 ? "" : ", which says nothing about \(word(lines.withoutMutants, "its", "their")) tests") + "; " + last
+      + (check.noTestRun == true ? " Nothing was built for this check and no test was run." : "")
   }
 
   /// What is known of a change a test did not catch, in a reviewer's words.

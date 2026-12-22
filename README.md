@@ -83,13 +83,19 @@ Both checks clone the project into a work folder and build there, so the
 project's own checkout and build folder are left alone.
 
 Nothing is built and no test is run where a check has nothing to judge: for
-both, a change that touches no source file, or alters source files in blank
-and `//` comment lines alone, and for `telltale mutants` also one for which
-the mutation tool lists nothing on a changed line. The output says so. Such a
-change was not measured, and is not one that passed.
+both, a change that touches no source file, or alters those the check would
+look at in blank and `//` comment lines alone, and for `telltale mutants` also
+one for which the mutation tool lists nothing on a changed line. The output
+says so. Such a change was not measured, and is not one that passed.
+Fail-before still builds where the change has another file to undo, such as a
+resource. A file with a multi-line string, a block comment and the like is
+never taken for one changed in comments alone
+(`Sources/TelltaleCore/CommentsAlone.swift` has the rule).
 
 With `--time-limit <seconds>`, a check takes no longer than that, but for
-the seconds in which what it started is ended. With `--times`, fail-before
+the seconds in which what it started is ended. Git's first commands, which
+find the commits, are not held to it, and a command that ends by itself just
+as the limit comes keeps its result. With `--times`, fail-before
 also writes how long each of its parts took:
 git's commands, each build, each run and listing of the tests, what is
 left over, and the whole.

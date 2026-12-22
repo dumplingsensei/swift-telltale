@@ -209,9 +209,10 @@ import Testing
 
       // Neither summary has a count, and the receipt does not say that no line of a source file changed.
       for summary in [lines.summary(), undone.summary()] {
-        #expect(summary.contains(Self.noTimeLeft) && summary.contains("\nNothing was built and no test was run.\n"))
+        #expect(summary.contains(Self.noTimeLeft))
         #expect(!summary.contains("Mutants on those lines") && !summary.contains("Lines added") && !summary.contains("Tests with the change"))
       }
+      #expect(undone.summary().contains("\nNothing was built and no test was run.\n"))
       let receipt = try Receipt(mutants: lines, failBefore: undone)
       #expect(receipt.withEachLineChanged?.linesNotCounted == true)
       #expect(try JSONDecoder().decode(Receipt.self, from: receipt.json()) == receipt)

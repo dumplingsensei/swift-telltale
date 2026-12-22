@@ -517,7 +517,7 @@ public struct FailBeforeRun {
   }
 
   static let commentsAlone =
-    "every line the change touches in the files to undo is blank or a comment, so nothing was built and no test was run"
+    "the change alters the files to undo in blank and comment lines alone, so nothing was built and no test was run"
 
   static let notCleared =
     "something is where the test runner's report is to be written and cannot be removed, so that a report found there "

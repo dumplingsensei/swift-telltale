@@ -26,7 +26,7 @@ Files of the change undone for this: 1 of 4. The others are tests and manifests,
 
 ## With a small change on each changed line
 
-33 lines were added or changed in source files: 5 of 33 are blank or a comment; 20 of 33 are other lines with no small change listed, which says
+33 lines were added or changed in source files: 5 of 33 are blank or start with `//`; 20 of 33 are other lines with no small change listed, which says
 nothing about their tests; 8 of 33 have small changes listed, 17 in all, to see whether a test fails.
 
 | Of those 8 of 33 lines | Lines |

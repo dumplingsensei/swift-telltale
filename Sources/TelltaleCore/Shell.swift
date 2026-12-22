@@ -51,7 +51,8 @@ public enum Shell {
   ///
   /// With a `limit`, the command ends in the same way at the earlier of the two times, and is not started if
   /// the limit has passed. If it is the limit that ends it or keeps it from starting, this throws
-  /// `TimeLimit.Reached`, so that it is never taken for the command's own timeout or failure.
+  /// `TimeLimit.Reached`, so that it is never taken for the command's own timeout or failure. A command that has
+  /// ended by itself when it is next looked at keeps its result, also where the limit came since the look before.
   ///
   /// Nothing is read through a pipe, so a child that holds its output open
   /// cannot keep this waiting.

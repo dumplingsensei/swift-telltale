@@ -45,7 +45,7 @@
 
     ],
     "filesUndone" : 0,
-    "reason" : "every line the change touches in the files to undo is blank or a comment, so nothing was built and no test was run",
+    "reason" : "the change alters the files to undo in blank and comment lines alone, so nothing was built and no test was run",
     "result" : "notDeterminable",
     "tests" : {
       "failWithoutIt" : [

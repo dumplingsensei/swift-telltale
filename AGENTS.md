@@ -125,11 +125,15 @@ builds nothing if the list holds nothing on a changed line. `telltale
 fail-before` works the same way
 and needs no other tool. It runs the tests with `--parallel --num-workers 1
 --xunit-output` and reads which failed from the report files that writes.
-Neither builds anything for a change of source files in blank and comment
-lines alone, by the rule in `Sources/TelltaleCore/CommentsAlone.swift`.
+Neither builds anything for a change that alters the source files it would
+look at in blank and comment lines alone, by the rule in
+`Sources/TelltaleCore/CommentsAlone.swift`; fail-before still builds where
+there is another file to undo, such as a resource.
 With `--time-limit <seconds>` either check ends when that time is over:
 what it started is ended, everything of its session, and the output judges
-nothing and gives the limit as its reason.
+nothing and gives the limit as its reason. Git's first commands, which
+find the commits, are not held to it, and a command that ends by itself
+just as the limit comes keeps its result.
 With `--times <file>` fail-before also writes, as JSON, how long each of
 its parts took, from the commands it starts, and changes nothing of its
 result.

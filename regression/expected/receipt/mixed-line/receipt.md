@@ -27,7 +27,7 @@ other is a test or a manifest, and was kept.
 
 ## With a small change on each changed line
 
-19 lines were added or changed in source files: 3 of 19 are blank or a comment; 12 of 19 are other lines with no small change listed, which says
+19 lines were added or changed in source files: 3 of 19 are blank or start with `//`; 12 of 19 are other lines with no small change listed, which says
 nothing about their tests; 4 of 19 have small changes listed, 9 in all, to see whether a test fails.
 
 | Of those 4 of 19 lines | Lines |

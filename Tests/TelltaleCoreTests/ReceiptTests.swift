@@ -232,7 +232,7 @@ import Testing
     mutants.counts.lines.changedInSourceFiles = 1
     mutants.counts.lines.blankOrComment = 1
     let counted = try Receipt(mutants: mutants, failBefore: nil).markdown()
-    #expect(counted.contains("\n1 line was added or changed in source files: 1 of 1 is blank or a comment;"))
+    #expect(counted.contains("\n1 line was added or changed in source files: 1 of 1 is blank or starts with `//`;"))
     #expect(!counted.contains("No line was added or changed") && !counted.contains("|") && !counted.contains("None of"))
   }
 
@@ -808,8 +808,8 @@ import Testing
         A change no test noticed is not proof of a missing test. Some changes cannot alter what the code does. 2 of the 5 are not determinable.
         """,
       part: """
-        6 lines were added or changed in source files: 1 of 6 is blank or a comment; 2 of 6 are other lines with no small change listed, which says nothing
-        about their tests; 3 of 6 have small changes listed, 5 in all, to see whether a test fails.
+        6 lines were added or changed in source files: 1 of 6 is blank or starts with `//`; 2 of 6 are other lines with no small change listed, which says
+        nothing about their tests; 3 of 6 have small changes listed, 5 in all, to see whether a test fails.
 
         | Of those 3 of 6 lines | Lines |
         |---|---|
@@ -831,20 +831,20 @@ import Testing
     Form(
       testDescription: "each caught, and one line with none listed",
       report: report([[caught, caught], [caught]], other: 1),
-      lead: "**A test caught 3 of the 3 small changes listed, on 2 of the 3 changed lines.** Nothing is said of the other line.",
+      lead: "**A test caught 3 of the 3 small changes listed for 2 of the 3 changed lines.** Nothing is said of the other line.",
       part: """
-        3 lines were added or changed in source files: 0 of 3 are blank or a comment; 1 of 3 is another line with no small change listed, which says nothing
-        about its tests; 2 of 3 have small changes listed, 3 in all, to see whether a test fails.
+        3 lines were added or changed in source files: 0 of 3 are blank or start with `//`; 1 of 3 is another line with no small change listed, which says
+        nothing about its tests; 2 of 3 have small changes listed, 3 in all, to see whether a test fails.
 
         \(tablesOfNoughtForUnnoticed)
         """, judgedSome: true),
     Form(
       testDescription: "some caught, one not determinable, and no other line",
       report: report([[caught], [mutant(.notDeterminable, timedOut)]]),
-      lead: "**A test caught 1 of the 2 small changes listed, on 2 of the 2 changed lines.** 1 of the 2 is not determinable.",
+      lead: "**A test caught 1 of the 2 small changes listed for 2 of the 2 changed lines.** 1 of the 2 is not determinable.",
       part: """
-        2 lines were added or changed in source files: 0 of 2 are blank or a comment; 0 of 2 are other lines with no small change listed; 2 of 2 have small
-        changes listed, 2 in all, to see whether a test fails.
+        2 lines were added or changed in source files: 0 of 2 are blank or start with `//`; 0 of 2 are other lines with no small change listed; 2 of 2 have
+        small changes listed, 2 in all, to see whether a test fails.
 
         | Of those 2 of 2 lines | Lines |
         |---|---|
@@ -868,8 +868,8 @@ import Testing
       report: report([[mutant(.notDeterminable, timedOut)], [mutant(.notDeterminable, timedOut)]], other: 1),
       lead: "**None of the 2 small changes listed gave an answer:** they are not determinable, on 2 of the 3 changed lines.",
       part: """
-        3 lines were added or changed in source files: 0 of 3 are blank or a comment; 1 of 3 is another line with no small change listed, which says nothing
-        about its tests; 2 of 3 have small changes listed, 2 in all, to see whether a test fails.
+        3 lines were added or changed in source files: 0 of 3 are blank or start with `//`; 1 of 3 is another line with no small change listed, which says
+        nothing about its tests; 2 of 3 have small changes listed, 2 in all, to see whether a test fails.
 
         **Not determinable on 2 of 2 lines, each change for one reason:** `its test run was stopped at the time limit of 20 s`
 
@@ -883,40 +883,40 @@ import Testing
       report: report(blank: 1, other: 2),
       lead: "**No small change was listed on any of the 3 changed lines, so nothing is said here of whether a test would notice one.**",
       part: """
-        3 lines were added or changed in source files: 1 of 3 is blank or a comment; 2 of 3 are other lines with no small change listed, which says nothing
-        about their tests; 0 of 3 have a small change listed.
+        3 lines were added or changed in source files: 1 of 3 is blank or starts with `//`; 2 of 3 are other lines with no small change listed, which says
+        nothing about their tests; 0 of 3 have a small change listed.
         """),
     Form(
       testDescription: "none listed for lines of code, with no build",
       report: report(blank: 1, other: 2, built: false),
       lead: """
-        **No small change was listed on any of the 3 changed lines, so nothing is said here of whether a test would notice one.** Nothing was built for this
-        and no test was run.
+        **No small change was listed on any of the 3 changed lines, so nothing is said here of whether a test would notice one.**
         """,
       part: """
-        3 lines were added or changed in source files: 1 of 3 is blank or a comment; 2 of 3 are other lines with no small change listed, which says nothing
-        about their tests; 0 of 3 have a small change listed.
+        3 lines were added or changed in source files: 1 of 3 is blank or starts with `//`; 2 of 3 are other lines with no small change listed, which says
+        nothing about their tests; 0 of 3 have a small change listed. Nothing was built for this check and no test was run.
         """),
     Form(
       testDescription: "none listed for comments alone, after a build",
       report: report(blank: 3),
       lead: """
-        **Each of the 3 changed lines is blank or a comment, so no small change was listed, and nothing is said here of whether a test would notice one.**
+        **Each of the 3 changed lines is blank or starts with `//`, so no small change was listed, and nothing is said here of whether a test would notice
+        one.**
         """,
       part: """
-        3 lines were added or changed in source files: 3 of 3 are blank or a comment; 0 of 3 are other lines with no small change listed; 0 of 3 have a small
-        change listed.
+        3 lines were added or changed in source files: 3 of 3 are blank or start with `//`; 0 of 3 are other lines with no small change listed; 0 of 3 have a
+        small change listed.
         """),
     Form(
       testDescription: "none listed for comments alone, with no build",
       report: report(blank: 3, built: false),
       lead: """
-        **Each of the 3 changed lines is blank or a comment, so no small change was listed, and nothing is said here of whether a test would notice one.**
-        Nothing was built for this and no test was run.
+        **Each of the 3 changed lines is blank or starts with `//`, so no small change was listed, and nothing is said here of whether a test would notice
+        one.**
         """,
       part: """
-        3 lines were added or changed in source files: 3 of 3 are blank or a comment; 0 of 3 are other lines with no small change listed; 0 of 3 have a small
-        change listed.
+        3 lines were added or changed in source files: 3 of 3 are blank or start with `//`; 0 of 3 are other lines with no small change listed; 0 of 3 have a
+        small change listed. Nothing was built for this check and no test was run.
         """),
     Form(
       testDescription: "no line in a source file",
@@ -931,8 +931,8 @@ import Testing
       report: report(blank: 1, other: 2, judged: false, reason: "the list of the mutation tool could not be read", built: false),
       lead: "**No small change to a changed line was judged.** `the list of the mutation tool could not be read`",
       part: """
-        3 lines were added or changed in source files: 1 of 3 is blank or a comment; 2 of 3 are other lines, for which no small change is given, since nothing
-        was judged.
+        3 lines were added or changed in source files: 1 of 3 is blank or starts with `//`; 2 of 3 are other lines, for which no small change is given, since
+        nothing was judged.
         """),
     Form(
       testDescription: "nothing judged, with changes listed",
@@ -941,8 +941,8 @@ import Testing
         other: 1, judged: false, reason: "the build failed"),
       lead: "**No small change to a changed line was judged.** `the build failed`",
       part: """
-        3 lines were added or changed in source files: 0 of 3 are blank or a comment; 1 of 3 is another line with no small change listed, which says nothing
-        about its tests; 2 of 3 have small changes listed, 3 in all, to see whether a test fails.
+        3 lines were added or changed in source files: 0 of 3 are blank or start with `//`; 1 of 3 is another line with no small change listed, which says
+        nothing about its tests; 2 of 3 have small changes listed, 3 in all, to see whether a test fails.
 
         None of them gave an answer: 3 of 3 changes are not determinable, on 2 of 2 lines.
 
@@ -953,6 +953,36 @@ import Testing
           - `<` to `<=`
         - `Sources/Lib/Lib.swift:2` `a < b`
           - `<` to `<=`
+        """),
+    Form(
+      testDescription: "nothing judged, with one change listed, for the reason above",
+      report: report([[mutant(.notDeterminable, "the time was up")]], judged: false, reason: "the time was up"),
+      lead: "**No small change to a changed line was judged.** `the time was up`",
+      part: """
+        1 line was added or changed in source files: 0 of 1 are blank or start with `//`; 0 of 1 are other lines with no small change listed; 1 of 1 has a
+        small change listed, to see whether a test fails.
+
+        It gave no answer: 1 of 1 change is not determinable, on 1 of 1 line.
+
+        **Not determinable on 1 of 1 line, for the reason above:**
+
+        - `Sources/Lib/Lib.swift:1` `a < b`
+          - `<` to `<=`
+        """),
+    Form(
+      testDescription: "nothing judged, with one change listed, for a reason of its own",
+      report: report([[mutant(.notDeterminable, "the build failed at its code")]], judged: false, reason: "the build failed"),
+      lead: "**No small change to a changed line was judged.** `the build failed`",
+      part: """
+        1 line was added or changed in source files: 0 of 1 are blank or start with `//`; 0 of 1 are other lines with no small change listed; 1 of 1 has a
+        small change listed, to see whether a test fails.
+
+        It gave no answer: 1 of 1 change is not determinable, on 1 of 1 line.
+
+        **Not determinable on 1 of 1 line:**
+
+        - `Sources/Lib/Lib.swift:1` `a < b`
+          - `<` to `<=`: not determinable: `the build failed at its code`
         """),
     Form(
       testDescription: "nothing judged, and no line in a source file",
@@ -987,31 +1017,56 @@ import Testing
     #expect(!said.contains("|"))
   }
 
+  @Test func aLineThatStartsWithTwoSlashesIsNotCalledAComment() throws {
+    // It is counted by its text: inside a string of several lines it is text that a test can read. Here one does, and
+    // fails without the change.
+    for blank in [1, 3] {
+      let markdown = try Receipt(mutants: Self.report(blank: blank, built: false), failBefore: Self.noticing).markdown()
+      #expect(markdown.contains("starts with `//`, so no small change was listed, and nothing is said") && markdown.contains("**Tests fail"))
+      #expect(!markdown.contains("comment"))
+    }
+  }
+
+  @Test func thatNothingWasBuiltIsSaidUnderTheCheckItIsOfAlone() throws {
+    // The other check ran the tests, and what is said of them stands between the lead and that sentence.
+    let markdown = try Receipt(mutants: Self.report(blank: 1, other: 2, built: false), failBefore: Self.noticing).markdown()
+      .replacingOccurrences(of: "\n", with: " ")
+    let parts = markdown.components(separatedBy: "Nothing was built for this check and no test was run.")
+    #expect(parts.count == 2 && !markdown.contains("Nothing was built for this and"))
+    let before = try #require(parts.first)
+    let ran = try #require(before.range(of: "With the change, 8 of 8 tests pass."))
+    #expect(before[ran.upperBound...].contains("## With a small change on each changed line"))
+  }
+
   @Test func aCountOfOneIsInTheSingular() throws {
     func summary(_ report: MutantsReport) throws -> [String] {
       try Receipt(mutants: report, failBefore: nil).markdown().replacingOccurrences(of: "\n\n", with: "\0")
         .replacingOccurrences(of: "\n", with: " ").split(separator: "\0").map(String.init)
     }
-    let one = "1 line was added or changed in source files: 0 of 1 are blank or a comment; "
+    let one = "1 line was added or changed in source files: 0 of 1 are blank or start with `//`; "
     let listed = one + "0 of 1 are other lines with no small change listed; 1 of 1 has a small change listed, to see whether a test fails."
 
     let unnoticed = try summary(Self.report([[Self.survived]]))
     #expect(unnoticed[1] == "**No test noticed the 1 small change listed, on the 1 changed line:**" && unnoticed.contains(listed))
     #expect(try summary(Self.report([[Self.survived, Self.caught]]))[1] == "**No test noticed 1 of the 2 small changes listed, on the 1 changed line:**")
     let caught = try summary(Self.report([[Self.caught]]))
-    #expect(caught[1] == "**A test caught the 1 small change listed, on the 1 changed line.**" && caught.contains(listed))
+    #expect(caught[1] == "**A test caught the 1 small change listed for the 1 changed line.**" && caught.contains(listed))
+    #expect(
+      try summary(Self.report([[Self.caught]], other: 2))[1]
+        == "**A test caught the 1 small change listed for 1 of the 3 changed lines.** Nothing is said of the other 2 lines.")
     let unknown = try summary(Self.report([[Self.mutant(.notDeterminable, Self.timedOut)]], other: 2))
     #expect(unknown[1] == "**The 1 small change listed gave no answer:** it is not determinable, on 1 of the 3 changed lines.")
     #expect(unknown.contains("**Not determinable on 1 of 1 line:**"))
     let refused = try summary(Self.report([[Self.mutant(.notDeterminable, "no")]], judged: false, reason: "no"))
     #expect(refused.contains("It gave no answer: 1 of 1 change is not determinable, on 1 of 1 line."))
+    #expect(refused.contains("**Not determinable on 1 of 1 line, for the reason above:**"))
     let code = try summary(Self.report(other: 1))
     #expect(code[1] == "**No small change was listed on the 1 changed line, so nothing is said here of whether a test would notice one.**")
     #expect(code.last == one + "1 of 1 is another line with no small change listed, which says nothing about its tests; 0 of 1 have a small change listed. ")
     let comment = try summary(Self.report(blank: 1))
     #expect(
-      comment[1] == "**The 1 changed line is blank or a comment, so no small change was listed, and nothing is said here of whether a test would notice one.**")
-    #expect(comment.last?.hasPrefix("1 line was added or changed in source files: 1 of 1 is blank or a comment; ") == true)
+      comment[1] == "**The 1 changed line is blank or starts with `//`, so no small change was listed, and nothing is said here of whether a test would notice one.**")
+    #expect(comment.last?.hasPrefix("1 line was added or changed in source files: 1 of 1 is blank or starts with `//`; ") == true)
 
     var elsewhere = Self.report([[Self.caught, Self.caught]])
     elsewhere.counts.mutants.testedButNotReported = 1

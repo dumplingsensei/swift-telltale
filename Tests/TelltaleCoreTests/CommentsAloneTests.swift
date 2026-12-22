@@ -265,13 +265,75 @@ import Testing
   }
 
   @Test func theSummarySaysWhyNothingWasBuilt() {
-    #expect(report(attempts: []).summary().contains("Every line added or changed in a source file is blank or a comment, " + Self.notTested))
+    #expect(report(attempts: []).summary().contains("The change alters source files in blank and comment lines alone, " + Self.notTested))
     let nothingListed = report(attempts: ["noMutants"])
     #expect(nothingListed.summary().contains("The mutation tool lists no mutant on a line added or changed in a source file, " + Self.notTested))
     var failed = report(attempts: ["failed"], status: .nothingJudged)
     failed.reason = "the tool could not list the mutants"
     #expect(failed.summary().contains("No mutant was judged: the tool could not list the mutants."))
     #expect(failed.summary().contains("The run ended before the unchanged project was built, " + Self.notTested))
+  }
+
+  @Test func theSummaryOfAListThatFailedGivesItsReasonOnceAndNotThatTheToolMadeNone() {
+    var failed = report(attempts: ["failed"], lines: 5, status: .nothingJudged)
+    (failed.reason, failed.attempts[0].detail) = ("the tool could not list the mutants", "the tool could not list the mutants")
+    (failed.counts.lines.blankOrComment, failed.counts.lines.withoutMutants) = (2, 3)
+    let start = """
+      Changed-line mutation at c, against merge base b
+
+      No mutant was judged: the tool could not list the mutants.
+
+      The run ended before the unchanged project was built, so nothing was built, no test was run and no line was tried.
+      Lines added or changed in source files: 5
+        blank, or starts with //:  2
+        code:                      3  (no mutant is given for them, since nothing was judged)
+
+
+
+      """
+    #expect(failed.summary() == start + "Attempt 1 ended with failed, for the reason above.\n")
+    // An attempt that ended with something else has that given.
+    failed.attempts[0].detail = "status 7"
+    #expect(failed.summary() == start + "Attempt 1 ended with failed: status 7\n")
+  }
+
+  @Test func theSummaryOfNoTimeLeftSaysOnceThatNothingWasBuilt() {
+    var none = report(attempts: ["timeLimit"], lines: 0, status: .nothingJudged)
+    none.linesNotCounted = true
+    none.reason = "no time was left for this check, whose time limit was 0 s, so nothing was built and no test was run"
+    #expect(
+      none.summary() == """
+        Changed-line mutation at c, against merge base b
+
+        No mutant was judged: no time was left for this check, whose time limit was 0 s, so nothing was built and no test was run.
+
+        """)
+    // A limit that came later, before anything was built, has a reason that does not say so.
+    none.reason = "the time was up"
+    #expect(
+      none.summary() == """
+        Changed-line mutation at c, against merge base b
+
+        No mutant was judged: the time was up.
+
+        Nothing was built and no test was run.
+
+        """)
+  }
+
+  @Test func theSummaryOfAJudgedRunSaysWhatItsCountsAreOf() {
+    var judged = report(attempts: ["ran"], lines: 4)
+    judged.baseline = .init(tests: 4, skipped: 0)
+    (judged.counts.lines.blankOrComment, judged.counts.lines.withoutMutants) = (1, 3)
+    #expect(
+      judged.summary().contains(
+        """
+        Lines added or changed in source files: 4
+          blank, or starts with //:  1
+          with at least one mutant:  0
+          code, but no mutant made:  3  (says nothing about their tests)
+
+        """))
   }
 
   @Test func theSummaryDoesNotSaySoWhereABaselineRan() {
@@ -298,12 +360,12 @@ import Testing
     #expect(early.summary().contains("Files of the change that were kept: 1, of which 0 as tests and manifests, and 1 as no target's. None was undone."))
     #expect(
       early.summary().contains(
-        "Not determinable: every line the change touches in the files to undo is blank or a comment, so nothing was built and no test was run."))
+        "Not determinable: the change alters the files to undo in blank and comment lines alone, so nothing was built and no test was run."))
     #expect(!String(decoding: try early.json(), as: UTF8.self).contains("nothingBuilt"))
   }
 
   @Test func theReceiptCanTellThatNoTestWasRun() throws {
-    let said = "Nothing was built for this and no test was run."
+    let said = "Nothing was built for this check and no test was run."
     for attempts in [[], ["noMutants"]] {
       let receipt = try Receipt(mutants: report(attempts: attempts), failBefore: nil)
       #expect(receipt.withEachLineChanged?.noTestRun == true)
