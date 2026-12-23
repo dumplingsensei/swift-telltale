@@ -1,0 +1,41 @@
+{
+  "buildErrors" : [
+
+  ],
+  "commit" : "babd112583f566e36d40056e6a5975b4a034d832",
+  "filesKept" : [
+    {
+      "path" : "Tests/LibCrashTests/LibCrashTests.swift",
+      "why" : "test"
+    },
+    {
+      "path" : "Tests/LibSwiftTests/LibSwiftTests.swift",
+      "why" : "test"
+    },
+    {
+      "path" : "Tests/LibTests/LibTests.swift",
+      "why" : "test"
+    }
+  ],
+  "filesPutBack" : [
+
+  ],
+  "filesRemoved" : [
+
+  ],
+  "mergeBase" : "30bf5dbe3f823709c6ac90b9b10927ce57749058",
+  "reason" : "the time limit of 12 s for this check was reached while the project was built and tested with the change, so the check ended there",
+  "result" : "notDeterminable",
+  "schema" : "telltale.failBefore/2",
+  "testArguments" : [
+
+  ],
+  "tests" : {
+    "failWithoutIt" : [
+
+    ],
+    "notReportedWithoutIt" : 0,
+    "passedWithTheChange" : 0,
+    "withTheChange" : 0
+  }
+}

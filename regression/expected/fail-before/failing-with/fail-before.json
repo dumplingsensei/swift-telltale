@@ -2,9 +2,16 @@
   "buildErrors" : [
 
   ],
-  "commit" : "943eb4ac4456e8924d34fcb9029f410cbf5fd911",
+  "commit" : "673b4056f2dbbb1c945d79204e2f5c2c34d8ec15",
   "filesKept" : [
-
+    {
+      "path" : "Package.swift",
+      "why" : "manifest"
+    },
+    {
+      "path" : "Tests/LibTests/LibTests.swift",
+      "why" : "test"
+    }
   ],
   "filesPutBack" : [
 

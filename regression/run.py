@@ -2,7 +2,7 @@
 """One set of checks for telltale as it is: run it after any change to the tool.
 
     swift build -j 4
-    python3 regression/run.py run --tool <swift-mutator>              # the whole set, 61 cases: about 13 minutes here
+    python3 regression/run.py run --tool <swift-mutator>              # the whole set, 84 cases
     python3 regression/run.py run --tool <swift-mutator> fail-before  # the cases of one part
     python3 regression/run.py run fail-before/printed-skip            # one case, or several
     python3 regression/run.py record --tool <swift-mutator> [parts or cases]
@@ -37,7 +37,7 @@ and ends with 1 without running or judging any case.
 
 The parts are fail-before, mutants, receipt and commands. A receipt is made
 from the outputs of a mutants case and a fail-before case of this run, or of
-a fail-before case alone, so asking for a receipt runs those cases too, and
+one of the two alone, so asking for a receipt runs those cases too, and
 they are counted. One receipt, mixed-line, is made instead from a pair of
 made-up outputs kept under regression/inputs/receipt/mixed-line/, written by
 hand to be what the two checks could write for one commit: it runs no other
@@ -61,9 +61,9 @@ It needs a Swift toolchain on PATH, a build of telltale (by default
 .build/debug/telltale of the checkout this file is in, or --telltale <file>),
 and, for the cases of `telltale mutants` that use it and the receipts made
 from them, the SwiftMutator binary that step 2 of Phase 1 pinned, given with
---tool (experiments/phase1-step2/REPORT.md says how it is built). The two
-cases of a stand-in for that tool need no path, and nor does the receipt of
-kept inputs. A case of the part commands
+--tool (experiments/phase1-step2/REPORT.md says how it is built). The cases
+of a stand-in for that tool (stand_in.py, stand_in_lists.py and
+stand_in_waits.py) need no path, and nor does the receipt of kept inputs. A case of the part commands
 is as expected when its command ends with 0, and differs otherwise, with one
 exception: when experiments/phase3-step9/accept.py ends with 1 and its own
 lines say that no expectation of its own is not met and at least one is
@@ -79,6 +79,29 @@ network, no clone of another package, and nothing under .work/ that it does
 not make itself. Its work folder is .work/regression/ of this checkout: the
 made packages, each case's work folder and outputs, and last-run.json, which
 holds each case's result, its time and the sha256 of each of its outputs.
+
+Some cases of fail-before and mutants say whether anything is to be built in
+them (`builds`), and are judged by that too. In them the first `swift` on PATH
+is a script this makes (SWIFT_LOG_SCRIPT), which adds a line for each command
+it is given to swift-commands.txt in the case's folder, before it starts it,
+and then becomes the real one. The mutation tool gets its `swift` from telltale,
+so what it starts is seen too. Where nothing is to be built, no command may
+have been started but those that read the package's manifest or the toolchain's
+version (`swift package describe`, `swift package dump-package`, `swift
+--version`), and no compiled module may be in the case's folder; where
+something is, `swift test` must have been started. So
+that no build and no run of the tests was started is seen from the commands,
+and not from what telltale says of itself.
+
+The cases of a time limit (`limit`) run the check with --time-limit, and have
+stand_in_waits.py in the place of both `swift` and the mutation tool: nothing is
+built, and one command, the one the case names, does not end. So the step the
+limit falls in does not rest on how fast the machine is, as long as what comes
+before it, git's commands and some starts of Python, takes less than the limit.
+They are judged too by what was started (`waiting`): as many processes as the case
+names have written down their ids, half of them in a process group of their own,
+and none of them runs any more; and with a limit of 0 no command of `swift` was
+started at all.
 
 The packages' commits are the same on any machine: their author, committer,
 dates and messages are fixed, and git runs with no system or user
@@ -106,7 +129,8 @@ ROOT = HERE.parent
 WORK = ROOT / ".work" / "regression"
 EXPECTED = HERE / "expected"
 TOOLCHAIN = EXPECTED / "toolchain.txt"
-STAND_IN = HERE / "stand_in.py"
+STAND_INS = {"stand-in": HERE / "stand_in.py", "stand-in for lists": HERE / "stand_in_lists.py",
+             "stand-in that waits": HERE / "stand_in_waits.py"}
 DEFAULT_TELLTALE = ROOT / ".build" / "debug" / "telltale"
 CASE_TIMEOUT = 1800
 PARTS = ["fail-before", "mutants", "receipt", "commands"]
@@ -316,8 +340,8 @@ MADE_BASE = {"Package.swift": MADE_MANIFEST, ".gitignore": ".build/\n", "Sources
 MADE_THRICE = MADE_LIB + "public func thrice(_ x: Int) -> Int { x + x + x }\n"
 MADE_AGAIN = MADE_LIB_TESTS.replace("}\n}", "}\n  func testTwiceAgain() { XCTAssertEqual(twice(3), 6) }\n}")
 MADE_CHANGES = {  # name: (what the change writes, the arguments after `swift test`)
-    # A test that cannot pass, added with a change to the source.
-    "failing-with": ({"Sources/Lib/Lib.swift": MADE_THRICE,
+    # A test that cannot pass, added with a change to the source and one to the manifest.
+    "failing-with": ({"Package.swift": MADE_MANIFEST + "// One target and its tests.\n", "Sources/Lib/Lib.swift": MADE_THRICE,
                       "Tests/LibTests/LibTests.swift": MADE_LIB_TESTS.replace("XCTAssertEqual(twice(2), 4)", "XCTAssertEqual(twice(2), 5)")}, []),
     # The change touches OtherTests, and the filter leaves OtherTests out.
     "tests-not-run": ({"Sources/Lib/Lib.swift": MADE_THRICE,
@@ -582,6 +606,95 @@ NOTHING = {  # name here: (its name in step 3 of Phase 3, what the base commit h
                            {"notes.txt": "second\n"}),
 }
 
+# Step 4 of Phase 4: changes that look like changes of comments alone and are none, so that neither check may take
+# them for one. What each change leaves out or adds that the rule looks for is in the unit tests, one by one, for both
+# checks (Tests/TelltaleCoreTests/CommentsAloneTests.swift). These are the ones in which more than the text of one
+# file decides, or a wrong answer would hide what a test notices.
+HALF = "public func half(_ value: Int) -> Int {\n  value / 2\n}\n"
+NOTED_LIB = NOTHING_LIB + 'public func note() -> String {\n  """\n  // FIRST\n  """\n}\n'
+NOTED_TESTS = NOTHING_TESTS.replace("}\n}", "}\n  func testNote() { XCTAssertEqual(note(), \"// FIRST\") }\n}")
+TEMPLATE = "Sources/Lib/Template.swift"
+NOT_COMMENTS = {  # name: (what the base commit has that the others' does not, what the change writes, or removes with None)
+    # A comment where a function was taken away: of the lines added, each is a comment.
+    "comment-for-code": ({"Sources/Lib/Lib.swift": NOTHING_LIB + HALF},
+                         {"Sources/Lib/Lib.swift": NOTHING_LIB + "// Halving is left to the caller.\n"}),
+    # A line that starts with `//` and is a string's, with the test that reads the string.
+    "comment-in-text": ({"Sources/Lib/Lib.swift": NOTED_LIB, "Tests/LibTests/LibTests.swift": NOTED_TESTS},
+                        {"Sources/Lib/Lib.swift": NOTED_LIB.replace("FIRST", "second"),
+                         "Tests/LibTests/LibTests.swift": NOTED_TESTS.replace("FIRST", "second")}),
+    # A comment in a source, and beside it one in a Swift file that is a resource, which fail-before has to undo. The
+    # other check looks at source lines only, and every one of them is a comment.
+    "comment-beside-resource": ({"Package.swift": NOTHING_MANIFEST.replace(
+                                     '.target(name: "Lib")', '.target(name: "Lib", resources: [.copy("Template.swift")])'),
+                                 TEMPLATE: "let name = 1\n"},
+                                {"Sources/Lib/Lib.swift": "// Twice its argument.\n" + NOTHING_LIB,
+                                 TEMPLATE: "// A name.\nlet name = 1\n"}),
+    # A source under another name, with a comment as all that differs in it.
+    "comment-in-renamed": ({}, {"Sources/Lib/Lib.swift": None,
+                                "Sources/Lib/Twice.swift": "// Twice its argument.\n" + NOTHING_LIB}),
+}
+
+# Step 4 of Phase 4: the package's tests write over its manifest, which then has the files under Sources/Extra as a
+# target's. So the files are sorted otherwise after the first build than before it, and the first list, which was of the
+# lines of Lib alone, is made again with those of Extra.
+REWRITES = """import XCTest
+import Lib
+final class LibTests: XCTestCase {
+  func testTwice() throws {
+    let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+    let manifest = root.appendingPathComponent("Package.swift")
+    let text = try String(contentsOf: manifest, encoding: .utf8)
+    if !text.contains("Extra") {
+      let more = text.replacingOccurrences(of: "targets: [", with: "targets: [.target(name: \\"Extra\\"), ")
+      try more.write(to: manifest, atomically: true, encoding: .utf8)
+    }
+    XCTAssertEqual(twice(2), 4)
+  }
+}
+"""
+
+# Step 4 of Phase 4: removed calls that no test notices. The mutation tool records each where it ends. The change alters
+# the last line alone of one of them, behind a character of more than one byte, so that the call starts above the
+# changed lines. The other function is new, and three calls in it end on one line: one is on that line alone, and the
+# other two start further up, one of them below a comment.
+CALLS_LIB = """public final class Log {
+  public private(set) var lines: [String] = []
+  public init() {}
+  public func note(_ text: String, times: Int) {
+    for _ in 0..<times { lines += [text] }
+  }
+  public func each(_ times: Int, _ body: () -> Void) {
+    for _ in 0..<times { body() }
+  }
+}
+
+public func greet(_ log: Log) {
+  log.note(
+    "h\u00e9llo", times: 1)
+}
+"""
+CALLS_NESTED = """
+public func nest(_ log: Log) {
+  // Twice.
+  log.each(2) {
+    log.each(3) {
+      log.note("one", times: 1)
+    }
+    log.each(3) {
+      log.note("two", times: 1)
+      log.note("three", times: 1) } }
+}
+"""
+CALLS_TESTS = """import XCTest
+import Lib
+final class LibTests: XCTestCase {
+  func testNothingOfTheLog() {
+    greet(Log())
+    nest(Log())
+  }
+}
+"""
+
 # name: (the folder the package is made in, its commits)
 PACKAGES = {
     "fixture": ("Fixture", FIXTURE),
@@ -596,6 +709,15 @@ for _name, (_base, _change, _arguments) in PRINTED.items():
     PACKAGES[_name] = ("Printed", [("base", _base), ("change", _change)])
 for _name, (_old, _base, _change) in NOTHING.items():
     PACKAGES[_name] = ("Made", [("base", {**NOTHING_BASE, **_base}), ("change", _change)])
+for _name, (_base, _change) in NOT_COMMENTS.items():
+    PACKAGES[_name] = ("Made", [("base", {**NOTHING_BASE, **_base}), ("change", _change)])
+PACKAGES["sorted-otherwise"] = ("Made", [
+    ("base", {**NOTHING_BASE, "Sources/Extra/Extra.swift": "// Nothing yet.\n", "Tests/LibTests/LibTests.swift": REWRITES}),
+    ("change", {"Sources/Lib/Lib.swift": NOTHING_LIB + HALF, "Sources/Extra/Extra.swift": HALF})])
+PACKAGES["removed-calls"] = ("Made", [
+    ("base", {**NOTHING_BASE, "Sources/Lib/Lib.swift": CALLS_LIB, "Tests/LibTests/LibTests.swift": "import XCTest\n"}),
+    ("change", {"Sources/Lib/Lib.swift": CALLS_LIB.replace("times: 1)\n}", "times: 2)\n}") + CALLS_NESTED,
+                "Tests/LibTests/LibTests.swift": CALLS_TESTS})])
 PACKAGES["ends-early-with-the-change"] = ("Printed", [("base", ENDS_EARLY_WITH[0]), ("change", ENDS_EARLY_WITH[1])])
 
 # Kept inputs of a receipt, which builds nothing: a pair of made-up outputs of the two checks, under
@@ -614,15 +736,18 @@ class Case:
         self.package = fields.get("package")
         self.base = fields.get("base", "HEAD^")
         self.arguments = fields.get("arguments", [])
-        self.tool = fields.get("tool")              # "SwiftMutator" or "stand-in", for mutants
+        self.tool = fields.get("tool")              # "SwiftMutator" or a name in STAND_INS, for mutants
         self.environment = fields.get("environment", {})
-        self.inputs = fields.get("inputs")          # (mutants case or None, fail-before case), for a receipt
+        self.inputs = fields.get("inputs")          # (mutants case or None, fail-before case or None), for a receipt
         self.times = fields.get("times")            # fail-before with --times: the parts it is to have, by name and number
         self.expected_as = fields.get("expected_as")  # the case whose expected files are this one's, if not its own
         self.kept = fields.get("kept")              # or a folder of kept inputs, for a receipt
         self.command = fields.get("command")        # for a command
         self.needs = fields.get("needs", [])        # programs a command needs on PATH
         self.log_holds = fields.get("log_holds")    # a piece of text the case's log must hold, the same on any machine
+        self.builds = fields.get("builds")          # whether anything is to be built, by the commands started; None: not asked
+        self.limit = fields.get("limit")            # the check's time limit in seconds, with the stand-in that waits
+        self.waiting = fields.get("waiting", 0)     # with a limit: how many processes are to have been waiting at it
         self.verdicts = fields.get("verdicts")      # "accept.py": the command's own lines of its verdicts are read
 
     @property
@@ -634,8 +759,14 @@ CASES = []
 for _name in STEP9_ORDER:
     _arguments = PRINTED[_name][2] if _name in PRINTED else MADE_CHANGES[_name][1]
     CASES.append(Case("fail-before", _name, "a made case of steps 5 to 9 of Phase 1", package=_name, arguments=_arguments))
+# Of the made packages of step 3 of Phase 3: those that have something to build for, and those that have not. The one
+# whose manifest does not compile is not asked about: its description cannot be had, and what is started then is a try.
+BUILDS = {"p3-text-only": False, "p3-tests-only": False, "p3-comment-only": False, "p3-source": True}
 for _name in NOTHING:
-    CASES.append(Case("fail-before", _name, "a made package of step 3 of Phase 3", package=_name))
+    CASES.append(Case("fail-before", _name, "a made package of step 3 of Phase 3", package=_name, builds=BUILDS.get(_name)))
+for _name in NOT_COMMENTS:
+    CASES.append(Case("fail-before", _name, "a change that is not of comments alone, of step 4 of Phase 4", package=_name,
+                      builds=True))
 # Made for the receipts: no case above has both checks on one commit with a change no test noticed, one not
 # reached and one not determinable.
 CASES.append(Case("fail-before", "fixture", "step 2's fixture package, for its receipt", package="fixture"))
@@ -669,6 +800,23 @@ CASES += [
          package="fixture", tool="stand-in", environment={"FAKE_TOOL_MODE": "unblamable"}),
     Case("mutants", "other-baseline", "step 3: the build with the switches runs other tests, with a stand-in for the tool",
          package="fixture", tool="stand-in", environment={"FAKE_TOOL_MODE": "other-baseline"}),
+    # Step 4 of Phase 4: the first list is made before anything is built.
+    Case("mutants", "list-fails", "step 4 of Phase 4: the first list fails, with a stand-in for the tool",
+         package="fixture", tool="stand-in for lists", environment={"FAKE_TOOL_MODE": "list-fails"}, builds=False),
+    Case("mutants", "plan-not-read", "step 4 of Phase 4: the first list's plan cannot be used, with a stand-in for the tool",
+         package="fixture", tool="stand-in for lists", environment={"FAKE_TOOL_MODE": "plan-not-read"}, builds=False),
+    Case("mutants", "unchanged-line", "step 4 of Phase 4: the first list has a change on a line that did not change, and no "
+         "other, with a stand-in for the tool",
+         package="p3-source", tool="stand-in for lists", environment={"FAKE_TOOL_MODE": "unchanged-line"}, builds=False),
+    Case("mutants", "empty-list-later", "step 4 of Phase 4: a list that is empty once a line was left out keeps what the failed "
+         "build showed, with a stand-in for the tool",
+         package="fixture", tool="stand-in for lists", environment={"FAKE_TOOL_MODE": "empty-list-later"}, builds=True),
+    Case("mutants", "sorted-otherwise", "step 4 of Phase 4: the first run of the tests writes over the manifest, so the changed "
+         "files are sorted otherwise after it, and the list is made again", package="sorted-otherwise", tool="SwiftMutator",
+         builds=True),
+    Case("mutants", "removed-calls", "step 4 of Phase 4: removed calls over several lines that no test notices, one that starts "
+         "above the changed lines and ends behind a character of more than one byte, and two that end on one line",
+         package="removed-calls", tool="SwiftMutator"),
 ]
 # telltale mutants writes no output on the package whose manifest does not compile, and ends with 2: the package's
 # description cannot be had (experiments/phase3-step3/REPORT.md, "The manifest that does not compile"). Its exit
@@ -676,7 +824,27 @@ CASES += [
 BROKEN_MANIFEST_SAID = "telltale stopped: `swift package describe --type json` ended with status 1"
 for _name in NOTHING:
     CASES.append(Case("mutants", _name, "a made package of step 3 of Phase 3", package=_name, tool="SwiftMutator",
+                      builds=BUILDS.get(_name),
                       log_holds=BROKEN_MANIFEST_SAID if _name == "p3-broken-manifest" else None))
+for _name in NOT_COMMENTS:
+    CASES.append(Case("mutants", _name, "the check that changes lines, on a change of step 4 of Phase 4 with no line to change",
+                      package=_name, tool="SwiftMutator", builds=False))
+
+# Step 4 of Phase 4: the time limit of a whole check. Nothing is built for these (stand_in_waits.py).
+LIMIT = 12
+for _part in ("fail-before", "mutants"):
+    CASES.append(Case(_part, "over-the-limit", "step 4 of Phase 4: the time limit comes while the project's tests run",
+                      package="fixture", tool="stand-in that waits", environment={"FAKE_TOOL_MODE": "tests"}, limit=LIMIT, waiting=2))
+    CASES.append(Case(_part, "no-time-left", "step 4 of Phase 4: a time limit of 0, so nothing is started",
+                      package="fixture", tool="stand-in that waits", environment={"FAKE_TOOL_MODE": "tests"}, limit=0))
+CASES += [
+    Case("mutants", "over-the-limit-in-the-tool", "step 4 of Phase 4: the time limit comes in the mutation tool's run, which "
+         "has listed a change", package="fixture", tool="stand-in that waits", environment={"FAKE_TOOL_MODE": "tool"}, limit=LIMIT,
+         waiting=2),
+    Case("mutants", "over-the-limit-in-coverage", "step 4 of Phase 4: the time limit comes after a change was judged, while "
+         "coverage is looked for: nothing is judged, and it is not a judged run without coverage",
+         package="fixture", tool="stand-in that waits", environment={"FAKE_TOOL_MODE": "coverage"}, limit=LIMIT, waiting=2),
+]
 
 for _name in [*NOTHING, "fixture"]:
     if _name == "p3-broken-manifest":
@@ -690,6 +858,14 @@ for _result, _name in FAIL_BEFORE_ALONE.items():
     CASES.append(Case("receipt", f"fail-before-alone-{_result}",
                       f"the receipt of fail-before alone, from this run's output of fail-before/{_name}; added in step 2 "
                       "of Phase 4", inputs=(None, f"fail-before/{_name}")))
+CASES += [
+    Case("receipt", "over-the-limit", "step 4 of Phase 4: the receipt of two checks that each ran out of time",
+         inputs=("mutants/over-the-limit-in-the-tool", "fail-before/over-the-limit")),
+    Case("receipt", "no-time-left", "step 4 of Phase 4: the receipt of two checks that had no time left",
+         inputs=("mutants/no-time-left", "fail-before/no-time-left")),
+    Case("receipt", "removed-calls", "step 4 of Phase 4: the receipt of telltale mutants alone, with the line each removed call "
+         "starts on", inputs=("mutants/removed-calls", None)),
+]
 CASES.append(Case("receipt", "mixed-line",
                   "made-up outputs kept under regression/inputs/: a line with a change no test noticed and one not "
                   "determinable, one with a change no test ran and one not determinable, one with a change caught and "
@@ -756,6 +932,9 @@ def make_package(name):
     git(project, "init", "-q", "--template=", "-b", "main")
     for message, files in commits:
         for path, text in files.items():
+            if text is None:
+                (project / path).unlink()
+                continue
             (project / path).parent.mkdir(parents=True, exist_ok=True)
             (project / path).write_bytes(text.encode("utf-8"))
         git(project, "add", "-A")
@@ -834,6 +1013,87 @@ def run_in_own_group(command, cwd, environment, log):
     return status, None
 
 
+SWIFT_COMMANDS = "swift-commands.txt"
+SWIFT_LOG_SCRIPT = """#!/bin/bash
+# Adds a line for this command to $REGRESSION_SWIFT_COMMANDS, its arguments with a tab behind each, and then becomes
+# the real swift, $REGRESSION_SWIFT.
+printf '%s\\t' "$@" | tr '\\n' ' ' >> "$REGRESSION_SWIFT_COMMANDS"
+printf '\\n' >> "$REGRESSION_SWIFT_COMMANDS"
+exec "$REGRESSION_SWIFT" "$@"
+"""
+
+
+def logging_swift(folder, real=None):
+    """What the environment of a case is to have so that each command `swift` is given in it is written down, and is
+    then given to `real`, by default the first `swift` on PATH."""
+    script = folder / "bin" / "swift"
+    script.parent.mkdir()
+    script.write_text(SWIFT_LOG_SCRIPT)
+    script.chmod(0o755)
+    (folder / SWIFT_COMMANDS).touch()
+    return {"PATH": f"{script.parent}{os.pathsep}{os.environ.get('PATH', os.defpath)}",
+            "REGRESSION_SWIFT": str(real or shutil.which("swift")), "REGRESSION_SWIFT_COMMANDS": str(folder / SWIFT_COMMANDS)}
+
+
+def only_reads(command):
+    """Whether a command of swift, as a list of its arguments, reads the package's manifest or the toolchain's version
+    and does nothing else. Any other command is taken to build or to run something."""
+    if command == ["--version"]:
+        return True
+    if command[:2] == ["package", "--package-path"]:
+        command = ["package", *command[3:]]
+    return command[:1] == ["package"] and command[1:2] in (["describe"], ["dump-package"])
+
+
+def builds_check(case):
+    """None if what the case's commands started is as its definition says (`builds`), or why not."""
+    folder = WORK / "cases" / case.part / case.name
+    try:
+        lines = (folder / SWIFT_COMMANDS).read_text(encoding="utf-8").splitlines()
+    except OSError as error:
+        return f"{SWIFT_COMMANDS} cannot be read: {error}"
+    commands = [line.split("\t")[:-1] for line in lines]
+    if not commands:  # the description is asked for in every case, so an empty list is of a script that was passed by
+        return f"no command of swift is in {SWIFT_COMMANDS}, and each of these cases starts one"
+    others = [command for command in commands if not only_reads(command)]
+    if case.builds:
+        return None if any(command[:1] == ["test"] for command in others) else "swift test was not started"
+    if others:
+        return f"nothing was to be built, and `swift {' '.join(others[0])}` was started"
+    modules = sorted(path.relative_to(folder) for path in folder.rglob("*.swiftmodule"))
+    return f"nothing was to be built, and there is a compiled module, {modules[0]}" if modules else None
+
+
+WAITING = "waiting.txt"
+STAND_IN_THAT_WAITS = STAND_INS["stand-in that waits"]
+
+
+def waiting_check(folder, expected):
+    """None if as many processes as expected wrote down their ids in the folder, and none of them runs any more; or what
+    is wrong. One that still runs is ended here. An id is looked up with what runs under it, since the system can give
+    it to another process once its own has ended."""
+    noted = folder / WAITING
+    ids = noted.read_text().split() if noted.is_file() else []
+    left = []
+    for one in ids:
+        said = subprocess.run(["ps", "-o", "command=", "-p", one], capture_output=True, text=True).stdout
+        if STAND_IN_THAT_WAITS.stem in said:
+            left.append(one)
+            os.kill(int(one), signal.SIGKILL)
+    if len(ids) != expected:
+        return f"{len(ids)} processes were waiting at the time limit, where {expected} were to be"
+    return f"{len(left)} of the {len(ids)} processes that were waiting at the time limit still ran after the check" if left else None
+
+
+def limit_check(case):
+    """None if what a case with a time limit started and left is as its definition says, or why not."""
+    folder = WORK / "cases" / case.part / case.name
+    wrong = waiting_check(folder, case.waiting)
+    if wrong is None and case.limit == 0 and (folder / SWIFT_COMMANDS).read_text():
+        return "no time was left, and a command of swift was started"
+    return wrong
+
+
 class Run:
     def __init__(self, telltale, tool):
         self.telltale, self.tool = telltale, tool
@@ -886,8 +1146,9 @@ class Run:
                 return "no path of the mutation tool was given (--tool)"
             if not (self.tool.is_file() and os.access(self.tool, os.X_OK)):
                 return f"the mutation tool given is not an executable file: {self.tool}"
-        if case.part == "mutants" and case.tool == "stand-in" and not os.access(STAND_IN, os.X_OK):
-            return f"the stand-in {STAND_IN.relative_to(ROOT)} is not executable"
+        stand_in = STAND_INS.get(case.tool)
+        if stand_in and not os.access(stand_in, os.X_OK):
+            return f"the stand-in {stand_in.relative_to(ROOT)} is not executable"
         if case.part == "receipt":
             for needed in filter(None, case.inputs):
                 result = self.results.get(needed)
@@ -913,9 +1174,9 @@ class Run:
                 mutants, fail_before = case.kept / "mutants.json", case.kept / "fail-before.json"
             else:
                 mutants = self.outputs[case.inputs[0]]["mutants.json"] if case.inputs[0] else None
-                fail_before = self.outputs[case.inputs[1]]["fail-before.json"]
+                fail_before = self.outputs[case.inputs[1]]["fail-before.json"] if case.inputs[1] else None
             command = [str(self.telltale), "receipt", *(["--mutants", str(mutants)] if mutants else []),
-                       "--fail-before", str(fail_before), "--out-dir", str(folder / "out")]
+                       *(["--fail-before", str(fail_before)] if fail_before else []), "--out-dir", str(folder / "out")]
             cwd = folder
         else:
             project, why = self.package(case.package)
@@ -925,7 +1186,12 @@ class Run:
             command = [str(self.telltale), case.part, "--base", case.base, "--project", str(project),
                        "--work", str(folder / "work"), "--out", str(out)]
             if case.part == "mutants":
-                command += ["--tool", str(self.tool if case.tool == "SwiftMutator" else STAND_IN)]
+                command += ["--tool", str(self.tool if case.tool == "SwiftMutator" else STAND_INS[case.tool])]
+            if case.builds is not None:
+                environment.update(logging_swift(folder))
+            if case.limit is not None:
+                environment.update(logging_swift(folder, STAND_IN_THAT_WAITS), REGRESSION_WAITING=str(folder / WAITING))
+                command += ["--time-limit", str(case.limit)]
             if case.times:
                 command += ["--times", str(folder / TIMES_FILE)]
             if case.arguments:
@@ -1067,6 +1333,12 @@ def log_check(case, outputs, log_text):
     return None
 
 
+def beside_check(case):
+    """None if what a case is judged by beside its outputs and its log is as its definition says, or why not."""
+    return ((times_check(case) if case.times else None) or (builds_check(case) if case.builds is not None else None)
+            or (limit_check(case) if case.limit is not None else None))
+
+
 def judge(case, outputs, run):
     """Compares a case's outputs, set aside as `set_aside` says, with what is expected, and its log with the piece of
     text its definition names, if it names one. Returns (result, reason)."""
@@ -1089,10 +1361,9 @@ def judge(case, outputs, run):
     logged = log_check(case, expected, log_text)
     if logged is not None and logged[0] == "differs":
         said.append(logged[1])
-    if case.times:
-        timed = times_check(case)
-        if timed is not None:
-            said.append(timed)
+    beside = beside_check(case)
+    if beside is not None:
+        said.append(beside)
     if said:
         return "differs", "; ".join(said)
     if logged is not None:
@@ -1213,6 +1484,9 @@ def main(argv):
                       for name, data in outputs.items()}
             if recording and case.part != "commands" and case.expected_as is None:
                 logged = log_check(case, outputs, run.logs.get(case.full, ""))
+                beside = beside_check(case)
+                if logged is None and beside is not None:
+                    logged = "differs", beside
                 if logged is not None:  # what its definition asks of its log is not there: nothing is recorded
                     result, reason = logged[0], logged[1] + "; nothing was recorded"
                 else:

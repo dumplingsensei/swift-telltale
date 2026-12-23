@@ -25,6 +25,7 @@
       "testedButNotReported" : 0,
       "total" : 0
     },
+    "noTestRun" : true,
     "notDeterminable" : [
 
     ],
@@ -43,15 +44,16 @@
     "filesKeptOfNoTarget" : [
 
     ],
-    "filesUndone" : 1,
-    "result" : "noTestNotices",
+    "filesUndone" : 0,
+    "reason" : "the change alters the files to undo in blank and comment lines alone, so nothing was built and no test was run",
+    "result" : "notDeterminable",
     "tests" : {
       "failWithoutIt" : [
 
       ],
       "notReportedWithoutIt" : 0,
-      "passedWithTheChange" : 1,
-      "withTheChange" : 1
+      "passedWithTheChange" : 0,
+      "withTheChange" : 0
     }
   }
 }

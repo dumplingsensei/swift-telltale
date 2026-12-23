@@ -1,0 +1,129 @@
+{
+  "commit" : "0d766697b0b38d8b9a561ba5462c06b21cb7ae42",
+  "mergeBase" : "c4375d69472daf603b509bfed239e6bdb27c6afa",
+  "schema" : "telltale.receipt/2",
+  "testArguments" : [
+
+  ],
+  "withEachLineChanged" : {
+    "coverageRead" : true,
+    "judged" : true,
+    "lines" : {
+      "blankOrComment" : 2,
+      "changed" : 12,
+      "notDeterminable" : 0,
+      "proven" : 0,
+      "unnoticed" : 4,
+      "withMutants" : 4,
+      "withoutMutants" : 6
+    },
+    "mutants" : {
+      "killed" : 0,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 6,
+      "testedButNotReported" : 0,
+      "total" : 6
+    },
+    "notDeterminable" : [
+
+    ],
+    "proven" : [
+
+    ],
+    "unnoticed" : [
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "log.note( \"héllo\", times: 2)",
+            "blockEntered" : true,
+            "column" : 24,
+            "ranInBaseline" : true,
+            "startsOn" : {
+              "line" : 13,
+              "text" : "log.note("
+            },
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 14,
+        "path" : "Sources/Lib/Lib.swift",
+        "text" : "\"héllo\", times: 2)"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "log.each(3) { log.note(\"one\", times: 1) }",
+            "blockEntered" : true,
+            "column" : 6,
+            "ranInBaseline" : true,
+            "startsOn" : {
+              "line" : 20,
+              "text" : "log.each(3) {"
+            },
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 22,
+        "path" : "Sources/Lib/Lib.swift",
+        "text" : "}"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "log.note(\"two\", times: 1)",
+            "blockEntered" : true,
+            "column" : 32,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 24,
+        "path" : "Sources/Lib/Lib.swift",
+        "text" : "log.note(\"two\", times: 1)"
+      },
+      {
+        "changes" : [
+          {
+            "after" : "removed line",
+            "before" : "log.note(\"three\", times: 1)",
+            "blockEntered" : true,
+            "column" : 35,
+            "ranInBaseline" : true,
+            "verdict" : "survived"
+          },
+          {
+            "after" : "removed line",
+            "before" : "log.each(3) { log.note(\"two\", times: 1) log.note(\"three\", times: 1) }",
+            "blockEntered" : true,
+            "column" : 37,
+            "ranInBaseline" : true,
+            "startsOn" : {
+              "line" : 23,
+              "text" : "log.each(3) {"
+            },
+            "verdict" : "survived"
+          },
+          {
+            "after" : "removed line",
+            "before" : "// Twice. log.each(2) { log.each(3) { log.note(\"one\", times: 1) } log.each(3) { log.note(\"two\", times: 1) log.note(\"three\", times: 1) } }",
+            "blockEntered" : true,
+            "column" : 38,
+            "ranInBaseline" : true,
+            "startsOn" : {
+              "line" : 19,
+              "text" : "log.each(2) {"
+            },
+            "verdict" : "survived"
+          }
+        ],
+        "line" : 25,
+        "path" : "Sources/Lib/Lib.swift",
+        "text" : "log.note(\"three\", times: 1) } }"
+      }
+    ]
+  }
+}

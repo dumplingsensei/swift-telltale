@@ -70,22 +70,36 @@ public struct Git {
     try rootNames(at: commit).contains { $0.lowercased() == name.lowercased() }
   }
 
+  /// Given before git's own command, these have a path read as the path it is: not as a pattern, and with
+  /// its characters as they were given, which git may otherwise compose on macOS.
+  private static let literal = ["--literal-pathspecs", "-c", "core.precomposeUnicode=false"]
+
+  /// What a commit's tree has at a path, of any type, or nil if it has nothing there. The name git gives with
+  /// it has to be the path, byte for byte: to Swift two texts of other bytes can be equal.
+  private func listed(_ path: String, at commit: String) throws -> (mode: String, type: String, object: String)? {
+    // "<mode> <type> <object>\t<path>\0"
+    for entry in try raw(Self.literal + ["ls-tree", "-z", commit, "--", path]).utf8.split(separator: 0) {
+      let fields = entry.prefix { $0 != UInt8(ascii: "\t") }
+      guard entry.dropFirst(fields.count + 1).elementsEqual(path.utf8) else { continue }
+      let parts = fields.split(separator: UInt8(ascii: " ")).map { String(decoding: $0, as: UTF8.self) }
+      return parts.count == 3 ? (parts[0], parts[1], parts[2]) : nil
+    }
+    return nil
+  }
+
   /// Whether a path is a file the commit holds.
   public func tracks(_ path: String, at commit: String) throws -> Bool {
-    !(try text("ls-tree", commit, "--", path)).isEmpty
+    try listed(path, at: commit) != nil
   }
 
   /// A file as a commit holds it: its mode, and its bytes with no filter
   /// applied. Nil if the path is not an ordinary file there: a symbolic
   /// link, a submodule, a folder, or nothing.
   public func file(_ path: String, at commit: String) throws -> (mode: String, object: String, bytes: Data)? {
-    // "<mode> <type> <object>\t<path>"
-    let entry = try text("ls-tree", commit, "--", path)
-    let fields = entry.prefix { $0 != "\t" }.split(separator: " ")
-    guard fields.count == 3, fields[1] == "blob", fields[0] == "100644" || fields[0] == "100755" else { return nil }
+    guard let entry = try listed(path, at: commit), entry.type == "blob", entry.mode == "100644" || entry.mode == "100755"
+    else { return nil }
     return (
-      String(fields[0]), String(fields[2]),
-      try Shell.captureData(executable, Self.fixed + ["cat-file", "blob", String(fields[2])], in: directory)
+      entry.mode, entry.object, try Shell.captureData(executable, Self.fixed + ["cat-file", "blob", entry.object], in: directory)
     )
   }
 
@@ -117,14 +131,30 @@ public struct Git {
     return stride(from: 0, to: fields.count - 1, by: 2).map { (fields[$0], fields[$0 + 1]) }
   }
 
+  /// Whether each of some files is one that a change altered in blank and comment lines alone. For both
+  /// checks, a change is of comments alone if this holds of every file they would look at.
+  ///
+  /// It holds of a file that was changed, and not added, removed or renamed; that is Swift; that the
+  /// package has as code to build and as nothing else (`PackageLayout.isCodeAlone`); that is an ordinary
+  /// file of one mode in both commits; and whose two versions differ in such lines alone, by their bytes
+  /// as the commits hold them (`CommentsAlone`). No setting of git's can hide a line from that. Of no file
+  /// at all it does not hold: that is another case, and each check has its own answer to it.
+  func changedCommentsAlone(in paths: [String], from base: String, to head: String, layout: PackageLayout) throws -> Bool {
+    guard !paths.isEmpty else { return false }
+    let changedInPlace = Set(try changedPaths(from: base, to: head).filter { $0.status == "M" }.map(\.path))
+    return try paths.allSatisfy { path in
+      guard changedInPlace.contains(path), path.hasSuffix(".swift"), layout.isCodeAlone(path),
+        let before = try file(path, at: base), let after = try file(path, at: head), before.mode == after.mode
+      else { return false }
+      return CommentsAlone.holds(before: Array(before.bytes), after: Array(after.bytes))
+    }
+  }
+
   /// What a commit holds at a path: a file, a symbolic link or a submodule,
   /// with its mode and object. Nil for a folder or for nothing.
   public func entry(_ path: String, at commit: String) throws -> (mode: String, type: String, object: String)? {
-    // "<mode> <type> <object>\t<path>", for the path itself and not for what a pattern would match.
-    let listed = try raw(["--literal-pathspecs", "ls-tree", commit, "--", path]).lines.first { !$0.isEmpty } ?? ""
-    let fields = listed.prefix { $0 != "\t" }.split(separator: " ")
-    guard fields.count == 3, fields[1] != "tree" else { return nil }
-    return (String(fields[0]), String(fields[1]), String(fields[2]))
+    guard let entry = try listed(path, at: commit), entry.type != "tree" else { return nil }
+    return entry
   }
 
   /// A commit on top of `head` whose tree is `head`'s, but for `paths`,
@@ -141,12 +171,12 @@ public struct Git {
     _ = try raw(["read-tree", head], environment: withIndex)
     // Every path goes first, so that a file may take the place of a folder, or the other way round.
     for path in paths {
-      _ = try raw(["--literal-pathspecs", "update-index", "--force-remove", "--", path], environment: withIndex)
+      _ = try raw(Self.literal + ["update-index", "--force-remove", "--", path], environment: withIndex)
     }
     for path in paths {
       guard let entry = try entry(path, at: base) else { continue }
       _ = try raw(
-        ["update-index", "--add", "--replace", "--cacheinfo", "\(entry.mode),\(entry.object),\(path)"],
+        Self.literal + ["update-index", "--add", "--replace", "--cacheinfo", "\(entry.mode),\(entry.object),\(path)"],
         environment: withIndex)
     }
     let tree = try raw(["write-tree"], environment: withIndex).trimmingCharacters(in: .whitespacesAndNewlines)
@@ -229,7 +259,7 @@ public struct Git {
       }
       try Offer.without(numbers, in: file.bytes).write(to: scratch)
       let blob = try text("hash-object", "-w", "--no-filters", scratch.path)
-      _ = try raw(["update-index", "--cacheinfo", "\(file.mode),\(blob),\(path)"], environment: withIndex)
+      _ = try raw(Self.literal + ["update-index", "--cacheinfo", "\(file.mode),\(blob),\(path)"], environment: withIndex)
     }
     let baseTree = try raw(["write-tree"], environment: withIndex).trimmingCharacters(in: .whitespacesAndNewlines)
     let base = try raw(
@@ -306,9 +336,15 @@ public enum Diff {
   ///
   /// It throws for a file name git writes in quotes, which it does for a
   /// name with a quote, a backslash or a control character in it. Leaving
-  /// such a file out would be leaving its lines out of the count.
+  /// such a file out would be leaving its lines out of the count. It throws
+  /// too for a diff whose hunks do not hold as many lines as they say.
+  ///
+  /// What a line is, and where a name starts and ends, is told by bytes, as
+  /// git writes them. By characters a line whose text starts with one that
+  /// joins the one before it, as an accent does, would not start with `+`.
   public static func changedSwiftLines(inUnifiedDiff text: String) throws -> [String: [Int]] {
     let hunk = #/^@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/#
+    let otherCount = Unreadable(description: "git's diff has a hunk that does not hold as many lines as it says")
     var result: [String: [Int]] = [:]
     var file: String?
     // Lines of the current hunk still to come, on each side. They may look like headers.
@@ -317,37 +353,50 @@ public enum Diff {
     var newLine = 0
 
     // Cut at line feeds only: a line of a file with CRLF endings keeps its carriage return here.
-    for bytes in text.utf8.split(separator: UInt8(ascii: "\n"), omittingEmptySubsequences: false) {
-      let line = String(decoding: bytes, as: UTF8.self)
+    var lines = Array(text.utf8).split(separator: UInt8(ascii: "\n"), omittingEmptySubsequences: false)
+    if lines.last?.isEmpty == true { lines.removeLast() }  // what is behind the last line feed is no line
+    for line in lines {
       if oldLeft > 0 || newLeft > 0 {
         // Only a line that starts with `+` was added. A hunk with context lines, which
-        // `-U0` does not ask for, is still read line by line.
-        if line.hasPrefix("+") {
+        // `-U0` does not ask for, is still read line by line. An empty one can have lost its space.
+        switch line.first {
+        case UInt8(ascii: "+"):
           if let file { result[file, default: []].append(newLine) }
           newLine += 1
           newLeft -= 1
-        } else if line.hasPrefix("-") {
+        case UInt8(ascii: "-"):
           oldLeft -= 1
-        } else if line.hasPrefix(" ") {
+        case UInt8(ascii: " "), nil:
           newLine += 1
           newLeft -= 1
           oldLeft -= 1
+        case UInt8(ascii: "\\"): break  // the line before it has no line feed at its end
+        default: throw otherCount
         }
+        guard oldLeft >= 0, newLeft >= 0 else { throw otherCount }
         continue
       }
-      if line.hasPrefix("+++ ") {
-        var path = String(line.dropFirst(4))
-        if path.hasSuffix("\t") { path.removeLast() }  // git ends a path that holds a space with a tab
-        guard !path.hasPrefix("\"") else {
-          throw Unreadable(description: "a changed file has a name git writes in quotes, which is not supported: \(path)")
+      if line.starts(with: "+++ ".utf8) {
+        var path = line.dropFirst(4)
+        if path.last == UInt8(ascii: "\t") { path.removeLast() }  // git ends a path that holds a space with a tab
+        guard path.first != UInt8(ascii: "\"") else {
+          throw Unreadable(
+            description: "a changed file has a name git writes in quotes, which is not supported: \(String(decoding: path, as: UTF8.self))")
         }
-        file = path.hasPrefix("b/") && path.hasSuffix(".swift") ? String(path.dropFirst(2)) : nil
-      } else if let match = line.prefixMatch(of: hunk) {
+        let isSwift = path.starts(with: "b/".utf8) && path.suffix(6).elementsEqual(".swift".utf8)
+        file = isSwift ? String(decoding: path.dropFirst(2), as: UTF8.self) : nil
+      } else if line.starts(with: "@@".utf8) {
+        guard let match = String(decoding: line, as: UTF8.self).prefixMatch(of: hunk) else {
+          throw Unreadable(description: "git's diff has a hunk whose first line is not one this can read")
+        }
         oldLeft = match.1.flatMap { Int($0) } ?? 1
         newLine = Int(match.2) ?? 0
         newLeft = match.3.flatMap { Int($0) } ?? 1
+      } else if let first = line.first, "+- ".utf8.contains(first), !line.starts(with: "--- ".utf8) {
+        throw otherCount  // a line of a hunk, and that hunk has all it said it holds
       }
     }
+    guard oldLeft == 0, newLeft == 0 else { throw otherCount }
     return result
   }
 }
@@ -398,20 +447,40 @@ public struct PackageLayout: Sendable {
     case unclear
   }
 
+  /// Whether a path is in a folder. A name that starts with a character that joins the one before it, as an accent
+  /// does, joins the slash, so that by characters the path does not start with the folder and a slash. So both are cut
+  /// at the slash as a byte, and the names are compared as text, in which two spellings of one letter are the same.
+  static func isInside(_ path: String, _ folder: String) -> Bool { rest(of: path, in: folder) != nil }
+
+  /// What follows a folder and a slash in the path of something in it. Nil if the path is not in the folder.
+  static func rest(of path: String, in folder: String) -> String? {
+    let slash = UInt8(ascii: "/")
+    let names = path.utf8.split(separator: slash, omittingEmptySubsequences: false).map { String(decoding: $0, as: UTF8.self) }
+    let outer = folder.utf8.split(separator: slash, omittingEmptySubsequences: false).map { String(decoding: $0, as: UTF8.self) }
+    guard names.count > outer.count, names.starts(with: outer) else { return nil }
+    return names.dropFirst(outer.count).joined(separator: "/")
+  }
+
   private let kinds: [String: FileKind]
   private let owners: [String: Int]
   /// Folders named as resources, with the target that names them.
   private let resourceFolders: [(path: String, target: Int)]
+  /// The sources of targets that are no test targets, less those a test target names too.
+  private let codeSources: Set<String>
+  /// Whether the description names a resource and not where the package is, so that which file of the
+  /// package the resource is cannot be told.
+  private let hasUnplacedResource: Bool
   /// For each target, the targets of the package it depends on, by name.
   private let dependencies: [String: [String]]
   public let targets: [Target]
 
   public init(describeJSON: Data) throws {
     let description = try JSONDecoder().decode(Description.self, from: describeJSON)
-    let root = description.path.map { URL(fileURLWithPath: $0).resolvingSymlinksInPath().path + "/" }
+    let root = description.path.map { URL(fileURLWithPath: $0).resolvingSymlinksInPath().path }
     var kinds: [String: FileKind] = [:]
     var owners: [String: Int] = [:]
     var resourceFolders: [(path: String, target: Int)] = []
+    var (codeSources, testSources) = (Set<String>(), Set<String>())
     for (index, target) in description.targets.enumerated() {
       let kind: FileKind
       switch target.type {
@@ -424,12 +493,12 @@ public struct PackageLayout: Sendable {
         let path = target.path == "." ? source : "\(target.path)/\(source)"
         kinds[path] = kind
         owners[path] = index
+        if kind == .test { testSources.insert(path) } else { codeSources.insert(path) }
       }
       // A resource is given by its place on this machine. It is a file, or a folder with all that is in it.
       for resource in target.resources ?? [] {
         let full = URL(fileURLWithPath: resource.path).resolvingSymlinksInPath().path
-        guard let root, full.hasPrefix(root) else { continue }
-        let path = String(full.dropFirst(root.count))
+        guard let root, let path = Self.rest(of: full, in: root) else { continue }
         owners[path] = index
         resourceFolders.append((path, index))
       }
@@ -437,6 +506,8 @@ public struct PackageLayout: Sendable {
     self.kinds = kinds
     self.owners = owners
     self.resourceFolders = resourceFolders
+    self.codeSources = codeSources.subtracting(testSources)
+    hasUnplacedResource = root == nil && description.targets.contains { $0.resources?.isEmpty == false }
     dependencies = Dictionary(description.targets.map { ($0.name, $0.target_dependencies ?? []) }, uniquingKeysWith: { one, _ in one })
     targets = description.targets.map {
       Target(name: $0.name, module: $0.c99name ?? $0.name, isTest: $0.type == "test", path: $0.path)
@@ -446,6 +517,15 @@ public struct PackageLayout: Sendable {
   /// A file that belongs to no target, such as `Package.swift`, is `other`.
   public func kind(of path: String) -> FileKind {
     kinds[path] ?? .other
+  }
+
+  /// Whether the package has a file as code to build and as nothing else: the description names it among
+  /// the sources of a target that is no test target, and neither among a test target's nor as a resource
+  /// of any target, by itself or in a folder. A file can be named as both a source and a resource, and
+  /// what reads a resource sees its comments.
+  func isCodeAlone(_ path: String) -> Bool {
+    codeSources.contains(path) && !hasUnplacedResource
+      && !resourceFolders.contains { path == $0.path || Self.isInside(path, $0.path) }
   }
 
   /// Whose a path is. A target's source or resource is that target's. Any
@@ -463,8 +543,8 @@ public struct PackageLayout: Sendable {
   public func ownership(of path: String, removed: Bool = false) -> Ownership {
     func of(_ index: Int) -> Ownership { targets[index].isTest ? .tests(targets[index]) : .notTests }
     if let index = owners[path] { return of(index) }
-    if let resource = resourceFolders.first(where: { path.hasPrefix($0.path + "/") }) { return of(resource.target) }
-    let inside = targets.indices.filter { targets[$0].path != "." && path.hasPrefix(targets[$0].path + "/") }
+    if let resource = resourceFolders.first(where: { Self.isInside(path, $0.path) }) { return of(resource.target) }
+    let inside = targets.indices.filter { targets[$0].path != "." && Self.isInside(path, targets[$0].path) }
     if let owner = inside.max(by: { targets[$0].path.count < targets[$1].path.count }) { return of(owner) }
     let testsAtRoot = targets.contains { $0.isTest && $0.path == "." }
     if targets.contains(where: { !$0.isTest && $0.path == "." }) { return testsAtRoot ? .unclear : .notTests }
@@ -476,7 +556,7 @@ public struct PackageLayout: Sendable {
   /// its sources, and a file there that neither names is not known to be either's.
   public func target(of path: String) -> Target? {
     if let index = owners[path] { return targets[index] }
-    let inside = targets.filter { $0.path != "." && path.hasPrefix($0.path + "/") }
+    let inside = targets.filter { $0.path != "." && Self.isInside(path, $0.path) }
     return inside.count == 1 ? inside[0] : nil
   }
 

@@ -107,6 +107,10 @@
               "column" : 6,
               "mutationOperator" : "RemoveSideEffects",
               "ranInBaseline" : true,
+              "startsOn" : {
+                "line" : 3,
+                "text" : "_ = left && ("
+              },
               "verdict" : "survived"
             },
             {

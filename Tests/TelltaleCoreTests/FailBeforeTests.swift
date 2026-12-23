@@ -527,6 +527,103 @@ import Testing
     #expect(try git.uncommitted().isEmpty)
   }
 
+  /// A package of a library and its tests, with a change to a manifest, a source, two tests and a file of no target, and
+  /// a stand-in for `swift` that gives `describe` for the package's description and then runs `script`. Hands on what
+  /// fail-before finds.
+  private func found(_ script: String, describe: String = described, limit: TimeLimit? = nil) throws -> FailBeforeReport {
+    let files = FileManager.default
+    let folder = files.temporaryDirectory.resolvingSymlinksInPath().appendingPathComponent("telltale-test-\(UUID().uuidString)")
+    let (project, swift) = (folder.appendingPathComponent("Made"), folder.appendingPathComponent("swift"))
+    defer { try? files.removeItem(at: folder) }
+    for path in ["Sources/Lib", "Tests/LibTests"] {
+      try files.createDirectory(at: project.appendingPathComponent(path), withIntermediateDirectories: true)
+    }
+    try Data("#!/bin/sh\nif [ \"$1\" = package ]; then \(describe); exit; fi\n\(script)\n".utf8).write(to: swift)
+    try files.setAttributes([.posixPermissions: 0o755], ofItemAtPath: swift.path)
+    let git = Git(directory: project)
+    _ = try git.text("init", "--quiet")
+    for text in ["one\n", "two\n"] {
+      for path in Self.changed { try Data(text.utf8).write(to: project.appendingPathComponent(path)) }
+      _ = try git.text("add", "--all")
+      _ = try git.text("commit", "--quiet", "--no-gpg-sign", "-m", "one")
+    }
+    var options = FailBeforeOptions(
+      project: project, base: "HEAD^", swift: swift.path, testArguments: [], jobs: 1, work: folder.appendingPathComponent("work"))
+    options.limit = limit
+    return try FailBeforeRun(options: options).run()
+  }
+
+  private static let changed = [
+    "Notes.txt", "Package.resolved", "Package.swift", "Sources/Lib/Lib.swift", "Tests/LibTests/A.swift", "Tests/LibTests/B.swift",
+  ]
+
+  private static let described = """
+    echo '{"targets":[{"name":"Lib","type":"library","path":"Sources/Lib","sources":["Lib.swift"]},
+    {"name":"LibTests","type":"test","path":"Tests/LibTests","sources":["A.swift","B.swift"]}]}'
+    """
+
+  /// The files kept, each with why, and what the receipt says of them.
+  private func kept(_ report: FailBeforeReport) throws -> (files: [String], receipt: String) {
+    let markdown = try Receipt(mutants: nil, failBefore: report).markdown().replacingOccurrences(of: "\n", with: " ")
+    let from = try #require(markdown.range(of: "Kept and not undone: "))
+    return (report.filesKept.map { "\($0.why) \($0.path)" }, markdown[from.lowerBound...].components(separatedBy: "  ")[0])
+  }
+
+  private static let manifests = ["manifest Package.resolved", "manifest Package.swift"]
+  private static let manifestsAlone =
+    "Kept and not undone: the manifests `Package.resolved` `Package.swift`. What changed in them is not judged here."
+
+  @Test func whatWasKeptIsKnownWhereTheTestsFailWithTheChange() throws {
+    let report = try found("exit 1")
+    #expect(report.reason == "with the change, the project does not build or its tests do not pass (swift test ended with status 1)")
+    #expect(report.filesPutBack.isEmpty && report.filesRemoved.isEmpty)
+    let (files, said) = try kept(report)
+    #expect(files == ["noTarget Notes.txt"] + Self.manifests + ["test Tests/LibTests/A.swift", "test Tests/LibTests/B.swift"])
+    #expect(
+      said == "Kept and not undone: the manifests `Package.resolved` `Package.swift`, and the test files `Tests/LibTests/A.swift` "
+        + "`Tests/LibTests/B.swift`. What changed in them is not judged here.")
+    #expect(
+      report.summary().contains("Files of the change known to be kept: 5, of which 4 as tests and manifests, and 1 as no target's. None was undone."))
+  }
+
+  @Test func theManifestsAreKnownWhereTheFilesWereNotSorted() throws {
+    // No time at all, and a package that cannot be described.
+    let none = try found("exit 1", limit: TimeLimit(seconds: 0))
+    #expect(none.reason?.hasPrefix("no time was left for this check") == true)
+    let undescribed = try found("exit 1", describe: "exit 1")
+    #expect(undescribed.reason?.contains("(swift test ended with status 1)") == true)
+    for report in [none, undescribed] {
+      let (files, said) = try kept(report)
+      #expect(files == Self.manifests && said == Self.manifestsAlone)
+      #expect(
+        report.summary().contains("Files of the change known to be kept: 2, of which 2 as tests and manifests, and 0 as no target's. None was undone."))
+    }
+  }
+
+  @Test func aFileThatStopsTheSortingDoesNotHideTheManifestsBehindIt() throws {
+    // With a target of each kind at the root it is not to be told whose the first file is.
+    let atRoot = """
+      echo '{"targets":[{"name":"Lib","type":"library","path":".","sources":["Sources/Lib/Lib.swift"]},
+      {"name":"LibTests","type":"test","path":".","sources":["Tests/LibTests/A.swift","Tests/LibTests/B.swift"]}]}'
+      """
+    let (files, said) = try kept(try found("exit 1", describe: atRoot))
+    #expect(files == Self.manifests && said == Self.manifestsAlone)
+
+    // A submodule among the files: what was sorted before it is there too, and each manifest once.
+    let (git, base) = try repository()
+    defer { try? FileManager.default.removeItem(at: git.directory) }
+    let object = try #require(try git.entry("Sources/Kept.swift", at: "HEAD")).object
+    for (mode, id, path) in [
+      ("100644", object, "Package.resolved"), ("100644", object, "Package.swift"), ("160000", base, "Package@swift-5.9.swift"),
+      ("160000", base, "Parts"), ("100644", object, "Zero/Package.swift"),
+    ] { _ = try git.text("update-index", "--add", "--cacheinfo", "\(mode),\(id),\(path)") }
+    _ = try git.text("commit", "--quiet", "--no-gpg-sign", "-m", "parts")
+    let layout = try PackageLayout(describeJSON: Data(#"{"targets":[{"name":"Lib","type":"library","path":"Sources"}]}"#.utf8))
+    let plan = try FailBeforeRun.plan(from: base, to: git.commit("HEAD"), git: git, layout: layout, checkout: git.directory)
+    #expect(plan.stop == "the change touches a submodule, Package@swift-5.9.swift, which is not supported")
+    #expect(plan.kept.map { "\($0.why) \($0.path)" } == Self.manifests + ["manifest Package@swift-5.9.swift"])
+  }
+
   @Test func aLinkPutBackIsNotWrittenThrough() throws {
     // At the base `Fixture` is a link to a folder outside the repository. The change makes it a folder with a file.
     let outside = FileManager.default.temporaryDirectory.appendingPathComponent("telltale-test-\(UUID().uuidString)")

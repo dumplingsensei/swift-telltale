@@ -1,0 +1,73 @@
+{
+  "commit" : "babd112583f566e36d40056e6a5975b4a034d832",
+  "mergeBase" : "30bf5dbe3f823709c6ac90b9b10927ce57749058",
+  "schema" : "telltale.receipt/2",
+  "testArguments" : [
+
+  ],
+  "withEachLineChanged" : {
+    "coverageRead" : false,
+    "judged" : false,
+    "lines" : {
+      "blankOrComment" : 5,
+      "changed" : 33,
+      "notDeterminable" : 1,
+      "proven" : 0,
+      "unnoticed" : 0,
+      "withMutants" : 1,
+      "withoutMutants" : 27
+    },
+    "mutants" : {
+      "killed" : 0,
+      "notDeterminable" : 1,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 1
+    },
+    "notDeterminable" : [
+      {
+        "changes" : [
+          {
+            "after" : "0",
+            "before" : "a + b",
+            "column" : 3,
+            "detail" : "the time limit of 12 s for this check was reached while the small changes were tried, so the check ended there",
+            "reason" : "runNotUsable",
+            "verdict" : "notDeterminable"
+          }
+        ],
+        "line" : 28,
+        "path" : "Sources/Lib/Lib.swift",
+        "text" : "a + b"
+      }
+    ],
+    "proven" : [
+
+    ],
+    "reason" : "the time limit of 12 s for this check was reached while the small changes were tried, so the check ended there",
+    "unnoticed" : [
+
+    ]
+  },
+  "withoutTheChange" : {
+    "buildErrors" : [
+
+    ],
+    "filesKept" : 3,
+    "filesKeptOfNoTarget" : [
+
+    ],
+    "filesUndone" : 0,
+    "reason" : "the time limit of 12 s for this check was reached while the project was built and tested with the change, so the check ended there",
+    "result" : "notDeterminable",
+    "tests" : {
+      "failWithoutIt" : [
+
+      ],
+      "notReportedWithoutIt" : 0,
+      "passedWithTheChange" : 0,
+      "withTheChange" : 0
+    }
+  }
+}

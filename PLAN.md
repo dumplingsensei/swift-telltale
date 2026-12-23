@@ -1,6 +1,6 @@
 # swift-telltale: plan
 
-**Status (2026-12-21):** Phase 0 is done and fail-before passed its decision
+**Status (2026-12-23):** Phase 0 is done and fail-before passed its decision
 rule. Phase 1 is done in nine steps: the rebuild rule, a trial of
 SwiftMutator, the wrapper, line coverage for the wrapper, fail-before
 in the tool, two reworks of how it reads the tests' outcomes, one of how
@@ -128,8 +128,8 @@ is under half of the job, 4 of 4, and the rest is the project's own two
 builds and two runs of its tests. Put to the owner: a test that fails
 by chance is named as noticing the change, and a job stopped at its
 limit of 45 minutes keeps nothing
-(`experiments/phase4-step2/REPORT.md`). Step 2 is merged, and step 3 is
-done and waits for the owner (decision 35): a replay of 24 merged pull
+(`experiments/phase4-step2/REPORT.md`). Step 2 is merged, and so is step
+3 (decision 35): a replay of 24 merged pull
 requests of Phase 0's three packages, chosen by rule, in which the
 owner says of each receipt what they would have done with it. Its
 rules were written first, with three addenda before any row was run,
@@ -137,9 +137,25 @@ two of them after a review from outside. 22 of 24 rows gave a receipt
 and 2 did not end in 40 minutes. The owner would act on 3 of 24, read
 less for 3, and do nothing with 16, and found something wrong in 1. By
 the rule no outside project is asked yet, and the next step is about
-which pull requests the checks are worth running on; whether one is
-asked is the owner's to decide
-(`experiments/phase4-step3/REPORT.md`). What an agent is to know before
+which pull requests the checks are worth running on
+(`experiments/phase4-step3/REPORT.md`; decision 36). Step 4 is that
+step (`experiments/phase4-step4/ACCEPTANCE.md`), and the owner took its
+scope and order as proposed (decisions 37 to 39). Four parts of it are
+built on the branch `phase4-step4`: an early end where there is
+nothing to judge, a receipt that leads with what no test noticed, one
+deadline for both checks with the logs always kept, and the line a
+removed call starts on. They were reviewed for correctness, and then for
+what a pull request from a fork can do to them. What the second review
+found is put right (Addenda 4 and 5 of
+`experiments/phase4-step4/ACCEPTANCE.md`) but for two things left for a
+later step: the receipt does not say that a comment in the source can
+tell the mutation tool to leave code out, and where small changes are
+listed and fail-before gives no answer, it does not say that lines only
+removed and files that are not Swift are not looked at. Next: the whole
+set of `regression/` again on another machine, the owner's reading of
+the receipt's words, the pull request and the report. The two ideas for
+speed wait for a machine that runs macOS 27, since the one the
+measurement ran on could not load the large package's tests. What an agent is to know before
 it works here is committed, in `AGENTS.md` and `CLAUDE.md` (decision
 32). A
 README is added, and a workflow from a fork now waits for the owner's
@@ -1079,7 +1095,7 @@ had asked whether a reviewer does anything with a receipt:
 3. A replay of merged pull requests of public packages, with the rules
    written first, in which the owner sorts what the receipts show. No
    model sorts them.
-   **Done, and with the owner** (2026-12-21,
+   **Done** (2026-12-21,
    `experiments/phase4-step3/REPORT.md`): 24 rows, 22 with a receipt
    and 2, both of `apple/swift-collections`, that did not end in 40
    minutes. The owner's answers over the 24: act 3, lean 3, nothing 16,
@@ -1098,7 +1114,13 @@ had asked whether a reviewer does anything with a receipt:
    fail-before's verdict is of all it undoes together, and not of each
    part, which the receipt does not say.
 4. Whether an outside project is asked to try the tool: decided after
-   the replay, by the owner.
+   the replay, by the owner. Not yet (decision 36). Before it comes a
+   step that ends early where there is nothing to judge, has the receipt
+   lead with what no test noticed, measures where the time goes on a
+   large package, and puts right the small things steps 2 and 3 left
+   open. **Built and not yet merged** (2026-12-23,
+   `experiments/phase4-step4/ACCEPTANCE.md`), but for the speed: of the
+   measurement on another machine only the builds and the lists ended.
 
 **Later, not now.**
 
@@ -1320,3 +1342,27 @@ Triage, for the later stage:
 35. Step 2 of Phase 4 is merged as reported, and the replay follows
     it. The rows the owner's sort covers are all 24 of its sample,
     named before any of them was run.
+
+2026-12-22:
+
+36. Step 3 of Phase 4 is merged as reported, and its rule is followed:
+    no outside project is asked yet, and the next step is about which
+    pull requests the checks are worth running on.
+37. The scope and the order of step 4 of Phase 4 are taken as proposed:
+    the set of checks and the measurement on another machine, the early
+    end, the receipt, the deadline and the logs, the removed call of
+    several lines, and then what the measurement lets through.
+38. For a change of comments alone fail-before is left out too, and not
+    only the check that changes lines. What that loses, a test that
+    reads a source's text or a line's number, is accepted, and the
+    output says that no test was run. This turns round S5 of step 3 of
+    Phase 3.
+39. No column is added to SARIF now, though the output of `telltale
+    mutants` changes in step 4, which decision 13 named as the time to
+    add it.
+
+2026-12-23:
+
+40. Four test processes in fail-before, and four workers in the mutation
+    tool, wait until the measurement can be made on a machine that runs
+    macOS 27. The other four parts are built without it.

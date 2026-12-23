@@ -1,16 +1,7 @@
 {
   "attempts" : [
-    {
-      "ended" : "noMutants",
-      "linesLeftOut" : [
 
-      ]
-    }
   ],
-  "baseline" : {
-    "skipped" : 0,
-    "tests" : 1
-  },
   "commit" : "5c6de8c6cb911eef1db665f31ca659d19c5c7013",
   "counts" : {
     "lines" : {

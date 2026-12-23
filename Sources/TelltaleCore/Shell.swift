@@ -31,6 +31,10 @@ public enum Shell {
   /// `capture` included.
   @TaskLocal public static var clock: CommandClock?
 
+  /// The time limit of the check, if it has one. It is bound for the length of a check with
+  /// `Shell.$limit.withValue`, and holds every command `run` starts, those of `capture` included.
+  @TaskLocal public static var limit: TimeLimit?
+
   /// Runs a command to its end, with what it prints written to files.
   ///
   /// With a `clock`, its time is noted there. For a run of the tests, both files are read while it runs,
@@ -38,16 +42,23 @@ public enum Shell {
   /// is when that line was seen, to within the time between two looks at the files. The loop that waits
   /// for the command and holds its time limit does the same work whether a clock is there or not.
   ///
-  /// The command gets a process group of its own. After `timeout` seconds
-  /// the whole group is asked to stop, and killed `grace` seconds later. When the
-  /// command has ended, whatever is left of its group is killed too, so no
-  /// child of a build or a test run keeps writing after this returns.
+  /// The command gets a session of its own, and whatever it starts is in that session, in process groups
+  /// of their own too. It starts with no signal held back and with SIGTERM's own effect, whatever this
+  /// thread holds back or this process ignores. After `timeout` seconds every process of the session is
+  /// asked to stop, and what is left of them `grace` seconds later is killed. When the command has ended by
+  /// itself, whatever is left of its session is killed at once, so no child of a build or a test run keeps
+  /// writing after this returns.
+  ///
+  /// With a `limit`, the command ends in the same way at the earlier of the two times, and is not started if
+  /// the limit has passed. If it is the limit that ends it or keeps it from starting, this throws
+  /// `TimeLimit.Reached`, so that it is never taken for the command's own timeout or failure. A command that has
+  /// ended by itself when it is next looked at keeps its result, also where the limit came since the look before.
   ///
   /// Nothing is read through a pipe, so a child that holds its output open
   /// cannot keep this waiting.
   ///
-  /// A child that leaves the group, by starting a session of its own, is
-  /// not stopped.
+  /// Not stopped are a child that starts a session of its own, one that belongs to another user, and one that
+  /// the system cannot end within some seconds of killing it.
   ///
   /// - Parameters:
   ///   - output: where standard output goes.
@@ -56,6 +67,9 @@ public enum Shell {
     _ executable: String, _ arguments: [String], in directory: URL, output: URL, errors: URL? = nil,
     environment: [String: String] = [:], timeout: TimeInterval, grace: TimeInterval = 10
   ) throws -> CommandResult {
+    let left = try Self.limit?.left() ?? .infinity
+    // Which of the two comes first is settled here, and not by which is seen first to have passed.
+    let (allowed, limitComesFirst) = (min(timeout, left), left < timeout)
     let begun = ContinuousClock.now
     let clock = Self.clock
     let watch = clock.map { $0.timesBuild(executable, arguments) } == true
@@ -76,8 +90,13 @@ public enum Shell {
     var attributes: posix_spawnattr_t?
     posix_spawnattr_init(&attributes)
     defer { posix_spawnattr_destroy(&attributes) }
-    posix_spawnattr_setpgroup(&attributes, 0)
-    posix_spawnattr_setflags(&attributes, Int16(POSIX_SPAWN_SETPGROUP))
+    var (none, term) = (sigset_t(), sigset_t())
+    sigemptyset(&none)
+    sigemptyset(&term)
+    sigaddset(&term, SIGTERM)
+    posix_spawnattr_setsigmask(&attributes, &none)
+    posix_spawnattr_setsigdefault(&attributes, &term)
+    posix_spawnattr_setflags(&attributes, Int16(POSIX_SPAWN_SETSID | POSIX_SPAWN_SETSIGMASK | POSIX_SPAWN_SETSIGDEF))
 
     var argv: [UnsafeMutablePointer<CChar>?] = ([executable] + arguments).map { strdup($0) }
     argv.append(nil)
@@ -94,40 +113,76 @@ public enum Shell {
     guard spawned == 0 else {
       throw CommandFailure(description: "could not start \(executable): \(String(cString: strerror(spawned)))")
     }
-    defer { kill(-pid, SIGKILL) }  // whatever the command left running in its group
     watch?.start()
 
     // This loop is the same with a watch and without: the watch reads on its own thread.
-    var status: Int32 = 0
-    var timedOut = false
+    //
+    // The command's end is noticed and its status left where it is, until the rest of its session is dead. Until
+    // then its id, which is the session's, is given to no other process.
+    var ended: (instant: ContinuousClock.Instant, seconds: Double)?
     var killAt: Date?
     while true {
-      let waited = waitpid(pid, &status, WNOHANG)
-      if waited == pid { break }
-      if waited == -1 && errno != EINTR {
-        let lost = errno
-        _ = watch?.finish(ended: .now)
-        throw CommandFailure(description: "lost track of \(executable): \(String(cString: strerror(lost)))")
+      if ended == nil {
+        var info = siginfo_t()
+        let waited = waitid(P_PID, id_t(pid), &info, WEXITED | WNOHANG | WNOWAIT)
+        if waited == 0 && info.si_pid == pid { ended = (.now, Date().timeIntervalSince(start)) }
+        if waited == -1 && errno != EINTR {
+          let lost = errno
+          killSession(of: pid)
+          _ = watch?.finish(ended: .now)
+          throw CommandFailure(description: "lost track of \(executable): \(String(cString: strerror(lost)))")
+        }
       }
       let now = Date()
       if let deadline = killAt {
-        if now >= deadline { kill(-pid, SIGKILL) }
-      } else if now.timeIntervalSince(start) >= timeout {
-        timedOut = true
-        kill(-pid, SIGTERM)
+        // Its children have the same time to stop as it has, also where it stops first.
+        if ended != nil && processes(ofSession: pid).isEmpty { break }
+        if now >= deadline {
+          killSession(of: pid)
+          if ended != nil { break }
+        }
+      } else if ended != nil {
+        break
+      } else if now.timeIntervalSince(start) >= allowed {
+        for process in processes(ofSession: pid) { kill(process, SIGTERM) }
         killAt = now.addingTimeInterval(grace)
       }
       usleep(50_000)
     }
-    let seconds = Date().timeIntervalSince(start)
-    let ended = ContinuousClock.now
+    killSession(of: pid)
+    var status: Int32 = 0
+    while waitpid(pid, &status, 0) == -1 && errno == EINTR {}
     let signal = status & 0x7f
     let code = signal == 0 ? (status >> 8) & 0xff : 128 + signal
-    let result = CommandResult(status: code, timedOut: timedOut, seconds: seconds)
+    let result = CommandResult(status: code, timedOut: killAt != nil, seconds: ended!.seconds)
     // What is left in the files is read after the command's end, which is noted before it.
-    let built = watch?.finish(ended: ended)
-    clock?.ran(executable, arguments, from: begun, to: ended, built: built)
+    let built = watch?.finish(ended: ended!.instant)
+    clock?.ran(executable, arguments, from: begun, to: ended!.instant, built: built)
+    if killAt != nil && limitComesFirst, let limit = Self.limit { throw limit.reached() }
     return result
+  }
+
+  /// The processes of a session that still run. One that has ended and waits for its parent to take its status is
+  /// none of them: the system gives its session no more.
+  static func processes(ofSession session: pid_t) -> [pid_t] {
+    var ids = [pid_t](repeating: 0, count: 1024)
+    while true {
+      let count = Int(proc_listallpids(&ids, Int32(ids.count * MemoryLayout<pid_t>.stride)))
+      // A list that fills all the room there is may have been cut.
+      if count < ids.count { return ids.prefix(max(0, count)).filter { $0 > 0 && getsid($0) == session } }
+      ids = [pid_t](repeating: 0, count: ids.count * 2)
+    }
+  }
+
+  /// Kills every process of a session, and looks again until none is left, since one can start another while this
+  /// looks. It gives up after some seconds: a process that the system holds cannot be ended.
+  private static func killSession(of session: pid_t) {
+    for _ in 0..<500 {
+      let left = processes(ofSession: session)
+      if left.isEmpty { return }
+      for process in left { kill(process, SIGKILL) }
+      usleep(10_000)
+    }
   }
 
   /// Takes the bytes of a file as they come, in pieces cut anywhere, and finds the first whole line that

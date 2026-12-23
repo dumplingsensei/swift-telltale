@@ -302,7 +302,8 @@ private let logs: [String: TestLog] = [
   @Test func theSummarySaysWhenNoSourceLineChanged() {
     // Written out, and not taken from the code: a test that read the sentence from where the code keeps
     // it would pass whatever the sentence said.
-    let sentence = "No line was added or changed in a source file, so nothing was built and no line was tried."
+    let sentence = "No line was added or changed in a Swift file of a library, executable or macro target, so nothing was built, no test was "
+      + "run and no line was tried."
 
     // What `telltale mutants` gives for a change to a test file only: judged, with no run of the unchanged
     // project and no line in a source file.
@@ -310,7 +311,7 @@ private let logs: [String: TestLog] = [
     testsOnly.counts.lines.changedInTestFiles = 3
     let summary = testsOnly.summary()
     #expect(summary.contains(sentence))
-    #expect(summary.contains("Lines added or changed in source files: 0"))
+    #expect(summary.contains("Lines added or changed in Swift files of library, executable and macro targets: 0"))
     #expect(summary.contains("not counted: 3 in test files, 0 in other Swift files"))
 
     // A run of the unchanged project: something was built, whatever the count of lines.
@@ -349,14 +350,14 @@ private let logs: [String: TestLog] = [
 
 @Suite struct OfferInGitTests {
   /// A repository with one commit, in a folder of its own.
-  private func repository(_ files: [String: String]) throws -> Git {
+  private func repository(_ files: [String: String], allowingEmpty: Bool = false) throws -> Git {
     let folder = FileManager.default.temporaryDirectory.appendingPathComponent("telltale-test-\(UUID().uuidString)")
     try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
     let git = Git(directory: folder)
     _ = try git.text("init", "--quiet")
     for (path, text) in files { try Data(text.utf8).write(to: folder.appendingPathComponent(path)) }
     _ = try git.text("add", "--all")
-    _ = try git.text("commit", "--quiet", "--no-gpg-sign", "-m", "one")
+    _ = try git.raw(["commit", "--quiet", "--no-gpg-sign", "-m", "one"] + (allowingEmpty ? ["--allow-empty"] : []))
     return git
   }
 
@@ -439,5 +440,113 @@ private let logs: [String: TestLog] = [
     defer { try? FileManager.default.removeItem(at: git.directory) }
     #expect(try git.tracks("muter-mappings.json", at: "HEAD"))
     #expect(try !git.tracks(".build", at: "HEAD"))
+  }
+
+  /// Names git reads in another way where a pattern may stand, or writes in quotes, each with the file that such a
+  /// reading would find in its place.
+  static let oddNames = [
+    (":/A.swift", "A.swift"), (":(top)A.swift", "A.swift"), (":!A.swift", "A.swift"), (":(top)Sources/A.swift", "Sources/A.swift"),
+    ("*.swift", "A.swift"), ("[a].swift", "a.swift"), ("one\nline.swift", "one"), ("quote\".swift", "quote.swift"), ("é→.swift", "é.swift"),
+  ]
+
+  /// Two commits: one of the files given, and one of the same with those of `change` written over them.
+  private func change(_ files: [String: String], _ change: [String: String]) throws -> Git {
+    let git = try repository([:], allowingEmpty: true)
+    for files in [files, change] {
+      for (path, text) in files {
+        let file = URL(fileURLWithPath: git.directory.path + "/" + path)
+        try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try Data(text.utf8).write(to: file)
+      }
+      _ = try git.text("add", "--all")
+      _ = try git.text("commit", "--quiet", "--no-gpg-sign", "-m", "files")
+    }
+    return git
+  }
+
+  @Test(arguments: oddNames) func aPathIsReadAsThePathItIsAndNotAsAPattern(_ odd: String, _ other: String) throws {
+    let git = try change([odd: "odd\n", other: "other\n"], [odd: "odd, changed\n"])
+    defer { try? FileManager.default.removeItem(at: git.directory) }
+    let folder = String(odd.prefix { $0 != "/" })
+    #expect(try git.file(odd, at: "HEAD")?.bytes == Data("odd, changed\n".utf8) && git.file(odd, at: "HEAD^")?.bytes == Data("odd\n".utf8))
+    #expect(try git.file(other, at: "HEAD")?.bytes == Data("other\n".utf8))
+    #expect(try git.tracks(odd, at: "HEAD") && git.tracks(folder, at: "HEAD"))
+    #expect(try git.entry(odd, at: "HEAD")?.object == git.file(odd, at: "HEAD")?.object)
+    #expect(try git.entry(odd, at: "HEAD")?.object != git.entry(other, at: "HEAD")?.object)
+    #expect(try git.changedPaths(from: "HEAD^", to: "HEAD").map(\.path) == [odd])
+    // Undone, it is what it was, and nothing else is another.
+    let undone = try git.commit(of: "HEAD", withPaths: [odd], asAt: "HEAD^")
+    #expect(try git.pathsDiffering(from: "HEAD", to: undone) == [odd] && git.pathsDiffering(from: "HEAD^", to: undone).isEmpty)
+
+    // Where a commit holds the other file alone, it holds nothing at the odd name.
+    let alone = try change([other: "other\n"], ["notes.txt": "a\n"])
+    defer { try? FileManager.default.removeItem(at: alone.directory) }
+    #expect(try alone.file(odd, at: "HEAD") == nil && alone.entry(odd, at: "HEAD") == nil && !alone.tracks(odd, at: "HEAD"))
+  }
+
+  @Test(arguments: oddNames) func aChangeOfCodeInAFileOfAnOddNameIsNotOfCommentsAlone(_ odd: String, _ other: String) throws {
+    let names = String(decoding: try JSONEncoder().encode([odd, other]), as: UTF8.self)
+    let layout = try PackageLayout(
+      describeJSON: Data(#"{"path":"/p","targets":[{"name":"Lib","type":"library","path":".","sources":\#(names)}]}"#.utf8))
+    // The file that a pattern would find is there in both commits, and did not change.
+    for (after, isOne) in [("let a = 2\n", false), ("// One.\nlet a = 1\n", true)] {
+      let git = try change([odd: "let a = 1\n", other: "let b = 1\n"], [odd: after])
+      defer { try? FileManager.default.removeItem(at: git.directory) }
+      #expect(try git.changedCommentsAlone(in: [odd], from: "HEAD^", to: "HEAD", layout: layout) == isOne)
+    }
+  }
+
+  @Test func aLineOrANameThatStartsWithAMarkIsStillSeen() throws {
+    // An accent joins the character before it: the `+` or the `-` of the diff, or the slash of the path.
+    let mark = "\u{301}"
+    let git = try change(
+      ["Lib/A.swift": "one\n\(mark)two\nthree\n", "Lib/B.swift": "b\n", "Lib/\(mark)C.swift": "c\n"],
+      ["Lib/A.swift": "one\n\(mark)2\n\(mark)and\nthree\nfour\n", "Lib/B.swift": "b\nb\n", "Lib/\(mark)C.swift": "c\nc\n"])
+    defer { try? FileManager.default.removeItem(at: git.directory) }
+    #expect(
+      try git.changedSwiftLines(from: "HEAD^", to: "HEAD") == ["Lib/A.swift": [2, 3, 5], "Lib/B.swift": [2], "Lib/\(mark)C.swift": [2]])
+    // The name at the root, where it joins the slash of `b/`.
+    let atRoot = try change(["\(mark)C.swift": "\(mark)c\n", "D.swift": "d\n"], ["\(mark)C.swift": "\(mark)d\n", "D.swift": "e\n"])
+    defer { try? FileManager.default.removeItem(at: atRoot.directory) }
+    #expect(try atRoot.changedSwiftLines(from: "HEAD^", to: "HEAD") == ["\(mark)C.swift": [1], "D.swift": [1]])
+    #expect(Compose.isBlankOrComment("  //\(mark) an accent") && !Compose.isBlankOrComment("\(mark)// no comment"))
+  }
+
+  @Test func aReceiptOfALineOnlyRemovedBesideACommentSaysThatSuchLinesAreNotCounted() throws {
+    // The guard that is gone and the C file are in no count, and the one line that is counted is a comment.
+    let guarded = "func half(_ x: Int) -> Int {\n  guard x > 0 else { return 0 }\n  return x / 2\n}\n"
+    let git = try change(
+      ["Lib/A.swift": guarded, "CLib/half.c": "int half(int x) { return x / 2; }\n", "Tests/T.swift": "// One.\n"],
+      [
+        "Lib/A.swift": "// Half of it.\n" + guarded.replacingOccurrences(of: "  guard x > 0 else { return 0 }\n", with: ""),
+        "CLib/half.c": "int half(int x) { return x; }\n", "Tests/T.swift": "// Two.\n",
+      ])
+    defer { try? FileManager.default.removeItem(at: git.directory) }
+    var report = MutantsReport(status: .judged, commit: "c", mergeBase: "b", testArguments: [])
+    Compose.fill(
+      &report, changed: try git.changedSwiftLines(from: "HEAD^", to: "HEAD"), kind: { $0.hasPrefix("Tests/") ? .test : .source },
+      source: { path in (try? git.file(path, at: "HEAD")).map { String(decoding: $0.bytes, as: UTF8.self) } }, judgements: [:])
+    #expect(report.counts.lines == .init(changedInSourceFiles: 1, blankOrComment: 1, changedInTestFiles: 1))
+    #expect(
+      try Receipt(mutants: report, failBefore: nil).markdown().replacingOccurrences(of: "\n", with: " ").contains(
+        "nothing is said here of whether a test would notice one.** Not counted: lines that were only removed, files that are not Swift, and "
+          + "1 changed line in test files.  "))
+  }
+
+  @Test func twoNamesThatOnlyLookTheSameAreTwoPaths() throws {
+    // One letter with its accent, and a letter and an accent: other bytes, which to Swift are one text. A folder on
+    // macOS cannot hold both, and a commit can.
+    let git = try repository(["one.txt": "one\n", "two.txt": "two\n"])
+    defer { try? FileManager.default.removeItem(at: git.directory) }
+    let (composed, apart) = ("\u{E9}.swift", "e\u{301}.swift")
+    #expect(composed == apart && Array(composed.utf8) != Array(apart.utf8))
+    for (path, text) in [(composed, "one.txt"), (apart, "two.txt")] {
+      let object = try #require(try git.entry(text, at: "HEAD")).object
+      _ = try git.raw(["-c", "core.precomposeUnicode=false", "update-index", "--add", "--cacheinfo", "100644,\(object),\(path)"])
+      _ = try git.text("commit", "--quiet", "--no-gpg-sign", "-m", "a name")
+    }
+    #expect(try git.file(composed, at: "HEAD")?.bytes == Data("one\n".utf8) && git.file(apart, at: "HEAD")?.bytes == Data("two\n".utf8))
+    // Before the second was there, there was nothing at it.
+    #expect(try git.file(composed, at: "HEAD^") != nil && git.file(apart, at: "HEAD^") == nil && !git.tracks(apart, at: "HEAD^"))
   }
 }

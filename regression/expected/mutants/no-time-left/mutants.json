@@ -1,0 +1,45 @@
+{
+  "attempts" : [
+    {
+      "ended" : "timeLimit",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "commit" : "babd112583f566e36d40056e6a5975b4a034d832",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 0,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 0,
+      "changedInTestFiles" : 0,
+      "withMutants" : 0,
+      "withoutMutants" : 0
+    },
+    "mutants" : {
+      "killed" : 0,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 0
+    }
+  },
+  "files" : [
+
+  ],
+  "linesNotCounted" : true,
+  "mergeBase" : "30bf5dbe3f823709c6ac90b9b10927ce57749058",
+  "reason" : "no time was left for this check, whose time limit was 0 s, so nothing was built and no test was run",
+  "schema" : "telltale.mutants/0",
+  "status" : "nothingJudged",
+  "testArguments" : [
+
+  ],
+  "tool" : {
+    "executableSHA256" : "80bf1aa0fed8440e7089b057867815d995656bf75dc3ce9bdbb21a74f3d1db60",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407"
+  }
+}

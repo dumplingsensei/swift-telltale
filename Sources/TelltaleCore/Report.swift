@@ -10,8 +10,10 @@ import Foundation
 public struct MutantsReport: Codable, Sendable, Equatable {
   public enum Status: String, Codable, Sendable {
     /// Mutants were judged. Some may still be not determinable, one by one. Also the status of a change
-    /// with no line in a source file: there is then no mutant to judge, nothing was built, and `baseline`
-    /// is absent and `attempts` empty.
+    /// with no mutant to judge, for which nothing was built and no test was run: `baseline` is then
+    /// absent. `attempts` is empty if the tool was not asked for its list, since the change has no line in
+    /// a source file or alters source files in blank and comment lines alone, and it has one entry,
+    /// `noMutants`, if the tool's list held nothing on a changed line.
     case judged
     /// No mutant was judged. `reason` says why.
     case nothingJudged
@@ -43,7 +45,7 @@ public struct MutantsReport: Codable, Sendable, Equatable {
     }
     /// Lines left out of this attempt because an earlier build failed at a mutant on them.
     public var linesLeftOut: [LeftOut]
-    /// `ran`, `noMutants`, `buildFailed` or `failed`.
+    /// `ran`, `noMutants`, `buildFailed` or `failed`, or `timeLimit` if the time limit of the whole check ended it.
     public var ended: String
     public var detail: String?
   }
@@ -52,7 +54,7 @@ public struct MutantsReport: Codable, Sendable, Equatable {
     public struct Lines: Codable, Sendable, Equatable {
       /// Lines the change added or changed in Swift files of library, executable and macro targets.
       public var changedInSourceFiles = 0
-      /// Of those, lines that are blank or hold only a `//` comment.
+      /// Of those, lines that are blank or start with `//`, by their text alone.
       public var blankOrComment = 0
       public var withMutants = 0
       /// Code lines no mutant was made for. This says nothing about their tests.
@@ -67,14 +69,22 @@ public struct MutantsReport: Codable, Sendable, Equatable {
       public var notReached = 0
       public var notDeterminable = 0
       /// Mutants the tool tested that are not in `total`, because the line
-      /// they start on did not change: it reads the same as a line that did
-      /// (see `Offer`), or the mutant's code starts above the changed line
-      /// it covers. They are tested only if some mutant starts on a changed
-      /// line; if none does, the tool is not run and this is 0.
+      /// it records them at did not change: that line reads the same as one
+      /// that did (see `Offer`), or the mutant's code covers a changed line
+      /// and is recorded at another. A removed call is recorded where it
+      /// ends, and most others where they start. They are tested only if
+      /// some mutant is recorded at a changed line; if none is, the tool is
+      /// not run and this is 0.
       public var testedButNotReported = 0
     }
     public var lines = Lines()
     public var mutants = Mutants()
+  }
+
+  /// The line a removed call starts on.
+  public struct Start: Codable, Sendable, Equatable {
+    public var line: Int
+    public var text: String
   }
 
   public struct Mutant: Codable, Sendable, Equatable {
@@ -91,7 +101,7 @@ public struct MutantsReport: Codable, Sendable, Equatable {
     /// false rests on the tool's record. One with this true rests on
     /// coverage, which is the weaker of the two: see `ranInBaseline`.
     public var blockEntered: Bool?
-    /// Whether code on the line it starts on ran in the unchanged project's
+    /// Whether code on the line it is listed under ran in the unchanged project's
     /// test run, by coverage: true if any did, false if none did. Absent if
     /// coverage was not read, has no count for part of the line, or was not
     /// used for this file. True says something on the line ran, not that
@@ -99,6 +109,11 @@ public struct MutantsReport: Codable, Sendable, Equatable {
     /// around the line may run at another time than it is written in, as
     /// far as a test on the text can tell (see `Coverage.lineRan`).
     public var ranInBaseline: Bool?
+    /// For a removed call that starts on an earlier line than the one it is
+    /// listed under, which is the line it ends on: where it starts. Absent
+    /// for every other mutant, and where the start could not be read from
+    /// the file (see `RemovedCall`).
+    public var startsOn: Start?
   }
 
   /// What became of the line coverage of the unchanged project's test run.
@@ -140,6 +155,17 @@ public struct MutantsReport: Codable, Sendable, Equatable {
   public var attempts: [Attempt] = []
   public var counts = Counts()
   public var files: [File] = []
+  /// True where the time limit ended the run before the changed files were sorted, so that which of the changed
+  /// lines are of source files is not known. Every count is then 0 for want of an answer, and no file is listed.
+  /// Absent otherwise.
+  public var linesNotCounted: Bool?
+
+  /// Whether the run ended before anything was built, so that no test was run.
+  ///
+  /// A run that judged has a baseline if it built one. One that judged nothing has none either way, and is
+  /// known by its attempts: a first list that failed, or that the time limit ended or came before, is recorded
+  /// there, and a baseline that failed, or that the limit ended, is not.
+  public var nothingWasBuilt: Bool { baseline == nil && (status == .judged || !attempts.isEmpty) }
 
   public func json() throws -> Data {
     let encoder = JSONEncoder()
@@ -157,13 +183,29 @@ public struct MutantsReport: Codable, Sendable, Equatable {
       out.append("")
     }
     let lines = counts.lines
-    if status == .judged, baseline == nil, lines.changedInSourceFiles == 0 {
-      out.append("No line was added or changed in a source file, so nothing was built and no line was tried.")
+    if linesNotCounted == true {
+      // The reason of a check that had no time left says this itself.
+      let isSaid = reason?.hasSuffix("nothing was built and no test was run") == true
+      if nothingWasBuilt && !isSaid { out.append("Nothing was built and no test was run.") } else { out.removeLast() }
+      return out.joined(separator: "\n") + "\n"
     }
-    out.append("Lines added or changed in source files: \(lines.changedInSourceFiles)")
-    out.append("  blank or comment only:     \(lines.blankOrComment)")
-    out.append("  with at least one mutant:  \(lines.withMutants)")
-    out.append("  code, but no mutant made:  \(lines.withoutMutants)  (says nothing about their tests)")
+    if nothingWasBuilt {
+      let why =
+        status == .nothingJudged ? "The run ended before the unchanged project was built"
+        : lines.changedInSourceFiles == 0 ? "No line was added or changed in a Swift file of a library, executable or macro target"
+        : attempts.isEmpty ? "The change alters Swift files of library, executable and macro targets in blank and comment lines alone"
+        : "The mutation tool lists no mutant on a line added or changed in a Swift file of a library, executable or macro target"
+      out.append("\(why), so nothing was built, no test was run and no line was tried.")
+    }
+    out.append("Lines added or changed in Swift files of library, executable and macro targets: \(lines.changedInSourceFiles)")
+    out.append("  blank, or starts with //:  \(lines.blankOrComment)")
+    if status == .nothingJudged && counts.mutants.total == 0 {
+      // The tool may not have been asked for its list, or may have failed, so it is not said to have made none.
+      out.append("  code:                      \(lines.withoutMutants)  (no mutant is given for them, since nothing was judged)")
+    } else {
+      out.append("  with at least one mutant:  \(lines.withMutants)")
+      out.append("  code, but no mutant made:  \(lines.withoutMutants)  (says nothing about their tests)")
+    }
     if lines.changedInTestFiles + lines.changedInOtherSwiftFiles > 0 {
       out.append(
         "  not counted: \(lines.changedInTestFiles) in test files, \(lines.changedInOtherSwiftFiles) in other Swift files"
@@ -171,21 +213,24 @@ public struct MutantsReport: Codable, Sendable, Equatable {
     }
     out.append("")
     let mutants = counts.mutants
-    out.append("Mutants on those lines: \(mutants.total)")
-    out.append("  killed            \(mutants.killed)  a test failed when the code was changed")
-    out.append("  survived          \(mutants.survived)  a test entered the block it is in, and every test still passed")
-    out.append("  not reached       \(mutants.notReached)  no test entered the block it is in, or none ran its line")
-    out.append("  not determinable  \(mutants.notDeterminable)")
-    if let coverage, !coverage.read {
-      out.append("  Coverage was not read (\(coverage.whyNot ?? "no reason recorded")), so a survivor may be a change no test ran.")
-    }
-    for file in coverage?.filesNotUsed ?? [] {
-      out.append("  Coverage of \(file.path) was not used: \(file.why).")
-    }
-    if mutants.testedButNotReported > 0 {
-      out.append(
-        "  (\(mutants.testedButNotReported) more were tested that start on a line that did not change, and are not reported)"
-      )
+    // With nothing judged and nothing listed, noughts would read as the count of a list that was made.
+    if status == .judged || mutants.total > 0 {
+      out.append("Mutants on those lines: \(mutants.total)")
+      out.append("  killed            \(mutants.killed)  a test failed when the code was changed")
+      out.append("  survived          \(mutants.survived)  a test entered the block it is in, and every test still passed")
+      out.append("  not reached       \(mutants.notReached)  no test entered the block it is in, or none ran its line")
+      out.append("  not determinable  \(mutants.notDeterminable)")
+      if let coverage, !coverage.read {
+        out.append("  Coverage was not read (\(coverage.whyNot ?? "no reason recorded")), so a survivor may be a change no test ran.")
+      }
+      for file in coverage?.filesNotUsed ?? [] {
+        out.append("  Coverage of \(file.path) was not used: \(file.why).")
+      }
+      if mutants.testedButNotReported > 0 {
+        out.append(
+          "  (\(mutants.testedButNotReported) more were tested at a line that did not change, and are not reported)"
+        )
+      }
     }
 
     func list(_ title: String, _ verdict: Verdict) {
@@ -193,7 +238,8 @@ public struct MutantsReport: Codable, Sendable, Equatable {
       for file in files {
         for line in file.lines {
           for mutant in line.mutants where mutant.verdict == verdict {
-            var row = "  \(file.path):\(line.line):\(mutant.column)  \(mutant.before) → \(mutant.after)"
+            let lines = mutant.startsOn.map { ", lines \($0.line) to \(line.line)" } ?? ""
+            var row = "  \(file.path):\(line.line):\(mutant.column)\(lines)  \(mutant.before) → \(mutant.after)"
             if let detail = mutant.detail { row += "\n      \(detail)" }
             rows.append(row)
           }
@@ -220,9 +266,11 @@ public struct MutantsReport: Codable, Sendable, Equatable {
         }
       }
     }
-    for (index, attempt) in attempts.enumerated() where attempt.ended != "ran" && attempt.ended != "noMutants" {
+    for (index, attempt) in attempts.enumerated() where !["ran", "noMutants", "timeLimit"].contains(attempt.ended) {
       out.append("")
-      out.append("Attempt \(index + 1) ended with \(attempt.ended): \(attempt.detail ?? "")")
+      // What ended the last attempt can be the reason that nothing was judged, which is given above.
+      let isAbove = status == .nothingJudged && attempt.detail != nil && attempt.detail == reason
+      out.append("Attempt \(index + 1) ended with \(attempt.ended)" + (isAbove ? ", for the reason above." : ": \(attempt.detail ?? "")"))
     }
     return out.joined(separator: "\n") + "\n"
   }

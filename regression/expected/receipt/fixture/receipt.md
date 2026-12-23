@@ -1,5 +1,19 @@
 # Receipt for `babd11258`, against `30bf5dbe3`
 
+**No test noticed 5 of the 17 small changes listed, on 4 of the 33 changed lines counted in Swift source files:**
+
+- `Sources/Lib/Lib.swift:5` `a.value < b.value`
+  - `<` to `<=`: no test fails; with nothing changed, code on this line ran
+- `Sources/Lib/Lib.swift:16` `while i < n {`
+  - `<` to `!=`: no test fails; with nothing changed, code on this line ran
+- `Sources/Lib/Lib.swift:23` `x + 1`
+  - `x + 1` to `0`: no test enters the block this is in
+  - `+` to `-`: no test enters the block this is in
+- `Sources/Lib/Lib.swift:32` `n - 1`
+  - `n - 1` to `0`: no test fails; with nothing changed, code on this line ran
+
+A change no test noticed is not proof of a missing test. Some changes cannot alter what the code does. 5 of the 17 are not determinable.
+
 No test arguments were given.
 
 ## Without the change
@@ -8,15 +22,12 @@ No test arguments were given.
 
 - `Tests/LibSwiftTests/LibSwiftTests.swift:3: cannot find 'total' in scope`
 
-Files of the change undone for this: 1 of 4. The others are tests and manifests, and were kept.
+Files of the change undone for this: 1 of 4. The others are tests, and were kept.
 
 ## With a small change on each changed line
 
-33 lines were added or changed in source files:
-
-- 5 of 33 are blank or a comment;
-- for 20 of 33 no small change was listed, which says nothing about their tests;
-- for 8 of 33 small changes were listed, 17 in all, to see whether a test fails.
+33 changed lines are in Swift files of library, executable and macro targets: 5 of 33 are blank or start with `//`; 20 of 33 are other lines with no
+small change listed, which says nothing about their tests; 8 of 33 have small changes listed, 17 in all. Not counted: 15 lines in test files.
 
 | Of those 8 of 33 lines | Lines |
 |---|---|
@@ -29,20 +40,6 @@ Files of the change undone for this: 1 of 4. The others are tests and manifests,
 | a test caught it | 7 of 17 |
 | no test noticed it | 5 of 17 |
 | not determinable | 5 of 17 |
-
-**No test noticed some change on 4 of 8 lines:**
-
-- `Sources/Lib/Lib.swift:5` `a.value < b.value`
-  - `<` to `<=`: no test fails; with nothing changed, code on this line ran
-- `Sources/Lib/Lib.swift:16` `while i < n {`
-  - `<` to `!=`: no test fails; with nothing changed, code on this line ran
-- `Sources/Lib/Lib.swift:23` `x + 1`
-  - `x + 1` to `0`: no test enters the block this is in
-  - `+` to `-`: no test enters the block this is in
-- `Sources/Lib/Lib.swift:32` `n - 1`
-  - `n - 1` to `0`: no test fails; with nothing changed, code on this line ran
-
-A change no test noticed is not proof of a missing test. Some changes cannot alter what the code does.
 
 **Not determinable on 2 of 8 lines:**
 

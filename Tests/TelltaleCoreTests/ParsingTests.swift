@@ -63,6 +63,31 @@ import Testing
       + "--- a/B.swift\n+++ b/B.swift\n@@ -0,0 +1 @@\n+b\n"
     #expect(try Diff.changedSwiftLines(inUnifiedDiff: diff) == ["A.swift": [1, 2], "B.swift": [1]])
   }
+
+  @Test func aDiffWhoseHunksDoNotHoldWhatTheySayIsRefused() throws {
+    let file = "--- a/A.swift\n+++ b/A.swift\n"
+    for hunk in [
+      "@@ -1 +1,2 @@\n-a\n+b\n",  // cut off
+      "@@ -1 +1,2 @@\n-a\n+b",
+      "@@ -1 +1 @@",
+      "@@ -1 +1 @@\n",
+      "@@ -1,2 +1 @@\n-a\n+b\n+c\n-d\n",  // more on one side, and less on the other
+      "@@ -1 +1,2 @@\n-a\n-c\n+b\n+d\n@@ -8 +9 @@\n-c\n+d\n",  // more on one side, and then a hunk that is right
+      "@@ -1 +1 @@\n-a\n+b\n+c\n",  // more than it says
+      "@@ -1 +1 @@\n-a\n+b\n-c\n",
+      "@@ -1 +1 @@\n-a\n+b\n c\n",
+      "@@ -1 +1,2 @@\n-a\n+b\n@@ -8 +9 @@\n-c\n+d\n",  // another hunk where a line is to be
+      "@@ -1 +1 @@\n-a\nb\n+b\n",
+      "@@ 1 @@\n+b\n",
+    ] {
+      #expect(throws: Diff.Unreadable.self, "\(hunk)") { try Diff.changedSwiftLines(inUnifiedDiff: file + hunk) }
+    }
+    // A file with no line feed at its end, and an empty line of context that has lost its space.
+    let without = "\n\\ No newline at end of file"
+    #expect(try Diff.changedSwiftLines(inUnifiedDiff: file + "@@ -1 +1 @@\n-a" + without + "\n+b" + without + "\n") == ["A.swift": [1]])
+    #expect(try Diff.changedSwiftLines(inUnifiedDiff: file + "@@ -1,2 +1,2 @@\n\n-a\n+b\n") == ["A.swift": [2]])
+    #expect(try Diff.changedSwiftLines(inUnifiedDiff: "") == [:])
+  }
 }
 
 @Suite struct DiffScopeTests {
@@ -82,6 +107,28 @@ import Testing
     #expect(layout.kind(of: "Sources/Lib/Top.swift") == .source)
     #expect(layout.kind(of: "Tests/T/T.swift") == .test)
     #expect(layout.kind(of: "Package.swift") == .other)
+  }
+
+  @Test func aFileWhoseNameStartsWithAMarkIsInItsFolder() throws {
+    // By characters the mark joins the slash before it, and the path does not start with the folder and a slash.
+    let name = "\u{301}a.swift"
+    let layout = try PackageLayout(
+      describeJSON: Data(
+        #"""
+        {"path":"/p","targets":[
+        {"name":"Lib","type":"library","path":"Sources/Lib","sources":["Lib.swift","Kept/\#(name)"],
+        "resources":[{"path":"/p/Sources/Lib/Kept","rule":{"copy":{}}},{"path":"/p/\#(name)","rule":{"copy":{}}}]},
+        {"name":"T","type":"test","path":"Tests/T","sources":["T.swift"]}]}
+        """#.utf8))
+    #expect(layout.ownership(of: "Sources/Lib/\(name)", removed: true) == .notTests)
+    #expect(layout.target(of: "Sources/Lib/\(name)")?.name == "Lib")
+    #expect(layout.testTarget(of: "Tests/T/\(name)")?.name == "T")
+    // A resource, by itself at the package's root and in a folder.
+    #expect(layout.ownership(of: name) == .notTests)
+    #expect(!layout.isCodeAlone("Sources/Lib/Kept/\(name)") && layout.isCodeAlone("Sources/Lib/Lib.swift"))
+    // A folder whose name only starts the same is another, and two spellings of one name are one.
+    #expect(layout.ownership(of: "Sources/Lib\u{301}/a.swift") == .noTarget && layout.ownership(of: "Sources/Library/a.swift") == .noTarget)
+    #expect(PackageLayout.isInside("Sources/e\u{301}/a.swift", "Sources/\u{E9}") && !PackageLayout.isInside("Sources/Lib", "Sources/Lib"))
   }
 
   @Test func aFileThatIsNotSwiftIsLeftOut() throws {

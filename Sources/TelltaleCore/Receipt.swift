@@ -16,11 +16,21 @@ public struct Receipt: Codable, Sendable, Equatable {
     public var reason: String?
     public var tests: FailBeforeReport.Tests
     public var filesUndone: Int
-    /// Tests and manifests, which are kept as the change has them.
+    /// Tests and manifests, which are kept as the change has them. Where the check ended before it had sorted the
+    /// change's files, these are the ones it is known to have kept (`FailBeforeReport.filesKept`).
     public var filesKept: Int
     /// Files of the change that are no target's. They are kept too, since what they are for is not known.
     public var filesKeptOfNoTarget: [String]
     public var buildErrors: [String]
+    /// The paths of the files counted in `filesKept`, for the summary. They are not written: `fail-before.json` has them,
+    /// and a receipt read from its file has none.
+    var manifestsKept: [String] = []
+    var testsKept: [String] = []
+
+    /// Every field but those two.
+    enum CodingKeys: String, CodingKey {
+      case result, reason, tests, filesUndone, filesKept, filesKeptOfNoTarget, buildErrors
+    }
   }
 
   /// One change tried on a line, and what came of it.
@@ -33,6 +43,8 @@ public struct Receipt: Codable, Sendable, Equatable {
     public var detail: String?
     public var blockEntered: Bool?
     public var ranInBaseline: Bool?
+    /// Where a removed call starts, if that is on an earlier line than the one it is listed under.
+    public var startsOn: MutantsReport.Start?
   }
 
   public struct Line: Codable, Sendable, Equatable {
@@ -77,6 +89,23 @@ public struct Receipt: Codable, Sendable, Equatable {
     public var proven: [Place]
     public var unnoticed: [Line]
     public var notDeterminable: [Line]
+    /// True where the check judged, a line changed in a source file, and nothing was built and no test was
+    /// run, since there was no small change to try. Absent otherwise. A change with no line in such a file
+    /// is told by `lines.changed`, and a check that judged nothing gives its reason.
+    public var noTestRun: Bool?
+    /// True where the check ended before it was known which of the changed lines are of source files. Every count
+    /// of lines is then 0 for want of an answer. Absent otherwise.
+    public var linesNotCounted: Bool?
+    /// Changed lines that are not among `lines`: those in test files, and those in Swift files that are neither, such
+    /// as a manifest, a plugin's file or one of no target. For the summary, and not written: `mutants.json` has them,
+    /// and a receipt read from its file has none.
+    var inTestFiles = 0
+    var inOtherSwiftFiles = 0
+
+    /// Every field but those two.
+    enum CodingKeys: String, CodingKey {
+      case judged, reason, lines, mutants, coverageRead, proven, unnoticed, notDeterminable, noTestRun, linesNotCounted
+    }
   }
 
   /// `/0` had, of the check without the change, the tests cut short and the tests not run.
@@ -149,7 +178,9 @@ public struct Receipt: Codable, Sendable, Equatable {
       WithoutTheChange(
         result: $0.result, reason: $0.reason, tests: $0.tests, filesUndone: $0.filesPutBack.count + $0.filesRemoved.count,
         filesKept: $0.filesKept.filter { $0.why != "noTarget" }.count,
-        filesKeptOfNoTarget: $0.filesKept.filter { $0.why == "noTarget" }.map(\.path).sorted(), buildErrors: $0.buildErrors)
+        filesKeptOfNoTarget: $0.filesKept.filter { $0.why == "noTarget" }.map(\.path).sorted(), buildErrors: $0.buildErrors,
+        manifestsKept: $0.filesKept.filter { $0.why == "manifest" }.map(\.path),
+        testsKept: $0.filesKept.filter { $0.why != "manifest" && $0.why != "noTarget" }.map(\.path))
     }
     withEachLineChanged = try mutants.map(Self.lines(of:))
   }
@@ -169,12 +200,19 @@ public struct Receipt: Codable, Sendable, Equatable {
         guard !line.mutants.isEmpty else {
           throw Mismatch(description: "the mutants output lists \(file.path):\(line.line) with no mutant on it")
         }
-        for mutant in line.mutants { tally[mutant.verdict, default: 0] += 1 }
+        for mutant in line.mutants {
+          tally[mutant.verdict, default: 0] += 1
+          if let start = mutant.startsOn, start.line < 1 || start.line >= line.line {
+            throw Mismatch(
+              description: "the mutants output has a change listed at \(file.path):\(line.line) that starts on line \(start.line), "
+                + "which is no line above it")
+          }
+        }
         // Every change a test did not catch is listed with its line, whichever list the line is in.
         let notCaught = line.mutants.filter { $0.verdict != .killed }.map {
           Change(
             column: $0.column, before: $0.before, after: $0.after, verdict: $0.verdict, reason: $0.reason,
-            detail: $0.detail, blockEntered: $0.blockEntered, ranInBaseline: $0.ranInBaseline)
+            detail: $0.detail, blockEntered: $0.blockEntered, ranInBaseline: $0.ranInBaseline, startsOn: $0.startsOn)
         }
         // A line is as its worst change: unnoticed before not determinable, and that before proven.
         if notCaught.contains(where: { $0.verdict == .survived || $0.verdict == .notReached }) {
@@ -194,7 +232,8 @@ public struct Receipt: Codable, Sendable, Equatable {
     // No count is under nothing or over what a file can hold of lines, so the sums below cannot overflow.
     let all = [
       lines.changed, lines.blankOrComment, lines.withoutMutants, lines.withMutants, counts.total, counts.killed, counts.survived,
-      counts.notReached, counts.notDeterminable, counts.testedButNotReported,
+      counts.notReached, counts.notDeterminable, counts.testedButNotReported, report.counts.lines.changedInTestFiles,
+      report.counts.lines.changedInOtherSwiftFiles,
     ]
     guard all.allSatisfy({ (0...1_000_000_000).contains($0) }) else {
       throw Mismatch(description: "the mutants output has a count that is no count of lines or of mutants")
@@ -205,9 +244,26 @@ public struct Receipt: Codable, Sendable, Equatable {
       tally[.notReached, default: 0] == counts.notReached, tally[.notDeterminable, default: 0] == counts.notDeterminable,
       counts.killed + counts.survived + counts.notReached + counts.notDeterminable == counts.total
     else { throw Mismatch(description: "the mutants output's counts are not what its lines and mutants add up to") }
+    // What the check never writes, and what a receipt would say of it could not all be true.
+    if report.status == .judged && report.nothingWasBuilt && counts.total + counts.testedButNotReported > 0 {
+      throw Mismatch(description: "the mutants output has small changes listed or tried, and says that nothing was built for them")
+    }
+    if report.status == .nothingJudged && counts.notDeterminable != counts.total {
+      throw Mismatch(description: "the mutants output has a result for a small change, and says that none was judged")
+    }
+    // The check counts those only once what it tried has been judged.
+    if report.status == .nothingJudged && counts.testedButNotReported > 0 {
+      throw Mismatch(description: "the mutants output has small changes tried on other lines, and says that none was judged")
+    }
+    if report.linesNotCounted == true && (report.status == .judged || report.counts != .init() || !report.files.isEmpty) {
+      throw Mismatch(description: "the mutants output says that its lines were not counted, and has a result, a count or a file")
+    }
     return WithEachLineChanged(
       judged: report.status == .judged, reason: report.reason, lines: lines, mutants: counts,
-      coverageRead: report.coverage?.read ?? false, proven: proven, unnoticed: unnoticed, notDeterminable: notDeterminable)
+      coverageRead: report.coverage?.read ?? false, proven: proven, unnoticed: unnoticed, notDeterminable: notDeterminable,
+      noTestRun: report.status == .judged && report.nothingWasBuilt && lines.changed > 0 ? true : nil,
+      linesNotCounted: report.linesNotCounted == true ? true : nil, inTestFiles: report.counts.lines.changedInTestFiles,
+      inOtherSwiftFiles: report.counts.lines.changedInOtherSwiftFiles)
   }
 
   public func json() throws -> Data {
@@ -223,10 +279,42 @@ extension Receipt {
   /// How many lines of a list the summary shows before it says how many more there are.
   static let shown = 20
 
-  /// What the summary says of the check that changes lines, for a change with no line in a source file.
+  /// How many changes of one line a list shows before it says how many more there are.
+  static let shownOfALine = 5
+
+  /// How many bytes the list that comes first may take, so that what follows it has room where a summary is cut at a
+  /// length, as a comment on a pull request is (`action/comment.sh`).
+  static let leadBytes = 30_000
+
+  /// What the summary says of the check that changes lines, for a change with no line that it counts.
   static let noSourceLine =
-    "No line was added or changed in a source file, so there was no line to try a small change on, and this check, which "
-    + "looks at source lines only, says nothing of the other files of the change."
+    "No line was added or changed in a Swift file of a library, executable or macro target, so there was no line to try a small "
+    + "change on, and this check says nothing of the change."
+
+  /// What the check that changes lines does not count of a change, for where no small change is listed or no line is
+  /// counted. All of it is said there, each number where it is not 0: a line that was only removed, or a file of
+  /// another language, is in no count, and the receipt could read as if nothing of the kind had changed. Nil where the
+  /// lines were not counted at all.
+  private static func allNotCounted(_ check: WithEachLineChanged) -> String? {
+    if check.linesNotCounted == true { return nil }
+    let (tests, others) = (check.inTestFiles, check.inOtherSwiftFiles)
+    func lines(_ count: Int) -> String { "\(count) changed \(word(count, "line", "lines"))" }
+    var what = ["lines that were only removed", "files that are not Swift"]
+    if tests > 0 { what.append("\(lines(tests)) in test files") }
+    if others > 0 { what.append((tests > 0 ? "\(others)" : lines(others)) + " " + inOthers) }
+    return "Not counted: " + what.dropLast().joined(separator: ", ") + ", and " + what[what.count - 1] + "."
+  }
+
+  /// The changed lines of Swift files that are not counted, each number where it is not 0, for the paragraph on how the
+  /// changed lines divide. Nil if there is none.
+  private static func linesNotCounted(_ check: WithEachLineChanged) -> String? {
+    let (tests, others) = (check.inTestFiles, check.inOtherSwiftFiles)
+    func lines(_ count: Int) -> String { "\(count) \(word(count, "line", "lines"))" }
+    if others == 0 { return tests == 0 ? nil : "Not counted: \(lines(tests)) in test files." }
+    return "Not counted: " + (tests == 0 ? lines(others) : "\(lines(tests)) in test files, and \(others)") + " " + inOthers + "."
+  }
+
+  private static let inOthers = "in other Swift files, such as a manifest, a plugin's file or one of no target"
 
   /// Text that is not the receipt's own, as a Markdown code span: a line of
   /// the project, a file's name, a test's name, a message of the compiler or
@@ -234,14 +322,16 @@ extension Receipt {
   /// written by the party being reviewed, so none of it may be read as
   /// Markdown. In a code span nothing is: no link, heading, image, HTML or
   /// mention. A line break, a control character or a control of direction
-  /// becomes a space, the text is cut to a length, and the span is fenced
-  /// with more backticks than the text holds in a row.
+  /// becomes a space, long runs of backticks are shortened, the text is cut
+  /// to a length, and the span is fenced with more backticks than the text
+  /// holds in a row.
   static func code(_ text: String, atMost limit: Int = 90) -> String {
     var plain = String(
       text.map { character in
         character.isNewline || turnsText(character)
           || character.unicodeScalars.contains { $0.properties.generalCategory == .control } ? " " : character
       })
+    plain = shortened(plain)
     if plain.count > limit { plain = plain.prefix(limit - 1) + "…" }
     if plain.allSatisfy({ $0 == " " }) { return "(nothing)" }
     // Backticks are counted as Markdown reads them, one Unicode scalar each. A Swift character is not one: a
@@ -276,10 +366,27 @@ extension Receipt {
     character.unicodeScalars.contains { directionControls.contains($0) }
   }
 
-  /// Recorded text with each line break and control of direction made a space,
-  /// as `quoted` and `reasonLine` take it before they cut it into words.
+  /// How many backticks in a row are shown of recorded text.
+  static let longestRun = 8
+
+  /// Text with each longer run of backticks cut to `longestRun` and "…", so
+  /// that the fence of its code span stays short. They are counted as `code`
+  /// counts them for the fence, one Unicode scalar each.
+  static func shortened(_ text: String) -> String {
+    var out = String.UnicodeScalarView()
+    var run = 0
+    for scalar in text.unicodeScalars {
+      run = scalar == "`" ? run + 1 : 0
+      if run <= longestRun { out.append(scalar) } else if run == longestRun + 1 { out.append("…") }
+    }
+    return String(out)
+  }
+
+  /// Recorded text with each line break and control of direction made a space
+  /// and long runs of backticks shortened, as `quoted` and `reasonLine` take it
+  /// before they cut it into words.
   static func flattened(_ text: String) -> String {
-    String(text.map { $0.isNewline || turnsText($0) ? " " : $0 })
+    shortened(String(text.map { $0.isNewline || turnsText($0) ? " " : $0 }))
   }
 
   /// A message of a check or of the compiler, as code spans: one if it is
@@ -379,12 +486,27 @@ extension Receipt {
     return out + [row]
   }
 
-  private static func some<T>(_ items: [T], of total: Int, _ line: (T) -> [String]) -> [String] {
-    var out = items.prefix(shown).flatMap(line)
-    if items.count > shown {
-      out.append("- and \(items.count - shown) more of these \(items.count) lines, in " + code("receipt.json"))
+  /// The items of a list of lines: as many as are shown, and at the end how many more there are. With a limit in bytes,
+  /// they are taken while they fit with that end, each whole, and are counted as they are written, with their line ends.
+  private static func some<T>(_ items: [T], within limit: Int = .max, _ line: (T) -> [String]) -> [String] {
+    func bytes(_ rows: [String]) -> Int { rows.flatMap { wrapped($0) }.reduce(0) { $0 + $1.utf8.count + 1 } }
+    func end(after taken: Int) -> [String] {
+      if taken == items.count { return [] }
+      let whole = "\(items.count) \(word(items.count, "line", "lines"))"
+      return [
+        (taken == 0 ? "- the \(whole) \(word(items.count, "is", "are"))" : "- and \(items.count - taken) more of these \(whole),") + " in "
+          + code("receipt.json")
+      ]
     }
-    return out
+    var (out, taken, size): ([String], Int, Int) = ([], 0, 0)
+    for item in items.prefix(shown) {
+      let rows = line(item)
+      size += bytes(rows)
+      if size + bytes(end(after: taken + 1)) > limit { break }
+      out += rows
+      taken += 1
+    }
+    return out + end(after: taken)
   }
 
   private static func names(_ tests: [String]) -> [String] {
@@ -393,151 +515,299 @@ extension Receipt {
     return out
   }
 
-  /// A summary for a reviewer, in Markdown, meant to fit on one screen.
+  /// A line no test caught every change of, with what is known of each such change, or without it where a heading gives it.
+  /// A removed call that starts further up is an item of its own, with the line it starts on: the text of the line it
+  /// ends on, often a brace alone, does not say what was removed. Where there are more changes than are shown, those no
+  /// test noticed come before those that are not determinable, and the last row says how many more there are.
+  private static func listed(_ line: Line, saying: Bool = true) -> [String] {
+    let place = "- " + code("\(line.path):\(line.line)", atMost: 120)
+    func item(_ one: Change) -> String { "  - " + change(one.before, one.after) + (saying ? ": " + said(of: one) : "") }
+    let all = line.changes.count
+    var changes = line.changes
+    if all > shownOfALine {
+      let first = changes.filter { $0.verdict != .notDeterminable } + changes.filter { $0.verdict == .notDeterminable }
+      changes = Array(first.prefix(shownOfALine))
+    }
+    let here = changes.filter { $0.startsOn == nil }
+    return (here.isEmpty ? [] : [place + " " + code(line.text)] + here.map(item))
+      + changes.flatMap { one in
+        one.startsOn.map { [place + ", lines \($0.line) to \(line.line): " + code($0.text), item(one)] } ?? []
+      }
+      + (all > changes.count ? ["  - and \(all - changes.count) more of these \(all) on this line, in " + code("receipt.json")] : [])
+  }
+
+  /// Files by name, each cut short: so many at most, and then how many more there are.
+  private static func files(_ paths: [String], atMost most: Int) -> String {
+    paths.prefix(most).map { code($0, atMost: 60) }.joined(separator: " ")
+      + (paths.count > most ? " and \(paths.count - most) more of these \(paths.count)" : "")
+  }
+
+  /// The manifests that were kept, by name.
+  private static func manifests(_ paths: [String]) -> String {
+    word(paths.count, "the manifest ", "the manifests ") + files(paths, atMost: 5)
+  }
+
+  /// The word that goes with a count: the first for one, and the second for any other.
+  private static func word(_ count: Int, _ one: String, _ many: String) -> String { count == 1 ? one : many }
+
+  /// How many of a whole, with the whole's name: "2 of the 4 lines", and "the 1 line" where the whole is one.
+  private static func share(_ count: Int, of total: Int, _ one: String, _ many: String) -> String {
+    count == 1 && total == 1 ? "the 1 \(one)" : "\(count) of the \(total) \(word(total, one, many))"
+  }
+
+  /// A summary for a reviewer, in Markdown, meant to fit on one screen. What a reviewer can act on comes first: the
+  /// changes no test noticed, or why there are none to show. Then each check has its own part.
   public func markdown() -> String {
     var out = ["# Receipt for " + Self.code(String(commit.prefix(9))) + ", against " + Self.code(String(mergeBase.prefix(9))), ""]
+    out += lead() + [""]
     out.append(
       testArguments.isEmpty
         ? "No test arguments were given."
         : "Test arguments given: " + testArguments.map { Self.code($0, atMost: 130) }.joined(separator: " "))
-    out.append("")
+    out += ["", "## Without the change", ""] + partWithoutTheChange()
+    // The lead may have said all there is, and then there is no heading with nothing under it.
+    let part = partWithEachLineChanged()
+    if !part.isEmpty { out += ["", "## With a small change on each changed line", ""] + part }
+    return out.flatMap { Self.wrapped($0) }.joined(separator: "\n") + "\n"
+  }
 
-    out.append("## Without the change")
-    out.append("")
-    if let check = withoutTheChange {
-      let tests = check.tests
-      let passed = "With the change, \(tests.passedWithTheChange) of \(tests.withTheChange) tests pass."
-      switch check.result {
-      case .testsNotice:
-        out.append("**Tests fail without the change.** \(passed) Without it, of those \(tests.passedWithTheChange) by name:")
-        out.append("")
-        out.append("- \(tests.failWithoutIt.count) \(tests.failWithoutIt.count == 1 ? "fails" : "fail")" + (tests.failWithoutIt.isEmpty ? "" : ":"))
-        out += Self.names(tests.failWithoutIt)
-        out.append(
-          "- \(tests.notReportedWithoutIt) \(tests.notReportedWithoutIt == 1 ? "is" : "are") in no report of the tests, "
-            + "which shows nothing either way")
-      case .noTestNotices:
-        out.append("**No test fails without the change.** \(passed) Without it, every one of them is reported again and none failed.")
-      case .doesNotBuildWithoutIt:
-        out.append("**Not shown this way.** Without the change the tests do not build, so none of them can say anything:")
-        out.append("")
-        out += check.buildErrors.prefix(3).map { "- " + Self.code($0, atMost: 140) }
-      case .notDeterminable:
-        out.append(Self.reasonLine("**Not determinable.** ", check.reason ?? "no reason was recorded"))
-      }
-      // Files that are no target's are kept and named, whatever the result: two at most, each cut short.
-      let apart = check.filesKeptOfNoTarget
-      let named =
-        apart.prefix(2).map { Self.code($0, atMost: 60) }.joined(separator: " ")
-        + (apart.count > 2 ? " and \(apart.count - 2) more of these \(apart.count)" : "")
-      let explained =
-        "A file that is no target's is not undone, since what it is for is not known. If the code reads it, that part of the "
-        + "change was not tried."
-      if check.result != .notDeterminable {
-        out.append("")
-        let files = "Files of the change undone for this: \(check.filesUndone) of \(check.filesUndone + check.filesKept + apart.count). "
-        if apart.isEmpty {
-          out.append(files + "The others are tests and manifests, and were kept.")
-        } else {
-          out.append(
-            files + "Kept: \(check.filesKept) of them as tests or manifests, and \(apart.count) as no target's: \(named). \(explained)")
-        }
-      } else if !apart.isEmpty {
-        out.append("")
-        out.append("\(apart.count) of the files of the change \(apart.count == 1 ? "is" : "are") no target's: \(named). \(explained)")
-      }
-    } else {
-      out.append("Not run.")
-    }
-    out.append("")
-
-    out.append("## With a small change on each changed line")
-    out.append("")
+  /// What the check that changes lines came to, in one of the forms below. Only where some change was judged is
+  /// anything said of what a test did. The other forms say why there is nothing to say, and none of them may read as
+  /// if a test had passed.
+  private func lead() -> [String] {
     guard let check = withEachLineChanged else {
-      out.append("Not run.")
-      return out.flatMap { Self.wrapped($0) }.joined(separator: "\n") + "\n"
-    }
-    if !check.judged {
-      out.append(Self.reasonLine("**Nothing was judged.** ", check.reason ?? "no reason was recorded"))
-      out.append("")
+      return ["**Whether a test would notice a small change to a changed line was not looked at:** that check was not run."]
     }
     let (lines, mutants) = (check.lines, check.mutants)
-    // With no such line there is nothing to count, and a list and two tables of noughts say less than this.
-    guard lines.changed > 0 else {
-      out.append(Self.noSourceLine)
-      return out.flatMap { Self.wrapped($0) }.joined(separator: "\n") + "\n"
+    let unknown =
+      mutants.notDeterminable == 0
+      ? "" : " \(mutants.notDeterminable) of the \(mutants.total) \(Self.word(mutants.notDeterminable, "is", "are")) not determinable."
+    func changes(_ count: Int) -> String { Self.share(count, of: mutants.total, "small change listed", "small changes listed") }
+    let (one, many) = ("changed line counted in Swift source files", "changed lines counted in Swift source files")
+    func ofLines(_ count: Int) -> String { Self.share(count, of: lines.changed, one, many) }
+
+    // Where no small change is listed, all that is not counted is said here: without it this could read as if nothing
+    // else had changed. Elsewhere the lines that are not counted are said with how the others divide.
+    let notCounted = Self.allNotCounted(check)
+    let noLine = [([Self.noSourceLine] + [notCounted].compactMap { $0 }).joined(separator: " ")]
+
+    // Nothing was judged.
+    if !check.judged {
+      let reason = Self.reasonLine("**No small change to a changed line was judged.** ", check.reason ?? "no reason was recorded")
+      if lines.changed == 0 && check.linesNotCounted != true { return [reason, ""] + noLine }
+      return [reason] + (mutants.total == 0 ? notCounted.map { ["", $0] } ?? [] : [])
     }
-    out.append("\(lines.changed) lines were added or changed in source files:")
-    out.append("")
-    out.append("- \(lines.blankOrComment) of \(lines.changed) are blank or a comment;")
-    out.append("- for \(lines.withoutMutants) of \(lines.changed) no small change was listed, which says nothing about their tests;")
-    out.append("- for \(lines.withMutants) of \(lines.changed) small changes were listed, \(mutants.total) in all, to see whether a test fails.")
-    out.append("")
-    // With no change listed the line above has said so, and two tables of noughts would say nothing more. With every
-    // change not determinable they would give the same count twice and noughts for the rest, which one sentence says.
-    if mutants.total > 0 && mutants.notDeterminable == mutants.total {
+    // Some change was noticed by no test.
+    if !check.unnoticed.isEmpty {
+      return ["**No test noticed \(changes(mutants.survived + mutants.notReached)), on \(ofLines(lines.unnoticed)):**", ""]
+        + Self.some(check.unnoticed, within: Self.leadBytes) { Self.listed($0) }
+        + ["", "A change no test noticed is not proof of a missing test. Some changes cannot alter what the code does." + unknown]
+    }
+    // Some change was caught, and none was noticed by no test. The lines are those a change is listed for: one may have
+    // been caught on fewer of them.
+    if mutants.killed > 0 {
+      let others = lines.changed - lines.withMutants
+      return [
+        "**A test caught \(changes(mutants.killed)) for \(ofLines(lines.withMutants)).**" + unknown
+          + (others == 0 ? "" : " Nothing is said of the other \(Self.word(others, "line", "\(others) lines")).")
+      ]
+    }
+    // Changes were listed, and none gave an answer.
+    if mutants.total > 0 {
+      return [
+        (mutants.total == 1
+          ? "**The 1 small change listed gave no answer:** it is"
+          : "**None of the \(mutants.total) small changes listed gave an answer:** they are")
+          + " not determinable, on \(ofLines(lines.notDeterminable))."
+      ]
+    }
+    // No line that is counted changed.
+    if lines.changed == 0 { return noLine }
+    // No change was listed. That nothing was built for it is said below, under this check's own heading: here it could
+    // stand right above what the other check says of its runs of the tests.
+    let nothingListed =
+      lines.blankOrComment == lines.changed
+        ? "**\(Self.word(lines.changed, "The 1 \(one)", "Each of the \(lines.changed) \(many)")) is blank or starts with `//`, so no "
+          + "small change was listed, and nothing is said here of whether a test would notice one.**"
+        : "**No small change was listed on \(Self.word(lines.changed, "the 1 \(one)", "any of the \(lines.changed) \(many)")), "
+          + "so nothing is said here of whether a test would notice one.**"
+    return [([nothingListed] + [notCounted].compactMap { $0 }).joined(separator: " ")]
+  }
+
+  /// What is under the heading of the check that undoes the change.
+  private func partWithoutTheChange() -> [String] {
+    guard let check = withoutTheChange else { return ["Not run."] }
+    var out: [String] = []
+    let tests = check.tests
+    let passed =
+      "With the change, \(tests.passedWithTheChange) of \(tests.withTheChange) "
+      + Self.word(tests.withTheChange, "test", "tests") + " \(Self.word(tests.passedWithTheChange, "passes", "pass"))."
+    switch check.result {
+    case .testsNotice:
+      let those = Self.word(tests.passedWithTheChange, "that 1", "those \(tests.passedWithTheChange)")
+      out.append("**Tests fail without the change.** \(passed) Without it, of \(those) by name:")
+      out.append("")
+      out.append("- \(tests.failWithoutIt.count) \(Self.word(tests.failWithoutIt.count, "fails", "fail"))" + (tests.failWithoutIt.isEmpty ? "" : ":"))
+      out += Self.names(tests.failWithoutIt)
       out.append(
-        "None of them gave an answer: \(mutants.notDeterminable) of \(mutants.total) changes are not determinable, on "
-          + "\(lines.notDeterminable) of \(lines.withMutants) lines.")
+        "- \(tests.notReportedWithoutIt) \(Self.word(tests.notReportedWithoutIt, "is", "are")) in no report of the tests, "
+          + "which shows nothing either way")
+    case .noTestNotices:
+      out.append(
+        "**No test fails without the change.** \(passed) Without it, "
+          + Self.word(tests.passedWithTheChange, "it is reported again and did not fail.", "every one of them is reported again and none failed."))
+    case .doesNotBuildWithoutIt:
+      out.append("**Not shown this way.** Without the change the tests do not build, so none of them can say anything:")
       out.append("")
+      out += check.buildErrors.prefix(3).map { "- " + Self.code($0, atMost: 140) }
+    case .notDeterminable:
+      out.append(Self.reasonLine("**Not determinable.** ", check.reason ?? "no reason was recorded"))
+    }
+    // The files that were kept, whatever the result. Of those that are no target's two at most are named.
+    let (manifests, testFiles, apart) = (check.manifestsKept, check.testsKept, check.filesKeptOfNoTarget)
+    let named = Self.files(apart, atMost: 2)
+    let explained =
+      "A file that is no target's is not undone, since what it is for is not known. If the code reads it, that part of the "
+      + "change was not tried."
+    if check.result != .notDeterminable {
+      let all = check.filesUndone + check.filesKept + apart.count
+      var files = "Files of the change undone for this: \(check.filesUndone) of \(all)."
+      // A test that fails says so of all that was undone, and not which file or line of it the test is about.
+      if check.result == .testsNotice {
+        files += Self.word(
+          check.filesUndone,
+          " That file was undone as a whole, so this is not of each line.",
+          " They were undone together, so this is of the change as a whole, and not of each file or line.")
+      }
+      if !apart.isEmpty {
+        let parts =
+          (testFiles.isEmpty ? [] : ["\(testFiles.count) of \(all) as tests"])
+          + (manifests.isEmpty ? [] : ["\(manifests.count) of \(all) as manifests (\(Self.files(manifests, atMost: 5)))"])
+        files += " Kept: " + parts.map { $0 + ", " }.joined() + (parts.isEmpty ? "" : "and ")
+          + "\(apart.count) of \(all) as no target's: \(named). \(explained)"
+      } else if !manifests.isEmpty {
+        // A manifest that changed is always named, since nothing that changed in it was tried.
+        files += Self.word(check.filesKept, " The other was kept: ", " The others were kept: ") + Self.manifests(manifests)
+          + (testFiles.isEmpty ? "" : Self.word(testFiles.count, ", and a test", ", and tests"))
+          + ". A manifest is not undone, so what changed in it was not tried."
+      } else if !testFiles.isEmpty {
+        files += Self.word(testFiles.count, " The other is a test, and was kept.", " The others are tests, and were kept.")
+      }
+      out += ["", files]
+    } else {
+      let parts =
+        (manifests.isEmpty ? [] : [Self.manifests(manifests)])
+        + (testFiles.isEmpty ? [] : [Self.word(testFiles.count, "the test file ", "the test files ") + Self.files(testFiles, atMost: 2)])
+      if !parts.isEmpty {
+        out.append("")
+        out.append(
+          "Kept and not undone: \(parts.joined(separator: ", and ")). What changed in \(Self.word(check.filesKept, "it", "them")) is "
+            + "not judged here.")
+      }
+      if !apart.isEmpty {
+        out.append("")
+        out.append("\(apart.count) of the files of the change \(Self.word(apart.count, "is", "are")) no target's: \(named). \(explained)")
+      }
+    }
+    return out
+  }
+
+  /// What is under the heading of the check that changes lines: how the changed lines divide, the counts, and what is
+  /// not determinable. What the lead said is not said again, so that there may be nothing.
+  private func partWithEachLineChanged() -> [String] {
+    guard let check = withEachLineChanged else { return ["Not run."] }
+    let (lines, mutants) = (check.lines, check.mutants)
+    // With no such line there is nothing to count, and a list and two tables of noughts say less than the lead.
+    guard lines.changed > 0 else { return [] }
+    // Where no small change is listed, the lead has said what is not counted. Here the paragraph starts with the changed lines.
+    let notCounted = mutants.total == 0 ? nil : Self.linesNotCounted(check)
+    var paragraphs = [[([Self.divided(check)] + [notCounted].compactMap { $0 }).joined(separator: " ")]]
+
+    // With no change listed that has said so, and two tables of noughts would say nothing more. With every change not
+    // determinable they would give the same count twice and noughts for the rest, which one sentence says: the lead's
+    // where the check judged, and this one where the lead gives the reason that nothing was judged.
+    if mutants.total > 0 && mutants.notDeterminable == mutants.total {
+      if !check.judged {
+        paragraphs.append([
+          Self.word(mutants.total, "It gave no answer", "None of them gave an answer")
+            + ": \(mutants.total) of \(mutants.total) \(Self.word(mutants.total, "change is", "changes are")) not determinable, on "
+            + "\(lines.notDeterminable) of \(lines.withMutants) \(Self.word(lines.withMutants, "line", "lines"))."
+        ])
+      }
     } else if mutants.total > 0 {
-      out.append("| Of those \(lines.withMutants) of \(lines.changed) lines | Lines |")
-      out.append("|---|---|")
-      out.append("| a test caught every change listed for the line | \(lines.proven) of \(lines.withMutants) |")
-      out.append("| no test noticed some change on the line | \(lines.unnoticed) of \(lines.withMutants) |")
-      out.append("| neither, and some change is not determinable | \(lines.notDeterminable) of \(lines.withMutants) |")
-      out.append("")
-      out.append("| Of the changes listed, \(mutants.total) in all | Changes |")
-      out.append("|---|---|")
-      out.append("| a test caught it | \(mutants.killed) of \(mutants.total) |")
-      out.append("| no test noticed it | \(mutants.survived + mutants.notReached) of \(mutants.total) |")
-      out.append("| not determinable | \(mutants.notDeterminable) of \(mutants.total) |")
-      out.append("")
+      paragraphs.append([
+        "| Of those \(lines.withMutants) of \(lines.changed) lines | Lines |",
+        "|---|---|",
+        "| a test caught every change listed for the line | \(lines.proven) of \(lines.withMutants) |",
+        "| no test noticed some change on the line | \(lines.unnoticed) of \(lines.withMutants) |",
+        "| neither, and some change is not determinable | \(lines.notDeterminable) of \(lines.withMutants) |",
+      ])
+      paragraphs.append([
+        "| Of the changes listed, \(mutants.total) in all | Changes |",
+        "|---|---|",
+        "| a test caught it | \(mutants.killed) of \(mutants.total) |",
+        "| no test noticed it | \(mutants.survived + mutants.notReached) of \(mutants.total) |",
+        "| not determinable | \(mutants.notDeterminable) of \(mutants.total) |",
+      ])
     }
     if mutants.testedButNotReported > 0 {
-      let tried = mutants.total + mutants.testedButNotReported
-      out.append(
-        "\(mutants.testedButNotReported) of the \(tried) changes tried were on lines that did not change, and are not among "
-          + "these \(mutants.total) of \(tried).")
-      out.append("")
-    }
-
-    func listed(_ line: Line, saying: Bool = true) -> [String] {
-      ["- " + Self.code("\(line.path):\(line.line)", atMost: 120) + " " + Self.code(line.text)]
-        + line.changes.map { "  - " + Self.change($0.before, $0.after) + (saying ? ": " + Self.said(of: $0) : "") }
-    }
-    if !check.unnoticed.isEmpty {
-      out.append("**No test noticed some change on \(check.unnoticed.count) of \(lines.withMutants) lines:**")
-      out.append("")
-      out += Self.some(check.unnoticed, of: lines.withMutants) { listed($0) }
-      out.append("")
-      out.append("A change no test noticed is not proof of a missing test. Some changes cannot alter what the code does.")
-      out.append("")
+      let (elsewhere, tried) = (mutants.testedButNotReported, mutants.total + mutants.testedButNotReported)
+      paragraphs.append([
+        "\(elsewhere) of the \(tried) \(Self.word(tried, "change", "changes")) tried "
+          + Self.word(elsewhere, "was on a line that did not change, and is", "were on lines that did not change, and are")
+          + " not among the \(mutants.total) of \(tried) counted here."
+      ])
     }
     if !check.notDeterminable.isEmpty {
-      let heading = "**Not determinable on \(check.notDeterminable.count) of \(lines.withMutants) lines"
+      let heading =
+        "**Not determinable on \(check.notDeterminable.count) of \(lines.withMutants) \(Self.word(lines.withMutants, "line", "lines"))"
       // A reason that every change of the list has, those of lines past what is shown too, is given once with the
-      // heading, and not again for each change. If it is the reason given above for nothing judged, it is pointed to.
+      // heading, and not again for each change. If it is the reason given above for nothing judged, it is pointed to,
+      // also for one change alone, whose reason otherwise stands beside it.
       // Only a recorded reason is: a change with none is not said to share one, nor to have the one above, though the
       // words the receipt uses for "none" may be a recorded reason's too.
       let details = check.notDeterminable.flatMap(\.changes).map(\.detail)
       let recorded = details.compactMap { $0 }
-      if details.count > 1, recorded.count == details.count, Set(recorded).count == 1, let reason = recorded.first {
-        let above = check.judged ? nil : check.reason
-        out.append(
-          reason == above
-            ? heading + ", each change for the reason above:**" : Self.reasonLine(heading + ", each change for one reason:** ", reason))
-        out.append("")
-        out += Self.some(check.notDeterminable, of: lines.withMutants) { listed($0, saying: false) }
+      let shared = recorded.count == details.count && Set(recorded).count == 1 ? recorded.first : nil
+      let isAbove = !check.judged && shared == check.reason
+      if let shared, isAbove || details.count > 1 {
+        paragraphs.append([
+          isAbove
+            ? heading + Self.word(details.count, ", for the reason above:**", ", each change for the reason above:**")
+            : Self.reasonLine(heading + ", each change for one reason:** ", shared)
+        ])
+        paragraphs.append(Self.some(check.notDeterminable) { Self.listed($0, saying: false) })
       } else {
-        out.append(heading + ":**")
-        out.append("")
-        out += Self.some(check.notDeterminable, of: lines.withMutants) { listed($0) }
+        paragraphs.append([heading + ":**"])
+        paragraphs.append(Self.some(check.notDeterminable) { Self.listed($0) })
       }
-      out.append("")
     }
-    while out.last == "" { out.removeLast() }
-    return out.flatMap { Self.wrapped($0) }.joined(separator: "\n") + "\n"
+    return Array(paragraphs.joined(separator: [""]))
+  }
+
+  /// How the changed lines divide, in one paragraph: each count is of all the lines that changed. A line that is blank
+  /// or starts with `//` is told by its text alone, and is not called a comment: in a string of several lines it is none.
+  private static func divided(_ check: WithEachLineChanged) -> String {
+    let (lines, mutants) = (check.lines, check.mutants)
+    let start =
+      "\(lines.changed) \(word(lines.changed, "changed line is", "changed lines are")) in Swift files of library, "
+      + "executable and macro targets: "
+      + "\(lines.blankOrComment) of \(lines.changed) \(word(lines.blankOrComment, "is blank or starts", "are blank or start")) with `//`; "
+      + "\(lines.withoutMutants) of \(lines.changed) \(word(lines.withoutMutants, "is another line", "are other lines"))"
+    // Where nothing was judged and nothing is listed, the mutation tool may not have been asked for its list, or may
+    // have failed, so it is not said to have found nothing to change.
+    if !check.judged && mutants.total == 0 {
+      return start + ", for which no small change is given, since nothing was judged."
+    }
+    let of = "\(lines.withMutants) of \(lines.changed) \(word(lines.withMutants, "has", "have"))"
+    let last: String
+    switch mutants.total {
+    case 0, 1: last = "\(of) a small change listed."
+    default: last = "\(of) small changes listed, \(mutants.total) in all."
+    }
+    return start + " with no small change listed"
+      + (lines.withoutMutants == 0 ? "" : ", which says nothing about \(word(lines.withoutMutants, "its", "their")) tests") + "; " + last
+      + (check.noTestRun == true ? " Nothing was built for this check and no test was run." : "")
   }
 
   /// What is known of a change a test did not catch, in a reviewer's words.

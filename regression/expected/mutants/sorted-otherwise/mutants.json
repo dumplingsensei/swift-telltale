@@ -1,0 +1,109 @@
+{
+  "attempts" : [
+    {
+      "ended" : "ran",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "sameInInstrumentedBuild" : true,
+    "skipped" : 0,
+    "tests" : 1
+  },
+  "commit" : "1efa57b39b5296216cd96e5ef0c93858f2607320",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 0,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 6,
+      "changedInTestFiles" : 0,
+      "withMutants" : 1,
+      "withoutMutants" : 5
+    },
+    "mutants" : {
+      "killed" : 0,
+      "notDeterminable" : 2,
+      "notReached" : 0,
+      "survived" : 0,
+      "testedButNotReported" : 0,
+      "total" : 2
+    }
+  },
+  "coverage" : {
+    "filesNotUsed" : [
+
+    ],
+    "read" : true
+  },
+  "files" : [
+    {
+      "changedLines" : 3,
+      "lines" : [
+
+      ],
+      "linesWithoutMutants" : [
+        [
+          1,
+          3
+        ]
+      ],
+      "path" : "Sources/Extra/Extra.swift"
+    },
+    {
+      "changedLines" : 3,
+      "lines" : [
+        {
+          "line" : 5,
+          "mutants" : [
+            {
+              "after" : "0",
+              "before" : "value / 2",
+              "column" : 3,
+              "detail" : "the result does not say whether the changed code ran",
+              "mutationOperator" : "ReplaceReturnValue",
+              "ranInBaseline" : false,
+              "reason" : "unexpectedResult",
+              "verdict" : "notDeterminable"
+            },
+            {
+              "after" : "*",
+              "before" : "/",
+              "column" : 9,
+              "detail" : "the result does not say whether the changed code ran",
+              "mutationOperator" : "ChangeArithmeticOperator",
+              "ranInBaseline" : false,
+              "reason" : "unexpectedResult",
+              "verdict" : "notDeterminable"
+            }
+          ],
+          "text" : "value / 2"
+        }
+      ],
+      "linesWithoutMutants" : [
+        [
+          4,
+          4
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "path" : "Sources/Lib/Lib.swift"
+    }
+  ],
+  "mergeBase" : "e5ebc2b87434d61e46cbd435e9c81f56e95b6f4b",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+
+  ],
+  "tool" : {
+    "executableSHA256" : "<the sha256 of the mutation tool's binary>",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407",
+    "version" : "0.1.0"
+  }
+}

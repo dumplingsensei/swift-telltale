@@ -1,0 +1,172 @@
+{
+  "attempts" : [
+    {
+      "ended" : "ran",
+      "linesLeftOut" : [
+
+      ]
+    }
+  ],
+  "baseline" : {
+    "sameInInstrumentedBuild" : true,
+    "skipped" : 0,
+    "tests" : 1
+  },
+  "commit" : "0d766697b0b38d8b9a561ba5462c06b21cb7ae42",
+  "counts" : {
+    "lines" : {
+      "blankOrComment" : 2,
+      "changedInOtherSwiftFiles" : 0,
+      "changedInSourceFiles" : 12,
+      "changedInTestFiles" : 7,
+      "withMutants" : 4,
+      "withoutMutants" : 6
+    },
+    "mutants" : {
+      "killed" : 0,
+      "notDeterminable" : 0,
+      "notReached" : 0,
+      "survived" : 6,
+      "testedButNotReported" : 0,
+      "total" : 6
+    }
+  },
+  "coverage" : {
+    "filesNotUsed" : [
+
+    ],
+    "read" : true
+  },
+  "files" : [
+    {
+      "changedLines" : 12,
+      "lines" : [
+        {
+          "line" : 14,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "log.note( \"héllo\", times: 2)",
+              "blockEntered" : true,
+              "column" : 24,
+              "mutationOperator" : "RemoveSideEffects",
+              "ranInBaseline" : true,
+              "startsOn" : {
+                "line" : 13,
+                "text" : "log.note("
+              },
+              "verdict" : "survived"
+            }
+          ],
+          "text" : "\"héllo\", times: 2)"
+        },
+        {
+          "line" : 22,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "log.each(3) { log.note(\"one\", times: 1) }",
+              "blockEntered" : true,
+              "column" : 6,
+              "mutationOperator" : "RemoveSideEffects",
+              "ranInBaseline" : true,
+              "startsOn" : {
+                "line" : 20,
+                "text" : "log.each(3) {"
+              },
+              "verdict" : "survived"
+            }
+          ],
+          "text" : "}"
+        },
+        {
+          "line" : 24,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "log.note(\"two\", times: 1)",
+              "blockEntered" : true,
+              "column" : 32,
+              "mutationOperator" : "RemoveSideEffects",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            }
+          ],
+          "text" : "log.note(\"two\", times: 1)"
+        },
+        {
+          "line" : 25,
+          "mutants" : [
+            {
+              "after" : "removed line",
+              "before" : "log.note(\"three\", times: 1)",
+              "blockEntered" : true,
+              "column" : 35,
+              "mutationOperator" : "RemoveSideEffects",
+              "ranInBaseline" : true,
+              "verdict" : "survived"
+            },
+            {
+              "after" : "removed line",
+              "before" : "log.each(3) { log.note(\"two\", times: 1) log.note(\"three\", times: 1) }",
+              "blockEntered" : true,
+              "column" : 37,
+              "mutationOperator" : "RemoveSideEffects",
+              "ranInBaseline" : true,
+              "startsOn" : {
+                "line" : 23,
+                "text" : "log.each(3) {"
+              },
+              "verdict" : "survived"
+            },
+            {
+              "after" : "removed line",
+              "before" : "// Twice. log.each(2) { log.each(3) { log.note(\"one\", times: 1) } log.each(3) { log.note(\"two\", times: 1) log.note(\"three\", times: 1) } }",
+              "blockEntered" : true,
+              "column" : 38,
+              "mutationOperator" : "RemoveSideEffects",
+              "ranInBaseline" : true,
+              "startsOn" : {
+                "line" : 19,
+                "text" : "log.each(2) {"
+              },
+              "verdict" : "survived"
+            }
+          ],
+          "text" : "log.note(\"three\", times: 1) } }"
+        }
+      ],
+      "linesWithoutMutants" : [
+        [
+          15,
+          15
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          19,
+          21
+        ],
+        [
+          23,
+          23
+        ]
+      ],
+      "path" : "Sources/Lib/Lib.swift"
+    }
+  ],
+  "mergeBase" : "c4375d69472daf603b509bfed239e6bdb27c6afa",
+  "schema" : "telltale.mutants/0",
+  "status" : "judged",
+  "testArguments" : [
+
+  ],
+  "tool" : {
+    "executableSHA256" : "<the sha256 of the mutation tool's binary>",
+    "name" : "SwiftMutator",
+    "triedAgainstCommit" : "29ed9407",
+    "version" : "0.1.0"
+  }
+}
