@@ -712,3 +712,14 @@ shorter instead:
 - In that paragraph, which starts with the lines added or changed: "Not
   counted: 33 in test files, and 2 in other Swift files, such as …".
   Behind the lead it stays "33 changed lines in test files".
+
+With those three, 21 of 22 rows held and row 19 was a line longer by one
+word. Two of the sentences could also be misread: "it" as the change and
+not the file, and "4 in all. Not counted: 108" as a number of small
+changes. So, in the place of what the three points above say:
+
+- The paragraph starts "167 changed lines are in Swift files of library,
+  executable and macro targets: …", with the words the lead has.
+- It ends "Not counted: 114 lines in test files, and 2 in other Swift
+  files, such as …".
+- "That file was undone as a whole, so this is not of each line."
