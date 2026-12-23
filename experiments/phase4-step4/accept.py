@@ -729,18 +729,23 @@ class Leaves:
         # Those of the checks are in folders. Beside these are the script's own.
         self.kept = {str(path.relative_to(logs)): path for path in logs.rglob("*") if path.is_file() and path.parent != logs}
         self.copying = logs / "copying.log"
-        shutil.rmtree(folder / "work")
+        shutil.rmtree(folder / "work", ignore_errors=True)
 
     def sizes(self):
         return [path.stat().st_size for path in self.kept.values()]
 
+    def size(self, name):
+        """How long one kept file is. None if it was not kept."""
+        return self.kept[name].stat().st_size if name in self.kept else None
+
     def ends(self):
-        """The number each kept file ends with, which is its place in the plan."""
+        """The number each kept file ends with, which is its place in the plan. -1 for one that ends with none."""
         out = []
         for path in self.kept.values():
             with open(path, "rb") as file:
-                file.seek(-8, os.SEEK_END)
-                out.append(int(file.read()))
+                file.seek(-min(8, path.stat().st_size), os.SEEK_END)
+                end = file.read()
+            out.append(int(end) if re.fullmatch(rb"\d{8}", end) else -1)
         return sorted(out)
 
 
@@ -786,7 +791,7 @@ def z12(arguments):
         "both end with 0": run.status == more.status == 0,
         "112 of 612 are left out": run.said == not_all(612, 499, 1, 112), "1112 of 1612 are left out": more.said == not_all(1612, 499, 1, 1112),
         "500 of each are there, the first of them": run.ends() == more.ends() == list(range(500)),
-        "the long one is its last 5 MB": max(run.sizes()) == MOST_OF_A_FILE == run.kept["fail-before/with.log"].stat().st_size,
+        "the long one is its last 5 MB": max(run.sizes(), default=None) == MOST_OF_A_FILE == run.size("fail-before/with.log"),
         "one copy is made for each file kept": copies == [500, 500],
         "a thousand more files start no more commands": len(run.commands) == len(more.commands) > 0,
     }, [run, more])
