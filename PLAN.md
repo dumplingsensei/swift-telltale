@@ -144,12 +144,16 @@ scope and order as proposed (decisions 37 to 39). Four parts of it are
 built on the branch `phase4-step4`: an early end where there is
 nothing to judge, a receipt that leads with what no test noticed, one
 deadline for both checks with the logs always kept, and the line a
-removed call starts on. They had one review from outside, of
-correctness and not of security, and what it found is put right. Next:
-the whole set of `regression/` on another machine, the owner's reading
-of the receipt's words, the pull request and the report. The two ideas for speed wait for a machine that
-runs macOS 27, since the one the measurement ran on could not load the
-large package's tests. What an agent is to know before
+removed call starts on. They were reviewed for correctness, and then for
+what a pull request from a fork can do to them. What the second review
+found is put right (Addenda 4 and 5 of
+`experiments/phase4-step4/ACCEPTANCE.md`) but for one thing left for a
+later step: the receipt does not say that a comment in the source can
+tell the mutation tool to leave code out. Next: the whole set of
+`regression/` again on another machine, the owner's reading of the
+receipt's words, the pull request and the report. The two ideas for
+speed wait for a machine that runs macOS 27, since the one the
+measurement ran on could not load the large package's tests. What an agent is to know before
 it works here is committed, in `AGENTS.md` and `CLAUDE.md` (decision
 32). A
 README is added, and a workflow from a fork now waits for the owner's

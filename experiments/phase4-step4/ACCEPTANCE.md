@@ -723,3 +723,30 @@ changes. So, in the place of what the three points above say:
 - It ends "Not counted: 114 lines in test files, and 2 in other Swift
   files, such as …".
 - "That file was undone as a whole, so this is not of each line."
+
+**8. "Not counted" is the whole list where the lead has nothing to
+show.** The same reviewer read the changes of this addendum and found
+one more thing. Lines that were only removed, and files that are not
+Swift, are not counted either, and the receipt did not say so. With a
+test that fails, or too little time, fail-before does not say how many
+files it was to undo, and then a removed line was shown nowhere.
+
+- Where no small change is listed, or no line is counted, the lead
+  always ends: "Not counted: lines that were only removed, files that
+  are not Swift, 3 changed lines in test files, and 2 in other Swift
+  files, such as a manifest, a plugin's file or one of no target." A
+  number that is 0 is left out, and with both left out it is "Not
+  counted: lines that were only removed, and files that are not Swift."
+  It is the same behind the reason of a check that judged nothing and
+  has nothing listed. Where the lines were not counted at all, nothing
+  is said of it, as before.
+- The sentence for a change with no such line ends "…, and this check
+  says nothing of the change." It said "of the other files of the
+  change", which is not true of a line removed from a file it looks at.
+- The paragraph on how the lines divide is of changed lines, and says
+  what it said.
+- Z4 (b) holds with this: 22 of 22.
+
+**Left for a later step too.** `fail-before.json` does not name the
+files that were to be undone where the check ended before it undid them,
+so the receipt can say that they are not judged and not which they are.
