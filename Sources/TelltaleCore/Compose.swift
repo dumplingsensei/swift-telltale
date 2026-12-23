@@ -95,10 +95,11 @@ public enum Compose {
   }
 
   /// Whether a line holds nothing a mutant could be made of. A text test:
-  /// blank, or starting with `//`. A line inside a `/* */` comment is not seen.
+  /// blank, or starting with `//`, by its bytes, as `CommentsAlone` tells it. A line inside a `/* */`
+  /// comment is not seen.
   public static func isBlankOrComment(_ line: String) -> Bool {
-    let trimmed = line.drop(while: { $0 == " " || $0 == "\t" })
-    return trimmed.isEmpty || trimmed.hasPrefix("//")
+    let trimmed = line.utf8.drop(while: { $0 == UInt8(ascii: " ") || $0 == UInt8(ascii: "\t") })
+    return trimmed.isEmpty || trimmed.starts(with: "//".utf8)
   }
 
   /// Fills in the report's counts and files.

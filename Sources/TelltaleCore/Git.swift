@@ -336,9 +336,15 @@ public enum Diff {
   ///
   /// It throws for a file name git writes in quotes, which it does for a
   /// name with a quote, a backslash or a control character in it. Leaving
-  /// such a file out would be leaving its lines out of the count.
+  /// such a file out would be leaving its lines out of the count. It throws
+  /// too for a diff whose hunks do not hold as many lines as they say.
+  ///
+  /// What a line is, and where a name starts and ends, is told by bytes, as
+  /// git writes them. By characters a line whose text starts with one that
+  /// joins the one before it, as an accent does, would not start with `+`.
   public static func changedSwiftLines(inUnifiedDiff text: String) throws -> [String: [Int]] {
     let hunk = #/^@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/#
+    let otherCount = Unreadable(description: "git's diff has a hunk that does not hold as many lines as it says")
     var result: [String: [Int]] = [:]
     var file: String?
     // Lines of the current hunk still to come, on each side. They may look like headers.
@@ -347,37 +353,50 @@ public enum Diff {
     var newLine = 0
 
     // Cut at line feeds only: a line of a file with CRLF endings keeps its carriage return here.
-    for bytes in text.utf8.split(separator: UInt8(ascii: "\n"), omittingEmptySubsequences: false) {
-      let line = String(decoding: bytes, as: UTF8.self)
+    var lines = Array(text.utf8).split(separator: UInt8(ascii: "\n"), omittingEmptySubsequences: false)
+    if lines.last?.isEmpty == true { lines.removeLast() }  // what is behind the last line feed is no line
+    for line in lines {
       if oldLeft > 0 || newLeft > 0 {
         // Only a line that starts with `+` was added. A hunk with context lines, which
-        // `-U0` does not ask for, is still read line by line.
-        if line.hasPrefix("+") {
+        // `-U0` does not ask for, is still read line by line. An empty one can have lost its space.
+        switch line.first {
+        case UInt8(ascii: "+"):
           if let file { result[file, default: []].append(newLine) }
           newLine += 1
           newLeft -= 1
-        } else if line.hasPrefix("-") {
+        case UInt8(ascii: "-"):
           oldLeft -= 1
-        } else if line.hasPrefix(" ") {
+        case UInt8(ascii: " "), nil:
           newLine += 1
           newLeft -= 1
           oldLeft -= 1
+        case UInt8(ascii: "\\"): break  // the line before it has no line feed at its end
+        default: throw otherCount
         }
+        guard oldLeft >= 0, newLeft >= 0 else { throw otherCount }
         continue
       }
-      if line.hasPrefix("+++ ") {
-        var path = String(line.dropFirst(4))
-        if path.hasSuffix("\t") { path.removeLast() }  // git ends a path that holds a space with a tab
-        guard !path.hasPrefix("\"") else {
-          throw Unreadable(description: "a changed file has a name git writes in quotes, which is not supported: \(path)")
+      if line.starts(with: "+++ ".utf8) {
+        var path = line.dropFirst(4)
+        if path.last == UInt8(ascii: "\t") { path.removeLast() }  // git ends a path that holds a space with a tab
+        guard path.first != UInt8(ascii: "\"") else {
+          throw Unreadable(
+            description: "a changed file has a name git writes in quotes, which is not supported: \(String(decoding: path, as: UTF8.self))")
         }
-        file = path.hasPrefix("b/") && path.hasSuffix(".swift") ? String(path.dropFirst(2)) : nil
-      } else if let match = line.prefixMatch(of: hunk) {
+        let isSwift = path.starts(with: "b/".utf8) && path.suffix(6).elementsEqual(".swift".utf8)
+        file = isSwift ? String(decoding: path.dropFirst(2), as: UTF8.self) : nil
+      } else if line.starts(with: "@@".utf8) {
+        guard let match = String(decoding: line, as: UTF8.self).prefixMatch(of: hunk) else {
+          throw Unreadable(description: "git's diff has a hunk whose first line is not one this can read")
+        }
         oldLeft = match.1.flatMap { Int($0) } ?? 1
         newLine = Int(match.2) ?? 0
         newLeft = match.3.flatMap { Int($0) } ?? 1
+      } else if let first = line.first, "+- ".utf8.contains(first), !line.starts(with: "--- ".utf8) {
+        throw otherCount  // a line of a hunk, and that hunk has all it said it holds
       }
     }
+    guard oldLeft == 0, newLeft == 0 else { throw otherCount }
     return result
   }
 }
@@ -428,6 +447,20 @@ public struct PackageLayout: Sendable {
     case unclear
   }
 
+  /// Whether a path is in a folder. A name that starts with a character that joins the one before it, as an accent
+  /// does, joins the slash, so that by characters the path does not start with the folder and a slash. So both are cut
+  /// at the slash as a byte, and the names are compared as text, in which two spellings of one letter are the same.
+  static func isInside(_ path: String, _ folder: String) -> Bool { rest(of: path, in: folder) != nil }
+
+  /// What follows a folder and a slash in the path of something in it. Nil if the path is not in the folder.
+  static func rest(of path: String, in folder: String) -> String? {
+    let slash = UInt8(ascii: "/")
+    let names = path.utf8.split(separator: slash, omittingEmptySubsequences: false).map { String(decoding: $0, as: UTF8.self) }
+    let outer = folder.utf8.split(separator: slash, omittingEmptySubsequences: false).map { String(decoding: $0, as: UTF8.self) }
+    guard names.count > outer.count, names.starts(with: outer) else { return nil }
+    return names.dropFirst(outer.count).joined(separator: "/")
+  }
+
   private let kinds: [String: FileKind]
   private let owners: [String: Int]
   /// Folders named as resources, with the target that names them.
@@ -443,7 +476,7 @@ public struct PackageLayout: Sendable {
 
   public init(describeJSON: Data) throws {
     let description = try JSONDecoder().decode(Description.self, from: describeJSON)
-    let root = description.path.map { URL(fileURLWithPath: $0).resolvingSymlinksInPath().path + "/" }
+    let root = description.path.map { URL(fileURLWithPath: $0).resolvingSymlinksInPath().path }
     var kinds: [String: FileKind] = [:]
     var owners: [String: Int] = [:]
     var resourceFolders: [(path: String, target: Int)] = []
@@ -465,8 +498,7 @@ public struct PackageLayout: Sendable {
       // A resource is given by its place on this machine. It is a file, or a folder with all that is in it.
       for resource in target.resources ?? [] {
         let full = URL(fileURLWithPath: resource.path).resolvingSymlinksInPath().path
-        guard let root, full.hasPrefix(root) else { continue }
-        let path = String(full.dropFirst(root.count))
+        guard let root, let path = Self.rest(of: full, in: root) else { continue }
         owners[path] = index
         resourceFolders.append((path, index))
       }
@@ -493,7 +525,7 @@ public struct PackageLayout: Sendable {
   /// what reads a resource sees its comments.
   func isCodeAlone(_ path: String) -> Bool {
     codeSources.contains(path) && !hasUnplacedResource
-      && !resourceFolders.contains { path == $0.path || path.hasPrefix($0.path + "/") }
+      && !resourceFolders.contains { path == $0.path || Self.isInside(path, $0.path) }
   }
 
   /// Whose a path is. A target's source or resource is that target's. Any
@@ -511,8 +543,8 @@ public struct PackageLayout: Sendable {
   public func ownership(of path: String, removed: Bool = false) -> Ownership {
     func of(_ index: Int) -> Ownership { targets[index].isTest ? .tests(targets[index]) : .notTests }
     if let index = owners[path] { return of(index) }
-    if let resource = resourceFolders.first(where: { path.hasPrefix($0.path + "/") }) { return of(resource.target) }
-    let inside = targets.indices.filter { targets[$0].path != "." && path.hasPrefix(targets[$0].path + "/") }
+    if let resource = resourceFolders.first(where: { Self.isInside(path, $0.path) }) { return of(resource.target) }
+    let inside = targets.indices.filter { targets[$0].path != "." && Self.isInside(path, targets[$0].path) }
     if let owner = inside.max(by: { targets[$0].path.count < targets[$1].path.count }) { return of(owner) }
     let testsAtRoot = targets.contains { $0.isTest && $0.path == "." }
     if targets.contains(where: { !$0.isTest && $0.path == "." }) { return testsAtRoot ? .unclear : .notTests }
@@ -524,7 +556,7 @@ public struct PackageLayout: Sendable {
   /// its sources, and a file there that neither names is not known to be either's.
   public func target(of path: String) -> Target? {
     if let index = owners[path] { return targets[index] }
-    let inside = targets.filter { $0.path != "." && path.hasPrefix($0.path + "/") }
+    let inside = targets.filter { $0.path != "." && Self.isInside(path, $0.path) }
     return inside.count == 1 ? inside[0] : nil
   }
 

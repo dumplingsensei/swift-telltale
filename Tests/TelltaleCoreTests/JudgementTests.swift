@@ -495,6 +495,22 @@ private let logs: [String: TestLog] = [
     }
   }
 
+  @Test func aLineOrANameThatStartsWithAMarkIsStillSeen() throws {
+    // An accent joins the character before it: the `+` or the `-` of the diff, or the slash of the path.
+    let mark = "\u{301}"
+    let git = try change(
+      ["Lib/A.swift": "one\n\(mark)two\nthree\n", "Lib/B.swift": "b\n", "Lib/\(mark)C.swift": "c\n"],
+      ["Lib/A.swift": "one\n\(mark)2\n\(mark)and\nthree\nfour\n", "Lib/B.swift": "b\nb\n", "Lib/\(mark)C.swift": "c\nc\n"])
+    defer { try? FileManager.default.removeItem(at: git.directory) }
+    #expect(
+      try git.changedSwiftLines(from: "HEAD^", to: "HEAD") == ["Lib/A.swift": [2, 3, 5], "Lib/B.swift": [2], "Lib/\(mark)C.swift": [2]])
+    // The name at the root, where it joins the slash of `b/`.
+    let atRoot = try change(["\(mark)C.swift": "\(mark)c\n", "D.swift": "d\n"], ["\(mark)C.swift": "\(mark)d\n", "D.swift": "e\n"])
+    defer { try? FileManager.default.removeItem(at: atRoot.directory) }
+    #expect(try atRoot.changedSwiftLines(from: "HEAD^", to: "HEAD") == ["\(mark)C.swift": [1], "D.swift": [1]])
+    #expect(Compose.isBlankOrComment("  //\(mark) an accent") && !Compose.isBlankOrComment("\(mark)// no comment"))
+  }
+
   @Test func twoNamesThatOnlyLookTheSameAreTwoPaths() throws {
     // One letter with its accent, and a letter and an accent: other bytes, which to Swift are one text. A folder on
     // macOS cannot hold both, and a commit can.
