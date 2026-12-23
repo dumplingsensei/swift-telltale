@@ -626,3 +626,73 @@ test that it passed. It is to say why.
 - The words above change expected receipts of the set, and Addendum 4
   changes nothing else in it: no `receipt.json`, no `receipt.sarif` and
   no output of a check.
+
+## Addendum 5: what a review of those changes found
+
+Written on 2026-12-23, after a third reviewer read and tried the changes
+of Addendum 4, and before what follows is put right. It found six
+things. Five are put right here and one is not. Two sentences of item 1
+of Addendum 4 were not true as built: "a manifest that changed is always
+named", and "the names are in `fail-before.json` already". Where this
+differs from Addendum 4, this holds.
+
+**1. What was kept is known however fail-before ends.** `filesKept` was
+filled in only once the tests had passed with the change. With tests
+that fail, with too little time, or with a file that stops the sorting,
+it was empty or cut short, and the receipt named no manifest.
+
+- The manifests a change touches are told by their paths alone, so they
+  are listed before anything is copied or built, and are in the output
+  whatever comes after.
+- As soon as the files are sorted, the output has every file that is
+  kept. If a file stops the sorting, it has the manifests, also those
+  behind that file, and what was sorted before it.
+- So `fail-before.json`, and the counts of kept files in `receipt.json`,
+  change for a run that ended before its files were undone. Nothing else
+  in either does, and no result changes. Z4 reads kept outputs and holds
+  as it is. The case `failing-with` of the set has a manifest and a test
+  in its change from now on, so that the set holds this.
+
+**2. The receipt says which files its lines are counted in.** The check
+counts lines of Swift files of library, executable and macro targets. A
+build tool's plugin and a file of no target are Swift too, and "the
+changed lines of Swift source files" was not true of a change with
+those.
+
+- In the lead: "changed lines counted in Swift source files".
+- For a change with no such line: "No line was added or changed in a
+  Swift file of a library, executable or macro target, so there was no
+  line to try a small change on, …".
+- In the paragraph below: "added or changed in Swift files of library,
+  executable and macro targets: …".
+- What is not counted is given as a number wherever it is not 0: "Not
+  counted: 3 changed lines in test files, and 2 in other Swift files,
+  such as a manifest, a plugin's file or one of no target." It stands
+  right behind the lead where no small change is listed, since there the
+  lead could read as if nothing else had changed, and in the paragraph
+  below otherwise. The numbers are in `mutants.json` already, and
+  `receipt.json` does not have them.
+
+**3. The changed lines are read from git's diff by bytes.** A line whose
+text starts with a character that joins the one before it was not seen
+as added, and what followed it was counted wrongly. This is older than
+this step. A line of a hunk is told by its first byte, and a file's name
+is read the same way. A diff whose hunks do not hold as many lines as
+they say is refused, and not read as far as it goes.
+
+**4. One more output that contradicts itself is refused:** nothing
+judged, and small changes tried and not reported.
+
+**5. Not put right: the test arguments in the receipt have no limit** on
+how many are shown, and stand before the result of fail-before. They
+come from the configuration, which is read from the base branch. Only an
+output that was made up can have others, and such an output can say
+anything else as well, which the note on a fork's receipt says.
+
+**6. The record of what is left for a later step was too narrow.** A
+comment in the source can tell the mutation tool to leave out all that
+follows, one line, or one declaration. If nothing is left, the list is
+empty and the check ends early. Otherwise the lines left out are among
+the "other lines with no small change listed, which says nothing about
+their tests". In neither case does the receipt say why, and it is to say
+why.
