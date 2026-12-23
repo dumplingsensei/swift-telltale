@@ -1,7 +1,7 @@
 # Receipt for `ea3a581ef`, against `c31f42bf0`
 
-No line was added or changed in a Swift source file, so there was no line to try a small change on, and this check, which looks at such lines only,
-says nothing of the other files of the change.
+No line was added or changed in a Swift file of a library, executable or macro target, so there was no line to try a small change on, and this check,
+which looks at such lines only, says nothing of the other files of the change. Not counted: 1 changed line in test files.
 
 No test arguments were given.
 

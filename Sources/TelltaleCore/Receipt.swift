@@ -16,7 +16,8 @@ public struct Receipt: Codable, Sendable, Equatable {
     public var reason: String?
     public var tests: FailBeforeReport.Tests
     public var filesUndone: Int
-    /// Tests and manifests, which are kept as the change has them.
+    /// Tests and manifests, which are kept as the change has them. Where the check ended before it had sorted the
+    /// change's files, these are the ones it is known to have kept (`FailBeforeReport.filesKept`).
     public var filesKept: Int
     /// Files of the change that are no target's. They are kept too, since what they are for is not known.
     public var filesKeptOfNoTarget: [String]
@@ -89,12 +90,22 @@ public struct Receipt: Codable, Sendable, Equatable {
     public var unnoticed: [Line]
     public var notDeterminable: [Line]
     /// True where the check judged, a line changed in a source file, and nothing was built and no test was
-    /// run, since there was no small change to try. Absent otherwise. A change with no line in a source file
+    /// run, since there was no small change to try. Absent otherwise. A change with no line in such a file
     /// is told by `lines.changed`, and a check that judged nothing gives its reason.
     public var noTestRun: Bool?
     /// True where the check ended before it was known which of the changed lines are of source files. Every count
     /// of lines is then 0 for want of an answer. Absent otherwise.
     public var linesNotCounted: Bool?
+    /// Changed lines that are not among `lines`: those in test files, and those in Swift files that are neither, such
+    /// as a manifest, a plugin's file or one of no target. For the summary, and not written: `mutants.json` has them,
+    /// and a receipt read from its file has none.
+    var inTestFiles = 0
+    var inOtherSwiftFiles = 0
+
+    /// Every field but those two.
+    enum CodingKeys: String, CodingKey {
+      case judged, reason, lines, mutants, coverageRead, proven, unnoticed, notDeterminable, noTestRun, linesNotCounted
+    }
   }
 
   /// `/0` had, of the check without the change, the tests cut short and the tests not run.
@@ -221,7 +232,8 @@ public struct Receipt: Codable, Sendable, Equatable {
     // No count is under nothing or over what a file can hold of lines, so the sums below cannot overflow.
     let all = [
       lines.changed, lines.blankOrComment, lines.withoutMutants, lines.withMutants, counts.total, counts.killed, counts.survived,
-      counts.notReached, counts.notDeterminable, counts.testedButNotReported,
+      counts.notReached, counts.notDeterminable, counts.testedButNotReported, report.counts.lines.changedInTestFiles,
+      report.counts.lines.changedInOtherSwiftFiles,
     ]
     guard all.allSatisfy({ (0...1_000_000_000).contains($0) }) else {
       throw Mismatch(description: "the mutants output has a count that is no count of lines or of mutants")
@@ -239,6 +251,10 @@ public struct Receipt: Codable, Sendable, Equatable {
     if report.status == .nothingJudged && counts.notDeterminable != counts.total {
       throw Mismatch(description: "the mutants output has a result for a small change, and says that none was judged")
     }
+    // The check counts those only once what it tried has been judged.
+    if report.status == .nothingJudged && counts.testedButNotReported > 0 {
+      throw Mismatch(description: "the mutants output has small changes tried on other lines, and says that none was judged")
+    }
     if report.linesNotCounted == true && (report.status == .judged || report.counts != .init() || !report.files.isEmpty) {
       throw Mismatch(description: "the mutants output says that its lines were not counted, and has a result, a count or a file")
     }
@@ -246,7 +262,8 @@ public struct Receipt: Codable, Sendable, Equatable {
       judged: report.status == .judged, reason: report.reason, lines: lines, mutants: counts,
       coverageRead: report.coverage?.read ?? false, proven: proven, unnoticed: unnoticed, notDeterminable: notDeterminable,
       noTestRun: report.status == .judged && report.nothingWasBuilt && lines.changed > 0 ? true : nil,
-      linesNotCounted: report.linesNotCounted == true ? true : nil)
+      linesNotCounted: report.linesNotCounted == true ? true : nil, inTestFiles: report.counts.lines.changedInTestFiles,
+      inOtherSwiftFiles: report.counts.lines.changedInOtherSwiftFiles)
   }
 
   public func json() throws -> Data {
@@ -269,10 +286,20 @@ extension Receipt {
   /// length, as a comment on a pull request is (`action/comment.sh`).
   static let leadBytes = 30_000
 
-  /// What the summary says of the check that changes lines, for a change with no line in a Swift source file.
+  /// What the summary says of the check that changes lines, for a change with no line that it counts.
   static let noSourceLine =
-    "No line was added or changed in a Swift source file, so there was no line to try a small change on, and this check, which "
-    + "looks at such lines only, says nothing of the other files of the change."
+    "No line was added or changed in a Swift file of a library, executable or macro target, so there was no line to try a small "
+    + "change on, and this check, which looks at such lines only, says nothing of the other files of the change."
+
+  /// The changed lines of Swift files that the check that changes lines does not count, each number where it is not 0.
+  /// Without this a plugin's lines, say, would be counted nowhere, and the receipt would not show it.
+  private static func notCounted(_ check: WithEachLineChanged) -> String? {
+    let (tests, others) = (check.inTestFiles, check.inOtherSwiftFiles)
+    func lines(_ count: Int) -> String { "\(count) changed \(word(count, "line", "lines"))" }
+    let such = "in other Swift files, such as a manifest, a plugin's file or one of no target."
+    if others == 0 { return tests == 0 ? nil : "Not counted: \(lines(tests)) in test files." }
+    return "Not counted: " + (tests == 0 ? lines(others) : "\(lines(tests)) in test files, and \(others)") + " " + such
+  }
 
   /// Text that is not the receipt's own, as a Markdown code span: a line of
   /// the project, a file's name, a test's name, a message of the compiler or
@@ -541,13 +568,19 @@ extension Receipt {
       mutants.notDeterminable == 0
       ? "" : " \(mutants.notDeterminable) of the \(mutants.total) \(Self.word(mutants.notDeterminable, "is", "are")) not determinable."
     func changes(_ count: Int) -> String { Self.share(count, of: mutants.total, "small change listed", "small changes listed") }
-    let (one, many) = ("changed line of a Swift source file", "changed lines of Swift source files")
+    let (one, many) = ("changed line counted in Swift source files", "changed lines counted in Swift source files")
     func ofLines(_ count: Int) -> String { Self.share(count, of: lines.changed, one, many) }
+
+    // Where no small change is listed, what is not counted is said here: without it this could read as if nothing else
+    // had changed. Elsewhere it is said with how the lines divide.
+    let notCounted = Self.notCounted(check)
+    let noLine = [([Self.noSourceLine] + [notCounted].compactMap { $0 }).joined(separator: " ")]
 
     // Nothing was judged.
     if !check.judged {
       let reason = Self.reasonLine("**No small change to a changed line was judged.** ", check.reason ?? "no reason was recorded")
-      return lines.changed == 0 && check.linesNotCounted != true ? [reason, "", Self.noSourceLine] : [reason]
+      if lines.changed == 0 && check.linesNotCounted != true { return [reason, ""] + noLine }
+      return [reason] + (mutants.total == 0 ? notCounted.map { ["", $0] } ?? [] : [])
     }
     // Some change was noticed by no test.
     if !check.unnoticed.isEmpty {
@@ -573,17 +606,17 @@ extension Receipt {
           + " not determinable, on \(ofLines(lines.notDeterminable))."
       ]
     }
-    // No line of a source file changed.
-    if lines.changed == 0 { return [Self.noSourceLine] }
+    // No line that is counted changed.
+    if lines.changed == 0 { return noLine }
     // No change was listed. That nothing was built for it is said below, under this check's own heading: here it could
     // stand right above what the other check says of its runs of the tests.
-    return [
+    let nothingListed =
       lines.blankOrComment == lines.changed
         ? "**\(Self.word(lines.changed, "The 1 \(one)", "Each of the \(lines.changed) \(many)")) is blank or starts with `//`, so no "
           + "small change was listed, and nothing is said here of whether a test would notice one.**"
         : "**No small change was listed on \(Self.word(lines.changed, "the 1 \(one)", "any of the \(lines.changed) \(many)")), "
           + "so nothing is said here of whether a test would notice one.**"
-    ]
+    return [([nothingListed] + [notCounted].compactMap { $0 }).joined(separator: " ")]
   }
 
   /// What is under the heading of the check that undoes the change.
@@ -671,7 +704,9 @@ extension Receipt {
     let (lines, mutants) = (check.lines, check.mutants)
     // With no such line there is nothing to count, and a list and two tables of noughts say less than the lead.
     guard lines.changed > 0 else { return [] }
-    var paragraphs = [[Self.divided(check)]]
+    // Where no small change is listed, the lead has said what is not counted.
+    let notCounted = mutants.total == 0 ? nil : Self.notCounted(check)
+    var paragraphs = [[([Self.divided(check)] + [notCounted].compactMap { $0 }).joined(separator: " ")]]
 
     // With no change listed that has said so, and two tables of noughts would say nothing more. With every change not
     // determinable they would give the same count twice and noughts for the rest, which one sentence says: the lead's
@@ -740,8 +775,8 @@ extension Receipt {
   private static func divided(_ check: WithEachLineChanged) -> String {
     let (lines, mutants) = (check.lines, check.mutants)
     let start =
-      "\(lines.changed) \(word(lines.changed, "line was", "lines were")) added or changed in Swift source files, "
-      + "tests and manifests not counted: "
+      "\(lines.changed) \(word(lines.changed, "line was", "lines were")) added or changed in Swift files of library, "
+      + "executable and macro targets: "
       + "\(lines.blankOrComment) of \(lines.changed) \(word(lines.blankOrComment, "is blank or starts", "are blank or start")) with `//`; "
       + "\(lines.withoutMutants) of \(lines.changed) \(word(lines.withoutMutants, "is another line", "are other lines"))"
     // Where nothing was judged and nothing is listed, the mutation tool may not have been asked for its list, or may

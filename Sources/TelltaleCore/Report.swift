@@ -192,12 +192,12 @@ public struct MutantsReport: Codable, Sendable, Equatable {
     if nothingWasBuilt {
       let why =
         status == .nothingJudged ? "The run ended before the unchanged project was built"
-        : lines.changedInSourceFiles == 0 ? "No line was added or changed in a Swift source file"
-        : attempts.isEmpty ? "The change alters Swift source files in blank and comment lines alone"
-        : "The mutation tool lists no mutant on a line added or changed in a Swift source file"
+        : lines.changedInSourceFiles == 0 ? "No line was added or changed in a Swift file of a library, executable or macro target"
+        : attempts.isEmpty ? "The change alters Swift files of library, executable and macro targets in blank and comment lines alone"
+        : "The mutation tool lists no mutant on a line added or changed in a Swift file of a library, executable or macro target"
       out.append("\(why), so nothing was built, no test was run and no line was tried.")
     }
-    out.append("Lines added or changed in Swift source files: \(lines.changedInSourceFiles)")
+    out.append("Lines added or changed in Swift files of library, executable and macro targets: \(lines.changedInSourceFiles)")
     out.append("  blank, or starts with //:  \(lines.blankOrComment)")
     if status == .nothingJudged && counts.mutants.total == 0 {
       // The tool may not have been asked for its list, or may have failed, so it is not said to have made none.

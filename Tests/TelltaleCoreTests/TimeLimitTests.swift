@@ -232,7 +232,7 @@ import Testing
       #expect(lines.status == .nothingJudged && lines.reason == said)
       #expect(lines.nothingWasBuilt && lines.linesNotCounted == true)
       let undone = try failBefore(project, swift, work.appendingPathComponent("fail-before"), TimeLimit(seconds: 2))
-      #expect(undone.result == .notDeterminable && undone.reason == said)
+      #expect(undone.result == .notDeterminable && undone.reason == said && undone.filesKept.isEmpty)
       #expect(undone.summary().contains("\nNothing was built and no test was run.\n"))
     }
   }

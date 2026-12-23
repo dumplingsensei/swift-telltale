@@ -340,8 +340,8 @@ MADE_BASE = {"Package.swift": MADE_MANIFEST, ".gitignore": ".build/\n", "Sources
 MADE_THRICE = MADE_LIB + "public func thrice(_ x: Int) -> Int { x + x + x }\n"
 MADE_AGAIN = MADE_LIB_TESTS.replace("}\n}", "}\n  func testTwiceAgain() { XCTAssertEqual(twice(3), 6) }\n}")
 MADE_CHANGES = {  # name: (what the change writes, the arguments after `swift test`)
-    # A test that cannot pass, added with a change to the source.
-    "failing-with": ({"Sources/Lib/Lib.swift": MADE_THRICE,
+    # A test that cannot pass, added with a change to the source and one to the manifest.
+    "failing-with": ({"Package.swift": MADE_MANIFEST + "// One target and its tests.\n", "Sources/Lib/Lib.swift": MADE_THRICE,
                       "Tests/LibTests/LibTests.swift": MADE_LIB_TESTS.replace("XCTAssertEqual(twice(2), 4)", "XCTAssertEqual(twice(2), 5)")}, []),
     # The change touches OtherTests, and the filter leaves OtherTests out.
     "tests-not-run": ({"Sources/Lib/Lib.swift": MADE_THRICE,

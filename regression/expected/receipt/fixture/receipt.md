@@ -1,6 +1,6 @@
 # Receipt for `babd11258`, against `30bf5dbe3`
 
-**No test noticed 5 of the 17 small changes listed, on 4 of the 33 changed lines of Swift source files:**
+**No test noticed 5 of the 17 small changes listed, on 4 of the 33 changed lines counted in Swift source files:**
 
 - `Sources/Lib/Lib.swift:5` `a.value < b.value`
   - `<` to `<=`: no test fails; with nothing changed, code on this line ran
@@ -26,8 +26,9 @@ Files of the change undone for this: 1 of 4. The others are tests, and were kept
 
 ## With a small change on each changed line
 
-33 lines were added or changed in Swift source files, tests and manifests not counted: 5 of 33 are blank or start with `//`; 20 of 33 are other lines
-with no small change listed, which says nothing about their tests; 8 of 33 have small changes listed, 17 in all, to see whether a test fails.
+33 lines were added or changed in Swift files of library, executable and macro targets: 5 of 33 are blank or start with `//`; 20 of 33 are other lines
+with no small change listed, which says nothing about their tests; 8 of 33 have small changes listed, 17 in all, to see whether a test fails. Not
+counted: 15 changed lines in test files.
 
 | Of those 8 of 33 lines | Lines |
 |---|---|

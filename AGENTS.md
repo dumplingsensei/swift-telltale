@@ -134,8 +134,9 @@ there is another file to undo, such as a resource.
 With `--time-limit <seconds>` either check ends when that time is over:
 what it started is ended, everything of its session, and the output judges
 nothing and gives the limit as its reason. Git's first commands, which
-find the commits, are not held to it, and a command that ends by itself
-just as the limit comes keeps its result.
+find the commits and, for fail-before, the names of the changed files, are
+not held to it, and a command that ends by itself just as the limit comes
+keeps its result.
 With `--times <file>` fail-before also writes, as JSON, how long each of
 its parts took, from the commands it starts, and changes nothing of its
 result.

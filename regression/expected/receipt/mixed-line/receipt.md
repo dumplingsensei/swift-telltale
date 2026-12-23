@@ -1,6 +1,6 @@
 # Receipt for `123456789`, against `fedcba098`
 
-**No test noticed 2 of the 9 small changes listed, on 2 of the 19 changed lines of Swift source files:**
+**No test noticed 2 of the 9 small changes listed, on 2 of the 19 changed lines counted in Swift source files:**
 
 - `Sources/Lib/Lib.swift:5` `a.value < b.value`
   - `<` to `<=`: no test fails; with nothing changed, code on this line ran
@@ -27,8 +27,9 @@ other is a test, and was kept.
 
 ## With a small change on each changed line
 
-19 lines were added or changed in Swift source files, tests and manifests not counted: 3 of 19 are blank or start with `//`; 12 of 19 are other lines
-with no small change listed, which says nothing about their tests; 4 of 19 have small changes listed, 9 in all, to see whether a test fails.
+19 lines were added or changed in Swift files of library, executable and macro targets: 3 of 19 are blank or start with `//`; 12 of 19 are other lines
+with no small change listed, which says nothing about their tests; 4 of 19 have small changes listed, 9 in all, to see whether a test fails. Not
+counted: 6 changed lines in test files.
 
 | Of those 4 of 19 lines | Lines |
 |---|---|

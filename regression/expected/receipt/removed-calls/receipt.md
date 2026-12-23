@@ -1,6 +1,6 @@
 # Receipt for `0d766697b`, against `c4375d694`
 
-**No test noticed 6 of the 6 small changes listed, on 4 of the 12 changed lines of Swift source files:**
+**No test noticed 6 of the 6 small changes listed, on 4 of the 12 changed lines counted in Swift source files:**
 
 - `Sources/Lib/Lib.swift:14`, lines 13 to 14: `log.note(`
   - `log.note( "héllo", times: 2)` to `removed line`: no test fails; with nothing changed, code on this line ran
@@ -25,8 +25,9 @@ Not run.
 
 ## With a small change on each changed line
 
-12 lines were added or changed in Swift source files, tests and manifests not counted: 2 of 12 are blank or start with `//`; 6 of 12 are other lines
-with no small change listed, which says nothing about their tests; 4 of 12 have small changes listed, 6 in all, to see whether a test fails.
+12 lines were added or changed in Swift files of library, executable and macro targets: 2 of 12 are blank or start with `//`; 6 of 12 are other lines
+with no small change listed, which says nothing about their tests; 4 of 12 have small changes listed, 6 in all, to see whether a test fails. Not
+counted: 7 changed lines in test files.
 
 | Of those 4 of 12 lines | Lines |
 |---|---|

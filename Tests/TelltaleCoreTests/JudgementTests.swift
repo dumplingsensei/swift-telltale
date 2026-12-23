@@ -302,7 +302,8 @@ private let logs: [String: TestLog] = [
   @Test func theSummarySaysWhenNoSourceLineChanged() {
     // Written out, and not taken from the code: a test that read the sentence from where the code keeps
     // it would pass whatever the sentence said.
-    let sentence = "No line was added or changed in a Swift source file, so nothing was built, no test was run and no line was tried."
+    let sentence = "No line was added or changed in a Swift file of a library, executable or macro target, so nothing was built, no test was "
+      + "run and no line was tried."
 
     // What `telltale mutants` gives for a change to a test file only: judged, with no run of the unchanged
     // project and no line in a source file.
@@ -310,7 +311,7 @@ private let logs: [String: TestLog] = [
     testsOnly.counts.lines.changedInTestFiles = 3
     let summary = testsOnly.summary()
     #expect(summary.contains(sentence))
-    #expect(summary.contains("Lines added or changed in Swift source files: 0"))
+    #expect(summary.contains("Lines added or changed in Swift files of library, executable and macro targets: 0"))
     #expect(summary.contains("not counted: 3 in test files, 0 in other Swift files"))
 
     // A run of the unchanged project: something was built, whatever the count of lines.

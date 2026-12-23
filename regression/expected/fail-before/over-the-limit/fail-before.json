@@ -4,7 +4,18 @@
   ],
   "commit" : "babd112583f566e36d40056e6a5975b4a034d832",
   "filesKept" : [
-
+    {
+      "path" : "Tests/LibCrashTests/LibCrashTests.swift",
+      "why" : "test"
+    },
+    {
+      "path" : "Tests/LibSwiftTests/LibSwiftTests.swift",
+      "why" : "test"
+    },
+    {
+      "path" : "Tests/LibTests/LibTests.swift",
+      "why" : "test"
+    }
   ],
   "filesPutBack" : [
 

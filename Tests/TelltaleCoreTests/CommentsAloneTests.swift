@@ -265,9 +265,13 @@ import Testing
   }
 
   @Test func theSummarySaysWhyNothingWasBuilt() {
-    #expect(report(attempts: []).summary().contains("The change alters Swift source files in blank and comment lines alone, " + Self.notTested))
+    #expect(
+      report(attempts: []).summary().contains(
+        "The change alters Swift files of library, executable and macro targets in blank and comment lines alone, " + Self.notTested))
     let nothingListed = report(attempts: ["noMutants"])
-    #expect(nothingListed.summary().contains("The mutation tool lists no mutant on a line added or changed in a Swift source file, " + Self.notTested))
+    #expect(
+      nothingListed.summary().contains(
+        "The mutation tool lists no mutant on a line added or changed in a Swift file of a library, executable or macro target, " + Self.notTested))
     var failed = report(attempts: ["failed"], status: .nothingJudged)
     failed.reason = "the tool could not list the mutants"
     #expect(failed.summary().contains("No mutant was judged: the tool could not list the mutants."))
@@ -284,7 +288,7 @@ import Testing
       No mutant was judged: the tool could not list the mutants.
 
       The run ended before the unchanged project was built, so nothing was built, no test was run and no line was tried.
-      Lines added or changed in Swift source files: 5
+      Lines added or changed in Swift files of library, executable and macro targets: 5
         blank, or starts with //:  2
         code:                      3  (no mutant is given for them, since nothing was judged)
 
@@ -328,7 +332,7 @@ import Testing
     #expect(
       judged.summary().contains(
         """
-        Lines added or changed in Swift source files: 4
+        Lines added or changed in Swift files of library, executable and macro targets: 4
           blank, or starts with //:  1
           with at least one mutant:  0
           code, but no mutant made:  3  (says nothing about their tests)
@@ -357,7 +361,7 @@ import Testing
     early.nothingBuilt = true
     #expect(early.summary().contains("\nNothing was built and no test was run.\n"))
     #expect(!early.summary().contains("Tests with the change"))
-    #expect(early.summary().contains("Files of the change that were kept: 1, of which 0 as tests and manifests, and 1 as no target's. None was undone."))
+    #expect(early.summary().contains("Files of the change known to be kept: 1, of which 0 as tests and manifests, and 1 as no target's. None was undone."))
     #expect(
       early.summary().contains(
         "Not determinable: the change alters the files to undo in blank and comment lines alone, so nothing was built and no test was run."))

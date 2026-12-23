@@ -57,7 +57,9 @@ public struct FailBeforeReport: Codable, Sendable, Equatable {
   public var filesPutBack: [String] = []
   /// Files the change added, removed.
   public var filesRemoved: [String] = []
-  /// Files the change touched that were left as the change has them.
+  /// Files the change touched that were left as the change has them. Where the run ended before the files were
+  /// sorted these are the manifests alone, and where a file stopped the sorting they are the manifests and what
+  /// was sorted before it.
   public var filesKept: [Kept] = []
   public var tests = Tests()
   /// The compiler's first errors, if the run without the change did not build.
@@ -81,14 +83,15 @@ public struct FailBeforeReport: Codable, Sendable, Equatable {
 
   public func summary() -> String {
     var out = ["Fail-before at \(commit.prefix(9)), against merge base \(mergeBase.prefix(9))", ""]
-    // Nothing is said of the change's files if the run stopped before it looked at them.
+    // Nothing is said of the change's files if none is known to be kept and none was undone.
     let apart = filesKept.filter { $0.why == "noTarget" }.count
     let undone = filesPutBack.count + filesRemoved.count
     let files = undone + filesKept.count
     if undone == 0, !filesKept.isEmpty {
-      // Files that were to be undone and were not are in no list of the output, so these may not be all of the change's.
+      // Files that were to be undone and were not are in no list of the output, and neither are those a run that ended
+      // early did not sort, so these may not be all of the change's, nor all that would have been kept.
       out.append(
-        "Files of the change that were kept: \(filesKept.count), of which \(filesKept.count - apart) as tests and manifests, and "
+        "Files of the change known to be kept: \(filesKept.count), of which \(filesKept.count - apart) as tests and manifests, and "
           + "\(apart) as no target's. None was undone.")
     } else if files > 0 {
       out.append(
@@ -150,6 +153,10 @@ public struct FailBeforeOptions: Sendable {
 /// The second check of the plan: undo the change's non-test files, keep its
 /// tests, and see whether a test fails.
 ///
+/// The manifests a change touches are told by their paths alone, and are
+/// listed before the first step, so that they are in the output however the
+/// run ends.
+///
 /// 1. A clone at the commit. The change's files are sorted by the package's
 ///    description, which takes no build. If there is nothing to undo, or what
 ///    there is was changed in blank and comment lines alone
@@ -192,6 +199,11 @@ public struct FailBeforeRun {
     path.wholeMatch(of: #/Package(@swift-[\d.]+)?\.swift|Package\.resolved/#) != nil
   }
 
+  /// The manifests among some paths, in their order.
+  static func manifests(in paths: [String]) -> [FailBeforeReport.Kept] {
+    paths.filter(isManifest).map { .init(path: $0, why: "manifest") }
+  }
+
   public func run() throws -> FailBeforeReport {
     // The tests are run in a way `swift test` has for XCTest only.
     if let off = options.testArguments.first(where: { $0.wholeMatch(of: #/--(disable-xctest|no-enable-xctest|enable-xctest=.*)(=.*)?/#) != nil }) {
@@ -205,7 +217,10 @@ public struct FailBeforeRun {
     var report = FailBeforeReport(
       result: .notDeterminable, commit: setup.head, mergeBase: setup.mergeBase, testArguments: options.testArguments)
     report.nothingBuilt = true
-    // The setup's commands are not under the limit, so that there is always an output that names the commits.
+    // A manifest is told by its path alone. Nothing that changed in one is tried, so each is in the output whatever
+    // comes after this.
+    report.filesKept = Self.manifests(in: try setup.git.changedPaths(from: setup.mergeBase, to: setup.head).map(\.path))
+    // What is above is not under the limit, so that there is always an output that names the commits and the manifests.
     let ended = Result { try Shell.$limit.withValue(options.limit) { try check(setup, &report) } }
 
     // Here, and only here, it is asked whether the check ran out of time: an error of the limit may have been turned
@@ -252,11 +267,13 @@ public struct FailBeforeRun {
     // Nor is anything built for a change that alters what there is to undo in blank and comment lines alone. The
     // two builds would be of the same code. What is lost is what a test could say that reads the source's text,
     // or that depends on the line a function is called from.
-    if let (early, layout) = try? plan(), early.stop == nil {
-      let ofCommentsAlone = (try? git.changedCommentsAlone(in: early.undo, from: mergeBase, to: head, layout: layout)) ?? false
-      if early.undo.isEmpty || ofCommentsAlone {
-        report.filesKept = early.kept
-        return finish(.notDeterminable, ofCommentsAlone ? Self.commentsAlone : nothingToUndo(early))
+    if let (early, layout) = try? plan() {
+      report.filesKept = early.kept  // from here on, however the run ends
+      if early.stop == nil {
+        let ofCommentsAlone = (try? git.changedCommentsAlone(in: early.undo, from: mergeBase, to: head, layout: layout)) ?? false
+        if early.undo.isEmpty || ofCommentsAlone {
+          return finish(.notDeterminable, ofCommentsAlone ? Self.commentsAlone : nothingToUndo(early))
+        }
       }
     }
 
@@ -415,7 +432,8 @@ public struct FailBeforeRun {
   /// What to undo: everything the change touched but its tests, the manifests and files that are no
   /// target's.
   struct Plan {
-    /// Why nothing can be judged, if a file of the change stands in the way. What is kept is then what was looked at before it.
+    /// Why nothing can be judged, if a file of the change stands in the way. What is kept is then what was looked at
+    /// before it, and every manifest.
     var stop: String?
     var undo: [String] = []
     var testCode: [(path: String, why: String)] = []
@@ -432,11 +450,17 @@ public struct FailBeforeRun {
     var plan = Plan()
     // For each target that is not a test target: its first source file with test code in it, if any.
     var testCodeIn: [String: (target: String, file: String)?] = [:]
-    for change in try git.changedPaths(from: mergeBase, to: head) {
+    let changes = try git.changedPaths(from: mergeBase, to: head)
+    for (index, change) in changes.enumerated() {
+      /// The plan as it is at this file, which stops the sorting, with the manifests from here on.
+      func stopped(_ why: String) -> Plan {
+        plan.stop = why
+        plan.kept += Self.manifests(in: changes[index...].map(\.path))
+        return plan
+      }
       // A submodule is a commit of another repository, and which of its files a build would use is not in this one.
       for commit in [mergeBase, head] where try git.entry(change.path, at: commit)?.type == "commit" {
-        plan.stop = "the change touches a submodule, \(change.path), which is not supported"
-        return plan
+        return stopped("the change touches a submodule, \(change.path), which is not supported")
       }
       if Self.isManifest(change.path) {
         plan.kept.append(.init(path: change.path, why: "manifest"))
@@ -444,10 +468,9 @@ public struct FailBeforeRun {
       }
       switch layout.ownership(of: change.path, removed: change.status == "D") {
       case .unclear:
-        plan.stop =
+        return stopped(
           "the package has a target at its root, and \(change.path) is no target's source or resource as the package is now, so "
-          + "whether it is the tests' cannot be told"
-        return plan
+            + "whether it is the tests' cannot be told")
       case .tests(let target):
         plan.kept.append(.init(path: change.path, why: "test"))
         plan.touched.append(TouchedTests(module: target.module, file: change.path))
