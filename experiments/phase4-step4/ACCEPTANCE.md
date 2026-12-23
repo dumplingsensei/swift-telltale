@@ -748,5 +748,11 @@ files it was to undo, and then a removed line was shown nowhere.
 - Z4 (b) holds with this: 22 of 22.
 
 **Left for a later step too.** `fail-before.json` does not name the
-files that were to be undone where the check ended before it undid them,
-so the receipt can say that they are not judged and not which they are.
+files that were to be undone where the check ended before it undid them.
+Where no small change is listed, the receipt then says what is not
+counted and not which files. Where one is listed, it does not say at all
+that lines only removed and files that are not Swift are not counted: a
+receipt can lead with "A test caught 3 of the 3 small changes listed",
+and a line removed beside them is shown nowhere if fail-before gives no
+answer. A test that fails does not lead there, since nothing is judged
+then; a submodule, test code in a library target or too little time can.
