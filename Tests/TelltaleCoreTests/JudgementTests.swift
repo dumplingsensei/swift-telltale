@@ -512,6 +512,27 @@ private let logs: [String: TestLog] = [
     #expect(Compose.isBlankOrComment("  //\(mark) an accent") && !Compose.isBlankOrComment("\(mark)// no comment"))
   }
 
+  @Test func aReceiptOfALineOnlyRemovedBesideACommentSaysThatSuchLinesAreNotCounted() throws {
+    // The guard that is gone and the C file are in no count, and the one line that is counted is a comment.
+    let guarded = "func half(_ x: Int) -> Int {\n  guard x > 0 else { return 0 }\n  return x / 2\n}\n"
+    let git = try change(
+      ["Lib/A.swift": guarded, "CLib/half.c": "int half(int x) { return x / 2; }\n", "Tests/T.swift": "// One.\n"],
+      [
+        "Lib/A.swift": "// Half of it.\n" + guarded.replacingOccurrences(of: "  guard x > 0 else { return 0 }\n", with: ""),
+        "CLib/half.c": "int half(int x) { return x; }\n", "Tests/T.swift": "// Two.\n",
+      ])
+    defer { try? FileManager.default.removeItem(at: git.directory) }
+    var report = MutantsReport(status: .judged, commit: "c", mergeBase: "b", testArguments: [])
+    Compose.fill(
+      &report, changed: try git.changedSwiftLines(from: "HEAD^", to: "HEAD"), kind: { $0.hasPrefix("Tests/") ? .test : .source },
+      source: { path in (try? git.file(path, at: "HEAD")).map { String(decoding: $0.bytes, as: UTF8.self) } }, judgements: [:])
+    #expect(report.counts.lines == .init(changedInSourceFiles: 1, blankOrComment: 1, changedInTestFiles: 1))
+    #expect(
+      try Receipt(mutants: report, failBefore: nil).markdown().replacingOccurrences(of: "\n", with: " ").contains(
+        "nothing is said here of whether a test would notice one.** Not counted: lines that were only removed, files that are not Swift, and "
+          + "1 changed line in test files.  "))
+  }
+
   @Test func twoNamesThatOnlyLookTheSameAreTwoPaths() throws {
     // One letter with its accent, and a letter and an accent: other bytes, which to Swift are one text. A folder on
     // macOS cannot hold both, and a commit can.

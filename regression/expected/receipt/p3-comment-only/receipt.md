@@ -1,7 +1,7 @@
 # Receipt for `5c6de8c6c`, against `c31f42bf0`
 
 **The 1 changed line counted in Swift source files is blank or starts with `//`, so no small change was listed, and nothing is said here of whether a
-test would notice one.**
+test would notice one.** Not counted: lines that were only removed, and files that are not Swift.
 
 No test arguments were given.
 

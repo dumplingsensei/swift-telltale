@@ -289,19 +289,32 @@ extension Receipt {
   /// What the summary says of the check that changes lines, for a change with no line that it counts.
   static let noSourceLine =
     "No line was added or changed in a Swift file of a library, executable or macro target, so there was no line to try a small "
-    + "change on, and this check, which looks at such lines only, says nothing of the other files of the change."
+    + "change on, and this check says nothing of the change."
 
-  /// The changed lines of Swift files that the check that changes lines does not count, each number where it is not 0.
-  /// Without this a plugin's lines, say, would be counted nowhere, and the receipt would not show it.
-  ///
-  /// - Parameter changed: whether the lines are said to be changed ones, as they are to be where nothing beside it says so.
-  private static func notCounted(_ check: WithEachLineChanged, changed: Bool) -> String? {
+  /// What the check that changes lines does not count of a change, for where no small change is listed or no line is
+  /// counted. All of it is said there, each number where it is not 0: a line that was only removed, or a file of
+  /// another language, is in no count, and the receipt could read as if nothing of the kind had changed. Nil where the
+  /// lines were not counted at all.
+  private static func allNotCounted(_ check: WithEachLineChanged) -> String? {
+    if check.linesNotCounted == true { return nil }
     let (tests, others) = (check.inTestFiles, check.inOtherSwiftFiles)
-    func lines(_ count: Int) -> String { "\(count) \(changed ? "changed " : "")\(word(count, "line", "lines"))" }
-    let such = "in other Swift files, such as a manifest, a plugin's file or one of no target."
-    if others == 0 { return tests == 0 ? nil : "Not counted: \(lines(tests)) in test files." }
-    return "Not counted: " + (tests == 0 ? lines(others) : "\(lines(tests)) in test files, and \(others)") + " " + such
+    func lines(_ count: Int) -> String { "\(count) changed \(word(count, "line", "lines"))" }
+    var what = ["lines that were only removed", "files that are not Swift"]
+    if tests > 0 { what.append("\(lines(tests)) in test files") }
+    if others > 0 { what.append((tests > 0 ? "\(others)" : lines(others)) + " " + inOthers) }
+    return "Not counted: " + what.dropLast().joined(separator: ", ") + ", and " + what[what.count - 1] + "."
   }
+
+  /// The changed lines of Swift files that are not counted, each number where it is not 0, for the paragraph on how the
+  /// changed lines divide. Nil if there is none.
+  private static func linesNotCounted(_ check: WithEachLineChanged) -> String? {
+    let (tests, others) = (check.inTestFiles, check.inOtherSwiftFiles)
+    func lines(_ count: Int) -> String { "\(count) \(word(count, "line", "lines"))" }
+    if others == 0 { return tests == 0 ? nil : "Not counted: \(lines(tests)) in test files." }
+    return "Not counted: " + (tests == 0 ? lines(others) : "\(lines(tests)) in test files, and \(others)") + " " + inOthers + "."
+  }
+
+  private static let inOthers = "in other Swift files, such as a manifest, a plugin's file or one of no target"
 
   /// Text that is not the receipt's own, as a Markdown code span: a line of
   /// the project, a file's name, a test's name, a message of the compiler or
@@ -573,9 +586,9 @@ extension Receipt {
     let (one, many) = ("changed line counted in Swift source files", "changed lines counted in Swift source files")
     func ofLines(_ count: Int) -> String { Self.share(count, of: lines.changed, one, many) }
 
-    // Where no small change is listed, what is not counted is said here: without it this could read as if nothing else
-    // had changed. Elsewhere it is said with how the lines divide.
-    let notCounted = Self.notCounted(check, changed: true)
+    // Where no small change is listed, all that is not counted is said here: without it this could read as if nothing
+    // else had changed. Elsewhere the lines that are not counted are said with how the others divide.
+    let notCounted = Self.allNotCounted(check)
     let noLine = [([Self.noSourceLine] + [notCounted].compactMap { $0 }).joined(separator: " ")]
 
     // Nothing was judged.
@@ -707,7 +720,7 @@ extension Receipt {
     // With no such line there is nothing to count, and a list and two tables of noughts say less than the lead.
     guard lines.changed > 0 else { return [] }
     // Where no small change is listed, the lead has said what is not counted. Here the paragraph starts with the changed lines.
-    let notCounted = mutants.total == 0 ? nil : Self.notCounted(check, changed: false)
+    let notCounted = mutants.total == 0 ? nil : Self.linesNotCounted(check)
     var paragraphs = [[([Self.divided(check)] + [notCounted].compactMap { $0 }).joined(separator: " ")]]
 
     // With no change listed that has said so, and two tables of noughts would say nothing more. With every change not
