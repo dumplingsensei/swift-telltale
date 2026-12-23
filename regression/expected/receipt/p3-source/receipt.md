@@ -14,8 +14,8 @@ Files of the change undone for this: 1 of 2. The other is a test, and was kept.
 
 ## With a small change on each changed line
 
-3 lines were added or changed in Swift files of library, executable and macro targets: 0 of 3 are blank or start with `//`; 2 of 3 are other lines
-with no small change listed, which says nothing about their tests; 1 of 3 has small changes listed, 2 in all. Not counted: 1 in test files.
+3 changed lines are in Swift files of library, executable and macro targets: 0 of 3 are blank or start with `//`; 2 of 3 are other lines with no small
+change listed, which says nothing about their tests; 1 of 3 has small changes listed, 2 in all. Not counted: 1 line in test files.
 
 | Of those 1 of 3 lines | Lines |
 |---|---|

@@ -15,8 +15,8 @@ changed in them is not judged here.
 
 ## With a small change on each changed line
 
-33 lines were added or changed in Swift files of library, executable and macro targets: 5 of 33 are blank or start with `//`; 27 of 33 are other lines
-with no small change listed, which says nothing about their tests; 1 of 33 has a small change listed. Not counted: 15 in test files.
+33 changed lines are in Swift files of library, executable and macro targets: 5 of 33 are blank or start with `//`; 27 of 33 are other lines with no
+small change listed, which says nothing about their tests; 1 of 33 has a small change listed. Not counted: 15 lines in test files.
 
 It gave no answer: 1 of 1 change is not determinable, on 1 of 1 line.
 

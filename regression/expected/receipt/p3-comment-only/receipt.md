@@ -11,5 +11,5 @@ No test arguments were given.
 
 ## With a small change on each changed line
 
-1 line was added or changed in Swift files of library, executable and macro targets: 1 of 1 is blank or starts with `//`; 0 of 1 are other lines with
-no small change listed; 0 of 1 have a small change listed. Nothing was built for this check and no test was run.
+1 changed line is in Swift files of library, executable and macro targets: 1 of 1 is blank or starts with `//`; 0 of 1 are other lines with no small
+change listed; 0 of 1 have a small change listed. Nothing was built for this check and no test was run.
