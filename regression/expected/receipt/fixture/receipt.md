@@ -27,8 +27,7 @@ Files of the change undone for this: 1 of 4. The others are tests, and were kept
 ## With a small change on each changed line
 
 33 lines were added or changed in Swift files of library, executable and macro targets: 5 of 33 are blank or start with `//`; 20 of 33 are other lines
-with no small change listed, which says nothing about their tests; 8 of 33 have small changes listed, 17 in all, to see whether a test fails. Not
-counted: 15 changed lines in test files.
+with no small change listed, which says nothing about their tests; 8 of 33 have small changes listed, 17 in all. Not counted: 15 in test files.
 
 | Of those 8 of 33 lines | Lines |
 |---|---|

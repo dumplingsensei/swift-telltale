@@ -26,8 +26,7 @@ Not run.
 ## With a small change on each changed line
 
 12 lines were added or changed in Swift files of library, executable and macro targets: 2 of 12 are blank or start with `//`; 6 of 12 are other lines
-with no small change listed, which says nothing about their tests; 4 of 12 have small changes listed, 6 in all, to see whether a test fails. Not
-counted: 7 changed lines in test files.
+with no small change listed, which says nothing about their tests; 4 of 12 have small changes listed, 6 in all. Not counted: 7 in test files.
 
 | Of those 4 of 12 lines | Lines |
 |---|---|

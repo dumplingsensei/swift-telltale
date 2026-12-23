@@ -293,9 +293,11 @@ extension Receipt {
 
   /// The changed lines of Swift files that the check that changes lines does not count, each number where it is not 0.
   /// Without this a plugin's lines, say, would be counted nowhere, and the receipt would not show it.
-  private static func notCounted(_ check: WithEachLineChanged) -> String? {
+  ///
+  /// - Parameter unit: whether the first number is said to be of changed lines, as it is to be where nothing beside it is.
+  private static func notCounted(_ check: WithEachLineChanged, unit: Bool) -> String? {
     let (tests, others) = (check.inTestFiles, check.inOtherSwiftFiles)
-    func lines(_ count: Int) -> String { "\(count) changed \(word(count, "line", "lines"))" }
+    func lines(_ count: Int) -> String { unit ? "\(count) changed \(word(count, "line", "lines"))" : "\(count)" }
     let such = "in other Swift files, such as a manifest, a plugin's file or one of no target."
     if others == 0 { return tests == 0 ? nil : "Not counted: \(lines(tests)) in test files." }
     return "Not counted: " + (tests == 0 ? lines(others) : "\(lines(tests)) in test files, and \(others)") + " " + such
@@ -573,7 +575,7 @@ extension Receipt {
 
     // Where no small change is listed, what is not counted is said here: without it this could read as if nothing else
     // had changed. Elsewhere it is said with how the lines divide.
-    let notCounted = Self.notCounted(check)
+    let notCounted = Self.notCounted(check, unit: true)
     let noLine = [([Self.noSourceLine] + [notCounted].compactMap { $0 }).joined(separator: " ")]
 
     // Nothing was judged.
@@ -661,7 +663,7 @@ extension Receipt {
       if check.result == .testsNotice {
         files += Self.word(
           check.filesUndone,
-          " What changed in it was undone together, so this is of the change as a whole, and not of each line.",
+          " It was undone as a whole, so this is not of each line.",
           " They were undone together, so this is of the change as a whole, and not of each file or line.")
       }
       if !apart.isEmpty {
@@ -704,8 +706,8 @@ extension Receipt {
     let (lines, mutants) = (check.lines, check.mutants)
     // With no such line there is nothing to count, and a list and two tables of noughts say less than the lead.
     guard lines.changed > 0 else { return [] }
-    // Where no small change is listed, the lead has said what is not counted.
-    let notCounted = mutants.total == 0 ? nil : Self.notCounted(check)
+    // Where no small change is listed, the lead has said what is not counted. Here the paragraph starts with the lines.
+    let notCounted = mutants.total == 0 ? nil : Self.notCounted(check, unit: false)
     var paragraphs = [[([Self.divided(check)] + [notCounted].compactMap { $0 }).joined(separator: " ")]]
 
     // With no change listed that has said so, and two tables of noughts would say nothing more. With every change not
@@ -787,9 +789,8 @@ extension Receipt {
     let of = "\(lines.withMutants) of \(lines.changed) \(word(lines.withMutants, "has", "have"))"
     let last: String
     switch mutants.total {
-    case 0: last = "\(of) a small change listed."
-    case 1: last = "\(of) a small change listed, to see whether a test fails."
-    default: last = "\(of) small changes listed, \(mutants.total) in all, to see whether a test fails."
+    case 0, 1: last = "\(of) a small change listed."
+    default: last = "\(of) small changes listed, \(mutants.total) in all."
     }
     return start + " with no small change listed"
       + (lines.withoutMutants == 0 ? "" : ", which says nothing about \(word(lines.withoutMutants, "its", "their")) tests") + "; " + last

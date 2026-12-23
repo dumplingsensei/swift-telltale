@@ -13,8 +13,7 @@ No test arguments were given.
   - `NewTests.First/rounds()`
 - 0 are in no report of the tests, which shows nothing either way
 
-Files of the change undone for this: 1 of 3. What changed in it was undone together, so this is of the change as a whole, and not of each line. The
-others are tests, and were kept.
+Files of the change undone for this: 1 of 3. It was undone as a whole, so this is not of each line. The others are tests, and were kept.
 
 ## With a small change on each changed line
 

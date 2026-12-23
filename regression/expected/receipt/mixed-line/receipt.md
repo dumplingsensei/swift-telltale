@@ -22,14 +22,12 @@ No test arguments were given.
   - `-[LibTests.LibTests testTotal]`
 - 0 are in no report of the tests, which shows nothing either way
 
-Files of the change undone for this: 1 of 2. What changed in it was undone together, so this is of the change as a whole, and not of each line. The
-other is a test, and was kept.
+Files of the change undone for this: 1 of 2. It was undone as a whole, so this is not of each line. The other is a test, and was kept.
 
 ## With a small change on each changed line
 
 19 lines were added or changed in Swift files of library, executable and macro targets: 3 of 19 are blank or start with `//`; 12 of 19 are other lines
-with no small change listed, which says nothing about their tests; 4 of 19 have small changes listed, 9 in all, to see whether a test fails. Not
-counted: 6 changed lines in test files.
+with no small change listed, which says nothing about their tests; 4 of 19 have small changes listed, 9 in all. Not counted: 6 in test files.
 
 | Of those 4 of 19 lines | Lines |
 |---|---|
