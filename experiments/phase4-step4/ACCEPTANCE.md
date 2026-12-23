@@ -696,3 +696,19 @@ empty and the check ends early. Otherwise the lines left out are among
 the "other lines with no small change listed, which says nothing about
 their tests". In neither case does the receipt say why, and it is to say
 why.
+
+**7. The rule on length stays, and the words give way.** With the
+wording of item 2 as it was first built, Z4 (b) failed: 9 of the 22 rows
+(03, 04, 07, 08, 09, 13, 18, 19 and 23) were each one line longer than
+they were. The rule is not changed for that. Three sentences are made
+shorter instead:
+
+- Where one file was undone: "It was undone as a whole, so this is not
+  of each line." in the place of "What changed in it was undone
+  together, so this is of the change as a whole, and not of each line."
+- In the paragraph on how the lines divide, the last part ends with the
+  count, "3 of 8 have small changes listed, 4 in all.", without "to see
+  whether a test fails", which the heading and the lead tell already.
+- In that paragraph, which starts with the lines added or changed: "Not
+  counted: 33 in test files, and 2 in other Swift files, such as …".
+  Behind the lead it stays "33 changed lines in test files".
