@@ -10,8 +10,8 @@ and has a section of its own below.
 Unlike steps 2 and 3, this step keeps no records of its runs beside the
 report. The numbers of the runs on this machine are as the commands
 printed them. Those of the runs on another machine are as they were told
-to this session. The logs of the last of them were handed to it too, and
-read. What that machine wrote is not in the repository.
+to this session. The logs of one of them, at `a2e3f28`, were handed to it
+too, and read. What that machine wrote is not in the repository.
 
 ## Result
 
@@ -27,12 +27,15 @@ run of the tests ended, so by the rule neither is built.
 **It does not show that a reviewer acts more often,** and it was not
 expected to: `ACCEPTANCE.md` said so beforehand.
 
-**For the close-out the whole set gave 83 of 84, not 84.** On the other
-machine, at `a2e3f28`, the case that runs the tool's own tests differed:
-one test this branch had added failed, since a time limit of 10 seconds
-in it came too early. All the outputs the set compares were as expected.
-That test and one more of its kind are put right, and the whole set has
-not been run again since.
+**For the close-out no run of the whole set gave 84 of 84.** Two were
+made on the other machine. Each gave 83 of 84, and the case that was not
+as expected was not the same one. At `a2e3f28` one case differed, the one that runs the tool's
+own tests: a test this branch had added failed, since a time limit of 10
+seconds in it came too early. That test and one more of its kind were
+then put right. At `17a1461` no case differed and one is unknown,
+`commands/phase3-step9-accept`, since `sandbox-exec` could not be used
+there that time. The owner chose to open the pull request with both runs
+written down as they are.
 
 | | Expectation | Verdict | What was seen |
 |---|---|---|---|
@@ -45,7 +48,7 @@ not been run again since.
 | Z7 | A receipt with the reason when time runs out | pass | 7 of 7 |
 | Z8 | The logs of a run that succeeds are kept | first half pass, second half **unknown** | `checks.sh` leaves them: 6 of 6. On GitHub, at the first pull request after the merge, it is not seen yet |
 | Z9 | 29 of 29 removed calls found, 7 with an earlier start, and no other expected file of `mutants` changes | pass, but for its last sentence | `accept.py z9`: 4 of 4. The last sentence was wrong: `mutants/resumed` changed, as C3 asks (Addendum 3) |
-| Z10 | Nothing else changes: the whole set at the starting commit and after each change | pass for what is merged, **not yet for the close-out**; not run after each change | At the start 60 of 61 and 1 unknown; at `d97bda8` 84 of 84; at the merged head 84 of 84. For the close-out 83 of 84, and not run again since the one that differed was put right |
+| Z10 | Nothing else changes: the whole set at the starting commit and after each change | pass for what is merged, **not shown for the close-out**; not run after each change | At the start 60 of 61 and 1 unknown; at `d97bda8` 84 of 84; at the merged head 84 of 84. For the close-out two runs, 83 of 84 each: 1 differs and 0 unknown at `a2e3f28`, 0 differ and 1 unknown at `17a1461` |
 | Z11 | Nothing private | pass | The scan below |
 | Z12 | The limit on the kept logs | pass | 5 of 5 |
 
@@ -109,8 +112,9 @@ to it.
 
 - The set, then of 61 cases: 60 as expected, 0 that differ, 1 unknown.
   The one is `commands/phase3-step9-accept`, in whose check K4
-  `sandbox-exec` was ended by signal 9. Why is not known. At the three
-  later commits the same case was as expected.
+  `sandbox-exec` was ended by signal 9. Why is not known. The same case
+  was as expected at `d97bda8`, `c7bf50d` and `a2e3f28`, and is unknown
+  again at `17a1461`, again by that signal.
 - The unit tests: 168 of 168 passed.
 - `profile.py`: 10 of 22 commands ended. The builds and the lists did.
   No run of the tests did: the 12 test bundles of
@@ -147,9 +151,9 @@ with Xcode 27.2 and Swift 6.4.2:
 | `accept.py z8` | 6 of 6 |
 | `accept.py z12` | 5 of 5 |
 
-**At `a2e3f28`**, the close-out, there is one more run, of which the
-section on the close-out has the results. The 84 cases took 1,058.1
-seconds in it, about 17 and a half minutes.
+**At `a2e3f28` and at `17a1461`**, the close-out, there are two more
+runs, whose results are in the section on the close-out. The 84 cases
+took 1,058.1 and 1,054.4 seconds in them, about 17 and a half minutes.
 
 ## The reviews from outside
 
@@ -202,8 +206,10 @@ So F2 took three rounds to close.
 ## The close-out
 
 On the branch `phase4-step4-closeout`, from `48aa095`, for the two
-things the merged step left. At the time of writing it is not merged and
-has no pull request. Its rules are Addenda 6 to 8.
+things the merged step left. The commits named here are of that branch.
+At the time of writing it is not merged. Its pull request is opened with
+this report, by the owner's choice before any run of the whole set gave
+84 of 84. Its rules are Addenda 6 to 8.
 
 **1. A comment that tells the mutation tool to leave code out is said**
 (`14f4a3c`, `f5d6817`; F3 above). Each line that holds the text
@@ -256,27 +262,42 @@ recorded with 6.4.2:
 | `experiments/phase3-step9/accept.py` | 6 of 6 |
 | `regression/run.py`, cases by name | 58 of 58 as expected, 0 differ, 0 unknown: 27 of 27 of `telltale mutants`, 13 of 13 receipts and 18 of 41 of fail-before, each of the 15 changed files among them |
 
-**What was run for it on the other machine**, at `a2e3f28`, which is
-`ebdd651` and a change of this report and the plan (run
-`bc-acdb4a8d-51d0-5e4b-b604-45760d0874df`, 2026-12-24, 05:52 to 06:24
-UTC), on macOS 26.6.2 (25G83) with Xcode 27.2 and Swift 6.4.2:
+**What was run for it on the other machine**, twice on 2026-12-24, on
+macOS 26.6.2 (25G83) with Xcode 27.2 (27B52) and Swift 6.4.2, 6
+processors and 10 GiB of memory. The first run is
+`bc-acdb4a8d-51d0-5e4b-b604-45760d0874df`, 05:52:20 to 06:24:10 UTC, and
+the second `bc-67b55b61-58e2-5e96-a583-922ad8ea95fb`, 07:56:52 to
+08:34:56 UTC:
 
-| Command | Seen |
-|---|---|
-| `swift build -j 4` | passed |
-| `swift test -j 4` | 257 of 257 passed, in 25 suites; 0 failed, 0 skipped |
-| `regression/run.py run --tool …` | **83 of 84 as expected, 1 differs, 0 unknown** |
-| `accept.py z4` | 4 of 4 |
-| `accept.py z7` | 7 of 7 |
-| `accept.py z8` | 6 of 6 |
-| `accept.py z12` | 5 of 5 |
+| | First run, at `a2e3f28` | Second run, at `17a1461` |
+|---|---|---|
+| `swift build -j 4` | passed, 251.013 s | passed, 270.272 s |
+| `swift test -j 4` | 257 of 257 passed, in 25 suites; 124.274 s | 257 of 257 passed, in 25 suites, 0 failed, 0 skipped; 74.026 s |
+| `regression/run.py run --tool …` | **83 of 84 as expected, 1 differs, 0 unknown**; 1,058.581 s | **83 of 84 as expected, 0 differ, 1 unknown**; 1,054.776 s |
+| of these, `commands/swift-test` | **differs**, 61.1 s | as expected, 58.7 s: 257 of 257 passed |
+| of these, `commands/phase3-step9-accept` | as expected, 99.0 s: 6 of 6 met, 0 of 70 steps killed | **unknown**, 81.1 s: 5 of 6 met, 1 unknown |
+| `accept.py z4` | 4 of 4 | 4 of 4 |
+| `accept.py z7` | 7 of 7 | 7 of 7 |
+| `accept.py z8` | 6 of 6 | 6 of 6 |
+| `accept.py z12` | 5 of 5 | 5 of 5 |
 
-Each of the 15 expected files this branch changed was matched, and
-`commands/phase3-step9-accept` was as expected, with 0 of 70 steps
-killed.
+In both, each of the 15 expected files this branch changed was matched
+byte for byte, and all 41 cases of fail-before and all 13 receipts were
+as expected. After both the checkout was at the commit it was given,
+with nothing changed. The archive of the second run's logs has the
+SHA-256
+`09d36e442340d2497c4542595f2505782290743f3af02f61299beb38a45b02a1`.
 
-**The one that differed** is `commands/swift-test`, which runs the
-tool's own tests. 256 of 257 passed. The one that failed is
+**Between the two** only `TimeLimitTests.swift` (`607db7a`, `86d1273`),
+this report and the plan (`c3e5f22`, `17a1461`) changed. `Sources/`,
+`action/`, `regression/` and the script of
+`commands/phase3-step9-accept` are the same in both. The two runs fall
+short in different cases, and each of the two cases was as expected in
+the other run. That is not one run of 84 of 84, and is not counted as
+one here.
+
+**The one that differed**, at `a2e3f28`, is `commands/swift-test`, which
+runs the tool's own tests. 256 of 257 passed. The one that failed is
 `whatTheTestsWriteOverASourceFileIsNotTakenForTheCommits` in
 `TimeLimitTests.swift`, which `ebdd651` had added, for one of its two
 arguments. It gives `telltale mutants` a limit of 10 seconds that is to
@@ -298,8 +319,7 @@ every assertion is as it was. With a step made 12 seconds slow, the old
 test fails with the same four assertions as on the other machine and the
 new one passes. With the fault that the test is there for put back into
 the tool, the new one fails, 3 of 3 ways. `swift test -j 4` here: 257 of
-257 passed. **The whole set has not been run since, and is to be run
-again on the other machine.**
+257 passed.
 
 **One more test of the same kind** (`86d1273`, that test alone).
 `aLimitReachedInTheTestsLeavesWhatWasToBeUndoneKnown`, which this branch
@@ -310,8 +330,22 @@ slow, the old test fails and the new one passes. With what it guards
 taken out of the tool, that the files to undo are known at the limit,
 the new one fails, 4 of 4 ways. Its assertions are as they were, but
 that the limit in the reason is the one of the run that is judged.
-`swift test -j 4` here: 257 of 257 passed. This too waits for the whole
-set on the other machine.
+`swift test -j 4` here: 257 of 257 passed.
+
+At `17a1461` both passed on the other machine, in the tests by
+themselves and in `commands/swift-test`: the first in 26.946 and 27.296
+seconds, the second in 5.414 and 5.360. By those seconds neither needed
+its longer limit there, so what was slow at `a2e3f28` did not come
+again, and is still not known.
+
+**The one that is unknown**, at `17a1461`, is
+`commands/phase3-step9-accept`. Its script first tries whether
+`sandbox-exec` can be used. That try ended with status -9, which is
+signal 9, so the steps ran without a sandbox, and the check of K4 that
+nothing is written outside the case's folder is unknown, with no count
+of killed steps. The script ended with "5 of 6 expectations met here, 1
+unknown; the runner's own check passes." Its K8, the tool's own tests,
+passed, 257 of 257 in 57.214 seconds. Why the try ended so is not known.
 
 **The pinned mutation tool itself** was run at `f5d6817`, and not again
 after it, on a made package of two functions, both changed. With
@@ -360,9 +394,11 @@ and the two tables above are of the code with the four fixes.
 - **I3 and I4:** rules 1 and 2 of part B are unknown, since no run of
   the tests ended, and Z6 lets no idea through where the model is not
   shown to hold. Neither is built.
-- **Z10:** the head that was merged is 84 of 84. The close-out is 83 of
-  84, which is not a pass of it. It has no pull request before a run of
-  the whole set, with the two tests put right, gives 84 of 84.
+- **Z10:** the head that was merged is 84 of 84. The close-out has no
+  run that is. It has two of 83 of 84, one with a case that differs,
+  since put right, and one with a case that is unknown, and unknown is
+  not a pass. The owner chose to open its pull request with that written
+  down.
 
 ## Put to the owner
 
@@ -400,6 +436,8 @@ it should be dealt with before an outside project is asked.
   for.
 - **Anything on GitHub.** The deadline, the upload of the logs and the
   comment with the new receipt have not run there.
+- **84 of 84 at the close-out's head in one run.** The two runs of the
+  set gave 83 each, as the section on the close-out says.
 - **That the limits are the right ones.** The 4 minutes kept back for
   what comes after the checks, and the 500 files, 5 MB and 100 MB of the
   logs, are choices and follow from nothing measured.

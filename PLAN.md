@@ -152,18 +152,21 @@ tell the mutation tool to leave code out. And where fail-before gave no
 answer, it did not say which files were to be undone, nor, with small
 changes listed, that lines only removed and files that are not Swift are
 not looked at. Both are put right on the branch `phase4-step4-closeout`,
-which is reviewed and not merged. On the other machine the whole set
-gave 83 of 84 for it: a test the branch had added failed, since a time
-limit in it came too early. That test is put right, and the set has not
-been run again since. The two ideas for speed wait for a machine that
-runs macOS 27 (decision 40), since the one the measurement ran on could
-not load the large package's tests. The step does not show that a
-reviewer acts more often: that takes a second sort, of pull requests the
-tool was not built against (`experiments/phase4-step4/REPORT.md`). Next:
-for that branch the whole set again, and with 84 of 84 its pull request,
-and then the owner's choice between that second sort and the test that
-fails by chance. What an agent is to know before it works here is
-committed, in `AGENTS.md` and `CLAUDE.md` (decision 32). A
+which is reviewed and not merged. On the other machine the whole set was
+run twice for it and gave 83 of 84 each time, not 84. At `a2e3f28` one
+case differed: a test the branch had added failed, since a time limit in
+it came too early. That test and one more of its kind are put right. At
+`17a1461` no case differed and one is unknown, since `sandbox-exec`
+could not be used there that time. The owner chose to open the pull
+request with both runs written down. The two ideas for speed wait for a
+machine that runs macOS 27 (decision 40), since the one the measurement
+ran on could not load the large package's tests. The step does not show
+that a reviewer acts more often: that takes a second sort, of pull
+requests the tool was not built against
+(`experiments/phase4-step4/REPORT.md`). Next: that pull request, and
+then the owner's choice between that second sort and the test that fails
+by chance. What an agent is to know before it works here is committed,
+in `AGENTS.md` and `CLAUDE.md` (decision 32). A
 README is added, and a workflow from a fork now waits for the owner's
 approval for every outside contributor (decision 28). Update this line whenever the state changes, so the file stays the place to start from.
 
@@ -1130,7 +1133,7 @@ had asked whether a reviewer does anything with a receipt:
    so four test processes in fail-before and four workers in the
    mutation tool wait for macOS 27 (decision 40). What the merged step
    left of its receipt is put right on the branch
-   `phase4-step4-closeout`, which is not merged.
+   `phase4-step4-closeout`, in a pull request of its own.
 
 **Later, not now.**
 
