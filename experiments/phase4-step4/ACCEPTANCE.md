@@ -879,3 +879,43 @@ differs from Addendum 6, this holds.
   and not undone: …", which is what makes the room in row 19. So
   `receipt/p3-tests-only` changes by those words too, and `receipt.md`
   changes in 7 cases and not in 6.
+
+## Addendum 8: what the review of the close-out changes
+
+Written on 2026-12-24, after a review from outside read Addenda 6 and 7
+and what was built for them, and before what follows is put right. It
+found four things, one of them medium and three low. All four are put
+right. Where this differs from Addenda 6 and 7, this holds.
+
+**1. A file's text is the commit's, whatever the tests write.** The text
+of a changed file was read from the folder the unchanged project was
+tested in, after its tests had run there. A test that writes over a
+source file could then hide a `muter:disable` that had kept a change
+from the list, or show one the commit does not have. A line's text and
+the start of a removed call were read the same way, which is older than
+this step. The text is now read once, when the folder is made and before
+anything runs in it. No output changes where no test writes over a
+source.
+
+**2. The number of a line is never cut off.** A place, `path:line`, was
+cut as a whole at 120 characters, and lost its number where the path is
+that long. The path alone is cut, and the number stays, in the sentence
+on `muter:disable` and in the lists of small changes.
+
+**3. A name with nothing to show is said to be one.** A file whose name
+is only spaces, line ends and the like stood in the receipt's lists of
+files as "(nothing)", and "Not undone, as the check ended before that:
+(nothing)" says the opposite of what is so. In a list of files it is "(a
+name that cannot be shown)". The output of the check has the name.
+
+**4. The terminal's summary of fail-before gives the whole.** Where
+nothing was undone it gave its counts apart and with no total, though
+every file of the change is now known. It is one sentence, as where
+something was undone: "Of the 6 file(s) of the change none was undone: 1
+to be undone, 0 not sorted, 4 kept as tests and manifests, and 1 kept as
+no target's."
+
+**What decides.** A unit test for each, that fails without the change; in
+the first, a run whose tests write over a source file with the comment,
+and one whose tests write it into one without. Z4 holds as it is. No
+expected file of the set changes.
