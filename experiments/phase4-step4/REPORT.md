@@ -4,7 +4,7 @@ Done on 2026-12-24, but for what is named as open below. What was to be
 built and what would decide was written in `ACCEPTANCE.md` before the
 code, and so was each of its eight addenda before what it describes was
 built or put right. The step is merged. What it left of the receipt is
-put right on a branch of its own, the close-out, which is not merged
+put right on a branch of its own, the close-out, which is merged too
 and has a section of its own below.
 
 Unlike steps 2 and 3, this step keeps no records of its runs beside the
@@ -19,7 +19,7 @@ too, and read. What that machine wrote is not in the repository.
 package, is not decided.** A change with nothing to judge ends before
 any build, the receipt leads with what no test noticed, a check that
 runs out of time ends in a receipt, and a removed call of several lines
-is shown with the line it starts on. At the head that was merged the
+is shown with the line it starts on. At the head of pull request 19 the
 whole set of `regression/` was 84 of 84 as expected, on the other
 machine. In the measurement that was to decide on two ideas for speed no
 run of the tests ended, so by the rule neither is built.
@@ -46,9 +46,9 @@ request with both runs written down as they are.
 | Z5 | Nothing reads as if a test had passed where nothing was judged; the owner reads the forms | first half pass, second half not recorded | The unit tests hold 21 forms of the receipt word for word, with fail-before noticing and, but for the form of a check not run, with it not run. The owner merged the step. No record was found of the owner reading the receipt's wordings |
 | Z6 | Every command of `profile.py`'s stages ended, and its model holds | **not met** | 10 of 22 commands ended, and no run of the tests among them. The model could not be checked |
 | Z7 | A receipt with the reason when time runs out | pass | 7 of 7 |
-| Z8 | The logs of a run that succeeds are kept | first half pass, second half **unknown** | `checks.sh` leaves them: 6 of 6. On GitHub, at the first pull request after the merge, it is not seen yet |
+| Z8 | The logs of a run that succeeds are kept | first half pass, second half **unknown** | `checks.sh` leaves them: 6 of 6. On GitHub it is not seen yet: pull request 20, the first after the merge, ran nothing |
 | Z9 | 29 of 29 removed calls found, 7 with an earlier start, and no other expected file of `mutants` changes | pass, but for its last sentence | `accept.py z9`: 4 of 4. The last sentence was wrong: `mutants/resumed` changed, as C3 asks (Addendum 3) |
-| Z10 | Nothing else changes: the whole set at the starting commit and after each change | pass for what is merged, **not shown for the close-out**; not run after each change | At the start 60 of 61 and 1 unknown; at `d97bda8` 84 of 84; at the merged head 84 of 84. For the close-out two runs, 83 of 84 each: 1 differs and 0 unknown at `a2e3f28`, 0 differ and 1 unknown at `17a1461` |
+| Z10 | Nothing else changes: the whole set at the starting commit and after each change | pass for pull request 19, **not shown for the close-out**; not run after each change | At the start 60 of 61 and 1 unknown; at `d97bda8` 84 of 84; at `c7bf50d`, the head of pull request 19, 84 of 84. For the close-out two runs, 83 of 84 each: 1 differs and 0 unknown at `a2e3f28`, 0 differ and 1 unknown at `17a1461` |
 | Z11 | Nothing private | pass | The scan below |
 | Z12 | The limit on the kept logs | pass | 5 of 5 |
 
@@ -206,10 +206,16 @@ So F2 took three rounds to close.
 ## The close-out
 
 On the branch `phase4-step4-closeout`, from `48aa095`, for the two
-things the merged step left. The commits named here are of that branch.
-At the time of writing it is not merged. Its pull request is opened with
-this report, by the owner's choice before any run of the whole set gave
-84 of 84. Its rules are Addenda 6 to 8.
+things the merged step left. Its rules are Addenda 6 to 8. It is pull
+request 20, https://github.com/dumplingsensei/swift-telltale/pull/20: 15
+commits, head `98fdc63`, squash-merged into `main` on 2026-12-24 at
+18:24 (UTC+8) as `d1524205f84fd9fd355fab04469725d33d773fcf`. The owner
+chose to open it before any run of the whole set gave 84 of 84, and no
+such run is recorded since. No check ran on it on GitHub.
+
+The files at `d152420` are the same as at `98fdc63`. The 15 commits of
+the branch, of which this report names some, are not in the history of
+`main`. The branch `phase4-step4-closeout` is kept, and has them.
 
 **1. A comment that tells the mutation tool to leave code out is said**
 (`14f4a3c`, `f5d6817`; F3 above). Each line that holds the text
@@ -386,6 +392,19 @@ and the two tables above are of the code with the four fixes.
 - Of lines only removed the receipt says that they are not judged, and
   not which they are.
 
+**The caches on GitHub.** The merge changed 5 files under `Sources/`,
+and a push to `main` which changes a file there is to start
+`telltale caches`, the workflow that makes the caches every pull request
+reads. It did not run. The message of the merged commit quotes the
+marker in brackets that tells GitHub to skip the workflows of a push,
+and GitHub reads the whole message. The run of `telltale caches` for the
+merge of pull request 19, `51416463681`, had ended after 15 minutes
+without a runner: "The job was not acquired by Runner of type hosted
+even after multiple attempts". So the last run that had made the caches
+was `49084416048`, of 2026-12-13, and they held no telltale of the
+`Sources/` at `d152420`. On 2026-12-24 the workflow was started by hand
+at that commit, as run `51579650262`, which succeeded and made it.
+
 ## What decides
 
 - **The four parts** are built by the owner's decision (37) and not by a
@@ -394,11 +413,11 @@ and the two tables above are of the code with the four fixes.
 - **I3 and I4:** rules 1 and 2 of part B are unknown, since no run of
   the tests ended, and Z6 lets no idea through where the model is not
   shown to hold. Neither is built.
-- **Z10:** the head that was merged is 84 of 84. The close-out has no
+- **Z10:** the head of pull request 19 is 84 of 84. The close-out has no
   run that is. It has two of 83 of 84, one with a case that differs,
   since put right, and one with a case that is unknown, and unknown is
   not a pass. The owner chose to open its pull request with that written
-  down.
+  down, and it was merged so.
 
 ## Put to the owner
 
@@ -416,6 +435,10 @@ it should be dealt with before an outside project is asked.
 4. **The first pull request after the merge that runs the workflow.** It
    is to show the second half of Z8, so its last commit must not have
    `[skip ci]`.
+   Z8 names the first pull request after the merge, which was pull
+   request 20, and that ran nothing. A trial pull request, not to be
+   merged and not opened yet, can show whether a run that succeeds keeps
+   its logs, but does not meet Z8 to the letter.
 5. **A case of the set that holds `muter:disable`**, with the pinned
    tool. Put off by the owner.
 6. **What `ACCEPTANCE.md` left, with its reasons:** "Not run." for a
@@ -435,7 +458,8 @@ it should be dealt with before an outside project is asked.
   more to a reviewer takes the second sort, which is the owner's to ask
   for.
 - **Anything on GitHub.** The deadline, the upload of the logs and the
-  comment with the new receipt have not run there.
+  comment with the new receipt have not run there, and no check ran on
+  pull request 19 or 20.
 - **84 of 84 at the close-out's head in one run.** The two runs of the
   set gave 83 each, as the section on the close-out says.
 - **That the limits are the right ones.** The 4 minutes kept back for
