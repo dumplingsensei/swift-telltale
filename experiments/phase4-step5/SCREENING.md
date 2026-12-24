@@ -378,3 +378,8 @@ tests many times.
 No title, author, number or file name of a pull request was read or
 kept. The script asked for the paths, held them in memory to count, and
 wrote the counts.
+
+## Addendum of 2026-12-25: the name of the file of rules
+
+The file of rules that this file calls `ACCEPTANCE.md` is `RULES.md`.
+Nothing else changes.
