@@ -23,7 +23,7 @@ extension Receipt {
   public func githubAnnotations(limit: Int = 10) -> [String] {
     let lines = withEachLineChanged?.unnoticed ?? []
     let shown = max(0, limit)
-    func short(_ text: String) -> String { text.count > 80 ? text.prefix(79) + "…" : text }
+    func short(_ text: String) -> String { text.count <= 80 ? text : text.prefix(79) + "…" }
     var out = lines.prefix(shown).map { line in
       let noticed = line.changes.filter { $0.verdict != .notDeterminable }
       let named = noticed.prefix(3).map { "'\(short($0.before))' to '\(short($0.after))': \(Self.said(of: $0))" }
