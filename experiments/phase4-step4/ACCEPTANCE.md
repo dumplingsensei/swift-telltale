@@ -856,3 +856,26 @@ and it is not said twice.
   `receipt.sarif` and no annotation changes. No case is added, so the
   set stays at 84, and it is run whole on the other machine once this is
   pushed.
+
+## Addendum 7: item 3 of Addendum 6 in other words and another place
+
+Written on 2026-12-24, after items 2 and 3 of Addendum 6 were built and
+before what follows is. Addendum 6 says that Z4 holds with them. It did
+not: with the sentence of item 3 behind the reason, row 19 was a line
+longer than it was, 69 for 68, and (b) held in 21 of 22. As in item 7 of
+Addendum 5, the rule on length stays and the words give way. Where this
+differs from Addendum 6, this holds.
+
+- The sentence is "Lines only removed and files that are not Swift are
+  not judged here, and not counted below." Here is the check that undoes
+  the change, and below is the one that changes lines.
+- Where fail-before is not determinable it ends the paragraph on the
+  files, behind "What changed in them is not judged here.", and is a
+  paragraph of its own where there is none. Where the tests do not build
+  it ends the paragraph that starts with the count of the files undone,
+  since "The others are tests" would otherwise stand apart from that
+  count. Where the check was not run it stands behind "Not run."
+- That paragraph says "Kept: the test file `…`" in the place of "Kept
+  and not undone: …", which is what makes the room in row 19. So
+  `receipt/p3-tests-only` changes by those words too, and `receipt.md`
+  changes in 7 cases and not in 6.
