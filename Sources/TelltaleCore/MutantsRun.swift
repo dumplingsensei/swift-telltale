@@ -91,11 +91,11 @@ public struct MutantsOptions: Sendable {
 ///
 /// The order of work, and what each step rests on:
 ///
-/// 1. The project is cloned, and the changed files are sorted by the
-///    package's description, which takes no build. If the change has no line
-///    in a source file, or changes the source files it has lines in by blank
-///    and comment lines alone (`Git.changedCommentsAlone`), the run ends
-///    here: nothing is built, and the tool is not run.
+/// 1. The project is cloned, the text of the changed files is read, and they
+///    are sorted by the package's description, which takes no build. If the
+///    change has no line in a source file, or changes the source files it has
+///    lines in by blank and comment lines alone (`Git.changedCommentsAlone`),
+///    the run ends here: nothing is built, and the tool is not run.
 /// 2. A second clone is made. In it the tool is offered the changed lines of
 ///    source files as "the lines changed since" a base made for the purpose
 ///    (`Git.offer`), lists the mutants on them, and writes a copy with every
@@ -189,10 +189,8 @@ public struct MutantsRun {
     (report.coverage, report.counts, report.files) = (nil, .init(), [])
     if let leftOut = known.attempt { report.attempts.append(.init(linesLeftOut: leftOut, ended: "timeLimit")) }
     if let kinds = known.kinds {
-      let clone = Self.baselineClone(of: setup)
       Compose.fill(
-        &report, changed: known.changed, kind: { kinds[$0] ?? .other },
-        source: { try? String(contentsOf: clone.appendingPathComponent($0), encoding: .utf8) },
+        &report, changed: known.changed, kind: { kinds[$0] ?? .other }, source: { known.texts[$0] },
         judgements: Self.unknown(known.listed ?? [], why))
     } else {
       report.linesNotCounted = true
@@ -205,6 +203,8 @@ public struct MutantsRun {
   private struct Known {
     /// By file, the lines the change added or changed.
     var changed: [String: [Int]] = [:]
+    /// By file, the text of each of those that could be read, as it was before anything ran.
+    var texts: [String: String] = [:]
     /// What kind of file each is, once they were sorted.
     var kinds: [String: FileKind]?
     /// The mutants of the first plan that are on a changed line, once there is one.
@@ -215,9 +215,17 @@ public struct MutantsRun {
     var attempt: [MutantsReport.Attempt.LeftOut]? = []
   }
 
-  /// The clone the unchanged project is built and tested in.
-  private static func baselineClone(of setup: RunSetup) -> URL {
-    setup.work.appendingPathComponent("baseline").appendingPathComponent(setup.project.lastPathComponent)
+  /// The text of each file in a clone in which nothing has run yet. It is read there and not from git's objects, so that
+  /// a file stored through a filter reads as the mutation tool sees it. A file that cannot be read is left out, and so is
+  /// a symbolic link, which is not followed: it can lead out of the clone, to what has no end.
+  static func texts(of paths: some Sequence<String>, in clone: URL) -> [String: String] {
+    var texts: [String: String] = [:]
+    for path in paths {
+      let file = clone.appendingPathComponent(path)
+      guard (try? file.resourceValues(forKeys: [.isRegularFileKey]))?.isRegularFile == true else { continue }
+      texts[path] = try? String(contentsOf: file, encoding: .utf8)
+    }
+    return texts
   }
 
   /// Each of the mutants as not determinable for one reason.
@@ -234,15 +242,17 @@ public struct MutantsRun {
     known.changed = changed
 
     let name = project.lastPathComponent
-    let baselineClone = Self.baselineClone(of: setup)
+    // The clone the unchanged project is built and tested in. Its tests may write over a source file, and what is said of
+    // a line is to be of the commit, so the texts are read before anything runs here.
+    let baselineClone = work.appendingPathComponent("baseline").appendingPathComponent(name)
     _ = try git.clone(to: baselineClone, at: head)
+    known.texts = Self.texts(of: changed.keys, in: baselineClone)
 
     var ranInBaseline: [MutantKey: Bool] = [:]
     var blockEntered: [MutantKey: Bool] = [:]
     func finish(_ judgements: [MutantKey: Judgement]) -> MutantsReport {
       Compose.fill(
-        &report, changed: changed, kind: { known.kinds?[$0] ?? .other },
-        source: { try? String(contentsOf: baselineClone.appendingPathComponent($0), encoding: .utf8) },
+        &report, changed: changed, kind: { known.kinds?[$0] ?? .other }, source: { known.texts[$0] },
         judgements: judgements, ranInBaseline: ranInBaseline, blockEntered: blockEntered)
       report.scrub(with: scrubber)
       return report

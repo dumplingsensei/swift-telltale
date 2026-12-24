@@ -159,9 +159,11 @@ import Testing
 @Suite(.serialized) struct ChecksAtTheTimeLimitTests {
   private static let noTimeLeft = "no time was left for this check, whose time limit was 0 s, so nothing was built and no test was run"
 
-  /// Makes a project with a change to a source file and a stand-in for `swift` that runs `script`, and hands on the
-  /// project, the stand-in and a folder for the work.
-  private func withProject(_ script: String, _ body: (URL, URL, URL) throws -> Void) throws {
+  /// Makes a project with a change to a source file, from the first of two texts to the other, and a stand-in for `swift`
+  /// that runs `script`, and hands on the project, the stand-in and a folder for the work.
+  private func withProject(
+    _ script: String, texts: [String] = ["let one = 1\n", "let one = 2\n"], _ body: (URL, URL, URL) throws -> Void
+  ) throws {
     let files = FileManager.default
     let folder = files.temporaryDirectory.resolvingSymlinksInPath().appendingPathComponent("telltale-test-\(UUID().uuidString)")
     let (project, swift) = (folder.appendingPathComponent("Made"), folder.appendingPathComponent("swift"))
@@ -171,7 +173,7 @@ import Testing
     try files.setAttributes([.posixPermissions: 0o755], ofItemAtPath: swift.path)
     let git = Git(directory: project)
     _ = try git.text("init", "--quiet")
-    for text in ["let one = 1\n", "let one = 2\n"] {
+    for text in texts {
       try Data(text.utf8).write(to: project.appendingPathComponent("Sources/Lib/Lib.swift"))
       _ = try git.text("add", "--all")
       _ = try git.text("commit", "--quiet", "--no-gpg-sign", "-m", "one")
@@ -179,7 +181,7 @@ import Testing
     try body(project, swift, folder.appendingPathComponent("work"))
   }
 
-  private func mutants(_ project: URL, _ swift: URL, _ work: URL, _ limit: TimeLimit) throws -> MutantsReport {
+  private func mutants(_ project: URL, _ swift: URL, _ work: URL, _ limit: TimeLimit?) throws -> MutantsReport {
     var options = MutantsOptions(project: project, base: "HEAD^", tool: swift, swift: swift.path, testArguments: [], jobs: 1, work: work)
     options.limit = limit
     return try MutantsRun(options: options).run()
@@ -253,6 +255,60 @@ import Testing
           == "the time limit of 5 s for this check was reached while the project was built and tested with the change, so the check ended there")
       #expect(undone.result == .notDeterminable && undone.filesPutBack.isEmpty && undone.filesKept.isEmpty)
       #expect(undone.filesToUndo == ["Sources/Lib/Lib.swift"] && undone.filesNotSorted == nil)
+    }
+  }
+
+  /// A stand-in for `swift` and for the mutation tool, which lists one change on line 2 of the source file. The tests
+  /// pass, and write `written` over that file. The run of the tool that comes after them does `end`.
+  private static func testsThatWriteOverTheSource(_ written: String, end: String) -> String {
+    #"""
+    case "$1" in
+    package) echo '{"targets":[{"name":"Lib","type":"library","path":"Sources/Lib","sources":["Lib.swift"]}]}';;
+    mutate-without-running)
+      mkdir ../Made_plan.noindex
+      echo '{"formatVersion":4,"mutatedProject":"../Made_plan.noindex","mappings":[{"filePath":"Sources/Lib/Lib.swift","mappings":[
+        {"id":"one","filePath":"Sources/Lib/Lib.swift","mutationOperatorId":"ReplaceReturnValue",
+        "position":{"line":2,"column":11,"utf8Offset":0},"snapshot":{"before":"2","after":"0","description":""}}]}]}' > muter-mappings.json;;
+    test)
+      printf '\#(written)' > Sources/Lib/Lib.swift
+      mkdir .build && : > .build/Lib.swiftmodule
+      echo 'Test run started.'
+      echo 'Test a() started.'
+      echo 'Test a() passed after 0.001 seconds.'
+      echo 'Test run with 1 test in 0 suites passed after 0.001 seconds.';;
+    run-without-mutating) \#(end);;
+    esac
+    """#
+  }
+
+  @Test(arguments: [true, false]) func whatTheTestsWriteOverASourceFileIsNotTakenForTheCommits(_ holdsTheComment: Bool) throws {
+    let (with, without) = ("// muter:disable\n", "\n")
+    let (committed, written) = holdsTheComment ? (with, without) : (without, with)
+    // 10 s, for git's part, the list and the tests also on a loaded machine.
+    for atTheLimit in [false, true] {
+      let script = Self.testsThatWriteOverTheSource(
+        written.replacingOccurrences(of: "\n", with: "\\n") + "let one = 3\\n", end: atTheLimit ? "exec sleep 60" : "exit 1")
+      try withProject(script, texts: ["let one = 1\n", committed + "let one = 2\n"]) { project, swift, work in
+        let report = try mutants(project, swift, work, atTheLimit ? TimeLimit(seconds: 10) : nil)
+        // It ended once the tests had written, by a reason or at the limit.
+        #expect(report.status == .nothingJudged && report.attempts.map(\.ended) == [atTheLimit ? "timeLimit" : "failed"])
+        #expect(report.reason?.contains(" was reached while the small changes were tried, ") == atTheLimit)
+        let now = try String(contentsOf: work.appendingPathComponent("baseline/Made/Sources/Lib/Lib.swift"), encoding: .utf8)
+        #expect(now == written + "let one = 3\n")
+
+        #expect(report.files.map(\.muterDisable) == [holdsTheComment ? [1] : nil])
+        #expect(report.files.first?.lines.map(\.line) == [2] && report.files.first?.lines.map(\.text) == ["let one = 2"])
+      }
+    }
+  }
+
+  @Test func theTextOfALinkOrOfAFileThatIsNotThereIsNotRead() throws {
+    try withProject("exit 1") { project, _, _ in
+      let folder = project.appendingPathComponent("Sources/Lib")
+      try FileManager.default.createSymbolicLink(
+        at: folder.appendingPathComponent("Link.swift"), withDestinationURL: folder.appendingPathComponent("Lib.swift"))
+      let paths = ["Lib", "Link", "Gone"].map { "Sources/Lib/\($0).swift" }
+      #expect(MutantsRun.texts(of: paths, in: project) == [paths[0]: "let one = 2\n"])
     }
   }
 

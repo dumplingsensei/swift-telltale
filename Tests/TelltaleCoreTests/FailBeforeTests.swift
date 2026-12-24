@@ -585,7 +585,8 @@ import Testing
       said == "Kept: the manifests `Package.resolved` `Package.swift`, and the test files `Tests/LibTests/A.swift` "
         + "`Tests/LibTests/B.swift`. What changed in them is not judged here.")
     #expect(
-      report.summary().contains("Files of the change known to be kept: 5, of which 4 as tests and manifests, and 1 as no target's. None was undone."))
+      report.summary().contains(
+        "\nOf the 6 file(s) of the change none was undone: 1 to be undone, 0 not sorted, 4 kept as tests and manifests, and 1 kept as no target's.\n"))
   }
 
   @Test func theManifestsAreKnownWhereTheFilesWereNotSorted() throws {
@@ -598,7 +599,8 @@ import Testing
       let (files, said) = try kept(report)
       #expect(files == Self.manifests && said == Self.manifestsAlone)
       #expect(
-        report.summary().contains("Files of the change known to be kept: 2, of which 2 as tests and manifests, and 0 as no target's. None was undone."))
+        report.summary().contains(
+          "\nOf the 6 file(s) of the change none was undone: 0 to be undone, 4 not sorted, 2 kept as tests and manifests, and 0 kept as no target's.\n"))
     }
   }
 
@@ -662,8 +664,7 @@ import Testing
       #expect(eachInOneList(report) && report.filesKept.count == 2)
       let (toUndo, notSorted) = try written(report)
       #expect(toUndo == nil && notSorted == Self.notManifests)
-      #expect(report.summary().contains("\nFiles of the change of which it is not known whether they were to be undone or kept: 4.\n"))
-      #expect(!report.summary().contains("were to be undone and were not"))
+      #expect(report.summary().contains(" none was undone: 0 to be undone, 4 not sorted, 2 kept as tests and manifests, "))
     }
   }
 
@@ -698,8 +699,7 @@ import Testing
     #expect(toUndo == ["Core/Core.swift"] && notSorted == stopped.notSorted)
     #expect(
       report.summary().contains(
-        "Files of the change that were to be undone and were not: 1.\n"
-          + "Files of the change of which it is not known whether they were to be undone or kept: 6.\n"))
+        "\nOf the 8 file(s) of the change none was undone: 1 to be undone, 6 not sorted, 1 kept as tests and manifests, and 0 kept as no target's.\n"))
     // The first file stops it, by the package's description, and then the tests fail: the output is of that sorting.
     let atRoot = Self.described.replacingOccurrences(of: #""path":"[^"]*""#, with: #""path":".""#, options: .regularExpression)
     let first = try found("exit 1", describe: atRoot)
@@ -719,8 +719,7 @@ import Testing
       #expect(report.result == .notDeterminable && eachInOneList(report) && report.filesKept.count == 5)
       let (toUndo, notSorted) = try written(report)
       #expect(toUndo == [Self.lib] && notSorted == nil)
-      #expect(report.summary().contains("None was undone.\nFiles of the change that were to be undone and were not: 1.\n"))
-      #expect(!report.summary().contains("it is not known whether"))
+      #expect(report.summary().contains(" none was undone: 1 to be undone, 0 not sorted, 4 kept as tests and manifests, and 1 kept as no target's.\n"))
     }
     // The receipt names the file, but not where the reason has said all there is to say of it.
     func said(_ report: FailBeforeReport) throws -> String {
@@ -741,7 +740,7 @@ import Testing
       #expect(report.filesPutBack == [Self.lib] && report.filesRemoved == [new] && eachInOneList(report, Self.changed + [new]))
       let (toUndo, notSorted) = try written(report)
       #expect(toUndo == nil && notSorted == nil)
-      #expect(!report.summary().contains("were to be undone") && report.summary().contains("Of the 7 file(s) of the change: 1 put back and 1 removed, "))
+      #expect(!report.summary().contains("none was undone") && report.summary().contains("Of the 7 file(s) of the change: 1 put back and 1 removed, "))
       #expect(try !Receipt(mutants: nil, failBefore: report).markdown().contains("Not undone"))
     }
     // Nor is there a file to undo where there is none.
@@ -749,6 +748,10 @@ import Testing
     let nothing = try found("exit 1", describe: alone)
     #expect(nothing.reason?.hasSuffix("so there is nothing to undo") == true && eachInOneList(nothing))
     #expect(try written(nothing) == (nil, nil))
+    #expect(nothing.summary().contains("\nOf the 6 file(s) of the change none was undone: 0 to be undone, 0 not sorted, "))
+    // Where no file of the change is known no number is given.
+    let unknown = FailBeforeReport(result: .notDeterminable, reason: "no", commit: "c", mergeBase: "b", testArguments: [])
+    #expect(!unknown.summary().contains("of the change"))
   }
 
   @Test func anOutputOfBeforeTheTwoListsIsReadAsItWas() throws {

@@ -1255,6 +1255,34 @@ import Testing
     #expect(places.map(\.path) == ["A.swift", "A.swift", "B.swift", "B.swift", "B.swift"] && places.map(\.line) == [7, 8, 1, 2, 3])
   }
 
+  @Test func ofAPlaceThatIsTooLongThePathAloneIsCut() throws {
+    let long = "Sources/" + String(repeating: "x", count: 150) + "/Lib.swift"
+    let cut = String(long.prefix(117)) + "…"
+    // Two places in one file are told apart, by `muter:disable` and in both lists of small changes.
+    let unknown = Self.mutant(.notDeterminable, "no")
+    let listed = report(Self.report([[Self.survived], [Self.survived], [unknown], [unknown]]), withMuterDisableOn: [3, 5], in: long)
+    let markdown = try Receipt(mutants: listed, failBefore: nil).markdown()
+    #expect(markdown.replacingOccurrences(of: "\n", with: " ").contains("`muter:disable` is at `\(cut):3` `\(cut):5`. A comment"))
+    #expect(listed.files[0].lines.count == 4)
+    for line in listed.files[0].lines { #expect(markdown.contains("\n- `\(cut):\(line.line)`")) }
+
+    // With as many characters as there may be nothing is cut, and with one more the path is.
+    let whole = String(repeating: "x", count: 117)
+    #expect(Receipt.place(whole, 42, atMost: 120) == "`\(whole):42`" && Receipt.place(whole, 42, atMost: 120) == Receipt.code(whole + ":42", atMost: 120))
+    #expect(Receipt.place(whole + "x", 42, atMost: 120) == "`" + whole.dropLast() + "…:42`")
+
+    // Backticks, which `code` shortens and fences, and characters of more than one scalar, of which none is split. What
+    // is measured is what is shown: line ends and long runs of backticks can bring a path within the limit.
+    #expect(Receipt.place(String(repeating: "a`", count: 80), 7, atMost: 120) == "``" + String(repeating: "a`", count: 58) + "a…:7``")
+    #expect(
+      Receipt.place(String(repeating: "`", count: 50) + String(repeating: "x", count: 150), 7, atMost: 120)
+        == "````````` ````````…" + String(repeating: "x", count: 108) + "…:7 `````````")
+    #expect(Receipt.place(String(repeating: "`", count: 150) + "\r\nx", 7, atMost: 120) == "````````` ````````… x:7 `````````")
+    for character in ["e\u{301}", "\u{1F468}\u{200D}\u{1F469}\u{200D}\u{1F467}", "\u{1F1F8}\u{1F1EA}"] {
+      #expect(Receipt.place(String(repeating: character, count: 150), 7, atMost: 120) == "`" + String(repeating: character, count: 117) + "…:7`")
+    }
+  }
+
   @Test func aLineOfMuterDisableThatIsNoLineIsRefused() throws {
     for wrong in [0, -1, .min] {
       #expect(throws: Receipt.Mismatch.self) {
@@ -1275,8 +1303,8 @@ import Testing
     #expect(left.contains(" is at . A comment that starts with it") && odd.lines.dropFirst().allSatisfy { !$0.hasPrefix("#") })
     // A backtick with a mark that joins it is one to Markdown, and a control of direction is not passed on.
     #expect(try lead("a`\u{301}\u{202E}b.swift").contains(" is at ``a`\u{301} b.swift:3``. A comment"))
-    // A long one is cut.
-    #expect(try lead(String(repeating: "x", count: 200)).contains("\n`" + String(repeating: "x", count: 119) + "…`. A "))
+    // A long one is cut, and keeps its number.
+    #expect(try lead(String(repeating: "x", count: 200)).contains("\n`" + String(repeating: "x", count: 117) + "…:3`. A "))
   }
 
   /// The whole texts above are what holds the words. This says of them what a reader of the texts is to look for.
@@ -1538,6 +1566,22 @@ import Testing
     #expect(try withoutTheChange(unanswered(["a`\u{301}\u{202E}b.swift"]))[1].contains(" before that: ``a`\u{301} b.swift``. What"))
     #expect(
       try withoutTheChange(unanswered([String(repeating: "x", count: 100)]))[1].contains(" `" + String(repeating: "x", count: 59) + "…`. What"))
+  }
+
+  @Test func aNameWithNothingToShowIsSaidToBeOne() throws {
+    let (names, said) = (["  ", "\n", "A.swift"], "(a name that cannot be shown)")
+    let left = try withoutTheChange(unanswered(names, manifests: ["Package.swift", " "], tests: ["\r\n", "T.swift"]))
+    // Those that are not Swift come first.
+    #expect(
+      left[1] == "Not undone, as the check ended before that: \(said) \(said) `A.swift`. Kept: the manifests `Package.swift` \(said), and the test files "
+        + "\(said) `T.swift`. What changed in them is not judged here.")
+    #expect(try withoutTheChange(unanswered(notSorted: names))[1].contains(" before that: \(said) \(said) `A.swift`. What"))
+    var apart = unanswered()
+    apart.filesKept = [.init(path: " ", why: "noTarget"), .init(path: "a.md", why: "noTarget")]
+    #expect(try withoutTheChange(apart)[1].hasPrefix("2 of the files of the change are no target's: \(said) `a.md`. "))
+    // A file of that name is in a code span, and other text is what it was.
+    #expect(try withoutTheChange(unanswered(["(nothing)"]))[1].contains(" before that: `(nothing)`. What"))
+    #expect(Receipt.code(" ") == "(nothing)")
   }
 
   @Test func whatNeitherCheckLookedAtIsSaidWhereSmallChangesAreListedAndTheOtherGaveNoAnswer() throws {

@@ -348,12 +348,7 @@ extension Receipt {
   /// to a length, and the span is fenced with more backticks than the text
   /// holds in a row.
   static func code(_ text: String, atMost limit: Int = 90) -> String {
-    var plain = String(
-      text.map { character in
-        character.isNewline || turnsText(character)
-          || character.unicodeScalars.contains { $0.properties.generalCategory == .control } ? " " : character
-      })
-    plain = shortened(plain)
+    var plain = plain(text)
     if plain.count > limit { plain = plain.prefix(limit - 1) + "…" }
     if plain.allSatisfy({ $0 == " " }) { return "(nothing)" }
     // Backticks are counted as Markdown reads them, one Unicode scalar each. A Swift character is not one: a
@@ -369,6 +364,24 @@ extension Receipt {
     let ends = [plain.unicodeScalars.first, plain.unicodeScalars.last]
     let pad = ends.contains("`") || ends.contains(" ") ? " " : ""
     return fence + pad + plain + pad + fence
+  }
+
+  /// Recorded text as `code` has it before it cuts it.
+  private static func plain(_ text: String) -> String {
+    shortened(
+      String(
+        text.map { character in
+          character.isNewline || turnsText(character)
+            || character.unicodeScalars.contains { $0.properties.generalCategory == .control } ? " " : character
+        }))
+  }
+
+  /// A line of a file as a code span. Where the two are too long the path alone is cut, since without its number a
+  /// place is none.
+  static func place(_ path: String, _ line: Int, atMost limit: Int) -> String {
+    let number = ":\(line)"
+    guard plain(path + number).count > limit else { return code(path + number, atMost: limit) }
+    return code(plain(path).prefix(limit - number.count - 1) + "…" + number, atMost: limit)
   }
 
   /// The controls of the direction text is shown in: the Arabic letter mark,
@@ -542,7 +555,7 @@ extension Receipt {
   /// ends on, often a brace alone, does not say what was removed. Where there are more changes than are shown, those no
   /// test noticed come before those that are not determinable, and the last row says how many more there are.
   private static func listed(_ line: Line, saying: Bool = true) -> [String] {
-    let place = "- " + code("\(line.path):\(line.line)", atMost: 120)
+    let place = "- " + Self.place(line.path, line.line, atMost: 120)
     func item(_ one: Change) -> String { "  - " + change(one.before, one.after) + (saying ? ": " + said(of: one) : "") }
     let all = line.changes.count
     var changes = line.changes
@@ -558,10 +571,18 @@ extension Receipt {
       + (all > changes.count ? ["  - and \(all - changes.count) more of these \(all) on this line, in " + code("receipt.json")] : [])
   }
 
-  /// Files by name, or places in them, each cut short: so many at most, and then how many more there are.
-  private static func files(_ paths: [String], atMost most: Int, eachAtMost limit: Int = 60) -> String {
-    paths.prefix(most).map { code($0, atMost: limit) }.joined(separator: " ")
-      + (paths.count > most ? " and \(paths.count - most) more of these \(paths.count)" : "")
+  /// Items in a row: so many at most, and then how many more there are.
+  private static func row<T>(_ items: [T], atMost most: Int, _ span: (T) -> String) -> String {
+    items.prefix(most).map(span).joined(separator: " ") + (items.count > most ? " and \(items.count - most) more of these \(items.count)" : "")
+  }
+
+  /// Files by name, each cut short. A name of spaces, line ends and the like is said to be one: "(nothing)" in a list of
+  /// files would read as if there were none.
+  private static func files(_ paths: [String], atMost most: Int) -> String {
+    row(paths, atMost: most) { path in
+      let name = code(path, atMost: 60)
+      return name == "(nothing)" ? "(a name that cannot be shown)" : name
+    }
   }
 
   /// The manifests that were kept, by name.
@@ -609,7 +630,7 @@ extension Receipt {
     // have been no list.
     let mayBeMissing = check.lines.blankOrComment < check.lines.changed && (check.judged || check.mutants.total > 0)
     return (mayBeMissing ? "**Small changes may be missing:** " : "") + "`muter:disable` is at "
-      + files(places.map { "\($0.path):\($0.line)" }, atMost: 3, eachAtMost: 120)
+      + row(places, atMost: 3) { place($0.path, $0.line, atMost: 120) }
       + ". A comment that starts with it tells the mutation tool to list no small change for some of the code in its file."
   }
 

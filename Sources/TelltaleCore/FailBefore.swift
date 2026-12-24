@@ -104,17 +104,13 @@ public struct FailBeforeReport: Codable, Sendable, Equatable {
     let apart = filesKept.filter { $0.why == "noTarget" }.count
     let undone = filesPutBack.count + filesRemoved.count
     if undone == 0 {
-      // Each number is given where it is not 0. Among the files not sorted there can be some that would have been kept.
-      if !filesKept.isEmpty {
+      // Among the files not sorted there can be some that would have been kept. Where no file is known nothing is said.
+      let (toUndo, notSorted) = (filesToUndo?.count ?? 0, filesNotSorted?.count ?? 0)
+      let all = toUndo + notSorted + filesKept.count
+      if all > 0 {
         out.append(
-          "Files of the change known to be kept: \(filesKept.count), of which \(filesKept.count - apart) as tests and manifests, and "
-            + "\(apart) as no target's. None was undone.")
-      }
-      if let filesToUndo, !filesToUndo.isEmpty {
-        out.append("Files of the change that were to be undone and were not: \(filesToUndo.count).")
-      }
-      if let filesNotSorted, !filesNotSorted.isEmpty {
-        out.append("Files of the change of which it is not known whether they were to be undone or kept: \(filesNotSorted.count).")
+          "Of the \(all) file(s) of the change none was undone: \(toUndo) to be undone, \(notSorted) not sorted, "
+            + "\(filesKept.count - apart) kept as tests and manifests, and \(apart) kept as no target's.")
       }
     } else {
       out.append(

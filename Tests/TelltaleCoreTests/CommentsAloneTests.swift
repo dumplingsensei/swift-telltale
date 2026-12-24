@@ -361,7 +361,8 @@ import Testing
     early.nothingBuilt = true
     #expect(early.summary().contains("\nNothing was built and no test was run.\n"))
     #expect(!early.summary().contains("Tests with the change"))
-    #expect(early.summary().contains("Files of the change known to be kept: 1, of which 0 as tests and manifests, and 1 as no target's. None was undone."))
+    #expect(early.summary().contains(
+        "\nOf the 1 file(s) of the change none was undone: 0 to be undone, 0 not sorted, 0 kept as tests and manifests, and 1 kept as no target's.\n"))
     #expect(
       early.summary().contains(
         "Not determinable: the change alters the files to undo in blank and comment lines alone, so nothing was built and no test was run."))
