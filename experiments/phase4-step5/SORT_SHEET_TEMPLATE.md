@@ -1,9 +1,11 @@
 # Sort sheet of step 5: the template
 
-This is a template. A filled one is `sheet.md`, which the harness makes
-from it: it fills what is in {braces}. Nothing here or in `sheet.md`, as
-the harness makes it, says what a receipt shows. The rules are in
-`RULES.md`.
+This is a template, and the harness fills what is in {braces}. It has two
+parts. Part one, "How to sort", "The rows" and "Finished", becomes
+`sheet.md`, and is all the owner is given before the sort. It says
+nothing of what a receipt shows. Part two is made only after the answers
+in part one are committed: the forms become `sheet-forms.md`, and the
+tallies go into the report. The rules are in `RULES.md`.
 
 ## How to sort
 
@@ -26,6 +28,8 @@ request open beside it, from row 1 down. Then give three answers.
 - "Read" is your own mark that you read the receipt to its end.
 - Leave an answer empty rather than guess. An empty one is asked about,
   and until each is given the sort is incomplete.
+- "Not looked" is not "no", and "not read" is not "clear". Neither counts
+  in favour.
 - No model sorts, proposes an answer, or reads a receipt before the
   answers are committed.
 - A row with "no receipt" is not sorted.
@@ -44,20 +48,30 @@ The three lines below are made up, and show the form alone.
 | {2} | {owner/package} | [{number}]({address}) | [rows/{02}/receipt.md](rows/{02}/receipt.md) | [ ] | | | | |
 | {3} | {owner/package} | [{number}]({address}) | no receipt: {reason} | - | - | - | - | - |
 
-## The forms no row showed (Z5)
+## Finished
 
-**Fill this in only after the answers above are committed.** What a
-receipt says first has eight forms. The harness marks those that a
-receipt above has, and they need no answer here. For the others, read the
+{Date}, by the owner. Every row with a receipt has its three answers:
+{yes, or the rows that do not}.
+
+---
+
+*Part two. Not given to the owner before the answers above are
+committed.*
+
+## The forms (Z5)
+
+What a receipt says first has eight forms. The harness marks as read
+those of a receipt above whose words were answered "clear" or
+"misleading", and they need no answer here. For the others, read the
 receipt named, which is of a made package or of made-up outputs, and
 answer for the words alone. They are in no count of the sort.
 
-| Says first | Shown by a row | Kept receipt | Read | Words | Note |
+| Says first | Read above | Receipt to read | Read | Words | Note |
 |---|---|---|:---:|---|---|
 | some unnoticed | {yes or no} | [mixed-line](../../regression/expected/receipt/mixed-line/receipt.md) | [ ] | | |
 | some listed, none unnoticed | {yes or no} | [p3-source](../../regression/expected/receipt/p3-source/receipt.md) | [ ] | | |
-| none could be determined | {yes or no} | {made by the harness, or none} | [ ] | | |
-| none listed | {yes or no} | {made by the harness, or none} | [ ] | | |
+| none could be determined | {yes or no} | {made from `regression/expected/mutants/sorted-otherwise/mutants.json`} | [ ] | | |
+| none listed | {yes or no} | {made from `regression/expected/mutants/unchanged-line/mutants.json`} | [ ] | | |
 | every line a comment | {yes or no} | [p3-comment-only](../../regression/expected/receipt/p3-comment-only/receipt.md) | [ ] | | |
 | no line in a source file | {yes or no} | [p3-tests-only](../../regression/expected/receipt/p3-tests-only/receipt.md) | [ ] | | |
 | nothing judged | {yes or no} | [over-the-limit](../../regression/expected/receipt/over-the-limit/receipt.md) | [ ] | | |
@@ -81,20 +95,20 @@ where a column does not apply.
 | words: clear | {n} of {N} | {n} of {K} |
 | words: misleading | {n} of {N} | {n} of {K} |
 | words: not read | {n} of {N} | {n} of {K} |
+| an answer missing | {n} of {N} | {n} of {K} |
 
 The same table for each package: {package}, {package}, {package}.
 
-- How the run stopped: {the tenth such receipt, 48 rows, or the end of
-  the sample}, after {N} rows. K of N: {K} of {N}. If at the tenth,
-  (K-1) of (N-1): {K-1} of {N-1}.
-- Outcomes: O1 {n}, O2 {n}, O3 {n}, O4 {n}, of {N}.
+- How the run stopped: {at the tenth such receipt, or after all 48 rows},
+  after {N} rows. K of N: {K} of {N}. If at the tenth, (K-1) of (N-1):
+  {K-1} of {N-1}.
+- Outcomes: O1 {n}, O2 {n}, O3 {n}, O4 {n}, O5 {n}, of {N}.
 - "Wrong: yes" of all receipts sorted: {n} of {receipts}.
-- Second runs of fail-before: the same {n}, a flake {n}, unknown {n}, of
-  {second runs}.
-- Z5: {pass, fail or unknown}. Forms not read: {forms}.
-- The end reached: {1 to 5}. Beside it: {nothing, C5 is the next step,
-  the words are put right first}.
-
-## Signed off
-
-The answers were finished on {date}, by the owner.
+- "Act" among the K, by package: {n}, {n}, {n}.
+- Second runs of fail-before: the same {n}, a flake {n}, a disagreement
+  {n}, unknown {n}, of {second runs}.
+- T1 to T10: {pass, fail or unknown for each}.
+- The end reached: {1 to 6}.
+- C5, for itself: {a flake seen in n rows, a disagreement in n, or
+  neither}.
+- Z5, for itself: {pass, fail or unknown}. Forms not read: {forms}.

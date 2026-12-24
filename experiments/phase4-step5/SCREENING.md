@@ -383,3 +383,25 @@ wrote the counts.
 
 The file of rules that this file calls `ACCEPTANCE.md` is `RULES.md`.
 Nothing else changes.
+
+## Second addendum of 2026-12-25: after an outside review
+
+No rule, no count and no package changes. A review of this file before
+the lock found three things said too broadly or not kept:
+
+- **What F1 compared with** was not kept, so F1 could not be checked
+  later against a `PLAN.md` that has changed. `screening.json` now has it
+  under `exclusion`, from the answers kept from the run: the 49 names as
+  GitHub gave them then, the two accounts, the commit whose `PLAN.md` was
+  read, and the 22 repositories of the pool that F1 dropped. One of the
+  49 is given as a link of `PLAN.md` and not by name. The part of the
+  list on the pinned mutation tool was made by reading its files at the
+  pinned commit: its manifest, its resolved packages, its vendored
+  projects and its documents. What its history before that commit was
+  tried on is not known.
+- **"Pure Swift"** under F4 is of a package's own files under `Sources/`
+  and the kinds of target in its manifest, and of nothing else. Module
+  maps were not looked for, and a dependency can have C or C++ in it, as
+  one of `xcsift` does.
+- **H2** rests on workflow files and notes. That plain `swift test` runs
+  the tests of the commits that are sampled is for the pilot to show.

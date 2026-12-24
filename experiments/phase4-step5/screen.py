@@ -346,9 +346,16 @@ def slug(repo):
     return repo.replace("/", "__")
 
 
+def digest(name):
+    return hashlib.sha256(name.lower().encode()).hexdigest()[:16]
+
+
+# The one name on the exclusion list that is not written out, for the same reason, by its own hash.
+UNNAMED_EXCLUDED = {"a20aec34adacd972"}
+
+
 def kept_name(repo):
-    unnamed = hashlib.sha256(repo.lower().encode()).hexdigest()[:16] in UNNAMED
-    return "name left out" if unnamed else repo
+    return "name left out" if digest(repo) in UNNAMED else repo
 
 
 def run(work):
@@ -416,6 +423,11 @@ def run(work):
     before = json.loads(KEPT.read_text()) if KEPT.exists() else {}
     KEPT.write_text(json.dumps({
         "asked": asked["asked"], "queries": asked["queries"], "window": WINDOW, "lastSixMonthsFrom": LAST_SIX_MONTHS,
+        "exclusion": {
+            "planAtCommit": "2426005eea1c86e87934f548d95c57b2de2a7332", "accounts": sorted(EXCLUDED_ACCOUNTS),
+            "names": ["name left out: linked in PLAN.md" if digest(name) in UNNAMED_EXCLUDED else name
+                      for name in sorted(excluded)],
+            "droppedFromThePool": sorted((r for r in repositories if f1(r, excluded)), key=str.lower)},
         "funnel": funnel, "order": chosen, "leftOutForTheirAccount": second,
         "judged": {kept_name(repo): value for repo, value in judged.items()}, "finalists": before.get("finalists", {})}, indent=1) + "\n")
     print("in order: " + ", ".join("%s (%d)" % (r, judged[r]["pullRequests"]["eligible"]) for r in chosen))

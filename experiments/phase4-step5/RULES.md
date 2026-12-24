@@ -4,8 +4,8 @@
 
 Written on 2026-12-25, before any pull request was chosen, any candidate
 cloned, or any harness written. A rule that turns out wrong is said in
-the report. What may still change after the lock, and until when, is
-under "The lock".
+the report. Until the lock it may be changed here, and after it nothing
+is.
 
 ## Why
 
@@ -74,21 +74,26 @@ author, label, size in lines, or whether the change is of comments alone:
 such a row is a row.
 
 **Head and base.** The head is the merge commit and the base its first
-parent. A pull request is left out, and the next one taken, if the files
-that differ between the two are not the files GitHub lists, a renamed
-file by both its names, or if the lines added and removed between them,
-counted with renames detected as GitHub does, are not the totals GitHub
-gives. Those left out are kept in a file with the reason, and are in no
-denominator.
+parent. A pull request is left out, and the next one taken, for one of
+two reasons, each counted apart:
+- *Not the same change.* The files that differ between the two, by `git
+  diff --no-renames --name-only`, are not the files GitHub lists, a
+  renamed file by both its names. Or the lines added and removed between
+  them, by `git diff --no-ext-diff --no-textconv -M50% --numstat` with a
+  binary file as none, are not the two totals GitHub gives.
+- *Could not be compared.* GitHub gives no merge commit, the commit or
+  its parent is not in the clone, or GitHub's list of files is shorter
+  than its count.
 
-**Rank.** By the time of merging, latest first, and by number where two
-are the same. In each package ranks 1 and 18 are the pilot and 2 to 17
-the sample. With fewer than 18 the last one is the second of the pilot,
-and the sample is what lies between.
+Those left out are kept in a file with the reason, and are in no
+denominator. A package with fewer than 18 that remain fails the pilot.
+
+**Rank.** By the time of merging, latest first, and where two are the
+same the higher number first. In each package ranks 1 and 18 are the
+pilot and 2 to 17 the sample.
 
 **Order of the rows.** The three packages in turn, in the order above:
-rank 2 of each, rank 3 of each, and so on. A package that has run out is
-passed over. That is at most 48 rows.
+rank 2 of each, rank 3 of each, and so on. That is 48 rows.
 
 **Made by the harness.** GitHub is asked once, after the lock, for all
 four packages. Its answers are kept, trimmed to the fields the rule
@@ -111,34 +116,40 @@ together.
   started. The workflow counts the same two from its job's start, so
   there the setup is within them.
 - **Fail-before a second time**, alone, in a new clone and work folder,
-  with a limit of 20 minutes: for each row whose first `fail-before.json`
-  names a test as failing without the change, or where fewer tests passed
-  with the change than there were. This is step 3's rule (its Addendum
-  1), which asked for 13 of 22 rows there and gave the same bytes in 13
-  of 13.
+  with a time limit of 20 minutes: for each row whose first
+  `fail-before.json` names a test as failing without the change, or where
+  fewer tests passed with the change than there were. This is step 3's
+  rule (its Addendum 1), which asked for 13 of 22 rows there and gave the
+  same bytes in 13 of 13.
 - `jq` is installed and git has a made-up name to commit with, since
   tests of a package that was screened ask for each.
 
 ## The outcome of a row
 
-Exactly one of four:
+Exactly one of five:
 - **O1.** A receipt, and both checks ended.
 - **O2.** A receipt, which says that a check ran out of time.
 - **O3.** No receipt: ended at 45 minutes.
 - **O4.** No receipt: the script ended with status *n*, and its last
   line.
+- **O5.** No receipt: the harness failed in three starts, with the cause
+  of each.
 
-The owner sorts O1 and O2. O3 and O4 are "no receipt", and nobody sorts
-them. A row that has an outcome is never run again. A row has none only
-where the harness failed: no clone, stopped from outside, the machine
-went down. It is then run again from nothing. Each such start is recorded
-with its cause.
+The owner sorts O1 and O2. O3 to O5 are "no receipt", and nobody sorts
+them. A row that has an outcome is never run again. The harness fails
+where there is no clone, the run is stopped from outside, or the machine
+goes down. The row is then started again from nothing, three times at
+most in all, and each start is recorded with its cause.
+
+The outcome and its files are written to the disk before the second run
+of fail-before starts. If the harness fails in that second run, it alone
+is started again, three times at most in all, and is then "unknown".
 
 ## When the run stops
 
 Rows are run in order until the **tenth** receipt that lists at least one
-small change that no test noticed, or until 48 rows have an outcome, or
-the sample is used up, whichever is first.
+small change that no test noticed, or until all 48 rows have an outcome.
+If the tenth is row 48, the run stopped at the tenth.
 
 A receipt **lists a change that no test noticed** if in its
 `receipt.json` `withEachLineChanged.mutants.survived` and `notReached`
@@ -146,16 +157,19 @@ together are 1 or more. Nobody judges it. The receipt's words for it are
 "No test noticed n of the m small changes listed".
 
 The run does not stop for how it goes, nor for anything the owner has
-said: the owner reads no receipt before it has stopped. After each row
-the harness says, to the session, only its number, its outcome O1 to O4,
-its seconds, and whether the run goes on. 48 rows at 45 and 20 minutes
-are at most 52 hours. No row is added beyond 48, whatever comes out.
+said: the owner reads no receipt before it has stopped. The harness
+writes each row's number, outcome and seconds to a log, which the session
+opens only if the harness fails. To the session it says only that it
+runs, that C5 was seen, that it failed, or that it has stopped and after
+how many rows. No row is added beyond 48, whatever comes out. The limits
+of the commands alone come to 52 hours at most, 48 times 45 and 20
+minutes. Clones and starts made again come on top.
 
 **The odds**, worked out beforehand, as a guide only, and as if rows were
-independent. At step 3's share, 5 of 24 rows, 48 rows give ten such
-receipts with a chance of 56%, and eight or more with 81%. In step 3's 11
-rows that the tool was not built against the share was 0, so it may be
-fewer.
+independent. At step 3's share, 5 of 24 rows, 48 rows give at least ten
+such receipts with a chance of 56%, and at least eight with 81%. In step
+3's 11 rows that the tool was not built against the share was 0, so it
+may be fewer.
 
 ## The two denominators
 
@@ -205,10 +219,10 @@ Three answers for each receipt, as the pull request's reviewer.
   would not read it at its length.
 
 **Wrong.** Whether something in it is false or points the wrong way:
-**yes**, and what; **no**, so far as I looked; or **not looked**. A fault
-that is in several receipts is "yes" in each where the owner finds it.
-After the answers are committed the session may list others that have it,
-as a count of its own, and changes no answer.
+**yes**, and what; **no**, so far as I looked; or **not looked**, which
+is not "no". A fault that is in several receipts is "yes" in each where
+the owner finds it. After the answers are committed the session may list
+others that have it, as a count of its own, and changes no answer.
 
 **Words.** The question of step 4's Z5: **clear**; **misleading**, and
 which sentence; or **not read**, which is not "clear". Misleading is a
@@ -221,40 +235,50 @@ what comes first gives another picture than what follows.
 What a receipt says first has eight forms: some unnoticed; some listed
 and none unnoticed; none could be determined; none listed; every line a
 comment; no line in a source file; nothing judged; not run. The owner is
-to have read each at least once, whatever fail-before says beside it.
-The tool's unit tests hold the forms' words with fail-before noticing
-and, but for the last, with it not run; that pairing is not asked of the
-owner again.
+to have read each at least once, whatever fail-before says beside it. The
+tool's unit tests hold the forms' words with fail-before noticing and,
+but for the last, with it not run; that pairing is not asked of the owner
+again.
 
-For the forms no row shows, the sheet has a second part, filled in after
-the sort is committed. The owner reads a receipt of a made package and
-answers for the words alone; it is in no count of the sort. 6 of the 8
-have such a receipt under `regression/expected/receipt/`. For the other
-two, if no row shows them, the harness makes one with the frozen
-`telltale receipt` from outputs of the two checks kept in the repository,
-or the form stays unread.
+A form is read when the owner's answer for the words of a receipt that
+has it is "clear" or "misleading". For the forms no answer covers, a
+second sheet, `sheet-forms.md`, is made after the answers are committed.
+The owner reads a receipt of a made package there and answers for the
+words alone; it is in no count of the sort. 6 of the 8 have such a
+receipt under `regression/expected/receipt/`. The other two are made with
+the frozen `telltale receipt --mutants` from kept outputs under
+`regression/expected/mutants/`: `sorted-otherwise` for "none could be
+determined" and `unchanged-line` for "none listed".
 
-**Pass:** every receipt answered for is "clear", and each form was read.
-**Fail:** one is "misleading". **Unknown:** anything else, with the forms
-not read named.
+**Fail:** any answer for the words, in either sheet, is "misleading".
+**Pass:** every receipt sorted is "clear", and all eight forms are read.
+**Unknown:** anything else, with the forms not read named.
 
 ## A test that fails by chance (C5 of step 4)
 
-- **A flake:** the second run of fail-before ended, and its `result`, or
-  in its `tests` one of `failWithoutIt`, `withTheChange` and
-  `passedWithTheChange`, is not the first's. Other bytes that differ are
-  reported, and are no flake.
-- **Unknown:** the second run was ended by its limit, says that its time
-  ran out, or left no output. It is never "the same", and no flake.
+The two outputs of fail-before are compared for each row that had a
+second run. One of four, the first that holds:
+- **Unknown:** the first or the second is missing, cannot be read, or
+  says that its time ran out; or the second run was ended by its limit.
+  It is never "the same".
+- **A flake:** the tests differ. Either `result` is `testsNotice` or
+  `noTestNotices` in both outputs, and it, or in `tests` one of
+  `failWithoutIt`, `withTheChange` and `passedWithTheChange`, is not the
+  same in both. Or, whatever `result` is, `withTheChange` is the same in
+  both and above 0, and `passedWithTheChange` is not.
+- **A disagreement:** `result` or `tests` differs otherwise, as where one
+  run did not build. That is not shown to be a test that fails by chance,
+  and is not called one.
+- **The same:** neither differs. Other bytes that differ are reported.
 
-At a flake the owner is told at once that C5 was seen in the wild, and
-not in which row, since that would say something of a receipt before the
-sort. So while the run goes on the owner is told nothing of how far it
-is. The hour can still give a hint, and the report says when the owner
-was told. The row is named once the answers are committed. The run goes
-on, the receipt and its answers stay, and counts are given with and
-without the rows that have a flake. What a flake does to the end is under
-"What decides".
+**The owner is told at once** that C5 was seen in the wild, at the first
+flake and at each later one. That is the one exception to what is kept
+from the owner before the sort, and what was asked for when this step was
+set. The row is not named until the answers are committed, and neither
+the owner nor the session is told how far the run is. The hour can still
+give a hint, most of all early on, and the report says when the owner was
+told. The run goes on, the receipt and its answers stay, and counts are
+given with and without the rows that have a flake.
 
 **Not seen by this:** a small change "caught" by a test that failed by
 chance; a test that fails by chance the same way twice; and a row where
@@ -262,34 +286,50 @@ no second run was called for.
 
 ## The pilot
 
-After the lock and before `sample.json`, two rows for each of the four
-packages. It asks four things, each mechanical:
-- **P1, on the machine.** At both heads `swift build --build-tests` and
-  then `swift test` end with status 0 with Swift 6.4.2, each within 10
-  minutes.
-- **P2.** `checks.sh` ends with status 0 and a receipt within 20 minutes
-  in both rows, and no check says that it ran out of time.
+After the lock and before `sample.json`: ranks 1 and 18 of each of the
+four packages. Four gates, each mechanical. P1 to P3 are of a package,
+and it passes them if each of its pilot rows does:
+- **P1.** At the head `swift build --build-tests` and then `swift test`
+  end with status 0 with Swift 6.4.2, each within 10 minutes.
+- **P2.** `checks.sh` ends with status 0 and a receipt within 20 minutes,
+  and no check says that it ran out of time.
 - **P3.** Neither check gives as its reason for judging nothing that the
   project does not build, or that its own tests fail or cannot be read,
   with nothing changed.
-- **P4.** The harness does what these rules say: two rows run again give
-  the same outcome, and a stand-in that does not end is ended at the
-  limit. If it does not, the harness is put right and the whole pilot is
-  made again. Nothing else is changed for it.
+- **P4, of the harness.** On the machine of the sample its own test
+  passes, in which a stand-in that does not end is ended at the limit
+  with all it started.
 
-A change of comments alone, or one with nothing listed, starts no build
-by the mutation tool, and so shows nothing of it. If neither row of a
-package started one, ranks 19 to 24 are run as pilot rows too, one at a
-time, until one does. If none does, that is said, and the package stays.
+**More rows of a package.** A change of comments alone, or one with
+nothing listed, starts no build by the mutation tool, and so shows
+nothing of it. If neither row of a package started one, ranks 19 to 24,
+as far as there are any, are run too, one at a time, until one does. P1
+to P3 hold for them as well. If none starts one, that is said, and the
+package stays.
+
+**Run twice.** Rank 1 of the first two packages is run a second time. The
+report says whether the outcome and the tool's outputs were the same. It
+is no gate: where the tool gives two answers, that is a finding about the
+tool and not a fault of the harness.
+
+**Which packages.** The first three that pass, in the order: primary one,
+two and three, then the backup. If fewer than three pass, no sample is
+made and no row is run. The step ends there under this lock, with the
+pilot reported, and it goes back to the owner.
+
+**If P4 fails,** the harness is put right and the whole pilot is made
+again, three pilots at most in all. After the third the step ends in the
+same way. A pilot row the harness fails in is started again as a row is.
 
 **The machine.** The Mac in the cloud comes first, for all four packages,
 since heavy runs go there. In step 4 it had macOS 26.6.2 and the SDK of
 Xcode 27.2, and the tests of `apple/swift-collections` did not load. The
 pilot shows whether these do.
 - If P1 fails there for two or more packages because a test bundle or a
-  program does not load or start, the whole pilot is made again on the
-  owner's Mac, if the owner says so, and the sample is run there. The
-  sample is never split over two machines.
+  program does not load or start, the owner is asked whether the pilot is
+  made again on the owner's Mac. If so, all of it is, that pilot alone
+  decides, and the sample is run there. If not, the step ends as above.
+  The sample is never split over two machines.
 - Swift 6.4.2 is the release the workflow pins and the set in
   `regression/` was recorded with. If the machine has another, 6.4.2 is
   installed, or the pilot does not start.
@@ -298,10 +338,6 @@ pilot shows whether these do.
   ask for macOS 12, 13 or 14, or say nothing, and that is all that is
   known.
 
-**The packages.** If P1, P2 or P3 fails for one primary package, the
-backup takes its place in the order. If a second fails, nothing is run
-and it goes back to the owner.
-
 Pilot rows are not sorted and are in no count. The session is shown P1 to
 P4 as pass or fail, with seconds. Whether a pilot's receipt lists an
 unnoticed change is not printed and not looked at, and no package is
@@ -309,8 +345,8 @@ changed for it.
 
 ## What must hold
 
-Each is pass, fail or unknown. If one of T1 to T8 is a fail or unknown,
-"What decides" ends at 1. T9 is reported and does not decide.
+Each is pass, fail or unknown. If one of T1 to T9 is a fail or unknown,
+"What decides" ends at 1. T10 is reported and does not decide.
 - **T1.** The sample is the rule's, applied again to the kept answers and
   the clones with no network. It was committed before the first commit
   that holds a row.
@@ -321,61 +357,77 @@ Each is pass, fail or unknown. If one of T1 to T8 is a fail or unknown,
 - **T4.** The mutation tool is at the pinned commit.
 - **T5.** One machine and one Swift.
 - **T6.** Nothing private in what is kept, and no person.
-- **T7.** The sheet as the harness makes it says nothing of what a
-  receipt shows, and carries no title and no author.
+- **T7.** The sheet as the owner is given it says nothing of what a
+  receipt shows, and carries no title and no author. The forms and the
+  tallies are added only after the answers are committed.
 - **T8.** Every receipt has the owner's three answers, committed before
   any reading by a model. Without all three the sort is incomplete.
-- **T9.** The harness's own test passes. An outside review of the harness
-  was made before the pilot, and each of its findings answered.
+- **T9.** No rule was departed from. A departure, with its date and
+  reason, is written in `ADDENDA.md`.
+- **T10.** The harness's own test passes. An outside review of the
+  harness was made before the pilot, and each of its findings answered.
 
 ## What decides
 
 In this order; the first that holds is the end.
-1. **T1 to T8 do not all pass.** The report gives counts and recommends
-   nothing.
-2. **K is under 8 when the run stops.** Too few to say. No outside
-   project is asked yet. The report says how rarely the check had
-   something to say, K of N, and that is what the next step is about.
-3. **"Wrong: yes" in a quarter or more of the K, or of all receipts
-   sorted.** Not yet. The next step is what was found wrong. The second
-   of the two is the one place where another whole than N or K is used.
-   It can hold a go back, and never gives one.
-4. **"Act" in fewer than half of the K, or in receipts of one package
-   only.** Not yet. In the first case the next step is about the largest
-   of "nothing", "lean" and "unreadable" in the K, both named where two
-   are equal. In the second it is a sort of other packages.
-5. **Otherwise, go.** The report recommends asking an outside project,
+1. **T1 to T9 do not all pass,** an unfinished sort among them. The
+   report gives counts and recommends nothing.
+2. **K is under 8.** Too few to say. No outside project is asked yet. The
+   report says how rarely the check had something to say, K of N, and
+   that is what the next step is about.
+3. **Something is wrong, or was not looked at.** "Wrong: yes" and "not
+   looked" together are a quarter or more of the K, or "wrong: yes" is a
+   quarter or more of all receipts sorted. Not yet. Where "yes" alone
+   reaches a quarter the next step is what was found wrong; otherwise it
+   is to look at those that were not looked at. All receipts sorted, O1
+   and O2, is the one whole used here that is neither N nor K. It can
+   hold a go back, and never gives one.
+4. **"Act" is fewer than half of the K.** Not yet. The next step is about
+   the largest of "nothing", "lean" and "unreadable" in the K, or about
+   each of those that are equally large.
+5. **The "act" among the K are all of one package.** Not yet. The next
+   step is a sort of other packages.
+6. **Otherwise, go.** The report recommends asking an outside project,
    with (a) and (b) in the same sentence, and with how many receipts were
    looked at for what is wrong.
 
-"Lean" does not count for the go: a receipt that lists what no test
-noticed is worth something if it is acted on.
+In 4 and 5 only an "act" on a receipt that is one of the K counts. An
+"act" on another receipt is in (a), and decides nothing. "Lean" does not
+count for the go: a receipt that lists what no test noticed is worth
+something if it is acted on.
 
-**A flake in any row** makes C5 the next step, whatever the end, and the
-end is given beside it. **If Z5 fails,** a go waits until the words are
-put right. With neither, a go still does not take back what step 4 says,
-that C5 is to be dealt with before an outside project is asked; the
-report then says in how many second runs no flake was seen.
+**Beside the end,** two things are given each for itself, whatever the
+end is:
+- **C5.** With a flake in any row, C5 is the next step before all others.
+  With a disagreement and no flake, what made the two runs differ is
+  looked into first. With neither, the report says in how many second
+  runs. A go does not take back what step 4 says, that C5 is to be dealt
+  with before an outside project is asked.
+- **Z5.** If it fails, the words are put right before an outside project
+  is asked. If it is unknown, the report says what was not read.
 
 Whatever the report says, the owner decides. The numbers ten, eight, 48,
 a quarter and a half are choices, and follow from nothing measured. As a
 guide: with K at ten, an owner who would act on 3 of 10 such receipts
-gives a go with a chance of 15%, and one who would on 6 of 10 with 83%.
-That leaves the condition on two packages out.
+acts on at least five with a chance of 15%, and one who would on 6 of 10
+with 83%. That is of the half in 4 alone, and not of the other
+conditions.
 
 ## What is reported, whatever comes out
 
-- Every row in one table, and none dropped; the seconds of each, and how
-  many took more than 446, step 3's bound for a runner.
-- Every O2, O3 and O4 with its reason; every row where nothing was built;
-  every start with no outcome; every second run: the same, a flake or
-  unknown.
+- Every row in one table, and none dropped; the seconds of each script,
+  and how many took more than 446, step 3's bound for a runner, without
+  the second run of fail-before.
+- Every O2 to O5 with its reason; every row where nothing was built;
+  every start with no outcome; every second run: the same, a flake, a
+  disagreement or unknown.
 - How many pull requests head and base left out, for each package; every
   run of the pilot, a repeated one too, and every package replaced.
 - Every answer of the owner with its note; the counts without each
   package in turn.
-- Every expectation that did not pass, every rule that proved wrong, and
-  every change to the harness after its review.
+- Every departure from a rule, every expectation that did not pass, every
+  rule that proved wrong, and every change to the harness after its
+  review.
 
 Nothing favourable is said without its denominator.
 
@@ -384,30 +436,37 @@ Nothing favourable is said without its denominator.
 1. The owner approves this file, the packages and the template, or
    changes them. Changes are made here, before anything is run.
 2. **The lock** is one commit. It takes out the DRAFT line and adds
-   `lock.json`: the date, the SHA-256 of `RULES.md`, `SCREENING.md` and
-   `SORT_SHEET_TEMPLATE.md`, the two tools' commits, and the packages in
-   order.
+   `lock.json`: the date, the SHA-256 of each file of this folder that is
+   there by then, the two tools' commits, and the packages in order.
 3. The harness is made from step 3's `replay.py`, tested, and reviewed
    from outside.
 4. GitHub is asked, the pilot is run, and `sample.json` is committed.
 5. The rows are run.
-6. The harness makes `sheet.md` from the template, and the owner sorts.
+6. The harness makes `sheet.md` from the first parts of the template, and
+   the owner sorts. The answers are committed. Then come the forms and
+   the tallies.
 7. The counts and the report.
 
-After 2 the three files stay as they are, byte for byte. Only an addendum
-with a date, in a file of its own, `ADDENDA.md`, changes a rule, only
-before the first row is run, and never a number under "What decides" or
-"When the run stops". After the first row nothing changes. The step is
-merged with a merge commit and not squashed: the order of the commits is
-the record.
+After 2 those files stay as they are, byte for byte, and no rule changes.
+Where a rule is departed from, `ADDENDA.md` says so with the date and the
+reason, and T9 fails. Where a rule leaves something open that nobody saw,
+`ADDENDA.md` says what was done, and T9 is unknown. If the owner wants
+other rules after the lock, that is a new step with a new lock. It takes
+none of the pull requests this one ran, and this one is reported as it
+stands. The step is merged with a merge commit and not squashed: the
+order of the commits is the record.
 
 ## What this cannot show, known beforehand
 
 - One reader, who built the tool, knows this rule and what number makes a
-  go, and maintains none of the packages. The pull requests are read
-  after they were merged.
+  go, and maintains none of the packages. A sheet with fewer than 48 rows
+  tells the reader that there are ten of the K and that the last row is
+  one. A receipt's first line says whether it is one of them in any case,
+  so this cannot be kept from a reader. The pull requests are read after
+  they were merged.
 - At most ten receipts decide, of three packages. Half of ten is a coarse
   measure.
-- The packages are chosen by size and activity, are pure Swift, and have
-  tests that run by plain `swift test`. The machine is not a runner.
+- The packages are chosen by size and activity, have only Swift in their
+  own sources, and by their own files run their tests with plain `swift
+  test`. The machine is not a runner.
 - A flake can go unseen, as said under C5.
