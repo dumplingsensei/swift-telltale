@@ -756,3 +756,166 @@ receipt can lead with "A test caught 3 of the 3 small changes listed",
 and a line removed beside them is shown nowhere if fail-before gives no
 answer. A test that fails does not lead there, since nothing is judged
 then; a submodule, test code in a library target or too little time can.
+
+## Addendum 6: the two things that were left, put right after the merge
+
+Written on 2026-12-24, after the step was merged (pull request 19) and
+before any code of what follows is changed. The owner asked for both to
+be put right on a branch of their own, `phase4-step4-closeout`. Nothing
+above is changed. Where this differs from Addenda 4 and 5, this holds.
+
+**1. A comment that tells the mutation tool to leave code out is said**
+(left in Addendum 4, and item 6 of Addendum 5). The pinned tool reads a
+comment of any kind whose first word is `muter:disable`, which holds
+until a `muter:enable` or the end of the file,
+`muter:disable-next-line`, or `muter:disable-declaration`. It lists
+nothing for what such a comment covers, and does not say so.
+
+- *The rule is on the text.* A line that holds the bytes `muter:disable`
+  is one, in every file whose changed lines are counted, and wherever in
+  the file the line is, since a comment far above a changed line can
+  cover it. What a comment covers takes a parser to tell, and there is
+  none here. So the rule finds each such comment, and also a string or a
+  sentence that only names the word. The receipt says no more than that:
+  where the text is, and what a comment that starts with it does. It
+  does not say which lines were left out, or that any was.
+- *In the outputs.* In `mutants.json` such a file has `muterDisable`,
+  the numbers of those lines. `receipt.json` has `muterDisable` under
+  `withEachLineChanged`, as places. Both are absent where there is none,
+  so no output of a change without such a comment changes, and neither
+  schema gets another name.
+- *In the receipt*, as a paragraph of its own at the end of what comes
+  first, whichever of the forms that has: "**Small changes may be
+  missing:** `muter:disable` is at `Sources/Lib/Lib.swift:3`. A comment
+  that starts with it tells the mutation tool to list no small change
+  for some of the code in its file." Three places at most, and how many
+  more. A place is recorded text, and in a code span as every other is.
+  The words in bold are left out where no small change could be missing:
+  where every counted line is blank or starts with `//`, and where
+  nothing was judged and nothing is listed.
+- `telltale mutants` says it in its summary for a terminal too.
+
+**2. What was to be undone is known however fail-before ends** (left in
+Addendum 5). Two fields in `fail-before.json`, each absent where it
+would be empty:
+
+- `filesToUndo`: the files that were sorted as ones to undo, and were
+  not undone since the check ended before that.
+- `filesNotSorted`: the files the check had not sorted when it ended:
+  all but the manifests where it ended before the sorting, and where a
+  file stopped the sorting, that file and those behind it. Whether one
+  of them was to be undone or kept is not known, so they are not among
+  the others.
+
+With these, each file of the change is in exactly one list of the output
+however the check ends: put back, removed, kept, to be undone, or not
+sorted. An output that has something undone, or a result other than "not
+determinable", and one of these two is refused. `receipt.json` does not
+change. An output of before this has neither field and is read as it was.
+
+- *In the receipt*, where fail-before is not determinable, before the
+  sentence on the files kept and in one paragraph with it: "Not undone,
+  as the check ended before that: `Sources/Lib/Lib.swift`." Both lists
+  are named there, five files at most, those that are not Swift first,
+  since the other check counts nothing in them, and then how many more.
+  "What changed in them is not judged here." is then of all of these.
+- For a change of comments alone the output has the files and the
+  receipt does not name them. The reason given says already that the
+  files to undo differ in blank and comment lines alone, and a short
+  receipt stays short.
+
+**3. Where small changes are listed and fail-before gives no answer, the
+receipt says what neither check looked at:** "So lines only removed and
+files that are not Swift, which the other check does not count, are not
+judged." No answer is: not determinable, not run, and that the tests do
+not build without the change. It stands right behind that answer, under
+"Without the change", since that is the check that would have looked at
+them. Where the tests do not build it stands behind the count of the
+files undone. Where no small change is listed, the lead says it already,
+and it is not said twice.
+
+**What decides.**
+
+- Unit tests for each sentence above, for its absence, and for what is
+  refused; for a comment of each kind the pinned tool reads; for text
+  made to break out of a code span; and for the five lists, that each
+  file of a change is in exactly one, for an end before the sorting, at
+  a file that stops it, and after it.
+- The pinned tool itself, on a small package: with a `muter:disable`
+  above the changed code its list is empty and the receipt says why.
+- Z4 holds as it is, 22 of 22 in (b) and (c). Its rows are outputs of
+  before this, two of them, 10 and 19, with small changes listed and no
+  answer of fail-before, and one, 1, whose tests do not build.
+- In `regression/expected/` nothing changes but this. `fail-before.json`
+  gains a list in 8 cases: `failing-with`, `inherited-across-targets`,
+  `inherited-in-support`, `no-time-left`, `over-the-limit`,
+  `p3-broken-manifest`, `p3-comment-only` and `tests-in-library`.
+  `receipt.md` gains words in 6: `fail-before-alone-not-determinable`,
+  `fixture`, `no-time-left`, `over-the-limit`, `p3-source` and
+  `removed-calls`. No other output of a check, no `receipt.json`, no
+  `receipt.sarif` and no annotation changes. No case is added, so the
+  set stays at 84, and it is run whole on the other machine once this is
+  pushed.
+
+## Addendum 7: item 3 of Addendum 6 in other words and another place
+
+Written on 2026-12-24, after items 2 and 3 of Addendum 6 were built and
+before what follows is. Addendum 6 says that Z4 holds with them. It did
+not: with the sentence of item 3 behind the reason, row 19 was a line
+longer than it was, 69 for 68, and (b) held in 21 of 22. As in item 7 of
+Addendum 5, the rule on length stays and the words give way. Where this
+differs from Addendum 6, this holds.
+
+- The sentence is "Lines only removed and files that are not Swift are
+  not judged here, and not counted below." Here is the check that undoes
+  the change, and below is the one that changes lines.
+- Where fail-before is not determinable it ends the paragraph on the
+  files, behind "What changed in them is not judged here.", and is a
+  paragraph of its own where there is none. Where the tests do not build
+  it ends the paragraph that starts with the count of the files undone,
+  since "The others are tests" would otherwise stand apart from that
+  count. Where the check was not run it stands behind "Not run."
+- That paragraph says "Kept: the test file `…`" in the place of "Kept
+  and not undone: …", which is what makes the room in row 19. So
+  `receipt/p3-tests-only` changes by those words too, and `receipt.md`
+  changes in 7 cases and not in 6.
+
+## Addendum 8: what the review of the close-out changes
+
+Written on 2026-12-24, after a review from outside read Addenda 6 and 7
+and what was built for them, and before what follows is put right. It
+found four things, one of them medium and three low. All four are put
+right. Where this differs from Addenda 6 and 7, this holds.
+
+**1. A file's text is the commit's, whatever the tests write.** The text
+of a changed file was read from the folder the unchanged project was
+tested in, after its tests had run there. A test that writes over a
+source file could then hide a `muter:disable` that had kept a change
+from the list, or show one the commit does not have. A line's text and
+the start of a removed call were read the same way, which is older than
+this step. The text is now read once, when the folder is made and before
+anything runs in it. No output changes where no test writes over a
+source.
+
+**2. The number of a line is never cut off.** A place, `path:line`, was
+cut as a whole at 120 characters, and lost its number where the path is
+that long. The path alone is cut, and the number stays, in the sentence
+on `muter:disable` and in the lists of small changes.
+
+**3. A name with nothing to show is said to be one.** A file whose name
+is only spaces, line ends and the like stood in the receipt's lists of
+files as "(nothing)", and "Not undone, as the check ended before that:
+(nothing)" says the opposite of what is so. In a list of files it is "(a
+name that cannot be shown)". The output of the check has the name.
+
+**4. The terminal's summary of fail-before gives the whole.** Where
+nothing was undone it gave its counts apart and with no total, though
+every file of the change is now known. It is one sentence, as where
+something was undone: "Of the 6 file(s) of the change none was undone: 1
+to be undone, 0 not sorted, 4 kept as tests and manifests, and 1 kept as
+no target's."
+
+**What decides.** A unit test for each, that fails without the change; in
+the first, a run whose tests write over a source file with the comment,
+and one whose tests write it into one without. Z4 holds as it is. No
+expected file of the set changes.

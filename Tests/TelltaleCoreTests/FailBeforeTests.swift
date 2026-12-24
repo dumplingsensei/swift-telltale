@@ -529,8 +529,10 @@ import Testing
 
   /// A package of a library and its tests, with a change to a manifest, a source, two tests and a file of no target, and
   /// a stand-in for `swift` that gives `describe` for the package's description and then runs `script`. Hands on what
-  /// fail-before finds.
-  private func found(_ script: String, describe: String = described, limit: TimeLimit? = nil) throws -> FailBeforeReport {
+  /// fail-before finds. Each of the files has the first text and then the second, and `added` only the second.
+  private func found(
+    _ script: String, describe: String = described, limit: TimeLimit? = nil, texts: [String] = ["one\n", "two\n"], added: [String] = []
+  ) throws -> FailBeforeReport {
     let files = FileManager.default
     let folder = files.temporaryDirectory.resolvingSymlinksInPath().appendingPathComponent("telltale-test-\(UUID().uuidString)")
     let (project, swift) = (folder.appendingPathComponent("Made"), folder.appendingPathComponent("swift"))
@@ -542,8 +544,8 @@ import Testing
     try files.setAttributes([.posixPermissions: 0o755], ofItemAtPath: swift.path)
     let git = Git(directory: project)
     _ = try git.text("init", "--quiet")
-    for text in ["one\n", "two\n"] {
-      for path in Self.changed { try Data(text.utf8).write(to: project.appendingPathComponent(path)) }
+    for (index, text) in texts.enumerated() {
+      for path in Self.changed + (index == 0 ? [] : added) { try Data(text.utf8).write(to: project.appendingPathComponent(path)) }
       _ = try git.text("add", "--all")
       _ = try git.text("commit", "--quiet", "--no-gpg-sign", "-m", "one")
     }
@@ -565,13 +567,13 @@ import Testing
   /// The files kept, each with why, and what the receipt says of them.
   private func kept(_ report: FailBeforeReport) throws -> (files: [String], receipt: String) {
     let markdown = try Receipt(mutants: nil, failBefore: report).markdown().replacingOccurrences(of: "\n", with: " ")
-    let from = try #require(markdown.range(of: "Kept and not undone: "))
+    let from = try #require(markdown.range(of: "Kept: "))
     return (report.filesKept.map { "\($0.why) \($0.path)" }, markdown[from.lowerBound...].components(separatedBy: "  ")[0])
   }
 
   private static let manifests = ["manifest Package.resolved", "manifest Package.swift"]
   private static let manifestsAlone =
-    "Kept and not undone: the manifests `Package.resolved` `Package.swift`. What changed in them is not judged here."
+    "Kept: the manifests `Package.resolved` `Package.swift`. What changed in them is not judged here."
 
   @Test func whatWasKeptIsKnownWhereTheTestsFailWithTheChange() throws {
     let report = try found("exit 1")
@@ -580,10 +582,11 @@ import Testing
     let (files, said) = try kept(report)
     #expect(files == ["noTarget Notes.txt"] + Self.manifests + ["test Tests/LibTests/A.swift", "test Tests/LibTests/B.swift"])
     #expect(
-      said == "Kept and not undone: the manifests `Package.resolved` `Package.swift`, and the test files `Tests/LibTests/A.swift` "
+      said == "Kept: the manifests `Package.resolved` `Package.swift`, and the test files `Tests/LibTests/A.swift` "
         + "`Tests/LibTests/B.swift`. What changed in them is not judged here.")
     #expect(
-      report.summary().contains("Files of the change known to be kept: 5, of which 4 as tests and manifests, and 1 as no target's. None was undone."))
+      report.summary().contains(
+        "\nOf the 6 file(s) of the change none was undone: 1 to be undone, 0 not sorted, 4 kept as tests and manifests, and 1 kept as no target's.\n"))
   }
 
   @Test func theManifestsAreKnownWhereTheFilesWereNotSorted() throws {
@@ -596,7 +599,8 @@ import Testing
       let (files, said) = try kept(report)
       #expect(files == Self.manifests && said == Self.manifestsAlone)
       #expect(
-        report.summary().contains("Files of the change known to be kept: 2, of which 2 as tests and manifests, and 0 as no target's. None was undone."))
+        report.summary().contains(
+          "\nOf the 6 file(s) of the change none was undone: 0 to be undone, 4 not sorted, 2 kept as tests and manifests, and 0 kept as no target's.\n"))
     }
   }
 
@@ -622,6 +626,145 @@ import Testing
     let plan = try FailBeforeRun.plan(from: base, to: git.commit("HEAD"), git: git, layout: layout, checkout: git.directory)
     #expect(plan.stop == "the change touches a submodule, Package@swift-5.9.swift, which is not supported")
     #expect(plan.kept.map { "\($0.why) \($0.path)" } == Self.manifests + ["manifest Package@swift-5.9.swift"])
+  }
+
+  /// A stand-in's tests that pass, with a report of one test. In the copy without the change it runs `without` first.
+  private static func passing(without: String = ":") -> String {
+    """
+    if [ "$2" = list ]; then echo 'LibTests.a()'; exit; fi
+    case "$PWD" in */without/*) \(without);; esac
+    mkdir -p .build && : > .build/Lib.swiftmodule
+    echo '<testsuites><testsuite tests="1" failures="0" skipped="0"><testcase classname="LibTests" name="a()"/></testsuite></testsuites>' \
+      > "${6%.xml}-swift-testing.xml"
+    """
+  }
+
+  /// Every file of the change is in one of the five lists, and in one alone.
+  private func eachInOneList(_ report: FailBeforeReport, _ changed: [String] = changed) -> Bool {
+    let lists = [report.filesPutBack, report.filesRemoved, report.filesKept.map(\.path), report.filesToUndo ?? [], report.filesNotSorted ?? []]
+    return lists.flatMap { $0 }.sorted() == changed.sorted()
+  }
+
+  /// What the two new lists are in the output's JSON: nil for a key that is not there.
+  private func written(_ report: FailBeforeReport) throws -> (toUndo: [String]?, notSorted: [String]?) {
+    let json = try #require(try JSONSerialization.jsonObject(with: report.json()) as? [String: Any])
+    #expect(try JSONDecoder().decode(FailBeforeReport.self, from: report.json()).filesToUndo == report.filesToUndo)
+    #expect(try JSONDecoder().decode(FailBeforeReport.self, from: report.json()).filesNotSorted == report.filesNotSorted)
+    #expect(json["schema"] as? String == "telltale.failBefore/2")
+    for key in ["filesToUndo", "filesNotSorted"] { #expect(json[key] == nil || (json[key] as? [String])?.isEmpty == false) }
+    return (json["filesToUndo"] as? [String], json["filesNotSorted"] as? [String])
+  }
+
+  private static let lib = "Sources/Lib/Lib.swift"
+  private static let notManifests = changed.filter { !$0.hasPrefix("Package") }
+
+  @Test func eachFileIsInOneListWhereTheCheckEndsBeforeTheSorting() throws {
+    let reports = [try found("exit 1", limit: TimeLimit(seconds: 0)), try found("exit 1", describe: "exit 1")]
+    for report in reports {
+      #expect(eachInOneList(report) && report.filesKept.count == 2)
+      let (toUndo, notSorted) = try written(report)
+      #expect(toUndo == nil && notSorted == Self.notManifests)
+      #expect(report.summary().contains(" none was undone: 0 to be undone, 4 not sorted, 2 kept as tests and manifests, "))
+    }
+  }
+
+  @Test func eachFileIsInOneListWhereAFileStopsTheSorting() throws {
+    let (git, base) = try repository()
+    defer { try? FileManager.default.removeItem(at: git.directory) }
+    let object = try #require(try git.entry("Sources/Kept.swift", at: "HEAD")).object
+    func commit(_ files: [(mode: String, id: String, path: String)]) throws -> FailBeforeRun.Plan {
+      for (mode, id, path) in files { _ = try git.text("update-index", "--add", "--cacheinfo", "\(mode),\(id),\(path)") }
+      _ = try git.text("commit", "--quiet", "--no-gpg-sign", "-m", "more")
+      let layout = try PackageLayout(
+        describeJSON: Data(
+          #"""
+          {"targets":[{"name":"Core","type":"library","path":"Core"},{"name":"Lib","type":"library","path":"Sources"},
+          {"name":"LibTests","type":"test","path":"Tests"}]}
+          """#.utf8))
+      return try FailBeforeRun.plan(from: base, to: git.commit("HEAD"), git: git, layout: layout, checkout: git.directory)
+    }
+    let sources = ["Sources/Added.swift", "Sources/Edited.swift", "Sources/New Name.swift", "Sources/Old Name.swift"]
+    let sorted = try commit([("100644", object, "Core/Core.swift"), ("100644", object, "Package.swift"), ("100644", object, "Tests/T.swift")])
+    #expect(sorted.stop == nil && sorted.notSorted.isEmpty && sorted.undo == ["Core/Core.swift"] + sources)
+    #expect(sorted.kept.map(\.path) == ["Package.swift", "Tests/T.swift"])
+    // A submodule behind the first file, with a manifest, sources and a test behind it.
+    let stopped = try commit([("160000", base, "Nested")])
+    #expect(stopped.stop == "the change touches a submodule, Nested, which is not supported")
+    #expect(stopped.undo == ["Core/Core.swift"] && stopped.kept.map { "\($0.why) \($0.path)" } == ["manifest Package.swift"])
+    #expect(stopped.notSorted == ["Nested"] + sources + ["Tests/T.swift"])
+    var report = FailBeforeReport(result: .notDeterminable, reason: stopped.stop, commit: "c", mergeBase: "b", testArguments: [])
+    report.take(stopped)
+    #expect(eachInOneList(report, ["Core/Core.swift", "Nested", "Package.swift"] + sources + ["Tests/T.swift"]))
+    let (toUndo, notSorted) = try written(report)
+    #expect(toUndo == ["Core/Core.swift"] && notSorted == stopped.notSorted)
+    #expect(
+      report.summary().contains(
+        "\nOf the 8 file(s) of the change none was undone: 1 to be undone, 6 not sorted, 1 kept as tests and manifests, and 0 kept as no target's.\n"))
+    // The first file stops it, by the package's description, and then the tests fail: the output is of that sorting.
+    let atRoot = Self.described.replacingOccurrences(of: #""path":"[^"]*""#, with: #""path":".""#, options: .regularExpression)
+    let first = try found("exit 1", describe: atRoot)
+    #expect(try eachInOneList(first) && written(first) == (nil, Self.notManifests))
+  }
+
+  @Test func eachFileIsInOneListWhereTheCheckEndsBetweenTheSortingAndTheUndoing() throws {
+    // Tests that fail with the change.
+    let failing = try found("exit 1")
+    // Test code in a library target, which is seen after a build.
+    let inLibrary = try found(Self.passing(), texts: ["import XCTest\nlet a = 1\n", "import XCTest\nlet a = 2\n"])
+    #expect(inLibrary.reason?.hasPrefix("the change touches Sources/Lib/Lib.swift, which is no test target's, and it names XCTest") == true)
+    // Comments alone, for which nothing is built.
+    let comments = try found("exit 1", texts: ["// one\n", "// two\n"])
+    #expect(comments.reason == FailBeforeRun.commentsAlone)
+    for report in [failing, inLibrary, comments] {
+      #expect(report.result == .notDeterminable && eachInOneList(report) && report.filesKept.count == 5)
+      let (toUndo, notSorted) = try written(report)
+      #expect(toUndo == [Self.lib] && notSorted == nil)
+      #expect(report.summary().contains(" none was undone: 1 to be undone, 0 not sorted, 4 kept as tests and manifests, and 1 kept as no target's.\n"))
+    }
+    // The receipt names the file, but not where the reason has said all there is to say of it.
+    func said(_ report: FailBeforeReport) throws -> String {
+      try Receipt(mutants: nil, failBefore: report).markdown().replacingOccurrences(of: "\n", with: " ")
+    }
+    #expect(try said(failing).contains("  Not undone, as the check ended before that: `Sources/Lib/Lib.swift`. Kept: the manifests "))
+    #expect(try !said(comments).contains("Lib/Lib.swift") && said(comments).contains("  Kept: the manifests "))
+  }
+
+  @Test func eachFileIsInOneListOnceTheChangeWasUndone() throws {
+    let new = "Sources/Lib/New.swift"
+    let describe = Self.described.replacingOccurrences(of: #"["Lib.swift"]"#, with: #"["Lib.swift","New.swift"]"#)
+    for (without, result) in [
+      (":", FailBeforeReport.Result.noTestNotices), ("echo 'error: no' >&2; exit 1", .doesNotBuildWithoutIt), ("exit 1", .notDeterminable),
+    ] {
+      let report = try found(Self.passing(without: without), describe: describe, added: [new])
+      #expect(report.result == result, "\(report.reason ?? "")")
+      #expect(report.filesPutBack == [Self.lib] && report.filesRemoved == [new] && eachInOneList(report, Self.changed + [new]))
+      let (toUndo, notSorted) = try written(report)
+      #expect(toUndo == nil && notSorted == nil)
+      #expect(!report.summary().contains("none was undone") && report.summary().contains("Of the 7 file(s) of the change: 1 put back and 1 removed, "))
+      #expect(try !Receipt(mutants: nil, failBefore: report).markdown().contains("Not undone"))
+    }
+    // Nor is there a file to undo where there is none.
+    let alone = Self.described.replacingOccurrences(of: #""path":"Sources/Lib""#, with: #""path":"Sources/Other""#)
+    let nothing = try found("exit 1", describe: alone)
+    #expect(nothing.reason?.hasSuffix("so there is nothing to undo") == true && eachInOneList(nothing))
+    #expect(try written(nothing) == (nil, nil))
+    #expect(nothing.summary().contains("\nOf the 6 file(s) of the change none was undone: 0 to be undone, 0 not sorted, "))
+    // Where no file of the change is known no number is given.
+    let unknown = FailBeforeReport(result: .notDeterminable, reason: "no", commit: "c", mergeBase: "b", testArguments: [])
+    #expect(!unknown.summary().contains("of the change"))
+  }
+
+  @Test func anOutputOfBeforeTheTwoListsIsReadAsItWas() throws {
+    let old = Data(
+      #"""
+      {"schema":"telltale.failBefore/2","result":"notDeterminable","reason":"no","commit":"c","mergeBase":"b","testArguments":[],"filesPutBack":[],
+      "filesRemoved":[],"filesKept":[{"path":"Package.swift","why":"manifest"}],"buildErrors":[],
+      "tests":{"withTheChange":0,"passedWithTheChange":0,"failWithoutIt":[],"notReportedWithoutIt":0}}
+      """#.utf8)
+    let report = try JSONDecoder().decode(FailBeforeReport.self, from: old)
+    #expect(report.filesToUndo == nil && report.filesNotSorted == nil && report.filesKept.count == 1)
+    #expect(try written(report) == (nil, nil))
+    #expect(try kept(report).receipt == "Kept: the manifest `Package.swift`. What changed in it is not judged here.")
   }
 
   @Test func aLinkPutBackIsNotWrittenThrough() throws {

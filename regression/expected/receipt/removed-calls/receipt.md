@@ -21,7 +21,7 @@ No test arguments were given.
 
 ## Without the change
 
-Not run.
+Not run. Lines only removed and files that are not Swift are not judged here, and not counted below.
 
 ## With a small change on each changed line
 

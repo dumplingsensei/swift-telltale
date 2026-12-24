@@ -10,8 +10,9 @@ No test arguments were given.
 **Not determinable.** `the time limit of 12 s for this check was reached while the project was built and tested with the`
 `change, so the check ended there`
 
-Kept and not undone: the test files `Tests/LibCrashTests/LibCrashTests.swift` `Tests/LibSwiftTests/LibSwiftTests.swift` and 1 more of these 3. What
-changed in them is not judged here.
+Not undone, as the check ended before that: `Sources/Lib/Lib.swift`. Kept: the test files `Tests/LibCrashTests/LibCrashTests.swift`
+`Tests/LibSwiftTests/LibSwiftTests.swift` and 1 more of these 3. What changed in them is not judged here. Lines only removed and files that are not
+Swift are not judged here, and not counted below.
 
 ## With a small change on each changed line
 

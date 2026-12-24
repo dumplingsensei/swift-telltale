@@ -102,6 +102,14 @@ public enum Compose {
     return trimmed.isEmpty || trimmed.starts(with: "//".utf8)
   }
 
+  /// The numbers of the lines that hold `muter:disable`, from 1, or nil if none does. See `MutantsReport.File.muterDisable`.
+  ///
+  /// Looked for by its bytes, so that no mark that joins a character of the word or beside it can hide it.
+  static func linesWithMuterDisable(_ lines: [String]) -> [Int]? {
+    let found = lines.indices.filter { lines[$0].utf8.contains("muter:disable".utf8) }.map { $0 + 1 }
+    return found.isEmpty ? nil : found
+  }
+
   /// Fills in the report's counts and files.
   ///
   /// - Parameters:
@@ -167,7 +175,8 @@ public enum Compose {
         lines.withoutMutants += without.count
         files.append(
           MutantsReport.File(
-            path: path, changedLines: changedLines.count, lines: withMutants, linesWithoutMutants: ranges(without)))
+            path: path, changedLines: changedLines.count, lines: withMutants, linesWithoutMutants: ranges(without),
+            muterDisable: text.flatMap(linesWithMuterDisable)))
       }
     }
 

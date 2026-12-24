@@ -6,6 +6,12 @@
   "filesKept" : [
 
   ],
+  "filesNotSorted" : [
+    "Sources/Lib/Lib.swift",
+    "Tests/LibCrashTests/LibCrashTests.swift",
+    "Tests/LibSwiftTests/LibSwiftTests.swift",
+    "Tests/LibTests/LibTests.swift"
+  ],
   "filesPutBack" : [
 
   ],

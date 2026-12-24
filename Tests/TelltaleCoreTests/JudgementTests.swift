@@ -286,6 +286,61 @@ private let logs: [String: TestLog] = [
     #expect(file.lines[0].mutants.map(\.after) == ["0", "a - 1"])
   }
 
+  /// The report of a change to the last line of a file, and to one line of a test file and of a file whose text cannot be read.
+  private func report(ofLastLineOf source: String) -> MutantsReport {
+    var report = MutantsReport(status: .judged, commit: "c", mergeBase: "b", testArguments: [])
+    let paths = ["Sources/Lib/Gone.swift", "Sources/Lib/Lib.swift", "Tests/T.swift", "Package.swift"]
+    Compose.fill(
+      &report, changed: Dictionary(uniqueKeysWithValues: paths.map { ($0, [source.lines.count]) }),
+      kind: { $0.hasPrefix("Sources/") ? .source : $0.hasPrefix("Tests/") ? .test : .other },
+      source: { $0 == "Sources/Lib/Gone.swift" ? nil : source }, judgements: [:])
+    return report
+  }
+
+  @Test(arguments: [
+    ("// muter:disable", [1]), ("//muter:disable because it is generated", [1]), ("/// muter:disable", [1]),
+    ("/* muter:disable */", [1]), ("/** muter:disable */", [1]), ("// muter:disable-next-line", [1]),
+    ("// muter:disable-declaration", [1]), ("/*\n\n  muter:disable\n*/", [3]), ("/**\r\n\tmuter:disable-declaration */", [2]),
+    ("let a = b  // muter:disable", [1]), ("// muter:disable\n// muter:enable\n/// muter:disable-next-line", [1, 3]),
+    // A mark that joins the slash or the space before the word, or its last letter, which then is another character.
+    ("//\u{301}muter:disable", [1]), ("// \u{301}muter:disable", [1]), ("/*\u{301} muter:disable */", [1]), ("// muter:disable\u{301}", [1]),
+    // What only names it is found too: the rule is on the text.
+    ("// see muter:disable", [1]), ("let word = \"muter:disable\"", [1]),
+  ]) func aLineThatHoldsMuterDisableIsGiven(_ text: String, _ lines: [Int]) throws {
+    // It is far above the one line that changed.
+    let report = report(ofLastLineOf: text + String(repeating: "\n", count: 200) + "let c = d")
+    // The file whose text cannot be read has none, and the test file and the manifest, whose lines are not counted, are no files here.
+    #expect(report.files.map(\.path) == ["Sources/Lib/Gone.swift", "Sources/Lib/Lib.swift"])
+    #expect(report.files.map(\.muterDisable) == [nil, lines])
+    #expect(try JSONDecoder().decode(MutantsReport.self, from: report.json()) == report)
+    #expect(String(decoding: try report.json(), as: UTF8.self).components(separatedBy: "\"muterDisable\"").count == 2)
+  }
+
+  @Test func aFileWithoutMuterDisableHasNoSuchLines() throws {
+    let report = report(ofLastLineOf: "// muter:enable\n// muter: disable\n// Muter:Disable\n// muter:\n// disable\nlet c = d")
+    #expect(report.files.map(\.muterDisable) == [nil, nil])
+    #expect(!String(decoding: try report.json(), as: UTF8.self).contains("muterDisable") && !report.summary().contains("muter:disable"))
+  }
+
+  @Test func theSummarySaysWhereMuterDisableIs() {
+    let does = " A comment that starts with it tells the mutation tool to list no mutant for some of the code in its file.\n"
+    var report = report(ofLastLineOf: "// muter:disable\nlet c = d")
+    #expect(report.summary().contains("\nMutants may be missing: muter:disable is at Sources/Lib/Lib.swift:1." + does))
+    report.files[0].muterDisable = [2, 4, 6, 8]
+    #expect(
+      report.summary().contains(
+        "\nMutants may be missing: muter:disable is at Sources/Lib/Gone.swift:2 Sources/Lib/Gone.swift:4 Sources/Lib/Gone.swift:6 "
+          + "and 2 more of these 5." + does))
+    // Where nothing was judged and nothing is listed, and where no line is code, none is said to be missing.
+    report.files[0].muterDisable = nil
+    let plain = "\nmuter:disable is at Sources/Lib/Lib.swift:1." + does
+    var refused = report
+    (refused.status, refused.reason) = (.nothingJudged, "the time was up")
+    #expect(refused.summary().contains(plain))
+    (report.counts.lines.blankOrComment, report.counts.lines.withoutMutants) = (2, 0)
+    #expect(report.summary().contains(plain))
+  }
+
   @Test func theReportHoldsItsReasonsAndReadsBackTheSame() throws {
     var report = MutantsReport(status: .judged, commit: "c", mergeBase: "b", testArguments: ["--filter", "X"])
     Compose.fill(

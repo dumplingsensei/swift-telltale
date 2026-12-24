@@ -9,4 +9,4 @@ No test arguments were given.
 
 **Not determinable.** `the change touches no file but tests and manifests, so there is nothing to undo`
 
-Kept and not undone: the test file `Tests/LibTests/LibTests.swift`. What changed in it is not judged here.
+Kept: the test file `Tests/LibTests/LibTests.swift`. What changed in it is not judged here.

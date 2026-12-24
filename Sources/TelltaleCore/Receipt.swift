@@ -26,8 +26,12 @@ public struct Receipt: Codable, Sendable, Equatable {
     /// and a receipt read from its file has none.
     var manifestsKept: [String] = []
     var testsKept: [String] = []
+    /// The files that were to be undone and were not, and those that were not sorted (`FailBeforeReport.filesToUndo`
+    /// and `filesNotSorted`). For the summary too, and not written either.
+    var filesToUndo: [String] = []
+    var filesNotSorted: [String] = []
 
-    /// Every field but those two.
+    /// Every field but those four.
     enum CodingKeys: String, CodingKey {
       case result, reason, tests, filesUndone, filesKept, filesKeptOfNoTarget, buildErrors
     }
@@ -96,6 +100,9 @@ public struct Receipt: Codable, Sendable, Equatable {
     /// True where the check ended before it was known which of the changed lines are of source files. Every count
     /// of lines is then 0 for want of an answer. Absent otherwise.
     public var linesNotCounted: Bool?
+    /// Where the files whose changed lines are counted hold the text `muter:disable`, with which a comment tells the
+    /// mutation tool to list no change for some of the code (`MutantsReport.File.muterDisable`). Absent if none does.
+    public var muterDisable: [Place]?
     /// Changed lines that are not among `lines`: those in test files, and those in Swift files that are neither, such
     /// as a manifest, a plugin's file or one of no target. For the summary, and not written: `mutants.json` has them,
     /// and a receipt read from its file has none.
@@ -105,6 +112,7 @@ public struct Receipt: Codable, Sendable, Equatable {
     /// Every field but those two.
     enum CodingKeys: String, CodingKey {
       case judged, reason, lines, mutants, coverageRead, proven, unnoticed, notDeterminable, noTestRun, linesNotCounted
+      case muterDisable
     }
   }
 
@@ -151,6 +159,12 @@ public struct Receipt: Codable, Sendable, Equatable {
       else {
         throw Mismatch(description: "the fail-before output's result does not fit what it says was undone or what it says of the build")
       }
+      // Once something was undone, every file was sorted and none is left to undo. So it is with each result but "not
+      // determinable", by what was asked just now.
+      let left = !(failBefore.filesToUndo ?? []).isEmpty || !(failBefore.filesNotSorted ?? []).isEmpty
+      guard !undone || !left else {
+        throw Mismatch(description: "the fail-before output has files that were undone, and files that were still to be undone or sorted")
+      }
       // A witness is a test that passed and is reported, so witnesses and tests in no report are no more
       // than the tests that passed, whatever the result. A witness has a name and is named once.
       guard fits, tests.withTheChange >= 0, tests.notReportedWithoutIt >= 0, tests.passedWithTheChange >= 0,
@@ -180,7 +194,8 @@ public struct Receipt: Codable, Sendable, Equatable {
         filesKept: $0.filesKept.filter { $0.why != "noTarget" }.count,
         filesKeptOfNoTarget: $0.filesKept.filter { $0.why == "noTarget" }.map(\.path).sorted(), buildErrors: $0.buildErrors,
         manifestsKept: $0.filesKept.filter { $0.why == "manifest" }.map(\.path),
-        testsKept: $0.filesKept.filter { $0.why != "manifest" && $0.why != "noTarget" }.map(\.path))
+        testsKept: $0.filesKept.filter { $0.why != "manifest" && $0.why != "noTarget" }.map(\.path),
+        filesToUndo: $0.filesToUndo ?? [], filesNotSorted: $0.filesNotSorted ?? [])
     }
     withEachLineChanged = try mutants.map(Self.lines(of:))
   }
@@ -194,8 +209,15 @@ public struct Receipt: Codable, Sendable, Equatable {
     var proven: [Place] = []
     var unnoticed: [Line] = []
     var notDeterminable: [Line] = []
+    var muterDisable: [Place] = []
     var tally: [Verdict: Int] = [:]
     for file in report.files {
+      for line in file.muterDisable ?? [] {
+        guard line >= 1 else {
+          throw Mismatch(description: "the mutants output has muter:disable on line \(line) of \(file.path), which is no line")
+        }
+        muterDisable.append(Place(path: file.path, line: line))
+      }
       for line in file.lines {
         guard !line.mutants.isEmpty else {
           throw Mismatch(description: "the mutants output lists \(file.path):\(line.line) with no mutant on it")
@@ -262,8 +284,8 @@ public struct Receipt: Codable, Sendable, Equatable {
       judged: report.status == .judged, reason: report.reason, lines: lines, mutants: counts,
       coverageRead: report.coverage?.read ?? false, proven: proven, unnoticed: unnoticed, notDeterminable: notDeterminable,
       noTestRun: report.status == .judged && report.nothingWasBuilt && lines.changed > 0 ? true : nil,
-      linesNotCounted: report.linesNotCounted == true ? true : nil, inTestFiles: report.counts.lines.changedInTestFiles,
-      inOtherSwiftFiles: report.counts.lines.changedInOtherSwiftFiles)
+      linesNotCounted: report.linesNotCounted == true ? true : nil, muterDisable: muterDisable.isEmpty ? nil : muterDisable,
+      inTestFiles: report.counts.lines.changedInTestFiles, inOtherSwiftFiles: report.counts.lines.changedInOtherSwiftFiles)
   }
 
   public func json() throws -> Data {
@@ -326,12 +348,7 @@ extension Receipt {
   /// to a length, and the span is fenced with more backticks than the text
   /// holds in a row.
   static func code(_ text: String, atMost limit: Int = 90) -> String {
-    var plain = String(
-      text.map { character in
-        character.isNewline || turnsText(character)
-          || character.unicodeScalars.contains { $0.properties.generalCategory == .control } ? " " : character
-      })
-    plain = shortened(plain)
+    var plain = plain(text)
     if plain.count > limit { plain = plain.prefix(limit - 1) + "…" }
     if plain.allSatisfy({ $0 == " " }) { return "(nothing)" }
     // Backticks are counted as Markdown reads them, one Unicode scalar each. A Swift character is not one: a
@@ -347,6 +364,24 @@ extension Receipt {
     let ends = [plain.unicodeScalars.first, plain.unicodeScalars.last]
     let pad = ends.contains("`") || ends.contains(" ") ? " " : ""
     return fence + pad + plain + pad + fence
+  }
+
+  /// Recorded text as `code` has it before it cuts it.
+  private static func plain(_ text: String) -> String {
+    shortened(
+      String(
+        text.map { character in
+          character.isNewline || turnsText(character)
+            || character.unicodeScalars.contains { $0.properties.generalCategory == .control } ? " " : character
+        }))
+  }
+
+  /// A line of a file as a code span. Where the two are too long the path alone is cut, since without its number a
+  /// place is none.
+  static func place(_ path: String, _ line: Int, atMost limit: Int) -> String {
+    let number = ":\(line)"
+    guard plain(path + number).count > limit else { return code(path + number, atMost: limit) }
+    return code(plain(path).prefix(limit - number.count - 1) + "…" + number, atMost: limit)
   }
 
   /// The controls of the direction text is shown in: the Arabic letter mark,
@@ -520,7 +555,7 @@ extension Receipt {
   /// ends on, often a brace alone, does not say what was removed. Where there are more changes than are shown, those no
   /// test noticed come before those that are not determinable, and the last row says how many more there are.
   private static func listed(_ line: Line, saying: Bool = true) -> [String] {
-    let place = "- " + code("\(line.path):\(line.line)", atMost: 120)
+    let place = "- " + Self.place(line.path, line.line, atMost: 120)
     func item(_ one: Change) -> String { "  - " + change(one.before, one.after) + (saying ? ": " + said(of: one) : "") }
     let all = line.changes.count
     var changes = line.changes
@@ -536,10 +571,18 @@ extension Receipt {
       + (all > changes.count ? ["  - and \(all - changes.count) more of these \(all) on this line, in " + code("receipt.json")] : [])
   }
 
-  /// Files by name, each cut short: so many at most, and then how many more there are.
+  /// Items in a row: so many at most, and then how many more there are.
+  private static func row<T>(_ items: [T], atMost most: Int, _ span: (T) -> String) -> String {
+    items.prefix(most).map(span).joined(separator: " ") + (items.count > most ? " and \(items.count - most) more of these \(items.count)" : "")
+  }
+
+  /// Files by name, each cut short. A name of spaces, line ends and the like is said to be one: "(nothing)" in a list of
+  /// files would read as if there were none.
   private static func files(_ paths: [String], atMost most: Int) -> String {
-    paths.prefix(most).map { code($0, atMost: 60) }.joined(separator: " ")
-      + (paths.count > most ? " and \(paths.count - most) more of these \(paths.count)" : "")
+    row(paths, atMost: most) { path in
+      let name = code(path, atMost: 60)
+      return name == "(nothing)" ? "(a name that cannot be shown)" : name
+    }
   }
 
   /// The manifests that were kept, by name.
@@ -571,13 +614,30 @@ extension Receipt {
     return out.flatMap { Self.wrapped($0) }.joined(separator: "\n") + "\n"
   }
 
-  /// What the check that changes lines came to, in one of the forms below. Only where some change was judged is
-  /// anything said of what a test did. The other forms say why there is nothing to say, and none of them may read as
-  /// if a test had passed.
+  /// What comes first: what the check that changes lines came to, and where a comment may have kept a change from its list.
   private func lead() -> [String] {
     guard let check = withEachLineChanged else {
       return ["**Whether a test would notice a small change to a changed line was not looked at:** that check was not run."]
     }
+    return Self.outcome(of: check) + (Self.leavingOut(check).map { ["", $0] } ?? [])
+  }
+
+  /// Where `muter:disable` is, and what a comment that starts with it does. Nil if it is nowhere. Which code such a
+  /// comment covers is not known, so no line is said to have been left out.
+  private static func leavingOut(_ check: WithEachLineChanged) -> String? {
+    guard let places = check.muterDisable, !places.isEmpty else { return nil }
+    // No small change can be missing where no line is code, and where nothing was judged and nothing is listed there may
+    // have been no list.
+    let mayBeMissing = check.lines.blankOrComment < check.lines.changed && (check.judged || check.mutants.total > 0)
+    return (mayBeMissing ? "**Small changes may be missing:** " : "") + "`muter:disable` is at "
+      + row(places, atMost: 3) { place($0.path, $0.line, atMost: 120) }
+      + ". A comment that starts with it tells the mutation tool to list no small change for some of the code in its file."
+  }
+
+  /// What the check that changes lines came to, in one of the forms below. Only where some change was judged is
+  /// anything said of what a test did. The other forms say why there is nothing to say, and none of them may read as
+  /// if a test had passed.
+  private static func outcome(of check: WithEachLineChanged) -> [String] {
     let (lines, mutants) = (check.lines, check.mutants)
     let unknown =
       mutants.notDeterminable == 0
@@ -636,7 +696,12 @@ extension Receipt {
 
   /// What is under the heading of the check that undoes the change.
   private func partWithoutTheChange() -> [String] {
-    guard let check = withoutTheChange else { return ["Not run."] }
+    // What neither check looked at, for where this one gave no answer. Where no small change is listed the lead has said
+    // what is not counted.
+    let byNeither =
+      (withEachLineChanged?.mutants.total ?? 0) == 0
+      ? [] : ["Lines only removed and files that are not Swift are not judged here, and not counted below."]
+    guard let check = withoutTheChange else { return [(["Not run."] + byNeither).joined(separator: " ")] }
     var out: [String] = []
     let tests = check.tests
     let passed =
@@ -693,17 +758,21 @@ extension Receipt {
       } else if !testFiles.isEmpty {
         files += Self.word(testFiles.count, " The other is a test, and was kept.", " The others are tests, and were kept.")
       }
-      out += ["", files]
+      out += ["", ([files] + (check.result == .doesNotBuildWithoutIt ? byNeither : [])).joined(separator: " ")]
     } else {
+      // For a change of comments alone the reason has said what there is to say of the files to undo, and a short receipt
+      // stays short. The others are named, first those that are not Swift, in which the other check counts nothing.
+      let left = check.reason == FailBeforeRun.commentsAlone ? [] : check.filesToUndo + check.filesNotSorted
+      let notUndone = left.filter { !$0.hasSuffix(".swift") } + left.filter { $0.hasSuffix(".swift") }
       let parts =
         (manifests.isEmpty ? [] : [Self.manifests(manifests)])
         + (testFiles.isEmpty ? [] : [Self.word(testFiles.count, "the test file ", "the test files ") + Self.files(testFiles, atMost: 2)])
-      if !parts.isEmpty {
-        out.append("")
-        out.append(
-          "Kept and not undone: \(parts.joined(separator: ", and ")). What changed in \(Self.word(check.filesKept, "it", "them")) is "
-            + "not judged here.")
-      }
+      var files: [String] = []
+      if !notUndone.isEmpty { files.append("Not undone, as the check ended before that: \(Self.files(notUndone, atMost: 5)).") }
+      if !parts.isEmpty { files.append("Kept: \(parts.joined(separator: ", and ")).") }
+      if !files.isEmpty { files.append("What changed in \(Self.word(notUndone.count + check.filesKept, "it", "them")) is not judged here.") }
+      files += byNeither
+      if !files.isEmpty { out += ["", files.joined(separator: " ")] }
       if !apart.isEmpty {
         out.append("")
         out.append("\(apart.count) of the files of the change \(Self.word(apart.count, "is", "are")) no target's: \(named). \(explained)")

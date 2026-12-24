@@ -159,9 +159,11 @@ import Testing
 @Suite(.serialized) struct ChecksAtTheTimeLimitTests {
   private static let noTimeLeft = "no time was left for this check, whose time limit was 0 s, so nothing was built and no test was run"
 
-  /// Makes a project with a change to a source file and a stand-in for `swift` that runs `script`, and hands on the
-  /// project, the stand-in and a folder for the work.
-  private func withProject(_ script: String, _ body: (URL, URL, URL) throws -> Void) throws {
+  /// Makes a project with a change to a source file, from the first of two texts to the other, and a stand-in for `swift`
+  /// that runs `script`, and hands on the project, the stand-in and a folder for the work.
+  private func withProject(
+    _ script: String, texts: [String] = ["let one = 1\n", "let one = 2\n"], _ body: (URL, URL, URL) throws -> Void
+  ) throws {
     let files = FileManager.default
     let folder = files.temporaryDirectory.resolvingSymlinksInPath().appendingPathComponent("telltale-test-\(UUID().uuidString)")
     let (project, swift) = (folder.appendingPathComponent("Made"), folder.appendingPathComponent("swift"))
@@ -171,7 +173,7 @@ import Testing
     try files.setAttributes([.posixPermissions: 0o755], ofItemAtPath: swift.path)
     let git = Git(directory: project)
     _ = try git.text("init", "--quiet")
-    for text in ["let one = 1\n", "let one = 2\n"] {
+    for text in texts {
       try Data(text.utf8).write(to: project.appendingPathComponent("Sources/Lib/Lib.swift"))
       _ = try git.text("add", "--all")
       _ = try git.text("commit", "--quiet", "--no-gpg-sign", "-m", "one")
@@ -179,7 +181,7 @@ import Testing
     try body(project, swift, folder.appendingPathComponent("work"))
   }
 
-  private func mutants(_ project: URL, _ swift: URL, _ work: URL, _ limit: TimeLimit) throws -> MutantsReport {
+  private func mutants(_ project: URL, _ swift: URL, _ work: URL, _ limit: TimeLimit?) throws -> MutantsReport {
     var options = MutantsOptions(project: project, base: "HEAD^", tool: swift, swift: swift.path, testArguments: [], jobs: 1, work: work)
     options.limit = limit
     return try MutantsRun(options: options).run()
@@ -201,6 +203,7 @@ import Testing
       let undone = try failBefore(project, swift, work.appendingPathComponent("fail-before"), TimeLimit(seconds: 0))
       #expect(undone.result == .notDeterminable && undone.reason == Self.noTimeLeft && undone.commit == head)
       #expect(undone.tests == .init() && undone.filesPutBack.isEmpty && undone.filesKept.isEmpty)
+      #expect(undone.filesToUndo == nil && undone.filesNotSorted == ["Sources/Lib/Lib.swift"])
 
       #expect(!FileManager.default.fileExists(atPath: swift.path + ".started"))
       for clone in ["mutants/baseline/Made", "fail-before/with/Made"] {
@@ -215,7 +218,11 @@ import Testing
       #expect(undone.summary().contains("\nNothing was built and no test was run.\n"))
       let receipt = try Receipt(mutants: lines, failBefore: undone)
       #expect(receipt.withEachLineChanged?.linesNotCounted == true)
-      #expect(try JSONDecoder().decode(Receipt.self, from: receipt.json()) == receipt)
+      // Read again it is the same but for the names of the files not sorted, which are fail-before.json's to give.
+      var read = try JSONDecoder().decode(Receipt.self, from: receipt.json())
+      #expect(read.withoutTheChange?.filesNotSorted == [])
+      read.withoutTheChange?.filesNotSorted = ["Sources/Lib/Lib.swift"]
+      #expect(read == receipt)
       let markdown = receipt.markdown()
       #expect(markdown.contains("**No small change to a changed line was judged.**"))
       #expect(!markdown.contains("No line was added or changed") && !markdown.contains("## With a small change"))
@@ -233,7 +240,98 @@ import Testing
       #expect(lines.nothingWasBuilt && lines.linesNotCounted == true)
       let undone = try failBefore(project, swift, work.appendingPathComponent("fail-before"), TimeLimit(seconds: 2))
       #expect(undone.result == .notDeterminable && undone.reason == said && undone.filesKept.isEmpty)
+      #expect(undone.filesToUndo == nil && undone.filesNotSorted == ["Sources/Lib/Lib.swift"])
       #expect(undone.summary().contains("\nNothing was built and no test was run.\n"))
+    }
+  }
+
+  @Test func aLimitReachedInTheTestsLeavesWhatWasToBeUndoneKnown() throws {
+    let describe = #"echo '{"targets":[{"name":"Lib","type":"library","path":"Sources/Lib","sources":["Lib.swift"]}]}'"#
+    let script = "if [ \"$1\" = package ]; then \(describe); exit; fi; : > \"$0.tried\"; exec sleep 600"
+    try withProject(script) { project, swift, work in
+      // The limit is to come in the tests, and git's part and the sorting before them can take a slow machine longer than
+      // 5 s. The stand-in leaves a mark when the tests are run, and without it the check is run again with a longer limit.
+      let tried = { FileManager.default.fileExists(atPath: swift.path + ".tried") }
+      var limit = 5
+      var undone = try failBefore(project, swift, work, TimeLimit(seconds: limit))
+      for longer in [30, 90] where !tried() {
+        limit = longer
+        undone = try failBefore(project, swift, work.appendingPathExtension("\(limit)"), TimeLimit(seconds: limit))
+      }
+      let why: Comment = "\(undone.reason ?? "no reason")"
+      try #require(tried(), why)
+      #expect(
+        undone.reason
+          == "the time limit of \(limit) s for this check was reached while the project was built and tested with the change, "
+          + "so the check ended there")
+      #expect(undone.result == .notDeterminable && undone.filesPutBack.isEmpty && undone.filesKept.isEmpty)
+      #expect(undone.filesToUndo == ["Sources/Lib/Lib.swift"] && undone.filesNotSorted == nil)
+    }
+  }
+
+  /// A stand-in for `swift` and for the mutation tool, which lists one change on line 2 of the source file. The tests
+  /// pass, and write `written` over that file. The run of the tool that comes after them does `end`.
+  private static func testsThatWriteOverTheSource(_ written: String, end: String) -> String {
+    #"""
+    case "$1" in
+    package) echo '{"targets":[{"name":"Lib","type":"library","path":"Sources/Lib","sources":["Lib.swift"]}]}';;
+    mutate-without-running)
+      mkdir ../Made_plan.noindex
+      echo '{"formatVersion":4,"mutatedProject":"../Made_plan.noindex","mappings":[{"filePath":"Sources/Lib/Lib.swift","mappings":[
+        {"id":"one","filePath":"Sources/Lib/Lib.swift","mutationOperatorId":"ReplaceReturnValue",
+        "position":{"line":2,"column":11,"utf8Offset":0},"snapshot":{"before":"2","after":"0","description":""}}]}]}' > muter-mappings.json;;
+    test)
+      printf '\#(written)' > Sources/Lib/Lib.swift
+      mkdir .build && : > .build/Lib.swiftmodule
+      echo 'Test run started.'
+      echo 'Test a() started.'
+      echo 'Test a() passed after 0.001 seconds.'
+      echo 'Test run with 1 test in 0 suites passed after 0.001 seconds.';;
+    run-without-mutating) \#(end);;
+    esac
+    """#
+  }
+
+  @Test(arguments: [true, false]) func whatTheTestsWriteOverASourceFileIsNotTakenForTheCommits(_ holdsTheComment: Bool) throws {
+    let (with, without) = ("// muter:disable\n", "\n")
+    let (committed, written) = holdsTheComment ? (with, without) : (without, with)
+    // The limit is to come while the tool runs, after the tests have written. How long git's part, the list and the tests
+    // take before that is the machine's to say, so no one limit is sure to be long enough. The tool leaves a mark when it
+    // is run and then sleeps past every limit here, and where the limit came before the mark, the check is run again with
+    // a longer one. Only the run that left the mark is judged.
+    for atTheLimit in [false, true] {
+      let script = Self.testsThatWriteOverTheSource(
+        written.replacingOccurrences(of: "\n", with: "\\n") + "let one = 3\\n",
+        end: atTheLimit ? ": > \"$0.tried\"; exec sleep 600" : "exit 1")
+      try withProject(script, texts: ["let one = 1\n", committed + "let one = 2\n"]) { project, swift, folder in
+        let tried = { FileManager.default.fileExists(atPath: swift.path + ".tried") }
+        var work = folder
+        var report = try mutants(project, swift, work, atTheLimit ? TimeLimit(seconds: 10) : nil)
+        for seconds in [30, 90] where atTheLimit && !tried() {
+          work = folder.appendingPathExtension("\(seconds)")
+          report = try mutants(project, swift, work, TimeLimit(seconds: seconds))
+        }
+        let why: Comment = "\(report.reason ?? "no reason")"
+        try #require(tried() == atTheLimit, why)
+        // It ended once the tests had written, by a reason or at the limit.
+        #expect(report.status == .nothingJudged && report.attempts.map(\.ended) == [atTheLimit ? "timeLimit" : "failed"])
+        #expect(report.reason?.contains(" was reached while the small changes were tried, ") == atTheLimit, why)
+        let now = try String(contentsOf: work.appendingPathComponent("baseline/Made/Sources/Lib/Lib.swift"), encoding: .utf8)
+        #expect(now == written + "let one = 3\n")
+
+        #expect(report.files.map(\.muterDisable) == [holdsTheComment ? [1] : nil])
+        #expect(report.files.first?.lines.map(\.line) == [2] && report.files.first?.lines.map(\.text) == ["let one = 2"])
+      }
+    }
+  }
+
+  @Test func theTextOfALinkOrOfAFileThatIsNotThereIsNotRead() throws {
+    try withProject("exit 1") { project, _, _ in
+      let folder = project.appendingPathComponent("Sources/Lib")
+      try FileManager.default.createSymbolicLink(
+        at: folder.appendingPathComponent("Link.swift"), withDestinationURL: folder.appendingPathComponent("Lib.swift"))
+      let paths = ["Lib", "Link", "Gone"].map { "Sources/Lib/\($0).swift" }
+      #expect(MutantsRun.texts(of: paths, in: project) == [paths[0]: "let one = 2\n"])
     }
   }
 

@@ -22,7 +22,8 @@ No test arguments were given.
 
 - `Tests/LibSwiftTests/LibSwiftTests.swift:3: cannot find 'total' in scope`
 
-Files of the change undone for this: 1 of 4. The others are tests, and were kept.
+Files of the change undone for this: 1 of 4. The others are tests, and were kept. Lines only removed and files that are not Swift are not judged here,
+and not counted below.
 
 ## With a small change on each changed line
 
