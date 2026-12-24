@@ -29,13 +29,13 @@ expected to: `ACCEPTANCE.md` said so beforehand.
 
 **For the close-out no run of the whole set gave 84 of 84.** Two were
 made on the other machine. Each gave 83 of 84, and the case that was not
-as expected was not the same one. At `a2e3f28` one case differed, the one that runs the tool's
-own tests: a test this branch had added failed, since a time limit of 10
-seconds in it came too early. That test and one more of its kind were
-then put right. At `17a1461` no case differed and one is unknown,
-`commands/phase3-step9-accept`, since `sandbox-exec` could not be used
-there that time. The owner chose to open the pull request with both runs
-written down as they are.
+as expected was not the same one. At `a2e3f28` one case differed, the
+one that runs the tool's own tests: a test this branch had added failed,
+since a time limit of 10 seconds in it came too early. That test and one
+more of its kind were then put right. At `17a1461` no case differed and
+one is unknown, `commands/phase3-step9-accept`, since `sandbox-exec`
+could not be used there that time. The owner chose to open the pull
+request with both runs written down as they are.
 
 | | Expectation | Verdict | What was seen |
 |---|---|---|---|
