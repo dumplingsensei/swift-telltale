@@ -284,15 +284,27 @@ import Testing
   @Test(arguments: [true, false]) func whatTheTestsWriteOverASourceFileIsNotTakenForTheCommits(_ holdsTheComment: Bool) throws {
     let (with, without) = ("// muter:disable\n", "\n")
     let (committed, written) = holdsTheComment ? (with, without) : (without, with)
-    // 10 s, for git's part, the list and the tests also on a loaded machine.
+    // The limit is to come while the tool runs, after the tests have written. How long git's part, the list and the tests
+    // take before that is the machine's to say, so no one limit is sure to be long enough. The tool leaves a mark when it
+    // is run and then sleeps past every limit here, and where the limit came before the mark, the check is run again with
+    // a longer one. Only the run that left the mark is judged.
     for atTheLimit in [false, true] {
       let script = Self.testsThatWriteOverTheSource(
-        written.replacingOccurrences(of: "\n", with: "\\n") + "let one = 3\\n", end: atTheLimit ? "exec sleep 60" : "exit 1")
-      try withProject(script, texts: ["let one = 1\n", committed + "let one = 2\n"]) { project, swift, work in
-        let report = try mutants(project, swift, work, atTheLimit ? TimeLimit(seconds: 10) : nil)
+        written.replacingOccurrences(of: "\n", with: "\\n") + "let one = 3\\n",
+        end: atTheLimit ? ": > \"$0.tried\"; exec sleep 600" : "exit 1")
+      try withProject(script, texts: ["let one = 1\n", committed + "let one = 2\n"]) { project, swift, folder in
+        let tried = { FileManager.default.fileExists(atPath: swift.path + ".tried") }
+        var work = folder
+        var report = try mutants(project, swift, work, atTheLimit ? TimeLimit(seconds: 10) : nil)
+        for seconds in [30, 90] where atTheLimit && !tried() {
+          work = folder.appendingPathExtension("\(seconds)")
+          report = try mutants(project, swift, work, TimeLimit(seconds: seconds))
+        }
+        let why: Comment = "\(report.reason ?? "no reason")"
+        try #require(tried() == atTheLimit, why)
         // It ended once the tests had written, by a reason or at the limit.
         #expect(report.status == .nothingJudged && report.attempts.map(\.ended) == [atTheLimit ? "timeLimit" : "failed"])
-        #expect(report.reason?.contains(" was reached while the small changes were tried, ") == atTheLimit)
+        #expect(report.reason?.contains(" was reached while the small changes were tried, ") == atTheLimit, why)
         let now = try String(contentsOf: work.appendingPathComponent("baseline/Made/Sources/Lib/Lib.swift"), encoding: .utf8)
         #expect(now == written + "let one = 3\n")
 
