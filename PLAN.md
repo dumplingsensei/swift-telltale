@@ -152,17 +152,18 @@ tell the mutation tool to leave code out. And where fail-before gave no
 answer, it did not say which files were to be undone, nor, with small
 changes listed, that lines only removed and files that are not Swift are
 not looked at. Both are put right on the branch `phase4-step4-closeout`,
-which is reviewed and not merged, and for which the whole set is still
-to be run on the other machine. The two ideas for speed wait for a
-machine that runs macOS 27 (decision 40), since the one the measurement
-ran on could not load the large package's tests. The step does not show that a reviewer
-acts more often: that takes a second sort, of pull requests the tool was
-not built against (`experiments/phase4-step4/REPORT.md`). Next: for that
-branch the whole set and its pull request, and then the owner's choice
-between that second sort and the test that fails by chance. What an
-agent is to know before
-it works here is committed, in `AGENTS.md` and `CLAUDE.md` (decision
-32). A
+which is reviewed and not merged. On the other machine the whole set
+gave 83 of 84 for it: a test the branch had added failed, since a time
+limit in it came too early. That test is put right, and the set has not
+been run again since. The two ideas for speed wait for a machine that
+runs macOS 27 (decision 40), since the one the measurement ran on could
+not load the large package's tests. The step does not show that a
+reviewer acts more often: that takes a second sort, of pull requests the
+tool was not built against (`experiments/phase4-step4/REPORT.md`). Next:
+for that branch the whole set again, and with 84 of 84 its pull request,
+and then the owner's choice between that second sort and the test that
+fails by chance. What an agent is to know before it works here is
+committed, in `AGENTS.md` and `CLAUDE.md` (decision 32). A
 README is added, and a workflow from a fork now waits for the owner's
 approval for every outside contributor (decision 28). Update this line whenever the state changes, so the file stays the place to start from.
 

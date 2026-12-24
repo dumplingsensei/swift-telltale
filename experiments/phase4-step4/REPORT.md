@@ -10,7 +10,8 @@ and has a section of its own below.
 Unlike steps 2 and 3, this step keeps no records of its runs beside the
 report. The numbers of the runs on this machine are as the commands
 printed them. Those of the runs on another machine are as they were told
-to this session, and what that machine wrote is not in the repository.
+to this session. The logs of the last of them were handed to it too, and
+read. What that machine wrote is not in the repository.
 
 ## Result
 
@@ -26,9 +27,11 @@ run of the tests ended, so by the rule neither is built.
 **It does not show that a reviewer acts more often,** and it was not
 expected to: `ACCEPTANCE.md` said so beforehand.
 
-**The whole set has not been run for the close-out.** 58 of its 84 cases
-have, here, and are as expected. The whole is pending on the other
-machine, and until then the other 26 are unknown.
+**For the close-out the whole set gave 83 of 84, not 84.** On the other
+machine, at `a2e3f28`, the case that runs the tool's own tests differed:
+one test this branch had added failed, since a time limit of 10 seconds
+in it came too early. All the outputs the set compares were as expected.
+The test is put right, and the whole set has not been run again since.
 
 | | Expectation | Verdict | What was seen |
 |---|---|---|---|
@@ -36,12 +39,12 @@ machine, and until then the other 26 are unknown.
 | Z2 | What only looks like comments alone, or like an empty list, is not taken for it | pass, but for one wording | A2: 4 of 4, each a case of the set. A1: 8 kinds of change, judged for each check in the unit tests, are 16 answers, and 15 of 16 are "not of comments alone". The 16th is below |
 | Z3 | No build and no run of the tests where there is nothing to judge, by the commands started | pass | 13 of 13 cases of the set where nothing is to be built started no such command, and 8 of 8 where something is did (`builds` in `regression/run.py`) |
 | Z4 | The 22 receipts made again: the first unnoticed line within 10 lines, none longer, the other outputs the same bytes | pass at the end | a: 5 of 5, b: 22 of 22, c: 22 of 22. b failed twice on the way, and the words gave way each time (Addendum 5, item 7; Addendum 7) |
-| Z5 | Nothing reads as if a test had passed where nothing was judged; the owner reads the forms | first half pass, second half not recorded | The unit tests hold 21 forms of the receipt word for word, with fail-before noticing and, but for the form of a check not run, with it not run. The owner merged the step. No record of this session says that the forms were read |
+| Z5 | Nothing reads as if a test had passed where nothing was judged; the owner reads the forms | first half pass, second half not recorded | The unit tests hold 21 forms of the receipt word for word, with fail-before noticing and, but for the form of a check not run, with it not run. The owner merged the step. No record was found of the owner reading the receipt's wordings |
 | Z6 | Every command of `profile.py`'s stages ended, and its model holds | **not met** | 10 of 22 commands ended, and no run of the tests among them. The model could not be checked |
 | Z7 | A receipt with the reason when time runs out | pass | 7 of 7 |
 | Z8 | The logs of a run that succeeds are kept | first half pass, second half **unknown** | `checks.sh` leaves them: 6 of 6. On GitHub, at the first pull request after the merge, it is not seen yet |
 | Z9 | 29 of 29 removed calls found, 7 with an earlier start, and no other expected file of `mutants` changes | pass, but for its last sentence | `accept.py z9`: 4 of 4. The last sentence was wrong: `mutants/resumed` changed, as C3 asks (Addendum 3) |
-| Z10 | Nothing else changes: the whole set at the starting commit and after each change | pass where it was run, and not run after each change | At the start 60 of 61 and 1 unknown; at `d97bda8` 84 of 84; at the merged head 84 of 84. Not run whole for the close-out |
+| Z10 | Nothing else changes: the whole set at the starting commit and after each change | pass for what is merged, **not yet for the close-out**; not run after each change | At the start 60 of 61 and 1 unknown; at `d97bda8` 84 of 84; at the merged head 84 of 84. For the close-out 83 of 84, and not run again since the one that differed was put right |
 | Z11 | Nothing private | pass | The scan below |
 | Z12 | The limit on the kept logs | pass | 5 of 5 |
 
@@ -105,7 +108,7 @@ to it.
 
 - The set, then of 61 cases: 60 as expected, 0 that differ, 1 unknown.
   The one is `commands/phase3-step9-accept`, in whose check K4
-  `sandbox-exec` was ended by signal 9. Why is not known. At the two
+  `sandbox-exec` was ended by signal 9. Why is not known. At the three
   later commits the same case was as expected.
 - The unit tests: 168 of 168 passed.
 - `profile.py`: 10 of 22 commands ended. The builds and the lists did.
@@ -143,30 +146,30 @@ with Xcode 27.2 and Swift 6.4.2:
 | `accept.py z8` | 6 of 6 |
 | `accept.py z12` | 5 of 5 |
 
-The 84 cases were said to take about 17 minutes. On which machine was
-not said, and it was not measured here.
+**At `a2e3f28`**, the close-out, there is one more run, of which the
+section on the close-out has the results. The 84 cases took 1,058.1
+seconds in it, about 17 and a half minutes.
 
 ## The reviews from outside
 
-**The plan and `profile.py`, before anything was built.** Codex (6.3
-Astra, medium effort) made 17 findings, which were taken into the plan.
-Those edits were not reviewed again.
+**The plan and `profile.py`, before anything was built.** An outside
+review made 17 findings, which were taken into the plan. Those edits
+were not reviewed again.
 
-**The correctness of the four parts.** The same model at the same
-effort, twice. The first review was cut short by the reviewing service
-and left 1 finding. The second was asked about correctness alone and
-made 8. Addendum 3 has what they changed, most of it words of the
-receipt that said more than is known. Two findings changed no code: a
-command that ends by itself within 50 ms of the limit keeps its result,
-which is whole and true; and the start of a removed call is looked for
-with white space left out inside strings too, which cannot move the line
-that is found.
+**The correctness of the four parts.** An outside review, made twice.
+The first was cut short by the reviewing service and left 1 finding. The
+second was asked about correctness alone and made 8. Addendum 3 has what
+they changed, most of it words of the receipt that said more than is
+known. Two findings changed no code: a command that ends by itself
+within 50 ms of the limit keeps its result, which is whole and true; and
+the start of a removed call is looked for with white space left out
+inside strings too, which cannot move the line that is found.
 
-**What a pull request from a fork can do to the four parts.** Claude
-Opus 5.6 (high effort), on `d97bda8`. It found nothing that gives a fork
-a token that can write, a secret, or code run in the workflow with
-rights to write. It made eight findings, 1 medium, 5 low and 2
-informational:
+**What a pull request from a fork can do to the four parts.** An outside
+review of its own, by another reviewer, on `d97bda8`. It found nothing
+that gives a fork a token that can write, a secret, or code run in the
+workflow with rights to write. It made eight findings, 1 medium, 5 low
+and 2 informational:
 
 | | Severity | Finding | What was done (items of Addendum 4) |
 |---|---|---|---|
@@ -179,8 +182,8 @@ informational:
 | F7 | informational | Outputs that contradict themselves were taken | They are refused (item 6) |
 | F8 | informational | The receipt's first list could take the room of what follows | It leaves room, and counts what it leaves out (item 7) |
 
-**What was changed for those findings.** One more independent reviewer,
-of the same model and effort, in three rounds:
+**What was changed for those findings.** One more outside review, by a
+third reviewer, in three rounds:
 
 1. Six findings, 2 of them blocking, both on F2: a manifest could still
    go unnamed, and "Swift source files" was said of too much. One, on
@@ -239,9 +242,9 @@ these words. At first it did not: row 19 was 69 lines for 68, so b held
 in 21 of 22. The rule stayed and the words gave way (Addendum 7), and
 one more receipt of the set changed for it, 7 and not 6.
 
-**What was run for it**, on this machine at `ebdd651`, the last change
-to the code, with Swift 6.4.4, where the expected files were recorded
-with 6.4.2:
+**What was run for it on this machine**, at `ebdd651`, the last change
+to the code of the tool, with Swift 6.4.4, where the expected files were
+recorded with 6.4.2:
 
 | Command | Seen |
 |---|---|
@@ -251,23 +254,73 @@ with 6.4.2:
 | `experiments/phase3-step8/check.py` | passes |
 | `experiments/phase3-step9/accept.py` | 6 of 6 |
 | `regression/run.py`, cases by name | 58 of 58 as expected, 0 differ, 0 unknown: 27 of 27 of `telltale mutants`, 13 of 13 receipts and 18 of 41 of fail-before, each of the 15 changed files among them |
-| **The whole set, 84 cases** | **Not run for this branch.** The other 26 cases, 23 of fail-before and the 3 of `commands`, were not run here. It is pending on the other machine |
+
+**What was run for it on the other machine**, at `a2e3f28`, which is
+`ebdd651` and a change of this report and the plan (run
+`bc-acdb4a8d-51d0-5e4b-b604-45760d0874df`, 2026-12-24, 05:52 to 06:24
+UTC), on macOS 26.6.2 (25G83) with Xcode 27.2 and Swift 6.4.2:
+
+| Command | Seen |
+|---|---|
+| `swift build -j 4` | passed |
+| `swift test -j 4` | 257 of 257 passed, in 25 suites; 0 failed, 0 skipped |
+| `regression/run.py run --tool …` | **83 of 84 as expected, 1 differs, 0 unknown** |
+| `accept.py z4` | 4 of 4 |
+| `accept.py z7` | 7 of 7 |
+| `accept.py z8` | 6 of 6 |
+| `accept.py z12` | 5 of 5 |
+
+Each of the 15 expected files this branch changed was matched, and
+`commands/phase3-step9-accept` was as expected, with 0 of 70 steps
+killed.
+
+**The one that differed** is `commands/swift-test`, which runs the
+tool's own tests. 256 of 257 passed. The one that failed is
+`whatTheTestsWriteOverASourceFileIsNotTakenForTheCommits` in
+`TimeLimitTests.swift`, which `ebdd651` had added, for one of its two
+arguments. It gives `telltale mutants` a limit of 10 seconds that is to
+come while the mutation tool runs. The limit came earlier, before the
+changed files were sorted, so nothing the test asks about had happened
+yet. The tests were run three times in that run, by themselves and in
+two cases of the set, and this failed in one of the three.
+
+Why it took so long that once is not known. What comes before the
+mutation tool in that test took 2.6 to 3.3 seconds in 40 of 40 runs on
+this machine. The log does not say which command was slow, and by it no
+other test was still running, so it was not the load of the other tests.
+
+**What was done for it** (`607db7a`, the test alone). The stand-in for
+the mutation tool leaves a mark when it is run. If the limit came before
+the mark, the check is run again with 30 seconds, and then with 90, and
+only the run with the mark is judged. Without a mark the test fails, and
+every assertion is as it was. With a step made 12 seconds slow, the old
+test fails with the same four assertions as on the other machine and the
+new one passes. With the fault that the test is there for put back into
+the tool, the new one fails, 3 of 3 ways. `swift test -j 4` here: 257 of
+257 passed. **The whole set has not been run since, and is to be run
+again on the other machine.**
+
+One more test this branch added,
+`aLimitReachedInTheTestsLeavesWhatWasToBeUndoneKnown`, rests on the
+machine's speed in the same way, with a limit of 5 seconds. It has not
+failed by itself, does fail here with a step made 6 seconds slow, and is
+left as it is.
 
 **The pinned mutation tool itself** was run at `f5d6817`, and not again
-after it, on a made package of two functions, both changed. With `// muter:disable` above them it listed 0
-changes, nothing was built, and the receipt said where the comment is.
-Without it, it listed 6, of which a test caught 4 and none noticed 2,
-and there was no such sentence. With `muter:disable-next-line` above one
-of the two lines it listed 3, with the sentence. The third form the tool
-reads, `muter:disable-declaration`, was not run with the tool. The
-package is not kept in the repository, and no case of the set holds the
-comment.
+after it, on a made package of two functions, both changed. With
+`// muter:disable` above them it listed 0 changes, nothing was built,
+and the receipt said where the comment is. Without it, it listed 6, of
+which a test caught 4 and none noticed 2, and there was no such
+sentence. With `muter:disable-next-line` above one of the two lines it
+listed 3, with the sentence. The third form the tool reads,
+`muter:disable-declaration`, was not run with the tool. The package is
+not kept in the repository, and no case of the set holds the comment.
 
-**The review from outside.** Codex (6.3 Astra, medium effort) read the
-branch at `2ace94c`, before it was pushed: the code, the tests, the
-expected files, and this report and the plan. It made 4 findings, 1
-medium and 3 low. All 4 held against the code and are put right in
-`ebdd651`, by rules written first (Addendum 8, `9518997`):
+**The outside review.** It read the branch at `2ace94c`, before it was
+pushed: the code, the tests, the expected files, and this report and the
+plan. It made 4 findings, 1 medium and 3 low. All 4 held against the
+code and are put right in `ebdd651`, by rules written first (Addendum 8,
+`9518997`):
 
 | Severity | Finding | What was done |
 |---|---|---|
@@ -277,9 +330,10 @@ medium and 3 low. All 4 held against the code and are put right in
 | low | The terminal's summary of fail-before gave counts without their whole where nothing was undone | One sentence, with the whole first |
 
 No expected file changed for them. What was changed after that review,
-`ebdd651` and these paragraphs, was not reviewed again from outside. It
-was read by the session that wrote the rules, each fix has a test that
-fails without it, and the table above is of the code with them.
+`ebdd651`, `607db7a` and what this report says of them, has had no
+second outside review, by the owner's choice. It was read by the session
+that wrote the rules, each fix has a test that fails without it, and the
+two tables above are of the code with the four fixes.
 
 **What the close-out does not do:**
 
@@ -299,8 +353,9 @@ fails without it, and the table above is of the code with them.
 - **I3 and I4:** rules 1 and 2 of part B are unknown, since no run of
   the tests ended, and Z6 lets no idea through where the model is not
   shown to hold. Neither is built.
-- **Z10:** the head that was merged is 84 of 84. The close-out is not
-  yet held to the whole set, and 58 of 84 is not a pass of it.
+- **Z10:** the head that was merged is 84 of 84. The close-out is 83 of
+  84, which is not a pass of it. It has no pull request before a run of
+  the whole set, with the test put right, gives 84 of 84.
 
 ## Put to the owner
 
@@ -319,7 +374,7 @@ it should be dealt with before an outside project is asked.
    is to show the second half of Z8, so its last commit must not have
    `[skip ci]`.
 5. **A case of the set that holds `muter:disable`**, with the pinned
-   tool.
+   tool. Put off by the owner.
 6. **What `ACCEPTANCE.md` left, with its reasons:** "Not run." for a
    check that was not asked for; a fork's pull request under one check;
    the caches' workflow, which makes the mutation tool's for a
