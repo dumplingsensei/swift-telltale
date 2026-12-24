@@ -1,0 +1,4853 @@
+{
+ "asked": "2026-12-24T17:34:06Z",
+ "queries": [
+  {
+   "query": "language:Swift is:public archived:false fork:false stars:300..600 pushed:>=2026-10-01",
+   "count": 476,
+   "read": 476
+  },
+  {
+   "query": "language:Swift is:public archived:false fork:false stars:>=601 pushed:>=2026-10-01",
+   "count": 775,
+   "read": 775
+  }
+ ],
+ "window": [
+  "2025-06-08T00:00:00Z",
+  "2026-12-25T00:00:00Z"
+ ],
+ "lastSixMonthsFrom": "2026-06-25T00:00:00Z",
+ "funnel": [
+  {
+   "filter": "pool",
+   "left": 1251
+  },
+  {
+   "filter": "F1",
+   "of": 1251,
+   "left": 1229,
+   "reasons": {
+    "excluded": 22
+   }
+  },
+  {
+   "filter": "F2",
+   "of": 1229,
+   "left": 826,
+   "reasons": {
+    "licence GPL-3.0": 159,
+    "licence NOASSERTION": 118,
+    "licence AGPL-3.0": 50,
+    "licence None": 35,
+    "licence MPL-2.0": 15,
+    "licence GPL-2.0": 13,
+    "licence CC0-1.0": 6,
+    "licence LGPL-2.1": 2,
+    "licence LGPL-3.0": 2,
+    "licence CC-BY-4.0": 1,
+    "licence CC-BY-SA-4.0": 1,
+    "licence MIT-0": 1
+   }
+  },
+  {
+   "filter": "F3",
+   "of": 826,
+   "left": 426,
+   "reasons": {
+    "no Package.swift": 313,
+    "platforms without macOS": 87
+   }
+  },
+  {
+   "filter": "F4",
+   "of": 426,
+   "left": 177,
+   "reasons": {
+    "C-family or assembler file under Sources/": 103,
+    "no .swift file under Sources/": 72,
+    "no .swift file under Tests/": 38,
+    "target: macro": 14,
+    "target: plugin": 12,
+    "target: binaryTarget, plugin": 4,
+    "target: binaryTarget": 2,
+    "target: macro, plugin": 2,
+    "target: systemLibrary": 2
+   }
+  },
+  {
+   "filter": "F5",
+   "of": 177,
+   "left": 80,
+   "reasons": {
+    "Sources/ too large": 38,
+    "Sources/ too small": 30,
+    "Tests/ too small": 23,
+    "Tests/ too large": 5,
+    "truncated tree": 1
+   }
+  },
+  {
+   "filter": "F6",
+   "of": 80,
+   "left": 61,
+   "reasons": {
+    "more than 3 dependencies": 19
+   }
+  },
+  {
+   "filter": "F7",
+   "of": 61,
+   "left": 39,
+   "reasons": {
+    "no workflow with swift test": 22
+   }
+  },
+  {
+   "filter": "F8",
+   "of": 39,
+   "left": 13,
+   "reasons": {
+    "fewer than 24 eligible": 26
+   }
+  }
+ ],
+ "order": [
+  "openclaw/AXorcist",
+  "ldomaradzki/xcsift",
+  "crossoverJie/SkillDeck",
+  "ntd4996/agentpet",
+  "apple/swift-log",
+  "steipete/Trimmy",
+  "elementary-swift/elementary",
+  "nmdias/FeedKit",
+  "fuji-mak/Capsomnia",
+  "jamesrochabrun/SwiftOpenAI",
+  "rryam/MusadoraKit",
+  "tuist/XcodeProj"
+ ],
+ "leftOutForTheirAccount": [
+  "rryam/VecturaKit"
+ ],
+ "judged": {
+  "4evy/pared": {
+   "sources": {
+    "files": 59,
+    "bytes": 323623
+   },
+   "tests": {
+    "files": 5,
+    "bytes": 50317
+   },
+   "dependencies": [
+    "noora",
+    "swift-algorithms",
+    "swift-argument-parser",
+    "swift-subprocess",
+    "swift-timeout",
+    "terminal-ansi"
+   ],
+   "droppedBy": "F5",
+   "reason": "Tests/ too small"
+  },
+  "Aeastr/Portal": {
+   "sources": {
+    "files": 29,
+    "bytes": 209707
+   },
+   "tests": {
+    "files": 18,
+    "bytes": 133219
+   },
+   "dependencies": [],
+   "droppedBy": "F7",
+   "testWorkflows": [],
+   "reason": "no workflow with swift test"
+  },
+  "Aeastr/SettingsKit": {
+   "sources": {
+    "files": 26,
+    "bytes": 97571
+   },
+   "tests": {
+    "files": 12,
+    "bytes": 86624
+   },
+   "dependencies": [],
+   "droppedBy": "F7",
+   "testWorkflows": [],
+   "reason": "no workflow with swift test"
+  },
+  "AIProxyTeam/AIProxySwift": {
+   "sources": {
+    "files": 430,
+    "bytes": 1540951
+   },
+   "tests": {
+    "files": 76,
+    "bytes": 563458
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "airbnb/lottie-ios": {
+   "sources": {
+    "files": 289,
+    "bytes": 1240743
+   },
+   "tests": {
+    "files": 20,
+    "bytes": 98808
+   },
+   "dependencies": [
+    "swift"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "airbnb/ResilientDecoding": {
+   "sources": {
+    "files": 8,
+    "bytes": 40258
+   },
+   "tests": {
+    "files": 12,
+    "bytes": 40210
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Sources/ too small"
+  },
+  "alexeichhorn/YouTubeKit": {
+   "sources": {
+    "files": 29,
+    "bytes": 153159
+   },
+   "tests": {
+    "files": 11,
+    "bytes": 147032
+   },
+   "dependencies": [],
+   "droppedBy": "F8",
+   "testWorkflows": [
+    ".github/workflows/swift.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:48:06Z",
+    "merged": 24,
+    "eligible": 19,
+    "eligibleLastSixMonths": 11,
+    "filesNotAllGiven": 0
+   },
+   "reason": "fewer than 24 eligible"
+  },
+  "alexruperez/SecurePropertyStorage": {
+   "sources": {
+    "files": 21,
+    "bytes": 104353
+   },
+   "tests": {
+    "files": 10,
+    "bytes": 110381
+   },
+   "dependencies": [],
+   "droppedBy": "F8",
+   "testWorkflows": [
+    ".github/workflows/ci.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:48:08Z",
+    "merged": 1,
+    "eligible": 0,
+    "eligibleLastSixMonths": 0,
+    "filesNotAllGiven": 0
+   },
+   "reason": "fewer than 24 eligible"
+  },
+  "algolia/instantsearch-ios": {
+   "sources": {
+    "files": 431,
+    "bytes": 897019
+   },
+   "tests": {
+    "files": 130,
+    "bytes": 489494
+   },
+   "dependencies": [
+    "algoliasearch-client-swift",
+    "instantsearch-telemetry-native",
+    "swift-log",
+    "swift-protobuf"
+   ],
+   "droppedBy": "F6",
+   "reason": "more than 3 dependencies"
+  },
+  "name left out": {
+   "sources": {
+    "files": 35,
+    "bytes": 189484
+   },
+   "tests": {
+    "files": 22,
+    "bytes": 235358
+   },
+   "dependencies": [],
+   "droppedBy": "F7",
+   "testWorkflows": [],
+   "reason": "no workflow with swift test"
+  },
+  "apple/app-store-server-library-swift": {
+   "sources": {
+    "files": 200,
+    "bytes": 674997
+   },
+   "tests": {
+    "files": 12,
+    "bytes": 378054
+   },
+   "dependencies": [
+    "async-http-client",
+    "jwt-kit",
+    "swift-asn1",
+    "swift-certificates",
+    "swift-crypto",
+    "swift-nio"
+   ],
+   "droppedBy": "F6",
+   "reason": "more than 3 dependencies"
+  },
+  "apple/foundation-models-utilities": {
+   "sources": {
+    "files": 9,
+    "bytes": 68504
+   },
+   "tests": {
+    "files": 23,
+    "bytes": 99640
+   },
+   "dependencies": [],
+   "droppedBy": "F7",
+   "testWorkflows": [],
+   "reason": "no workflow with swift test"
+  },
+  "apple/swift-certificates": {
+   "sources": {
+    "files": 108,
+    "bytes": 751504
+   },
+   "tests": {
+    "files": 26,
+    "bytes": 764723
+   },
+   "dependencies": [
+    "swift-asn1",
+    "swift-crypto"
+   ],
+   "droppedBy": "F7",
+   "testWorkflows": [],
+   "reason": "no workflow with swift test"
+  },
+  "apple/swift-collections-benchmark": {
+   "sources": {
+    "files": 83,
+    "bytes": 267358
+   },
+   "tests": {
+    "files": 8,
+    "bytes": 43833
+   },
+   "dependencies": [
+    "swift-argument-parser",
+    "swift-system"
+   ],
+   "droppedBy": "F5",
+   "reason": "Tests/ too small"
+  },
+  "apple/swift-configuration": {
+   "sources": {
+    "files": 58,
+    "bytes": 870021
+   },
+   "tests": {
+    "files": 53,
+    "bytes": 399326
+   },
+   "dependencies": [
+    "swift-collections",
+    "swift-log",
+    "swift-metrics",
+    "swift-service-lifecycle",
+    "swift-system",
+    "yams"
+   ],
+   "droppedBy": "F6",
+   "reason": "more than 3 dependencies"
+  },
+  "apple/swift-http-types": {
+   "sources": {
+    "files": 16,
+    "bytes": 163014
+   },
+   "tests": {
+    "files": 7,
+    "bytes": 35813
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Tests/ too small"
+  },
+  "apple/swift-log": {
+   "sources": {
+    "files": 12,
+    "bytes": 182984
+   },
+   "tests": {
+    "files": 19,
+    "bytes": 182059
+   },
+   "dependencies": [],
+   "droppedBy": null,
+   "testWorkflows": [
+    ".github/workflows/main.yml",
+    ".github/workflows/pull_request.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:48:08Z",
+    "merged": 114,
+    "eligible": 33,
+    "eligibleLastSixMonths": 15,
+    "filesNotAllGiven": 0
+   }
+  },
+  "apple/swift-metrics": {
+   "sources": {
+    "files": 7,
+    "bytes": 133177
+   },
+   "tests": {
+    "files": 9,
+    "bytes": 100537
+   },
+   "dependencies": [],
+   "droppedBy": "F8",
+   "testWorkflows": [
+    ".github/workflows/main.yml",
+    ".github/workflows/pull_request.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:48:15Z",
+    "merged": 67,
+    "eligible": 20,
+    "eligibleLastSixMonths": 4,
+    "filesNotAllGiven": 0
+   },
+   "reason": "fewer than 24 eligible"
+  },
+  "apple/swift-nio-http2": {
+   "sources": {
+    "files": 93,
+    "bytes": 1313160
+   },
+   "tests": {
+    "files": 39,
+    "bytes": 1550373
+   },
+   "dependencies": [
+    "swift-atomics",
+    "swift-nio"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "apple/swift-nio-ssh": {
+   "sources": {
+    "files": 80,
+    "bytes": 683234
+   },
+   "tests": {
+    "files": 19,
+    "bytes": 516806
+   },
+   "dependencies": [
+    "swift-atomics",
+    "swift-crypto",
+    "swift-nio"
+   ],
+   "droppedBy": "F7",
+   "testWorkflows": [],
+   "reason": "no workflow with swift test"
+  },
+  "apple/swift-nio-transport-services": {
+   "sources": {
+    "files": 26,
+    "bytes": 260549
+   },
+   "tests": {
+    "files": 16,
+    "bytes": 200657
+   },
+   "dependencies": [
+    "swift-atomics",
+    "swift-nio"
+   ],
+   "droppedBy": "F7",
+   "testWorkflows": [],
+   "reason": "no workflow with swift test"
+  },
+  "argmaxinc/argmax-oss-swift": {
+   "sources": {
+    "files": 114,
+    "bytes": 1352047
+   },
+   "tests": {
+    "files": 36,
+    "bytes": 750651
+   },
+   "dependencies": [
+    "swift-argument-parser",
+    "swift-openapi-generator",
+    "swift-openapi-runtime",
+    "swift-openapi-vapor",
+    "vapor"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "attaswift/BigInt": {
+   "sources": {
+    "files": 22,
+    "bytes": 116583
+   },
+   "tests": {
+    "files": 18,
+    "bytes": 200676
+   },
+   "dependencies": [],
+   "droppedBy": "F8",
+   "testWorkflows": [
+    ".github/workflows/swift.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:48:23Z",
+    "merged": 5,
+    "eligible": 1,
+    "eligibleLastSixMonths": 1,
+    "filesNotAllGiven": 0
+   },
+   "reason": "fewer than 24 eligible"
+  },
+  "benedom/SwiftyCrop": {
+   "sources": {
+    "files": 7,
+    "bytes": 57379
+   },
+   "tests": {
+    "files": 3,
+    "bytes": 21928
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Sources/ too small"
+  },
+  "blitzdotdev/blitz-mac": {
+   "sources": {
+    "files": 2,
+    "bytes": 9228
+   },
+   "tests": {
+    "files": 24,
+    "bytes": 100449
+   },
+   "dependencies": [
+    "swiftterm"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too small"
+  },
+  "byrencheema/airstats": {
+   "sources": {
+    "files": 75,
+    "bytes": 1046526
+   },
+   "tests": {
+    "files": 36,
+    "bytes": 238402
+   },
+   "dependencies": [
+    "sparkle"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "cashcon57/mactoy": {
+   "sources": {
+    "files": 67,
+    "bytes": 736099
+   },
+   "tests": {
+    "files": 42,
+    "bytes": 694444
+   },
+   "dependencies": [
+    "swcompression"
+   ],
+   "droppedBy": "F8",
+   "testWorkflows": [
+    ".github/workflows/ci.yml",
+    ".github/workflows/themes.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:48:26Z",
+    "merged": 20,
+    "eligible": 9,
+    "eligibleLastSixMonths": 9,
+    "filesNotAllGiven": 0
+   },
+   "reason": "fewer than 24 eligible"
+  },
+  "chattymin/PokeTokenBar": {
+   "sources": {
+    "files": 76,
+    "bytes": 1672064
+   },
+   "tests": {
+    "files": 130,
+    "bytes": 2137307
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "Clipy/KeyHolder": {
+   "sources": {
+    "files": 1,
+    "bytes": 12276
+   },
+   "tests": {
+    "files": 1,
+    "bytes": 244
+   },
+   "dependencies": [
+    "magnet",
+    "sauce"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too small"
+  },
+  "Clipy/Magnet": {
+   "sources": {
+    "files": 9,
+    "bytes": 26984
+   },
+   "tests": {
+    "files": 5,
+    "bytes": 31244
+   },
+   "dependencies": [
+    "sauce"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too small"
+  },
+  "CodeEditApp/CodeEditSourceEditor": {
+   "sources": {
+    "files": 157,
+    "bytes": 520499
+   },
+   "tests": {
+    "files": 16,
+    "bytes": 102916
+   },
+   "dependencies": [
+    "codeeditlanguages",
+    "codeeditsymbols",
+    "codeedittextview",
+    "swift-custom-dump",
+    "swiftlintplugin",
+    "textformation"
+   ],
+   "droppedBy": "F6",
+   "reason": "more than 3 dependencies"
+  },
+  "compnerd/swift-win32": {
+   "sources": {
+    "files": 173,
+    "bytes": 682949
+   },
+   "tests": {
+    "files": 24,
+    "bytes": 47749
+   },
+   "dependencies": [
+    "cassowary",
+    "swift-collections",
+    "swift-com",
+    "swift-log"
+   ],
+   "droppedBy": "F5",
+   "reason": "Tests/ too small"
+  },
+  "crossoverJie/SkillDeck": {
+   "sources": {
+    "files": 92,
+    "bytes": 818520
+   },
+   "tests": {
+    "files": 46,
+    "bytes": 400995
+   },
+   "dependencies": [
+    "swift-markdown",
+    "yams"
+   ],
+   "droppedBy": null,
+   "testWorkflows": [
+    ".github/workflows/ci.yml",
+    ".github/workflows/release.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:48:27Z",
+    "merged": 48,
+    "eligible": 37,
+    "eligibleLastSixMonths": 12,
+    "filesNotAllGiven": 0
+   }
+  },
+  "dagronf/QRCode": {
+   "sources": {
+    "files": 224,
+    "bytes": 1567686
+   },
+   "tests": {
+    "files": 27,
+    "bytes": 273700
+   },
+   "dependencies": [
+    "swift-argument-parser",
+    "swift-qrcode-generator",
+    "swiftimagereadwrite"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "danger/swift": {
+   "sources": {
+    "files": 64,
+    "bytes": 659601
+   },
+   "tests": {
+    "files": 55,
+    "bytes": 213827
+   },
+   "dependencies": [
+    "komondor",
+    "logger",
+    "octokit.swift",
+    "packageconfig",
+    "rocket",
+    "swift-snapshot-testing",
+    "swiftformat",
+    "swiftlint",
+    "version"
+   ],
+   "droppedBy": "F6",
+   "reason": "more than 3 dependencies"
+  },
+  "davecom/SwiftGraph": {
+   "sources": {
+    "files": 17,
+    "bytes": 92990
+   },
+   "tests": {
+    "files": 26,
+    "bytes": 198878
+   },
+   "dependencies": [],
+   "droppedBy": "F8",
+   "testWorkflows": [
+    ".github/workflows/swift.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:48:31Z",
+    "merged": 2,
+    "eligible": 2,
+    "eligibleLastSixMonths": 0,
+    "filesNotAllGiven": 0
+   },
+   "reason": "fewer than 24 eligible"
+  },
+  "devxoul/Then": {
+   "sources": {
+    "files": 1,
+    "bytes": 2908
+   },
+   "tests": {
+    "files": 1,
+    "bytes": 1625
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Sources/ too small"
+  },
+  "driceroland/Search": {
+   "sources": {
+    "files": 486,
+    "bytes": 13121437
+   },
+   "tests": {
+    "files": 552,
+    "bytes": 4586912
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "drumih/turbo-fieldfare": {
+   "sources": {
+    "files": 279,
+    "bytes": 2567756
+   },
+   "tests": {
+    "files": 279,
+    "bytes": 2532674
+   },
+   "dependencies": [
+    "swift-nio",
+    "swift-transformers",
+    "swiftmath"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "elementary-swift/elementary": {
+   "sources": {
+    "files": 45,
+    "bytes": 202850
+   },
+   "tests": {
+    "files": 16,
+    "bytes": 76642
+   },
+   "dependencies": [],
+   "droppedBy": null,
+   "testWorkflows": [
+    ".github/workflows/ci.yaml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:48:33Z",
+    "merged": 38,
+    "eligible": 27,
+    "eligibleLastSixMonths": 14,
+    "filesNotAllGiven": 0
+   }
+  },
+  "EnesKaraosman/SwiftyChat": {
+   "sources": {
+    "files": 60,
+    "bytes": 153870
+   },
+   "tests": {
+    "files": 9,
+    "bytes": 25086
+   },
+   "dependencies": [
+    "kingfisher"
+   ],
+   "droppedBy": "F5",
+   "reason": "Tests/ too small"
+  },
+  "erik-sutton95/OpenPocketCine": {
+   "sources": {
+    "files": 10,
+    "bytes": 11741
+   },
+   "tests": {
+    "files": 13,
+    "bytes": 61566
+   },
+   "dependencies": [
+    "opencine"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too small"
+  },
+  "fatbobman/SwiftUIOverlayContainer": {
+   "sources": {
+    "files": 19,
+    "bytes": 152550
+   },
+   "tests": {
+    "files": 9,
+    "bytes": 95073
+   },
+   "dependencies": [],
+   "droppedBy": "F8",
+   "testWorkflows": [
+    ".github/workflows/ci.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:48:36Z",
+    "merged": 1,
+    "eligible": 1,
+    "eligibleLastSixMonths": 1,
+    "filesNotAllGiven": 0
+   },
+   "reason": "fewer than 24 eligible"
+  },
+  "FlineDev/ErrorKit": {
+   "sources": {
+    "files": 24,
+    "bytes": 132792
+   },
+   "tests": {
+    "files": 5,
+    "bytes": 15076
+   },
+   "dependencies": [
+    "swift-crypto"
+   ],
+   "droppedBy": "F5",
+   "reason": "Tests/ too small"
+  },
+  "FlineDev/HandySwift": {
+   "sources": {
+    "files": 37,
+    "bytes": 186640
+   },
+   "tests": {
+    "files": 18,
+    "bytes": 28653
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Tests/ too small"
+  },
+  "FluidInference/FluidUse": {
+   "sources": {
+    "files": 233,
+    "bytes": 2076168
+   },
+   "tests": {
+    "files": 29,
+    "bytes": 125938
+   },
+   "dependencies": [
+    "fluidaudio"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "franzenzenhofer/big-arrow-on-the-screen": {
+   "sources": {
+    "files": 93,
+    "bytes": 369333
+   },
+   "tests": {
+    "files": 28,
+    "bytes": 106598
+   },
+   "dependencies": [
+    "swift-argument-parser"
+   ],
+   "droppedBy": "F8",
+   "testWorkflows": [
+    ".github/workflows/ci.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:48:37Z",
+    "merged": 32,
+    "eligible": 3,
+    "eligibleLastSixMonths": 3,
+    "filesNotAllGiven": 0
+   },
+   "reason": "fewer than 24 eligible"
+  },
+  "fuji-mak/Capsomnia": {
+   "sources": {
+    "files": 45,
+    "bytes": 346458
+   },
+   "tests": {
+    "files": 24,
+    "bytes": 156509
+   },
+   "dependencies": [
+    "capsomniacontrol",
+    "macstatecore"
+   ],
+   "droppedBy": null,
+   "testWorkflows": [
+    ".github/workflows/ci.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:48:40Z",
+    "merged": 140,
+    "eligible": 26,
+    "eligibleLastSixMonths": 26,
+    "filesNotAllGiven": 0
+   }
+  },
+  "fulldecent/swift-module-template": {
+   "sources": {
+    "files": 1,
+    "bytes": 456
+   },
+   "tests": {
+    "files": 1,
+    "bytes": 152
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Sources/ too small"
+  },
+  "genalyu/office-cursor": {
+   "sources": {
+    "files": 53,
+    "bytes": 304719
+   },
+   "tests": {
+    "files": 1,
+    "bytes": 6441
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Tests/ too small"
+  },
+  "godarrenw/mi_remote_control": {
+   "sources": {
+    "files": 43,
+    "bytes": 852689
+   },
+   "tests": {
+    "files": 5,
+    "bytes": 121222
+   },
+   "dependencies": [],
+   "droppedBy": "F8",
+   "testWorkflows": [
+    ".github/workflows/ci.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:48:48Z",
+    "merged": 18,
+    "eligible": 14,
+    "eligibleLastSixMonths": 14,
+    "filesNotAllGiven": 0
+   },
+   "reason": "fewer than 24 eligible"
+  },
+  "GraphQLSwift/Graphiti": {
+   "sources": {
+    "files": 55,
+    "bytes": 93834
+   },
+   "tests": {
+    "files": 24,
+    "bytes": 171023
+   },
+   "dependencies": [
+    "graphql"
+   ],
+   "droppedBy": "F7",
+   "testWorkflows": [],
+   "reason": "no workflow with swift test"
+  },
+  "GraphQLSwift/GraphQL": {
+   "sources": {
+    "files": 95,
+    "bytes": 915916
+   },
+   "tests": {
+    "files": 69,
+    "bytes": 812044
+   },
+   "dependencies": [
+    "swift-collections"
+   ],
+   "droppedBy": "F7",
+   "testWorkflows": [],
+   "reason": "no workflow with swift test"
+  },
+  "groue/GRDBQuery": {
+   "sources": {
+    "files": 16,
+    "bytes": 54284
+   },
+   "tests": {
+    "files": 14,
+    "bytes": 31763
+   },
+   "dependencies": [
+    "grdb.swift"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too small"
+  },
+  "hanxiao/omni-macos": {
+   "sources": {
+    "files": 152,
+    "bytes": 4900508
+   },
+   "tests": {
+    "files": 180,
+    "bytes": 2129493
+   },
+   "dependencies": [
+    "mlx-swift",
+    "swift-tokenizers"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "haplollc/ThinkingOrbs": {
+   "sources": {
+    "files": 6,
+    "bytes": 58215
+   },
+   "tests": {
+    "files": 7,
+    "bytes": 43226
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Sources/ too small"
+  },
+  "hiddevdploeg/Billboard": {
+   "sources": {
+    "files": 16,
+    "bytes": 74640
+   },
+   "tests": {
+    "files": 1,
+    "bytes": 18363
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Tests/ too small"
+  },
+  "hmlongco/Factory": {
+   "sources": {
+    "files": 14,
+    "bytes": 144074
+   },
+   "tests": {
+    "files": 25,
+    "bytes": 186264
+   },
+   "dependencies": [],
+   "droppedBy": "F8",
+   "testWorkflows": [
+    ".github/workflows/swift.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:48:49Z",
+    "merged": 9,
+    "eligible": 4,
+    "eligibleLastSixMonths": 3,
+    "filesNotAllGiven": 0
+   },
+   "reason": "fewer than 24 eligible"
+  },
+  "hmlongco/Navigator": {
+   "sources": {
+    "files": 30,
+    "bytes": 164950
+   },
+   "tests": {
+    "files": 3,
+    "bytes": 4296
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Tests/ too small"
+  },
+  "huggingface/swift-transformers": {
+   "sources": {
+    "files": 29,
+    "bytes": 342163
+   },
+   "tests": {
+    "files": 38,
+    "bytes": 307545
+   },
+   "dependencies": [
+    "swift-collections",
+    "swift-crypto",
+    "swift-huggingface",
+    "swift-jinja",
+    "yyjson"
+   ],
+   "droppedBy": "F6",
+   "reason": "more than 3 dependencies"
+  },
+  "humanitas-labs/parrot": {
+   "sources": {
+    "files": 72,
+    "bytes": 363346
+   },
+   "tests": {
+    "files": 23,
+    "bytes": 115350
+   },
+   "dependencies": [
+    "argmax-oss-swift",
+    "sparkle",
+    "swift-argument-parser"
+   ],
+   "droppedBy": "F7",
+   "testWorkflows": [],
+   "reason": "no workflow with swift test"
+  },
+  "hummingbird-project/hummingbird": {
+   "sources": {
+    "files": 141,
+    "bytes": 690963
+   },
+   "tests": {
+    "files": 46,
+    "bytes": 474492
+   },
+   "dependencies": [
+    "async-http-client",
+    "benchmark",
+    "swift-async-algorithms",
+    "swift-atomics",
+    "swift-collections",
+    "swift-configuration",
+    "swift-distributed-tracing",
+    "swift-http-types",
+    "swift-log",
+    "swift-metrics",
+    "swift-nio",
+    "swift-nio-extras",
+    "swift-nio-http2",
+    "swift-nio-ssl",
+    "swift-nio-transport-services",
+    "swift-service-lifecycle"
+   ],
+   "droppedBy": "F6",
+   "reason": "more than 3 dependencies"
+  },
+  "iAmMccc/SmartCodable": {
+   "sources": {
+    "files": 53,
+    "bytes": 260215
+   },
+   "tests": {
+    "files": 9,
+    "bytes": 102327
+   },
+   "dependencies": [],
+   "droppedBy": "F8",
+   "testWorkflows": [
+    ".github/workflows/swift.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:48:52Z",
+    "merged": 7,
+    "eligible": 3,
+    "eligibleLastSixMonths": 0,
+    "filesNotAllGiven": 0
+   },
+   "reason": "fewer than 24 eligible"
+  },
+  "Ignite-Swift/Ignite": {
+   "sources": {
+    "files": 337,
+    "bytes": 1001866
+   },
+   "tests": {
+    "files": 242,
+    "bytes": 690946
+   },
+   "dependencies": [
+    "swift-argument-parser",
+    "swift-collections",
+    "swift-markdown",
+    "swiftsoup"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "iliyami/MacSai": {
+   "sources": {
+    "files": 202,
+    "bytes": 2234142
+   },
+   "tests": {
+    "files": 161,
+    "bytes": 936510
+   },
+   "dependencies": [
+    "grdb.swift",
+    "sparkle"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "jamesrochabrun/SwiftOpenAI": {
+   "sources": {
+    "files": 145,
+    "bytes": 829104
+   },
+   "tests": {
+    "files": 10,
+    "bytes": 144652
+   },
+   "dependencies": [
+    "async-http-client",
+    "swift-nio"
+   ],
+   "droppedBy": null,
+   "testWorkflows": [
+    ".github/workflows/ci.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:48:54Z",
+    "merged": 37,
+    "eligible": 26,
+    "eligibleLastSixMonths": 6,
+    "filesNotAllGiven": 0
+   }
+  },
+  "jaywcjlove/PermissionFlow": {
+   "sources": {
+    "files": 36,
+    "bytes": 143164
+   },
+   "tests": {
+    "files": 1,
+    "bytes": 21602
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Tests/ too small"
+  },
+  "jessesquires/JSQCoreDataKit": {
+   "sources": {
+    "files": 13,
+    "bytes": 49929
+   },
+   "tests": {
+    "files": 11,
+    "bytes": 58844
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Sources/ too small"
+  },
+  "josejuanqm/VersaPlayer": {
+   "sources": {
+    "files": 18,
+    "bytes": 76430
+   },
+   "tests": {
+    "files": 10,
+    "bytes": 22320
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Tests/ too small"
+  },
+  "JuanQuenga/skydive-ios": {
+   "sources": {
+    "files": 8,
+    "bytes": 41134
+   },
+   "tests": {
+    "files": 4,
+    "bytes": 30854
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Sources/ too small"
+  },
+  "JustinGamer191/Holo": {
+   "sources": {
+    "files": 38,
+    "bytes": 273170
+   },
+   "tests": {
+    "files": 19,
+    "bytes": 110184
+   },
+   "dependencies": [],
+   "droppedBy": "F7",
+   "testWorkflows": [],
+   "reason": "no workflow with swift test"
+  },
+  "karwa/swift-url": {
+   "sources": {
+    "files": 83,
+    "bytes": 1473609
+   },
+   "tests": {
+    "files": 39,
+    "bytes": 798724
+   },
+   "dependencies": [
+    "swift-checkit",
+    "swift-system"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "kean/Nuke": {
+   "sources": {
+    "files": 92,
+    "bytes": 871196
+   },
+   "tests": {
+    "files": 212,
+    "bytes": 2341264
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Tests/ too large"
+  },
+  "keith/reminders-cli": {
+   "sources": {
+    "files": 7,
+    "bytes": 32439
+   },
+   "tests": {
+    "files": 1,
+    "bytes": 4052
+   },
+   "dependencies": [
+    "swift-argument-parser"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too small"
+  },
+  "krishhgg/Insomnia": {
+   "sources": {
+    "files": 89,
+    "bytes": 1122538
+   },
+   "tests": {
+    "files": 89,
+    "bytes": 2545234
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "kylebrowning/APNSwift": {
+   "sources": {
+    "files": 68,
+    "bytes": 291938
+   },
+   "tests": {
+    "files": 35,
+    "bytes": 177884
+   },
+   "dependencies": [
+    "async-http-client",
+    "swift-crypto",
+    "swift-log",
+    "swift-nio",
+    "swift-nio-ssl",
+    "swift-service-lifecycle"
+   ],
+   "droppedBy": "F6",
+   "reason": "more than 3 dependencies"
+  },
+  "Lakr233/ColorfulX": {
+   "sources": {
+    "files": 18,
+    "bytes": 57164
+   },
+   "tests": {
+    "files": 4,
+    "bytes": 136657
+   },
+   "dependencies": [
+    "displaylink",
+    "springinterpolation"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too small"
+  },
+  "ldomaradzki/xcsift": {
+   "sources": {
+    "files": 33,
+    "bytes": 421022
+   },
+   "tests": {
+    "files": 34,
+    "bytes": 594522
+   },
+   "dependencies": [
+    "swift-argument-parser",
+    "swift-toml",
+    "toon-swift"
+   ],
+   "droppedBy": null,
+   "testWorkflows": [
+    ".github/workflows/ci.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:48:58Z",
+    "merged": 81,
+    "eligible": 59,
+    "eligibleLastSixMonths": 23,
+    "filesNotAllGiven": 0
+   }
+  },
+  "leonickson1/Swiftlet": {
+   "sources": {
+    "files": 26,
+    "bytes": 604515
+   },
+   "tests": {
+    "files": 48,
+    "bytes": 455201
+   },
+   "dependencies": [
+    "swift-nio",
+    "swift-transformers"
+   ],
+   "droppedBy": "F7",
+   "testWorkflows": [],
+   "reason": "no workflow with swift test"
+  },
+  "LiYanan2004/MarkdownView": {
+   "sources": {
+    "files": 170,
+    "bytes": 368067
+   },
+   "tests": {
+    "files": 13,
+    "bytes": 86260
+   },
+   "dependencies": [
+    "highlightr",
+    "richtext",
+    "swift-markdown",
+    "swiftmath"
+   ],
+   "droppedBy": "F6",
+   "reason": "more than 3 dependencies"
+  },
+  "lludo/SwiftSunburstDiagram": {
+   "sources": {
+    "files": 6,
+    "bytes": 41950
+   },
+   "tests": {
+    "files": 3,
+    "bytes": 20924
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Sources/ too small"
+  },
+  "lucas34/SwiftQueue": {
+   "sources": {
+    "files": 23,
+    "bytes": 94190
+   },
+   "tests": {
+    "files": 21,
+    "bytes": 95405
+   },
+   "dependencies": [],
+   "droppedBy": "F8",
+   "testWorkflows": [
+    ".github/workflows/swift.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:49:03Z",
+    "merged": 3,
+    "eligible": 1,
+    "eligibleLastSixMonths": 0,
+    "filesNotAllGiven": 0
+   },
+   "reason": "fewer than 24 eligible"
+  },
+  "m-afham/AirCursor": {
+   "sources": {
+    "files": 32,
+    "bytes": 241492
+   },
+   "tests": {
+    "files": 4,
+    "bytes": 26187
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Tests/ too small"
+  },
+  "MacPaw/OpenAI": {
+   "sources": {
+    "files": 162,
+    "bytes": 1639688
+   },
+   "tests": {
+    "files": 52,
+    "bytes": 263959
+   },
+   "dependencies": [
+    "swift-openapi-runtime"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "Manan-Santoki/OpenShelf": {
+   "sources": {
+    "files": 170,
+    "bytes": 1653397
+   },
+   "tests": {
+    "files": 84,
+    "bytes": 829088
+   },
+   "dependencies": [
+    "sparkle"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "marcoarment/Blackbird": {
+   "sources": {
+    "files": 16,
+    "bytes": 391164
+   },
+   "tests": {
+    "files": 6,
+    "bytes": 591313
+   },
+   "dependencies": [],
+   "droppedBy": "F8",
+   "testWorkflows": [
+    ".github/workflows/RunTests.yaml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:49:06Z",
+    "merged": 2,
+    "eligible": 1,
+    "eligibleLastSixMonths": 0,
+    "filesNotAllGiven": 0
+   },
+   "reason": "fewer than 24 eligible"
+  },
+  "mattt/ollama-swift": {
+   "sources": {
+    "files": 10,
+    "bytes": 102517
+   },
+   "tests": {
+    "files": 12,
+    "bytes": 97037
+   },
+   "dependencies": [],
+   "droppedBy": "F8",
+   "testWorkflows": [
+    ".github/workflows/ci.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:49:08Z",
+    "merged": 11,
+    "eligible": 9,
+    "eligibleLastSixMonths": 6,
+    "filesNotAllGiven": 0
+   },
+   "reason": "fewer than 24 eligible"
+  },
+  "mchakravarty/CodeEditorView": {
+   "sources": {
+    "files": 31,
+    "bytes": 402107
+   },
+   "tests": {
+    "files": 6,
+    "bytes": 38749
+   },
+   "dependencies": [
+    "rearrange"
+   ],
+   "droppedBy": "F5",
+   "reason": "Tests/ too small"
+  },
+  "Mcrich23/Container-Compose": {
+   "sources": {
+    "files": 43,
+    "bytes": 231122
+   },
+   "tests": {
+    "files": 46,
+    "bytes": 267963
+   },
+   "dependencies": [
+    "container",
+    "rainbow",
+    "swift-argument-parser",
+    "yams"
+   ],
+   "droppedBy": "F6",
+   "reason": "more than 3 dependencies"
+  },
+  "melihcolpan/MuscleMap": {
+   "sources": {
+    "files": 31,
+    "bytes": 259546
+   },
+   "tests": {
+    "files": 15,
+    "bytes": 95764
+   },
+   "dependencies": [],
+   "droppedBy": "F8",
+   "testWorkflows": [
+    ".github/workflows/ci.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:49:10Z",
+    "merged": 7,
+    "eligible": 1,
+    "eligibleLastSixMonths": 1,
+    "filesNotAllGiven": 0
+   },
+   "reason": "fewer than 24 eligible"
+  },
+  "mergesort/Bodega": {
+   "sources": {
+    "files": 8,
+    "bytes": 45379
+   },
+   "tests": {
+    "files": 5,
+    "bytes": 29750
+   },
+   "dependencies": [
+    "sqlite.swift",
+    "swift-crypto"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too small"
+  },
+  "mergesort/Boutique": {
+   "sources": {
+    "files": 21,
+    "bytes": 84597
+   },
+   "tests": {
+    "files": 15,
+    "bytes": 124024
+   },
+   "dependencies": [
+    "bodega",
+    "swift-collections"
+   ],
+   "droppedBy": "F8",
+   "testWorkflows": [
+    ".github/workflows/build-and-test.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:49:11Z",
+    "merged": 1,
+    "eligible": 0,
+    "eligibleLastSixMonths": 0,
+    "filesNotAllGiven": 0
+   },
+   "reason": "fewer than 24 eligible"
+  },
+  "mgriebling/SwiftMath": {
+   "sources": {
+    "files": 28,
+    "bytes": 586035
+   },
+   "tests": {
+    "files": 50,
+    "bytes": 843534
+   },
+   "dependencies": [],
+   "droppedBy": "F7",
+   "testWorkflows": [],
+   "reason": "no workflow with swift test"
+  },
+  "michalkonturek/MKUnits": {
+   "sources": {
+    "files": 16,
+    "bytes": 71717
+   },
+   "tests": {
+    "files": 15,
+    "bytes": 43935
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Tests/ too small"
+  },
+  "microsoft/SwiftStreamingMarkdown": {
+   "sources": {
+    "files": 97,
+    "bytes": 281236
+   },
+   "tests": {
+    "files": 28,
+    "bytes": 128092
+   },
+   "dependencies": [
+    "equatable",
+    "highlightswift",
+    "iosmath",
+    "swift-markdown",
+    "swift-snapshot-testing",
+    "swiftui-shimmer"
+   ],
+   "droppedBy": "F6",
+   "reason": "more than 3 dependencies"
+  },
+  "MobileNativeFoundation/XCLogParser": {
+   "sources": {
+    "files": 69,
+    "bytes": 376732
+   },
+   "tests": {
+    "files": 18,
+    "bytes": 154409
+   },
+   "dependencies": [
+    "cryptoswift",
+    "gzipswift",
+    "pathkit",
+    "swift-argument-parser"
+   ],
+   "droppedBy": "F6",
+   "reason": "more than 3 dependencies"
+  },
+  "mrkai77/DynamicNotchKit": {
+   "sources": {
+    "files": 18,
+    "bytes": 56755
+   },
+   "tests": {
+    "files": 1,
+    "bytes": 9621
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Sources/ too small"
+  },
+  "mw99/DataCompression": {
+   "sources": {
+    "files": 1,
+    "bytes": 22272
+   },
+   "tests": {
+    "files": 2,
+    "bytes": 13431
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Sources/ too small"
+  },
+  "mxcl/Path.swift": {
+   "sources": {
+    "files": 10,
+    "bytes": 54441
+   },
+   "tests": {
+    "files": 6,
+    "bytes": 48026
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Sources/ too small"
+  },
+  "Neywa-Labs/mlx-audio-swift": {
+   "sources": {
+    "files": 552,
+    "bytes": 6519590
+   },
+   "tests": {
+    "files": 97,
+    "bytes": 1486725
+   },
+   "dependencies": [
+    "mlx-swift",
+    "swift-huggingface",
+    "swift-transformers",
+    "zstd"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "nicklockwood/Euclid": {
+   "sources": {
+    "files": 50,
+    "bytes": 1187479
+   },
+   "tests": {
+    "files": 51,
+    "bytes": 947470
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "nickustinov/itsypad-macos": {
+   "sources": {
+    "files": 52,
+    "bytes": 452013
+   },
+   "tests": {
+    "files": 27,
+    "bytes": 135933
+   },
+   "dependencies": [
+    "bonsplit"
+   ],
+   "droppedBy": "F7",
+   "testWorkflows": [],
+   "reason": "no workflow with swift test"
+  },
+  "nmdias/FeedKit": {
+   "sources": {
+    "files": 122,
+    "bytes": 576332
+   },
+   "tests": {
+    "files": 53,
+    "bytes": 222390
+   },
+   "dependencies": [],
+   "droppedBy": null,
+   "testWorkflows": [
+    ".github/workflows/ci.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:49:13Z",
+    "merged": 40,
+    "eligible": 27,
+    "eligibleLastSixMonths": 19,
+    "filesNotAllGiven": 0
+   }
+  },
+  "notatestuser/ds4-control": {
+   "sources": {
+    "files": 45,
+    "bytes": 437954
+   },
+   "tests": {
+    "files": 36,
+    "bytes": 346524
+   },
+   "dependencies": [
+    "markdownview"
+   ],
+   "droppedBy": "F8",
+   "testWorkflows": [
+    ".github/workflows/ci.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:49:15Z",
+    "merged": 13,
+    "eligible": 3,
+    "eligibleLastSixMonths": 2,
+    "filesNotAllGiven": 0
+   },
+   "reason": "fewer than 24 eligible"
+  },
+  "ntd4996/agentpet": {
+   "sources": {
+    "files": 108,
+    "bytes": 809612
+   },
+   "tests": {
+    "files": 65,
+    "bytes": 301362
+   },
+   "dependencies": [
+    "sparkle"
+   ],
+   "droppedBy": null,
+   "testWorkflows": [
+    ".github/workflows/ci.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:49:17Z",
+    "merged": 69,
+    "eligible": 37,
+    "eligibleLastSixMonths": 27,
+    "filesNotAllGiven": 0
+   }
+  },
+  "onevcat/Kingfisher": {
+   "sources": {
+    "files": 100,
+    "bytes": 1059952
+   },
+   "tests": {
+    "files": 31,
+    "bytes": 830186
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "openclaw/AXorcist": {
+   "sources": {
+    "files": 119,
+    "bytes": 797137
+   },
+   "tests": {
+    "files": 58,
+    "bytes": 365258
+   },
+   "dependencies": [
+    "commander",
+    "swift-log"
+   ],
+   "droppedBy": null,
+   "testWorkflows": [
+    ".github/workflows/ci.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:49:21Z",
+    "merged": 107,
+    "eligible": 69,
+    "eligibleLastSixMonths": 68,
+    "filesNotAllGiven": 0
+   }
+  },
+  "openclaw/remindctl": {
+   "sources": {
+    "files": 48,
+    "bytes": 121871
+   },
+   "tests": {
+    "files": 33,
+    "bytes": 78670
+   },
+   "dependencies": [
+    "commander"
+   ],
+   "droppedBy": "F7",
+   "testWorkflows": [],
+   "reason": "no workflow with swift test"
+  },
+  "openclaw/Tachikoma": {
+   "sources": {
+    "files": 111,
+    "bytes": 1459864
+   },
+   "tests": {
+    "files": 105,
+    "bytes": 1334379
+   },
+   "dependencies": [
+    "swift-algorithms",
+    "swift-configuration",
+    "swift-crypto",
+    "swift-log",
+    "swift-sdk"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "orlandos-nl/MongoKitten": {
+   "sources": {
+    "files": 143,
+    "bytes": 560625
+   },
+   "tests": {
+    "files": 8,
+    "bytes": 63011
+   },
+   "dependencies": [
+    "bson",
+    "dnsclient",
+    "swift-atomics",
+    "swift-distributed-tracing",
+    "swift-log",
+    "swift-metrics",
+    "swift-nio",
+    "swift-nio-ssl"
+   ],
+   "droppedBy": "F6",
+   "reason": "more than 3 dependencies"
+  },
+  "paul-nameless/agweb": {
+   "sources": {
+    "files": 53,
+    "bytes": 966861
+   },
+   "tests": {
+    "files": 17,
+    "bytes": 70558
+   },
+   "dependencies": [],
+   "droppedBy": "F8",
+   "testWorkflows": [
+    ".github/workflows/test.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:49:28Z",
+    "merged": 4,
+    "eligible": 3,
+    "eligibleLastSixMonths": 3,
+    "filesNotAllGiven": 0
+   },
+   "reason": "fewer than 24 eligible"
+  },
+  "pointfreeco/combine-schedulers": {
+   "sources": {
+    "files": 13,
+    "bytes": 77583
+   },
+   "tests": {
+    "files": 5,
+    "bytes": 14224
+   },
+   "dependencies": [
+    "opencombine",
+    "swift-concurrency-extras",
+    "swift-issue-reporting"
+   ],
+   "droppedBy": "F5",
+   "reason": "Tests/ too small"
+  },
+  "pointfreeco/pointfreeco": {
+   "sources": {
+    "files": 1002,
+    "bytes": 2974737
+   },
+   "tests": {
+    "files": 66,
+    "bytes": 456512
+   },
+   "dependencies": [
+    "async-http-client",
+    "combine-schedulers",
+    "postgres-kit",
+    "sql-kit",
+    "swift-case-paths",
+    "swift-collections",
+    "swift-custom-dump",
+    "swift-dependencies",
+    "swift-html",
+    "swift-log",
+    "swift-markdown",
+    "swift-nio",
+    "swift-overture",
+    "swift-parsing",
+    "swift-prelude",
+    "swift-snapshot-testing",
+    "swift-tagged",
+    "swift-url-routing",
+    "swift-web",
+    "xctest-dynamic-overlay",
+    "zipfoundation"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "pointfreeco/sqlite-data": {
+   "sources": {
+    "files": 66,
+    "bytes": 526423
+   },
+   "tests": {
+    "files": 63,
+    "bytes": 1090225
+   },
+   "dependencies": [
+    "grdb.swift",
+    "swift-clocks",
+    "swift-collections",
+    "swift-concurrency-extras",
+    "swift-custom-dump",
+    "swift-dependencies",
+    "swift-issue-reporting",
+    "swift-perception",
+    "swift-sharing",
+    "swift-snapshot-testing",
+    "swift-structured-queries",
+    "swift-tagged"
+   ],
+   "droppedBy": "F5",
+   "reason": "Tests/ too large"
+  },
+  "pointfreeco/swift-clocks": {
+   "sources": {
+    "files": 8,
+    "bytes": 27935
+   },
+   "tests": {
+    "files": 5,
+    "bytes": 10870
+   },
+   "dependencies": [
+    "swift-concurrency-extras",
+    "swift-issue-reporting"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too small"
+  },
+  "pointfreeco/swift-concurrency-extras": {
+   "sources": {
+    "files": 12,
+    "bytes": 29590
+   },
+   "tests": {
+    "files": 7,
+    "bytes": 12055
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Sources/ too small"
+  },
+  "pointfreeco/swift-parsing": {
+   "sources": {
+    "files": 96,
+    "bytes": 975425
+   },
+   "tests": {
+    "files": 47,
+    "bytes": 100158
+   },
+   "dependencies": [
+    "swift-benchmark",
+    "swift-case-paths"
+   ],
+   "droppedBy": "F8",
+   "testWorkflows": [
+    ".github/workflows/ci.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:49:29Z",
+    "merged": 11,
+    "eligible": 5,
+    "eligibleLastSixMonths": 4,
+    "filesNotAllGiven": 0
+   },
+   "reason": "fewer than 24 eligible"
+  },
+  "pointfreeco/swift-sharing": {
+   "sources": {
+    "files": 26,
+    "bytes": 155508
+   },
+   "tests": {
+    "files": 16,
+    "bytes": 79464
+   },
+   "dependencies": [
+    "combine-schedulers",
+    "swift-case-paths",
+    "swift-concurrency-extras",
+    "swift-custom-dump",
+    "swift-dependencies",
+    "swift-identified-collections",
+    "swift-issue-reporting",
+    "swift-perception"
+   ],
+   "droppedBy": "F6",
+   "reason": "more than 3 dependencies"
+  },
+  "pointfreeco/swift-url-routing": {
+   "sources": {
+    "files": 30,
+    "bytes": 320390
+   },
+   "tests": {
+    "files": 3,
+    "bytes": 12520
+   },
+   "dependencies": [
+    "swift-argument-parser",
+    "swift-benchmark",
+    "swift-collections",
+    "swift-issue-reporting",
+    "swift-parsing"
+   ],
+   "droppedBy": "F5",
+   "reason": "Tests/ too small"
+  },
+  "ProxymanApp/atlantis": {
+   "sources": {
+    "files": 15,
+    "bytes": 171386
+   },
+   "tests": {
+    "files": 5,
+    "bytes": 81607
+   },
+   "dependencies": [],
+   "droppedBy": "F8",
+   "testWorkflows": [
+    ".github/workflows/main.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:49:33Z",
+    "merged": 17,
+    "eligible": 12,
+    "eligibleLastSixMonths": 1,
+    "filesNotAllGiven": 0
+   },
+   "reason": "fewer than 24 eligible"
+  },
+  "qeude/Defi": {
+   "sources": {
+    "files": 230,
+    "bytes": 3366302
+   },
+   "tests": {
+    "files": 136,
+    "bytes": 2031530
+   },
+   "dependencies": [
+    "tomldecoder"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "qzz0518/Dukou": {
+   "sources": {
+    "files": 92,
+    "bytes": 934996
+   },
+   "tests": {
+    "files": 29,
+    "bytes": 276058
+   },
+   "dependencies": [
+    "sparkle"
+   ],
+   "droppedBy": "F7",
+   "testWorkflows": [],
+   "reason": "no workflow with swift test"
+  },
+  "RedMadRobot/figma-export": {
+   "sources": {
+    "files": 78,
+    "bytes": 225971
+   },
+   "tests": {
+    "files": 14,
+    "bytes": 108820
+   },
+   "dependencies": [
+    "stencil",
+    "stencilswiftkit",
+    "swift-argument-parser",
+    "swift-custom-dump",
+    "swift-log",
+    "xcodeproj",
+    "yams"
+   ],
+   "droppedBy": "F6",
+   "reason": "more than 3 dependencies"
+  },
+  "remko/age-plugin-se": {
+   "sources": {
+    "files": 7,
+    "bytes": 54034
+   },
+   "tests": {
+    "files": 8,
+    "bytes": 109484
+   },
+   "dependencies": [
+    "swift-crypto"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too small"
+  },
+  "robinebers/openusage": {
+   "sources": {
+    "files": 211,
+    "bytes": 917910
+   },
+   "tests": {
+    "files": 161,
+    "bytes": 1110193
+   },
+   "dependencies": [
+    "keyboardshortcuts",
+    "posthog-ios",
+    "sparkle"
+   ],
+   "droppedBy": "F5",
+   "reason": "Tests/ too large"
+  },
+  "rryam/MusadoraKit": {
+   "sources": {
+    "files": 173,
+    "bytes": 511453
+   },
+   "tests": {
+    "files": 46,
+    "bytes": 89558
+   },
+   "dependencies": [],
+   "droppedBy": null,
+   "testWorkflows": [
+    ".github/workflows/ci.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:49:35Z",
+    "merged": 38,
+    "eligible": 26,
+    "eligibleLastSixMonths": 9,
+    "filesNotAllGiven": 0
+   }
+  },
+  "rryam/VecturaKit": {
+   "sources": {
+    "files": 30,
+    "bytes": 167286
+   },
+   "tests": {
+    "files": 28,
+    "bytes": 209752
+   },
+   "dependencies": [
+    "swift-argument-parser"
+   ],
+   "droppedBy": null,
+   "testWorkflows": [
+    ".github/workflows/ci.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:49:40Z",
+    "merged": 45,
+    "eligible": 26,
+    "eligibleLastSixMonths": 3,
+    "filesNotAllGiven": 0
+   }
+  },
+  "russell-archer/StoreHelper": {
+   "sources": {
+    "files": 59,
+    "bytes": 309701
+   },
+   "tests": {
+    "files": 1,
+    "bytes": 21209
+   },
+   "dependencies": [
+    "swift-collections"
+   ],
+   "droppedBy": "F5",
+   "reason": "truncated tree"
+  },
+  "RxSwiftCommunity/RxRealm": {
+   "sources": {
+    "files": 2,
+    "bytes": 24862
+   },
+   "tests": {
+    "files": 15,
+    "bytes": 45429
+   },
+   "dependencies": [
+    "realm-swift",
+    "rxswift"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too small"
+  },
+  "sergdort/CombineFeedback": {
+   "sources": {
+    "files": 16,
+    "bytes": 79072
+   },
+   "tests": {
+    "files": 29,
+    "bytes": 169802
+   },
+   "dependencies": [
+    "swift-case-paths"
+   ],
+   "droppedBy": "F8",
+   "testWorkflows": [
+    ".github/workflows/swift.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:49:43Z",
+    "merged": 13,
+    "eligible": 7,
+    "eligibleLastSixMonths": 7,
+    "filesNotAllGiven": 0
+   },
+   "reason": "fewer than 24 eligible"
+  },
+  "SFSafeSymbols/SFSafeSymbols": {
+   "sources": {
+    "files": 60,
+    "bytes": 4316611
+   },
+   "tests": {
+    "files": 13,
+    "bytes": 17789
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "shhivv/third-hand": {
+   "sources": {
+    "files": 294,
+    "bytes": 1650721
+   },
+   "tests": {
+    "files": 96,
+    "bytes": 717995
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "sideeffect-io/AsyncExtensions": {
+   "sources": {
+    "files": 41,
+    "bytes": 147568
+   },
+   "tests": {
+    "files": 44,
+    "bytes": 198657
+   },
+   "dependencies": [
+    "swift-async-algorithms",
+    "swift-collections"
+   ],
+   "droppedBy": "F8",
+   "testWorkflows": [
+    ".github/workflows/ci.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:49:46Z",
+    "merged": 17,
+    "eligible": 9,
+    "eligibleLastSixMonths": 7,
+    "filesNotAllGiven": 0
+   },
+   "reason": "fewer than 24 eligible"
+  },
+  "sidharthrajaram/walle": {
+   "sources": {
+    "files": 29,
+    "bytes": 306696
+   },
+   "tests": {
+    "files": 1,
+    "bytes": 8629
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Tests/ too small"
+  },
+  "sindresorhus/DockProgress": {
+   "sources": {
+    "files": 2,
+    "bytes": 30337
+   },
+   "tests": {
+    "files": 1,
+    "bytes": 9404
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Sources/ too small"
+  },
+  "siteline/swiftui-introspect": {
+   "sources": {
+    "files": 61,
+    "bytes": 218069
+   },
+   "tests": {
+    "files": 66,
+    "bytes": 185556
+   },
+   "dependencies": [],
+   "droppedBy": "F7",
+   "testWorkflows": [],
+   "reason": "no workflow with swift test"
+  },
+  "skiptools/skip-ui": {
+   "sources": {
+    "files": 225,
+    "bytes": 3230544
+   },
+   "tests": {
+    "files": 66,
+    "bytes": 641409
+   },
+   "dependencies": [
+    "skip",
+    "skip-bridge",
+    "skip-foundation",
+    "skip-model"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "sozercan/kaset": {
+   "sources": {
+    "files": 611,
+    "bytes": 2637881
+   },
+   "tests": {
+    "files": 254,
+    "bytes": 1612467
+   },
+   "dependencies": [
+    "sparkle"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "stablebox/StableBar": {
+   "sources": {
+    "files": 448,
+    "bytes": 6140243
+   },
+   "tests": {
+    "files": 192,
+    "bytes": 3581458
+   },
+   "dependencies": [
+    "sparkle"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "steipete/RepoBar": {
+   "sources": {
+    "files": 274,
+    "bytes": 1749556
+   },
+   "tests": {
+    "files": 127,
+    "bytes": 709316
+   },
+   "dependencies": [
+    "apollo-ios",
+    "commander",
+    "grdb.swift",
+    "kingfisher",
+    "sparkle",
+    "swift-log",
+    "swift-markdown",
+    "swiftdansi"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "steipete/Trimmy": {
+   "sources": {
+    "files": 39,
+    "bytes": 175801
+   },
+   "tests": {
+    "files": 30,
+    "bytes": 167511
+   },
+   "dependencies": [
+    "keyboardshortcuts",
+    "menubarextraaccess",
+    "sparkle"
+   ],
+   "droppedBy": null,
+   "testWorkflows": [
+    ".github/workflows/ci.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:49:49Z",
+    "merged": 62,
+    "eligible": 29,
+    "eligibleLastSixMonths": 24,
+    "filesNotAllGiven": 0
+   }
+  },
+  "swift-server/swift-service-lifecycle": {
+   "sources": {
+    "files": 14,
+    "bytes": 114606
+   },
+   "tests": {
+    "files": 8,
+    "bytes": 114032
+   },
+   "dependencies": [
+    "swift-async-algorithms",
+    "swift-log"
+   ],
+   "droppedBy": "F8",
+   "testWorkflows": [
+    ".github/workflows/main.yml",
+    ".github/workflows/pull_request.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:49:53Z",
+    "merged": 40,
+    "eligible": 14,
+    "eligibleLastSixMonths": 6,
+    "filesNotAllGiven": 0
+   },
+   "reason": "fewer than 24 eligible"
+  },
+  "SwifterSwift/SwifterSwift": {
+   "sources": {
+    "files": 433,
+    "bytes": 737249
+   },
+   "tests": {
+    "files": 433,
+    "bytes": 1215749
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Tests/ too large"
+  },
+  "swiftlang/example-package-dealer": {
+   "sources": {
+    "files": 1,
+    "bytes": 1897
+   },
+   "tests": {
+    "files": 1,
+    "bytes": 3525
+   },
+   "dependencies": [
+    "example-package-deckofplayingcards",
+    "swift-argument-parser"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too small"
+  },
+  "swiftlang/swift-corelibs-xctest": {
+   "sources": {
+    "files": 34,
+    "bytes": 204758
+   },
+   "tests": {
+    "files": 32,
+    "bytes": 190771
+   },
+   "dependencies": [],
+   "droppedBy": "F7",
+   "testWorkflows": [],
+   "reason": "no workflow with swift test"
+  },
+  "swiftlang/swift-docc": {
+   "sources": {
+    "files": 563,
+    "bytes": 4198561
+   },
+   "tests": {
+    "files": 339,
+    "bytes": 4780376
+   },
+   "dependencies": [
+    "swift-argument-parser",
+    "swift-crypto",
+    "swift-docc-symbolkit",
+    "swift-lmdb",
+    "swift-markdown",
+    "swift-nio"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "SwiftPackageIndex/SwiftPackageIndex-Server": {
+   "sources": {
+    "files": 371,
+    "bytes": 1232277
+   },
+   "tests": {
+    "files": 154,
+    "bytes": 1409878
+   },
+   "dependencies": [
+    "canonicalpackageurl",
+    "combine-schedulers",
+    "dependencyresolution",
+    "fluent",
+    "fluent-postgres-driver",
+    "ink",
+    "jwt-kit",
+    "plot",
+    "redis",
+    "semanticversion",
+    "shellout",
+    "soto",
+    "soto-cognito-authentication",
+    "spi-spbs-contract",
+    "spimanifest",
+    "swift-async-algorithms",
+    "swift-configuration",
+    "swift-custom-dump",
+    "swift-dependencies",
+    "swift-package-manager",
+    "swift-parsing",
+    "swift-prometheus",
+    "swift-snapshot-testing",
+    "swift-system",
+    "swiftsoup",
+    "unread 26",
+    "vapor"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "swiftstream/SQL": {
+   "sources": {
+    "files": 270,
+    "bytes": 939409
+   },
+   "tests": {
+    "files": 90,
+    "bytes": 1127737
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Tests/ too large"
+  },
+  "Swinject/Swinject": {
+   "sources": {
+    "files": 22,
+    "bytes": 99488
+   },
+   "tests": {
+    "files": 27,
+    "bytes": 118607
+   },
+   "dependencies": [],
+   "droppedBy": "F8",
+   "testWorkflows": [
+    ".github/workflows/SPM Testing.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:49:56Z",
+    "merged": 8,
+    "eligible": 4,
+    "eligibleLastSixMonths": 2,
+    "filesNotAllGiven": 0
+   },
+   "reason": "fewer than 24 eligible"
+  },
+  "tadija/AEXML": {
+   "sources": {
+    "files": 6,
+    "bytes": 24837
+   },
+   "tests": {
+    "files": 3,
+    "bytes": 21572
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Sources/ too small"
+  },
+  "tddworks/asc-cli": {
+   "sources": {
+    "files": 825,
+    "bytes": 1909306
+   },
+   "tests": {
+    "files": 501,
+    "bytes": 2119607
+   },
+   "dependencies": [
+    "appstoreconnect-swift-sdk",
+    "hummingbird",
+    "hummingbird-websocket",
+    "mockable",
+    "sweetcookiekit",
+    "swift-argument-parser",
+    "swift-mustache",
+    "swift-srp",
+    "tautui"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "termio-sh/termio": {
+   "sources": {
+    "files": 181,
+    "bytes": 4051152
+   },
+   "tests": {
+    "files": 116,
+    "bytes": 1081918
+   },
+   "dependencies": [
+    "libghostty-swift",
+    "shared",
+    "sparkle",
+    "swift-markdown"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "tevelee/SwiftUI-Flow": {
+   "sources": {
+    "files": 36,
+    "bytes": 169442
+   },
+   "tests": {
+    "files": 58,
+    "bytes": 509628
+   },
+   "dependencies": [
+    "swift-snapshot-testing"
+   ],
+   "droppedBy": "F8",
+   "testWorkflows": [
+    ".github/workflows/ci.yml",
+    ".github/workflows/coverage.yml",
+    ".github/workflows/greet.yml",
+    ".github/workflows/update-snapshots.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:50:00Z",
+    "merged": 13,
+    "eligible": 6,
+    "eligibleLastSixMonths": 2,
+    "filesNotAllGiven": 0
+   },
+   "reason": "fewer than 24 eligible"
+  },
+  "tldev/dorso": {
+   "sources": {
+    "files": 64,
+    "bytes": 431302
+   },
+   "tests": {
+    "files": 28,
+    "bytes": 344653
+   },
+   "dependencies": [
+    "sparkle",
+    "swift-composable-architecture"
+   ],
+   "droppedBy": "F8",
+   "testWorkflows": [
+    ".github/workflows/ci.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:50:02Z",
+    "merged": 41,
+    "eligible": 17,
+    "eligibleLastSixMonths": 8,
+    "filesNotAllGiven": 0
+   },
+   "reason": "fewer than 24 eligible"
+  },
+  "TootSDK/TootSDK": {
+   "sources": {
+    "files": 220,
+    "bytes": 668493
+   },
+   "tests": {
+    "files": 42,
+    "bytes": 201545
+   },
+   "dependencies": [
+    "swift-collections",
+    "swift-crypto",
+    "swift-http-structured-headers",
+    "swift-nio",
+    "swift-url",
+    "swiftsoup",
+    "version"
+   ],
+   "droppedBy": "F6",
+   "reason": "more than 3 dependencies"
+  },
+  "tree-sitter/swift-tree-sitter": {
+   "sources": {
+    "files": 56,
+    "bytes": 105365
+   },
+   "tests": {
+    "files": 7,
+    "bytes": 29104
+   },
+   "dependencies": [
+    "tree-sitter"
+   ],
+   "droppedBy": "F5",
+   "reason": "Tests/ too small"
+  },
+  "tuist/XcodeProj": {
+   "sources": {
+    "files": 116,
+    "bytes": 687402
+   },
+   "tests": {
+    "files": 86,
+    "bytes": 431311
+   },
+   "dependencies": [
+    "aexml",
+    "pathkit",
+    "xcode-project-format"
+   ],
+   "droppedBy": null,
+   "testWorkflows": [
+    ".github/workflows/xcodeproj.yml"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:50:04Z",
+    "merged": 234,
+    "eligible": 24,
+    "eligibleLastSixMonths": 13,
+    "filesNotAllGiven": 0
+   }
+  },
+  "TUNER88/iOSSystemSoundsLibrary": {
+   "sources": {
+    "files": 4,
+    "bytes": 189596
+   },
+   "tests": {
+    "files": 1,
+    "bytes": 3013
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Tests/ too small"
+  },
+  "twostraws/Vortex": {
+   "sources": {
+    "files": 26,
+    "bytes": 56291
+   },
+   "tests": {
+    "files": 1,
+    "bytes": 355
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Sources/ too small"
+  },
+  "Vaberer/Font-Awesome-Swift": {
+   "sources": {
+    "files": 11,
+    "bytes": 445892
+   },
+   "tests": {
+    "files": 4,
+    "bytes": 19706
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Tests/ too small"
+  },
+  "vapor/console-kit": {
+   "sources": {
+    "files": 34,
+    "bytes": 111353
+   },
+   "tests": {
+    "files": 8,
+    "bytes": 34901
+   },
+   "dependencies": [
+    "swift-async-algorithms",
+    "swift-configuration",
+    "swift-log"
+   ],
+   "droppedBy": "F5",
+   "reason": "Tests/ too small"
+  },
+  "vapor/fluent": {
+   "sources": {
+    "files": 16,
+    "bytes": 27924
+   },
+   "tests": {
+    "files": 7,
+    "bytes": 27936
+   },
+   "dependencies": [
+    "fluent-kit",
+    "vapor"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too small"
+  },
+  "vapor/jwt": {
+   "sources": {
+    "files": 11,
+    "bytes": 42816
+   },
+   "tests": {
+    "files": 9,
+    "bytes": 35554
+   },
+   "dependencies": [
+    "jwt-kit",
+    "vapor"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too small"
+  },
+  "vapor/leaf": {
+   "sources": {
+    "files": 7,
+    "bytes": 30491
+   },
+   "tests": {
+    "files": 2,
+    "bytes": 18968
+   },
+   "dependencies": [
+    "leaf-kit",
+    "routing-kit",
+    "swift-algorithms",
+    "swift-http-types",
+    "swift-nio",
+    "vapor"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too small"
+  },
+  "vapor/postgres-nio": {
+   "sources": {
+    "files": 149,
+    "bytes": 976736
+   },
+   "tests": {
+    "files": 90,
+    "bytes": 904985
+   },
+   "dependencies": [
+    "swift-atomics",
+    "swift-collections",
+    "swift-crypto",
+    "swift-distributed-tracing",
+    "swift-log",
+    "swift-metrics",
+    "swift-nio",
+    "swift-nio-ssl",
+    "swift-nio-transport-services",
+    "swift-service-lifecycle"
+   ],
+   "droppedBy": "F6",
+   "reason": "more than 3 dependencies"
+  },
+  "voice-cursor/open-voice-cursor": {
+   "sources": {
+    "files": 60,
+    "bytes": 705642
+   },
+   "tests": {
+    "files": 62,
+    "bytes": 805680
+   },
+   "dependencies": [],
+   "droppedBy": "F7",
+   "testWorkflows": [],
+   "reason": "no workflow with swift test"
+  },
+  "web3swift-team/web3swift": {
+   "sources": {
+    "files": 135,
+    "bytes": 1203641
+   },
+   "tests": {
+    "files": 66,
+    "bytes": 473525
+   },
+   "dependencies": [
+    "bigint",
+    "cryptoswift",
+    "secp256k1.swift"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "werk-42/swift-markdown-engine": {
+   "sources": {
+    "files": 100,
+    "bytes": 1130094
+   },
+   "tests": {
+    "files": 87,
+    "bytes": 696961
+   },
+   "dependencies": [
+    "swiftmath"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "willdale/SwiftUICharts": {
+   "sources": {
+    "files": 127,
+    "bytes": 597475
+   },
+   "tests": {
+    "files": 8,
+    "bytes": 52424
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Tests/ too small"
+  },
+  "wquguru/cicada": {
+   "sources": {
+    "files": 88,
+    "bytes": 1393756
+   },
+   "tests": {
+    "files": 43,
+    "bytes": 227097
+   },
+   "dependencies": [],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "wxtsky/CodeIsland": {
+   "sources": {
+    "files": 223,
+    "bytes": 4201666
+   },
+   "tests": {
+    "files": 322,
+    "bytes": 3795197
+   },
+   "dependencies": [
+    "sparkle",
+    "yams"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "XcodesOrg/xcodes": {
+   "sources": {
+    "files": 23,
+    "bytes": 153484
+   },
+   "tests": {
+    "files": 9,
+    "bytes": 129414
+   },
+   "dependencies": [
+    "data",
+    "keychainaccess",
+    "legibleerror",
+    "path.swift",
+    "rainbow",
+    "swift-argument-parser",
+    "swiftsoup",
+    "version",
+    "xcodeskit",
+    "xcodesloginkit"
+   ],
+   "droppedBy": "F6",
+   "reason": "more than 3 dependencies"
+  },
+  "Xplo8E/Liter8": {
+   "sources": {
+    "files": 69,
+    "bytes": 770214
+   },
+   "tests": {
+    "files": 27,
+    "bytes": 224519
+   },
+   "dependencies": [
+    "libcapstone-spm",
+    "libimg4-spm",
+    "swift-argument-parser"
+   ],
+   "droppedBy": "F7",
+   "testWorkflows": [],
+   "reason": "no workflow with swift test"
+  },
+  "yahorbarkouski/screencap": {
+   "sources": {
+    "files": 122,
+    "bytes": 1046058
+   },
+   "tests": {
+    "files": 15,
+    "bytes": 171623
+   },
+   "dependencies": [
+    "grdb.swift",
+    "sparkle"
+   ],
+   "droppedBy": "F5",
+   "reason": "Sources/ too large"
+  },
+  "yonaskolb/XcodeGen": {
+   "sources": {
+    "files": 79,
+    "bytes": 484755
+   },
+   "tests": {
+    "files": 81,
+    "bytes": 659738
+   },
+   "dependencies": [
+    "artifactbundlegen",
+    "jsonutilities",
+    "pathkit",
+    "rainbow",
+    "spectre",
+    "swiftcli",
+    "version",
+    "xcodeproj",
+    "yams"
+   ],
+   "droppedBy": "F6",
+   "reason": "more than 3 dependencies"
+  },
+  "zeusinsight/FinderSearch": {
+   "sources": {
+    "files": 34,
+    "bytes": 279195
+   },
+   "tests": {
+    "files": 20,
+    "bytes": 180449
+   },
+   "dependencies": [],
+   "droppedBy": "F7",
+   "testWorkflows": [],
+   "reason": "no workflow with swift test"
+  },
+  "ZhgChgLi/ZMarkupParser": {
+   "sources": {
+    "files": 109,
+    "bytes": 275083
+   },
+   "tests": {
+    "files": 23,
+    "bytes": 112492
+   },
+   "dependencies": [
+    "swift-snapshot-testing",
+    "znstextattachment"
+   ],
+   "droppedBy": "F7",
+   "testWorkflows": [],
+   "reason": "no workflow with swift test"
+  }
+ },
+ "finalists": {
+  "openclaw/AXorcist": {
+   "stars": 339,
+   "licence": "MIT",
+   "defaultBranch": "main",
+   "commit": "e41b67bb68c9b34d68de59c4c071ff94eea7c1c6",
+   "lastPush": "2026-12-23T00:20:46Z",
+   "toolsVersion": "6.2",
+   "platforms": [
+    "macOS"
+   ],
+   "otherManifests": [],
+   "manifestReadsEnvironment": false,
+   "sources": {
+    "files": 119,
+    "bytes": 797137
+   },
+   "tests": {
+    "files": 58,
+    "bytes": 365258
+   },
+   "testTargets": [
+    "AXorcistTests",
+    "AXorcistCommandConversionTests"
+   ],
+   "testFilesWithXCTestCase": 0,
+   "testFilesThatImportTesting": 57,
+   "testFilesNotRead": 0,
+   "dependencies": [
+    "commander",
+    "swift-log"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:49:21Z",
+    "merged": 107,
+    "eligible": 69,
+    "eligibleLastSixMonths": 68,
+    "filesNotAllGiven": 0
+   },
+   "merges": {
+    "squashMergeAllowed": true,
+    "mergeCommitAllowed": false,
+    "rebaseMergeAllowed": true
+   },
+   "jobs": [
+    {
+     "workflow": "ci.yml",
+     "day": "2026-12-22",
+     "job": "Swift 6.4",
+     "labels": [
+      "xcode-27"
+     ],
+     "seconds": 327,
+     "testSteps": [
+      {
+       "name": "Run safe tests",
+       "seconds": 93
+      }
+     ]
+    }
+   ]
+  },
+  "ldomaradzki/xcsift": {
+   "stars": 536,
+   "licence": "MIT",
+   "defaultBranch": "master",
+   "commit": "577f1eaa8ae1da9f7442581a417a888a9d07a78d",
+   "lastPush": "2026-12-22T21:31:23Z",
+   "toolsVersion": "6.0",
+   "platforms": [
+    "macOS"
+   ],
+   "otherManifests": [],
+   "manifestReadsEnvironment": false,
+   "sources": {
+    "files": 33,
+    "bytes": 421022
+   },
+   "tests": {
+    "files": 34,
+    "bytes": 594522
+   },
+   "testTargets": [
+    "XCSiftCoreTests",
+    "xcsiftTests"
+   ],
+   "testFilesWithXCTestCase": 32,
+   "testFilesThatImportTesting": 1,
+   "testFilesNotRead": 0,
+   "dependencies": [
+    "swift-argument-parser",
+    "swift-toml",
+    "toon-swift"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:48:58Z",
+    "merged": 81,
+    "eligible": 59,
+    "eligibleLastSixMonths": 23,
+    "filesNotAllGiven": 0
+   },
+   "merges": {
+    "squashMergeAllowed": true,
+    "mergeCommitAllowed": true,
+    "rebaseMergeAllowed": true
+   },
+   "jobs": [
+    {
+     "workflow": "ci.yml",
+     "day": "2026-12-22",
+     "job": "Swift 6.4 on Xcode 27.0",
+     "labels": [
+      "xcode-27"
+     ],
+     "seconds": 152,
+     "testSteps": [
+      {
+       "name": "Run tests",
+       "seconds": 57
+      }
+     ]
+    },
+    {
+     "workflow": "ci.yml",
+     "day": "2026-12-22",
+     "job": "Swift 6.0 on Linux",
+     "labels": [
+      "ubuntu-latest"
+     ],
+     "seconds": 97,
+     "testSteps": [
+      {
+       "name": "Run tests",
+       "seconds": 39
+      }
+     ]
+    },
+    {
+     "workflow": "ci.yml",
+     "day": "2026-12-22",
+     "job": "Swift 6.1 on Xcode 16.4",
+     "labels": [
+      "macos-15"
+     ],
+     "seconds": 134,
+     "testSteps": [
+      {
+       "name": "Run tests",
+       "seconds": 70
+      }
+     ]
+    },
+    {
+     "workflow": "ci.yml",
+     "day": "2026-12-22",
+     "job": "Swift 6.4 on Linux",
+     "labels": [
+      "ubuntu-latest"
+     ],
+     "seconds": 88,
+     "testSteps": [
+      {
+       "name": "Run tests",
+       "seconds": 31
+      }
+     ]
+    },
+    {
+     "workflow": "ci.yml",
+     "day": "2026-12-22",
+     "job": "Swift 6.3 on Linux",
+     "labels": [
+      "ubuntu-latest"
+     ],
+     "seconds": 87,
+     "testSteps": [
+      {
+       "name": "Run tests",
+       "seconds": 33
+      }
+     ]
+    },
+    {
+     "workflow": "ci.yml",
+     "day": "2026-12-22",
+     "job": "Swift 6.3 on Xcode 26.6",
+     "labels": [
+      "macos-26"
+     ],
+     "seconds": 123,
+     "testSteps": [
+      {
+       "name": "Run tests",
+       "seconds": 55
+      }
+     ]
+    },
+    {
+     "workflow": "ci.yml",
+     "day": "2026-12-22",
+     "job": "Swift 6.2 on Xcode 26.0",
+     "labels": [
+      "macos-26"
+     ],
+     "seconds": 161,
+     "testSteps": [
+      {
+       "name": "Run tests",
+       "seconds": 80
+      }
+     ]
+    },
+    {
+     "workflow": "ci.yml",
+     "day": "2026-12-22",
+     "job": "Swift 6.2 on Linux",
+     "labels": [
+      "ubuntu-latest"
+     ],
+     "seconds": 86,
+     "testSteps": [
+      {
+       "name": "Run tests",
+       "seconds": 28
+      }
+     ]
+    },
+    {
+     "workflow": "ci.yml",
+     "day": "2026-12-22",
+     "job": "Swift 6.0 on Xcode 16.0",
+     "labels": [
+      "macos-15"
+     ],
+     "seconds": 127,
+     "testSteps": [
+      {
+       "name": "Run tests",
+       "seconds": 64
+      }
+     ]
+    },
+    {
+     "workflow": "ci.yml",
+     "day": "2026-12-22",
+     "job": "Swift 6.1 on Linux",
+     "labels": [
+      "ubuntu-latest"
+     ],
+     "seconds": 92,
+     "testSteps": [
+      {
+       "name": "Run tests",
+       "seconds": 32
+      }
+     ]
+    }
+   ]
+  },
+  "crossoverJie/SkillDeck": {
+   "stars": 675,
+   "licence": "MIT",
+   "defaultBranch": "main",
+   "commit": "45a31373b0620a7c73f536f377271b9c6c82d235",
+   "lastPush": "2026-11-14T03:48:02Z",
+   "toolsVersion": "5.9",
+   "platforms": [
+    "macOS"
+   ],
+   "otherManifests": [],
+   "manifestReadsEnvironment": false,
+   "sources": {
+    "files": 92,
+    "bytes": 818520
+   },
+   "tests": {
+    "files": 46,
+    "bytes": 400995
+   },
+   "testTargets": [
+    "SkillDeckTests"
+   ],
+   "testFilesWithXCTestCase": 46,
+   "testFilesThatImportTesting": 0,
+   "testFilesNotRead": 0,
+   "dependencies": [
+    "swift-markdown",
+    "yams"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:48:27Z",
+    "merged": 48,
+    "eligible": 37,
+    "eligibleLastSixMonths": 12,
+    "filesNotAllGiven": 0
+   },
+   "merges": {
+    "squashMergeAllowed": true,
+    "mergeCommitAllowed": true,
+    "rebaseMergeAllowed": true
+   },
+   "jobs": [
+    {
+     "workflow": "ci.yml",
+     "day": "2026-11-14",
+     "job": "build-and-test",
+     "labels": [
+      "macos-latest"
+     ],
+     "seconds": 89,
+     "testSteps": [
+      {
+       "name": "Run tests",
+       "seconds": 26
+      }
+     ]
+    }
+   ]
+  },
+  "ntd4996/agentpet": {
+   "stars": 412,
+   "licence": "MIT",
+   "defaultBranch": "main",
+   "commit": "97d0553dd1f0779dfd06ad6fe11e8f0656150fec",
+   "lastPush": "2026-12-22T08:01:19Z",
+   "toolsVersion": "6.0",
+   "platforms": [
+    "macOS"
+   ],
+   "otherManifests": [],
+   "manifestReadsEnvironment": false,
+   "sources": {
+    "files": 108,
+    "bytes": 809612
+   },
+   "tests": {
+    "files": 65,
+    "bytes": 301362
+   },
+   "testTargets": [
+    "AgentPetCoreTests",
+    "AgentPetAppTests"
+   ],
+   "testFilesWithXCTestCase": 64,
+   "testFilesThatImportTesting": 0,
+   "testFilesNotRead": 0,
+   "dependencies": [
+    "sparkle"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:49:17Z",
+    "merged": 69,
+    "eligible": 37,
+    "eligibleLastSixMonths": 27,
+    "filesNotAllGiven": 0
+   },
+   "merges": {
+    "squashMergeAllowed": true,
+    "mergeCommitAllowed": true,
+    "rebaseMergeAllowed": true
+   },
+   "jobs": [
+    {
+     "workflow": "ci.yml",
+     "day": "2026-12-22",
+     "job": "Build & Test",
+     "labels": [
+      "macos-15"
+     ],
+     "seconds": 79,
+     "testSteps": [
+      {
+       "name": "Test",
+       "seconds": 24
+      }
+     ]
+    }
+   ]
+  },
+  "apple/swift-log": {
+   "stars": 4067,
+   "licence": "Apache-2.0",
+   "defaultBranch": "main",
+   "commit": "acdb8eccda14f4f882d57983b1db6a18377d1519",
+   "lastPush": "2026-12-09T15:29:30Z",
+   "toolsVersion": "6.2.3",
+   "platforms": "not given",
+   "otherManifests": [],
+   "manifestReadsEnvironment": false,
+   "sources": {
+    "files": 12,
+    "bytes": 182984
+   },
+   "tests": {
+    "files": 19,
+    "bytes": 182059
+   },
+   "testTargets": [
+    "LoggingTests",
+    "InMemoryLoggingTests"
+   ],
+   "testFilesWithXCTestCase": 0,
+   "testFilesThatImportTesting": 18,
+   "testFilesNotRead": 0,
+   "dependencies": [],
+   "pullRequests": {
+    "asked": "2026-12-24T17:48:08Z",
+    "merged": 114,
+    "eligible": 33,
+    "eligibleLastSixMonths": 15,
+    "filesNotAllGiven": 0
+   },
+   "merges": {
+    "squashMergeAllowed": true,
+    "mergeCommitAllowed": false,
+    "rebaseMergeAllowed": false
+   },
+   "jobs": [
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Generate test matrix",
+     "labels": [
+      "ubuntu-latest"
+     ],
+     "seconds": 13,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / Convert matrix YAML to JSON",
+     "labels": [
+      "ubuntu-latest"
+     ],
+     "seconds": 3,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "macOS benchmarks / Benchmarks / macOS Swift current",
+     "labels": [
+      "self-hosted",
+      "macos",
+      "goldengate",
+      "ARM64",
+      "nightly"
+     ],
+     "seconds": 247,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "macOS benchmarks / Benchmarks / macOS Swift current-1",
+     "labels": [
+      "self-hosted",
+      "macos",
+      "goldengate",
+      "ARM64",
+      "nightly"
+     ],
+     "seconds": 215,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / Linux Swift current-2",
+     "labels": [
+      "ubuntu-24.04"
+     ],
+     "seconds": 55,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / Debug-Test Windows Swift current-1",
+     "labels": [
+      "windows-2022"
+     ],
+     "seconds": 516,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / Linux Swift current-1",
+     "labels": [
+      "ubuntu-24.04"
+     ],
+     "seconds": 66,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / macOS Swift current-1",
+     "labels": [
+      "self-hosted",
+      "macos",
+      "goldengate",
+      "ARM64",
+      "nightly"
+     ],
+     "seconds": 132,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / Release-Build Windows Swift current",
+     "labels": [
+      "windows-2022"
+     ],
+     "seconds": 521,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / Linux Swift current",
+     "labels": [
+      "ubuntu-24.04"
+     ],
+     "seconds": 59,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / Debug-Test Windows Swift current-2",
+     "labels": [
+      "windows-2022"
+     ],
+     "seconds": 506,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / Debug-Test Windows Swift current",
+     "labels": [
+      "windows-2022"
+     ],
+     "seconds": 560,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / Linux Swift nightly-main",
+     "labels": [
+      "ubuntu-24.04"
+     ],
+     "seconds": 92,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / Static Linux SDK Swift nightly-main",
+     "labels": [
+      "ubuntu-24.04"
+     ],
+     "seconds": 93,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / Android SDK Swift current NDK r30 x86_64-android28",
+     "labels": [
+      "ubuntu-24.04"
+     ],
+     "seconds": 215,
+     "testSteps": [
+      {
+       "name": "Run Android emulator tests",
+       "seconds": 81
+      }
+     ]
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / Debug-Test-Nightly Windows Swift nightly-release",
+     "labels": [
+      "windows-2022"
+     ],
+     "seconds": 463,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / Release-Build-Nightly Windows Swift nightly-main",
+     "labels": [
+      "windows-2022"
+     ],
+     "seconds": 369,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / macOS Swift current",
+     "labels": [
+      "self-hosted",
+      "macos",
+      "goldengate",
+      "ARM64",
+      "nightly"
+     ],
+     "seconds": 103,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / Release-Build Windows Swift current-1",
+     "labels": [
+      "windows-2022"
+     ],
+     "seconds": 471,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / Debug-Test-Nightly Windows Swift nightly-main",
+     "labels": [
+      "windows-2022"
+     ],
+     "seconds": 324,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / Android SDK Swift nightly-release NDK r30 x86_64-android28",
+     "labels": [
+      "ubuntu-24.04"
+     ],
+     "seconds": 226,
+     "testSteps": [
+      {
+       "name": "Run Android emulator tests",
+       "seconds": 93
+      }
+     ]
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / Static Linux SDK Swift nightly-release",
+     "labels": [
+      "ubuntu-24.04"
+     ],
+     "seconds": 66,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / Android SDK Swift nightly-main NDK r30 aarch64-android28",
+     "labels": [
+      "ubuntu-24.04"
+     ],
+     "seconds": 105,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / Static Linux SDK Swift current",
+     "labels": [
+      "ubuntu-24.04"
+     ],
+     "seconds": 58,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / Android SDK Swift nightly-release NDK r30 aarch64-android28",
+     "labels": [
+      "ubuntu-24.04"
+     ],
+     "seconds": 79,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / Release-Build-Nightly Windows Swift nightly-release",
+     "labels": [
+      "windows-2022"
+     ],
+     "seconds": 395,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / Wasm SDK Swift current",
+     "labels": [
+      "ubuntu-24.04"
+     ],
+     "seconds": 56,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / Android SDK Swift nightly-main NDK r30 x86_64-android28",
+     "labels": [
+      "ubuntu-24.04"
+     ],
+     "seconds": 246,
+     "testSteps": [
+      {
+       "name": "Run Android emulator tests",
+       "seconds": 80
+      }
+     ]
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / Cxx interop Swift current",
+     "labels": [
+      "ubuntu-24.04"
+     ],
+     "seconds": 51,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / Cxx interop Swift current-1",
+     "labels": [
+      "ubuntu-24.04"
+     ],
+     "seconds": 50,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / Android SDK Swift current NDK r30 aarch64-android28",
+     "labels": [
+      "ubuntu-24.04"
+     ],
+     "seconds": 60,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / Release-Build Windows Swift current-2",
+     "labels": [
+      "windows-2022"
+     ],
+     "seconds": 439,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / Cxx interop Swift nightly-main",
+     "labels": [
+      "ubuntu-24.04"
+     ],
+     "seconds": 80,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / Cxx interop Swift nightly-release",
+     "labels": [
+      "ubuntu-24.04"
+     ],
+     "seconds": 58,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / Wasm SDK Swift nightly-main",
+     "labels": [
+      "ubuntu-24.04"
+     ],
+     "seconds": 99,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / Cxx interop Swift current-2",
+     "labels": [
+      "ubuntu-24.04"
+     ],
+     "seconds": 47,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / macOS Swift current-2",
+     "labels": [
+      "self-hosted",
+      "macos",
+      "goldengate",
+      "ARM64",
+      "nightly"
+     ],
+     "seconds": 151,
+     "testSteps": []
+    },
+    {
+     "workflow": "main.yml",
+     "day": "2026-12-09",
+     "job": "Tests / Test / Linux Swift nightly-release",
+     "labels": [
+      "ubuntu-24.04"
+     ],
+     "seconds": 67,
+     "testSteps": []
+    }
+   ]
+  },
+  "steipete/Trimmy": {
+   "stars": 753,
+   "licence": "MIT",
+   "defaultBranch": "main",
+   "commit": "39dae185a1068ded4e06546aa899b886e4dcaff0",
+   "lastPush": "2026-12-23T22:06:58Z",
+   "toolsVersion": "6.3",
+   "platforms": [
+    "macOS"
+   ],
+   "otherManifests": [],
+   "manifestReadsEnvironment": false,
+   "sources": {
+    "files": 39,
+    "bytes": 175801
+   },
+   "tests": {
+    "files": 30,
+    "bytes": 167511
+   },
+   "testTargets": [
+    "TrimmyCoreTests",
+    "TrimmyCLITests",
+    "TrimmyTests"
+   ],
+   "testFilesWithXCTestCase": 0,
+   "testFilesThatImportTesting": 29,
+   "testFilesNotRead": 0,
+   "dependencies": [
+    "keyboardshortcuts",
+    "menubarextraaccess",
+    "sparkle"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:49:49Z",
+    "merged": 62,
+    "eligible": 29,
+    "eligibleLastSixMonths": 24,
+    "filesNotAllGiven": 0
+   },
+   "merges": {
+    "squashMergeAllowed": true,
+    "mergeCommitAllowed": true,
+    "rebaseMergeAllowed": true
+   },
+   "jobs": [
+    {
+     "workflow": "ci.yml",
+     "day": "2026-12-23",
+     "job": "lint",
+     "labels": [
+      "xcode-27"
+     ],
+     "seconds": 20,
+     "testSteps": [
+      {
+       "name": "Packaging script tests",
+       "seconds": 3
+      }
+     ]
+    },
+    {
+     "workflow": "ci.yml",
+     "day": "2026-12-23",
+     "job": "Linux Swift 6.4.4",
+     "labels": [
+      "ubuntu-24.04"
+     ],
+     "seconds": 63,
+     "testSteps": [
+      {
+       "name": "Portable core and CLI tests",
+       "seconds": 20
+      },
+      {
+       "name": "Smoke test release CLI",
+       "seconds": 1
+      }
+     ]
+    },
+    {
+     "workflow": "ci.yml",
+     "day": "2026-12-23",
+     "job": "macOS (Xcode 27)",
+     "labels": [
+      "xcode-27"
+     ],
+     "seconds": 159,
+     "testSteps": [
+      {
+       "name": "Swift tests",
+       "seconds": 99
+      }
+     ]
+    },
+    {
+     "workflow": "ci.yml",
+     "day": "2026-12-23",
+     "job": "Linux Swift 6.3",
+     "labels": [
+      "ubuntu-24.04"
+     ],
+     "seconds": 59,
+     "testSteps": [
+      {
+       "name": "Portable core and CLI tests",
+       "seconds": 20
+      },
+      {
+       "name": "Smoke test release CLI",
+       "seconds": 1
+      }
+     ]
+    }
+   ]
+  },
+  "elementary-swift/elementary": {
+   "stars": 518,
+   "licence": "Apache-2.0",
+   "defaultBranch": "main",
+   "commit": "531acc5a6351c08ecb1e8489e77ebcc90c25d87f",
+   "lastPush": "2026-11-17T20:12:24Z",
+   "toolsVersion": "6.2",
+   "platforms": [
+    "iOS",
+    "macOS",
+    "tvOS",
+    "watchOS"
+   ],
+   "otherManifests": [],
+   "manifestReadsEnvironment": false,
+   "sources": {
+    "files": 45,
+    "bytes": 202850
+   },
+   "tests": {
+    "files": 16,
+    "bytes": 76642
+   },
+   "testTargets": [
+    "ElementaryTests"
+   ],
+   "testFilesWithXCTestCase": 0,
+   "testFilesThatImportTesting": 16,
+   "testFilesNotRead": 0,
+   "dependencies": [],
+   "pullRequests": {
+    "asked": "2026-12-24T17:48:33Z",
+    "merged": 38,
+    "eligible": 27,
+    "eligibleLastSixMonths": 14,
+    "filesNotAllGiven": 0
+   },
+   "merges": {
+    "squashMergeAllowed": true,
+    "mergeCommitAllowed": true,
+    "rebaseMergeAllowed": true
+   },
+   "jobs": [
+    {
+     "workflow": "ci.yaml",
+     "day": "2026-11-04",
+     "job": "linux (swift:6.2)",
+     "labels": [
+      "ubuntu-latest"
+     ],
+     "seconds": 50,
+     "testSteps": [
+      {
+       "name": "Run Tests",
+       "seconds": 1
+      }
+     ]
+    },
+    {
+     "workflow": "ci.yaml",
+     "day": "2026-11-04",
+     "job": "linux (swift:6.4)",
+     "labels": [
+      "ubuntu-latest"
+     ],
+     "seconds": 51,
+     "testSteps": [
+      {
+       "name": "Run Tests",
+       "seconds": 1
+      }
+     ]
+    },
+    {
+     "workflow": "ci.yaml",
+     "day": "2026-11-04",
+     "job": "linux (swift:6.3)",
+     "labels": [
+      "ubuntu-latest"
+     ],
+     "seconds": 47,
+     "testSteps": [
+      {
+       "name": "Run Tests",
+       "seconds": 1
+      }
+     ]
+    }
+   ]
+  },
+  "nmdias/FeedKit": {
+   "stars": 1361,
+   "licence": "MIT",
+   "defaultBranch": "main",
+   "commit": "165cd41e2eea644479b31d928660af56acd1e282",
+   "lastPush": "2026-12-24T10:47:17Z",
+   "toolsVersion": "6.0",
+   "platforms": [
+    "iOS",
+    "macOS",
+    "tvOS",
+    "visionOS",
+    "watchOS"
+   ],
+   "otherManifests": [
+    "Package@swift-5.9.swift"
+   ],
+   "manifestReadsEnvironment": false,
+   "sources": {
+    "files": 122,
+    "bytes": 576332
+   },
+   "tests": {
+    "files": 53,
+    "bytes": 222390
+   },
+   "testTargets": [
+    "XMLKitTests",
+    "FeedKitTests"
+   ],
+   "testFilesWithXCTestCase": 0,
+   "testFilesThatImportTesting": 39,
+   "testFilesNotRead": 0,
+   "dependencies": [],
+   "pullRequests": {
+    "asked": "2026-12-24T17:49:13Z",
+    "merged": 40,
+    "eligible": 27,
+    "eligibleLastSixMonths": 19,
+    "filesNotAllGiven": 0
+   },
+   "merges": {
+    "squashMergeAllowed": true,
+    "mergeCommitAllowed": true,
+    "rebaseMergeAllowed": true
+   },
+   "jobs": [
+    {
+     "workflow": "ci.yml",
+     "day": "2026-10-29",
+     "job": "Test (xcodebuild tvOS)",
+     "labels": [
+      "macos-26"
+     ],
+     "seconds": 109,
+     "testSteps": [
+      {
+       "name": "Build and Test",
+       "seconds": 96
+      }
+     ]
+    },
+    {
+     "workflow": "ci.yml",
+     "day": "2026-10-29",
+     "job": "Test (swift macOS)",
+     "labels": [
+      "macos-26"
+     ],
+     "seconds": 104,
+     "testSteps": [
+      {
+       "name": "Build and Test",
+       "seconds": 45
+      }
+     ]
+    },
+    {
+     "workflow": "ci.yml",
+     "day": "2026-10-29",
+     "job": "Test (xcodebuild iOS)",
+     "labels": [
+      "macos-26"
+     ],
+     "seconds": 124,
+     "testSteps": [
+      {
+       "name": "Build and Test",
+       "seconds": 111
+      }
+     ]
+    },
+    {
+     "workflow": "ci.yml",
+     "day": "2026-10-29",
+     "job": "Test (xcodebuild visionOS)",
+     "labels": [
+      "macos-26"
+     ],
+     "seconds": 301,
+     "testSteps": [
+      {
+       "name": "Build and Test",
+       "seconds": 286
+      }
+     ]
+    },
+    {
+     "workflow": "ci.yml",
+     "day": "2026-10-29",
+     "job": "Test (xcodebuild watchOS)",
+     "labels": [
+      "macos-26"
+     ],
+     "seconds": 149,
+     "testSteps": [
+      {
+       "name": "Build and Test",
+       "seconds": 139
+      }
+     ]
+    },
+    {
+     "workflow": "ci.yml",
+     "day": "2026-10-29",
+     "job": "Test (xcodebuild macOS)",
+     "labels": [
+      "macos-26"
+     ],
+     "seconds": 86,
+     "testSteps": [
+      {
+       "name": "Build and Test",
+       "seconds": 70
+      }
+     ]
+    },
+    {
+     "workflow": "ci.yml",
+     "day": "2026-10-29",
+     "job": "Test (swift linux)",
+     "labels": [
+      "ubuntu-latest"
+     ],
+     "seconds": 71,
+     "testSteps": [
+      {
+       "name": "Build and Test",
+       "seconds": 21
+      }
+     ]
+    }
+   ]
+  },
+  "fuji-mak/Capsomnia": {
+   "stars": 464,
+   "licence": "MIT",
+   "defaultBranch": "main",
+   "commit": "b662135c68794aa40bb3f6d4d5e86fac7104a986",
+   "lastPush": "2026-12-21T00:10:14Z",
+   "toolsVersion": "5.9",
+   "platforms": [
+    "macOS"
+   ],
+   "otherManifests": [],
+   "manifestReadsEnvironment": false,
+   "sources": {
+    "files": 45,
+    "bytes": 346458
+   },
+   "tests": {
+    "files": 24,
+    "bytes": 156509
+   },
+   "testTargets": [
+    "CapsomniaTests"
+   ],
+   "testFilesWithXCTestCase": 24,
+   "testFilesThatImportTesting": 0,
+   "testFilesNotRead": 0,
+   "dependencies": [
+    "capsomniacontrol",
+    "macstatecore"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:48:40Z",
+    "merged": 140,
+    "eligible": 26,
+    "eligibleLastSixMonths": 26,
+    "filesNotAllGiven": 0
+   },
+   "merges": {
+    "squashMergeAllowed": true,
+    "mergeCommitAllowed": true,
+    "rebaseMergeAllowed": true
+   },
+   "jobs": [
+    {
+     "workflow": "ci.yml",
+     "day": "2026-12-11",
+     "job": "Detect changed areas",
+     "labels": [
+      "ubuntu-latest"
+     ],
+     "seconds": 5,
+     "testSteps": [
+      {
+       "name": "Test change detection",
+       "seconds": 0
+      }
+     ]
+    },
+    {
+     "workflow": "ci.yml",
+     "day": "2026-12-11",
+     "job": "Website",
+     "labels": [
+      "ubuntu-latest"
+     ],
+     "seconds": 19,
+     "testSteps": [
+      {
+       "name": "Run npm test",
+       "seconds": 0
+      }
+     ]
+    }
+   ]
+  },
+  "jamesrochabrun/SwiftOpenAI": {
+   "stars": 664,
+   "licence": "MIT",
+   "defaultBranch": "main",
+   "commit": "3beeb77210b98aaf15a91c37f39c91ea7051abff",
+   "lastPush": "2026-10-05T17:07:10Z",
+   "toolsVersion": "5.9",
+   "platforms": [
+    "iOS",
+    "macOS",
+    "watchOS"
+   ],
+   "otherManifests": [],
+   "manifestReadsEnvironment": false,
+   "sources": {
+    "files": 145,
+    "bytes": 829104
+   },
+   "tests": {
+    "files": 10,
+    "bytes": 144652
+   },
+   "testTargets": [
+    "SwiftOpenAITests"
+   ],
+   "testFilesWithXCTestCase": 10,
+   "testFilesThatImportTesting": 0,
+   "testFilesNotRead": 0,
+   "dependencies": [
+    "async-http-client",
+    "swift-nio"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:48:54Z",
+    "merged": 37,
+    "eligible": 26,
+    "eligibleLastSixMonths": 6,
+    "filesNotAllGiven": 0
+   },
+   "merges": {
+    "squashMergeAllowed": true,
+    "mergeCommitAllowed": true,
+    "rebaseMergeAllowed": true
+   },
+   "jobs": [
+    {
+     "workflow": "ci.yml",
+     "day": "2026-10-05",
+     "job": "build_and_test_macos",
+     "labels": [
+      "macos-latest"
+     ],
+     "seconds": 153,
+     "testSteps": [
+      {
+       "name": "Run tests",
+       "seconds": 48
+      }
+     ]
+    },
+    {
+     "workflow": "ci.yml",
+     "day": "2026-10-05",
+     "job": "build_and_test_linux (swift:6.2-jammy, latest)",
+     "labels": [
+      "ubuntu-latest"
+     ],
+     "seconds": 167,
+     "testSteps": [
+      {
+       "name": "Run tests",
+       "seconds": 11
+      }
+     ]
+    },
+    {
+     "workflow": "ci.yml",
+     "day": "2026-10-05",
+     "job": "build_and_test_linux (swift:6.0.1-jammy, locked)",
+     "labels": [
+      "ubuntu-latest"
+     ],
+     "seconds": 133,
+     "testSteps": [
+      {
+       "name": "Run tests",
+       "seconds": 9
+      }
+     ]
+    }
+   ]
+  },
+  "rryam/MusadoraKit": {
+   "stars": 489,
+   "licence": "MIT",
+   "defaultBranch": "main",
+   "commit": "2c13938f341236bc27fbaf814fc5361b45297b97",
+   "lastPush": "2026-12-22T02:50:39Z",
+   "toolsVersion": "6.0",
+   "platforms": [
+    "iOS",
+    "macOS",
+    "tvOS",
+    "visionOS",
+    "watchOS"
+   ],
+   "otherManifests": [],
+   "manifestReadsEnvironment": false,
+   "sources": {
+    "files": 173,
+    "bytes": 511453
+   },
+   "tests": {
+    "files": 46,
+    "bytes": 89558
+   },
+   "testTargets": [
+    "MusadoraKitTests"
+   ],
+   "testFilesWithXCTestCase": 0,
+   "testFilesThatImportTesting": 43,
+   "testFilesNotRead": 0,
+   "dependencies": [],
+   "pullRequests": {
+    "asked": "2026-12-24T17:49:35Z",
+    "merged": 38,
+    "eligible": 26,
+    "eligibleLastSixMonths": 9,
+    "filesNotAllGiven": 0
+   },
+   "merges": {
+    "squashMergeAllowed": true,
+    "mergeCommitAllowed": true,
+    "rebaseMergeAllowed": true
+   },
+   "jobs": [
+    {
+     "workflow": "ci.yml",
+     "day": "2026-12-22",
+     "job": "Build and test",
+     "labels": [
+      "macos-26"
+     ],
+     "seconds": 292,
+     "testSteps": [
+      {
+       "name": "Test",
+       "seconds": 87
+      }
+     ]
+    }
+   ]
+  },
+  "tuist/XcodeProj": {
+   "stars": 2229,
+   "licence": "MIT",
+   "defaultBranch": "main",
+   "commit": "87947e73e6a66f0c9b7c36e7840f6a37e2fbf719",
+   "lastPush": "2026-12-24T07:57:27Z",
+   "toolsVersion": "6.0.0",
+   "platforms": [
+    "iOS",
+    "macOS"
+   ],
+   "otherManifests": [],
+   "manifestReadsEnvironment": false,
+   "sources": {
+    "files": 116,
+    "bytes": 687402
+   },
+   "tests": {
+    "files": 86,
+    "bytes": 431311
+   },
+   "testTargets": [
+    "XcodeProjTests"
+   ],
+   "testFilesWithXCTestCase": 58,
+   "testFilesThatImportTesting": 12,
+   "testFilesNotRead": 0,
+   "dependencies": [
+    "aexml",
+    "pathkit",
+    "xcode-project-format"
+   ],
+   "pullRequests": {
+    "asked": "2026-12-24T17:50:04Z",
+    "merged": 234,
+    "eligible": 24,
+    "eligibleLastSixMonths": 13,
+    "filesNotAllGiven": 0
+   },
+   "merges": {
+    "squashMergeAllowed": true,
+    "mergeCommitAllowed": true,
+    "rebaseMergeAllowed": true
+   },
+   "jobs": [
+    {
+     "workflow": "xcodeproj.yml",
+     "day": "2026-12-24",
+     "job": "Test (macOS / Xcode)",
+     "labels": [
+      "macos-latest"
+     ],
+     "seconds": 100,
+     "testSteps": [
+      {
+       "name": "Run tests",
+       "seconds": 86
+      }
+     ]
+    },
+    {
+     "workflow": "xcodeproj.yml",
+     "day": "2026-12-24",
+     "job": "Test (Linux)",
+     "labels": [
+      "ubuntu-24.04"
+     ],
+     "seconds": 74,
+     "testSteps": [
+      {
+       "name": "Test",
+       "seconds": 49
+      }
+     ]
+    },
+    {
+     "workflow": "xcodeproj.yml",
+     "day": "2026-12-24",
+     "job": "Test (iOS / Xcode)",
+     "labels": [
+      "macos-latest"
+     ],
+     "seconds": 266,
+     "testSteps": [
+      {
+       "name": "Run tests on iOS Simulator",
+       "seconds": 252
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

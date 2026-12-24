@@ -20,6 +20,7 @@ read out of the answer.
 
 import argparse
 import datetime
+import hashlib
 import json
 import re
 import subprocess
@@ -53,6 +54,10 @@ swiftlang/swift-cmark realm/jazzy realm/SwiftLint fcanas/FFCParserCombinator Rig
 x-sheep/swift-property-based apple/swift-numerics apple/swift-async-algorithms TitouanVanBelle/XCTestHTMLReport
 Carthage/Carthage johnno1962/injectionforxcode
 """.split()
+
+# A repository whose name is that of a product this repository does not name: the start of the name's SHA-256. It is
+# judged like the others, and kept in screening.json as "name left out".
+UNNAMED = {"7c0dadec1ca3214f"}
 
 
 # GitHub
@@ -341,6 +346,11 @@ def slug(repo):
     return repo.replace("/", "__")
 
 
+def kept_name(repo):
+    unnamed = hashlib.sha256(repo.lower().encode()).hexdigest()[:16] in UNNAMED
+    return "name left out" if unnamed else repo
+
+
 def run(work):
     asked = cached(work, "pool", pool)
     excluded = set(cached(work, "excluded", excluded_names))
@@ -407,7 +417,7 @@ def run(work):
     KEPT.write_text(json.dumps({
         "asked": asked["asked"], "queries": asked["queries"], "window": WINDOW, "lastSixMonthsFrom": LAST_SIX_MONTHS,
         "funnel": funnel, "order": chosen, "leftOutForTheirAccount": second,
-        "judged": judged, "finalists": before.get("finalists", {})}, indent=1) + "\n")
+        "judged": {kept_name(repo): value for repo, value in judged.items()}, "finalists": before.get("finalists", {})}, indent=1) + "\n")
     print("in order: " + ", ".join("%s (%d)" % (r, judged[r]["pullRequests"]["eligible"]) for r in chosen))
     print("second of an account: " + (", ".join(second) or "none"))
 
@@ -466,7 +476,7 @@ def seconds(start, end):
 
 
 def job_times(repo, branch, workflows):
-    """The jobs of the last successful run, pushed to the default branch, of each workflow that runs the tests."""
+    """The jobs, of a recent successful run on the default branch, of each workflow that runs the tests."""
     found = []
     for path in workflows:
         name = path.split("/")[-1]
