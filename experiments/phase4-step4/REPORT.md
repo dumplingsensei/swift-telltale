@@ -400,11 +400,10 @@ marker in brackets that tells GitHub to skip the workflows of a push,
 and GitHub reads the whole message. The run of `telltale caches` for the
 merge of pull request 19, `51416463681`, had ended after 15 minutes
 without a runner: "The job was not acquired by Runner of type hosted
-even after multiple attempts". So the last run that made the caches is
-`49084416048`, of 2026-12-13, and the caches hold no telltale of the
+even after multiple attempts". So the last run that had made the caches
+was `49084416048`, of 2026-12-13, and they held no telltale of the
 `Sources/` at `d152420`. On 2026-12-24 the workflow was started by hand
-at that commit, as run `51579650262`, which had started and not ended
-when this was written.
+at that commit, as run `51579650262`, which succeeded and made it.
 
 ## What decides
 
