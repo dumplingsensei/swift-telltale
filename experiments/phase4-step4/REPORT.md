@@ -31,7 +31,8 @@ expected to: `ACCEPTANCE.md` said so beforehand.
 machine, at `a2e3f28`, the case that runs the tool's own tests differed:
 one test this branch had added failed, since a time limit of 10 seconds
 in it came too early. All the outputs the set compares were as expected.
-The test is put right, and the whole set has not been run again since.
+That test and one more of its kind are put right, and the whole set has
+not been run again since.
 
 | | Expectation | Verdict | What was seen |
 |---|---|---|---|
@@ -300,11 +301,17 @@ the tool, the new one fails, 3 of 3 ways. `swift test -j 4` here: 257 of
 257 passed. **The whole set has not been run since, and is to be run
 again on the other machine.**
 
-One more test this branch added,
-`aLimitReachedInTheTestsLeavesWhatWasToBeUndoneKnown`, rests on the
-machine's speed in the same way, with a limit of 5 seconds. It has not
-failed by itself, does fail here with a step made 6 seconds slow, and is
-left as it is.
+**One more test of the same kind** (`86d1273`, that test alone).
+`aLimitReachedInTheTestsLeavesWhatWasToBeUndoneKnown`, which this branch
+had added too, rested on the machine's speed in the same way, with a
+limit of 5 seconds. It had not failed by itself. It is put right in the
+same way, with 5 seconds, then 30, then 90. With a step made 6 seconds
+slow, the old test fails and the new one passes. With what it guards
+taken out of the tool, that the files to undo are known at the limit,
+the new one fails, 4 of 4 ways. Its assertions are as they were, but
+that the limit in the reason is the one of the run that is judged.
+`swift test -j 4` here: 257 of 257 passed. This too waits for the whole
+set on the other machine.
 
 **The pinned mutation tool itself** was run at `f5d6817`, and not again
 after it, on a made package of two functions, both changed. With
@@ -330,10 +337,10 @@ code and are put right in `ebdd651`, by rules written first (Addendum 8,
 | low | The terminal's summary of fail-before gave counts without their whole where nothing was undone | One sentence, with the whole first |
 
 No expected file changed for them. What was changed after that review,
-`ebdd651`, `607db7a` and what this report says of them, has had no
-second outside review, by the owner's choice. It was read by the session
-that wrote the rules, each fix has a test that fails without it, and the
-two tables above are of the code with the four fixes.
+`ebdd651`, `607db7a`, `86d1273` and what this report says of them, has
+had no second outside review, by the owner's choice. It was read by the
+session that wrote the rules, each fix has a test that fails without it,
+and the two tables above are of the code with the four fixes.
 
 **What the close-out does not do:**
 
@@ -355,7 +362,7 @@ two tables above are of the code with the four fixes.
   shown to hold. Neither is built.
 - **Z10:** the head that was merged is 84 of 84. The close-out is 83 of
   84, which is not a pass of it. It has no pull request before a run of
-  the whole set, with the test put right, gives 84 of 84.
+  the whole set, with the two tests put right, gives 84 of 84.
 
 ## Put to the owner
 
