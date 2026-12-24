@@ -179,13 +179,13 @@ def calls(code, name):
 
 
 def read_manifest(source):
-    version = re.match(r"\s*//\s*swift-tools-version\s*:?\s*(\d+)(?:\.(\d+))?", source, re.IGNORECASE)
+    version = re.search(r"^\s*//\s*swift-tools-version\s*:?\s*((\d+)(?:\.(\d+))?[\w.-]*)", source,
+                        re.IGNORECASE | re.MULTILINE)
     code = bare(source, False)
     plain = code
     for _, start, end in reversed(calls(code, "when")):
         plain = plain[:start] + plain[end:]
-    platforms = re.findall(r"\.(\w+)\s*\(\s*(?:\.(\w+)|\"\")", plain)
-    named = sorted({p for p, _ in platforms if p in
+    named = sorted({p for p in re.findall(r"\.(\w+)\s*\(", plain) if p in
                     ("macOS", "iOS", "tvOS", "watchOS", "visionOS", "macCatalyst", "driverKit", "custom")})
     kinds = [k for k in ("systemLibrary", "binaryTarget", "macro") if calls(code, k)]
     if any("capability" in inside for inside, _, _ in calls(code, "plugin")):
@@ -201,7 +201,8 @@ def read_manifest(source):
     for inside, _, _ in calls(kept, "testTarget"):
         name = re.search(r'\bname\s*:\s*"([^"]*)"', inside)
         tests.append(name.group(1) if name else "not a literal")
-    return {"tools": [int(version.group(1)), int(version.group(2) or 0)] if version else None,
+    return {"tools": [int(version.group(2)), int(version.group(3) or 0)] if version else None,
+            "toolsAsWritten": version.group(1) if version else None,
             "givesPlatforms": bool(re.search(r"\bplatforms\b", plain)), "platforms": named,
             "targets": kinds, "dependencies": sorted(dependencies), "testTargets": tests,
             "readsEnvironment": bool(re.search(r"\benvironment\b|\bgetenv\b|\bContext\.", code))}
@@ -474,7 +475,8 @@ def job_times(repo, branch, workflows):
         for one in (answer or {}).get("workflow_runs", []):
             jobs = gh(["repos/%s/actions/runs/%d/jobs?per_page=100" % (repo, one["id"])]) or {"jobs": []}
             for job in jobs["jobs"]:
-                if job["conclusion"] == "success":
+                if job["conclusion"] == "success" and re.search(
+                        "test", " ".join([job["name"], *(s["name"] for s in job["steps"])]), re.IGNORECASE):
                     steps = [{"name": s["name"], "seconds": seconds(s["started_at"], s["completed_at"])}
                              for s in job["steps"] if re.search(r"test", s["name"], re.IGNORECASE)
                              and s["conclusion"] == "success"]
@@ -497,7 +499,7 @@ def facts(work, names):
         kept["finalists"][repo] = {
             "stars": metadata["stargazerCount"], "licence": metadata["licenseInfo"]["spdxId"],
             "defaultBranch": metadata["defaultBranchRef"]["name"], "commit": commit, "lastPush": metadata["pushedAt"],
-            "toolsVersion": "%d.%d" % tuple(manifest["tools"]),
+            "toolsVersion": manifest["toolsAsWritten"],
             "platforms": manifest["platforms"] if manifest["givesPlatforms"] else "not given",
             "otherManifests": [p for p, _ in files if re.fullmatch(r"Package@swift-[\d.]+\.swift", p)],
             "manifestReadsEnvironment": manifest["readsEnvironment"],
@@ -555,7 +557,7 @@ let package = Package(name: "A", platforms: [.iOS(.v13), .macOS(.v11)], /* .bina
                                              ["Examples/x.h", 5]]}
     checks.update({
         "the manifest": manifest == {
-            "tools": [5, 9], "givesPlatforms": True, "platforms": ["iOS", "macOS"], "targets": [],
+            "tools": [5, 9], "toolsAsWritten": "5.9", "givesPlatforms": True, "platforms": ["iOS", "macOS"], "targets": [],
             "dependencies": ["one", "two"], "testTargets": ["ATests"], "readsEnvironment": False},
         "the manifest passes F3 and F6": f3(manifest) is None and f6(manifest) is None,
         "a condition is no platform": not small["givesPlatforms"] and f3(small) is None,
@@ -563,6 +565,9 @@ let package = Package(name: "A", platforms: [.iOS(.v13), .macOS(.v11)], /* .bina
         "iOS alone": phone["tools"] == [5, 0] and f3(phone) == "platforms without macOS",
         "no manifest": f3(None) == "no Package.swift",
         "no tools version": f3(read_manifest("import PackageDescription")) == "no tools version",
+        "a comment before the tools version, and a platform's version from a constant": f3(read_manifest(
+            '// A licence\n// swift-tools-version:6.0.1\nlet v = "14"\nlet p = Package(name: "A", platforms: '
+            '[.macOS(v)])')) is None,
         "tools version 6.5": f3({**manifest, "tools": [6, 5]}) == "tools version above 6.4",
         "tools version 6.4": f3({**manifest, "tools": [6, 4]}) is None,
         "swift-syntax": f6({**manifest, "dependencies": ["swift-syntax"]}) == "depends on swift-syntax",

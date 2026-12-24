@@ -161,3 +161,24 @@ file.
   from nothing that was measured.
 - F3, F4 and F6 read the manifest as text and do not run it. A manifest
   that builds its lists in code can be read wrongly.
+
+## Addendum of 2026-12-25: two readings of the manifest put right
+
+Written after the first run and before the second. The rules stay as
+they are. What the script made of them for F3 was wrong in two ways,
+which showed when the manifests it had dropped were read again:
+
+- It looked for the tools version only at the very start of the file.
+  Four manifests have a comment or an import before that line, and were
+  dropped as having no tools version. It now takes the first line that
+  gives one, wherever it stands.
+- It took `.macOS(...)` for a platform only with a literal version. One
+  manifest gives the version by a constant, and was dropped as not
+  naming macOS. It now takes any version.
+
+Five repositories are touched. They go through F3 again and through
+what follows it; the answers GitHub gave for the others are not asked
+for again. In the first run 421 of 826 passed F3, then 174, 78, 59, 39
+and 13. The finalists' tools version is now also kept as it is written,
+and of a workflow's run only the jobs that have to do with tests. Neither
+changes what a filter decides.
