@@ -26,8 +26,12 @@ public struct Receipt: Codable, Sendable, Equatable {
     /// and a receipt read from its file has none.
     var manifestsKept: [String] = []
     var testsKept: [String] = []
+    /// The files that were to be undone and were not, and those that were not sorted (`FailBeforeReport.filesToUndo`
+    /// and `filesNotSorted`). For the summary too, and not written either.
+    var filesToUndo: [String] = []
+    var filesNotSorted: [String] = []
 
-    /// Every field but those two.
+    /// Every field but those four.
     enum CodingKeys: String, CodingKey {
       case result, reason, tests, filesUndone, filesKept, filesKeptOfNoTarget, buildErrors
     }
@@ -155,6 +159,12 @@ public struct Receipt: Codable, Sendable, Equatable {
       else {
         throw Mismatch(description: "the fail-before output's result does not fit what it says was undone or what it says of the build")
       }
+      // Once something was undone, every file was sorted and none is left to undo. So it is with each result but "not
+      // determinable", by what was asked just now.
+      let left = !(failBefore.filesToUndo ?? []).isEmpty || !(failBefore.filesNotSorted ?? []).isEmpty
+      guard !undone || !left else {
+        throw Mismatch(description: "the fail-before output has files that were undone, and files that were still to be undone or sorted")
+      }
       // A witness is a test that passed and is reported, so witnesses and tests in no report are no more
       // than the tests that passed, whatever the result. A witness has a name and is named once.
       guard fits, tests.withTheChange >= 0, tests.notReportedWithoutIt >= 0, tests.passedWithTheChange >= 0,
@@ -184,7 +194,8 @@ public struct Receipt: Codable, Sendable, Equatable {
         filesKept: $0.filesKept.filter { $0.why != "noTarget" }.count,
         filesKeptOfNoTarget: $0.filesKept.filter { $0.why == "noTarget" }.map(\.path).sorted(), buildErrors: $0.buildErrors,
         manifestsKept: $0.filesKept.filter { $0.why == "manifest" }.map(\.path),
-        testsKept: $0.filesKept.filter { $0.why != "manifest" && $0.why != "noTarget" }.map(\.path))
+        testsKept: $0.filesKept.filter { $0.why != "manifest" && $0.why != "noTarget" }.map(\.path),
+        filesToUndo: $0.filesToUndo ?? [], filesNotSorted: $0.filesNotSorted ?? [])
     }
     withEachLineChanged = try mutants.map(Self.lines(of:))
   }
@@ -664,7 +675,12 @@ extension Receipt {
 
   /// What is under the heading of the check that undoes the change.
   private func partWithoutTheChange() -> [String] {
-    guard let check = withoutTheChange else { return ["Not run."] }
+    // What neither check looked at, for where this one gave no answer. Where no small change is listed the lead has said
+    // what is not counted.
+    let byNeither =
+      (withEachLineChanged?.mutants.total ?? 0) == 0
+      ? [] : ["Lines only removed and files that are not Swift are not judged here, and not counted below."]
+    guard let check = withoutTheChange else { return [(["Not run."] + byNeither).joined(separator: " ")] }
     var out: [String] = []
     let tests = check.tests
     let passed =
@@ -721,17 +737,21 @@ extension Receipt {
       } else if !testFiles.isEmpty {
         files += Self.word(testFiles.count, " The other is a test, and was kept.", " The others are tests, and were kept.")
       }
-      out += ["", files]
+      out += ["", ([files] + (check.result == .doesNotBuildWithoutIt ? byNeither : [])).joined(separator: " ")]
     } else {
+      // For a change of comments alone the reason has said what there is to say of the files to undo, and a short receipt
+      // stays short. The others are named, first those that are not Swift, in which the other check counts nothing.
+      let left = check.reason == FailBeforeRun.commentsAlone ? [] : check.filesToUndo + check.filesNotSorted
+      let notUndone = left.filter { !$0.hasSuffix(".swift") } + left.filter { $0.hasSuffix(".swift") }
       let parts =
         (manifests.isEmpty ? [] : [Self.manifests(manifests)])
         + (testFiles.isEmpty ? [] : [Self.word(testFiles.count, "the test file ", "the test files ") + Self.files(testFiles, atMost: 2)])
-      if !parts.isEmpty {
-        out.append("")
-        out.append(
-          "Kept and not undone: \(parts.joined(separator: ", and ")). What changed in \(Self.word(check.filesKept, "it", "them")) is "
-            + "not judged here.")
-      }
+      var files: [String] = []
+      if !notUndone.isEmpty { files.append("Not undone, as the check ended before that: \(Self.files(notUndone, atMost: 5)).") }
+      if !parts.isEmpty { files.append("Kept: \(parts.joined(separator: ", and ")).") }
+      if !files.isEmpty { files.append("What changed in \(Self.word(notUndone.count + check.filesKept, "it", "them")) is not judged here.") }
+      files += byNeither
+      if !files.isEmpty { out += ["", files.joined(separator: " ")] }
       if !apart.isEmpty {
         out.append("")
         out.append("\(apart.count) of the files of the change \(Self.word(apart.count, "is", "are")) no target's: \(named). \(explained)")

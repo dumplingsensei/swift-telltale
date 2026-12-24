@@ -201,6 +201,7 @@ import Testing
       let undone = try failBefore(project, swift, work.appendingPathComponent("fail-before"), TimeLimit(seconds: 0))
       #expect(undone.result == .notDeterminable && undone.reason == Self.noTimeLeft && undone.commit == head)
       #expect(undone.tests == .init() && undone.filesPutBack.isEmpty && undone.filesKept.isEmpty)
+      #expect(undone.filesToUndo == nil && undone.filesNotSorted == ["Sources/Lib/Lib.swift"])
 
       #expect(!FileManager.default.fileExists(atPath: swift.path + ".started"))
       for clone in ["mutants/baseline/Made", "fail-before/with/Made"] {
@@ -215,7 +216,11 @@ import Testing
       #expect(undone.summary().contains("\nNothing was built and no test was run.\n"))
       let receipt = try Receipt(mutants: lines, failBefore: undone)
       #expect(receipt.withEachLineChanged?.linesNotCounted == true)
-      #expect(try JSONDecoder().decode(Receipt.self, from: receipt.json()) == receipt)
+      // Read again it is the same but for the names of the files not sorted, which are fail-before.json's to give.
+      var read = try JSONDecoder().decode(Receipt.self, from: receipt.json())
+      #expect(read.withoutTheChange?.filesNotSorted == [])
+      read.withoutTheChange?.filesNotSorted = ["Sources/Lib/Lib.swift"]
+      #expect(read == receipt)
       let markdown = receipt.markdown()
       #expect(markdown.contains("**No small change to a changed line was judged.**"))
       #expect(!markdown.contains("No line was added or changed") && !markdown.contains("## With a small change"))
@@ -233,7 +238,21 @@ import Testing
       #expect(lines.nothingWasBuilt && lines.linesNotCounted == true)
       let undone = try failBefore(project, swift, work.appendingPathComponent("fail-before"), TimeLimit(seconds: 2))
       #expect(undone.result == .notDeterminable && undone.reason == said && undone.filesKept.isEmpty)
+      #expect(undone.filesToUndo == nil && undone.filesNotSorted == ["Sources/Lib/Lib.swift"])
       #expect(undone.summary().contains("\nNothing was built and no test was run.\n"))
+    }
+  }
+
+  @Test func aLimitReachedInTheTestsLeavesWhatWasToBeUndoneKnown() throws {
+    let describe = #"echo '{"targets":[{"name":"Lib","type":"library","path":"Sources/Lib","sources":["Lib.swift"]}]}'"#
+    try withProject("if [ \"$1\" = package ]; then \(describe); exit; fi; exec sleep 60") { project, swift, work in
+      // 5 s, for git's part before the tests also on a loaded machine.
+      let undone = try failBefore(project, swift, work, TimeLimit(seconds: 5))
+      #expect(
+        undone.reason
+          == "the time limit of 5 s for this check was reached while the project was built and tested with the change, so the check ended there")
+      #expect(undone.result == .notDeterminable && undone.filesPutBack.isEmpty && undone.filesKept.isEmpty)
+      #expect(undone.filesToUndo == ["Sources/Lib/Lib.swift"] && undone.filesNotSorted == nil)
     }
   }
 

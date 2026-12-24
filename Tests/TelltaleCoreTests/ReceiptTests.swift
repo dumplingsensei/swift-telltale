@@ -612,6 +612,25 @@ import Testing
     odd = try Self.failBefore("885")
     odd.filesPutBack = []
     #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: nil, failBefore: odd) }
+    // Files left to undo or to sort, with something undone, whatever the result. An empty list is none.
+    for result in [FailBeforeReport.Result.testsNotice, .notDeterminable] {
+      for list in [\FailBeforeReport.filesToUndo, \.filesNotSorted] {
+        odd = try Self.failBefore("885")
+        (odd.result, odd.reason) = (result, "no")
+        #expect(try Receipt(mutants: nil, failBefore: odd).withoutTheChange?.filesUndone == 1)
+        odd[keyPath: list] = []
+        #expect(try Receipt(mutants: nil, failBefore: odd).withoutTheChange?.filesUndone == 1)
+        odd[keyPath: list] = ["Sources/Lib/Other.swift"]
+        #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: nil, failBefore: odd) }
+        // Nor with nothing undone, but where the result is not determinable.
+        (odd.filesPutBack, odd.filesRemoved) = ([], [])
+        if result == .notDeterminable {
+          #expect(try Receipt(mutants: nil, failBefore: odd).withoutTheChange?.filesUndone == 0)
+        } else {
+          #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: nil, failBefore: odd) }
+        }
+      }
+    }
     var huge = try Self.mutants("fixture")
     huge.counts.lines.blankOrComment = .max
     #expect(throws: Receipt.Mismatch.self) { try Receipt(mutants: huge, failBefore: nil) }
@@ -841,6 +860,9 @@ import Testing
     Files of the change undone for this: 2 of 4. They were undone together, so this is of the change as a whole, and not of each file or line. The others
     were kept: the manifest `Package.swift`, and a test. A manifest is not undone, so what changed in it was not tried.
     """
+
+  /// What ends what is said of the files of the check without the change where it gave no answer and small changes are listed.
+  static let byNeither = " Lines only removed and files that are not Swift are not judged here, and not counted below."
 
   /// A whole receipt: what comes first, what fail-before says, and what is under the other check's heading, if it is there.
   static func whole(_ lead: String, _ failBefore: String, _ part: String?) -> String {
@@ -1170,7 +1192,8 @@ import Testing
     #expect(try Receipt(mutants: form.report, failBefore: Self.noticing).markdown() == Self.whole(form.lead, Self.noticed, form.part))
     // A receipt needs the output of one check at least.
     if let report = form.report {
-      #expect(try Receipt(mutants: report, failBefore: nil).markdown() == Self.whole(form.lead, "Not run.", form.part))
+      let notRun = "Not run." + (report.counts.mutants.total > 0 ? Self.byNeither : "")
+      #expect(try Receipt(mutants: report, failBefore: nil).markdown() == Self.whole(form.lead, notRun, form.part))
     }
   }
 
@@ -1423,30 +1446,176 @@ import Testing
     }
     let first = "**Not determinable.** `no`"
     #expect(try said() == [first])
-    #expect(try said(tests: 1) == [first, "Kept and not undone: the test file `Tests/0.swift`. What changed in it is not judged here."])
-    #expect(try said(manifests: ["Package.swift"]) == [first, "Kept and not undone: the manifest `Package.swift`. What changed in it is not judged here."])
+    #expect(try said(tests: 1) == [first, "Kept: the test file `Tests/0.swift`. What changed in it is not judged here."])
+    #expect(try said(manifests: ["Package.swift"]) == [first, "Kept: the manifest `Package.swift`. What changed in it is not judged here."])
     #expect(
       try said(manifests: ["Package.swift"], tests: 5) == [
         first,
-        "Kept and not undone: the manifest `Package.swift`, and the test files `Tests/0.swift` `Tests/1.swift` and 3 more of these 5. What changed "
+        "Kept: the manifest `Package.swift`, and the test files `Tests/0.swift` `Tests/1.swift` and 3 more of these 5. What changed "
           + "in them is not judged here.",
       ])
     #expect(
       try said(manifests: ["Package.resolved", "Package.swift"], tests: 1) == [
         first,
-        "Kept and not undone: the manifests `Package.resolved` `Package.swift`, and the test file `Tests/0.swift`. What changed in them is not "
+        "Kept: the manifests `Package.resolved` `Package.swift`, and the test file `Tests/0.swift`. What changed in them is not "
           + "judged here.",
       ])
     // Files that are no target's have a paragraph of their own, after it.
     let both = try said(tests: 2, apart: 1)
-    #expect(both.count == 3 && both[1] == "Kept and not undone: the test files `Tests/0.swift` `Tests/1.swift`. What changed in them is not judged here.")
+    #expect(both.count == 3 && both[1] == "Kept: the test files `Tests/0.swift` `Tests/1.swift`. What changed in them is not judged here.")
     #expect(both.last?.hasPrefix("1 of the files of the change is no target's: `0.md`. ") == true)
     #expect(try said(apart: 1).count == 2)
+  }
+
+  /// An output of fail-before that gave no answer, with what was to be undone, what was not sorted and what was kept.
+  private func unanswered(
+    _ toUndo: [String]? = nil, notSorted: [String]? = nil, manifests: [String] = [], tests: [String] = [], reason: String = "no"
+  ) -> FailBeforeReport {
+    var report = FailBeforeReport(result: .notDeterminable, reason: reason, commit: "c", mergeBase: "b", testArguments: [])
+    (report.filesToUndo, report.filesNotSorted) = (toUndo, notSorted)
+    report.filesKept = manifests.map { .init(path: $0, why: "manifest") } + tests.map { .init(path: $0, why: "test") }
+    return report
+  }
+
+  /// The paragraphs of what is said without the change, each in one line.
+  private func withoutTheChange(_ failBefore: FailBeforeReport?, _ mutants: MutantsReport? = nil) throws -> [String] {
+    let markdown = try Receipt(mutants: mutants, failBefore: failBefore).markdown()
+    let part = try #require(markdown.components(separatedBy: "## Without the change\n\n").last?.components(separatedBy: "\n\n## ").first)
+    return part.components(separatedBy: "\n\n").map { $0.trimmingCharacters(in: .newlines).replacingOccurrences(of: "\n", with: " ") }
+  }
+
+  @Test func whatWasToBeUndoneIsNamedWhereTheCheckEndedBeforeThat() throws {
+    let first = "**Not determinable.** `no`"
+    let (before, it, them) = ("Not undone, as the check ended before that: ", " What changed in it is not judged here.", " What changed in them is not judged here.")
+    #expect(try withoutTheChange(unanswered(["A.swift"])) == [first, before + "`A.swift`." + it])
+    #expect(try withoutTheChange(unanswered(notSorted: ["A.swift"])) == [first, before + "`A.swift`." + it])
+    #expect(try withoutTheChange(unanswered(["A.swift"], notSorted: ["B.swift"])) == [first, before + "`A.swift` `B.swift`." + them])
+    // One paragraph with the files kept, and what is said last is of all of them.
+    #expect(
+      try withoutTheChange(unanswered(["A.swift"], manifests: ["Package.swift"])) == [
+        first, before + "`A.swift`. Kept: the manifest `Package.swift`." + them,
+      ])
+    #expect(
+      try withoutTheChange(unanswered(["A.swift"], manifests: ["Package.swift"], tests: ["T.swift", "U.swift", "V.swift"])) == [
+        first,
+        before + "`A.swift`. Kept: the manifest `Package.swift`, and the test files `T.swift` `U.swift` and 1 more of these 3." + them,
+      ])
+    // Those that are not Swift come first, each kind in the order of the two lists, and five are shown of all.
+    #expect(
+      try withoutTheChange(unanswered(["B.swift", "b.c"], notSorted: ["A.swift", "Parts", "a.swift.txt"]))[1]
+        == before + "`b.c` `Parts` `a.swift.txt` `B.swift` `A.swift`." + them)
+    #expect(
+      try withoutTheChange(unanswered(["1.swift", "2.swift", "3.swift", "4.swift"], notSorted: ["5.swift", "6.swift", "z.h"]))[1]
+        == before + "`z.h` `1.swift` `2.swift` `3.swift` `4.swift` and 2 more of these 7." + them)
+    // A file of no target has its own paragraph behind it, and is not of those counted for "them".
+    var apart = unanswered(["A.swift"])
+    apart.filesKept = [.init(path: "0.md", why: "noTarget")]
+    let three = try withoutTheChange(apart)
+    #expect(three.count == 3 && three[1] == before + "`A.swift`." + it && three[2].hasPrefix("1 of the files of the change is no target's: `0.md`."))
+
+    // An output of before the two lists, and one with nothing in them, have nothing of it.
+    #expect(try withoutTheChange(unanswered()) == [first] && withoutTheChange(unanswered([], notSorted: [])) == [first])
+    #expect(try withoutTheChange(unanswered(tests: ["T.swift"])) == [first, "Kept: the test file `T.swift`." + it])
+    // Of comments alone the reason has said it.
+    #expect(try withoutTheChange(unanswered(["A.swift"], reason: FailBeforeRun.commentsAlone)) == ["**Not determinable.** `\(FailBeforeRun.commentsAlone)`"])
+
+    // The two lists are for the summary, and receipt.json is what it was without them.
+    let receipt = try Receipt(mutants: nil, failBefore: unanswered(["A.swift"], notSorted: ["B.swift"]))
+    #expect(try receipt.json() == Receipt(mutants: nil, failBefore: unanswered()).json())
+    #expect(receipt.withoutTheChange?.filesToUndo == ["A.swift"] && receipt.withoutTheChange?.filesNotSorted == ["B.swift"])
+  }
+
+  @Test func aNameOfAFileThatWasToBeUndoneStaysInItsCodeSpan() throws {
+    let name = "</b> @someone `x` ``\n\n## Heading [a](https://example.invalid) **b** | end |"
+    for report in [unanswered([name]), unanswered(notSorted: [name])] {
+      let markdown = try Receipt(mutants: nil, failBefore: report).markdown()
+      #expect(markdown.contains("@someone") && !markdown.lines.contains { $0.hasPrefix("## Heading") })
+      let left = outside(markdown).replacingOccurrences(of: "\n", with: " ")
+      for piece in ["</b>", "@someone", "](", "Heading", "**b**", "| end", "span left open"] { #expect(!left.contains(piece)) }
+      #expect(left.contains("Not undone, as the check ended before that: . What changed in it is not judged here."))
+    }
+    // A backtick with a mark that joins it is one to Markdown, and a control of direction is not passed on. A long one is cut.
+    #expect(try withoutTheChange(unanswered(["a`\u{301}\u{202E}b.swift"]))[1].contains(" before that: ``a`\u{301} b.swift``. What"))
+    #expect(
+      try withoutTheChange(unanswered([String(repeating: "x", count: 100)]))[1].contains(" `" + String(repeating: "x", count: 59) + "…`. What"))
+  }
+
+  @Test func whatNeitherCheckLookedAtIsSaidWhereSmallChangesAreListedAndTheOtherGaveNoAnswer() throws {
+    let listed = [
+      Self.report([[Self.caught]]), Self.report([[Self.survived]]), Self.report([[Self.mutant(.notDeterminable, "no")]]),
+      Self.report([[Self.mutant(.notDeterminable, "no")]], judged: false, reason: "no"),
+    ]
+    let notListed = [
+      nil, Self.report(blank: 1), Self.report(other: 1), Self.report(), Self.report(other: 1, judged: false, reason: "no"),
+    ]
+    var broken = Self.noticing
+    (broken.result, broken.buildErrors) = (.doesNotBuildWithoutIt, ["Lib.swift:1: wrong"])
+    (broken.tests.failWithoutIt, broken.tests.notReportedWithoutIt, broken.filesKept) = ([], 8, [.init(path: "T.swift", why: "test")])
+    var quiet = Self.noticing
+    (quiet.result, quiet.tests.failWithoutIt) = (.noTestNotices, [])
+    let count = "Files of the change undone for this: 2 of 3."
+    for report in listed {
+      #expect(try withoutTheChange(nil, report) == ["Not run." + Self.byNeither])
+      // It ends the paragraph on the files, also where none is left to undo, and is one of its own where there is none.
+      let (first, it) = ("**Not determinable.** `no`", " What changed in it is not judged here.")
+      #expect(
+        try withoutTheChange(unanswered(["A.swift"]), report)
+          == [first, "Not undone, as the check ended before that: `A.swift`." + it + Self.byNeither])
+      #expect(try withoutTheChange(unanswered(tests: ["T.swift"]), report) == [first, "Kept: the test file `T.swift`." + it + Self.byNeither])
+      #expect(try withoutTheChange(unanswered(), report) == [first, String(Self.byNeither.dropFirst())])
+      // The files of no target have their own paragraph behind it.
+      var apart = unanswered()
+      apart.filesKept = [.init(path: "0.md", why: "noTarget")]
+      let three = try withoutTheChange(apart, report)
+      #expect(three.count == 3 && three[1] == String(Self.byNeither.dropFirst()) && three[2].hasPrefix("1 of the files of the change is no target's"))
+      // Where the tests do not build it ends the paragraph of the count, whatever was kept.
+      #expect(try withoutTheChange(broken, report).last == count + " The other is a test, and was kept." + Self.byNeither)
+      var brokenApart = broken
+      brokenApart.filesKept = apart.filesKept
+      #expect(try withoutTheChange(brokenApart, report).last?.hasSuffix(" that part of the change was not tried." + Self.byNeither) == true)
+    }
+    for report in notListed {
+      if report != nil { #expect(try withoutTheChange(nil, report) == ["Not run."]) }
+      #expect(try withoutTheChange(unanswered(), report) == ["**Not determinable.** `no`"])
+      #expect(try withoutTheChange(unanswered(["A.swift"]), report).last?.hasSuffix("`A.swift`. What changed in it is not judged here.") == true)
+      #expect(try withoutTheChange(broken, report).last == count + " The other is a test, and was kept.")
+    }
+    // Nothing of it where the check gave an answer, or where it is the other that was not run.
+    for report in listed + notListed {
+      for answer in [Self.noticing, quiet] {
+        #expect(try !Receipt(mutants: report, failBefore: answer).markdown().contains("Lines only removed"))
+      }
+    }
+  }
+
+  @Test func aFileOfCAndARemovedLineBesideCaughtChangesDoNotGoUnsaid() throws {
+    // A submodule stops fail-before behind a file of C. In `Other.swift` a line was only removed.
+    let stopped = unanswered(
+      ["Sources/CLib/half.c"], notSorted: ["Sources/Parts", "Sources/Lib/Lib.swift", "Sources/Lib/Other.swift"], manifests: ["Package.swift"],
+      reason: "the change touches a submodule, Sources/Parts, which is not supported")
+    #expect(
+      try Receipt(mutants: Self.report([[Self.caught, Self.caught], [Self.caught]], other: 1), failBefore: stopped).markdown().contains(
+        """
+        **A test caught 3 of the 3 small changes listed for 2 of the 3 changed lines counted in Swift source files.** Nothing is said of the other line.
+
+        No test arguments were given.
+
+        ## Without the change
+
+        **Not determinable.** `the change touches a submodule, Sources/Parts, which is not supported`
+
+        Not undone, as the check ended before that: `Sources/CLib/half.c` `Sources/Parts` `Sources/Lib/Lib.swift` `Sources/Lib/Other.swift`. Kept: the
+        manifest `Package.swift`. What changed in them is not judged here. Lines only removed and files that are not Swift are not judged here, and not
+        counted below.
+
+        ## With a small change on each changed line
+        """))
   }
 
   @Test func aChangeOfAManifestATestAndOneCommentNamesWhatWasNotTried() throws {
     var failBefore = FailBeforeReport(
       result: .notDeterminable, reason: FailBeforeRun.commentsAlone, commit: "c", mergeBase: "b", testArguments: [])
+    failBefore.filesToUndo = ["Sources/Lib/Lib.swift"]
     failBefore.filesKept = [.init(path: "Package.swift", why: "manifest"), .init(path: "Tests/LibTests/LibTests.swift", why: "test")]
     #expect(
       try Receipt(mutants: Self.report(blank: 1, built: false), failBefore: failBefore).markdown() == """
@@ -1461,7 +1630,7 @@ import Testing
 
         **Not determinable.** `the change alters the files to undo in blank and comment lines alone, so nothing was built and no test was run`
 
-        Kept and not undone: the manifest `Package.swift`, and the test file `Tests/LibTests/LibTests.swift`. What changed in them is not judged here.
+        Kept: the manifest `Package.swift`, and the test file `Tests/LibTests/LibTests.swift`. What changed in them is not judged here.
 
         ## With a small change on each changed line
 
