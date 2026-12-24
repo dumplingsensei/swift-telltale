@@ -55,7 +55,8 @@ By `SCREENING.md`, in its order:
 
 The owner approves them, and says beforehand whether they have ever
 contributed to one, maintain it or know its code. One they have is left
-out, the backup takes its place, and only that is written down.
+out, the backup takes its place, `tuist/XcodeProj`, the last that passed
+the screening, becomes the backup, and only that is written down.
 
 The exclusion list is F1 of `SCREENING.md`, in full there: the packages
 sampled or named here before, what is upstream of the tool, the mutation
@@ -75,9 +76,10 @@ such a row is a row.
 **Head and base.** The head is the merge commit and the base its first
 parent. A pull request is left out, and the next one taken, if the files
 that differ between the two are not the files GitHub lists, a renamed
-file by both its names, or if the lines added and removed between them
-are not the totals GitHub gives. Those left out are kept in a file with
-the reason, and are in no denominator.
+file by both its names, or if the lines added and removed between them,
+counted with renames detected as GitHub does, are not the totals GitHub
+gives. Those left out are kept in a file with the reason, and are in no
+denominator.
 
 **Rank.** By the time of merging, latest first, and by number where two
 are the same. In each package ranks 1 and 18 are the pilot and 2 to 17
@@ -90,10 +92,10 @@ passed over. That is at most 48 rows.
 
 **Made by the harness.** GitHub is asked once, after the lock, for all
 four packages. Its answers are kept, trimmed to the fields the rule
-reads, so that the rule can be applied again with no network. The harness
-makes the list, and nobody looks at a pull request to choose it.
-`sample.json` is committed after the pilot and before the first row, and
-is not changed.
+reads, so that the rule can be applied again from them and the clones,
+with no network. The harness makes the list, and nobody looks at a pull
+request to choose it. `sample.json` is committed after the pilot and
+before the first row, and is not changed.
 
 **Not random.** Latest first is what step 3 did, needs no seed, and lets
 nobody choose. What it costs: recent changes of one kind may stand
@@ -145,9 +147,9 @@ together are 1 or more. Nobody judges it. The receipt's words for it are
 
 The run does not stop for how it goes, nor for anything the owner has
 said: the owner reads no receipt before it has stopped. After each row
-the harness says only its number, its outcome O1 to O4, its seconds, and
-whether the run goes on. 48 rows at 45 and 20 minutes are at most 52
-hours. No row is added beyond 48, whatever comes out.
+the harness says, to the session, only its number, its outcome O1 to O4,
+its seconds, and whether the run goes on. 48 rows at 45 and 20 minutes
+are at most 52 hours. No row is added beyond 48, whatever comes out.
 
 **The odds**, worked out beforehand, as a guide only, and as if rows were
 independent. At step 3's share, 5 of 24 rows, 48 rows give ten such
@@ -218,18 +220,23 @@ what comes first gives another picture than what follows.
 
 What a receipt says first has eight forms: some unnoticed; some listed
 and none unnoticed; none could be determined; none listed; every line a
-comment; no line in a source file; nothing judged; not run. Each is to be
-read with fail-before noticing and with it not run. A receipt needs one
-check, so that makes 15. For the forms no row shows, the sheet has a
-second part, filled in after the sort is committed: the owner reads
-receipts of made packages kept under `regression/expected/receipt/`, and
-answers for the words alone. They are in no count of the sort.
+comment; no line in a source file; nothing judged; not run. The owner is
+to have read each at least once, whatever fail-before says beside it.
+The tool's unit tests hold the forms' words with fail-before noticing
+and, but for the last, with it not run; that pairing is not asked of the
+owner again.
 
-**Pass:** every receipt sorted is "clear", and each form was read.
+For the forms no row shows, the sheet has a second part, filled in after
+the sort is committed. The owner reads a receipt of a made package and
+answers for the words alone; it is in no count of the sort. 6 of the 8
+have such a receipt under `regression/expected/receipt/`. For the other
+two, if no row shows them, the harness makes one with the frozen
+`telltale receipt` from outputs of the two checks kept in the repository,
+or the form stays unread.
+
+**Pass:** every receipt answered for is "clear", and each form was read.
 **Fail:** one is "misleading". **Unknown:** anything else, with the forms
-not seen named. No row can show a form with a check not run, since both
-run in every row. The template names the forms with no kept receipt
-either.
+not read named.
 
 ## A test that fails by chance (C5 of step 4)
 
@@ -237,14 +244,17 @@ either.
   in its `tests` one of `failWithoutIt`, `withTheChange` and
   `passedWithTheChange`, is not the first's. Other bytes that differ are
   reported, and are no flake.
-- **Unknown:** the second run did not end in its limit, or left no
-  output. It is never "the same".
+- **Unknown:** the second run was ended by its limit, says that its time
+  ran out, or left no output. It is never "the same", and no flake.
 
-At a flake the owner is told at once that one was seen and in how many
-rows so far, and not in which row, since that would say something of a
-receipt before the sort. The row is named once the answers are committed.
-The run goes on, the receipt and its answers stay, and counts are given
-with and without the rows that have a flake.
+At a flake the owner is told at once that C5 was seen in the wild, and
+not in which row, since that would say something of a receipt before the
+sort. So while the run goes on the owner is told nothing of how far it
+is. The hour can still give a hint, and the report says when the owner
+was told. The row is named once the answers are committed. The run goes
+on, the receipt and its answers stay, and counts are given with and
+without the rows that have a flake. What a flake does to the end is under
+"What decides".
 
 **Not seen by this:** a small change "caught" by a test that failed by
 chance; a test that fails by chance the same way twice; and a row where
@@ -264,22 +274,29 @@ packages. It asks four things, each mechanical:
   with nothing changed.
 - **P4.** The harness does what these rules say: two rows run again give
   the same outcome, and a stand-in that does not end is ended at the
-  limit.
+  limit. If it does not, the harness is put right and the whole pilot is
+  made again. Nothing else is changed for it.
+
+A change of comments alone, or one with nothing listed, starts no build
+by the mutation tool, and so shows nothing of it. If neither row of a
+package started one, ranks 19 to 24 are run as pilot rows too, one at a
+time, until one does. If none does, that is said, and the package stays.
 
 **The machine.** The Mac in the cloud comes first, for all four packages,
 since heavy runs go there. In step 4 it had macOS 26.6.2 and the SDK of
 Xcode 27.2, and the tests of `apple/swift-collections` did not load. The
 pilot shows whether these do.
-- If P1 fails there for two or more packages for a reason of the machine,
-  the whole pilot is made again on the owner's Mac, if the owner says so,
-  and the sample is run there. The sample is never split over two
-  machines.
+- If P1 fails there for two or more packages because a test bundle or a
+  program does not load or start, the whole pilot is made again on the
+  owner's Mac, if the owner says so, and the sample is run there. The
+  sample is never split over two machines.
 - Swift 6.4.2 is the release the workflow pins and the set in
   `regression/` was recorded with. If the machine has another, 6.4.2 is
   installed, or the pilot does not start.
 - macOS 15, which the workflow's runner has, is **not** shown by either
-  machine. The candidates' manifests ask for macOS 14 or lower, or say
-  nothing, and that is all that is known.
+  machine. The manifests of the five packages that passed the screening
+  ask for macOS 12, 13 or 14, or say nothing, and that is all that is
+  known.
 
 **The packages.** If P1, P2 or P3 fails for one primary package, the
 backup takes its place in the order. If a second fails, nothing is run
@@ -294,9 +311,9 @@ changed for it.
 
 Each is pass, fail or unknown. If one of T1 to T8 is a fail or unknown,
 "What decides" ends at 1. T9 is reported and does not decide.
-- **T1.** The sample is the rule's, applied again to the kept answers
-  with no network. It was committed before the first commit that holds a
-  row.
+- **T1.** The sample is the rule's, applied again to the kept answers and
+  the clones with no network. It was committed before the first commit
+  that holds a row.
 - **T2.** Every row up to the stop has exactly one outcome, in order,
   none left out, and the stop is the rule's.
 - **T3.** The tool is the frozen one, and the two checksums are the same
@@ -320,10 +337,13 @@ In this order; the first that holds is the end.
    project is asked yet. The report says how rarely the check had
    something to say, K of N, and that is what the next step is about.
 3. **"Wrong: yes" in a quarter or more of the K, or of all receipts
-   sorted.** Not yet. The next step is what was found wrong.
+   sorted.** Not yet. The next step is what was found wrong. The second
+   of the two is the one place where another whole than N or K is used.
+   It can hold a go back, and never gives one.
 4. **"Act" in fewer than half of the K, or in receipts of one package
-   only.** Not yet. The next step is about the largest of "nothing",
-   "lean" and "unreadable" in the K, both named where two are equal.
+   only.** Not yet. In the first case the next step is about the largest
+   of "nothing", "lean" and "unreadable" in the K, both named where two
+   are equal. In the second it is a sort of other packages.
 5. **Otherwise, go.** The report recommends asking an outside project,
    with (a) and (b) in the same sentence, and with how many receipts were
    looked at for what is wrong.
@@ -331,10 +351,11 @@ In this order; the first that holds is the end.
 "Lean" does not count for the go: a receipt that lists what no test
 noticed is worth something if it is acted on.
 
-**Two holds on a go.** If a flake was seen in any row, C5 is dealt with
-first. If Z5 fails, the words are put right first. With no hold either,
-step 4 says that C5 is to be dealt with before an outside project is
-asked, and a go here does not take that back.
+**A flake in any row** makes C5 the next step, whatever the end, and the
+end is given beside it. **If Z5 fails,** a go waits until the words are
+put right. With neither, a go still does not take back what step 4 says,
+that C5 is to be dealt with before an outside project is asked; the
+report then says in how many second runs no flake was seen.
 
 Whatever the report says, the owner decides. The numbers ten, eight, 48,
 a quarter and a half are choices, and follow from nothing measured. As a
@@ -373,10 +394,12 @@ Nothing favourable is said without its denominator.
 6. The harness makes `sheet.md` from the template, and the owner sorts.
 7. The counts and the report.
 
-After 2 only an addendum with a date changes a rule, only before the
-first row is run, and never a number under "What decides" or "When the
-run stops". After the first row nothing changes. The step is merged with
-a merge commit and not squashed: the order of the commits is the record.
+After 2 the three files stay as they are, byte for byte. Only an addendum
+with a date, in a file of its own, `ADDENDA.md`, changes a rule, only
+before the first row is run, and never a number under "What decides" or
+"When the run stops". After the first row nothing changes. The step is
+merged with a merge commit and not squashed: the order of the commits is
+the record.
 
 ## What this cannot show, known beforehand
 

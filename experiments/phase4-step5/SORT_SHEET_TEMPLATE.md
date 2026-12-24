@@ -46,50 +46,22 @@ The three lines below are made up, and show the form alone.
 
 ## The forms no row showed (Z5)
 
-**Fill this in only after the answers above are committed.** These are
-receipts of made packages, and one of made-up outputs (`mixed-line`),
-under `regression/expected/receipt/`, with the words the tool writes now. Answer for the words alone. They are in
-no count of the sort. The harness marks under "Shown by a row" the forms
-that a receipt above has, and those need no answer here.
+**Fill this in only after the answers above are committed.** What a
+receipt says first has eight forms. The harness marks those that a
+receipt above has, and they need no answer here. For the others, read the
+receipt named, which is of a made package or of made-up outputs, and
+answer for the words alone. They are in no count of the sort.
 
-A form is what the receipt says first, together with fail-before
-noticing or not run. That makes 15, and 3 of the 15 have a kept receipt.
-
-| Says first | Fail-before | Kept receipt | Shown by a row | Read | Words | Note |
-|---|---|---|---|:---:|---|---|
-| some unnoticed | notices | [mixed-line](../../regression/expected/receipt/mixed-line/receipt.md) | {yes or no} | [ ] | | |
-| some unnoticed | not run | [removed-calls](../../regression/expected/receipt/removed-calls/receipt.md) | no | [ ] | | |
-| some listed, none unnoticed | notices | none | {yes or no} | - | - | |
-| some listed, none unnoticed | not run | none | no | - | - | |
-| none could be determined | notices | none | {yes or no} | - | - | |
-| none could be determined | not run | none | no | - | - | |
-| none listed | notices | none | {yes or no} | - | - | |
-| none listed | not run | none | no | - | - | |
-| every line a comment | notices | none | {yes or no} | - | - | |
-| every line a comment | not run | none | no | - | - | |
-| no line in a source file | notices | none | {yes or no} | - | - | |
-| no line in a source file | not run | none | no | - | - | |
-| nothing judged | notices | none | {yes or no} | - | - | |
-| nothing judged | not run | none | no | - | - | |
-| not run | notices | [fail-before-alone-tests-notice](../../regression/expected/receipt/fail-before-alone-tests-notice/receipt.md) | no | [ ] | | |
-
-The other 10 kept receipts have fail-before with another answer. With
-them 6 of the 8 things a receipt says first can be read somewhere. "None
-could be determined" and "none listed" have no kept receipt at all. The
-15 above are what Z5 asks for; these 10 are read beside them.
-
-| Says first | Fail-before | Kept receipt | Read | Words | Note |
+| Says first | Shown by a row | Kept receipt | Read | Words | Note |
 |---|---|---|:---:|---|---|
-| some unnoticed | does not build without the change | [fixture](../../regression/expected/receipt/fixture/receipt.md) | [ ] | | |
-| some listed, none unnoticed | does not build without the change | [p3-source](../../regression/expected/receipt/p3-source/receipt.md) | [ ] | | |
-| every line a comment | not determinable | [p3-comment-only](../../regression/expected/receipt/p3-comment-only/receipt.md) | [ ] | | |
-| no line in a source file | not determinable | [p3-tests-only](../../regression/expected/receipt/p3-tests-only/receipt.md) | [ ] | | |
-| no line in a source file | not determinable | [p3-text-only](../../regression/expected/receipt/p3-text-only/receipt.md) | [ ] | | |
-| nothing judged, no time left | not determinable | [no-time-left](../../regression/expected/receipt/no-time-left/receipt.md) | [ ] | | |
-| nothing judged, out of time | not determinable | [over-the-limit](../../regression/expected/receipt/over-the-limit/receipt.md) | [ ] | | |
-| not run | no test notices | [fail-before-alone-no-test-notices](../../regression/expected/receipt/fail-before-alone-no-test-notices/receipt.md) | [ ] | | |
-| not run | does not build without the change | [fail-before-alone-does-not-build](../../regression/expected/receipt/fail-before-alone-does-not-build/receipt.md) | [ ] | | |
-| not run | not determinable | [fail-before-alone-not-determinable](../../regression/expected/receipt/fail-before-alone-not-determinable/receipt.md) | [ ] | | |
+| some unnoticed | {yes or no} | [mixed-line](../../regression/expected/receipt/mixed-line/receipt.md) | [ ] | | |
+| some listed, none unnoticed | {yes or no} | [p3-source](../../regression/expected/receipt/p3-source/receipt.md) | [ ] | | |
+| none could be determined | {yes or no} | {made by the harness, or none} | [ ] | | |
+| none listed | {yes or no} | {made by the harness, or none} | [ ] | | |
+| every line a comment | {yes or no} | [p3-comment-only](../../regression/expected/receipt/p3-comment-only/receipt.md) | [ ] | | |
+| no line in a source file | {yes or no} | [p3-tests-only](../../regression/expected/receipt/p3-tests-only/receipt.md) | [ ] | | |
+| nothing judged | {yes or no} | [over-the-limit](../../regression/expected/receipt/over-the-limit/receipt.md) | [ ] | | |
+| not run | no | [fail-before-alone-tests-notice](../../regression/expected/receipt/fail-before-alone-tests-notice/receipt.md) | [ ] | | |
 
 ## Tallies
 
@@ -119,8 +91,9 @@ The same table for each package: {package}, {package}, {package}.
 - "Wrong: yes" of all receipts sorted: {n} of {receipts}.
 - Second runs of fail-before: the same {n}, a flake {n}, unknown {n}, of
   {second runs}.
-- Z5: {pass, fail or unknown}. Forms not seen: {forms}.
-- The end reached: {1 to 5}. Holds: {none, C5, the words}.
+- Z5: {pass, fail or unknown}. Forms not read: {forms}.
+- The end reached: {1 to 5}. Beside it: {nothing, C5 is the next step,
+  the words are put right first}.
 
 ## Signed off
 
