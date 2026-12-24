@@ -101,8 +101,9 @@ public struct MutantsOptions: Sendable {
 ///    (`Git.offer`), lists the mutants on them, and writes a copy with every
 ///    switch in it (`mutate-without-running`). The code under test is not
 ///    edited at any point. If this first list holds no mutant on a changed
-///    line, the run ends here, judged, with nothing built and no test run. If
-///    it cannot be had or read, nothing is judged.
+///    line, the run ends here, judged, with nothing built and no test run. A
+///    comment in the source can be why (`MutantsReport.File.muterDisable`).
+///    If the list cannot be had or read, nothing is judged.
 /// 3. The unchanged project, in the first clone, is built from nothing and
 ///    tested. If its tests do not pass, nothing is judged. This comes after
 ///    the list because it is most of the time, and with nothing listed there

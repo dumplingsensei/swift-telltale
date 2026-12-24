@@ -96,6 +96,9 @@ public struct Receipt: Codable, Sendable, Equatable {
     /// True where the check ended before it was known which of the changed lines are of source files. Every count
     /// of lines is then 0 for want of an answer. Absent otherwise.
     public var linesNotCounted: Bool?
+    /// Where the files whose changed lines are counted hold the text `muter:disable`, with which a comment tells the
+    /// mutation tool to list no change for some of the code (`MutantsReport.File.muterDisable`). Absent if none does.
+    public var muterDisable: [Place]?
     /// Changed lines that are not among `lines`: those in test files, and those in Swift files that are neither, such
     /// as a manifest, a plugin's file or one of no target. For the summary, and not written: `mutants.json` has them,
     /// and a receipt read from its file has none.
@@ -105,6 +108,7 @@ public struct Receipt: Codable, Sendable, Equatable {
     /// Every field but those two.
     enum CodingKeys: String, CodingKey {
       case judged, reason, lines, mutants, coverageRead, proven, unnoticed, notDeterminable, noTestRun, linesNotCounted
+      case muterDisable
     }
   }
 
@@ -194,8 +198,15 @@ public struct Receipt: Codable, Sendable, Equatable {
     var proven: [Place] = []
     var unnoticed: [Line] = []
     var notDeterminable: [Line] = []
+    var muterDisable: [Place] = []
     var tally: [Verdict: Int] = [:]
     for file in report.files {
+      for line in file.muterDisable ?? [] {
+        guard line >= 1 else {
+          throw Mismatch(description: "the mutants output has muter:disable on line \(line) of \(file.path), which is no line")
+        }
+        muterDisable.append(Place(path: file.path, line: line))
+      }
       for line in file.lines {
         guard !line.mutants.isEmpty else {
           throw Mismatch(description: "the mutants output lists \(file.path):\(line.line) with no mutant on it")
@@ -262,8 +273,8 @@ public struct Receipt: Codable, Sendable, Equatable {
       judged: report.status == .judged, reason: report.reason, lines: lines, mutants: counts,
       coverageRead: report.coverage?.read ?? false, proven: proven, unnoticed: unnoticed, notDeterminable: notDeterminable,
       noTestRun: report.status == .judged && report.nothingWasBuilt && lines.changed > 0 ? true : nil,
-      linesNotCounted: report.linesNotCounted == true ? true : nil, inTestFiles: report.counts.lines.changedInTestFiles,
-      inOtherSwiftFiles: report.counts.lines.changedInOtherSwiftFiles)
+      linesNotCounted: report.linesNotCounted == true ? true : nil, muterDisable: muterDisable.isEmpty ? nil : muterDisable,
+      inTestFiles: report.counts.lines.changedInTestFiles, inOtherSwiftFiles: report.counts.lines.changedInOtherSwiftFiles)
   }
 
   public func json() throws -> Data {
@@ -536,9 +547,9 @@ extension Receipt {
       + (all > changes.count ? ["  - and \(all - changes.count) more of these \(all) on this line, in " + code("receipt.json")] : [])
   }
 
-  /// Files by name, each cut short: so many at most, and then how many more there are.
-  private static func files(_ paths: [String], atMost most: Int) -> String {
-    paths.prefix(most).map { code($0, atMost: 60) }.joined(separator: " ")
+  /// Files by name, or places in them, each cut short: so many at most, and then how many more there are.
+  private static func files(_ paths: [String], atMost most: Int, eachAtMost limit: Int = 60) -> String {
+    paths.prefix(most).map { code($0, atMost: limit) }.joined(separator: " ")
       + (paths.count > most ? " and \(paths.count - most) more of these \(paths.count)" : "")
   }
 
@@ -571,13 +582,30 @@ extension Receipt {
     return out.flatMap { Self.wrapped($0) }.joined(separator: "\n") + "\n"
   }
 
-  /// What the check that changes lines came to, in one of the forms below. Only where some change was judged is
-  /// anything said of what a test did. The other forms say why there is nothing to say, and none of them may read as
-  /// if a test had passed.
+  /// What comes first: what the check that changes lines came to, and where a comment may have kept a change from its list.
   private func lead() -> [String] {
     guard let check = withEachLineChanged else {
       return ["**Whether a test would notice a small change to a changed line was not looked at:** that check was not run."]
     }
+    return Self.outcome(of: check) + (Self.leavingOut(check).map { ["", $0] } ?? [])
+  }
+
+  /// Where `muter:disable` is, and what a comment that starts with it does. Nil if it is nowhere. Which code such a
+  /// comment covers is not known, so no line is said to have been left out.
+  private static func leavingOut(_ check: WithEachLineChanged) -> String? {
+    guard let places = check.muterDisable, !places.isEmpty else { return nil }
+    // No small change can be missing where no line is code, and where nothing was judged and nothing is listed there may
+    // have been no list.
+    let mayBeMissing = check.lines.blankOrComment < check.lines.changed && (check.judged || check.mutants.total > 0)
+    return (mayBeMissing ? "**Small changes may be missing:** " : "") + "`muter:disable` is at "
+      + files(places.map { "\($0.path):\($0.line)" }, atMost: 3, eachAtMost: 120)
+      + ". A comment that starts with it tells the mutation tool to list no small change for some of the code in its file."
+  }
+
+  /// What the check that changes lines came to, in one of the forms below. Only where some change was judged is
+  /// anything said of what a test did. The other forms say why there is nothing to say, and none of them may read as
+  /// if a test had passed.
+  private static func outcome(of check: WithEachLineChanged) -> [String] {
     let (lines, mutants) = (check.lines, check.mutants)
     let unknown =
       mutants.notDeterminable == 0

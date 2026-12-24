@@ -141,6 +141,11 @@ public struct MutantsReport: Codable, Sendable, Equatable {
     public var lines: [Line]
     /// Changed code lines with no mutant, as inclusive ranges.
     public var linesWithoutMutants: [[Int]]
+    /// The lines of the file, from 1, changed or not, that hold the text `muter:disable`. Absent if none does. A comment
+    /// that starts with it, as one of `muter:disable-next-line` does too, tells the mutation tool to list no mutant for
+    /// some of the code, and the tool does not say that it left any out. This is a rule on the text, since there is no
+    /// parser here: it finds a string or a sentence that only names the word too, and what a comment covers is not known.
+    public var muterDisable: [Int]?
   }
 
   public var schema = "telltale.mutants/0"
@@ -210,6 +215,15 @@ public struct MutantsReport: Codable, Sendable, Equatable {
       out.append(
         "  not counted: \(lines.changedInTestFiles) in test files, \(lines.changedInOtherSwiftFiles) in other Swift files"
       )
+    }
+    let leavingOut = files.flatMap { file in (file.muterDisable ?? []).map { "\(file.path):\($0)" } }
+    if !leavingOut.isEmpty {
+      // As in the receipt, none can be missing where no line is code, or where there may have been no list.
+      let mayBeMissing = lines.blankOrComment < lines.changedInSourceFiles && (status == .judged || counts.mutants.total > 0)
+      out.append(
+        (mayBeMissing ? "Mutants may be missing: " : "") + "muter:disable is at " + leavingOut.prefix(3).joined(separator: " ")
+          + (leavingOut.count > 3 ? " and \(leavingOut.count - 3) more of these \(leavingOut.count)" : "")
+          + ". A comment that starts with it tells the mutation tool to list no mutant for some of the code in its file.")
     }
     out.append("")
     let mutants = counts.mutants

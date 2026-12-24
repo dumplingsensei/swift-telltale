@@ -1174,6 +1174,88 @@ import Testing
     }
   }
 
+  /// A report whose file holds `muter:disable` on the lines given.
+  private func report(_ report: MutantsReport, withMuterDisableOn lines: [Int], in path: String = "Sources/Lib/Lib.swift") -> MutantsReport {
+    var report = report
+    (report.files[0].muterDisable, report.files[0].path) = (lines, path)
+    return report
+  }
+
+  /// The forms in which no small change could be missing from the list.
+  static let nothingMissing = [
+    "none listed for comments alone, after a build", "none listed for comments alone, with no build", "nothing judged, and nothing listed",
+    "one line of a comment, and lines that are not counted", "nothing judged, nothing listed, and lines that are not counted",
+  ]
+
+  @Test(arguments: forms.filter { ($0.report?.counts.lines.changedInSourceFiles ?? 0) > 0 })
+  func whereMuterDisableIsStandsAtTheEndOfEachForm(_ form: Form) throws {
+    let said =
+      Self.nothingMissing.contains(form.testDescription)
+      ? """
+        `muter:disable` is at `Sources/Lib/Lib.swift:3`. A comment that starts with it tells the mutation tool to list no small change for some of the code in
+        its file.
+        """
+      : """
+        **Small changes may be missing:** `muter:disable` is at `Sources/Lib/Lib.swift:3`. A comment that starts with it tells the mutation tool to list no
+        small change for some of the code in its file.
+        """
+    let receipt = try Receipt(mutants: report(#require(form.report), withMuterDisableOn: [3]), failBefore: Self.noticing)
+    #expect(receipt.markdown() == Self.whole(form.lead + "\n\n" + said, Self.noticed, form.part))
+    // Nothing else in the receipt is another for it, and without such a line it has no such key.
+    var without = receipt
+    without.withEachLineChanged?.muterDisable = nil
+    let plain = try Receipt(mutants: form.report, failBefore: Self.noticing)
+    #expect(try receipt.withEachLineChanged?.muterDisable == [.init(path: "Sources/Lib/Lib.swift", line: 3)] && without.json() == plain.json())
+    #expect(try !String(decoding: plain.json(), as: UTF8.self).contains("muterDisable") && receipt.sarif() == plain.sarif())
+    let read = try JSONDecoder().decode(Receipt.self, from: receipt.json())
+    #expect(read.withEachLineChanged?.muterDisable == receipt.withEachLineChanged?.muterDisable)
+    // An empty list is none.
+    #expect(try Receipt(mutants: report(#require(form.report), withMuterDisableOn: []), failBefore: Self.noticing) == plain)
+  }
+
+  @Test func ofManyPlacesOfMuterDisableThreeAreShown() throws {
+    func said(_ report: MutantsReport) throws -> String {
+      let markdown = try Receipt(mutants: report, failBefore: nil).markdown().replacingOccurrences(of: "\n", with: " ")
+      let after = try #require(markdown.components(separatedBy: "**Small changes may be missing:** ").dropFirst().first)
+      return try #require(after.components(separatedBy: " A comment that starts").first)
+    }
+    let one = Self.report([[Self.caught]], other: 1)
+    #expect(try said(report(one, withMuterDisableOn: [3, 5, 90], in: "A.swift")) == "`muter:disable` is at `A.swift:3` `A.swift:5` `A.swift:90`.")
+    #expect(
+      try said(report(one, withMuterDisableOn: [3, 5, 90, 91], in: "A.swift"))
+        == "`muter:disable` is at `A.swift:3` `A.swift:5` `A.swift:90` and 1 more of these 4.")
+    // In the order of the files, and then of their lines, over all the files.
+    var two = report(one, withMuterDisableOn: [7, 8], in: "A.swift")
+    two.files.append(.init(path: "B.swift", changedLines: 0, lines: [], linesWithoutMutants: [], muterDisable: [1, 2, 3]))
+    #expect(try said(two) == "`muter:disable` is at `A.swift:7` `A.swift:8` `B.swift:1` and 2 more of these 5.")
+    let places = try #require(try Receipt(mutants: two, failBefore: nil).withEachLineChanged?.muterDisable)
+    #expect(places.map(\.path) == ["A.swift", "A.swift", "B.swift", "B.swift", "B.swift"] && places.map(\.line) == [7, 8, 1, 2, 3])
+  }
+
+  @Test func aLineOfMuterDisableThatIsNoLineIsRefused() throws {
+    for wrong in [0, -1, .min] {
+      #expect(throws: Receipt.Mismatch.self) {
+        try Receipt(mutants: report(Self.report(other: 1), withMuterDisableOn: [3, wrong]), failBefore: nil)
+      }
+    }
+  }
+
+  @Test func aPathWithMuterDisableInItStaysInItsCodeSpan() throws {
+    func lead(_ path: String) throws -> String {
+      let markdown = try Receipt(mutants: report(Self.report(other: 1), withMuterDisableOn: [3], in: path), failBefore: nil).markdown()
+      return try #require(markdown.components(separatedBy: "\n\nNo test arguments").first)
+    }
+    let odd = try lead("</b> @someone `x` ``\n\n## Heading [a](https://example.invalid) **bold** | end |")
+    #expect(odd.contains("@someone") && odd.contains("| end |:3"))
+    let left = outside(odd).replacingOccurrences(of: "\n", with: " ")
+    for piece in ["</b>", "@someone", "](", "Heading", "**bold**", "| end", "span left open"] { #expect(!left.contains(piece)) }
+    #expect(left.contains(" is at . A comment that starts with it") && odd.lines.dropFirst().allSatisfy { !$0.hasPrefix("#") })
+    // A backtick with a mark that joins it is one to Markdown, and a control of direction is not passed on.
+    #expect(try lead("a`\u{301}\u{202E}b.swift").contains(" is at ``a`\u{301} b.swift:3``. A comment"))
+    // A long one is cut.
+    #expect(try lead(String(repeating: "x", count: 200)).contains("\n`" + String(repeating: "x", count: 119) + "…`. A "))
+  }
+
   /// The whole texts above are what holds the words. This says of them what a reader of the texts is to look for.
   @Test(arguments: forms.filter { !$0.judgedSome }) func whereNothingWasJudgedNothingReadsAsIfATestHadPassed(_ form: Form) {
     let said = (form.lead + "\n" + (form.part ?? "")).replacingOccurrences(of: "\n", with: " ").lowercased()
