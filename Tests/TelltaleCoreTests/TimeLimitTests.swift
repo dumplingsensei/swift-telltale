@@ -247,12 +247,23 @@ import Testing
 
   @Test func aLimitReachedInTheTestsLeavesWhatWasToBeUndoneKnown() throws {
     let describe = #"echo '{"targets":[{"name":"Lib","type":"library","path":"Sources/Lib","sources":["Lib.swift"]}]}'"#
-    try withProject("if [ \"$1\" = package ]; then \(describe); exit; fi; exec sleep 60") { project, swift, work in
-      // 5 s, for git's part before the tests also on a loaded machine.
-      let undone = try failBefore(project, swift, work, TimeLimit(seconds: 5))
+    let script = "if [ \"$1\" = package ]; then \(describe); exit; fi; : > \"$0.tried\"; exec sleep 600"
+    try withProject(script) { project, swift, work in
+      // The limit is to come in the tests, and git's part and the sorting before them can take a slow machine longer than
+      // 5 s. The stand-in leaves a mark when the tests are run, and without it the check is run again with a longer limit.
+      let tried = { FileManager.default.fileExists(atPath: swift.path + ".tried") }
+      var limit = 5
+      var undone = try failBefore(project, swift, work, TimeLimit(seconds: limit))
+      for longer in [30, 90] where !tried() {
+        limit = longer
+        undone = try failBefore(project, swift, work.appendingPathExtension("\(limit)"), TimeLimit(seconds: limit))
+      }
+      let why: Comment = "\(undone.reason ?? "no reason")"
+      try #require(tried(), why)
       #expect(
         undone.reason
-          == "the time limit of 5 s for this check was reached while the project was built and tested with the change, so the check ended there")
+          == "the time limit of \(limit) s for this check was reached while the project was built and tested with the change, "
+          + "so the check ended there")
       #expect(undone.result == .notDeterminable && undone.filesPutBack.isEmpty && undone.filesKept.isEmpty)
       #expect(undone.filesToUndo == ["Sources/Lib/Lib.swift"] && undone.filesNotSorted == nil)
     }
