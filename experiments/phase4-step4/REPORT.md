@@ -2,7 +2,7 @@
 
 Done on 2026-12-24, but for what is named as open below. What was to be
 built and what would decide was written in `ACCEPTANCE.md` before the
-code, and so was each of its seven addenda before what it describes was
+code, and so was each of its eight addenda before what it describes was
 built or put right. The step is merged. What it left of the receipt is
 put right on a branch of its own, the close-out, which is not merged
 and has a section of its own below.
@@ -26,9 +26,9 @@ run of the tests ended, so by the rule neither is built.
 **It does not show that a reviewer acts more often,** and it was not
 expected to: `ACCEPTANCE.md` said so beforehand.
 
-**The whole set has not been run for the close-out.** 35 of its 84 cases
+**The whole set has not been run for the close-out.** 58 of its 84 cases
 have, here, and are as expected. The whole is pending on the other
-machine, and until then it is unknown there.
+machine, and until then the other 26 are unknown.
 
 | | Expectation | Verdict | What was seen |
 |---|---|---|---|
@@ -199,7 +199,7 @@ So F2 took three rounds to close.
 
 On the branch `phase4-step4-closeout`, from `48aa095`, for the two
 things the merged step left. At the time of writing it is not merged and
-has no pull request. Its rules are Addenda 6 and 7.
+has no pull request. Its rules are Addenda 6 to 8.
 
 **1. A comment that tells the mutation tool to leave code out is said**
 (`14f4a3c`, `f5d6817`; F3 above). Each line that holds the text
@@ -239,21 +239,22 @@ these words. At first it did not: row 19 was 69 lines for 68, so b held
 in 21 of 22. The rule stayed and the words gave way (Addendum 7), and
 one more receipt of the set changed for it, 7 and not 6.
 
-**What was run for it**, on this machine, with Swift 6.4.4, where the
-expected files were recorded with 6.4.2:
+**What was run for it**, on this machine at `ebdd651`, the last change
+to the code, with Swift 6.4.4, where the expected files were recorded
+with 6.4.2:
 
 | Command | Seen |
 |---|---|
-| `swift test -j 4` | 253 of 253 passed, in 25 suites; 0 failed, 0 skipped |
+| `swift test -j 4` | 257 of 257 passed, in 25 suites; 0 failed, 0 skipped |
 | `accept.py z4` | 4 of 4: the first unnoticed line is line 5 in 5 of 5; of 22 receipts 10 are shorter than they were, 12 as long and 0 longer; the other outputs are the same bytes in 22 of 22 |
-| `accept.py z7`, `accept.py z12` | 7 of 7, 5 of 5 |
+| `accept.py z7`, `z8`, `z12` | 7 of 7, 6 of 6, 5 of 5 |
 | `experiments/phase3-step8/check.py` | passes |
 | `experiments/phase3-step9/accept.py` | 6 of 6 |
-| `regression/run.py`, cases by name | 35 of 35 as expected, 0 differ, 0 unknown, each of the 15 changed files among them |
-| **The whole set, 84 cases** | **Not run for this branch.** The other 49 cases were not run here. It is pending on the other machine |
+| `regression/run.py`, cases by name | 58 of 58 as expected, 0 differ, 0 unknown: 27 of 27 of `telltale mutants`, 13 of 13 receipts and 18 of 41 of fail-before, each of the 15 changed files among them |
+| **The whole set, 84 cases** | **Not run for this branch.** The other 26 cases, 23 of fail-before and the 3 of `commands`, were not run here. It is pending on the other machine |
 
-**The pinned mutation tool itself** was run on a made package of two
-functions, both changed. With `// muter:disable` above them it listed 0
+**The pinned mutation tool itself** was run at `f5d6817`, and not again
+after it, on a made package of two functions, both changed. With `// muter:disable` above them it listed 0
 changes, nothing was built, and the receipt said where the comment is.
 Without it, it listed 6, of which a test caught 4 and none noticed 2,
 and there was no such sentence. With `muter:disable-next-line` above one
@@ -262,8 +263,23 @@ reads, `muter:disable-declaration`, was not run with the tool. The
 package is not kept in the repository, and no case of the set holds the
 comment.
 
-One review from outside of this branch is made before it is pushed; what
-it found is written here.
+**The review from outside.** Codex (6.3 Astra, medium effort) read the
+branch at `2ace94c`, before it was pushed: the code, the tests, the
+expected files, and this report and the plan. It made 4 findings, 1
+medium and 3 low. All 4 held against the code and are put right in
+`ebdd651`, by rules written first (Addendum 8, `9518997`):
+
+| Severity | Finding | What was done |
+|---|---|---|
+| medium | The text of a changed file was read after the project's tests had run beside it, so a test that writes over a source could hide a `muter:disable`, or show one that is not in the commit. A line's text was read the same way before this step | It is read once, before anything runs |
+| low | A place with a long path lost its line's number in the receipt | The path alone is cut |
+| low | A file whose name is only spaces was "(nothing)" in a list of files | It is "(a name that cannot be shown)" |
+| low | The terminal's summary of fail-before gave counts without their whole where nothing was undone | One sentence, with the whole first |
+
+No expected file changed for them. What was changed after that review,
+`ebdd651` and these paragraphs, was not reviewed again from outside. It
+was read by the session that wrote the rules, each fix has a test that
+fails without it, and the table above is of the code with them.
 
 **What the close-out does not do:**
 
@@ -272,9 +288,6 @@ it found is written here.
   left out of the list, or that any was.
 - If a later version of the mutation tool names the comment otherwise,
   no case would notice.
-- A path with its line number of more than 120 characters is cut in
-  `receipt.md`, and then loses the number there. `receipt.json` has it
-  whole.
 - Of lines only removed the receipt says that they are not judged, and
   not which they are.
 
@@ -287,7 +300,7 @@ it found is written here.
   the tests ended, and Z6 lets no idea through where the model is not
   shown to hold. Neither is built.
 - **Z10:** the head that was merged is 84 of 84. The close-out is not
-  yet held to the whole set, and 35 of 84 is not a pass of it.
+  yet held to the whole set, and 58 of 84 is not a pass of it.
 
 ## Put to the owner
 
