@@ -1,0 +1,822 @@
+{
+ "made": "2026-12-25T12:47:57Z",
+ "rule": "experiments/phase4-step5/RULES.md, The sample, to rank 24",
+ "packages": [
+  {
+   "package": "ldomaradzki/xcsift",
+   "merged": 81,
+   "eligibleLookedAt": 25,
+   "leftOut": {
+    "not the same change": 1,
+    "could not be compared": 0
+   },
+   "remain": 24,
+   "candidates": [
+    {
+     "rank": 1,
+     "pullRequest": 117,
+     "merged": "2026-12-22T21:31:00Z",
+     "mergeCommit": "577f1eaa8ae1da9f7442581a417a888a9d07a78d",
+     "firstParent": "503ed1f201ab345c77b714901a272f93e5345977",
+     "changedFiles": 4
+    },
+    {
+     "rank": 2,
+     "pullRequest": 116,
+     "merged": "2026-12-13T17:53:34Z",
+     "mergeCommit": "503ed1f201ab345c77b714901a272f93e5345977",
+     "firstParent": "b69d41b0a3541c547e13f8368a73f49eff0c658f",
+     "changedFiles": 3
+    },
+    {
+     "rank": 3,
+     "pullRequest": 114,
+     "merged": "2026-12-13T17:53:25Z",
+     "mergeCommit": "2805e229cb00aa1ae12066a8672fcfc07e48bae0",
+     "firstParent": "a145f6bf0a13a0d55fc90585de8893e8c4e2257b",
+     "changedFiles": 3
+    },
+    {
+     "rank": 4,
+     "pullRequest": 113,
+     "merged": "2026-12-13T17:53:20Z",
+     "mergeCommit": "a145f6bf0a13a0d55fc90585de8893e8c4e2257b",
+     "firstParent": "7ba732d340a5baec2d9ad2e2cb1dabbe21e69566",
+     "changedFiles": 9
+    },
+    {
+     "rank": 5,
+     "pullRequest": 112,
+     "merged": "2026-12-13T17:53:13Z",
+     "mergeCommit": "7ba732d340a5baec2d9ad2e2cb1dabbe21e69566",
+     "firstParent": "2bcee2953a096cd656362c6b805165146b6a6ae7",
+     "changedFiles": 8
+    },
+    {
+     "rank": 6,
+     "pullRequest": 111,
+     "merged": "2026-12-13T17:53:09Z",
+     "mergeCommit": "2bcee2953a096cd656362c6b805165146b6a6ae7",
+     "firstParent": "a4c38538a9d83c889b893db9e1b12ba780e14904",
+     "changedFiles": 4
+    },
+    {
+     "rank": 7,
+     "pullRequest": 107,
+     "merged": "2026-11-11T17:17:56Z",
+     "mergeCommit": "a4c38538a9d83c889b893db9e1b12ba780e14904",
+     "firstParent": "a905c959ca59ca3ea0c47b9f585421455931a4e9",
+     "changedFiles": 2
+    },
+    {
+     "rank": 8,
+     "pullRequest": 106,
+     "merged": "2026-10-29T05:16:54Z",
+     "mergeCommit": "a905c959ca59ca3ea0c47b9f585421455931a4e9",
+     "firstParent": "a2c7430e3dea24420195dd0ba0db20deffdf635d",
+     "changedFiles": 3
+    },
+    {
+     "rank": 9,
+     "pullRequest": 105,
+     "merged": "2026-10-29T03:59:01Z",
+     "mergeCommit": "a2c7430e3dea24420195dd0ba0db20deffdf635d",
+     "firstParent": "a70e781b4ea96a53d1eba1498e512c957a40a2c8",
+     "changedFiles": 7
+    },
+    {
+     "rank": 10,
+     "pullRequest": 104,
+     "merged": "2026-10-29T03:52:56Z",
+     "mergeCommit": "a70e781b4ea96a53d1eba1498e512c957a40a2c8",
+     "firstParent": "5e8da86c1471f6b95fcd1932e3586a1b509f7edc",
+     "changedFiles": 8
+    },
+    {
+     "rank": 11,
+     "pullRequest": 100,
+     "merged": "2026-10-26T04:38:16Z",
+     "mergeCommit": "5e8da86c1471f6b95fcd1932e3586a1b509f7edc",
+     "firstParent": "e917d441b4b18ce758e14b03808585e7365462fd",
+     "changedFiles": 5
+    },
+    {
+     "rank": 12,
+     "pullRequest": 99,
+     "merged": "2026-10-26T04:13:55Z",
+     "mergeCommit": "e917d441b4b18ce758e14b03808585e7365462fd",
+     "firstParent": "10edf169854920f18e43bb7e09718d220053eb01",
+     "changedFiles": 6
+    },
+    {
+     "rank": 13,
+     "pullRequest": 93,
+     "merged": "2026-10-13T06:36:28Z",
+     "mergeCommit": "56bc7dfbd09c282c2763c57cdbca72d7701fa532",
+     "firstParent": "c219e1227f8f256d0a63d2a4acafdb27b4aa507b",
+     "changedFiles": 2
+    },
+    {
+     "rank": 14,
+     "pullRequest": 92,
+     "merged": "2026-10-04T17:19:52Z",
+     "mergeCommit": "c219e1227f8f256d0a63d2a4acafdb27b4aa507b",
+     "firstParent": "61c08d2aff08522d7a17901b3c2472c9b1cbd7e0",
+     "changedFiles": 2
+    },
+    {
+     "rank": 15,
+     "pullRequest": 91,
+     "merged": "2026-10-04T17:15:34Z",
+     "mergeCommit": "61c08d2aff08522d7a17901b3c2472c9b1cbd7e0",
+     "firstParent": "9243c70e78fb9d797e03a7b9d73926dee1022857",
+     "changedFiles": 6
+    },
+    {
+     "rank": 16,
+     "pullRequest": 90,
+     "merged": "2026-09-29T11:00:03Z",
+     "mergeCommit": "9243c70e78fb9d797e03a7b9d73926dee1022857",
+     "firstParent": "f9f1228bab78c99c16b1800e12208e7e57c875cb",
+     "changedFiles": 9
+    },
+    {
+     "rank": 17,
+     "pullRequest": 87,
+     "merged": "2026-08-28T07:50:02Z",
+     "mergeCommit": "903f1ed7c2c2c85c5e084aa1c216017bef7941d9",
+     "firstParent": "821f5b81d42e2a7862fc80e64f7daa2e5c125d1b",
+     "changedFiles": 4
+    },
+    {
+     "rank": 18,
+     "pullRequest": 86,
+     "merged": "2026-08-19T05:59:42Z",
+     "mergeCommit": "821f5b81d42e2a7862fc80e64f7daa2e5c125d1b",
+     "firstParent": "542a6e96fa84b3b863cceb63e0ed62033a206917",
+     "changedFiles": 9
+    },
+    {
+     "rank": 19,
+     "pullRequest": 84,
+     "merged": "2026-08-18T10:33:55Z",
+     "mergeCommit": "542a6e96fa84b3b863cceb63e0ed62033a206917",
+     "firstParent": "822fc485cbfe05b8a517e0015dcc57dcbb85bd9b",
+     "changedFiles": 3
+    },
+    {
+     "rank": 20,
+     "pullRequest": 82,
+     "merged": "2026-08-18T06:10:24Z",
+     "mergeCommit": "822fc485cbfe05b8a517e0015dcc57dcbb85bd9b",
+     "firstParent": "4b578abfddf2d9c758586fe4d73a24f18233e693",
+     "changedFiles": 10
+    },
+    {
+     "rank": 21,
+     "pullRequest": 81,
+     "merged": "2026-08-18T05:45:15Z",
+     "mergeCommit": "4b578abfddf2d9c758586fe4d73a24f18233e693",
+     "firstParent": "6faeeff38c4a7b1bfceaee3483cf7f843b94d232",
+     "changedFiles": 8
+    },
+    {
+     "rank": 22,
+     "pullRequest": 77,
+     "merged": "2026-07-21T09:41:19Z",
+     "mergeCommit": "72e6a56667559309e3082c7009f93c006cf5f8e9",
+     "firstParent": "0a4b1287bf1b698ef2bff0016ee583ed39ae6d77",
+     "changedFiles": 3
+    },
+    {
+     "rank": 23,
+     "pullRequest": 74,
+     "merged": "2026-06-11T16:14:33Z",
+     "mergeCommit": "bc51b67955e609b9d7e7a90580d3af3fc9a3c33f",
+     "firstParent": "0a74d496f84d7b21899d4d3231870ec3423735e9",
+     "changedFiles": 3
+    },
+    {
+     "rank": 24,
+     "pullRequest": 71,
+     "merged": "2026-05-22T05:48:27Z",
+     "mergeCommit": "f5055d8be057c7cf8e5d0599bbb5c486a291c26b",
+     "firstParent": "453a0b576507c008326ed26300e382f62c8814f3",
+     "changedFiles": 5
+    }
+   ]
+  },
+  {
+   "package": "apple/swift-log",
+   "merged": 221,
+   "eligibleLookedAt": 24,
+   "leftOut": {
+    "not the same change": 0,
+    "could not be compared": 0
+   },
+   "remain": 24,
+   "candidates": [
+    {
+     "rank": 1,
+     "pullRequest": 548,
+     "merged": "2026-12-04T18:01:41Z",
+     "mergeCommit": "486d438867227ad1e41c28aa26bbf3fffa2f3fd4",
+     "firstParent": "ca6d9029edea12d360014d6afa0a7390f0f509cd",
+     "changedFiles": 3
+    },
+    {
+     "rank": 2,
+     "pullRequest": 549,
+     "merged": "2026-12-03T16:28:10Z",
+     "mergeCommit": "ca6d9029edea12d360014d6afa0a7390f0f509cd",
+     "firstParent": "b8b0487e6f78f9dfb6f486472926a03ffe0c5660",
+     "changedFiles": 2
+    },
+    {
+     "rank": 3,
+     "pullRequest": 535,
+     "merged": "2026-11-10T14:27:31Z",
+     "mergeCommit": "34b131f794c303b62c38d19263bcf146e538da75",
+     "firstParent": "e3da04078777e6a1b72ce19981fbd6539b0847d8",
+     "changedFiles": 2
+    },
+    {
+     "rank": 4,
+     "pullRequest": 483,
+     "merged": "2026-11-03T09:56:27Z",
+     "mergeCommit": "c44b210eee596741da883b824d3d75aec919d5c9",
+     "firstParent": "d0f784af9ea2bc75e557c3d2bb628a68248605f3",
+     "changedFiles": 3
+    },
+    {
+     "rank": 5,
+     "pullRequest": 529,
+     "merged": "2026-10-22T09:30:04Z",
+     "mergeCommit": "c9c6bb9d275ec0d95c3ad16391f3f045dc623104",
+     "firstParent": "640484247551bbacd9b135fe25fe6690136aef8b",
+     "changedFiles": 4
+    },
+    {
+     "rank": 6,
+     "pullRequest": 522,
+     "merged": "2026-10-07T15:03:42Z",
+     "mergeCommit": "4038b6a4f74a1426f47eb1dd5b4bb5628a15d597",
+     "firstParent": "109c380c2371099eea84742cf9e6b73f3436105e",
+     "changedFiles": 2
+    },
+    {
+     "rank": 7,
+     "pullRequest": 520,
+     "merged": "2026-10-07T09:47:40Z",
+     "mergeCommit": "109c380c2371099eea84742cf9e6b73f3436105e",
+     "firstParent": "c29472f01064bb4b38de12b5b57a98b1b290e7e3",
+     "changedFiles": 2
+    },
+    {
+     "rank": 8,
+     "pullRequest": 518,
+     "merged": "2026-10-02T16:39:24Z",
+     "mergeCommit": "c29472f01064bb4b38de12b5b57a98b1b290e7e3",
+     "firstParent": "bca880e79987bdf3da54be458586762473ad2254",
+     "changedFiles": 7
+    },
+    {
+     "rank": 9,
+     "pullRequest": 516,
+     "merged": "2026-09-23T09:13:24Z",
+     "mergeCommit": "9c9acde6dc9bffb0727cfecb7f61228bc416b33f",
+     "firstParent": "cf3e828428b880c744fddb663c1bce7bf51370d9",
+     "changedFiles": 7
+    },
+    {
+     "rank": 10,
+     "pullRequest": 507,
+     "merged": "2026-09-08T10:02:38Z",
+     "mergeCommit": "9c6fb14227f55d8f711ce3847dc2f419fb0ecacb",
+     "firstParent": "53d00853e69aef84d33b97706ac723dbaccff1e7",
+     "changedFiles": 1
+    },
+    {
+     "rank": 11,
+     "pullRequest": 503,
+     "merged": "2026-09-07T12:29:33Z",
+     "mergeCommit": "53d00853e69aef84d33b97706ac723dbaccff1e7",
+     "firstParent": "c5ece247864fe3d206c8c68bb68b3413447c61ae",
+     "changedFiles": 2
+    },
+    {
+     "rank": 12,
+     "pullRequest": 504,
+     "merged": "2026-09-04T09:08:58Z",
+     "mergeCommit": "c5ece247864fe3d206c8c68bb68b3413447c61ae",
+     "firstParent": "172948a4b53703d4545e3ff30f0c99c045c59b5e",
+     "changedFiles": 1
+    },
+    {
+     "rank": 13,
+     "pullRequest": 496,
+     "merged": "2026-08-04T12:02:34Z",
+     "mergeCommit": "3ffafb9722d5d918c614feb496c8789a3b59d222",
+     "firstParent": "7af2de138f5f0fddf0bd5c7e19face6944ed76af",
+     "changedFiles": 1
+    },
+    {
+     "rank": 14,
+     "pullRequest": 477,
+     "merged": "2026-06-25T15:24:27Z",
+     "mergeCommit": "1895d78a91cb6c0ae8d633a2a4d91670ed5a2733",
+     "firstParent": "8a6b9eab8446418dd712738f02789341de0934d3",
+     "changedFiles": 2
+    },
+    {
+     "rank": 15,
+     "pullRequest": 478,
+     "merged": "2026-06-25T10:00:43Z",
+     "mergeCommit": "c4e96785bfe44458549086909c4f125901da997c",
+     "firstParent": "54ec9e35cde583443ff9373e03c1f2cb9b8cd515",
+     "changedFiles": 6
+    },
+    {
+     "rank": 16,
+     "pullRequest": 471,
+     "merged": "2026-06-09T15:01:26Z",
+     "mergeCommit": "92448c359f00ebe36ae97d3bd9086f13c7692b5a",
+     "firstParent": "2aed77ae5ec9a86d8fe42c12275e4c2653a286ee",
+     "changedFiles": 2
+    },
+    {
+     "rank": 17,
+     "pullRequest": 469,
+     "merged": "2026-05-28T12:35:15Z",
+     "mergeCommit": "2aed77ae5ec9a86d8fe42c12275e4c2653a286ee",
+     "firstParent": "7dc6101ae4dbe95cd3bc9cebad3b7cf8e49a7a63",
+     "changedFiles": 2
+    },
+    {
+     "rank": 18,
+     "pullRequest": 444,
+     "merged": "2026-04-17T09:49:50Z",
+     "mergeCommit": "25598b609a1ab6ca3a99869196d8aa9af5024429",
+     "firstParent": "8ba97a9cf5614fbbe0bfd7756f68a0851a8a9403",
+     "changedFiles": 8
+    },
+    {
+     "rank": 19,
+     "pullRequest": 445,
+     "merged": "2026-04-17T08:12:32Z",
+     "mergeCommit": "8ba97a9cf5614fbbe0bfd7756f68a0851a8a9403",
+     "firstParent": "5073617dac96330a486245e4c0179cb0a6fd2256",
+     "changedFiles": 9
+    },
+    {
+     "rank": 20,
+     "pullRequest": 433,
+     "merged": "2026-03-27T13:27:11Z",
+     "mergeCommit": "f4f84c9f264fc585d2988e1c9fa8c70e80da1662",
+     "firstParent": "1f38a59922ca4279899142dce5bc489105322c37",
+     "changedFiles": 2
+    },
+    {
+     "rank": 21,
+     "pullRequest": 408,
+     "merged": "2026-02-12T12:51:03Z",
+     "mergeCommit": "8fb4e7147d24498c94ef5b8a55b26f709ccd981f",
+     "firstParent": "d5dbc04d530c510eb4e9072c4958c511e612b2b1",
+     "changedFiles": 2
+    },
+    {
+     "rank": 22,
+     "pullRequest": 401,
+     "merged": "2026-01-30T07:58:47Z",
+     "mergeCommit": "47ef0ec6a4355b57201a3f0e0bc83c63b1d288cb",
+     "firstParent": "7d6d55f9ed7c68c26887005d0a02a9296f0f217d",
+     "changedFiles": 8
+    },
+    {
+     "rank": 23,
+     "pullRequest": 387,
+     "merged": "2026-01-19T16:37:43Z",
+     "mergeCommit": "8f634e4e682819a9aa857fca8c88ef899fb64d75",
+     "firstParent": "2778fd4e5a12a8aaa30a3ee8285f4ce54c5f3181",
+     "changedFiles": 3
+    },
+    {
+     "rank": 24,
+     "pullRequest": 398,
+     "merged": "2026-01-15T08:08:44Z",
+     "mergeCommit": "a92ccc626c5082a5c9bdbe1f3fbfdda45657ab04",
+     "firstParent": "7ee16e465622412764b0ff0c1301801dc71b8f61",
+     "changedFiles": 1
+    }
+   ]
+  },
+  {
+   "package": "nmdias/FeedKit",
+   "merged": 51,
+   "eligibleLookedAt": 24,
+   "leftOut": {
+    "not the same change": 0,
+    "could not be compared": 0
+   },
+   "remain": 24,
+   "candidates": [
+    {
+     "rank": 1,
+     "pullRequest": 269,
+     "merged": "2026-12-24T10:47:17Z",
+     "mergeCommit": "165cd41e2eea644479b31d928660af56acd1e282",
+     "firstParent": "02a67fe6cba6aade0d430bb4d9956ed9104988ec",
+     "changedFiles": 2
+    },
+    {
+     "rank": 2,
+     "pullRequest": 267,
+     "merged": "2026-12-03T11:44:15Z",
+     "mergeCommit": "02a67fe6cba6aade0d430bb4d9956ed9104988ec",
+     "firstParent": "c398889155638a4048e2aa25a99b8d1463d485a2",
+     "changedFiles": 2
+    },
+    {
+     "rank": 3,
+     "pullRequest": 265,
+     "merged": "2026-11-22T09:29:47Z",
+     "mergeCommit": "d6cf896c0eb44480160b471040dd044443fee484",
+     "firstParent": "fdca5cc4c689a83e6435a95d1adc5a475c597985",
+     "changedFiles": 3
+    },
+    {
+     "rank": 4,
+     "pullRequest": 262,
+     "merged": "2026-10-29T09:34:14Z",
+     "mergeCommit": "bb677fc1af44356b63911e48903fc0c7b022b578",
+     "firstParent": "2e23ccd4d2455e8139e5f4b3d0273d889eb59604",
+     "changedFiles": 2
+    },
+    {
+     "rank": 5,
+     "pullRequest": 256,
+     "merged": "2026-10-24T11:18:16Z",
+     "mergeCommit": "0ff5dd209b850934063715ab4475ebbe60d2f3ab",
+     "firstParent": "977c98bff0a41050a229c8dc10d08bbd86b126ae",
+     "changedFiles": 6
+    },
+    {
+     "rank": 6,
+     "pullRequest": 255,
+     "merged": "2026-10-24T10:06:32Z",
+     "mergeCommit": "977c98bff0a41050a229c8dc10d08bbd86b126ae",
+     "firstParent": "545aba8b9357fb00ffe51483b659519d96a9d635",
+     "changedFiles": 2
+    },
+    {
+     "rank": 7,
+     "pullRequest": 245,
+     "merged": "2026-09-25T17:10:01Z",
+     "mergeCommit": "bcea27124953dc38336ed532570351da4ffa3a33",
+     "firstParent": "b564bb03ee58c1d31250e6c0cc58af0f33cc5b1c",
+     "changedFiles": 2
+    },
+    {
+     "rank": 8,
+     "pullRequest": 244,
+     "merged": "2026-09-25T17:01:15Z",
+     "mergeCommit": "b564bb03ee58c1d31250e6c0cc58af0f33cc5b1c",
+     "firstParent": "00fa269ba4dd226f922b7d10a2fb307d6354d297",
+     "changedFiles": 2
+    },
+    {
+     "rank": 9,
+     "pullRequest": 242,
+     "merged": "2026-09-25T13:52:05Z",
+     "mergeCommit": "d2d61b5986b816cb10664003f1b08d9c2d74d3c6",
+     "firstParent": "a5532f28427cbba80966ace8a040cd361ab025e6",
+     "changedFiles": 1
+    },
+    {
+     "rank": 10,
+     "pullRequest": 240,
+     "merged": "2026-09-25T11:47:03Z",
+     "mergeCommit": "2cff91f8cc3edaf692cbf6b678fb568686b83daf",
+     "firstParent": "d8773a6767d443d77a67786c1e7723dfda792a44",
+     "changedFiles": 2
+    },
+    {
+     "rank": 11,
+     "pullRequest": 238,
+     "merged": "2026-09-25T11:41:11Z",
+     "mergeCommit": "d8773a6767d443d77a67786c1e7723dfda792a44",
+     "firstParent": "c63e3721f7b44dfae81a2f2d5b4468c76390eb42",
+     "changedFiles": 4
+    },
+    {
+     "rank": 12,
+     "pullRequest": 236,
+     "merged": "2026-09-25T11:00:41Z",
+     "mergeCommit": "6c42231852fec253ed0a9a4704438edcf5cf9e8c",
+     "firstParent": "88178e4ba99a7c4fabbc37bb1e71af24ec3db325",
+     "changedFiles": 4
+    },
+    {
+     "rank": 13,
+     "pullRequest": 234,
+     "merged": "2026-09-25T09:30:14Z",
+     "mergeCommit": "88178e4ba99a7c4fabbc37bb1e71af24ec3db325",
+     "firstParent": "a853eff8da78472c74bce55b64354df2a1c556e0",
+     "changedFiles": 5
+    },
+    {
+     "rank": 14,
+     "pullRequest": 233,
+     "merged": "2026-09-24T16:04:28Z",
+     "mergeCommit": "03e8ac25253189307b2a3b6eb53df5a42a13c0be",
+     "firstParent": "039fecf8a7e9db8e861bc5c6cc78cd4c6087a694",
+     "changedFiles": 10
+    },
+    {
+     "rank": 15,
+     "pullRequest": 231,
+     "merged": "2026-09-24T13:50:33Z",
+     "mergeCommit": "ffbc1580cb949619b374f3eef3a8a3689dd82f05",
+     "firstParent": "b4bd40935c5afdec656038fe9ee923e555c4f139",
+     "changedFiles": 10
+    },
+    {
+     "rank": 16,
+     "pullRequest": 230,
+     "merged": "2026-09-24T13:03:09Z",
+     "mergeCommit": "b4bd40935c5afdec656038fe9ee923e555c4f139",
+     "firstParent": "c19c3598e71efd54d2a9058374c65fe258225410",
+     "changedFiles": 10
+    },
+    {
+     "rank": 17,
+     "pullRequest": 229,
+     "merged": "2026-09-24T12:34:03Z",
+     "mergeCommit": "c19c3598e71efd54d2a9058374c65fe258225410",
+     "firstParent": "4c179f469007b0bc44ec1b0f51f409313a630e19",
+     "changedFiles": 10
+    },
+    {
+     "rank": 18,
+     "pullRequest": 227,
+     "merged": "2026-09-24T10:45:09Z",
+     "mergeCommit": "0054c20882075a85b0328ab115a4f03fc29015ef",
+     "firstParent": "38db9131e4b8913559c73f0e608858281bd48575",
+     "changedFiles": 2
+    },
+    {
+     "rank": 19,
+     "pullRequest": 224,
+     "merged": "2026-08-26T11:49:21Z",
+     "mergeCommit": "fbae69b140f6fc429cdbd3d9b06007f71f4ec1e8",
+     "firstParent": "60bdf369f619e89be38653f10fb9e39353f03a56",
+     "changedFiles": 8
+    },
+    {
+     "rank": 20,
+     "pullRequest": 217,
+     "merged": "2026-06-23T11:07:25Z",
+     "mergeCommit": "60bdf369f619e89be38653f10fb9e39353f03a56",
+     "firstParent": "e55b2cafaf67370092c91193cfb8a8b008e05888",
+     "changedFiles": 1
+    },
+    {
+     "rank": 21,
+     "pullRequest": 211,
+     "merged": "2026-02-05T20:19:43Z",
+     "mergeCommit": "ccfca20f4c5e11dd2002278783929b5774cb95d5",
+     "firstParent": "66e3122dff80e01c419f76eadb19e410c5c8702a",
+     "changedFiles": 4
+    },
+    {
+     "rank": 22,
+     "pullRequest": 208,
+     "merged": "2026-01-20T18:41:47Z",
+     "mergeCommit": "ffbb42b88323f475a43d6416868e9313124aaeb9",
+     "firstParent": "f90a3e80a4f1eb270aa955f55713d16db6f830b3",
+     "changedFiles": 3
+    },
+    {
+     "rank": 23,
+     "pullRequest": 200,
+     "merged": "2026-01-17T08:08:38Z",
+     "mergeCommit": "cee287d9bcd50ed84a563626f2926c3a137655a5",
+     "firstParent": "acb340d25cee078b6b360bdd789427a8539f2892",
+     "changedFiles": 1
+    },
+    {
+     "rank": 24,
+     "pullRequest": 202,
+     "merged": "2026-01-17T07:41:02Z",
+     "mergeCommit": "af37bfbb362abd813588dab7410a3c274c781f60",
+     "firstParent": "67207a900c1c9079bd6ba51b311c56de36197b1d",
+     "changedFiles": 6
+    }
+   ]
+  },
+  {
+   "package": "jamesrochabrun/SwiftOpenAI",
+   "merged": 120,
+   "eligibleLookedAt": 24,
+   "leftOut": {
+    "not the same change": 0,
+    "could not be compared": 0
+   },
+   "remain": 24,
+   "candidates": [
+    {
+     "rank": 1,
+     "pullRequest": 203,
+     "merged": "2026-10-05T17:06:18Z",
+     "mergeCommit": "0ed913ff226d6e257dc12f863818fcae260b7c1a",
+     "firstParent": "c757e0b3b00aa775f0ce41aa3d18e343990a145a",
+     "changedFiles": 5
+    },
+    {
+     "rank": 2,
+     "pullRequest": 200,
+     "merged": "2026-09-09T21:58:52Z",
+     "mergeCommit": "c757e0b3b00aa775f0ce41aa3d18e343990a145a",
+     "firstParent": "03360ef74e2eb093de6fdb38240a63c371390782",
+     "changedFiles": 3
+    },
+    {
+     "rank": 3,
+     "pullRequest": 199,
+     "merged": "2026-09-08T05:15:34Z",
+     "mergeCommit": "03360ef74e2eb093de6fdb38240a63c371390782",
+     "firstParent": "b61ac3cce8018595412e5aa84275d1253645aab1",
+     "changedFiles": 5
+    },
+    {
+     "rank": 4,
+     "pullRequest": 198,
+     "merged": "2026-08-23T05:56:27Z",
+     "mergeCommit": "b61ac3cce8018595412e5aa84275d1253645aab1",
+     "firstParent": "66020388f83e3c04572db350c8a9be3ca1905ba5",
+     "changedFiles": 2
+    },
+    {
+     "rank": 5,
+     "pullRequest": 197,
+     "merged": "2026-08-23T04:35:32Z",
+     "mergeCommit": "66020388f83e3c04572db350c8a9be3ca1905ba5",
+     "firstParent": "15250281d2b072d27e54405fb40275c83ac354a4",
+     "changedFiles": 1
+    },
+    {
+     "rank": 6,
+     "pullRequest": 196,
+     "merged": "2026-08-11T07:01:33Z",
+     "mergeCommit": "15250281d2b072d27e54405fb40275c83ac354a4",
+     "firstParent": "4edec2bba872d149abdb1091a8873b4c70d3b991",
+     "changedFiles": 4
+    },
+    {
+     "rank": 7,
+     "pullRequest": 193,
+     "merged": "2026-04-02T07:20:53Z",
+     "mergeCommit": "bc6b84767c3a4eb9d48942b86e2417a229ef096c",
+     "firstParent": "b138a46aff9808dcd0bca423a53fa680e9ec4179",
+     "changedFiles": 7
+    },
+    {
+     "rank": 8,
+     "pullRequest": 190,
+     "merged": "2025-12-27T05:57:00Z",
+     "mergeCommit": "b138a46aff9808dcd0bca423a53fa680e9ec4179",
+     "firstParent": "7e43ce065a03a73f1b2ad66a10997cb745f8fa9c",
+     "changedFiles": 2
+    },
+    {
+     "rank": 9,
+     "pullRequest": 189,
+     "merged": "2025-12-27T05:37:29Z",
+     "mergeCommit": "7e43ce065a03a73f1b2ad66a10997cb745f8fa9c",
+     "firstParent": "9bfe41fbf90bebea2e7be1c0f5c9b5177c49a489",
+     "changedFiles": 1
+    },
+    {
+     "rank": 10,
+     "pullRequest": 186,
+     "merged": "2025-12-09T20:48:11Z",
+     "mergeCommit": "9bfe41fbf90bebea2e7be1c0f5c9b5177c49a489",
+     "firstParent": "0ae931f56db38049b00872071195374e6e21afc0",
+     "changedFiles": 1
+    },
+    {
+     "rank": 11,
+     "pullRequest": 185,
+     "merged": "2025-12-07T08:51:03Z",
+     "mergeCommit": "0ae931f56db38049b00872071195374e6e21afc0",
+     "firstParent": "77cdcb53508bfff061a2162dfa1f2afa50a2a77f",
+     "changedFiles": 1
+    },
+    {
+     "rank": 12,
+     "pullRequest": 183,
+     "merged": "2025-11-26T07:53:12Z",
+     "mergeCommit": "77cdcb53508bfff061a2162dfa1f2afa50a2a77f",
+     "firstParent": "fe1bc41c9ae798b4f7bf2deaeaf29d8719adcc0c",
+     "changedFiles": 4
+    },
+    {
+     "rank": 13,
+     "pullRequest": 181,
+     "merged": "2025-11-17T07:16:38Z",
+     "mergeCommit": "fe1bc41c9ae798b4f7bf2deaeaf29d8719adcc0c",
+     "firstParent": "50bedb196db87dbc7260547120a7e66f61b356f7",
+     "changedFiles": 2
+    },
+    {
+     "rank": 14,
+     "pullRequest": 180,
+     "merged": "2025-11-15T00:37:00Z",
+     "mergeCommit": "50bedb196db87dbc7260547120a7e66f61b356f7",
+     "firstParent": "b56cb264958dede4dfaeb5810aa251e2a6b0b892",
+     "changedFiles": 4
+    },
+    {
+     "rank": 15,
+     "pullRequest": 179,
+     "merged": "2025-11-14T06:25:55Z",
+     "mergeCommit": "b56cb264958dede4dfaeb5810aa251e2a6b0b892",
+     "firstParent": "77411b0aca79863a5a7717a6a6d6ef102ee9b742",
+     "changedFiles": 1
+    },
+    {
+     "rank": 16,
+     "pullRequest": 178,
+     "merged": "2025-11-14T06:02:13Z",
+     "mergeCommit": "77411b0aca79863a5a7717a6a6d6ef102ee9b742",
+     "firstParent": "eacb8924052350c97080539e0c05e43ea6f41817",
+     "changedFiles": 1
+    },
+    {
+     "rank": 17,
+     "pullRequest": 176,
+     "merged": "2025-10-19T05:35:38Z",
+     "mergeCommit": "b4d47451a84976c8e709b44531dfeaaf9c979bd6",
+     "firstParent": "311b49266541601ac82dd55683f16ecc890a3347",
+     "changedFiles": 6
+    },
+    {
+     "rank": 18,
+     "pullRequest": 165,
+     "merged": "2025-09-25T17:21:00Z",
+     "mergeCommit": "0a5c9ccc02a826f2d247101680e94274476f0f3c",
+     "firstParent": "d026e54bc62dcd12ecead0c1277694ee09d024a5",
+     "changedFiles": 2
+    },
+    {
+     "rank": 19,
+     "pullRequest": 161,
+     "merged": "2025-08-12T17:25:21Z",
+     "mergeCommit": "d026e54bc62dcd12ecead0c1277694ee09d024a5",
+     "firstParent": "c71f40cbfa52aa8ba402bc637b153409112607dc",
+     "changedFiles": 1
+    },
+    {
+     "rank": 20,
+     "pullRequest": 162,
+     "merged": "2025-08-10T05:54:36Z",
+     "mergeCommit": "c71f40cbfa52aa8ba402bc637b153409112607dc",
+     "firstParent": "e303587d00d926a7af4f349412e91fc5ec547484",
+     "changedFiles": 1
+    },
+    {
+     "rank": 21,
+     "pullRequest": 164,
+     "merged": "2025-08-10T05:51:08Z",
+     "mergeCommit": "e303587d00d926a7af4f349412e91fc5ec547484",
+     "firstParent": "1a32c53248c11b7ed7379ce16d035c7df02eecd0",
+     "changedFiles": 6
+    },
+    {
+     "rank": 22,
+     "pullRequest": 159,
+     "merged": "2025-08-02T02:52:38Z",
+     "mergeCommit": "1761c708094850dd28f2f3fc953338e1b0557b40",
+     "firstParent": "b4956dbe6a2ae98085630b33a9ee5a7564af3694",
+     "changedFiles": 5
+    },
+    {
+     "rank": 23,
+     "pullRequest": 160,
+     "merged": "2025-08-02T02:52:00Z",
+     "mergeCommit": "b4956dbe6a2ae98085630b33a9ee5a7564af3694",
+     "firstParent": "08c41c11ae6880dd8bb286f5934d1071cf1ccb78",
+     "changedFiles": 1
+    },
+    {
+     "rank": 24,
+     "pullRequest": 156,
+     "merged": "2025-07-07T06:24:51Z",
+     "mergeCommit": "dc8bde59f3d76ed2f9a3ed5ca59750dba9976f61",
+     "firstParent": "59d56e5e430d87d44a83d03af53aaccc67aa684a",
+     "changedFiles": 1
+    }
+   ]
+  }
+ ]
+}

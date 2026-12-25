@@ -1,0 +1,1424 @@
+{
+ "package": "jamesrochabrun/SwiftOpenAI",
+ "asked": "2026-12-25T12:47:57Z",
+ "askedAgain": [],
+ "defaultBranch": "main",
+ "defaultBranchCommit": "3beeb77210b98aaf15a91c37f39c91ea7051abff",
+ "totalCount": 120,
+ "pullRequests": [
+  {
+   "number": 204,
+   "mergedAt": "2026-10-05T17:06:36Z",
+   "baseRefName": "main",
+   "mergeCommit": "3beeb77210b98aaf15a91c37f39c91ea7051abff",
+   "changedFiles": 17,
+   "additions": 1014,
+   "deletions": 3
+  },
+  {
+   "number": 203,
+   "mergedAt": "2026-10-05T17:06:18Z",
+   "baseRefName": "main",
+   "mergeCommit": "0ed913ff226d6e257dc12f863818fcae260b7c1a",
+   "changedFiles": 5,
+   "additions": 66,
+   "deletions": 3,
+   "files": [
+    {
+     "filename": ".github/workflows/ci.yml",
+     "status": "modified"
+    },
+    {
+     "filename": "README.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/OpenAI/Public/Parameters/Model.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/OpenAI/Public/Parameters/Response/ModelResponseParameter.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/OpenAI/Public/Shared/ServiceTier.swift",
+     "status": "added"
+    }
+   ]
+  },
+  {
+   "number": 200,
+   "mergedAt": "2026-09-09T21:58:52Z",
+   "baseRefName": "main",
+   "mergeCommit": "c757e0b3b00aa775f0ce41aa3d18e343990a145a",
+   "changedFiles": 3,
+   "additions": 149,
+   "deletions": 17,
+   "files": [
+    {
+     "filename": "Sources/OpenAI/Private/Networking/AsyncHTTPClientAdapter.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/OpenAI/Private/Networking/HTTPLineDecoder.swift",
+     "status": "added"
+    },
+    {
+     "filename": "Tests/OpenAITests/HTTPLineDecoderTests.swift",
+     "status": "added"
+    }
+   ]
+  },
+  {
+   "number": 199,
+   "mergedAt": "2026-09-08T05:15:34Z",
+   "baseRefName": "main",
+   "mergeCommit": "03360ef74e2eb093de6fdb38240a63c371390782",
+   "changedFiles": 5,
+   "additions": 31,
+   "deletions": 14,
+   "files": [
+    {
+     "filename": ".github/workflows/ci.yml",
+     "status": "modified"
+    },
+    {
+     "filename": "Examples/SwiftOpenAIExample/SwiftOpenAIExample/SharedUI/ChatDisplayMessageView.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Package.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/OpenAI/Private/Audio/AudioUtils.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/OpenAI/Public/ResponseModels/Response/ResponseModel.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 198,
+   "mergedAt": "2026-08-23T05:56:27Z",
+   "baseRefName": "main",
+   "mergeCommit": "b61ac3cce8018595412e5aa84275d1253645aab1",
+   "changedFiles": 2,
+   "additions": 8,
+   "deletions": 6,
+   "files": [
+    {
+     "filename": "Sources/OpenAI/Private/Networking/Endpoint.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/OpenAI/Private/Networking/HTTPClient.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 197,
+   "mergedAt": "2026-08-23T04:35:32Z",
+   "baseRefName": "main",
+   "mergeCommit": "66020388f83e3c04572db350c8a9be3ca1905ba5",
+   "changedFiles": 1,
+   "additions": 34,
+   "deletions": 23,
+   "files": [
+    {
+     "filename": "Sources/OpenAI/Private/Audio/AudioPCMPlayer.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 196,
+   "mergedAt": "2026-08-11T07:01:33Z",
+   "baseRefName": "main",
+   "mergeCommit": "15250281d2b072d27e54405fb40275c83ac354a4",
+   "changedFiles": 4,
+   "additions": 95,
+   "deletions": 16,
+   "files": [
+    {
+     "filename": "Sources/OpenAI/Private/Audio/AudioPCMPlayer.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/OpenAI/Private/Audio/MicrophonePCMSampleVendorAE.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/OpenAI/Public/Shared/AudioController.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/OpenAITests/RealtimeAudioConversionTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 195,
+   "mergedAt": "2026-07-10T18:59:37Z",
+   "baseRefName": "main",
+   "mergeCommit": "4edec2bba872d149abdb1091a8873b4c70d3b991",
+   "changedFiles": 41,
+   "additions": 2704,
+   "deletions": 484
+  },
+  {
+   "number": 194,
+   "mergedAt": "2026-06-02T21:07:56Z",
+   "baseRefName": "main",
+   "mergeCommit": "384a6ee024b0a76bc5640453c86795274dc6f7a8",
+   "changedFiles": 1,
+   "additions": 20,
+   "deletions": 1,
+   "files": [
+    {
+     "filename": "README.md",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 193,
+   "mergedAt": "2026-04-02T07:20:53Z",
+   "baseRefName": "main",
+   "mergeCommit": "bc6b84767c3a4eb9d48942b86e2417a229ef096c",
+   "changedFiles": 7,
+   "additions": 26,
+   "deletions": 8,
+   "files": [
+    {
+     "filename": "Examples/SwiftOpenAIExample/SwiftOpenAIExample/Files/AttachmentView.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Examples/SwiftOpenAIExample/SwiftOpenAIExample/ResponseAPIDemo/ResponseStreamDemoView.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Examples/SwiftOpenAIExample/SwiftOpenAIExample/SharedUI/LoadingView.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/OpenAI/Private/Audio/MicrophonePCMSampleVendorAT.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/OpenAI/Private/Realtime/OpenAIRealtimeSession.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/OpenAI/Public/ResponseModels/Realtime/OpenAIRealtimeMessage.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/OpenAI/Public/Service/OpenAIService.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 190,
+   "mergedAt": "2025-12-27T05:57:00Z",
+   "baseRefName": "main",
+   "mergeCommit": "b138a46aff9808dcd0bca423a53fa680e9ec4179",
+   "changedFiles": 2,
+   "additions": 171,
+   "deletions": 2,
+   "files": [
+    {
+     "filename": "Sources/OpenAI/Public/ResponseModels/Response/ResponseModel.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/OpenAITests/ResponseModelValidationTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 189,
+   "mergedAt": "2025-12-27T05:37:29Z",
+   "baseRefName": "main",
+   "mergeCommit": "7e43ce065a03a73f1b2ad66a10997cb745f8fa9c",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1,
+   "files": [
+    {
+     "filename": "Sources/OpenAI/Public/ResponseModels/Response/ResponseStreamEvent.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 186,
+   "mergedAt": "2025-12-09T20:48:11Z",
+   "baseRefName": "main",
+   "mergeCommit": "9bfe41fbf90bebea2e7be1c0f5c9b5177c49a489",
+   "changedFiles": 1,
+   "additions": 7,
+   "deletions": 1,
+   "files": [
+    {
+     "filename": "Sources/OpenAI/Public/Parameters/Realtime/OpenAIRealtimeSessionConfiguration.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 185,
+   "mergedAt": "2025-12-07T08:51:03Z",
+   "baseRefName": "main",
+   "mergeCommit": "0ae931f56db38049b00872071195374e6e21afc0",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 0,
+   "files": [
+    {
+     "filename": "Sources/OpenAI/Public/Parameters/ImageGen/CreateImageEditParameters.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 183,
+   "mergedAt": "2025-11-26T07:53:12Z",
+   "baseRefName": "main",
+   "mergeCommit": "77cdcb53508bfff061a2162dfa1f2afa50a2a77f",
+   "changedFiles": 4,
+   "additions": 94,
+   "deletions": 24,
+   "files": [
+    {
+     "filename": "Sources/OpenAI/Private/Audio/MicrophonePCMSampleVendorAE.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/OpenAI/Private/Realtime/OpenAIRealtimeSession.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/OpenAI/Public/Parameters/Realtime/OpenAIRealtimeSessionConfiguration.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/OpenAI/Public/ResponseModels/Realtime/OpenAIRealtimeMessage.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 181,
+   "mergedAt": "2025-11-17T07:16:38Z",
+   "baseRefName": "main",
+   "mergeCommit": "fe1bc41c9ae798b4f7bf2deaeaf29d8719adcc0c",
+   "changedFiles": 2,
+   "additions": 30,
+   "deletions": 2,
+   "files": [
+    {
+     "filename": "Sources/OpenAI/Private/Realtime/OpenAIRealtimeSession.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/OpenAI/Public/ResponseModels/Realtime/OpenAIRealtimeMessage.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 180,
+   "mergedAt": "2025-11-15T00:37:00Z",
+   "baseRefName": "main",
+   "mergeCommit": "50bedb196db87dbc7260547120a7e66f61b356f7",
+   "changedFiles": 4,
+   "additions": 93,
+   "deletions": 11,
+   "files": [
+    {
+     "filename": "Sources/OpenAI/Private/Realtime/OpenAIRealtimeSession.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/OpenAI/Public/Parameters/Realtime/OpenAIRealtimeConversationItemCreate.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/OpenAI/Public/Parameters/Realtime/OpenAIRealtimeSessionConfiguration.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/OpenAI/Public/ResponseModels/Realtime/OpenAIRealtimeMessage.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 179,
+   "mergedAt": "2025-11-14T06:25:55Z",
+   "baseRefName": "main",
+   "mergeCommit": "b56cb264958dede4dfaeb5810aa251e2a6b0b892",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1,
+   "files": [
+    {
+     "filename": "Sources/OpenAI/Azure/DefaultOpenAIAzureService.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 178,
+   "mergedAt": "2025-11-14T06:02:13Z",
+   "baseRefName": "main",
+   "mergeCommit": "77411b0aca79863a5a7717a6a6d6ef102ee9b742",
+   "changedFiles": 1,
+   "additions": 23,
+   "deletions": 3,
+   "files": [
+    {
+     "filename": "Sources/OpenAI/Public/Service/DefaultOpenAIService.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 177,
+   "mergedAt": "2025-11-12T08:40:30Z",
+   "baseRefName": "main",
+   "mergeCommit": "eacb8924052350c97080539e0c05e43ea6f41817",
+   "changedFiles": 33,
+   "additions": 2955,
+   "deletions": 37
+  },
+  {
+   "number": 176,
+   "mergedAt": "2025-10-19T05:35:38Z",
+   "baseRefName": "main",
+   "mergeCommit": "b4d47451a84976c8e709b44531dfeaaf9c979bd6",
+   "changedFiles": 6,
+   "additions": 6,
+   "deletions": 6,
+   "files": [
+    {
+     "filename": "Sources/OpenAI/Public/Parameters/Conversations/CreateConversationItemsParameter.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/OpenAI/Public/Parameters/Conversations/GetConversationItemParameter.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/OpenAI/Public/Parameters/Conversations/GetConversationItemsParameter.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/OpenAI/Public/Parameters/Response/GetInputItemsParameter.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/OpenAI/Public/Parameters/Response/GetResponseParameter.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/OpenAI/Public/Parameters/Response/ModelResponseParameter.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 173,
+   "mergedAt": "2025-10-06T05:44:45Z",
+   "baseRefName": "main",
+   "mergeCommit": "311b49266541601ac82dd55683f16ecc890a3347",
+   "changedFiles": 35,
+   "additions": 2496,
+   "deletions": 126
+  },
+  {
+   "number": 172,
+   "mergedAt": "2025-10-04T18:14:10Z",
+   "baseRefName": "main",
+   "mergeCommit": "7c89f2a4d30478092248e367d62b4538524c9834",
+   "changedFiles": 16,
+   "additions": 164,
+   "deletions": 53
+  },
+  {
+   "number": 171,
+   "mergedAt": "2025-09-30T07:46:56Z",
+   "baseRefName": "main",
+   "mergeCommit": "52404909091261a86c487ae406d615c0931fdbb9",
+   "changedFiles": 31,
+   "additions": 420,
+   "deletions": 70
+  },
+  {
+   "number": 165,
+   "mergedAt": "2025-09-25T17:21:00Z",
+   "baseRefName": "main",
+   "mergeCommit": "0a5c9ccc02a826f2d247101680e94274476f0f3c",
+   "changedFiles": 2,
+   "additions": 5,
+   "deletions": 7,
+   "files": [
+    {
+     "filename": "Sources/OpenAI/Public/ResponseModels/Response/ResponseStreamEvent.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/OpenAITests/ResponseStreamEventTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 161,
+   "mergedAt": "2025-08-12T17:25:21Z",
+   "baseRefName": "main",
+   "mergeCommit": "d026e54bc62dcd12ecead0c1277694ee09d024a5",
+   "changedFiles": 1,
+   "additions": 9,
+   "deletions": 0,
+   "files": [
+    {
+     "filename": "Sources/OpenAI/AIProxy/AIProxyCertificatePinning.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 162,
+   "mergedAt": "2025-08-10T05:54:36Z",
+   "baseRefName": "main",
+   "mergeCommit": "c71f40cbfa52aa8ba402bc637b153409112607dc",
+   "changedFiles": 1,
+   "additions": 2,
+   "deletions": 2,
+   "files": [
+    {
+     "filename": "Sources/OpenAI/Public/ResponseModels/Model/ModelObject.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 164,
+   "mergedAt": "2025-08-10T05:51:08Z",
+   "baseRefName": "main",
+   "mergeCommit": "e303587d00d926a7af4f349412e91fc5ec547484",
+   "changedFiles": 6,
+   "additions": 85,
+   "deletions": 2,
+   "files": [
+    {
+     "filename": ".gitignore",
+     "status": "modified"
+    },
+    {
+     "filename": "README.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/OpenAI/Public/Parameters/Chat/ChatCompletionParameters.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/OpenAI/Public/Parameters/Model.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/OpenAI/Public/Shared/Reasoning.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/OpenAI/Public/Shared/TextConfiguration.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 157,
+   "mergedAt": "2025-08-02T02:53:29Z",
+   "baseRefName": "main",
+   "mergeCommit": "3fba11c17ca40d7dc0a27acc848ce57851b61676",
+   "changedFiles": 1,
+   "additions": 3,
+   "deletions": 1,
+   "files": [
+    {
+     "filename": "README.md",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 158,
+   "mergedAt": "2025-08-02T02:52:54Z",
+   "baseRefName": "main",
+   "mergeCommit": "3a7eef2a65580aa6a6c67d1f525282e77d2746ec",
+   "changedFiles": 1,
+   "additions": 4,
+   "deletions": 3,
+   "files": [
+    {
+     "filename": "README.md",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 159,
+   "mergedAt": "2025-08-02T02:52:38Z",
+   "baseRefName": "main",
+   "mergeCommit": "1761c708094850dd28f2f3fc953338e1b0557b40",
+   "changedFiles": 5,
+   "additions": 1044,
+   "deletions": 11,
+   "files": [
+    {
+     "filename": "Package.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/OpenAI/Public/ResponseModels/Response/OutputItem.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/OpenAI/Public/ResponseModels/Response/ResponseStreamEvent.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/OpenAITests/OutputItemTests.swift",
+     "status": "added"
+    },
+    {
+     "filename": "Tests/OpenAITests/ResponseStreamEventTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 160,
+   "mergedAt": "2025-08-02T02:52:00Z",
+   "baseRefName": "main",
+   "mergeCommit": "b4956dbe6a2ae98085630b33a9ee5a7564af3694",
+   "changedFiles": 1,
+   "additions": 27,
+   "deletions": 9,
+   "files": [
+    {
+     "filename": "Sources/OpenAI/Public/Service/OpenAIService.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 156,
+   "mergedAt": "2025-07-07T06:24:51Z",
+   "baseRefName": "main",
+   "mergeCommit": "dc8bde59f3d76ed2f9a3ed5ca59750dba9976f61",
+   "changedFiles": 1,
+   "additions": 4,
+   "deletions": 0,
+   "files": [
+    {
+     "filename": "Sources/OpenAI/Public/Parameters/Chat/ChatCompletionParameters.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 153,
+   "mergedAt": "2025-06-20T06:04:14Z",
+   "baseRefName": "main",
+   "mergeCommit": "59d56e5e430d87d44a83d03af53aaccc67aa684a",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1
+  },
+  {
+   "number": 150,
+   "mergedAt": "2025-06-19T20:14:50Z",
+   "baseRefName": "main",
+   "mergeCommit": "0611fea13759d6790891ab4fec747038c5988837",
+   "changedFiles": 1,
+   "additions": 4,
+   "deletions": 2
+  },
+  {
+   "number": 143,
+   "mergedAt": "2025-06-17T22:00:33Z",
+   "baseRefName": "main",
+   "mergeCommit": "d2b17e535b01f964d9aae0f4c2dbc3e36573083d",
+   "changedFiles": 20,
+   "additions": 766,
+   "deletions": 189
+  },
+  {
+   "number": 149,
+   "mergedAt": "2025-06-09T17:26:16Z",
+   "baseRefName": "main",
+   "mergeCommit": "5e166832f79ee10c1319d24b9f942ecee3c0a2c7",
+   "changedFiles": 1,
+   "additions": 14,
+   "deletions": 0
+  },
+  {
+   "number": 148,
+   "mergedAt": "2025-06-07T22:22:01Z",
+   "baseRefName": "main",
+   "mergeCommit": "f44490fef0b505814ec669c577f7605d61da48f2",
+   "changedFiles": 24,
+   "additions": 4384,
+   "deletions": 100
+  },
+  {
+   "number": 141,
+   "mergedAt": "2025-05-16T04:40:56Z",
+   "baseRefName": "main",
+   "mergeCommit": "89db7258f16ea0a06ff3922ee09927b8b67c01a1",
+   "changedFiles": 159,
+   "additions": 18904,
+   "deletions": 17251
+  },
+  {
+   "number": 133,
+   "mergedAt": "2025-05-04T22:14:26Z",
+   "baseRefName": "main",
+   "mergeCommit": "81b91198a3602517cbedd3447caef5206c4e04b4",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1
+  },
+  {
+   "number": 138,
+   "mergedAt": "2025-05-04T22:13:54Z",
+   "baseRefName": "main",
+   "mergeCommit": "b9ba7de75f1e1165eb8b753eca09e411a13c639d",
+   "changedFiles": 1,
+   "additions": 16,
+   "deletions": 4
+  },
+  {
+   "number": 135,
+   "mergedAt": "2025-04-25T06:07:39Z",
+   "baseRefName": "main",
+   "mergeCommit": "a5cd2ef16eff40e5d87d350eb688dbb7724f1801",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1
+  },
+  {
+   "number": 137,
+   "mergedAt": "2025-04-25T06:03:11Z",
+   "baseRefName": "main",
+   "mergeCommit": "228fe108682dd2e5c1a761ee0a824ecc2213293b",
+   "changedFiles": 14,
+   "additions": 848,
+   "deletions": 21
+  },
+  {
+   "number": 134,
+   "mergedAt": "2025-04-14T06:35:22Z",
+   "baseRefName": "main",
+   "mergeCommit": "3e81448e4e3bf20d61065defd3a46075cf126ceb",
+   "changedFiles": 5,
+   "additions": 33,
+   "deletions": 12
+  },
+  {
+   "number": 130,
+   "mergedAt": "2025-03-17T07:07:11Z",
+   "baseRefName": "main",
+   "mergeCommit": "3f5e195781e39ebbfec512118a1e43ec65fe4367",
+   "changedFiles": 3,
+   "additions": 1064,
+   "deletions": 8
+  },
+  {
+   "number": 128,
+   "mergedAt": "2025-03-16T07:22:10Z",
+   "baseRefName": "main",
+   "mergeCommit": "0a2a810cce5613fb771ad5dac8d29ef90b785248",
+   "changedFiles": 18,
+   "additions": 2132,
+   "deletions": 6
+  },
+  {
+   "number": 127,
+   "mergedAt": "2025-03-15T22:01:01Z",
+   "baseRefName": "main",
+   "mergeCommit": "318c23c34a9bb1ebb174b30205f52ffadae5b4d4",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 21
+  },
+  {
+   "number": 126,
+   "mergedAt": "2025-03-10T22:09:07Z",
+   "baseRefName": "main",
+   "mergeCommit": "75b8f0982c7b5f209cbc3f02e4c9ccefbad12292",
+   "changedFiles": 3,
+   "additions": 17,
+   "deletions": 1
+  },
+  {
+   "number": 122,
+   "mergedAt": "2025-02-12T05:41:00Z",
+   "baseRefName": "main",
+   "mergeCommit": "8bb0ffc621b27f7cb40d49bb1166ee19862224b4",
+   "changedFiles": 9,
+   "additions": 49,
+   "deletions": 49
+  },
+  {
+   "number": 118,
+   "mergedAt": "2025-02-04T05:24:32Z",
+   "baseRefName": "main",
+   "mergeCommit": "15cd1893f3ba42e94920bc5e9b2bc954e3e86861",
+   "changedFiles": 2,
+   "additions": 10,
+   "deletions": 9
+  },
+  {
+   "number": 115,
+   "mergedAt": "2025-02-02T07:11:28Z",
+   "baseRefName": "main",
+   "mergeCommit": "e589864f644f10e5a7868174208d414f06a0d27c",
+   "changedFiles": 2,
+   "additions": 1,
+   "deletions": 2
+  },
+  {
+   "number": 114,
+   "mergedAt": "2025-02-02T07:01:44Z",
+   "baseRefName": "main",
+   "mergeCommit": "d72e7a77c3aa76a3ebfe65272a67848cced64a91",
+   "changedFiles": 3,
+   "additions": 67,
+   "deletions": 5
+  },
+  {
+   "number": 113,
+   "mergedAt": "2025-02-02T06:29:31Z",
+   "baseRefName": "main",
+   "mergeCommit": "c581d02c78ff7d4c1540144807993b2041b7d4b4",
+   "changedFiles": 1,
+   "additions": 30,
+   "deletions": 4
+  },
+  {
+   "number": 112,
+   "mergedAt": "2025-02-02T06:10:30Z",
+   "baseRefName": "main",
+   "mergeCommit": "d48aa1bcee99d07ef5a45553d24dab1b3a421eca",
+   "changedFiles": 2,
+   "additions": 68,
+   "deletions": 42
+  },
+  {
+   "number": 110,
+   "mergedAt": "2025-01-23T08:18:32Z",
+   "baseRefName": "main",
+   "mergeCommit": "6f1a8dd2e3de348291c8565e04ef2bb59c4a8a0e",
+   "changedFiles": 13,
+   "additions": 337,
+   "deletions": 231
+  },
+  {
+   "number": 106,
+   "mergedAt": "2025-01-03T19:15:43Z",
+   "baseRefName": "main",
+   "mergeCommit": "77418b0c6a5f91c6d43091eda4bb05a7d5c8e885",
+   "changedFiles": 2,
+   "additions": 3,
+   "deletions": 1
+  },
+  {
+   "number": 104,
+   "mergedAt": "2024-12-28T08:13:56Z",
+   "baseRefName": "main",
+   "mergeCommit": "25c73a4ce4bf05e1d75a3b405e677f8c022488cf",
+   "changedFiles": 3,
+   "additions": 21,
+   "deletions": 1
+  },
+  {
+   "number": 103,
+   "mergedAt": "2024-12-28T07:11:54Z",
+   "baseRefName": "main",
+   "mergeCommit": "649a8f21a4c8848ab7b317107148ee4c965d3dad",
+   "changedFiles": 1,
+   "additions": 34,
+   "deletions": 1
+  },
+  {
+   "number": 101,
+   "mergedAt": "2024-11-17T05:59:05Z",
+   "baseRefName": "main",
+   "mergeCommit": "c1be6248015fedcf6d6af4a51151bb77ed7deec8",
+   "changedFiles": 3,
+   "additions": 76,
+   "deletions": 71
+  },
+  {
+   "number": 98,
+   "mergedAt": "2024-11-12T19:16:01Z",
+   "baseRefName": "main",
+   "mergeCommit": "c3a04bb73f15b4b55e1d26131f14398f284928e1",
+   "changedFiles": 11,
+   "additions": 114,
+   "deletions": 60
+  },
+  {
+   "number": 94,
+   "mergedAt": "2024-10-18T21:43:24Z",
+   "baseRefName": "main",
+   "mergeCommit": "2b6f26c488753c4e36b781f0a26285345486079e",
+   "changedFiles": 5,
+   "additions": 249,
+   "deletions": 223
+  },
+  {
+   "number": 93,
+   "mergedAt": "2024-10-12T06:52:30Z",
+   "baseRefName": "main",
+   "mergeCommit": "2e747972f037dc3457445120a94bf4823c5076c6",
+   "changedFiles": 8,
+   "additions": 152,
+   "deletions": 4
+  },
+  {
+   "number": 92,
+   "mergedAt": "2024-10-12T05:04:12Z",
+   "baseRefName": "main",
+   "mergeCommit": "742384d8cbabebab0423835e6db90b49dd1112aa",
+   "changedFiles": 7,
+   "additions": 134,
+   "deletions": 25
+  },
+  {
+   "number": 91,
+   "mergedAt": "2024-10-12T04:27:52Z",
+   "baseRefName": "main",
+   "mergeCommit": "df427037f84440756fd350559b045a60a7e0de9c",
+   "changedFiles": 1,
+   "additions": 7,
+   "deletions": 7
+  },
+  {
+   "number": 87,
+   "mergedAt": "2024-09-28T05:41:15Z",
+   "baseRefName": "main",
+   "mergeCommit": "bc84564bd72d2adff9f9c3372dad3af827cb1d08",
+   "changedFiles": 8,
+   "additions": 58,
+   "deletions": 2
+  },
+  {
+   "number": 81,
+   "mergedAt": "2024-08-12T22:42:14Z",
+   "baseRefName": "main",
+   "mergeCommit": "073493b2a9bdcea815cfd4591ce5e8dddd598a45",
+   "changedFiles": 1,
+   "additions": 176,
+   "deletions": 0
+  },
+  {
+   "number": 80,
+   "mergedAt": "2024-08-12T07:00:19Z",
+   "baseRefName": "main",
+   "mergeCommit": "a80be0684e92919f58e86349cc8cc71b6274d5ce",
+   "changedFiles": 6,
+   "additions": 528,
+   "deletions": 19
+  },
+  {
+   "number": 79,
+   "mergedAt": "2024-08-11T07:35:53Z",
+   "baseRefName": "main",
+   "mergeCommit": "474b8c6aff245ccb51c5690b688a15fa4872224a",
+   "changedFiles": 6,
+   "additions": 308,
+   "deletions": 0
+  },
+  {
+   "number": 78,
+   "mergedAt": "2024-08-11T06:34:49Z",
+   "baseRefName": "main",
+   "mergeCommit": "d5347ba31a171949e750cb7b5759e2c5f42bf755",
+   "changedFiles": 6,
+   "additions": 164,
+   "deletions": 187
+  },
+  {
+   "number": 77,
+   "mergedAt": "2024-08-11T05:44:20Z",
+   "baseRefName": "main",
+   "mergeCommit": "855726af702f24f5ce398ab6fd32842793df918b",
+   "changedFiles": 1,
+   "additions": 18,
+   "deletions": 17
+  },
+  {
+   "number": 74,
+   "mergedAt": "2024-08-09T05:49:14Z",
+   "baseRefName": "main",
+   "mergeCommit": "91bb02f86a222be590cbb377c034f4ff2ea6ef5f",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1
+  },
+  {
+   "number": 72,
+   "mergedAt": "2024-08-08T03:24:32Z",
+   "baseRefName": "main",
+   "mergeCommit": "67f4334467301b2f4f2e13c4c0a0eb990335248b",
+   "changedFiles": 3,
+   "additions": 16,
+   "deletions": 13
+  },
+  {
+   "number": 73,
+   "mergedAt": "2024-08-08T03:24:01Z",
+   "baseRefName": "main",
+   "mergeCommit": "122c20e1fc8be4008f58856eb1ee82307df6a2ce",
+   "changedFiles": 1,
+   "additions": 4,
+   "deletions": 4
+  },
+  {
+   "number": 70,
+   "mergedAt": "2024-08-03T07:14:42Z",
+   "baseRefName": "main",
+   "mergeCommit": "e4b64050933a9111e8f74aa0e18faaced3728fde",
+   "changedFiles": 1,
+   "additions": 2,
+   "deletions": 0
+  },
+  {
+   "number": 69,
+   "mergedAt": "2024-08-03T06:58:54Z",
+   "baseRefName": "main",
+   "mergeCommit": "28073dd06e75ff5471a8372ba301e86a9d74be6f",
+   "changedFiles": 2,
+   "additions": 4,
+   "deletions": 4
+  },
+  {
+   "number": 68,
+   "mergedAt": "2024-08-03T06:49:35Z",
+   "baseRefName": "main",
+   "mergeCommit": "451576ab5638d8277853b3458ace78a28d170cd6",
+   "changedFiles": 3,
+   "additions": 2,
+   "deletions": 2
+  },
+  {
+   "number": 64,
+   "mergedAt": "2024-07-22T01:44:06Z",
+   "baseRefName": "main",
+   "mergeCommit": "392d01ea26be4f69fd2a5013df5a31f36fe80f13",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 2
+  },
+  {
+   "number": 63,
+   "mergedAt": "2024-07-21T04:43:25Z",
+   "baseRefName": "main",
+   "mergeCommit": "ca23a7ef471b764894e8ce9abf61b922b7d525c4",
+   "changedFiles": 5,
+   "additions": 112,
+   "deletions": 80
+  },
+  {
+   "number": 62,
+   "mergedAt": "2024-07-19T20:01:41Z",
+   "baseRefName": "main",
+   "mergeCommit": "e6bb9a3741a0d8679fa5a39aec38201453b28b8c",
+   "changedFiles": 1,
+   "additions": 3,
+   "deletions": 0
+  },
+  {
+   "number": 58,
+   "mergedAt": "2024-07-10T18:07:35Z",
+   "baseRefName": "main",
+   "mergeCommit": "79416a143a78f30972aa6d63d62c0af1bc68a240",
+   "changedFiles": 3,
+   "additions": 3,
+   "deletions": 3
+  },
+  {
+   "number": 55,
+   "mergedAt": "2024-06-26T19:17:05Z",
+   "baseRefName": "main",
+   "mergeCommit": "6bc5fe0f6f715f3eca4ea11b85e7f9bd5e5485ce",
+   "changedFiles": 5,
+   "additions": 96,
+   "deletions": 134
+  },
+  {
+   "number": 54,
+   "mergedAt": "2024-06-26T07:26:56Z",
+   "baseRefName": "main",
+   "mergeCommit": "adf211276ab566e371cd065a0a1c64f31366a9ba",
+   "changedFiles": 4,
+   "additions": 203,
+   "deletions": 12
+  },
+  {
+   "number": 53,
+   "mergedAt": "2024-06-25T07:06:50Z",
+   "baseRefName": "main",
+   "mergeCommit": "7a6d867d173a6fdef313187d7d07e7e09872b18f",
+   "changedFiles": 11,
+   "additions": 248,
+   "deletions": 5
+  },
+  {
+   "number": 52,
+   "mergedAt": "2024-06-25T05:12:44Z",
+   "baseRefName": "main",
+   "mergeCommit": "1c0f0461b4725fa29d7604f77cfea68ff571bc54",
+   "changedFiles": 4,
+   "additions": 112,
+   "deletions": 100
+  },
+  {
+   "number": 50,
+   "mergedAt": "2024-06-24T18:26:46Z",
+   "baseRefName": "main",
+   "mergeCommit": "2092e7344705f0c4196c7d20efa65b5be1459d5d",
+   "changedFiles": 3,
+   "additions": 41,
+   "deletions": 9
+  },
+  {
+   "number": 48,
+   "mergedAt": "2024-06-17T17:09:25Z",
+   "baseRefName": "main",
+   "mergeCommit": "3dddc14ed357a3249837e1f85d3585d13cf3162a",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1
+  },
+  {
+   "number": 47,
+   "mergedAt": "2024-06-10T18:36:20Z",
+   "baseRefName": "main",
+   "mergeCommit": "e8b912b7a38767e58ea5f4f9acc1dfadfd56124d",
+   "changedFiles": 4,
+   "additions": 18,
+   "deletions": 0
+  },
+  {
+   "number": 46,
+   "mergedAt": "2024-06-05T05:32:23Z",
+   "baseRefName": "main",
+   "mergeCommit": "cca9a9e82d925009c8460e3faf8413d1e8cd677f",
+   "changedFiles": 4,
+   "additions": 44,
+   "deletions": 9
+  },
+  {
+   "number": 44,
+   "mergedAt": "2024-06-01T05:55:37Z",
+   "baseRefName": "main",
+   "mergeCommit": "3be54cb482090a1ff0a826e811f3be3c9ca56344",
+   "changedFiles": 12,
+   "additions": 524,
+   "deletions": 30
+  },
+  {
+   "number": 43,
+   "mergedAt": "2024-06-01T05:07:29Z",
+   "baseRefName": "main",
+   "mergeCommit": "4d90fcb542101e44a6f0d09e35d6adfa0758a879",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1
+  },
+  {
+   "number": 41,
+   "mergedAt": "2024-05-29T19:53:55Z",
+   "baseRefName": "main",
+   "mergeCommit": "7821552e0e78f64ea944adc0532d2f7c05a5b763",
+   "changedFiles": 10,
+   "additions": 590,
+   "deletions": 79
+  },
+  {
+   "number": 35,
+   "mergedAt": "2024-05-14T04:18:02Z",
+   "baseRefName": "main",
+   "mergeCommit": "f0edddcfb987d4293d6b5aee5ecaecf4309313b0",
+   "changedFiles": 3,
+   "additions": 20,
+   "deletions": 5
+  },
+  {
+   "number": 34,
+   "mergedAt": "2024-05-10T04:20:39Z",
+   "baseRefName": "main",
+   "mergeCommit": "796c3f386dcd94e0e356584a5cdc56d1b7d75159",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1
+  },
+  {
+   "number": 33,
+   "mergedAt": "2024-04-30T05:04:32Z",
+   "baseRefName": "main",
+   "mergeCommit": "97a0ec78793f57de25522fa179f4ded1669903c9",
+   "changedFiles": 44,
+   "additions": 2062,
+   "deletions": 851
+  },
+  {
+   "number": 31,
+   "mergedAt": "2024-04-25T00:17:29Z",
+   "baseRefName": "main",
+   "mergeCommit": "3847516c71c5d5c4200daffb1593bc4dc0df7036",
+   "changedFiles": 3,
+   "additions": 169,
+   "deletions": 32
+  },
+  {
+   "number": 30,
+   "mergedAt": "2024-04-25T00:15:42Z",
+   "baseRefName": "main",
+   "mergeCommit": "4b8caa7b7448d6f7ef741cba95082cda5960b0b8",
+   "changedFiles": 2,
+   "additions": 8,
+   "deletions": 2
+  },
+  {
+   "number": 29,
+   "mergedAt": "2024-04-16T17:51:55Z",
+   "baseRefName": "main",
+   "mergeCommit": "3bf66a9b1af1b2e1cf6af051f198db37f8f2fbaa",
+   "changedFiles": 1,
+   "additions": 89,
+   "deletions": 7
+  },
+  {
+   "number": 28,
+   "mergedAt": "2024-04-14T07:13:45Z",
+   "baseRefName": "main",
+   "mergeCommit": "c09b9d5706b2684798d055c5f0b2597e880302fc",
+   "changedFiles": 19,
+   "additions": 298,
+   "deletions": 126
+  },
+  {
+   "number": 27,
+   "mergedAt": "2024-04-14T05:42:03Z",
+   "baseRefName": "main",
+   "mergeCommit": "d2357025882b93e4f208cece75f11a22e4018963",
+   "changedFiles": 1,
+   "additions": 9,
+   "deletions": 6
+  },
+  {
+   "number": 24,
+   "mergedAt": "2024-03-29T08:05:32Z",
+   "baseRefName": "main",
+   "mergeCommit": "7278ddbdeda4a8143402ff768c7678ea07360871",
+   "changedFiles": 4,
+   "additions": 90,
+   "deletions": 13
+  },
+  {
+   "number": 23,
+   "mergedAt": "2024-03-29T04:52:00Z",
+   "baseRefName": "main",
+   "mergeCommit": "480806c444ddabec092d2fe7def58dc4be4043c2",
+   "changedFiles": 3,
+   "additions": 4,
+   "deletions": 18
+  },
+  {
+   "number": 22,
+   "mergedAt": "2024-03-28T17:25:12Z",
+   "baseRefName": "main",
+   "mergeCommit": "5a8aad1ee365d47001e09cff2dd8c9224da34b98",
+   "changedFiles": 6,
+   "additions": 180,
+   "deletions": 1
+  },
+  {
+   "number": 20,
+   "mergedAt": "2024-03-27T17:44:55Z",
+   "baseRefName": "main",
+   "mergeCommit": "420ab0e2b73a92a4f86977e45b56ba5c47bc2eed",
+   "changedFiles": 2,
+   "additions": 789,
+   "deletions": 0
+  },
+  {
+   "number": 21,
+   "mergedAt": "2024-03-27T17:23:47Z",
+   "baseRefName": "main",
+   "mergeCommit": "ed669a75be9f242675bf3f81577633c727ca4ddd",
+   "changedFiles": 1,
+   "additions": 11,
+   "deletions": 16
+  },
+  {
+   "number": 19,
+   "mergedAt": "2024-03-24T06:12:09Z",
+   "baseRefName": "main",
+   "mergeCommit": "293685e1d04d28214955bfe266067467e82ff4ac",
+   "changedFiles": 1,
+   "additions": 4,
+   "deletions": 4
+  },
+  {
+   "number": 18,
+   "mergedAt": "2024-03-24T05:53:14Z",
+   "baseRefName": "main",
+   "mergeCommit": "3c363dc917daa8389f2f10173423b8f60ee42584",
+   "changedFiles": 3,
+   "additions": 2,
+   "deletions": 3
+  },
+  {
+   "number": 17,
+   "mergedAt": "2024-03-22T22:19:53Z",
+   "baseRefName": "main",
+   "mergeCommit": "804111d757822299cf01d835d77230b0eb6fddd5",
+   "changedFiles": 6,
+   "additions": 179,
+   "deletions": 87
+  },
+  {
+   "number": 16,
+   "mergedAt": "2024-03-22T21:44:51Z",
+   "baseRefName": "main",
+   "mergeCommit": "5900d834ba0dd37fc2828b6994ed6ed2c6a66c03",
+   "changedFiles": 3,
+   "additions": 74,
+   "deletions": 16
+  },
+  {
+   "number": 14,
+   "mergedAt": "2024-03-22T20:51:24Z",
+   "baseRefName": "main",
+   "mergeCommit": "599740680ed8b5beb2f20a0abb7cea28a49f2879",
+   "changedFiles": 22,
+   "additions": 1380,
+   "deletions": 471
+  },
+  {
+   "number": 15,
+   "mergedAt": "2024-03-21T05:09:47Z",
+   "baseRefName": "main",
+   "mergeCommit": "49f9b45127889364b8aca497b714c8d555b58d4c",
+   "changedFiles": 1,
+   "additions": 0,
+   "deletions": 0
+  },
+  {
+   "number": 13,
+   "mergedAt": "2024-03-15T05:27:54Z",
+   "baseRefName": "main",
+   "mergeCommit": "d36ead6a145107196375a3c5fa420615abf67ab9",
+   "changedFiles": 7,
+   "additions": 41,
+   "deletions": 15
+  },
+  {
+   "number": 10,
+   "mergedAt": "2024-01-24T07:05:14Z",
+   "baseRefName": "main",
+   "mergeCommit": "d26e51514c19e193638ad7faa33e6da98d8cb6bc",
+   "changedFiles": 3,
+   "additions": 11,
+   "deletions": 11
+  },
+  {
+   "number": 9,
+   "mergedAt": "2024-01-24T06:53:54Z",
+   "baseRefName": "main",
+   "mergeCommit": "1153951c12e7c4136ae526d6fbb0828b3fd16168",
+   "changedFiles": 8,
+   "additions": 687,
+   "deletions": 315
+  },
+  {
+   "number": 8,
+   "mergedAt": "2024-01-11T05:50:17Z",
+   "baseRefName": "main",
+   "mergeCommit": "4958ab1637fa92541d89fbca0048d99565791e90",
+   "changedFiles": 1,
+   "additions": 14,
+   "deletions": 0
+  },
+  {
+   "number": 6,
+   "mergedAt": "2024-01-03T19:13:51Z",
+   "baseRefName": "main",
+   "mergeCommit": "61d75396a8b967d11716bb27ed6cc10ef4818938",
+   "changedFiles": 5,
+   "additions": 49,
+   "deletions": 29
+  },
+  {
+   "number": 5,
+   "mergedAt": "2023-11-21T08:40:04Z",
+   "baseRefName": "main",
+   "mergeCommit": "69d4605707af38558ada464a1d9155eaf8095fa9",
+   "changedFiles": 3,
+   "additions": 221,
+   "deletions": 4
+  },
+  {
+   "number": 4,
+   "mergedAt": "2023-11-17T22:40:22Z",
+   "baseRefName": "main",
+   "mergeCommit": "62bb5566635c1e766331f59bb3c80e527b7338a2",
+   "changedFiles": 21,
+   "additions": 1648,
+   "deletions": 207
+  },
+  {
+   "number": 3,
+   "mergedAt": "2023-11-16T06:22:10Z",
+   "baseRefName": "main",
+   "mergeCommit": "0709a3b7337f28c70c552645de7a9fa5f5fbc32e",
+   "changedFiles": 11,
+   "additions": 576,
+   "deletions": 39
+  },
+  {
+   "number": 2,
+   "mergedAt": "2023-11-07T10:06:26Z",
+   "baseRefName": "main",
+   "mergeCommit": "b74e5e7f31904ffd6e916d20929fdb9217eb344c",
+   "changedFiles": 1,
+   "additions": 89,
+   "deletions": 1
+  },
+  {
+   "number": 1,
+   "mergedAt": "2023-11-07T08:03:54Z",
+   "baseRefName": "main",
+   "mergeCommit": "813aeea1cde70a3e86b8110ca4480d4f9c52c384",
+   "changedFiles": 10,
+   "additions": 419,
+   "deletions": 38
+  }
+ ]
+}

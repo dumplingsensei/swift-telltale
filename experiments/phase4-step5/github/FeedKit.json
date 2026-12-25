@@ -1,0 +1,1007 @@
+{
+ "package": "nmdias/FeedKit",
+ "asked": "2026-12-25T12:47:54Z",
+ "askedAgain": [],
+ "defaultBranch": "main",
+ "defaultBranchCommit": "165cd41e2eea644479b31d928660af56acd1e282",
+ "totalCount": 51,
+ "pullRequests": [
+  {
+   "number": 269,
+   "mergedAt": "2026-12-24T10:47:17Z",
+   "baseRefName": "main",
+   "mergeCommit": "165cd41e2eea644479b31d928660af56acd1e282",
+   "changedFiles": 2,
+   "additions": 72,
+   "deletions": 1,
+   "files": [
+    {
+     "filename": "Sources/FeedKit/FeedDateCoder.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/FeedKitTests/Tests/DateTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 267,
+   "mergedAt": "2026-12-03T11:44:15Z",
+   "baseRefName": "main",
+   "mergeCommit": "02a67fe6cba6aade0d430bb4d9956ed9104988ec",
+   "changedFiles": 2,
+   "additions": 21,
+   "deletions": 4,
+   "files": [
+    {
+     "filename": "Sources/XMLKit/Extensions/String + escapeCharacters.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/XMLKitTests/Tests/EscapeCharactersTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 266,
+   "mergedAt": "2026-11-22T09:38:41Z",
+   "baseRefName": "main",
+   "mergeCommit": "a0bebaedea972e243af43f69208870b44d3bfe91",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 0,
+   "files": [
+    {
+     "filename": "PERFORMANCE.md",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 265,
+   "mergedAt": "2026-11-22T09:29:47Z",
+   "baseRefName": "main",
+   "mergeCommit": "d6cf896c0eb44480160b471040dd044443fee484",
+   "changedFiles": 3,
+   "additions": 194,
+   "deletions": 12,
+   "files": [
+    {
+     "filename": "Sources/XMLKit/XMLNode.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/FeedKitTests/Tests/LargeFeedTests.swift",
+     "status": "added"
+    },
+    {
+     "filename": "Tests/XMLKitTests/Tests/XMLNodeTreeTests.swift",
+     "status": "added"
+    }
+   ]
+  },
+  {
+   "number": 262,
+   "mergedAt": "2026-10-29T09:34:14Z",
+   "baseRefName": "main",
+   "mergeCommit": "bb677fc1af44356b63911e48903fc0c7b022b578",
+   "changedFiles": 2,
+   "additions": 8,
+   "deletions": 7,
+   "files": [
+    {
+     "filename": "ARCHITECTURE_REVIEW.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/FeedKit/FeedType.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 260,
+   "mergedAt": "2026-10-26T08:25:24Z",
+   "baseRefName": "main",
+   "mergeCommit": "2e23ccd4d2455e8139e5f4b3d0273d889eb59604",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 0,
+   "files": [
+    {
+     "filename": "PERFORMANCE.md",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 259,
+   "mergedAt": "2026-10-25T13:15:51Z",
+   "baseRefName": "main",
+   "mergeCommit": "0ffb248b5c3df0a05e724544900d3ceb1a1f9e6d",
+   "changedFiles": 2,
+   "additions": 36,
+   "deletions": 35,
+   "files": [
+    {
+     "filename": ".github/workflows/ci.yml",
+     "status": "modified"
+    },
+    {
+     "filename": ".github/workflows/format.yml",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 258,
+   "mergedAt": "2026-10-25T11:58:43Z",
+   "baseRefName": "main",
+   "mergeCommit": "c1204821eb39fb1ba7fd1535dff62741c642b977",
+   "changedFiles": 1,
+   "additions": 30,
+   "deletions": 0,
+   "files": [
+    {
+     "filename": ".github/workflows/ci.yml",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 257,
+   "mergedAt": "2026-10-25T11:44:50Z",
+   "baseRefName": "main",
+   "mergeCommit": "0adb611ce86c5882d510c3fe7fd665d09f15bc4b",
+   "changedFiles": 8,
+   "additions": 104,
+   "deletions": 51,
+   "files": [
+    {
+     "filename": "Example/Example.xcodeproj/project.pbxproj",
+     "status": "modified"
+    },
+    {
+     "filename": "Example/Example/ExampleApp.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Example/Example/Models/FeedItemModel.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Example/Example/Models/FeedModel.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Example/Example/Views/AppleNewsView.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Example/Example/Views/ConcurrencyView.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Example/Example/Views/FeedItemView.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Example/Example/Views/FeedView.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 256,
+   "mergedAt": "2026-10-24T11:18:16Z",
+   "baseRefName": "main",
+   "mergeCommit": "0ff5dd209b850934063715ab4475ebbe60d2f3ab",
+   "changedFiles": 6,
+   "additions": 212,
+   "deletions": 129,
+   "files": [
+    {
+     "filename": ".github/workflows/ci.yml",
+     "status": "modified"
+    },
+    {
+     "filename": "README.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/FeedKit/Feed.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/FeedKit/FeedInitializable.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/FeedKitTests/Tests/FeedTests.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/FeedKitTests/Tests/PlatformNetworkingTests.swift",
+     "status": "added"
+    }
+   ]
+  },
+  {
+   "number": 255,
+   "mergedAt": "2026-10-24T10:06:32Z",
+   "baseRefName": "main",
+   "mergeCommit": "977c98bff0a41050a229c8dc10d08bbd86b126ae",
+   "changedFiles": 2,
+   "additions": 24,
+   "deletions": 0,
+   "files": [
+    {
+     "filename": "Sources/FeedKit/FeedDateCoder.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/FeedKitTests/Tests/DateTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 252,
+   "mergedAt": "2026-09-27T18:09:05Z",
+   "baseRefName": "main",
+   "mergeCommit": "545aba8b9357fb00ffe51483b659519d96a9d635",
+   "changedFiles": 2,
+   "additions": 6,
+   "deletions": 6,
+   "files": [
+    {
+     "filename": "PERFORMANCE.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/FeedKitTests/Tests/DateTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 251,
+   "mergedAt": "2026-09-27T17:48:32Z",
+   "baseRefName": "main",
+   "mergeCommit": "888b8e004e7c5e9f43ae1f1fd79ddc6319acec7f",
+   "changedFiles": 23,
+   "additions": 553,
+   "deletions": 407
+  },
+  {
+   "number": 245,
+   "mergedAt": "2026-09-25T17:10:01Z",
+   "baseRefName": "main",
+   "mergeCommit": "bcea27124953dc38336ed532570351da4ffa3a33",
+   "changedFiles": 2,
+   "additions": 11,
+   "deletions": 4,
+   "files": [
+    {
+     "filename": "ARCHITECTURE_REVIEW.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/FeedKit/FeedDateFormatter.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 244,
+   "mergedAt": "2026-09-25T17:01:15Z",
+   "baseRefName": "main",
+   "mergeCommit": "b564bb03ee58c1d31250e6c0cc58af0f33cc5b1c",
+   "changedFiles": 2,
+   "additions": 2,
+   "deletions": 2,
+   "files": [
+    {
+     "filename": "ARCHITECTURE_REVIEW.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XMLKit/XMLError.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 243,
+   "mergedAt": "2026-09-25T15:52:34Z",
+   "baseRefName": "main",
+   "mergeCommit": "00fa269ba4dd226f922b7d10a2fb307d6354d297",
+   "changedFiles": 16,
+   "additions": 3664,
+   "deletions": 1
+  },
+  {
+   "number": 242,
+   "mergedAt": "2026-09-25T13:52:05Z",
+   "baseRefName": "main",
+   "mergeCommit": "d2d61b5986b816cb10664003f1b08d9c2d74d3c6",
+   "changedFiles": 1,
+   "additions": 10,
+   "deletions": 0,
+   "files": [
+    {
+     "filename": "Sources/XMLKit/XMLDecoder/XMLDecoder.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 240,
+   "mergedAt": "2026-09-25T11:47:03Z",
+   "baseRefName": "main",
+   "mergeCommit": "2cff91f8cc3edaf692cbf6b678fb568686b83daf",
+   "changedFiles": 2,
+   "additions": 10,
+   "deletions": 7,
+   "files": [
+    {
+     "filename": "ARCHITECTURE_REVIEW.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/FeedKit/Feeds/JSON/JSONFeed.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 238,
+   "mergedAt": "2026-09-25T11:41:11Z",
+   "baseRefName": "main",
+   "mergeCommit": "d8773a6767d443d77a67786c1e7723dfda792a44",
+   "changedFiles": 4,
+   "additions": 6,
+   "deletions": 6,
+   "files": [
+    {
+     "filename": "ARCHITECTURE_REVIEW.md",
+     "status": "modified"
+    },
+    {
+     "filename": "README.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/FeedKit/FeedType.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/FeedKitTests/Tests/FeedTypeTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 237,
+   "mergedAt": "2026-09-25T11:22:32Z",
+   "baseRefName": "main",
+   "mergeCommit": "c63e3721f7b44dfae81a2f2d5b4468c76390eb42",
+   "changedFiles": 2,
+   "additions": 5,
+   "deletions": 5,
+   "files": [
+    {
+     "filename": "ARCHITECTURE_REVIEW.md",
+     "status": "modified"
+    },
+    {
+     "filename": "README.md",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 236,
+   "mergedAt": "2026-09-25T11:00:41Z",
+   "baseRefName": "main",
+   "mergeCommit": "6c42231852fec253ed0a9a4704438edcf5cf9e8c",
+   "changedFiles": 4,
+   "additions": 132,
+   "deletions": 7,
+   "files": [
+    {
+     "filename": "ARCHITECTURE_REVIEW.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/FeedKit/FeedNamespace.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/FeedKit/Feeds/Atom/AtomFeed.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/FeedKitTests/Tests/AtomTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 234,
+   "mergedAt": "2026-09-25T09:30:14Z",
+   "baseRefName": "main",
+   "mergeCommit": "88178e4ba99a7c4fabbc37bb1e71af24ec3db325",
+   "changedFiles": 5,
+   "additions": 255,
+   "deletions": 39,
+   "files": [
+    {
+     "filename": "ARCHITECTURE_REVIEW.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/FeedKit/Feeds/RSS/RSSFeed.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XMLKit/XMLNode.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/FeedKitTests/Tests/RSSSerializationTests.swift",
+     "status": "added"
+    },
+    {
+     "filename": "Tests/XMLKitTests/Tests/XMLNodeEscapingTests.swift",
+     "status": "added"
+    }
+   ]
+  },
+  {
+   "number": 233,
+   "mergedAt": "2026-09-24T16:04:28Z",
+   "baseRefName": "main",
+   "mergeCommit": "03e8ac25253189307b2a3b6eb53df5a42a13c0be",
+   "changedFiles": 10,
+   "additions": 543,
+   "deletions": 2,
+   "files": [
+    {
+     "filename": "Package.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Package@swift-5.9.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "README.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/FeedKit/FeedNamespace.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/FeedKit/Feeds/Atom/AtomFeedEntry.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/FeedKit/Feeds/RSS/RSSFeedItem.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/FeedKit/Namespaces/PodloveSimpleChapters/PodloveSimpleChapters.swift",
+     "status": "added"
+    },
+    {
+     "filename": "Tests/FeedKitTests/Resources/xml/AtomPodloveSimpleChapters.xml",
+     "status": "added"
+    },
+    {
+     "filename": "Tests/FeedKitTests/Resources/xml/PodloveSimpleChapters.xml",
+     "status": "added"
+    },
+    {
+     "filename": "Tests/FeedKitTests/Tests/PodloveSimpleChaptersTests.swift",
+     "status": "added"
+    }
+   ]
+  },
+  {
+   "number": 232,
+   "mergedAt": "2026-09-24T15:21:37Z",
+   "baseRefName": "main",
+   "mergeCommit": "039fecf8a7e9db8e861bc5c6cc78cd4c6087a694",
+   "changedFiles": 13,
+   "additions": 642,
+   "deletions": 12
+  },
+  {
+   "number": 231,
+   "mergedAt": "2026-09-24T13:50:33Z",
+   "baseRefName": "main",
+   "mergeCommit": "ffbc1580cb949619b374f3eef3a8a3689dd82f05",
+   "changedFiles": 10,
+   "additions": 3010,
+   "deletions": 16,
+   "files": [
+    {
+     "filename": "Package.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Package@swift-5.9.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/FeedKit/Namespaces/Podcast/Podcast.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/FeedKit/Namespaces/Podcast/PodcastAlternateEnclosure.swift",
+     "status": "added"
+    },
+    {
+     "filename": "Sources/FeedKit/Namespaces/Podcast/PodcastImage.swift",
+     "status": "added"
+    },
+    {
+     "filename": "Sources/FeedKit/Namespaces/Podcast/PodcastLiveItem.swift",
+     "status": "added"
+    },
+    {
+     "filename": "Sources/FeedKit/Namespaces/Podcast/PodcastTags.swift",
+     "status": "added"
+    },
+    {
+     "filename": "Sources/FeedKit/Namespaces/Podcast/PodcastValue.swift",
+     "status": "added"
+    },
+    {
+     "filename": "Tests/FeedKitTests/Resources/xml/Podcast.xml",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/FeedKitTests/Tests/PodcastTests.swift",
+     "status": "added"
+    }
+   ]
+  },
+  {
+   "number": 230,
+   "mergedAt": "2026-09-24T13:03:09Z",
+   "baseRefName": "main",
+   "mergeCommit": "b4bd40935c5afdec656038fe9ee923e555c4f139",
+   "changedFiles": 10,
+   "additions": 351,
+   "deletions": 2,
+   "files": [
+    {
+     "filename": "Package.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Package@swift-5.9.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "README.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/FeedKit/FeedNamespace.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/FeedKit/Feeds/Atom/AtomFeedEntry.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/FeedKit/Feeds/RSS/RSSFeedItem.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/FeedKit/Namespaces/CommentAPI/CommentAPI.swift",
+     "status": "added"
+    },
+    {
+     "filename": "Tests/FeedKitTests/Resources/xml/AtomCommentAPI.xml",
+     "status": "added"
+    },
+    {
+     "filename": "Tests/FeedKitTests/Resources/xml/CommentAPI.xml",
+     "status": "added"
+    },
+    {
+     "filename": "Tests/FeedKitTests/Tests/CommentAPITests.swift",
+     "status": "added"
+    }
+   ]
+  },
+  {
+   "number": 229,
+   "mergedAt": "2026-09-24T12:34:03Z",
+   "baseRefName": "main",
+   "mergeCommit": "c19c3598e71efd54d2a9058374c65fe258225410",
+   "changedFiles": 10,
+   "additions": 369,
+   "deletions": 2,
+   "files": [
+    {
+     "filename": "Package.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Package@swift-5.9.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "README.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/FeedKit/FeedNamespace.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/FeedKit/Feeds/Atom/AtomFeed.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/FeedKit/Feeds/RSS/RSSFeedChannel.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/FeedKit/Namespaces/FeedHistory/FeedHistory.swift",
+     "status": "added"
+    },
+    {
+     "filename": "Tests/FeedKitTests/Resources/xml/AtomFeedHistory.xml",
+     "status": "added"
+    },
+    {
+     "filename": "Tests/FeedKitTests/Resources/xml/RSSFeedHistory.xml",
+     "status": "added"
+    },
+    {
+     "filename": "Tests/FeedKitTests/Tests/FeedHistoryTests.swift",
+     "status": "added"
+    }
+   ]
+  },
+  {
+   "number": 228,
+   "mergedAt": "2026-09-24T11:27:41Z",
+   "baseRefName": "main",
+   "mergeCommit": "4c179f469007b0bc44ec1b0f51f409313a630e19",
+   "changedFiles": 18,
+   "additions": 101,
+   "deletions": 101
+  },
+  {
+   "number": 227,
+   "mergedAt": "2026-09-24T10:45:09Z",
+   "baseRefName": "main",
+   "mergeCommit": "0054c20882075a85b0328ab115a4f03fc29015ef",
+   "changedFiles": 2,
+   "additions": 45,
+   "deletions": 1,
+   "files": [
+    {
+     "filename": "Sources/XMLKit/XMLNode.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/FeedKitTests/Tests/RSSTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 224,
+   "mergedAt": "2026-08-26T11:49:21Z",
+   "baseRefName": "main",
+   "mergeCommit": "fbae69b140f6fc429cdbd3d9b06007f71f4ec1e8",
+   "changedFiles": 8,
+   "additions": 190,
+   "deletions": 5,
+   "files": [
+    {
+     "filename": "Package.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Package@swift-5.9.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/FeedKit/Feeds/JSON/JSONFeed.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/FeedKit/Feeds/JSON/JSONFeedAuthor.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/FeedKit/Feeds/JSON/JSONFeedItem.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/FeedKitTests/Resources/json/feed_v1_1.json",
+     "status": "added"
+    },
+    {
+     "filename": "Tests/FeedKitTests/Tests/JSONTests + Mocks.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/FeedKitTests/Tests/JSONTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 217,
+   "mergedAt": "2026-06-23T11:07:25Z",
+   "baseRefName": "main",
+   "mergeCommit": "60bdf369f619e89be38653f10fb9e39353f03a56",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1,
+   "files": [
+    {
+     "filename": "Sources/FeedKit/Feeds/RSS/RSSFeedChannel.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 211,
+   "mergedAt": "2026-02-05T20:19:43Z",
+   "baseRefName": "main",
+   "mergeCommit": "ccfca20f4c5e11dd2002278783929b5774cb95d5",
+   "changedFiles": 4,
+   "additions": 26,
+   "deletions": 1,
+   "files": [
+    {
+     "filename": "Sources/FeedKit/FeedNamespace.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/FeedKit/Feeds/RSS/RSSFeedItem.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/FeedKitTests/Resources/xml/RSS.xml",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/FeedKitTests/Tests/RSSTests + Mocks.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 208,
+   "mergedAt": "2026-01-20T18:41:47Z",
+   "baseRefName": "main",
+   "mergeCommit": "ffbb42b88323f475a43d6416868e9313124aaeb9",
+   "changedFiles": 3,
+   "additions": 19,
+   "deletions": 4,
+   "files": [
+    {
+     "filename": "Sources/FeedKit/Feeds/Atom/AtomFeedContent.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/FeedKitTests/Tests/AtomTests + Mocks.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/FeedKitTests/Tests/FeedTests + Mocks.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 207,
+   "mergedAt": "2026-01-20T18:40:35Z",
+   "baseRefName": "main",
+   "mergeCommit": "f90a3e80a4f1eb270aa955f55713d16db6f830b3",
+   "changedFiles": 12,
+   "additions": 268,
+   "deletions": 11
+  },
+  {
+   "number": 200,
+   "mergedAt": "2026-01-17T08:08:38Z",
+   "baseRefName": "main",
+   "mergeCommit": "cee287d9bcd50ed84a563626f2926c3a137655a5",
+   "changedFiles": 1,
+   "additions": 13,
+   "deletions": 2,
+   "files": [
+    {
+     "filename": "Sources/FeedKit/Namespaces/Podcast/Podcast.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 202,
+   "mergedAt": "2026-01-17T07:41:02Z",
+   "baseRefName": "main",
+   "mergeCommit": "af37bfbb362abd813588dab7410a3c274c781f60",
+   "changedFiles": 6,
+   "additions": 225,
+   "deletions": 2,
+   "files": [
+    {
+     "filename": "Sources/FeedKit/FeedNamespace.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/FeedKit/Feeds/RSS/RSSFeedChannel.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/FeedKit/Feeds/RSS/RSSFeedItem.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/FeedKit/Namespaces/Podcast/Podcast.swift",
+     "status": "added"
+    },
+    {
+     "filename": "Sources/FeedKit/Namespaces/Podcast/PodcastTranscript.swift",
+     "status": "added"
+    },
+    {
+     "filename": "Tests/FeedKitTests/Resources/xml/Podcast.xml",
+     "status": "added"
+    }
+   ]
+  },
+  {
+   "number": 203,
+   "mergedAt": "2026-01-17T07:38:32Z",
+   "baseRefName": "main",
+   "mergeCommit": "9ce7d561a061558b212c001b9c1f7e9e3e4f7269",
+   "changedFiles": 1,
+   "additions": 8,
+   "deletions": 8
+  },
+  {
+   "number": 189,
+   "mergedAt": "2025-06-29T08:33:54Z",
+   "baseRefName": "main",
+   "mergeCommit": "7cd3569dac2a82118eb22d8bce48d040ef0d014d",
+   "changedFiles": 1,
+   "additions": 24,
+   "deletions": 17
+  },
+  {
+   "number": 188,
+   "mergedAt": "2025-06-14T17:45:56Z",
+   "baseRefName": "main",
+   "mergeCommit": "90df99bfdcddea4f2621a98e3ee0891ced9fbb8f",
+   "changedFiles": 3,
+   "additions": 8,
+   "deletions": 8
+  },
+  {
+   "number": 187,
+   "mergedAt": "2025-06-13T13:46:40Z",
+   "baseRefName": "main",
+   "mergeCommit": "01562f23014eb6c495bdf4bd02000af3ccfdf618",
+   "changedFiles": 6,
+   "additions": 122,
+   "deletions": 6
+  },
+  {
+   "number": 184,
+   "mergedAt": "2025-05-27T16:58:54Z",
+   "baseRefName": "main",
+   "mergeCommit": "81e3c6f1f7e158a179968db183c9ee1a7af63b54",
+   "changedFiles": 1,
+   "additions": 7,
+   "deletions": 3
+  },
+  {
+   "number": 182,
+   "mergedAt": "2025-04-11T14:09:42Z",
+   "baseRefName": "main",
+   "mergeCommit": "04f36bb472c03c3fe85dee0efa2d87db91b631b3",
+   "changedFiles": 3,
+   "additions": 49,
+   "deletions": 1
+  },
+  {
+   "number": 181,
+   "mergedAt": "2025-03-16T16:07:50Z",
+   "baseRefName": "main",
+   "mergeCommit": "0a95017879cc68c72de1820e07f599f1b04509ba",
+   "changedFiles": 1,
+   "additions": 9,
+   "deletions": 1
+  },
+  {
+   "number": 180,
+   "mergedAt": "2025-03-15T20:37:04Z",
+   "baseRefName": "main",
+   "mergeCommit": "2abd79546bf862cfa24e364b30cef6f9a7b97f9e",
+   "changedFiles": 2,
+   "additions": 13,
+   "deletions": 9
+  },
+  {
+   "number": 177,
+   "mergedAt": "2025-03-12T06:52:40Z",
+   "baseRefName": "main",
+   "mergeCommit": "ecde9cd12404b74e2c8a2803b349df9a3f024ed1",
+   "changedFiles": 3,
+   "additions": 25,
+   "deletions": 2
+  },
+  {
+   "number": 168,
+   "mergedAt": "2025-01-11T11:11:27Z",
+   "baseRefName": "main",
+   "mergeCommit": "e8902788f6a44137b0907651e3a64436fd763a75",
+   "changedFiles": 1,
+   "additions": 5,
+   "deletions": 3
+  },
+  {
+   "number": 169,
+   "mergedAt": "2025-01-11T07:59:40Z",
+   "baseRefName": "main",
+   "mergeCommit": "cc9f9556836affdfd3f9b2c26dea093700bfba37",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1
+  },
+  {
+   "number": 157,
+   "mergedAt": "2024-11-10T20:07:25Z",
+   "baseRefName": "main",
+   "mergeCommit": "bf86aadc610af75fac534d12d819bc744e9f55e1",
+   "changedFiles": 1,
+   "additions": 5,
+   "deletions": 2
+  },
+  {
+   "number": 147,
+   "mergedAt": "2024-11-10T20:06:35Z",
+   "baseRefName": "main",
+   "mergeCommit": "359bb19d51a4628d9e4ec130cfec9306aefb2241",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1
+  },
+  {
+   "number": 159,
+   "mergedAt": "2024-11-10T20:04:30Z",
+   "baseRefName": "main",
+   "mergeCommit": "bc74ee4716b0f9354ae980f3aa41e8e6aba70361",
+   "changedFiles": 1,
+   "additions": 7,
+   "deletions": 2
+  },
+  {
+   "number": 167,
+   "mergedAt": "2024-11-10T19:59:27Z",
+   "baseRefName": "main",
+   "mergeCommit": "065b3800d25f8df6420bd4beb6c6779f7ad18c22",
+   "changedFiles": 3,
+   "additions": 54,
+   "deletions": 5
+  }
+ ]
+}

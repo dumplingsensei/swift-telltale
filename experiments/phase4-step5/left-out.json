@@ -1,0 +1,26 @@
+{
+ "made": "2026-12-25T12:47:57Z",
+ "rule": "experiments/phase4-step5/RULES.md, Head and base",
+ "leftOut": [
+  {
+   "package": "ldomaradzki/xcsift",
+   "pullRequest": 115,
+   "merged": "2026-12-13T17:53:30Z",
+   "mergeCommit": "b69d41b0a3541c547e13f8368a73f49eff0c658f",
+   "firstParent": "2805e229cb00aa1ae12066a8672fcfc07e48bae0",
+   "reason": "not the same change",
+   "differ": {
+    "totals": {
+     "git": [
+      166,
+      8
+     ],
+     "gitHub": [
+      172,
+      14
+     ]
+    }
+   }
+  }
+ ]
+}

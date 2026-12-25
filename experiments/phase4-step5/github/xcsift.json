@@ -1,0 +1,1376 @@
+{
+ "package": "ldomaradzki/xcsift",
+ "asked": "2026-12-25T12:47:38Z",
+ "askedAgain": [],
+ "defaultBranch": "master",
+ "defaultBranchCommit": "577f1eaa8ae1da9f7442581a417a888a9d07a78d",
+ "totalCount": 81,
+ "pullRequests": [
+  {
+   "number": 117,
+   "mergedAt": "2026-12-22T21:31:00Z",
+   "baseRefName": "master",
+   "mergeCommit": "577f1eaa8ae1da9f7442581a417a888a9d07a78d",
+   "changedFiles": 4,
+   "additions": 214,
+   "deletions": 1,
+   "files": [
+    {
+     "filename": "CLAUDE.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/LineParser.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/XCSiftCoreTests/LineParserTests.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/XCSiftCoreTests/ParsingTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 116,
+   "mergedAt": "2026-12-13T17:53:34Z",
+   "baseRefName": "master",
+   "mergeCommit": "503ed1f201ab345c77b714901a272f93e5345977",
+   "changedFiles": 3,
+   "additions": 74,
+   "deletions": 0,
+   "files": [
+    {
+     "filename": "CLAUDE.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/LineParser.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/XCSiftCoreTests/SwiftTestingFailureTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 115,
+   "mergedAt": "2026-12-13T17:53:30Z",
+   "baseRefName": "master",
+   "mergeCommit": "b69d41b0a3541c547e13f8368a73f49eff0c658f",
+   "changedFiles": 7,
+   "additions": 172,
+   "deletions": 14,
+   "files": [
+    {
+     "filename": "CLAUDE.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/LineParser.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/XcodeTestResults.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/xcsift/StreamingLineReader.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/XCSiftCoreTests/CarriageReturnTests.swift",
+     "status": "added"
+    },
+    {
+     "filename": "Tests/xcsiftTests/MCPSifterTests.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/xcsiftTests/StreamingLineReaderTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 114,
+   "mergedAt": "2026-12-13T17:53:25Z",
+   "baseRefName": "master",
+   "mergeCommit": "2805e229cb00aa1ae12066a8672fcfc07e48bae0",
+   "changedFiles": 3,
+   "additions": 83,
+   "deletions": 2,
+   "files": [
+    {
+     "filename": "CLAUDE.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/OutputParser.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/XCSiftCoreTests/ParsingTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 113,
+   "mergedAt": "2026-12-13T17:53:20Z",
+   "baseRefName": "master",
+   "mergeCommit": "a145f6bf0a13a0d55fc90585de8893e8c4e2257b",
+   "changedFiles": 9,
+   "additions": 374,
+   "deletions": 24,
+   "files": [
+    {
+     "filename": "CLAUDE.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/LineParser.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/Models.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/TrackingLineParser.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/XcodebuildSymbols.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/xcsift/MCP/BuildOutputSifter.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/xcsift/xcsift.docc/MCPProxy.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/XCSiftCoreTests/XcodebuildErrorTests.swift",
+     "status": "added"
+    },
+    {
+     "filename": "Tests/xcsiftTests/MCPSifterTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 112,
+   "mergedAt": "2026-12-13T17:53:13Z",
+   "baseRefName": "master",
+   "mergeCommit": "7ba732d340a5baec2d9ad2e2cb1dabbe21e69566",
+   "changedFiles": 8,
+   "additions": 247,
+   "deletions": 20,
+   "files": [
+    {
+     "filename": "CLAUDE.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/LineParser.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/OutputParser.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/TextLines.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/xcsift/MCP/BuildLogReference.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/xcsift/MCP/BuildOutputSifter.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/XCSiftCoreTests/EscapeSequenceTests.swift",
+     "status": "added"
+    },
+    {
+     "filename": "Tests/xcsiftTests/MCPSifterTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 111,
+   "mergedAt": "2026-12-13T17:53:09Z",
+   "baseRefName": "master",
+   "mergeCommit": "2bcee2953a096cd656362c6b805165146b6a6ae7",
+   "changedFiles": 4,
+   "additions": 120,
+   "deletions": 2,
+   "files": [
+    {
+     "filename": "CLAUDE.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/LineParser.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/OutputParser.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/XCSiftCoreTests/ParsingTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 107,
+   "mergedAt": "2026-11-11T17:17:56Z",
+   "baseRefName": "master",
+   "mergeCommit": "a4c38538a9d83c889b893db9e1b12ba780e14904",
+   "changedFiles": 2,
+   "additions": 22,
+   "deletions": 2,
+   "files": [
+    {
+     "filename": "Sources/XCSiftCore/LineParser.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/XCSiftCoreTests/LineParserTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 106,
+   "mergedAt": "2026-10-29T05:16:54Z",
+   "baseRefName": "master",
+   "mergeCommit": "a905c959ca59ca3ea0c47b9f585421455931a4e9",
+   "changedFiles": 3,
+   "additions": 187,
+   "deletions": 27,
+   "files": [
+    {
+     "filename": "CLAUDE.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/LineParser.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/XCSiftCoreTests/XcbeautifyTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 105,
+   "mergedAt": "2026-10-29T03:59:01Z",
+   "baseRefName": "master",
+   "mergeCommit": "a2c7430e3dea24420195dd0ba0db20deffdf635d",
+   "changedFiles": 7,
+   "additions": 420,
+   "deletions": 59,
+   "files": [
+    {
+     "filename": "CLAUDE.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/LineParser.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/XCBeautifySymbols.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/XcodebuildSymbols.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/xcsift/xcsift.docc/Usage.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/XCSiftCoreTests/ParsingTests.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/XCSiftCoreTests/XcbeautifyTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 104,
+   "mergedAt": "2026-10-29T03:52:56Z",
+   "baseRefName": "master",
+   "mergeCommit": "a70e781b4ea96a53d1eba1498e512c957a40a2c8",
+   "changedFiles": 8,
+   "additions": 421,
+   "deletions": 5,
+   "files": [
+    {
+     "filename": "CLAUDE.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/LineParser.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/XCBeautifySymbols.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/XcodebuildSymbols.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/xcsift/xcsift.docc/Usage.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/XCSiftCoreTests/ParsingTests.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/XCSiftCoreTests/XcbeautifyTests.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/xcsiftTests/ExitOnFailureEndToEndTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 100,
+   "mergedAt": "2026-10-26T04:38:16Z",
+   "baseRefName": "master",
+   "mergeCommit": "5e8da86c1471f6b95fcd1932e3586a1b509f7edc",
+   "changedFiles": 5,
+   "additions": 193,
+   "deletions": 24,
+   "files": [
+    {
+     "filename": "Sources/XCSiftCore/LineParser.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/Models.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/OutputParser.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/XcodebuildSymbols.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/XCSiftCoreTests/SwiftTestingFailureTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 99,
+   "mergedAt": "2026-10-26T04:13:55Z",
+   "baseRefName": "master",
+   "mergeCommit": "e917d441b4b18ce758e14b03808585e7365462fd",
+   "changedFiles": 6,
+   "additions": 304,
+   "deletions": 12,
+   "files": [
+    {
+     "filename": "Package.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/LineParser.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/XcodebuildSymbols.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/XCSiftCoreTests/Fixtures/SwiftTestingFailedOutputTestFixtures.swift",
+     "status": "added"
+    },
+    {
+     "filename": "Tests/XCSiftCoreTests/Fixtures/swift-testing-failed-output.txt",
+     "status": "added"
+    },
+    {
+     "filename": "Tests/XCSiftCoreTests/SwiftTestingFailureTests.swift",
+     "status": "added"
+    }
+   ]
+  },
+  {
+   "number": 97,
+   "mergedAt": "2026-10-16T07:15:42Z",
+   "baseRefName": "master",
+   "mergeCommit": "10edf169854920f18e43bb7e09718d220053eb01",
+   "changedFiles": 1,
+   "additions": 22,
+   "deletions": 1,
+   "files": [
+    {
+     "filename": "README.md",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 96,
+   "mergedAt": "2026-10-16T06:25:44Z",
+   "baseRefName": "master",
+   "mergeCommit": "680021389204bf33b54b0af482974d63a23cc66a",
+   "changedFiles": 7,
+   "additions": 191,
+   "deletions": 5,
+   "files": [
+    {
+     "filename": ".github/workflows/release.yml",
+     "status": "modified"
+    },
+    {
+     "filename": "CLAUDE.md",
+     "status": "modified"
+    },
+    {
+     "filename": "README.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/xcsift/xcsift.docc/GettingStarted.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/xcsift/xcsift.docc/PluginInstallation.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/xcsiftTests/PluginFilesTests.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "skills/xcsift/SKILL.md",
+     "status": "renamed",
+     "previous_filename": "plugins/codex/SKILL.md"
+    }
+   ]
+  },
+  {
+   "number": 94,
+   "mergedAt": "2026-10-13T07:54:39Z",
+   "baseRefName": "master",
+   "mergeCommit": "504b06ea2a38b116ae79678185e8802ee6ffbad5",
+   "changedFiles": 22,
+   "additions": 273,
+   "deletions": 326
+  },
+  {
+   "number": 93,
+   "mergedAt": "2026-10-13T06:36:28Z",
+   "baseRefName": "master",
+   "mergeCommit": "56bc7dfbd09c282c2763c57cdbca72d7701fa532",
+   "changedFiles": 2,
+   "additions": 27,
+   "deletions": 0,
+   "files": [
+    {
+     "filename": "Sources/XCSiftCore/LineParser.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/XCSiftCoreTests/LineParserTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 92,
+   "mergedAt": "2026-10-04T17:19:52Z",
+   "baseRefName": "master",
+   "mergeCommit": "c219e1227f8f256d0a63d2a4acafdb27b4aa507b",
+   "changedFiles": 2,
+   "additions": 56,
+   "deletions": 6,
+   "files": [
+    {
+     "filename": "Sources/XCSiftCore/LineParser.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/XCSiftCoreTests/SwiftTestingSkippedTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 91,
+   "mergedAt": "2026-10-04T17:15:34Z",
+   "baseRefName": "master",
+   "mergeCommit": "61c08d2aff08522d7a17901b3c2472c9b1cbd7e0",
+   "changedFiles": 6,
+   "additions": 416,
+   "deletions": 20,
+   "files": [
+    {
+     "filename": "Sources/XCSiftCore/LineParser.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/OutputParser.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/XcodebuildSymbols.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/xcsift/xcsift.docc/OutputFormats.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/XCSiftCoreTests/SwiftTestingSkippedTests.swift",
+     "status": "added"
+    },
+    {
+     "filename": "Tests/xcsiftTests/ExitOnFailureEndToEndTests.swift",
+     "status": "added"
+    }
+   ]
+  },
+  {
+   "number": 90,
+   "mergedAt": "2026-09-29T11:00:03Z",
+   "baseRefName": "master",
+   "mergeCommit": "9243c70e78fb9d797e03a7b9d73926dee1022857",
+   "changedFiles": 9,
+   "additions": 987,
+   "deletions": 62,
+   "files": [
+    {
+     "filename": "CLAUDE.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/LineParser.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/OutputParser.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/XcodebuildSymbols.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/xcsift/xcsift.docc/MCPProxy.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/xcsift/xcsift.docc/OutputFormats.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/xcsift/xcsift.docc/Usage.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/XCSiftCoreTests/FailedCommandTests.swift",
+     "status": "added"
+    },
+    {
+     "filename": "Tests/xcsiftTests/MCPSifterTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 89,
+   "mergedAt": "2026-09-12T17:48:54Z",
+   "baseRefName": "master",
+   "mergeCommit": "f9f1228bab78c99c16b1800e12208e7e57c875cb",
+   "changedFiles": 4,
+   "additions": 22,
+   "deletions": 22,
+   "files": [
+    {
+     "filename": ".github/workflows/ci.yml",
+     "status": "modified"
+    },
+    {
+     "filename": ".github/workflows/deploy-docc.yml",
+     "status": "modified"
+    },
+    {
+     "filename": ".github/workflows/release.yml",
+     "status": "modified"
+    },
+    {
+     "filename": "Package.resolved",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 88,
+   "mergedAt": "2026-09-12T17:25:33Z",
+   "baseRefName": "master",
+   "mergeCommit": "84f7c6bc01f7bb1cd56e20ce51f9fd440899c391",
+   "changedFiles": 36,
+   "additions": 8304,
+   "deletions": 209
+  },
+  {
+   "number": 87,
+   "mergedAt": "2026-08-28T07:50:02Z",
+   "baseRefName": "master",
+   "mergeCommit": "903f1ed7c2c2c85c5e084aa1c216017bef7941d9",
+   "changedFiles": 4,
+   "additions": 208,
+   "deletions": 3,
+   "files": [
+    {
+     "filename": "CLAUDE.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/LineParser.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/XcodebuildSymbols.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/XCSiftCoreTests/SourceContextEchoTests.swift",
+     "status": "added"
+    }
+   ]
+  },
+  {
+   "number": 86,
+   "mergedAt": "2026-08-19T05:59:42Z",
+   "baseRefName": "master",
+   "mergeCommit": "821f5b81d42e2a7862fc80e64f7daa2e5c125d1b",
+   "changedFiles": 9,
+   "additions": 165,
+   "deletions": 36,
+   "files": [
+    {
+     "filename": "CLAUDE.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/LineParser.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/OutputParser.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/XCBeautifySymbols.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/XcodebuildSymbols.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/xcsift/xcsift.docc/OutputFormats.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/XCSiftCoreTests/LineParserTests.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/XCSiftCoreTests/ParsingTests.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/XCSiftCoreTests/XcbeautifyTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 84,
+   "mergedAt": "2026-08-18T10:33:55Z",
+   "baseRefName": "master",
+   "mergeCommit": "542a6e96fa84b3b863cceb63e0ed62033a206917",
+   "changedFiles": 3,
+   "additions": 89,
+   "deletions": 7,
+   "files": [
+    {
+     "filename": "Sources/XCSiftCore/OutputParser.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/XcodebuildSymbols.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/XCSiftCoreTests/ParsingTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 82,
+   "mergedAt": "2026-08-18T06:10:24Z",
+   "baseRefName": "master",
+   "mergeCommit": "822fc485cbfe05b8a517e0015dcc57dcbb85bd9b",
+   "changedFiles": 10,
+   "additions": 330,
+   "deletions": 42,
+   "files": [
+    {
+     "filename": ".claude-plugin/marketplace.json",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/xcsift/Install/Templates/CursorTemplates.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/xcsift/Install/Templates/SharedTemplates.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/xcsift/xcsift.docc/PluginInstallation.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/xcsiftTests/PluginFilesTests.swift",
+     "status": "added"
+    },
+    {
+     "filename": "plugins/claude-code/.claude-plugin/plugin.json",
+     "status": "modified"
+    },
+    {
+     "filename": "plugins/claude-code/scripts/pre-xcsift.sh",
+     "status": "modified"
+    },
+    {
+     "filename": "plugins/claude-code/skills/xcsift/SKILL.md",
+     "status": "modified"
+    },
+    {
+     "filename": "plugins/codex/SKILL.md",
+     "status": "modified"
+    },
+    {
+     "filename": "plugins/cursor/hooks/pre-xcsift.sh",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 81,
+   "mergedAt": "2026-08-18T05:45:15Z",
+   "baseRefName": "master",
+   "mergeCommit": "4b578abfddf2d9c758586fe4d73a24f18233e693",
+   "changedFiles": 8,
+   "additions": 175,
+   "deletions": 120,
+   "files": [
+    {
+     "filename": "CLAUDE.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/LineParser.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/OutputParser.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/xcsift/main.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/xcsift/xcsift.docc/Usage.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/XCSiftCoreTests/LineParserTests.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/XCSiftCoreTests/StreamingOutputParserTests.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/xcsiftTests/StreamingLineReaderTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 79,
+   "mergedAt": "2026-08-18T05:32:43Z",
+   "baseRefName": "master",
+   "mergeCommit": "6faeeff38c4a7b1bfceaee3483cf7f843b94d232",
+   "changedFiles": 13,
+   "additions": 1407,
+   "deletions": 209
+  },
+  {
+   "number": 77,
+   "mergedAt": "2026-07-21T09:41:19Z",
+   "baseRefName": "master",
+   "mergeCommit": "72e6a56667559309e3082c7009f93c006cf5f8e9",
+   "changedFiles": 3,
+   "additions": 450,
+   "deletions": 0,
+   "files": [
+    {
+     "filename": "Sources/XCSiftCore/LineParser.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/TrackingLineParser.swift",
+     "status": "added"
+    },
+    {
+     "filename": "Tests/XCSiftCoreTests/TrackingLineParserTests.swift",
+     "status": "added"
+    }
+   ]
+  },
+  {
+   "number": 73,
+   "mergedAt": "2026-06-16T16:05:08Z",
+   "baseRefName": "master",
+   "mergeCommit": "0a4b1287bf1b698ef2bff0016ee583ed39ae6d77",
+   "changedFiles": 12,
+   "additions": 237,
+   "deletions": 25
+  },
+  {
+   "number": 74,
+   "mergedAt": "2026-06-11T16:14:33Z",
+   "baseRefName": "master",
+   "mergeCommit": "bc51b67955e609b9d7e7a90580d3af3fc9a3c33f",
+   "changedFiles": 3,
+   "additions": 93,
+   "deletions": 0,
+   "files": [
+    {
+     "filename": "Sources/XCSiftCore/LineParser.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/XcodebuildSymbols.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/XCSiftCoreTests/ParsingTests.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 71,
+   "mergedAt": "2026-05-22T05:48:27Z",
+   "baseRefName": "master",
+   "mergeCommit": "f5055d8be057c7cf8e5d0599bbb5c486a291c26b",
+   "changedFiles": 5,
+   "additions": 2077,
+   "deletions": 2108,
+   "files": [
+    {
+     "filename": "Sources/XCSiftCore/LineParser.swift",
+     "status": "added"
+    },
+    {
+     "filename": "Sources/XCSiftCore/Models.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/OutputParser.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/XCSiftCore/XcodebuildSymbols.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/XCSiftCoreTests/LineParserTests.swift",
+     "status": "added"
+    }
+   ]
+  },
+  {
+   "number": 68,
+   "mergedAt": "2026-05-12T06:08:52Z",
+   "baseRefName": "master",
+   "mergeCommit": "453a0b576507c008326ed26300e382f62c8814f3",
+   "changedFiles": 4,
+   "additions": 1099,
+   "deletions": 151
+  },
+  {
+   "number": 70,
+   "mergedAt": "2026-05-12T05:59:39Z",
+   "baseRefName": "master",
+   "mergeCommit": "e8eaa05a41a9dbe53edfadf9d178e43d74cea08b",
+   "changedFiles": 35,
+   "additions": 267,
+   "deletions": 218
+  },
+  {
+   "number": 66,
+   "mergedAt": "2026-04-05T13:06:00Z",
+   "baseRefName": "master",
+   "mergeCommit": "adab8856045f80b3198dd28372f77e0f14308b42",
+   "changedFiles": 3,
+   "additions": 197,
+   "deletions": 27
+  },
+  {
+   "number": 64,
+   "mergedAt": "2026-03-22T13:29:04Z",
+   "baseRefName": "master",
+   "mergeCommit": "c685e655aef683cab800213fef798593e35b2336",
+   "changedFiles": 3,
+   "additions": 43,
+   "deletions": 584
+  },
+  {
+   "number": 63,
+   "mergedAt": "2026-03-22T11:24:20Z",
+   "baseRefName": "master",
+   "mergeCommit": "978a96562ddc5d145a40960f4c95205fd988e437",
+   "changedFiles": 12,
+   "additions": 948,
+   "deletions": 65
+  },
+  {
+   "number": 62,
+   "mergedAt": "2026-03-14T08:32:24Z",
+   "baseRefName": "master",
+   "mergeCommit": "532bcb68bce97bd406e7d5e0924a4493a2fec1c6",
+   "changedFiles": 3,
+   "additions": 108,
+   "deletions": 0
+  },
+  {
+   "number": 60,
+   "mergedAt": "2026-03-09T15:14:38Z",
+   "baseRefName": "master",
+   "mergeCommit": "3fcb6e9e531d548495795afcd66adbd72e9008b0",
+   "changedFiles": 9,
+   "additions": 239,
+   "deletions": 152
+  },
+  {
+   "number": 58,
+   "mergedAt": "2026-02-28T17:47:08Z",
+   "baseRefName": "master",
+   "mergeCommit": "a1723d8284e91c5e92123ca8ad04c5e7fd5f22a1",
+   "changedFiles": 2,
+   "additions": 267,
+   "deletions": 0
+  },
+  {
+   "number": 57,
+   "mergedAt": "2026-02-06T14:30:14Z",
+   "baseRefName": "master",
+   "mergeCommit": "e671eb7a56316fc2944ea5fddb07762e96505563",
+   "changedFiles": 2,
+   "additions": 4,
+   "deletions": 4
+  },
+  {
+   "number": 56,
+   "mergedAt": "2026-02-04T14:14:40Z",
+   "baseRefName": "master",
+   "mergeCommit": "850fa342277d269f304800c6d2a87bd6e2374b8f",
+   "changedFiles": 2,
+   "additions": 192,
+   "deletions": 34
+  },
+  {
+   "number": 55,
+   "mergedAt": "2026-02-01T15:27:52Z",
+   "baseRefName": "master",
+   "mergeCommit": "d8b38dc5349d7029cabf47b245baacc39994731a",
+   "changedFiles": 5,
+   "additions": 99,
+   "deletions": 123
+  },
+  {
+   "number": 53,
+   "mergedAt": "2026-01-21T17:54:43Z",
+   "baseRefName": "master",
+   "mergeCommit": "ed011afc6d8293dc91c50e3aa2f4033bc6cd1229",
+   "changedFiles": 4,
+   "additions": 241,
+   "deletions": 60
+  },
+  {
+   "number": 51,
+   "mergedAt": "2026-01-21T12:54:03Z",
+   "baseRefName": "master",
+   "mergeCommit": "2505e09d90facd23f08fed714e1a270f58a0495a",
+   "changedFiles": 23,
+   "additions": 1953,
+   "deletions": 0
+  },
+  {
+   "number": 50,
+   "mergedAt": "2026-01-21T12:42:44Z",
+   "baseRefName": "master",
+   "mergeCommit": "35fedc93c065be6bc647183142e5fc15443d5bb6",
+   "changedFiles": 2,
+   "additions": 295,
+   "deletions": 3
+  },
+  {
+   "number": 48,
+   "mergedAt": "2026-01-17T12:03:40Z",
+   "baseRefName": "master",
+   "mergeCommit": "704572bed7a9dbcdd1826d85069ae0b1dd73a976",
+   "changedFiles": 5,
+   "additions": 65,
+   "deletions": 11
+  },
+  {
+   "number": 45,
+   "mergedAt": "2026-01-15T08:22:40Z",
+   "baseRefName": "master",
+   "mergeCommit": "66db735d5603f1ba9ac49674032a0f1d6e7fa118",
+   "changedFiles": 2,
+   "additions": 130,
+   "deletions": 4
+  },
+  {
+   "number": 43,
+   "mergedAt": "2026-01-09T05:39:42Z",
+   "baseRefName": "master",
+   "mergeCommit": "f1f877e0acbfd49e3afa4a1d1111bafb7d0e6033",
+   "changedFiles": 8,
+   "additions": 378,
+   "deletions": 4
+  },
+  {
+   "number": 42,
+   "mergedAt": "2025-12-28T06:33:20Z",
+   "baseRefName": "master",
+   "mergeCommit": "60d75b541b62069bbc506b6fd4816cb24b6291c5",
+   "changedFiles": 1,
+   "additions": 5,
+   "deletions": 2
+  },
+  {
+   "number": 41,
+   "mergedAt": "2025-12-26T07:22:11Z",
+   "baseRefName": "master",
+   "mergeCommit": "46cd74aa28ae6e152af1c561d4250028af164d1b",
+   "changedFiles": 1,
+   "additions": 6,
+   "deletions": 5
+  },
+  {
+   "number": 40,
+   "mergedAt": "2025-12-25T08:01:59Z",
+   "baseRefName": "master",
+   "mergeCommit": "19811c5cf73b43b8fd39b44cff263a4797138acb",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1
+  },
+  {
+   "number": 39,
+   "mergedAt": "2025-12-21T08:42:03Z",
+   "baseRefName": "master",
+   "mergeCommit": "85bc03d946401095845da2ba6178d2b991561907",
+   "changedFiles": 3,
+   "additions": 37,
+   "deletions": 5
+  },
+  {
+   "number": 38,
+   "mergedAt": "2025-12-21T08:26:55Z",
+   "baseRefName": "master",
+   "mergeCommit": "eb147ae0c74e1e7ad97ed5b177887aa109af596a",
+   "changedFiles": 7,
+   "additions": 232,
+   "deletions": 73
+  },
+  {
+   "number": 37,
+   "mergedAt": "2025-12-19T06:55:03Z",
+   "baseRefName": "master",
+   "mergeCommit": "81521570d5db0bebce2f425d727cfbf5410604ad",
+   "changedFiles": 15,
+   "additions": 1649,
+   "deletions": 25
+  },
+  {
+   "number": 36,
+   "mergedAt": "2025-12-16T15:16:08Z",
+   "baseRefName": "master",
+   "mergeCommit": "0e7f5235c20154bec0e4ee0c820bb1a521c444b6",
+   "changedFiles": 1,
+   "additions": 51,
+   "deletions": 1
+  },
+  {
+   "number": 35,
+   "mergedAt": "2025-12-16T12:20:16Z",
+   "baseRefName": "master",
+   "mergeCommit": "5c8e9a392d635e4dc9b6f1d1eaae95645a8da5a3",
+   "changedFiles": 8,
+   "additions": 399,
+   "deletions": 20
+  },
+  {
+   "number": 29,
+   "mergedAt": "2025-12-13T08:00:41Z",
+   "baseRefName": "master",
+   "mergeCommit": "24c0c54f696a04444c3502598e619280202e9289",
+   "changedFiles": 8,
+   "additions": 331,
+   "deletions": 10
+  },
+  {
+   "number": 34,
+   "mergedAt": "2025-12-11T18:28:59Z",
+   "baseRefName": "master",
+   "mergeCommit": "636a8b6c5d6c027ac3c02996384e599519f3201e",
+   "changedFiles": 6,
+   "additions": 219,
+   "deletions": 9
+  },
+  {
+   "number": 33,
+   "mergedAt": "2025-12-11T17:50:13Z",
+   "baseRefName": "master",
+   "mergeCommit": "cc7e98f83b0757391ad3c01ecf32db5308c105ed",
+   "changedFiles": 8,
+   "additions": 1264,
+   "deletions": 6
+  },
+  {
+   "number": 32,
+   "mergedAt": "2025-12-11T16:22:53Z",
+   "baseRefName": "master",
+   "mergeCommit": "8e72ee0aada097a6db3a78054dbf4b5c8729739e",
+   "changedFiles": 15,
+   "additions": 862,
+   "deletions": 109
+  },
+  {
+   "number": 31,
+   "mergedAt": "2025-12-11T06:18:40Z",
+   "baseRefName": "master",
+   "mergeCommit": "8214674984f7804467b8c90a0a83d75cfb0fd006",
+   "changedFiles": 11,
+   "additions": 694,
+   "deletions": 4
+  },
+  {
+   "number": 30,
+   "mergedAt": "2025-12-11T05:42:23Z",
+   "baseRefName": "master",
+   "mergeCommit": "736845ddafe1348c29f2acf456749ebc242a991e",
+   "changedFiles": 2,
+   "additions": 187,
+   "deletions": 1
+  },
+  {
+   "number": 28,
+   "mergedAt": "2025-12-10T18:25:44Z",
+   "baseRefName": "master",
+   "mergeCommit": "5b0b28c3d5364058673aaa96bca94be0a26f5fea",
+   "changedFiles": 7,
+   "additions": 17,
+   "deletions": 90
+  },
+  {
+   "number": 26,
+   "mergedAt": "2025-12-10T18:23:09Z",
+   "baseRefName": "master",
+   "mergeCommit": "79d296b28198ee1c661a9099f3d8ef9815f777d0",
+   "changedFiles": 8,
+   "additions": 692,
+   "deletions": 9
+  },
+  {
+   "number": 25,
+   "mergedAt": "2025-12-04T21:34:26Z",
+   "baseRefName": "master",
+   "mergeCommit": "400f858f640206a1657270a67c5be1b531f15c3e",
+   "changedFiles": 5,
+   "additions": 737,
+   "deletions": 726
+  },
+  {
+   "number": 24,
+   "mergedAt": "2025-12-04T18:47:19Z",
+   "baseRefName": "master",
+   "mergeCommit": "cb447377b47d79392de6ed21bf24a450a98f1da8",
+   "changedFiles": 12,
+   "additions": 1159,
+   "deletions": 955
+  },
+  {
+   "number": 23,
+   "mergedAt": "2025-12-02T22:18:56Z",
+   "baseRefName": "master",
+   "mergeCommit": "e895ba6a080f91cb42ef6cdc8d524feefe9de1b4",
+   "changedFiles": 4,
+   "additions": 58,
+   "deletions": 11
+  },
+  {
+   "number": 22,
+   "mergedAt": "2025-12-01T16:54:32Z",
+   "baseRefName": "master",
+   "mergeCommit": "acc7cc4251a997f02a0d8fdf0596af79674edfd9",
+   "changedFiles": 8,
+   "additions": 638,
+   "deletions": 24
+  },
+  {
+   "number": 21,
+   "mergedAt": "2025-11-29T06:55:47Z",
+   "baseRefName": "master",
+   "mergeCommit": "72609574ab367fd926fcda7b2ca69440f1147071",
+   "changedFiles": 8,
+   "additions": 155,
+   "deletions": 20
+  },
+  {
+   "number": 20,
+   "mergedAt": "2025-11-23T09:37:25Z",
+   "baseRefName": "master",
+   "mergeCommit": "6a547a23be19f43183553b42530b444d4f7e7292",
+   "changedFiles": 8,
+   "additions": 1620,
+   "deletions": 1446
+  },
+  {
+   "number": 19,
+   "mergedAt": "2025-11-13T16:29:20Z",
+   "baseRefName": "master",
+   "mergeCommit": "8cbea913d5551fe4d672d61445c63ce7ebf6e467",
+   "changedFiles": 6,
+   "additions": 700,
+   "deletions": 23
+  },
+  {
+   "number": 18,
+   "mergedAt": "2025-11-13T16:01:15Z",
+   "baseRefName": "master",
+   "mergeCommit": "a348b4f29bd0c55ef1a276ccb69aad57ddcc891a",
+   "changedFiles": 2,
+   "additions": 30,
+   "deletions": 9
+  },
+  {
+   "number": 16,
+   "mergedAt": "2025-11-10T14:58:05Z",
+   "baseRefName": "master",
+   "mergeCommit": "7ef0bdd0ba738cf4098d82b663c3f7345fb88440",
+   "changedFiles": 1,
+   "additions": 4,
+   "deletions": 4
+  },
+  {
+   "number": 15,
+   "mergedAt": "2025-11-08T13:32:01Z",
+   "baseRefName": "master",
+   "mergeCommit": "4d1a030cf4a3f9e4d5b8c7c798e11dbd9159eb13",
+   "changedFiles": 1,
+   "additions": 17,
+   "deletions": 2
+  },
+  {
+   "number": 14,
+   "mergedAt": "2025-11-07T17:09:40Z",
+   "baseRefName": "master",
+   "mergeCommit": "b0004d3e118e2e4cf1d4541aff9ab73d7120912a",
+   "changedFiles": 2,
+   "additions": 152,
+   "deletions": 0
+  },
+  {
+   "number": 13,
+   "mergedAt": "2025-11-06T21:43:11Z",
+   "baseRefName": "master",
+   "mergeCommit": "765b54c2c5be9a5cb884927e0ab63b4823d30190",
+   "changedFiles": 6,
+   "additions": 1320,
+   "deletions": 14
+  },
+  {
+   "number": 12,
+   "mergedAt": "2025-11-04T21:02:57Z",
+   "baseRefName": "master",
+   "mergeCommit": "24a3ab94978b46c119b7e5b3dd8695a6efc29ef8",
+   "changedFiles": 2,
+   "additions": 17,
+   "deletions": 4
+  },
+  {
+   "number": 11,
+   "mergedAt": "2025-11-04T18:22:44Z",
+   "baseRefName": "master",
+   "mergeCommit": "52c2e45057b5d2c2e9a26af8a6ceaf65a6a42820",
+   "changedFiles": 1,
+   "additions": 6,
+   "deletions": 6
+  },
+  {
+   "number": 10,
+   "mergedAt": "2025-10-25T18:22:58Z",
+   "baseRefName": "master",
+   "mergeCommit": "5882246fdd582e5ddefcffd4939760c46bca8da7",
+   "changedFiles": 2,
+   "additions": 1,
+   "deletions": 78
+  },
+  {
+   "number": 5,
+   "mergedAt": "2025-10-08T20:05:49Z",
+   "baseRefName": "master",
+   "mergeCommit": "f129ca2667ee6e7e2bf2cb80045dfe0bd266950e",
+   "changedFiles": 3,
+   "additions": 161,
+   "deletions": 7
+  }
+ ]
+}

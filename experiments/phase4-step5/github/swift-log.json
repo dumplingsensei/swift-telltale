@@ -1,0 +1,2965 @@
+{
+ "package": "apple/swift-log",
+ "asked": "2026-12-25T12:47:42Z",
+ "askedAgain": [],
+ "defaultBranch": "main",
+ "defaultBranchCommit": "acdb8eccda14f4f882d57983b1db6a18377d1519",
+ "totalCount": 221,
+ "pullRequests": [
+  {
+   "number": 551,
+   "mergedAt": "2026-12-09T15:29:27Z",
+   "baseRefName": "main",
+   "mergeCommit": "acdb8eccda14f4f882d57983b1db6a18377d1519",
+   "changedFiles": 2,
+   "additions": 108,
+   "deletions": 79,
+   "files": [
+    {
+     "filename": ".github/ISSUE_TEMPLATE/bug_report.md",
+     "status": "renamed",
+     "previous_filename": ".github/ISSUE_TEMPLATE.md"
+    },
+    {
+     "filename": "CONTRIBUTING.md",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 550,
+   "mergedAt": "2026-12-09T12:02:19Z",
+   "baseRefName": "main",
+   "mergeCommit": "a8e21d20ba39cdcbd148faf0ea78c7c28206449c",
+   "changedFiles": 4,
+   "additions": 4,
+   "deletions": 4,
+   "files": [
+    {
+     "filename": "Benchmarks/MaxLogLevelNone/Package.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Benchmarks/MaxLogLevelWarning/Package.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Benchmarks/NoTraits/Package.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Benchmarks/Package.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 548,
+   "mergedAt": "2026-12-04T18:01:41Z",
+   "baseRefName": "main",
+   "mergeCommit": "486d438867227ad1e41c28aa26bbf3fffa2f3fd4",
+   "changedFiles": 3,
+   "additions": 117,
+   "deletions": 4,
+   "files": [
+    {
+     "filename": "Sources/Logging/Docs.docc/Reference/StreamLogHandler.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/Logging/Handlers/StreamLogHandler.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/LoggingTests/StreamLogHandlerTest.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 549,
+   "mergedAt": "2026-12-03T16:28:10Z",
+   "baseRefName": "main",
+   "mergeCommit": "ca6d9029edea12d360014d6afa0a7390f0f509cd",
+   "changedFiles": 2,
+   "additions": 51,
+   "deletions": 3,
+   "files": [
+    {
+     "filename": "Sources/Logging/Handlers/StreamLogHandler.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/LoggingTests/StreamLogHandlerTest.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 546,
+   "mergedAt": "2026-11-24T08:54:55Z",
+   "baseRefName": "main",
+   "mergeCommit": "b8b0487e6f78f9dfb6f486472926a03ffe0c5660",
+   "changedFiles": 3,
+   "additions": 8,
+   "deletions": 8,
+   "files": [
+    {
+     "filename": ".github/workflows/main.yml",
+     "status": "modified"
+    },
+    {
+     "filename": ".github/workflows/pull_request.yml",
+     "status": "modified"
+    },
+    {
+     "filename": ".github/workflows/pull_request_label.yml",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 545,
+   "mergedAt": "2026-11-24T07:55:48Z",
+   "baseRefName": "main",
+   "mergeCommit": "b76d6dfd2bf231e4bc3fff8eba6e97c8f9f461d3",
+   "changedFiles": 1,
+   "additions": 4,
+   "deletions": 0,
+   "files": [
+    {
+     "filename": ".github/dependabot.yml",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 534,
+   "mergedAt": "2026-11-20T11:36:26Z",
+   "baseRefName": "main",
+   "mergeCommit": "82cf87d893a3e8e017e28c28849f1fe9ca0893cf",
+   "changedFiles": 7,
+   "additions": 8,
+   "deletions": 8,
+   "files": [
+    {
+     "filename": "Benchmarks/MaxLogLevelNone/Package.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Benchmarks/MaxLogLevelWarning/Package.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Benchmarks/NoTraits/Package.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Benchmarks/Package.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "CMakeLists.txt",
+     "status": "modified"
+    },
+    {
+     "filename": "Package.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "README.md",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 536,
+   "mergedAt": "2026-11-19T15:36:43Z",
+   "baseRefName": "main",
+   "mergeCommit": "47655e0c23baf5d7d5d832151bfab7ccda35f6b7",
+   "changedFiles": 49,
+   "additions": 110,
+   "deletions": 162
+  },
+  {
+   "number": 539,
+   "mergedAt": "2026-11-19T09:59:59Z",
+   "baseRefName": "main",
+   "mergeCommit": "d05c8efdaeb5caecbb67c64e9060b70c40835dcf",
+   "changedFiles": 47,
+   "additions": 92,
+   "deletions": 87
+  },
+  {
+   "number": 535,
+   "mergedAt": "2026-11-10T14:27:31Z",
+   "baseRefName": "main",
+   "mergeCommit": "34b131f794c303b62c38d19263bcf146e538da75",
+   "changedFiles": 2,
+   "additions": 26,
+   "deletions": 1,
+   "files": [
+    {
+     "filename": "Sources/Logging/Logger.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/LoggingTests/LoggingTest.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 501,
+   "mergedAt": "2026-11-03T10:14:17Z",
+   "baseRefName": "main",
+   "mergeCommit": "209524e4da0d14b3e374c50ebf98d89c62790e52",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1,
+   "files": [
+    {
+     "filename": "Sources/Logging/Docs.docc/ImplementingALogHandler.md",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 483,
+   "mergedAt": "2026-11-03T09:56:27Z",
+   "baseRefName": "main",
+   "mergeCommit": "c44b210eee596741da883b824d3d75aec919d5c9",
+   "changedFiles": 3,
+   "additions": 123,
+   "deletions": 11,
+   "files": [
+    {
+     "filename": "Sources/Logging/Docs.docc/Reference/StreamLogHandler.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/Logging/Handlers/StreamLogHandler.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/LoggingTests/StreamLogHandlerTest.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 531,
+   "mergedAt": "2026-10-26T17:39:22Z",
+   "baseRefName": "main",
+   "mergeCommit": "d0f784af9ea2bc75e557c3d2bb628a68248605f3",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1,
+   "files": [
+    {
+     "filename": ".github/workflows/pull_request.yml",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 529,
+   "mergedAt": "2026-10-22T09:30:04Z",
+   "baseRefName": "main",
+   "mergeCommit": "c9c6bb9d275ec0d95c3ad16391f3f045dc623104",
+   "changedFiles": 4,
+   "additions": 96,
+   "deletions": 2,
+   "files": [
+    {
+     "filename": "Sources/Logging/Logger.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/LoggingTests/LoggingTest.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/LoggingTests/TaskLocalLoggerTest.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/LoggingTests/TestLogger.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 528,
+   "mergedAt": "2026-10-19T17:33:55Z",
+   "baseRefName": "main",
+   "mergeCommit": "640484247551bbacd9b135fe25fe6690136aef8b",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1,
+   "files": [
+    {
+     "filename": ".github/workflows/pull_request.yml",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 527,
+   "mergedAt": "2026-10-15T14:56:55Z",
+   "baseRefName": "main",
+   "mergeCommit": "fcd893317dd04101de9e5903e5f032bbd00f25df",
+   "changedFiles": 1,
+   "additions": 2,
+   "deletions": 2,
+   "files": [
+    {
+     "filename": "Benchmarks/MaxLogLevelWarning/Thresholds/Xcode swift 6.3/MaxLogLevelWarning.notice_log_with_notice_log_level_generic.p90.json",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 525,
+   "mergedAt": "2026-10-13T13:23:03Z",
+   "baseRefName": "main",
+   "mergeCommit": "65b34175121f2b07039c9c035081a1319a897c09",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1,
+   "files": [
+    {
+     "filename": "Benchmarks/MaxLogLevelWarning/Thresholds/Xcode swift 6.4/MaxLogLevelWarning.notice_log_with_notice_log_level_generic.p90.json",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 523,
+   "mergedAt": "2026-10-13T11:03:25Z",
+   "baseRefName": "main",
+   "mergeCommit": "666b45a25293781f268177664bfe300cd1742b60",
+   "changedFiles": 2,
+   "additions": 3,
+   "deletions": 3,
+   "files": [
+    {
+     "filename": "Benchmarks/MaxLogLevelNone/Thresholds/Xcode swift 6.3/MaxLogLevelNone.critical_log_with_critical_log_level_metadata_set.p90.json",
+     "status": "modified"
+    },
+    {
+     "filename": "Benchmarks/MaxLogLevelWarning/Thresholds/Xcode swift 6.4/MaxLogLevelWarning.notice_log_with_notice_log_level_attributed_generic.p90.json",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 522,
+   "mergedAt": "2026-10-07T15:03:42Z",
+   "baseRefName": "main",
+   "mergeCommit": "4038b6a4f74a1426f47eb1dd5b4bb5628a15d597",
+   "changedFiles": 2,
+   "additions": 62,
+   "deletions": 0,
+   "files": [
+    {
+     "filename": "Sources/Logging/Handlers/MultiplexLogHandler.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/InMemoryLoggingTests/MultiplexProviderRegressionTests.swift",
+     "status": "added"
+    }
+   ]
+  },
+  {
+   "number": 520,
+   "mergedAt": "2026-10-07T09:47:40Z",
+   "baseRefName": "main",
+   "mergeCommit": "109c380c2371099eea84742cf9e6b73f3436105e",
+   "changedFiles": 2,
+   "additions": 59,
+   "deletions": 6,
+   "files": [
+    {
+     "filename": "Sources/Logging/Logger+With.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/LoggingTests/TaskLocalLoggerTest.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 518,
+   "mergedAt": "2026-10-02T16:39:24Z",
+   "baseRefName": "main",
+   "mergeCommit": "c29472f01064bb4b38de12b5b57a98b1b290e7e3",
+   "changedFiles": 7,
+   "additions": 24,
+   "deletions": 177,
+   "files": [
+    {
+     "filename": ".github/workflows/pull_request.yml",
+     "status": "modified"
+    },
+    {
+     "filename": "CMakeLists.txt",
+     "status": "modified"
+    },
+    {
+     "filename": "Package@swift-6.1.swift",
+     "status": "removed"
+    },
+    {
+     "filename": "README.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/Logging/Locks.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/Logging/Logger+With.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/Logging/Logger.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 502,
+   "mergedAt": "2026-10-01T12:43:25Z",
+   "baseRefName": "main",
+   "mergeCommit": "bca880e79987bdf3da54be458586762473ad2254",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1,
+   "files": [
+    {
+     "filename": ".github/workflows/pull_request.yml",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 517,
+   "mergedAt": "2026-10-01T11:13:55Z",
+   "baseRefName": "main",
+   "mergeCommit": "c581740960605ab96acec2ac101ad29f6d4db144",
+   "changedFiles": 25,
+   "additions": 112,
+   "deletions": 10
+  },
+  {
+   "number": 516,
+   "mergedAt": "2026-09-23T09:13:24Z",
+   "baseRefName": "main",
+   "mergeCommit": "9c9acde6dc9bffb0727cfecb7f61228bc416b33f",
+   "changedFiles": 7,
+   "additions": 115,
+   "deletions": 4,
+   "files": [
+    {
+     "filename": "Benchmarks/NoTraits/Benchmarks/NoTraitsBenchmarks/NoTraits.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Benchmarks/NoTraits/Thresholds/Xcode swift 6.3/NoTraits.debug_log_with_info_log_level_metadata_nesting_depth_1.p90.json",
+     "status": "added"
+    },
+    {
+     "filename": "Benchmarks/NoTraits/Thresholds/Xcode swift 6.3/NoTraits.debug_log_with_info_log_level_metadata_nesting_depth_1000.p90.json",
+     "status": "added"
+    },
+    {
+     "filename": "Benchmarks/NoTraits/Thresholds/Xcode swift 6.3/NoTraits.debug_log_with_info_log_level_metadata_nesting_depth_20.p90.json",
+     "status": "added"
+    },
+    {
+     "filename": "Benchmarks/NoTraits/Thresholds/Xcode swift 6.3/NoTraits.debug_log_with_info_log_level_metadata_nesting_depth_5.p90.json",
+     "status": "added"
+    },
+    {
+     "filename": "Sources/Logging/Logger.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/LoggingTests/MetadataValueTest.swift",
+     "status": "added"
+    }
+   ]
+  },
+  {
+   "number": 514,
+   "mergedAt": "2026-09-17T16:31:05Z",
+   "baseRefName": "main",
+   "mergeCommit": "cf3e828428b880c744fddb663c1bce7bf51370d9",
+   "changedFiles": 2,
+   "additions": 4,
+   "deletions": 8,
+   "files": [
+    {
+     "filename": "Package.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Package@swift-6.1.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 511,
+   "mergedAt": "2026-09-16T14:51:19Z",
+   "baseRefName": "main",
+   "mergeCommit": "3be27be29031774ca36a43348be3b189c478c349",
+   "changedFiles": 5,
+   "additions": 15,
+   "deletions": 15,
+   "files": [
+    {
+     "filename": "Benchmarks/MaxLogLevelNone/Package.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Benchmarks/MaxLogLevelWarning/Package.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Benchmarks/NoTraits/Package.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Benchmarks/Package.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "CONTRIBUTING.md",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 507,
+   "mergedAt": "2026-09-08T10:02:38Z",
+   "baseRefName": "main",
+   "mergeCommit": "9c6fb14227f55d8f711ce3847dc2f419fb0ecacb",
+   "changedFiles": 1,
+   "additions": 12,
+   "deletions": 2,
+   "files": [
+    {
+     "filename": "Sources/Logging/Handlers/StreamLogHandler.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 503,
+   "mergedAt": "2026-09-07T12:29:33Z",
+   "baseRefName": "main",
+   "mergeCommit": "53d00853e69aef84d33b97706ac723dbaccff1e7",
+   "changedFiles": 2,
+   "additions": 86,
+   "deletions": 7,
+   "files": [
+    {
+     "filename": "Sources/Logging/LogHandler.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/LoggingTests/CompatibilityTest.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 504,
+   "mergedAt": "2026-09-04T09:08:58Z",
+   "baseRefName": "main",
+   "mergeCommit": "c5ece247864fe3d206c8c68bb68b3413447c61ae",
+   "changedFiles": 1,
+   "additions": 3,
+   "deletions": 1,
+   "files": [
+    {
+     "filename": "Sources/Logging/Logger+Attributes.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 505,
+   "mergedAt": "2026-09-03T16:56:50Z",
+   "baseRefName": "main",
+   "mergeCommit": "172948a4b53703d4545e3ff30f0c99c045c59b5e",
+   "changedFiles": 2,
+   "additions": 8,
+   "deletions": 8,
+   "files": [
+    {
+     "filename": ".github/workflows/main.yml",
+     "status": "modified"
+    },
+    {
+     "filename": ".github/workflows/pull_request.yml",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 493,
+   "mergedAt": "2026-08-12T13:49:23Z",
+   "baseRefName": "main",
+   "mergeCommit": "47a917767fde0cd7f5b5dfdabbec733d2cb2dd95",
+   "changedFiles": 1,
+   "additions": 5,
+   "deletions": 0,
+   "files": [
+    {
+     "filename": "README.md",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 497,
+   "mergedAt": "2026-08-05T12:35:50Z",
+   "baseRefName": "main",
+   "mergeCommit": "f054da4c19fb6b8bd12cf250d47a1ae0db1468ea",
+   "changedFiles": 19,
+   "additions": 21,
+   "deletions": 21
+  },
+  {
+   "number": 496,
+   "mergedAt": "2026-08-04T12:02:34Z",
+   "baseRefName": "main",
+   "mergeCommit": "3ffafb9722d5d918c614feb496c8789a3b59d222",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1,
+   "files": [
+    {
+     "filename": "Sources/Logging/Locks.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 490,
+   "mergedAt": "2026-07-24T16:59:06Z",
+   "baseRefName": "main",
+   "mergeCommit": "7af2de138f5f0fddf0bd5c7e19face6944ed76af",
+   "changedFiles": 1,
+   "additions": 130,
+   "deletions": 0,
+   "files": [
+    {
+     "filename": "Sources/Logging/Docs.docc/ImplementingALogHandler.md",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 485,
+   "mergedAt": "2026-07-22T16:25:44Z",
+   "baseRefName": "main",
+   "mergeCommit": "e83726cb1573fad8a9972d68136f8f259841b25c",
+   "changedFiles": 10,
+   "additions": 300,
+   "deletions": 8,
+   "files": [
+    {
+     "filename": ".github/workflows/pull_request.yml",
+     "status": "modified"
+    },
+    {
+     "filename": "CMakeLists.txt",
+     "status": "added"
+    },
+    {
+     "filename": "Package.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Package@swift-6.1.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/CMakeLists.txt",
+     "status": "added"
+    },
+    {
+     "filename": "Sources/InMemoryLogging/CMakeLists.txt",
+     "status": "added"
+    },
+    {
+     "filename": "Sources/Logging/CMakeLists.txt",
+     "status": "added"
+    },
+    {
+     "filename": "cmake/modules/CMakeLists.txt",
+     "status": "added"
+    },
+    {
+     "filename": "cmake/modules/SwiftLogConfig.cmake.in",
+     "status": "added"
+    },
+    {
+     "filename": "cmake/modules/SwiftSupport.cmake",
+     "status": "added"
+    }
+   ]
+  },
+  {
+   "number": 486,
+   "mergedAt": "2026-07-14T17:36:31Z",
+   "baseRefName": "main",
+   "mergeCommit": "8056dbfb08ab96bf959efbdb7a6fa8be4dd8f04c",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1,
+   "files": [
+    {
+     "filename": ".github/workflows/pull_request.yml",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 480,
+   "mergedAt": "2026-06-30T09:31:36Z",
+   "baseRefName": "main",
+   "mergeCommit": "1032aed8a5c20aeb41c3dd40fc82cad623598e1b",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1,
+   "files": [
+    {
+     "filename": ".github/workflows/pull_request.yml",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 477,
+   "mergedAt": "2026-06-25T15:24:27Z",
+   "baseRefName": "main",
+   "mergeCommit": "1895d78a91cb6c0ae8d633a2a4d91670ed5a2733",
+   "changedFiles": 2,
+   "additions": 18,
+   "deletions": 7,
+   "files": [
+    {
+     "filename": "Sources/Logging/Docs.docc/Reference/StreamLogHandler.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/Logging/Handlers/StreamLogHandler.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 475,
+   "mergedAt": "2026-06-25T10:23:03Z",
+   "baseRefName": "main",
+   "mergeCommit": "8a6b9eab8446418dd712738f02789341de0934d3",
+   "changedFiles": 2,
+   "additions": 82,
+   "deletions": 0,
+   "files": [
+    {
+     "filename": "Sources/Logging/Docs.docc/BestPractices/004-TestingLogging.md",
+     "status": "added"
+    },
+    {
+     "filename": "Sources/Logging/Docs.docc/LoggingBestPractices.md",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 478,
+   "mergedAt": "2026-06-25T10:00:43Z",
+   "baseRefName": "main",
+   "mergeCommit": "c4e96785bfe44458549086909c4f125901da997c",
+   "changedFiles": 6,
+   "additions": 28,
+   "deletions": 8,
+   "files": [
+    {
+     "filename": "Sources/Logging/Docs.docc/Proposals/Proposals.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/Logging/Docs.docc/Reference/Logger-MetadataProvider.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/Logging/Docs.docc/Reference/Logger-MetadataValue.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/Logging/Docs.docc/Reference/Logger.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/Logging/Logger+With.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/Logging/Logger.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 476,
+   "mergedAt": "2026-06-24T15:51:40Z",
+   "baseRefName": "main",
+   "mergeCommit": "54ec9e35cde583443ff9373e03c1f2cb9b8cd515",
+   "changedFiles": 3,
+   "additions": 8,
+   "deletions": 2,
+   "files": [
+    {
+     "filename": "Sources/Logging/Docs.docc/Proposals/Proposals.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/Logging/Docs.docc/Proposals/SLG-0004-metadata-value-attributes.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/Logging/Docs.docc/Proposals/SLG-0006-task-local-logger.md",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 473,
+   "mergedAt": "2026-06-24T11:42:04Z",
+   "baseRefName": "main",
+   "mergeCommit": "e3b5d65fc93a7258c5839436f3fd087bc6681671",
+   "changedFiles": 3,
+   "additions": 17,
+   "deletions": 6,
+   "files": [
+    {
+     "filename": ".github/workflows/main.yml",
+     "status": "modified"
+    },
+    {
+     "filename": ".github/workflows/pull_request.yml",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/LoggingTests/LogEventTest.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 459,
+   "mergedAt": "2026-06-23T14:15:38Z",
+   "baseRefName": "main",
+   "mergeCommit": "a878e7f8f46cfc0e1125e565b5c08e7d5272dc9a",
+   "changedFiles": 29,
+   "additions": 1087,
+   "deletions": 92
+  },
+  {
+   "number": 472,
+   "mergedAt": "2026-06-22T09:15:13Z",
+   "baseRefName": "main",
+   "mergeCommit": "2c52ee25d21aee7f204b6aa76f8771447c378202",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1,
+   "files": [
+    {
+     "filename": ".github/workflows/pull_request_label.yml",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 460,
+   "mergedAt": "2026-06-11T13:47:54Z",
+   "baseRefName": "main",
+   "mergeCommit": "ca6118469893201380f29a4d67feb68bcb44fa25",
+   "changedFiles": 1,
+   "additions": 432,
+   "deletions": 0,
+   "files": [
+    {
+     "filename": "Sources/Logging/Docs.docc/Proposals/SLG-0006-task-local-logger.md",
+     "status": "added"
+    }
+   ]
+  },
+  {
+   "number": 471,
+   "mergedAt": "2026-06-09T15:01:26Z",
+   "baseRefName": "main",
+   "mergeCommit": "92448c359f00ebe36ae97d3bd9086f13c7692b5a",
+   "changedFiles": 2,
+   "additions": 116,
+   "deletions": 0,
+   "files": [
+    {
+     "filename": "Sources/Logging/Logger+Attributes.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/LoggingTests/MetadataValueInterpolationTest.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 469,
+   "mergedAt": "2026-05-28T12:35:15Z",
+   "baseRefName": "main",
+   "mergeCommit": "2aed77ae5ec9a86d8fe42c12275e4c2653a286ee",
+   "changedFiles": 2,
+   "additions": 387,
+   "deletions": 33,
+   "files": [
+    {
+     "filename": "Sources/Logging/Logger+Attributes.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/LoggingTests/MetadataValueInterpolationTest.swift",
+     "status": "added"
+    }
+   ]
+  },
+  {
+   "number": 453,
+   "mergedAt": "2026-05-22T15:06:58Z",
+   "baseRefName": "main",
+   "mergeCommit": "7dc6101ae4dbe95cd3bc9cebad3b7cf8e49a7a63",
+   "changedFiles": 33,
+   "additions": 1347,
+   "deletions": 102
+  },
+  {
+   "number": 466,
+   "mergedAt": "2026-05-21T14:21:32Z",
+   "baseRefName": "main",
+   "mergeCommit": "a012e0ad8a8a72de92b0e008c81a9b793f70e73a",
+   "changedFiles": 4,
+   "additions": 4,
+   "deletions": 50,
+   "files": [
+    {
+     "filename": ".github/workflows/main.yml",
+     "status": "modified"
+    },
+    {
+     "filename": ".github/workflows/pull_request.yml",
+     "status": "modified"
+    },
+    {
+     "filename": "Benchmarks/NoTraits/Thresholds/Xcode swift 6.2/NoTraits.debug_log_with_error_log_level_generic.p90.json",
+     "status": "removed"
+    },
+    {
+     "filename": "Benchmarks/NoTraits/Thresholds/Xcode swift 6.2/NoTraits.error_log_with_error_log_level_generic.p90.json",
+     "status": "removed"
+    }
+   ]
+  },
+  {
+   "number": 465,
+   "mergedAt": "2026-05-21T12:55:41Z",
+   "baseRefName": "main",
+   "mergeCommit": "1069d31898fad2304edbdb9ddf30ddd6b3bcfb96",
+   "changedFiles": 15,
+   "additions": 132,
+   "deletions": 4
+  },
+  {
+   "number": 461,
+   "mergedAt": "2026-05-19T11:40:05Z",
+   "baseRefName": "main",
+   "mergeCommit": "3061a62b6d0cfed7c11b5b019fd81443a0beb172",
+   "changedFiles": 11,
+   "additions": 13,
+   "deletions": 13
+  },
+  {
+   "number": 457,
+   "mergedAt": "2026-05-15T09:42:48Z",
+   "baseRefName": "main",
+   "mergeCommit": "184c73762fc180b3138e5320adae67ee738b5625",
+   "changedFiles": 2,
+   "additions": 6,
+   "deletions": 14,
+   "files": [
+    {
+     "filename": ".github/workflows/main.yml",
+     "status": "modified"
+    },
+    {
+     "filename": ".github/workflows/pull_request.yml",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 440,
+   "mergedAt": "2026-05-13T13:38:58Z",
+   "baseRefName": "main",
+   "mergeCommit": "eca81998f52d757e22b3bfbff650025091453bc0",
+   "changedFiles": 2,
+   "additions": 507,
+   "deletions": 467,
+   "files": [
+    {
+     "filename": "Sources/Logging/Docs.docc/Proposals/SLG-0004-metadata-value-attributes.md",
+     "status": "added"
+    },
+    {
+     "filename": "Sources/Logging/Docs.docc/Proposals/SLG-0004-metadata-values-privacy-attributes.md",
+     "status": "removed"
+    }
+   ]
+  },
+  {
+   "number": 454,
+   "mergedAt": "2026-05-01T13:04:07Z",
+   "baseRefName": "main",
+   "mergeCommit": "ac3646e5e0cc783fdb39a70971fac1e37b19202b",
+   "changedFiles": 2,
+   "additions": 4,
+   "deletions": 0,
+   "files": [
+    {
+     "filename": ".github/workflows/main.yml",
+     "status": "modified"
+    },
+    {
+     "filename": ".github/workflows/pull_request.yml",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 451,
+   "mergedAt": "2026-04-28T15:51:20Z",
+   "baseRefName": "main",
+   "mergeCommit": "5c348a629ce8f04e7dbbd2b27d6ef330fa15cd7b",
+   "changedFiles": 9,
+   "additions": 16,
+   "deletions": 99,
+   "files": [
+    {
+     "filename": ".licenseignore",
+     "status": "modified"
+    },
+    {
+     "filename": ".mailmap",
+     "status": "removed"
+    },
+    {
+     "filename": "CODE_OF_CONDUCT.md",
+     "status": "removed"
+    },
+    {
+     "filename": "CONTRIBUTING.md",
+     "status": "modified"
+    },
+    {
+     "filename": "CONTRIBUTORS.txt",
+     "status": "removed"
+    },
+    {
+     "filename": "Package.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Package@swift-6.1.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "README.md",
+     "status": "modified"
+    },
+    {
+     "filename": "dev/git.commit.template",
+     "status": "removed"
+    }
+   ]
+  },
+  {
+   "number": 449,
+   "mergedAt": "2026-04-27T10:42:58Z",
+   "baseRefName": "main",
+   "mergeCommit": "deae26e91aae13fdf879679e8b37bfaf0427d317",
+   "changedFiles": 1,
+   "additions": 76,
+   "deletions": 0,
+   "files": [
+    {
+     "filename": "Tests/LoggingTests/SwiftLogNoOpLogHandlerTest.swift",
+     "status": "added"
+    }
+   ]
+  },
+  {
+   "number": 448,
+   "mergedAt": "2026-04-17T15:00:19Z",
+   "baseRefName": "main",
+   "mergeCommit": "1fe83fbfe9a709d9572e7fd5785016a54ff36c6b",
+   "changedFiles": 1,
+   "additions": 2,
+   "deletions": 0,
+   "files": [
+    {
+     "filename": ".github/dependabot.yml",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 447,
+   "mergedAt": "2026-04-17T10:36:35Z",
+   "baseRefName": "main",
+   "mergeCommit": "41592e45e167db0e7c89d3ec4a2d3fb98ef1c1a0",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1,
+   "files": [
+    {
+     "filename": ".github/workflows/pull_request.yml",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 446,
+   "mergedAt": "2026-04-17T10:01:47Z",
+   "baseRefName": "main",
+   "mergeCommit": "83b6d96b19c95e78a91592800fda64ae87efe6d8",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1,
+   "files": [
+    {
+     "filename": ".github/dependabot.yml",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 444,
+   "mergedAt": "2026-04-17T09:49:50Z",
+   "baseRefName": "main",
+   "mergeCommit": "25598b609a1ab6ca3a99869196d8aa9af5024429",
+   "changedFiles": 8,
+   "additions": 1312,
+   "deletions": 1238,
+   "files": [
+    {
+     "filename": "Sources/Logging/Handlers/MultiplexLogHandler.swift",
+     "status": "added"
+    },
+    {
+     "filename": "Sources/Logging/Handlers/StreamLogHandler.swift",
+     "status": "added"
+    },
+    {
+     "filename": "Sources/Logging/Handlers/SwiftLogNoOpLogHandler.swift",
+     "status": "added"
+    },
+    {
+     "filename": "Sources/Logging/Logger.swift",
+     "status": "renamed",
+     "previous_filename": "Sources/Logging/Logging.swift"
+    },
+    {
+     "filename": "Sources/Logging/LoggingSystem.swift",
+     "status": "added"
+    },
+    {
+     "filename": "Tests/LoggingTests/LoggingTest.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/LoggingTests/StreamLogHandlerTest.swift",
+     "status": "added"
+    },
+    {
+     "filename": "Tests/LoggingTests/TestLogger.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 445,
+   "mergedAt": "2026-04-17T08:12:32Z",
+   "baseRefName": "main",
+   "mergeCommit": "8ba97a9cf5614fbbe0bfd7756f68a0851a8a9403",
+   "changedFiles": 9,
+   "additions": 52,
+   "deletions": 47,
+   "files": [
+    {
+     "filename": "Sources/Logging/Docs.docc/ImplementingALogHandler.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/Logging/Docs.docc/Reference/LogEvent.md",
+     "status": "added"
+    },
+    {
+     "filename": "Sources/Logging/Docs.docc/Reference/LogHandler.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/Logging/Docs.docc/Reference/Logger.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/Logging/Docs.docc/Reference/MultiplexLogHandler.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/Logging/Docs.docc/Reference/StreamLogHandler.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/Logging/Docs.docc/Reference/SwiftLogNoOpLogHandler.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/Logging/Docs.docc/index.md",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/Logging/LogHandler.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 425,
+   "mergedAt": "2026-04-14T13:03:57Z",
+   "baseRefName": "main",
+   "mergeCommit": "5073617dac96330a486245e4c0179cb0a6fd2256",
+   "changedFiles": 14,
+   "additions": 648,
+   "deletions": 34
+  },
+  {
+   "number": 437,
+   "mergedAt": "2026-04-13T13:50:10Z",
+   "baseRefName": "main",
+   "mergeCommit": "6f3fbace6629c8fcabcd56d211501e92e1919a94",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1,
+   "files": [
+    {
+     "filename": ".github/workflows/pull_request.yml",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 438,
+   "mergedAt": "2026-04-09T08:35:49Z",
+   "baseRefName": "main",
+   "mergeCommit": "41f6c727079ffc212b6b93e1e624136986e294ae",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1,
+   "files": [
+    {
+     "filename": "Sources/Logging/Docs.docc/Proposals/SLG-0005-log-event-LogHandler-API.md",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 436,
+   "mergedAt": "2026-04-08T13:52:39Z",
+   "baseRefName": "main",
+   "mergeCommit": "bffceaf778f394bab5b994e8cdba09da31deac99",
+   "changedFiles": 5,
+   "additions": 2,
+   "deletions": 71,
+   "files": [
+    {
+     "filename": ".github/workflows/main.yml",
+     "status": "modified"
+    },
+    {
+     "filename": ".github/workflows/pull_request.yml",
+     "status": "modified"
+    },
+    {
+     "filename": "Benchmarks/NoTraits/Package.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Benchmarks/Package.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Package@swift-6.0.swift",
+     "status": "removed"
+    }
+   ]
+  },
+  {
+   "number": 416,
+   "mergedAt": "2026-04-02T16:10:44Z",
+   "baseRefName": "main",
+   "mergeCommit": "6558438e46dfc6bfeb092b653232dbf864e695fd",
+   "changedFiles": 1,
+   "additions": 467,
+   "deletions": 0,
+   "files": [
+    {
+     "filename": "Sources/Logging/Docs.docc/Proposals/SLG-0004-metadata-values-privacy-attributes.md",
+     "status": "added"
+    }
+   ]
+  },
+  {
+   "number": 435,
+   "mergedAt": "2026-04-01T13:18:24Z",
+   "baseRefName": "main",
+   "mergeCommit": "7c04f86fbad6fa1cd1872595549406510186b223",
+   "changedFiles": 2,
+   "additions": 8,
+   "deletions": 0,
+   "files": [
+    {
+     "filename": ".github/workflows/main.yml",
+     "status": "modified"
+    },
+    {
+     "filename": ".github/workflows/pull_request.yml",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 434,
+   "mergedAt": "2026-03-31T11:06:47Z",
+   "baseRefName": "main",
+   "mergeCommit": "8c0f217f01000dd30f60d6e536569ad4e74291f9",
+   "changedFiles": 2,
+   "additions": 17,
+   "deletions": 0,
+   "files": [
+    {
+     "filename": ".github/workflows/auto-release.yml",
+     "status": "added"
+    },
+    {
+     "filename": "CONTRIBUTING.md",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 433,
+   "mergedAt": "2026-03-27T13:27:11Z",
+   "baseRefName": "main",
+   "mergeCommit": "f4f84c9f264fc585d2988e1c9fa8c70e80da1662",
+   "changedFiles": 2,
+   "additions": 174,
+   "deletions": 53,
+   "files": [
+    {
+     "filename": "Sources/Logging/Logging.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/LoggingTests/LoggingTest.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 423,
+   "mergedAt": "2026-03-27T13:13:05Z",
+   "baseRefName": "main",
+   "mergeCommit": "1f38a59922ca4279899142dce5bc489105322c37",
+   "changedFiles": 16,
+   "additions": 579,
+   "deletions": 198
+  },
+  {
+   "number": 430,
+   "mergedAt": "2026-03-24T11:29:04Z",
+   "baseRefName": "main",
+   "mergeCommit": "39e14910f60ab26cdd87b43d7a05a56dfed2b727",
+   "changedFiles": 1,
+   "additions": 5,
+   "deletions": 5,
+   "files": [
+    {
+     "filename": ".github/workflows/main.yml",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 429,
+   "mergedAt": "2026-03-20T22:06:35Z",
+   "baseRefName": "main",
+   "mergeCommit": "63ee499927ee98651e882f0149420e56d728156c",
+   "changedFiles": 1,
+   "additions": 14,
+   "deletions": 1,
+   "files": [
+    {
+     "filename": ".github/workflows/main.yml",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 424,
+   "mergedAt": "2026-03-20T12:16:20Z",
+   "baseRefName": "main",
+   "mergeCommit": "c9ceb519e7f61a284e1a6efec19eff4ca045ea63",
+   "changedFiles": 1,
+   "additions": 180,
+   "deletions": 0,
+   "files": [
+    {
+     "filename": "Sources/Logging/Docs.docc/Proposals/SLG-0005-log-event-LogHandler-API.md",
+     "status": "added"
+    }
+   ]
+  },
+  {
+   "number": 428,
+   "mergedAt": "2026-03-13T19:46:39Z",
+   "baseRefName": "main",
+   "mergeCommit": "154acdf7d45e63427310b2b31448afdb956b3966",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1,
+   "files": [
+    {
+     "filename": ".github/workflows/pull_request.yml",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 419,
+   "mergedAt": "2026-03-12T12:19:27Z",
+   "baseRefName": "main",
+   "mergeCommit": "b93451412bb97298ee68ca6ee910e6520a6b9684",
+   "changedFiles": 1,
+   "additions": 98,
+   "deletions": 89,
+   "files": [
+    {
+     "filename": "Sources/Logging/Docs.docc/Proposals/SLG-0003.md",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 426,
+   "mergedAt": "2026-03-12T11:00:27Z",
+   "baseRefName": "main",
+   "mergeCommit": "c5f42781c47aae6dddbb2b9e94656aeedab4ceea",
+   "changedFiles": 1,
+   "additions": 0,
+   "deletions": 43,
+   "files": [
+    {
+     "filename": "SECURITY.md",
+     "status": "removed"
+    }
+   ]
+  },
+  {
+   "number": 417,
+   "mergedAt": "2026-02-18T10:01:24Z",
+   "baseRefName": "main",
+   "mergeCommit": "4f1022c5cd566f78b360766360ff5743f3d59708",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1,
+   "files": [
+    {
+     "filename": "Benchmarks/MaxLogLevelWarning/Package.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 415,
+   "mergedAt": "2026-02-17T18:51:50Z",
+   "baseRefName": "main",
+   "mergeCommit": "f22537f94d2f14a232f3f5a919e307fd8bac18db",
+   "changedFiles": 2,
+   "additions": 0,
+   "deletions": 27,
+   "files": [
+    {
+     "filename": ".github/workflows/main.yml",
+     "status": "modified"
+    },
+    {
+     "filename": ".github/workflows/pull_request.yml",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 412,
+   "mergedAt": "2026-02-17T18:16:30Z",
+   "baseRefName": "main",
+   "mergeCommit": "185a56a48849d27a5bc8bb9a93b6650fb9558c79",
+   "changedFiles": 4,
+   "additions": 9,
+   "deletions": 3,
+   "files": [
+    {
+     "filename": ".github/dependabot.yml",
+     "status": "added"
+    },
+    {
+     "filename": ".github/workflows/pull_request.yml",
+     "status": "modified"
+    },
+    {
+     "filename": "Benchmarks/MaxLogLevelWarning/Package.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Benchmarks/Package.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 411,
+   "mergedAt": "2026-02-16T17:22:18Z",
+   "baseRefName": "main",
+   "mergeCommit": "bbd81b6725ae874c69e9b8c8804d462356b55523",
+   "changedFiles": 3,
+   "additions": 1,
+   "deletions": 7,
+   "files": [
+    {
+     "filename": "Package.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Package@swift-6.0.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Package@swift-6.1.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 408,
+   "mergedAt": "2026-02-12T12:51:03Z",
+   "baseRefName": "main",
+   "mergeCommit": "8fb4e7147d24498c94ef5b8a55b26f709ccd981f",
+   "changedFiles": 2,
+   "additions": 88,
+   "deletions": 8,
+   "files": [
+    {
+     "filename": "Sources/Logging/Locks.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/LoggingTests/LockTest.swift",
+     "status": "added"
+    }
+   ]
+  },
+  {
+   "number": 405,
+   "mergedAt": "2026-02-02T16:30:32Z",
+   "baseRefName": "main",
+   "mergeCommit": "d5dbc04d530c510eb4e9072c4958c511e612b2b1",
+   "changedFiles": 1,
+   "additions": 407,
+   "deletions": 0,
+   "files": [
+    {
+     "filename": "Sources/Logging/Docs.docc/Proposals/SLG-0003.md",
+     "status": "added"
+    }
+   ]
+  },
+  {
+   "number": 401,
+   "mergedAt": "2026-01-30T07:58:47Z",
+   "baseRefName": "main",
+   "mergeCommit": "47ef0ec6a4355b57201a3f0e0bc83c63b1d288cb",
+   "changedFiles": 8,
+   "additions": 151,
+   "deletions": 66,
+   "files": [
+    {
+     "filename": "Package.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Package@swift-6.0.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Package@swift-6.1.swift",
+     "status": "added"
+    },
+    {
+     "filename": "Sources/InMemoryLogging/InMemoryLogHandler.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/Logging/Logging.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/LoggingTests/LoggingTest.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/LoggingTests/MetadataProviderTest.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/LoggingTests/TestLogger.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 404,
+   "mergedAt": "2026-01-23T15:38:38Z",
+   "baseRefName": "main",
+   "mergeCommit": "7d6d55f9ed7c68c26887005d0a02a9296f0f217d",
+   "changedFiles": 8,
+   "additions": 8,
+   "deletions": 8,
+   "files": [
+    {
+     "filename": "Benchmarks/MaxLogLevelWarning/Thresholds/Xcode 26.1/MaxLogLevelWarning.notice_log_with_notice_log_level.p90.json",
+     "status": "modified"
+    },
+    {
+     "filename": "Benchmarks/MaxLogLevelWarning/Thresholds/Xcode 26.1/MaxLogLevelWarning.notice_log_with_notice_log_level_generic.p90.json",
+     "status": "modified"
+    },
+    {
+     "filename": "Benchmarks/MaxLogLevelWarning/Thresholds/Xcode 26.1/MaxLogLevelWarning.warning_log_with_warning_log_level.p90.json",
+     "status": "modified"
+    },
+    {
+     "filename": "Benchmarks/MaxLogLevelWarning/Thresholds/Xcode 26.1/MaxLogLevelWarning.warning_log_with_warning_log_level_generic.p90.json",
+     "status": "modified"
+    },
+    {
+     "filename": "Benchmarks/NoTraits/Thresholds/Xcode 16.4/NoTraits.debug_log_with_error_log_level_generic.p90.json",
+     "status": "modified"
+    },
+    {
+     "filename": "Benchmarks/NoTraits/Thresholds/Xcode 16.4/NoTraits.error_log_with_error_log_level_generic.p90.json",
+     "status": "modified"
+    },
+    {
+     "filename": "Benchmarks/NoTraits/Thresholds/Xcode 26.1/NoTraits.debug_log_with_error_log_level_generic.p90.json",
+     "status": "modified"
+    },
+    {
+     "filename": "Benchmarks/NoTraits/Thresholds/Xcode 26.1/NoTraits.error_log_with_error_log_level_generic.p90.json",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 387,
+   "mergedAt": "2026-01-19T16:37:43Z",
+   "baseRefName": "main",
+   "mergeCommit": "8f634e4e682819a9aa857fca8c88ef899fb64d75",
+   "changedFiles": 3,
+   "additions": 25,
+   "deletions": 6,
+   "files": [
+    {
+     "filename": "Sources/Logging/Locks.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Sources/Logging/Logging.swift",
+     "status": "modified"
+    },
+    {
+     "filename": "Tests/LoggingTests/TestLogger.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 403,
+   "mergedAt": "2026-01-19T10:46:49Z",
+   "baseRefName": "main",
+   "mergeCommit": "2778fd4e5a12a8aaa30a3ee8285f4ce54c5f3181",
+   "changedFiles": 1,
+   "additions": 10,
+   "deletions": 1,
+   "files": [
+    {
+     "filename": "Package@swift-6.0.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 400,
+   "mergedAt": "2026-01-15T10:55:51Z",
+   "baseRefName": "main",
+   "mergeCommit": "0d9c9ae80819296003153d69c8069706036513d1",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1,
+   "files": [
+    {
+     "filename": "Sources/Logging/Docs.docc/Proposals/SLG-0001-metadata-providers.md",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 398,
+   "mergedAt": "2026-01-15T08:08:44Z",
+   "baseRefName": "main",
+   "mergeCommit": "a92ccc626c5082a5c9bdbe1f3fbfdda45657ab04",
+   "changedFiles": 1,
+   "additions": 61,
+   "deletions": 52,
+   "files": [
+    {
+     "filename": "Sources/Logging/Locks.swift",
+     "status": "modified"
+    }
+   ]
+  },
+  {
+   "number": 399,
+   "mergedAt": "2026-01-14T13:04:52Z",
+   "baseRefName": "main",
+   "mergeCommit": "7ee16e465622412764b0ff0c1301801dc71b8f61",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1
+  },
+  {
+   "number": 389,
+   "mergedAt": "2026-01-13T14:23:52Z",
+   "baseRefName": "main",
+   "mergeCommit": "1ccd2c5a27013605f8c9c214b3aa59c2e8ac240e",
+   "changedFiles": 31,
+   "additions": 518,
+   "deletions": 114
+  },
+  {
+   "number": 397,
+   "mergedAt": "2025-12-17T21:27:47Z",
+   "baseRefName": "main",
+   "mergeCommit": "477fab4170ec113908159f8ab443a05786e6061f",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1
+  },
+  {
+   "number": 391,
+   "mergedAt": "2025-12-11T12:31:12Z",
+   "baseRefName": "main",
+   "mergeCommit": "bc386b95f2a16ccd0150a8235e7c69eab2b866ca",
+   "changedFiles": 1,
+   "additions": 173,
+   "deletions": 0
+  },
+  {
+   "number": 396,
+   "mergedAt": "2025-12-11T11:47:44Z",
+   "baseRefName": "main",
+   "mergeCommit": "6856e42a3f7eb1bfa376081ecc885509a8df9db6",
+   "changedFiles": 2,
+   "additions": 12,
+   "deletions": 0
+  },
+  {
+   "number": 395,
+   "mergedAt": "2025-12-08T19:11:24Z",
+   "baseRefName": "main",
+   "mergeCommit": "cdaa5ac879f1718e9f499f57083718f1e35d168b",
+   "changedFiles": 2,
+   "additions": 18,
+   "deletions": 0
+  },
+  {
+   "number": 394,
+   "mergedAt": "2025-12-04T11:52:32Z",
+   "baseRefName": "main",
+   "mergeCommit": "b1fa4ef41fe21b13120c034854042d12c43f66b2",
+   "changedFiles": 3,
+   "additions": 14,
+   "deletions": 20
+  },
+  {
+   "number": 371,
+   "mergedAt": "2025-12-04T10:02:46Z",
+   "baseRefName": "main",
+   "mergeCommit": "63eaca6f4d0d1138d542700e2134f268c0bcf05d",
+   "changedFiles": 2,
+   "additions": 10,
+   "deletions": 2
+  },
+  {
+   "number": 393,
+   "mergedAt": "2025-12-03T23:33:11Z",
+   "baseRefName": "main",
+   "mergeCommit": "f3a82f11191c82686a7af925850530f6db2d445d",
+   "changedFiles": 3,
+   "additions": 12,
+   "deletions": 3
+  },
+  {
+   "number": 392,
+   "mergedAt": "2025-12-03T15:27:11Z",
+   "baseRefName": "main",
+   "mergeCommit": "6b380c9f4b30047d0b1f4071dbeca9d56d28a652",
+   "changedFiles": 1,
+   "additions": 3,
+   "deletions": 3
+  },
+  {
+   "number": 390,
+   "mergedAt": "2025-12-02T12:52:42Z",
+   "baseRefName": "main",
+   "mergeCommit": "ca538143e2dc2b5996c34b9322a1ed9def1d7747",
+   "changedFiles": 5,
+   "additions": 248,
+   "deletions": 3
+  },
+  {
+   "number": 388,
+   "mergedAt": "2025-11-28T00:48:55Z",
+   "baseRefName": "main",
+   "mergeCommit": "3612813963f8f3ec777e6110e2bb749252b29ac4",
+   "changedFiles": 4,
+   "additions": 93,
+   "deletions": 0
+  },
+  {
+   "number": 386,
+   "mergedAt": "2025-11-24T11:05:48Z",
+   "baseRefName": "main",
+   "mergeCommit": "95a70b954cf008415953380334e010ccc08efacd",
+   "changedFiles": 15,
+   "additions": 239,
+   "deletions": 0
+  },
+  {
+   "number": 370,
+   "mergedAt": "2025-11-04T15:55:58Z",
+   "baseRefName": "main",
+   "mergeCommit": "dea0abb603671d7b7431e18846506aaab83f436c",
+   "changedFiles": 4,
+   "additions": 212,
+   "deletions": 14
+  },
+  {
+   "number": 381,
+   "mergedAt": "2025-11-03T19:26:55Z",
+   "baseRefName": "main",
+   "mergeCommit": "4121d24dbd71c363ea6f9e5f4664044b17cfc704",
+   "changedFiles": 17,
+   "additions": 832,
+   "deletions": 381
+  },
+  {
+   "number": 382,
+   "mergedAt": "2025-10-23T12:57:49Z",
+   "baseRefName": "main",
+   "mergeCommit": "a90a3d1c37bdec88b3a8e1b091dab2186d9fb05d",
+   "changedFiles": 10,
+   "additions": 537,
+   "deletions": 421
+  },
+  {
+   "number": 383,
+   "mergedAt": "2025-10-23T08:22:01Z",
+   "baseRefName": "main",
+   "mergeCommit": "2a4139ef2a4446f190ce8dd0dd9a6a77074cd3fc",
+   "changedFiles": 7,
+   "additions": 4,
+   "deletions": 26
+  },
+  {
+   "number": 373,
+   "mergedAt": "2025-10-22T14:52:26Z",
+   "baseRefName": "main",
+   "mergeCommit": "bd44c73045465c2452eae335379189f24694ff5b",
+   "changedFiles": 2,
+   "additions": 8,
+   "deletions": 0
+  },
+  {
+   "number": 379,
+   "mergedAt": "2025-10-20T14:14:10Z",
+   "baseRefName": "main",
+   "mergeCommit": "45b82c6e2403edb336ab1be61d61ea466669d4f7",
+   "changedFiles": 3,
+   "additions": 9,
+   "deletions": 0
+  },
+  {
+   "number": 369,
+   "mergedAt": "2025-08-11T08:13:14Z",
+   "baseRefName": "main",
+   "mergeCommit": "1be2c17b808c404e31436d114adf448a3eba5872",
+   "changedFiles": 1,
+   "additions": 16,
+   "deletions": 16
+  },
+  {
+   "number": 368,
+   "mergedAt": "2025-07-30T06:34:12Z",
+   "baseRefName": "main",
+   "mergeCommit": "21d132f1ca3e7b3dafe2928108efd46301532f19",
+   "changedFiles": 2,
+   "additions": 18,
+   "deletions": 0
+  },
+  {
+   "number": 366,
+   "mergedAt": "2025-07-18T09:27:45Z",
+   "baseRefName": "main",
+   "mergeCommit": "ce592ae52f982c847a4efc0dd881cc9eb32d29f2",
+   "changedFiles": 2,
+   "additions": 27,
+   "deletions": 3
+  },
+  {
+   "number": 365,
+   "mergedAt": "2025-07-17T09:08:32Z",
+   "baseRefName": "main",
+   "mergeCommit": "e1600be8ecad82095bb100b17cb6a8e8eee79dd6",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1
+  },
+  {
+   "number": 364,
+   "mergedAt": "2025-07-09T17:06:27Z",
+   "baseRefName": "main",
+   "mergeCommit": "cbd28c274b69c77d1a48bb8af741cab4bcac46e0",
+   "changedFiles": 2,
+   "additions": 230,
+   "deletions": 13
+  },
+  {
+   "number": 363,
+   "mergedAt": "2025-07-09T14:48:57Z",
+   "baseRefName": "main",
+   "mergeCommit": "c05d67286c7b92ad2d25781b4435a4c808028589",
+   "changedFiles": 5,
+   "additions": 366,
+   "deletions": 224
+  },
+  {
+   "number": 349,
+   "mergedAt": "2025-07-08T19:12:15Z",
+   "baseRefName": "main",
+   "mergeCommit": "2281e430605e04461b939d5d8fcfbb6a51c82bc6",
+   "changedFiles": 1,
+   "additions": 0,
+   "deletions": 1
+  },
+  {
+   "number": 359,
+   "mergedAt": "2025-04-14T10:15:58Z",
+   "baseRefName": "main",
+   "mergeCommit": "81d3d07f1439ddcf3df61b2128857ab7532a5804",
+   "changedFiles": 2,
+   "additions": 6,
+   "deletions": 0
+  },
+  {
+   "number": 355,
+   "mergedAt": "2025-04-02T13:41:15Z",
+   "baseRefName": "main",
+   "mergeCommit": "09c99dd25a080ae991849d274e14dc191498e630",
+   "changedFiles": 2,
+   "additions": 10,
+   "deletions": 0
+  },
+  {
+   "number": 356,
+   "mergedAt": "2025-04-01T10:35:06Z",
+   "baseRefName": "main",
+   "mergeCommit": "748d1eb5d992f45e4fae73bd659d9b325b0d7199",
+   "changedFiles": 2,
+   "additions": 4,
+   "deletions": 0
+  },
+  {
+   "number": 358,
+   "mergedAt": "2025-04-01T10:25:51Z",
+   "baseRefName": "main",
+   "mergeCommit": "765db8bc4768e49c9fbbc937be63daa69b88951b",
+   "changedFiles": 2,
+   "additions": 8,
+   "deletions": 0
+  },
+  {
+   "number": 357,
+   "mergedAt": "2025-03-31T12:29:37Z",
+   "baseRefName": "main",
+   "mergeCommit": "222bf1b48ba70644c75d3f47619e97cba95b02e3",
+   "changedFiles": 1,
+   "additions": 6,
+   "deletions": 0
+  },
+  {
+   "number": 354,
+   "mergedAt": "2025-03-12T11:48:26Z",
+   "baseRefName": "main",
+   "mergeCommit": "3d8596ed08bd13520157f0355e35caed215ffbfa",
+   "changedFiles": 1,
+   "additions": 9,
+   "deletions": 3
+  },
+  {
+   "number": 353,
+   "mergedAt": "2025-03-07T18:35:12Z",
+   "baseRefName": "main",
+   "mergeCommit": "3a9d8c908fef7bee06993ba787cef2689e38f8ae",
+   "changedFiles": 1,
+   "additions": 6,
+   "deletions": 1
+  },
+  {
+   "number": 352,
+   "mergedAt": "2025-03-04T10:38:13Z",
+   "baseRefName": "main",
+   "mergeCommit": "2dd04b00f46f815c911d02ef6f6c85506a0bc9d7",
+   "changedFiles": 2,
+   "additions": 6,
+   "deletions": 6
+  },
+  {
+   "number": 348,
+   "mergedAt": "2025-01-31T09:58:02Z",
+   "baseRefName": "main",
+   "mergeCommit": "770059c51de738a90e2f25be584dba5d6d441a22",
+   "changedFiles": 2,
+   "additions": 6,
+   "deletions": 6
+  },
+  {
+   "number": 346,
+   "mergedAt": "2025-01-12T10:59:37Z",
+   "baseRefName": "main",
+   "mergeCommit": "f82ce9631f2f8d56550a151b69338651515641f7",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1
+  },
+  {
+   "number": 333,
+   "mergedAt": "2025-01-07T11:06:00Z",
+   "baseRefName": "main",
+   "mergeCommit": "9576fd5710775d51caaf733e0f71f155c2f58c97",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1
+  },
+  {
+   "number": 345,
+   "mergedAt": "2025-01-07T10:45:11Z",
+   "baseRefName": "main",
+   "mergeCommit": "8f746b0f16dfb8d0a0a97fcbc19b4c4186243ae6",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 0
+  },
+  {
+   "number": 344,
+   "mergedAt": "2024-12-18T13:18:54Z",
+   "baseRefName": "main",
+   "mergeCommit": "6efb781a2900883e1c702ad8b782b14dd1c75c13",
+   "changedFiles": 1,
+   "additions": 2,
+   "deletions": 2
+  },
+  {
+   "number": 343,
+   "mergedAt": "2024-12-11T10:51:36Z",
+   "baseRefName": "main",
+   "mergeCommit": "9e1494a076f4ba8fd7549ec51ccfdca359ede0c6",
+   "changedFiles": 1,
+   "additions": 11,
+   "deletions": 0
+  },
+  {
+   "number": 342,
+   "mergedAt": "2024-11-29T22:27:51Z",
+   "baseRefName": "main",
+   "mergeCommit": "960b23e33f45ffe1fb4f90d98af579cf485f7f27",
+   "changedFiles": 3,
+   "additions": 11,
+   "deletions": 5
+  },
+  {
+   "number": 340,
+   "mergedAt": "2024-11-29T11:46:44Z",
+   "baseRefName": "main",
+   "mergeCommit": "18cc7907d601b315cf7349841c3c9bf9c10c9506",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 0
+  },
+  {
+   "number": 341,
+   "mergedAt": "2024-11-28T12:00:19Z",
+   "baseRefName": "main",
+   "mergeCommit": "9bc47c93fa4f7a2ca8d1362b5ce2caaa3c3a2576",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1
+  },
+  {
+   "number": 337,
+   "mergedAt": "2024-11-25T17:24:15Z",
+   "baseRefName": "main",
+   "mergeCommit": "96a2f8a0fa41e9e09af4585e2724c4e825410b91",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 0
+  },
+  {
+   "number": 338,
+   "mergedAt": "2024-11-14T16:01:02Z",
+   "baseRefName": "main",
+   "mergeCommit": "0e75c43ee4e4532e23a386670bc4ac8077f4ef58",
+   "changedFiles": 1,
+   "additions": 8,
+   "deletions": 0
+  },
+  {
+   "number": 327,
+   "mergedAt": "2024-11-13T13:38:45Z",
+   "baseRefName": "main",
+   "mergeCommit": "5f816304f90eb949b0a8e2177c68933f59959f92",
+   "changedFiles": 1,
+   "additions": 3,
+   "deletions": 1
+  },
+  {
+   "number": 331,
+   "mergedAt": "2024-10-31T10:55:18Z",
+   "baseRefName": "main",
+   "mergeCommit": "1efe6f812904b34ed76ba28fd1f3e9f3bc94f8ec",
+   "changedFiles": 1,
+   "additions": 28,
+   "deletions": 1
+  },
+  {
+   "number": 328,
+   "mergedAt": "2024-10-30T13:17:15Z",
+   "baseRefName": "main",
+   "mergeCommit": "ee1bfd3f4746a68b302479bfd594c491f9355237",
+   "changedFiles": 29,
+   "additions": 1174,
+   "deletions": 925
+  },
+  {
+   "number": 326,
+   "mergedAt": "2024-10-09T07:22:10Z",
+   "baseRefName": "main",
+   "mergeCommit": "da3fdd167fb025c3863ff77b2a98948120cfc3b9",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1
+  },
+  {
+   "number": 325,
+   "mergedAt": "2024-09-30T23:23:04Z",
+   "baseRefName": "main",
+   "mergeCommit": "d03205626d4616d00eabdc0ea2b93bac08b1a30f",
+   "changedFiles": 3,
+   "additions": 10,
+   "deletions": 0
+  },
+  {
+   "number": 318,
+   "mergedAt": "2024-09-19T09:00:49Z",
+   "baseRefName": "main",
+   "mergeCommit": "2cb03fa60e5430ca84cd50a87761cdbc8d7bc8bc",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1
+  },
+  {
+   "number": 313,
+   "mergedAt": "2024-06-25T18:53:52Z",
+   "baseRefName": "main",
+   "mergeCommit": "db86ac725bb4a194636c716461f5a166e93b29ba",
+   "changedFiles": 2,
+   "additions": 3,
+   "deletions": 3
+  },
+  {
+   "number": 312,
+   "mergedAt": "2024-06-24T17:21:21Z",
+   "baseRefName": "main",
+   "mergeCommit": "9cb486020ebf03bfa5b5df985387a14a98744537",
+   "changedFiles": 5,
+   "additions": 8,
+   "deletions": 9
+  },
+  {
+   "number": 304,
+   "mergedAt": "2024-06-20T12:18:55Z",
+   "baseRefName": "main",
+   "mergeCommit": "b3a637307772d20291d78a5b7a0d4204d9b1e981",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 0
+  },
+  {
+   "number": 298,
+   "mergedAt": "2024-06-19T09:06:47Z",
+   "baseRefName": "main",
+   "mergeCommit": "4bcd3dfb1106a150da38d5404cfb14daac06e2ff",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 0
+  },
+  {
+   "number": 311,
+   "mergedAt": "2024-06-19T08:27:12Z",
+   "baseRefName": "main",
+   "mergeCommit": "7adcf9aa155e45eab17633d681a4f57a1ea890a7",
+   "changedFiles": 1,
+   "additions": 0,
+   "deletions": 3
+  },
+  {
+   "number": 310,
+   "mergedAt": "2024-06-19T04:19:26Z",
+   "baseRefName": "main",
+   "mergeCommit": "f5312694b3889a2bd12880bf50a7684529f56502",
+   "changedFiles": 2,
+   "additions": 11,
+   "deletions": 0
+  },
+  {
+   "number": 308,
+   "mergedAt": "2024-06-18T15:28:58Z",
+   "baseRefName": "main",
+   "mergeCommit": "6553ef5893f873304a12d066cd420b02a77e768d",
+   "changedFiles": 15,
+   "additions": 268,
+   "deletions": 170
+  },
+  {
+   "number": 309,
+   "mergedAt": "2024-06-17T09:16:18Z",
+   "baseRefName": "main",
+   "mergeCommit": "11e749ea6dee513586a3b770335cda1cce8f592f",
+   "changedFiles": 1,
+   "additions": 0,
+   "deletions": 4
+  },
+  {
+   "number": 307,
+   "mergedAt": "2024-06-10T14:16:46Z",
+   "baseRefName": "main",
+   "mergeCommit": "d16e216341cd13c4f72bf53164dd39acbf14ebbd",
+   "changedFiles": 5,
+   "additions": 38,
+   "deletions": 32
+  },
+  {
+   "number": 306,
+   "mergedAt": "2024-06-10T13:17:43Z",
+   "baseRefName": "main",
+   "mergeCommit": "0f170b4764e0d3905e6c699b76013eaba19e7ee7",
+   "changedFiles": 1,
+   "additions": 3,
+   "deletions": 7
+  },
+  {
+   "number": 297,
+   "mergedAt": "2024-05-30T10:18:30Z",
+   "baseRefName": "main",
+   "mergeCommit": "23517234d5ddf48c538bbc1183e2e5b1957ce2b3",
+   "changedFiles": 2,
+   "additions": 55,
+   "deletions": 5
+  },
+  {
+   "number": 299,
+   "mergedAt": "2024-05-16T09:11:41Z",
+   "baseRefName": "main",
+   "mergeCommit": "c7dcb55fb991e07bd638e1391154557a540eaec4",
+   "changedFiles": 34,
+   "additions": 40,
+   "deletions": 1315
+  },
+  {
+   "number": 292,
+   "mergedAt": "2024-05-09T12:42:36Z",
+   "baseRefName": "main",
+   "mergeCommit": "ebb05e0317c7874f73b25133f4abd712be9c0dfb",
+   "changedFiles": 1,
+   "additions": 0,
+   "deletions": 1
+  },
+  {
+   "number": 295,
+   "mergedAt": "2024-05-09T12:21:59Z",
+   "baseRefName": "main",
+   "mergeCommit": "b1617b3c0cd7c4d8830c50492df930bc27f94473",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1
+  },
+  {
+   "number": 287,
+   "mergedAt": "2024-01-23T16:24:19Z",
+   "baseRefName": "main",
+   "mergeCommit": "c1ff8be7bc1d877eb24d1ce76b1dd89605160347",
+   "changedFiles": 2,
+   "additions": 20,
+   "deletions": 1
+  },
+  {
+   "number": 283,
+   "mergedAt": "2023-12-07T18:42:44Z",
+   "baseRefName": "main",
+   "mergeCommit": "e97a6fcb1ab07462881ac165fdbb37f067e205d5",
+   "changedFiles": 3,
+   "additions": 9,
+   "deletions": 0
+  },
+  {
+   "number": 279,
+   "mergedAt": "2023-11-24T03:18:00Z",
+   "baseRefName": "main",
+   "mergeCommit": "4587ac512ca1a93d82a4fda5a2e30851dca76933",
+   "changedFiles": 1,
+   "additions": 3,
+   "deletions": 3
+  },
+  {
+   "number": 280,
+   "mergedAt": "2023-11-17T00:15:22Z",
+   "baseRefName": "main",
+   "mergeCommit": "f447991bd27b2e16bf93cc80219da8a7331a55dc",
+   "changedFiles": 1,
+   "additions": 3,
+   "deletions": 1
+  },
+  {
+   "number": 281,
+   "mergedAt": "2023-11-16T22:30:57Z",
+   "baseRefName": "main",
+   "mergeCommit": "86ee8ef09ef9588cec02f64015845b667f0ec079",
+   "changedFiles": 2,
+   "additions": 2,
+   "deletions": 117
+  },
+  {
+   "number": 276,
+   "mergedAt": "2023-08-23T16:46:39Z",
+   "baseRefName": "main",
+   "mergeCommit": "cb28750240a9389e0023ee3e3cb6c83ce0960f5c",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 0
+  },
+  {
+   "number": 272,
+   "mergedAt": "2023-08-11T06:30:59Z",
+   "baseRefName": "main",
+   "mergeCommit": "532d8b529501fb73a2455b179e0bbb6d49b652ed",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1
+  },
+  {
+   "number": 263,
+   "mergedAt": "2023-06-26T13:31:43Z",
+   "baseRefName": "main",
+   "mergeCommit": "f8ce47d3b04c217a5aa0f3e26a632fc3fec22f4a",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 0
+  },
+  {
+   "number": 266,
+   "mergedAt": "2023-06-23T04:54:16Z",
+   "baseRefName": "main",
+   "mergeCommit": "1ef0345e1eaebabc32f9415fd9b01d9f8da8336d",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1
+  },
+  {
+   "number": 269,
+   "mergedAt": "2023-06-21T17:53:32Z",
+   "baseRefName": "main",
+   "mergeCommit": "5996c7a1b4a3bc972a43f55c78437f23a8eae465",
+   "changedFiles": 5,
+   "additions": 6,
+   "deletions": 6
+  },
+  {
+   "number": 268,
+   "mergedAt": "2023-06-06T17:24:05Z",
+   "baseRefName": "main",
+   "mergeCommit": "1aacf8affa771adb0919651348f0a4fe548149f1",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 53
+  },
+  {
+   "number": 264,
+   "mergedAt": "2023-04-05T03:21:17Z",
+   "baseRefName": "main",
+   "mergeCommit": "bd5ff0d8e4ddabd997cd513480740124917fc166",
+   "changedFiles": 2,
+   "additions": 20,
+   "deletions": 1
+  },
+  {
+   "number": 257,
+   "mergedAt": "2023-02-13T01:56:04Z",
+   "baseRefName": "main",
+   "mergeCommit": "f79ba6a75f6d571a25bc08bcac02bf74a9459ba6",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 0
+  },
+  {
+   "number": 259,
+   "mergedAt": "2023-01-31T13:27:53Z",
+   "baseRefName": "main",
+   "mergeCommit": "6763fd0b73a46aa02f59fb61a0a05986b62c9f6a",
+   "changedFiles": 1,
+   "additions": 0,
+   "deletions": 33
+  },
+  {
+   "number": 255,
+   "mergedAt": "2023-01-24T01:41:01Z",
+   "baseRefName": "main",
+   "mergeCommit": "32e8d724467f8fe623624570367e3d50c5638e46",
+   "changedFiles": 3,
+   "additions": 24,
+   "deletions": 5
+  },
+  {
+   "number": 254,
+   "mergedAt": "2023-01-24T01:10:40Z",
+   "baseRefName": "main",
+   "mergeCommit": "b2eff1c42735a92a7fab69af2adc9a14c67da524",
+   "changedFiles": 3,
+   "additions": 146,
+   "deletions": 6
+  },
+  {
+   "number": 252,
+   "mergedAt": "2023-01-23T14:58:13Z",
+   "baseRefName": "main",
+   "mergeCommit": "ba2a9f5b93ba6a5c81114ea867b92040e5652658",
+   "changedFiles": 3,
+   "additions": 54,
+   "deletions": 5
+  },
+  {
+   "number": 251,
+   "mergedAt": "2023-01-18T20:41:36Z",
+   "baseRefName": "main",
+   "mergeCommit": "3e3ef75109d6801b2c44504e73f55f0dce6662c9",
+   "changedFiles": 3,
+   "additions": 20,
+   "deletions": 1
+  },
+  {
+   "number": 250,
+   "mergedAt": "2023-01-18T20:32:31Z",
+   "baseRefName": "main",
+   "mergeCommit": "bd4519f1c21cdc9e9629ad60b9d6ee3359690df4",
+   "changedFiles": 3,
+   "additions": 36,
+   "deletions": 1
+  },
+  {
+   "number": 238,
+   "mergedAt": "2023-01-18T07:23:37Z",
+   "baseRefName": "main",
+   "mergeCommit": "e6ca651cbc30b9117aa5586c6e0f8ebbc0a63e0e",
+   "changedFiles": 10,
+   "additions": 950,
+   "deletions": 33
+  },
+  {
+   "number": 245,
+   "mergedAt": "2023-01-06T00:32:24Z",
+   "baseRefName": "main",
+   "mergeCommit": "dc77805fdcb4ebcc5b5897ff99f98e3e518a431d",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1
+  },
+  {
+   "number": 240,
+   "mergedAt": "2022-12-02T05:41:28Z",
+   "baseRefName": "main",
+   "mergeCommit": "e979c6945c31c27b5c1ed6c8432aa75d4cd53221",
+   "changedFiles": 1,
+   "additions": 4,
+   "deletions": 0
+  },
+  {
+   "number": 236,
+   "mergedAt": "2022-11-02T18:00:11Z",
+   "baseRefName": "main",
+   "mergeCommit": "d86803715f1251129063c6a93f3f1ff4dfc1b2aa",
+   "changedFiles": 1,
+   "additions": 19,
+   "deletions": 7
+  },
+  {
+   "number": 233,
+   "mergedAt": "2022-09-17T06:00:36Z",
+   "baseRefName": "main",
+   "mergeCommit": "f7b7977065532aaaad64407b204f4b6dc1795703",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1
+  },
+  {
+   "number": 232,
+   "mergedAt": "2022-08-24T03:33:24Z",
+   "baseRefName": "main",
+   "mergeCommit": "ce09fe6dac03e7640d3fa7cce25936ea446baf5f",
+   "changedFiles": 3,
+   "additions": 2,
+   "deletions": 38
+  },
+  {
+   "number": 231,
+   "mergedAt": "2022-08-23T09:29:57Z",
+   "baseRefName": "main",
+   "mergeCommit": "a8e1148aa548cf66a619b172082c033f069b8c46",
+   "changedFiles": 12,
+   "additions": 221,
+   "deletions": 2
+  },
+  {
+   "number": 230,
+   "mergedAt": "2022-08-23T08:11:11Z",
+   "baseRefName": "main",
+   "mergeCommit": "483e2bbcdddc10fc08a2fe0c727c80df5d00bb24",
+   "changedFiles": 1,
+   "additions": 28,
+   "deletions": 26
+  },
+  {
+   "number": 226,
+   "mergedAt": "2022-08-23T07:08:28Z",
+   "baseRefName": "main",
+   "mergeCommit": "d5bf59c6b255695de4ba7ef9bad8c988d8c9e247",
+   "changedFiles": 5,
+   "additions": 41,
+   "deletions": 7
+  },
+  {
+   "number": 229,
+   "mergedAt": "2022-08-15T00:19:49Z",
+   "baseRefName": "main",
+   "mergeCommit": "6fe203dc33195667ce1759bf0182975e4653ba1c",
+   "changedFiles": 1,
+   "additions": 7,
+   "deletions": 2
+  },
+  {
+   "number": 225,
+   "mergedAt": "2022-07-20T05:38:17Z",
+   "baseRefName": "main",
+   "mergeCommit": "8fc79cae9d03a5e623c52cc2dbd2df165a7832b0",
+   "changedFiles": 7,
+   "additions": 54,
+   "deletions": 5
+  },
+  {
+   "number": 218,
+   "mergedAt": "2022-07-01T23:38:20Z",
+   "baseRefName": "main",
+   "mergeCommit": "f2e8667d508016531ba5d044b739eae1ae532a30",
+   "changedFiles": 7,
+   "additions": 103,
+   "deletions": 21
+  },
+  {
+   "number": 222,
+   "mergedAt": "2022-06-29T18:07:51Z",
+   "baseRefName": "main",
+   "mergeCommit": "9f3731aa55341a29376313e1048f210d7b137f37",
+   "changedFiles": 2,
+   "additions": 49,
+   "deletions": 38
+  },
+  {
+   "number": 221,
+   "mergedAt": "2022-05-10T18:39:59Z",
+   "baseRefName": "main",
+   "mergeCommit": "2bf6215b68bbb4a668a47468bcc8de56f00dbc3e",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 0
+  },
+  {
+   "number": 219,
+   "mergedAt": "2022-03-17T04:04:07Z",
+   "baseRefName": "main",
+   "mergeCommit": "432a93204ee5636697009c35ee849be0ec153643",
+   "changedFiles": 2,
+   "additions": 19,
+   "deletions": 1
+  },
+  {
+   "number": 214,
+   "mergedAt": "2022-01-18T18:03:37Z",
+   "baseRefName": "main",
+   "mergeCommit": "dc6dd5caaadcd7e8c3cb00ac2a6aed10c22e1f0f",
+   "changedFiles": 1,
+   "additions": 17,
+   "deletions": 0
+  },
+  {
+   "number": 213,
+   "mergedAt": "2021-12-16T23:18:07Z",
+   "baseRefName": "main",
+   "mergeCommit": "5db2bc495a05be4f00270506e4a0a0e4f2fbdc71",
+   "changedFiles": 1,
+   "additions": 4,
+   "deletions": 4
+  },
+  {
+   "number": 209,
+   "mergedAt": "2021-10-26T23:20:20Z",
+   "baseRefName": "main",
+   "mergeCommit": "4e75f88c6ab63bf47a8780ac4adfce830e8478a6",
+   "changedFiles": 4,
+   "additions": 10,
+   "deletions": 8
+  },
+  {
+   "number": 211,
+   "mergedAt": "2021-10-18T22:15:29Z",
+   "baseRefName": "main",
+   "mergeCommit": "77192b9e210c5e2e53b815b8f08e311f2d0bb949",
+   "changedFiles": 1,
+   "additions": 18,
+   "deletions": 0
+  },
+  {
+   "number": 210,
+   "mergedAt": "2021-10-18T22:03:32Z",
+   "baseRefName": "main",
+   "mergeCommit": "b172d1ae3d911c4d93e05a4b389162e6412cc5f7",
+   "changedFiles": 1,
+   "additions": 2,
+   "deletions": 3
+  },
+  {
+   "number": 203,
+   "mergedAt": "2021-08-10T07:34:45Z",
+   "baseRefName": "main",
+   "mergeCommit": "a7e6d7fef58b8909ec9463a492e257ab00d89a4b",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 0
+  },
+  {
+   "number": 201,
+   "mergedAt": "2021-08-10T07:30:27Z",
+   "baseRefName": "main",
+   "mergeCommit": "9cdea8c2af73e1fefe36dda81e43e86d05c01b2f",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 0
+  },
+  {
+   "number": 198,
+   "mergedAt": "2021-06-14T21:25:41Z",
+   "baseRefName": "main",
+   "mergeCommit": "d8af258aecd93cd8604e74ade3c0fe438bac13f8",
+   "changedFiles": 4,
+   "additions": 26,
+   "deletions": 3
+  },
+  {
+   "number": 199,
+   "mergedAt": "2021-06-14T12:05:34Z",
+   "baseRefName": "main",
+   "mergeCommit": "02770d91fc9635df6400494f4b2c97e513e39719",
+   "changedFiles": 1,
+   "additions": 10,
+   "deletions": 0
+  },
+  {
+   "number": 197,
+   "mergedAt": "2021-06-09T09:18:03Z",
+   "baseRefName": "main",
+   "mergeCommit": "7ebe44cb031626dd3fd18c6712b16ce4f6c6387b",
+   "changedFiles": 2,
+   "additions": 47,
+   "deletions": 0
+  },
+  {
+   "number": 196,
+   "mergedAt": "2021-05-07T01:07:15Z",
+   "baseRefName": "main",
+   "mergeCommit": "65a8e5e921b1f8bf3808437a3165c00bf5f0b1ae",
+   "changedFiles": 1,
+   "additions": 2,
+   "deletions": 1
+  },
+  {
+   "number": 194,
+   "mergedAt": "2021-05-05T10:02:51Z",
+   "baseRefName": "main",
+   "mergeCommit": "08ec50d7b14e1de96cd8d4f43db2c44691ccfd49",
+   "changedFiles": 1,
+   "additions": 2,
+   "deletions": 0
+  },
+  {
+   "number": 187,
+   "mergedAt": "2021-04-06T13:28:44Z",
+   "baseRefName": "main",
+   "mergeCommit": "3577a992d373d0e7f75d1fdc6e6e4570b60a1e1f",
+   "changedFiles": 5,
+   "additions": 343,
+   "deletions": 39
+  },
+  {
+   "number": 188,
+   "mergedAt": "2021-04-06T13:19:36Z",
+   "baseRefName": "main",
+   "mergeCommit": "b1d1c0372ae630fd461be907161bc515b95b5748",
+   "changedFiles": 3,
+   "additions": 33,
+   "deletions": 6
+  },
+  {
+   "number": 189,
+   "mergedAt": "2021-04-06T12:41:35Z",
+   "baseRefName": "main",
+   "mergeCommit": "bc049d05d02eb6e07d04f6f8ee168369b26544cc",
+   "changedFiles": 2,
+   "additions": 7,
+   "deletions": 5
+  },
+  {
+   "number": 186,
+   "mergedAt": "2021-03-04T23:32:41Z",
+   "baseRefName": "main",
+   "mergeCommit": "bda2661797277399ffa66c29701659c2ba02aba4",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1
+  },
+  {
+   "number": 185,
+   "mergedAt": "2021-03-03T05:35:32Z",
+   "baseRefName": "main",
+   "mergeCommit": "5d66f7ba25daf4f94100e7022febf3c75e37a6c7",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1
+  },
+  {
+   "number": 183,
+   "mergedAt": "2021-02-27T01:58:11Z",
+   "baseRefName": "main",
+   "mergeCommit": "c7988420c20017c4b723869a332de7e329538a16",
+   "changedFiles": 3,
+   "additions": 39,
+   "deletions": 2
+  },
+  {
+   "number": 182,
+   "mergedAt": "2021-02-25T21:16:35Z",
+   "baseRefName": "main",
+   "mergeCommit": "7d1d4e29eae2622b372b0c49b39ecac1d0b3a486",
+   "changedFiles": 1,
+   "additions": 0,
+   "deletions": 77
+  },
+  {
+   "number": 152,
+   "mergedAt": "2021-02-22T09:56:48Z",
+   "baseRefName": "main",
+   "mergeCommit": "12d3a8651d32295794a850307f77407f95b8c881",
+   "changedFiles": 3,
+   "additions": 239,
+   "deletions": 2
+  },
+  {
+   "number": 177,
+   "mergedAt": "2021-01-25T12:59:18Z",
+   "baseRefName": "main",
+   "mergeCommit": "b5440510b62c0a5b0513a1bdb2b5aaed122e2af0",
+   "changedFiles": 2,
+   "additions": 45,
+   "deletions": 3
+  },
+  {
+   "number": 178,
+   "mergedAt": "2021-01-22T08:43:26Z",
+   "baseRefName": "main",
+   "mergeCommit": "c6437b76d8479476978d51f43de3929f55178fad",
+   "changedFiles": 3,
+   "additions": 24,
+   "deletions": 8
+  },
+  {
+   "number": 174,
+   "mergedAt": "2020-12-23T13:17:48Z",
+   "baseRefName": "main",
+   "mergeCommit": "16cfcc60e49d940c93367e5fe0e0533bd27e9733",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1
+  },
+  {
+   "number": 173,
+   "mergedAt": "2020-12-15T23:53:39Z",
+   "baseRefName": "main",
+   "mergeCommit": "974b90e00838f81741da77411f822d24fdba1120",
+   "changedFiles": 1,
+   "additions": 8,
+   "deletions": 0
+  },
+  {
+   "number": 170,
+   "mergedAt": "2020-11-18T19:09:01Z",
+   "baseRefName": "main",
+   "mergeCommit": "cb77380f88cb5efe26afd56bd583637a66ecd47b",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 0
+  },
+  {
+   "number": 169,
+   "mergedAt": "2020-11-13T00:47:15Z",
+   "baseRefName": "main",
+   "mergeCommit": "7bc87ea4cac27d202e8982387c14144e87b53d1c",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 0
+  },
+  {
+   "number": 168,
+   "mergedAt": "2020-10-27T12:31:26Z",
+   "baseRefName": "main",
+   "mergeCommit": "04b23c1c17e65d7fe1db8331500ea0e83cf278d4",
+   "changedFiles": 1,
+   "additions": 3,
+   "deletions": 3
+  },
+  {
+   "number": 167,
+   "mergedAt": "2020-10-22T17:10:44Z",
+   "baseRefName": "main",
+   "mergeCommit": "5fa4a664a0d88da2354c6509f7138ac6409acdac",
+   "changedFiles": 1,
+   "additions": 3,
+   "deletions": 3
+  },
+  {
+   "number": 166,
+   "mergedAt": "2020-10-07T23:47:02Z",
+   "baseRefName": "main",
+   "mergeCommit": "6a1fd374f80e221019e5d3605918446397a1e837",
+   "changedFiles": 1,
+   "additions": 0,
+   "deletions": 4
+  },
+  {
+   "number": 165,
+   "mergedAt": "2020-10-07T07:18:55Z",
+   "baseRefName": "main",
+   "mergeCommit": "4a0205445c509006110310dfa98ae1d134d2b980",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 0
+  },
+  {
+   "number": 161,
+   "mergedAt": "2020-09-20T03:08:39Z",
+   "baseRefName": "main",
+   "mergeCommit": "b8eedd521d2bb961515e1ac2c8e65af449afd786",
+   "changedFiles": 1,
+   "additions": 2,
+   "deletions": 1
+  },
+  {
+   "number": 159,
+   "mergedAt": "2020-09-08T05:55:24Z",
+   "baseRefName": "main",
+   "mergeCommit": "5a1b9cfc71924b896c70cc3620280f9b236540dc",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 1
+  },
+  {
+   "number": 158,
+   "mergedAt": "2020-09-03T16:50:41Z",
+   "baseRefName": "main",
+   "mergeCommit": "1d40828ecc17f9e605e04d0d9c543654d6433a4c",
+   "changedFiles": 1,
+   "additions": 1,
+   "deletions": 0
+  },
+  {
+   "number": 157,
+   "mergedAt": "2020-09-03T16:45:20Z",
+   "baseRefName": "main",
+   "mergeCommit": "a4aa2d5bd9dc80b25f975ac9e195f473f8881012",
+   "changedFiles": 3,
+   "additions": 26,
+   "deletions": 1
+  }
+ ]
+}
