@@ -17,17 +17,32 @@ one, replay.py, is used as a module.
 Until sort.json is committed no command prints or writes anything about what a receipt says; an error then names a row,
 a line of the sheet or a file, and no more. `forms`, `tally` and `check` refuse until then.
 
-The order, with what is committed when:
+The order, from the rows on, with what is committed when. What comes before is in the docstring of replay.py, and all of
+this is done on the owner's machine:
 
-  1. replay.py keep                    commit rows/ and runs/
-  2. sort.py sheet                     commit sheet.md, before a word is written in it
-  3. the owner fills sheet.md
-  4. sort.py answers                   by hand: statement.json. Commit sheet.md, sort.json and statement.json together
-  5. replay.py keep --second-runs, sort.py forms
-                                       commit second-runs/, runs/, forms/ and sheet-forms.md
-  6. the owner fills sheet-forms.md
-  7. sort.py forms-answers             commit sheet-forms.md and forms.json
-  8. sort.py tally, sort.py check      commit decision.json, tallies.md and runs/check.json
+  1. `replay.py unpack`, with the archive that `replay.py keep` and `pack` made where the rows were run. Commit rows/ and
+     runs/.
+  2.     python3 experiments/phase4-step5/sort.py sheet
+     Commit sheet.md, before a word is written in it.
+  3. The owner fills sheet.md.
+  4.     python3 experiments/phase4-step5/sort.py answers
+     By hand: statement.json. Commit sheet.md, sort.json and statement.json together.
+  5.     python3 experiments/phase4-step5/replay.py keep --rest
+         python3 experiments/phase4-step5/sort.py forms
+     Commit rows/, runs/, second-runs/, forms/ and sheet-forms.md. `forms` uses the telltale that `replay.py setup` built.
+     Where that was not run on this machine it takes one of a checkout of the frozen commit, built with the Swift that is here:
+         git clone . .work/frozen
+         git -C .work/frozen checkout --detach 2426005eea1c86e87934f548d95c57b2de2a7332
+         swift build --package-path .work/frozen -c release -j 4 --product telltale
+         python3 experiments/phase4-step5/sort.py forms --telltale .work/frozen/.build/release/telltale
+  6. The owner fills sheet-forms.md.
+  7.     python3 experiments/phase4-step5/sort.py forms-answers
+     Commit sheet-forms.md and forms.json.
+  8. Everything under rows/, runs/ and second-runs/ is read through for a person or something else that is private, which no
+     scan finds in running text. By hand: privacy.json. Commit it.
+  9.     python3 experiments/phase4-step5/sort.py tally
+         python3 experiments/phase4-step5/sort.py check
+     Commit decision.json, tallies.md and runs/check.json.
 
 `check`, and `tally` with it, needs the clones of part one on the machine it runs on (`replay.py clones`), and runs the
 harness's self-test, some minutes.
@@ -45,41 +60,62 @@ receipt.md begins with (FORM_WORDS), and by the counts in receipt.json, asked in
 is named. The self-test holds the words to that source file, to each form of the tool's own unit tests, and to every
 receipt under regression/expected/receipt/.
 
-Two files are written by hand. statement.json, committed with the answers:
-
-    {"date": "2027-01-20", "modelReadReceiptOrOutputBeforeTheAnswers": false, "statedBy": "the session"}
-
-reviews.json, a list with one entry for each outside review of the harness:
+These files are written by hand; a fifth, other-machine.json, is in the docstring of replay.py. reviews.json, a list with
+one entry for each outside review of the harness, before GitHub is asked:
 
     [{"date": "2026-12-26", "commit": "<40 digits>", "findings": 7, "answered": 7, "beforeThePilot": true}]
 
-ADDENDA.md, if there is one, has a short introduction (ten lines at most) and then nothing but entries, each with the
-heading "## Departure, YYYY-MM-DD" or "## Left open, YYYY-MM-DD" and its reason below it.
+statement.json, committed with the answers:
+
+    {"date": "2027-01-20", "modelReadReceiptOrOutputBeforeTheAnswers": false, "statedBy": "the session"}
+
+privacy.json, committed after `replay.py keep --rest` has put everything in place, and before `tally`:
+
+    {"date": "2027-01-21", "keptFilesReadThrough": true, "personFound": false, "otherPrivateFound": false,
+     "statedBy": "the session"}
+
+ADDENDA.md, only where a rule was departed from or left something open. It has a short introduction (ten lines at most) and
+then nothing but entries, each with one of these two headings and its reason below it:
+
+    ## Departure, 2027-01-05
+
+    What was done otherwise than the rule says, and why.
+
+    ## Left open, 2027-01-06
+
+    What the rules do not say, and what was done.
 
 How each of "What must hold" is judged: what is measured here, and what is only stated.
 
   T1   Measured: the rule applied again to the kept answers and the clones, and the sample made again from candidates.json
-       and pilot.json, byte for byte. By git's history: sample.json is in one commit, that no later one changes, it is
-       as at HEAD, and every commit that touches rows/ comes after that one. That GitHub was asked once, and that nobody
-       looked at a pull request to choose it, is stated.
-  T2   Measured: the kept rows are rows 1 to N of the sample; each has one outcome, held to its receipt.json, read again,
-       and to how its script ended; their scripts started in order; N is where the stop rule stops by the receipts
-       themselves; runs/stop.json says the same N and K.
+       and pilot.json, byte for byte, which it can be only of a pilot with every row of its schedule. By git's history:
+       sample.json is in one commit, that no later one changes, it is as at HEAD, and every commit that touches rows/ comes
+       after that one. That GitHub was asked once, and that nobody looked at a pull request to choose it, is stated.
+  T2   Measured, once what was held back is kept and is what the SHA-256 of before the answers says: the kept rows are rows
+       1 to N of the sample, and there is no folder of another; each has one outcome, held to its receipt.json, read again,
+       and to how its script ended; N is where the stop rule stops by the receipts themselves, and the record of the stop says
+       the same N and K; the record of the starts is in the order of the rows, and gives each exactly one with its outcome, or
+       three without for O5, and no more than three in all; a clock that was set back is said, and is no fault; and the
+       second runs are those that the rule, applied again to each kept first output, calls for, each with the verdict the two
+       kept outputs give.
   T3   Measured: nothing under the frozen paths differs from the frozen commit at the lock's commit, at the commit each
-       row was run at, at HEAD and in the working tree; and each row's record, that of `setup` and that of the pilot have
-       the same two checksums, telltale's in a checkout of the frozen commit. That the program was built from that
-       checkout is `setup`'s doing and is not shown by a checksum.
+       row was run at, at HEAD and in the working tree; and the record of each row and of each second run, that of `setup`
+       and that of the pilot have the same two checksums, telltale's in a checkout of the frozen commit. That the program was
+       built from that checkout is `setup`'s doing and is not shown by a checksum.
   T4   Measured: the same of the mutation tool's record, its commit and its checksum. The same is stated.
-  T5   Measured: each row's record has the machine token, the Swift line and the macOS of `setup`, and that Swift is the
-       one the rules ask for; a second run's too, once they are kept.
+  T5   Measured: the record of each row and of each second run has the machine token, the Swift line and the macOS of
+       `setup`, and that Swift is the one the rules ask for.
   T6   Measured: part one's scan of every file of this folder that is committed or would be, and no key of an object that
        is a title, an author, a login, a user, a name, a body, an e-mail, assignees or reviewers, but the names of
        programs and steps that telltale's own outputs have. Left out are the six locked files and the two parts of the
        harness, which hold paths such as those of a shell, were written before any row, and are for a reader to look at.
-       A person named in running text is not found by it.
-  T7   Measured: sheet.md, as the first commit that has it has it, is what `sheet` makes; and every commit that touches
-       the forms, the tallies, runs/check.json, second-runs/ or runs/c5.json comes after that of sort.json. What was
-       said to the owner besides is not seen by it.
+       A person named in running text is not found by it: that the kept files were read through, and that none was found, is
+       taken from privacy.json, which is committed once all of them are kept: as stated. Without it T6 is unknown.
+  T7   Measured: sheet.md, as the first commit that has it has it, is what `sheet` makes; no commit up to that of sort.json
+       has under rows/, runs/ or second-runs/ more than each row's receipt.md and row.json, runs/stop.json and
+       runs/held-back.json, each with the keys it is to have and no other, and none of these is changed later; and every commit
+       that touches the forms or the tallies comes after that of sort.json. What was said to the owner besides, or what
+       somebody opened on the machine of the run, is not seen by it.
   T8   Measured: three answers for every receipt, each note that the template asks for, sort.json equal to what sheet.md
        says and in one commit that no later one changes. That no model read a receipt or an output before is taken from
        statement.json, which that commit has to hold: as stated.
@@ -107,6 +143,7 @@ What is read here where the rules leave a choice. Each is the reading closest to
 """
 import argparse
 import contextlib
+import hashlib
 import importlib.util
 import io
 import json
@@ -589,7 +626,7 @@ def forms(step, telltale=None):
         raise Refused("sheet.md is not committed as it is")
     if (step.step / "sheet-forms.md").exists():
         raise Refused("sheet-forms.md is there, and may hold answers: it is not written over")
-    rows, data = replay.kept_rows(step), read_json(step.step / "sort.json")
+    rows, data = replay.full_rows(step), read_json(step.step / "sort.json")
     if sheet_says(step, rows) != data:
         raise Refused("sort.json is not what the committed sheet.md says")
     problem = replay.frozen_problem(step)
@@ -648,7 +685,7 @@ def forms_answers(step, unfinished=False):
     path = step.step / "sheet-forms.md"
     if not path.is_file():
         raise Refused("sheet-forms.md is not there: `forms` makes it")
-    data, problems = read_forms(step, replay.kept_rows(step), read_json(step.step / "sort.json"), path.read_text())
+    data, problems = read_forms(step, replay.full_rows(step), read_json(step.step / "sort.json"), path.read_text())
     before = json.loads(committed(step, "forms.json") or "{}")
     for one, other in zip(before.get("forms", []), data["forms"]):
         if one["words"] in WORDS and one != other:
@@ -682,18 +719,19 @@ def receipt_lists(folder):
 
 
 def facts(rows, data, seconds):
-    """What the counts are made of, a row each. rows: replay.kept_rows; data: sort.json; seconds: kept_second_runs."""
+    """What the counts are made of, a row each. rows: replay.full_rows; data: sort.json; seconds: kept_second_runs."""
     given = {one["row"]: one for one in data["answers"]}
     found = []
     for row, record, folder in rows:
         number, count = row["row"], receipt_lists(folder) if record["receipt"] else None
-        built = record["built"] or {}
+        built, second = record["built"] or {}, seconds.get(row["row"]) or {}
         found.append({
             "row": number, "package": row["package"], "pullRequest": row["pullRequest"], "outcome": record["outcome"],
             "reason": record["reason"], "causes": record.get("causes"), "receipt": record["receipt"],
             "lists": count is not None and count >= 1, "form": form_of(folder) if record["receipt"] else None,
-            "answer": given.get(number), "second": (seconds.get(number) or {}).get("verdict"),
-            "secondWhy": (seconds.get(number) or {}).get("why"), "seconds": record["seconds"]["script"],
+            "answer": given.get(number), "second": second.get("verdict"), "secondWhy": second.get("why"),
+            "secondHasTheSameBytes": second.get("sameBytes"), "secondsOtherFieldsThatDiffer": second.get("otherFieldsThatDiffer"),
+            "seconds": record["seconds"]["script"],
             "nothingBuilt": built.get("nothing"), "startsWithNoOutcome": record["startsWithNoOutcome"]})
     return found
 
@@ -796,7 +834,8 @@ def how_it_stopped(step, rows):
 SECOND_VERDICTS = ("the same", "a flake", "a disagreement", "unknown")
 
 
-def judge_c5(rows, told_at):
+def judge_c5(rows, said_at):
+    """C5 beside the end. said_at: when the harness said each notice; when the owner was told is not known to it."""
     second = [row for row in rows if row["second"]]
     counts = {name: of(number_of(second, lambda row: row["second"] == name), len(second)) for name in SECOND_VERDICTS}
     flakes, others = counts["a flake"]["n"], counts["a disagreement"]["n"]
@@ -808,8 +847,12 @@ def judge_c5(rows, told_at):
         seen, then = f"a disagreement in {others}, and no flake", "what made the two runs differ is looked into first"
     else:
         seen, then = "neither", f"neither was seen in {len(second)} second runs"
-    return {"seen": seen, "says": then + unknown, "secondRuns": counts, "ownerTold": told_at,
-            "toldForEachFlake": len(told_at) == flakes,
+    same = [row for row in second if row["second"] == "the same"]
+    return {"seen": seen, "says": then + unknown, "secondRuns": counts, "saidByTheHarness": said_at,
+            "saidForEachFlake": len(said_at) == flakes and None not in said_at,
+            "theSameWithTheSameBytes": of(number_of(same, lambda row: row.get("secondHasTheSameBytes") is True), len(same)),
+            "theSameWithOtherBytes": [{"row": row["row"], "otherFieldsThatDiffer": row.get("secondsOtherFieldsThatDiffer")}
+                                      for row in same if row.get("secondHasTheSameBytes") is not True],
             "rows": {name: [row["row"] for row in second if row["second"] == name] for name in SECOND_VERDICTS}}
 
 
@@ -856,7 +899,7 @@ def pilots_of(step):
         "packagesReplaced": [one for one in step.locked["packages"]["primary"] if one not in made["packages"]]}
 
 
-def decision_of(step, rows, second, told_at, forms_data, verdicts):
+def decision_of(step, rows, second, said_at, forms_data, verdicts):
     """decision.json: all that "The two denominators", "What decides", "Beside the end" and "What is reported" ask of the
     counts."""
     packages, stopped = read_json(step.kept("sample.json"))["packages"], how_it_stopped(step, rows)
@@ -874,7 +917,7 @@ def decision_of(step, rows, second, told_at, forms_data, verdicts):
         "wrongYesOfAllReceiptsSorted": of(number_of(receipts, lambda row: answered(row, "wrong", "yes")), len(receipts)),
         "lookedAtForWhatIsWrong": of(number_of(receipts, lambda row: answered(row, "wrong", "yes", "no")), len(receipts)),
         "actAmongTheKByPackage": {one: of(number_of(act, lambda row: row["package"] == one), len(act)) for one in packages},
-        "C5": judge_c5(rows, told_at), "Z5": judge_z5(rows, forms_data), "step3sRule": step3_rule(rows),
+        "C5": judge_c5(rows, said_at), "Z5": judge_z5(rows, forms_data), "step3sRule": step3_rule(rows),
         "over446Seconds": of(number_of(timed, lambda row: row["seconds"] > replay.SLOW), len(timed)),
         "scriptsWithNoSeconds": of(len(rows) - len(timed), len(rows)),
         "nothingBuilt": {"rows": [row["row"] for row in rows if row["nothingBuilt"] is True],
@@ -941,7 +984,8 @@ def render_tallies(step, decision):
 
     rows, flakes = decision["rows"], decision["C5"]["rows"]["a flake"]
     out += ["", "## Beside the template's tallies", "", decision["decision"], "",
-            f"C5: {decision['C5']['says']}. The owner was told of it at: {', '.join(decision['C5']['ownerTold']) or 'no time'}.", "",
+            f"C5: {decision['C5']['says']}. The harness said it at: {', '.join(map(str, decision['C5']['saidByTheHarness'])) or 'no time'}. "
+            f"When the owner was told is not known to the harness: whoever told the owner says it.", "",
             f"Z5: {decision['Z5']['says']}. Clear: {share(decision['Z5']['clear'])} receipts. Misleading: "
             f"{', '.join(decision['Z5']['misleading']) or 'none'}. Forms read: {share(decision['Z5']['formsRead'])}. Receipts whose "
             f"words were not read: {listed(decision['Z5']['receiptsNotRead'])}. Receipts whose form is not known: "
@@ -975,6 +1019,10 @@ def render_tallies(step, decision):
             "", "### Second runs that are not the same", "",
             *items([f"- row {row['row']}, {row['second']}: {row['secondWhy']}" for row in rows
                     if row["second"] not in (None, "the same")]),
+            "", "### Second runs that are the same", "",
+            f"The bytes of the two outputs are the same too in {share(decision['C5']['theSameWithTheSameBytes'])} of them.", "",
+            *items([f"- row {one['row']}, other bytes; fields that differ beside `result` and `tests`: "
+                    f"{', '.join(one['otherFieldsThatDiffer'] or ()) or 'none'}" for one in decision["C5"]["theSameWithOtherBytes"]]),
             "", "### Starts with no outcome", "",
             *items([f"- row {one['row']}, {one['part']}, {one['started']}: {one['cause']}" for one in decision["startsWithNoOutcome"]]
                    + [f"- pilot {pilot['pilot']}, its row {one['pilot']}, {one['part']}, {one['started']}: {one['cause']}"
@@ -994,14 +1042,14 @@ def render_tallies(step, decision):
 
 def tally(step):
     need_answers(step)
-    rows, data = replay.kept_rows(step), read_json(step.step / "sort.json")
+    rows, data = replay.full_rows(step), read_json(step.step / "sort.json")
     if not rows:
         raise Refused("no row is kept")
-    second, told_at = replay.kept_second_runs(step), read_json(step.step / "runs/c5.json")
+    second, said_at = replay.kept_second_runs(step), read_json(step.step / "runs/c5.json")["saidByTheHarness"]
     forms_data, filled_forms = read_json(step.step / "forms.json"), step.step / "sheet-forms.md"
     if forms_data is not None and (not filled_forms.is_file() or read_forms(step, rows, data, filled_forms.read_text())[0] != forms_data):
         raise Refused("forms.json is not what sheet-forms.md says: `forms-answers` reads it")
-    decision = decision_of(step, facts(rows, data, second), second, told_at, forms_data,
+    decision = decision_of(step, facts(rows, data, second), second, said_at, forms_data,
                            judge(step, rewriting=("decision.json", "tallies.md")))
     write_kept(step, {"decision.json": dump(decision), "tallies.md": render_tallies(step, decision)})
     print(decision["decision"])
@@ -1052,15 +1100,44 @@ def judge_t1(step):
                    f"{rows[0][:9] if rows else ''}, comes after it")
 
 
+def starts_problems(starts, rows, seconds):
+    """Where the record of every start does not agree with what the rows and the second runs came to: a part that has an
+    outcome has it in its last start and in no other, one with none has three starts without, and none has more than three;
+    in the order of the rows; and there is no start of anything else."""
+    wanted = {}
+    for row, record, _ in rows:
+        wanted[row["row"], replay.PART_CHECKS] = None if record["outcome"] == "O5" else record["outcome"]
+        if row["row"] in seconds:
+            second = seconds[row["row"]]
+            wanted[row["row"], replay.PART_SECOND] = second["verdict"] if second["state"] == "made" else None
+    order = {part: number for number, part in enumerate(wanted)}
+    found = [(one.get("row"), one.get("part")) for one in starts]
+    if set(found) != set(wanted) or [order[one] for one in found] != sorted(order[one] for one in found):
+        return ["the starts that are recorded are not those of these rows, in their order"]
+    problems = []
+    for (number, part), outcome in wanted.items():
+        came_to = [one["outcome"] for one in starts if (one["row"], one["part"]) == (number, part)]
+        if len(came_to) > replay.STARTS or came_to != [None] * (len(came_to) - 1) + [outcome] or outcome is None and \
+                len(came_to) != replay.STARTS:
+            problems.append(f"row {number}, {part}: what its starts came to is not its outcome")
+    return problems
+
+
 def judge_t2(step):
     whole = len(read_json(step.kept("sample.json"))["rows"])
+    if not (step.step / replay.MANIFEST).is_file():
+        return UNKNOWN, "what was held back is not kept yet, and the outcomes are in it"
     try:
-        rows = replay.kept_rows(step)
+        rows, seconds = replay.full_rows(step), replay.kept_second_runs(step)
     except Refused as why:
         return FAIL, str(why)
     if not rows:
         return UNKNOWN, "no row is kept"
-    fails, unknowns, k, stops_at, last = [], [], 0, None, None
+    starts, fails, unknowns, k, stops_at, last = read_json(step.step / "runs/starts.json"), [], [], 0, None, None
+    n, set_back = len(rows), 0
+    strange = {path.name for path in (step.step / "rows").iterdir()} - {folder.name for _, _, folder in rows}
+    if strange:
+        fails.append(f"rows/ holds what is no row of the sample: {', '.join(sorted(strange))}")
     for row, record, folder in rows:
         number, outcome = row["row"], record["outcome"]
         if record["receipt"]:
@@ -1074,38 +1151,54 @@ def judge_t2(step):
             if record["listsUnnoticed"] is not (count >= 1) or record["countedForTheStop"] != count:
                 fails.append(f"row {number}: what was counted for the stop is not what its receipt.json lists")
             k += count >= 1
-        elif {"O3": record["endedAtLimit"] is not True, "O4": record["endedAtLimit"] is not False,
+        elif {"O3": record["endedAtLimit"] is not True,
+              "O4": record["endedAtLimit"] is not False or not step3.whole_number(record["scriptStatus"]),
               "O5": len(record.get("causes") or ()) != replay.STARTS}[outcome]:
             fails.append(f"row {number}: its outcome is not what how its script ended gives")
         started = step3.parse_time(record["scriptStarted"])
+        if (started is None) is not (outcome == "O5"):
+            fails.append(f"row {number}: it does not say when its script started" if started is None else
+                         f"row {number}: a script started, and its outcome is that none ended")
         if started is not None:
-            if last is not None and started <= last:
-                fails.append(f"row {number}: its script did not start after those before it")
+            set_back += last is not None and started <= last
             last = started
+        rule = None if outcome == "O5" else step3.second_run_rule(read_json(folder / "fail-before.json"))
+        if record["secondFailBeforeRule"] != rule:
+            fails.append(f"row {number}: whether fail-before runs a second time is not what the rule gives of its first output")
+        failed = [replay.failed_of(starts, row, part) for part in (replay.PART_CHECKS, replay.PART_SECOND)]
+        if record["startsWithNoOutcome"] != failed[0] or outcome == "O5" and record["causes"] != [one["cause"] for one in failed[0]] or (
+                number in seconds and seconds[number]["startsWithNoOutcome"] != failed[1]):
+            fails.append(f"row {number}: the starts with no outcome that it names are not those of runs/starts.json")
         if stops_at is None and (k == step.stop_at or number == whole):
             stops_at = number
-    n = len(rows)
+    fails += starts_problems(starts, rows, seconds)
     if not unknowns and stops_at != n:
         fails.append(f"{n} rows are kept, and the rule stops " + (f"at row {stops_at}" if stops_at else "at none of them"))
-    stop = read_json(step.step / "runs/stop.json")
-    if not isinstance(stop, dict) or stop.get("rows") != n or stop.get("receiptsThatListAChange") != k and not unknowns:
-        fails.append("runs/stop.json does not say that the run stopped there")
+    stop, how = read_json(step.step / replay.STOP), read_json(step.step / replay.STOPPED_HOW)
+    if stop != {"rows": n} or (how or {}).get("rows") != n or how.get("receiptsThatListAChange") != k and not unknowns:
+        fails.append("the record of the stop does not say that the run stopped there")
     return weighed(fails, unknowns, f"rows 1 to {n} of {whole}, each with one outcome, and the stop is the rule's: {k} of {n} list a "
-                                    f"change no test noticed, by their receipt.json")
+                                    f"change no test noticed, by their receipt.json; the {len(starts)} starts that are recorded "
+                                    f"came to these outcomes, in the order of the rows, and fail-before ran again for the {len(seconds)} "
+                                    f"rows the rule gives" + (f"; by the machine's clock {set_back} of the rows began before the one above, "
+                                                              f"which is a clock that was set back" if set_back else ""))
 
 
 def programs_seen(step, rows, name):
-    """(fails, unknowns) for one of the two programs, by each row's record, that of `setup` and that of the pilot."""
+    """(fails, unknowns, the first digits of its checksum) for one of the two programs, by the record of each row and of each
+    second run, that of `setup` and that of the pilot."""
     setup, made = read_json(step.step / "runs/setup.json"), read_json(step.kept("sample.json"))
     pilot = next((one for one in read_json(step.kept("pilot.json"))["pilots"] if one["pilot"] == made["pilot"]), None)
     records = [("runs/setup.json", (setup or {}).get("programs")), ("the pilot", ((pilot or {}).get("setup") or {}).get("programs")),
-               *((f"row {row['row']}", record.get("programs")) for row, record, _ in rows)]
+               *((f"row {row['row']}", record.get("programs")) for row, record, _ in rows),
+               *((f"the second run of row {number}", one.get("programs")) for number, one in replay.kept_second_runs(step).items()
+                 if one["state"] == "made")]
     unknowns = [f"{where} has no record of the two programs" for where, one in records if not isinstance(one, dict)
                 or not all(step3.SHA256.fullmatch(str((one.get(key) or {}).get("sha256"))) for key in ("telltale", "swiftMutator"))]
     records = [(where, one) for where, one in records if isinstance(one, dict) and all(one.get(key) for key in ("telltale", "swiftMutator"))]
     fails = []
     if any(len({one[key].get("sha256") for _, one in records}) > 1 for key in ("telltale", "swiftMutator")):
-        fails.append("the two checksums are not the same in every row, in `setup` and in the pilot")
+        fails.append("the two checksums are not the same in every row, in every second run, in `setup` and in the pilot")
     commit = {"telltale": step.frozen, "swiftMutator": step.pinned}[name]
     if any(one[name].get("commit") != commit for _, one in records):
         fails.append(f"{name} is not from the commit that lock.json names")
@@ -1115,7 +1208,7 @@ def programs_seen(step, rows, name):
 
 
 def judge_t3(step):
-    rows = replay.kept_rows(step)
+    rows = replay.full_rows(step)
     if not rows:
         return UNKNOWN, "no row is kept"
     fails, unknowns, digest = programs_seen(step, rows, "telltale")
@@ -1131,29 +1224,29 @@ def judge_t3(step):
     problem = replay.frozen_problem(step)
     if problem:
         fails.append(problem)
-    if (read_json(step.step / "runs/stop.json") or {}).get("frozenAtTheEnd") is not True:
-        unknowns.append("runs/stop.json does not say that the tool was the frozen one at the end")
+    if (read_json(step.step / replay.STOPPED_HOW) or {}).get("frozenAtTheEnd") is not True:
+        unknowns.append(f"{replay.STOPPED_HOW} does not say that the tool was the frozen one at the end")
     return weighed(fails, unknowns, f"nothing under the {len(replay.FROZEN_PATHS)} frozen paths differs from {step.frozen[:9]} at the lock, "
                    f"at the {len(places) - 1} commit{'' if len(places) == 2 else 's'} the rows were run at, at HEAD and in the working "
-                   f"tree; telltale has SHA-256 {digest} in {len(rows)} of {len(rows)} rows, the setup and the pilot")
+                   f"tree; telltale has SHA-256 {digest} in {len(rows)} of {len(rows)} rows, every second run, the setup and the pilot")
 
 
 def judge_t4(step):
-    rows = replay.kept_rows(step)
+    rows = replay.full_rows(step)
     if not rows:
         return UNKNOWN, "no row is kept"
     fails, unknowns, digest = programs_seen(step, rows, "swiftMutator")
     return weighed(fails, unknowns, f"the mutation tool is in a checkout at {step.pinned[:9]} and has SHA-256 {digest} in {len(rows)} of "
-                                    f"{len(rows)} rows, the setup and the pilot")
+                                    f"{len(rows)} rows, every second run, the setup and the pilot")
 
 
 def judge_t5(step):
-    rows, setup = replay.kept_rows(step), read_json(step.step / "runs/setup.json")
+    rows, setup = replay.full_rows(step), read_json(step.step / "runs/setup.json")
     if not rows or not isinstance(setup, dict):
         return UNKNOWN, "no row is kept, or the record of the setup is not"
     wanted, fails, unknowns = replay.machine_of(setup), set(), set()
-    seconds = replay.kept_second_runs(step) if (step.step / "runs/c5.json").is_file() else {}
-    for record in [*(record for _, record, _ in rows), *(one for one in seconds.values() if one.get("state") == "made")]:
+    seconds = [one for one in replay.kept_second_runs(step).values() if one["state"] == "made"]
+    for record in [*(record for _, record, _ in rows), *seconds]:
         one, number = record.get("machine"), record["row"]
         if not isinstance(one, dict) or not one.get("token") or not one.get("swift"):
             unknowns.add(f"row {number} does not record its machine and its Swift")
@@ -1163,7 +1256,8 @@ def judge_t5(step):
             unknowns.add(f"row {number} was run with another macOS than the setup's, and the rule does not say whether that is one machine")
     if setup["swift"]["version"] != step.swift:
         fails.add(f"the Swift is not {step.swift}")
-    return weighed(sorted(fails), sorted(unknowns), f"{len(rows)} of {len(rows)} rows were run on one machine, by its token, with "
+    return weighed(sorted(fails), sorted(unknowns), f"{len(rows)} of {len(rows)} rows and {len(seconds)} second runs were made on one "
+                                                    f"machine, by its token, with "
                                                     f"{wanted['swift']} and macOS {wanted['macOS']['version']}")
 
 
@@ -1183,6 +1277,23 @@ def keys_of_a_person(name, text):
             if not (key == "name" and (Path(name).name, where) in NAMES_LET_THROUGH):
                 found.append((name, where, f"a key \"{key}\""))
     return found
+
+
+def judge_privacy(step):
+    """(fails, unknowns, who stated it and when) of privacy.json: that somebody read through what is kept, since no scan finds
+    a person named in running text. It is committed after the rest is, which it is of."""
+    stated = read_json(step.step / "privacy.json")
+    if stated is None:
+        return [], ["whether a person or something private stands in running text is not stated: there is no privacy.json"], ""
+    found = [stated.get(key) for key in ("keptFilesReadThrough", "personFound", "otherPrivateFound")] if isinstance(stated, dict) else []
+    if True in found[1:]:
+        return ["as stated in privacy.json, a person or something private was found in what is kept"], [], ""
+    if found != [True, False, False] or not re.fullmatch(r"\d{4}-\d\d-\d\d", str(stated.get("date"))) or not stated.get("statedBy"):
+        return [], ["privacy.json does not say, in its form, that the kept files were read through and what was found"], ""
+    made = changed_by(step, "privacy.json")
+    if replay.committed_problem(step, ("privacy.json",)) or committed(step, replay.MANIFEST, made[-1]) is None:
+        return [], ["privacy.json is not committed as it is, or was before all of what is kept was there"], ""
+    return [], [], f"{stated['statedBy']} on {stated['date']}"
 
 
 def judge_t6(step, rewriting=(), about=None):
@@ -1205,14 +1316,35 @@ def judge_t6(step, rewriting=(), about=None):
         (unsure if needs_clones else hits).extend(found)
         if name.endswith((".json", ".sarif")):
             hits += keys_of_a_person(name, text)
-    return weighed([f"what may not be kept: {told(hits)}"] if hits else [],
-                   [f"paths that can be told from a public file's only with the clones: {told(unsure)}"] if unsure else [],
+    fails, unknowns, by = judge_privacy(step)
+    return weighed([*([f"what may not be kept: {told(hits)}"] if hits else []), *fails],
+                   [*([f"paths that can be told from a public file's only with the clones: {told(unsure)}"] if unsure else []), *unknowns],
                    f"{len(texts)} files hold no path of this machine, address, name of a machine or token, and no key of a title or a "
-                   f"person; the {len(aside)} files that were written before any row are aside")
+                   f"person; the {len(aside)} files that were written before any row are aside; and, as stated by {by}, the kept "
+                   f"files were read through and hold no person and nothing else that is private")
 
 
-AFTER_THE_ANSWERS = ("sheet-forms.md", "forms", "forms.json", "tallies.md", "decision.json", "runs/check.json", "second-runs",
-                     "runs/c5.json", "runs/second-scan.json")
+AFTER_THE_ANSWERS = ("sheet-forms.md", "forms", "forms.json", "tallies.md", "decision.json")
+OF_THE_RUN = ("rows", "runs", "second-runs")
+SHOWN_BEFORE = re.compile(r"rows/\d\d/(receipt\.md|row\.json)|runs/(stop|held-back)\.json")
+
+
+def too_much(step, commit):
+    """The files of the run in a commit that hold more than what may be there before the answers."""
+    names = git(step, step.step, "ls-tree", "-r", "--name-only", "-z", commit, "--", *OF_THE_RUN).stdout.split("\0")
+    found = []
+    for name in filter(None, names):
+        fine = SHOWN_BEFORE.fullmatch(name) is not None
+        if fine and name.endswith(".json"):
+            try:
+                data = json.loads(committed(step, name, commit))
+            except ValueError:
+                data = None
+            fine = replay.says_no_more(data) if name.startswith("rows/") else isinstance(data, dict) and set(data) == {
+                "rows" if name == replay.STOP else "sha256"}
+        if not fine:
+            found.append(name)
+    return found
 
 
 def judge_t7(step):
@@ -1225,9 +1357,18 @@ def judge_t7(step):
     early = [name for name in AFTER_THE_ANSWERS if not all(comes_before(step, sorts[0], one) for one in changed_by(step, name))]
     if early:
         fails.append(f"committed with or before the answers: {', '.join(early)}")
+    before = {sorts[0], *(one for name in OF_THE_RUN for one in changed_by(step, name) if not comes_before(step, sorts[0], one))}
+    more = sorted({name for commit in before for name in too_much(step, commit)})
+    if more:
+        fails.append(f"committed with or before the answers, and says more than may be known then: {', '.join(more[:10])}")
+    changed = sorted({name for commit in before for name in git(
+        step, step.step, "diff", "--name-only", "--no-renames", "--diff-filter=a", "--relative", commit, "--", *OF_THE_RUN).stdout.split()})
+    if changed:
+        fails.append(f"changed since the owner was given it: {', '.join(changed[:10])}")
     return weighed(fails, [], f"sheet.md, as commit {sheets[0][:9]} first has it, is the template with each row's number, package, "
-                              f"link and receipt or reason, and nothing else; the forms, the tallies and the second runs are in no "
-                              f"commit before that of the answers, {sorts[0][:9]}")
+                              f"link and receipt or reason, and nothing else; no commit up to that of the answers, {sorts[0][:9]}, has "
+                              f"of the run more than each row's receipt.md and row.json, the number of rows and the SHA-256 of what "
+                              f"was held back, and that has not changed; the forms and the tallies are in none of them")
 
 
 def judge_t8(step):
@@ -1328,7 +1469,7 @@ def judge_t10(step):
         fails.append("P4 of the sample's pilot did not pass")
     tests = read_json(step.step / "runs/harness-tests.json")
     good = {pilot["harness"], *(one["harness"] for one in tests or () if one["verdict"] == PASS)}
-    others = {record["harness"] for _, record, _ in replay.kept_rows(step)}
+    others = {record["harness"] for _, record, _ in replay.full_rows(step)}
     if others - good:
         fails.append("rows were run with a harness that is neither the pilot's nor one that passed its test before them")
     reviews = read_json(step.step / "reviews.json")
@@ -1625,7 +1766,7 @@ def addenda_cases():
 # A made-up run that stops at row 18, the tenth that lists a change no test noticed. Rows 1, 4, 7, 10 and 13 are of made/one.
 TENTH = {**{number: SOME_UNNOTICED for number in (1, 2, 3, 4, 5, 7, 9, 10, 13, 18)}, 6: NOT_JUDGED, 8: "O3", 11: "O4", 12: "O5",
          14: NONE_UNNOTICED, 15: COMMENTS, 16: NO_LINE, 17: NONE_LISTED}
-SECONDS = {3: "a flake", 4: "the same", 5: "a disagreement", 7: "unknown"}
+SECONDS = {3: "a flake", 4: "the same", 5: "a disagreement", 7: "unknown", 13: "the same"}
 FEW = {number: SOME_UNNOTICED if number <= 7 else COMMENTS for number in range(1, 49)}
 
 
@@ -1633,7 +1774,13 @@ def lay_rows(step, plan, seconds=()):
     """The files of a made-up run under .work/, as run_checks, run_second and run_rows leave them."""
     rows, failing = read_json(step.kept("sample.json"))["rows"], {"result": "testsNotice", "reason": None, "tests": replay.tests_of(["a"])}
     replay.note_versions(step)
-    lists = 0
+    lists, starts = 0, []
+
+    def started(row, part, at, failed, outcome):
+        """The starts of a part: those that failed, and the one that gave an outcome, if one did."""
+        starts.extend({"row": row["row"], "package": row["package"], "pullRequest": row["pullRequest"], "part": part, "started": at,
+                       "outcome": one, "cause": None if one else step3.CAUSE_CLONE, "ended": at}
+                      for one in [*[None] * failed, *([outcome] if outcome else [])])
     for row in rows[:len(plan)]:
         number, kind = row["row"], plan[row["row"]]
         folder = replay.row_folder(step, row)
@@ -1648,7 +1795,9 @@ def lay_rows(step, plan, seconds=()):
                   "publicPaths": [], "environment": ["HOME", "PATH"]}
         if kind == "O5":
             step.programs_now, step.machine_now = result["programs"], result["machine"]
+            shutil.rmtree(folder)
             replay.record_o5(step, row, folder, [step3.CAUSE_CLONE] * 3)
+            started(row, replay.PART_CHECKS, f"{at}:00:00Z", 3, None)
             continue
         (folder / "out/fail-before.json").write_text(dump(fail_before))
         (folder / "out/fail-before-times.json").write_text(dump({"parts": [{"name": "build", "seconds": 1}]}))
@@ -1662,21 +1811,24 @@ def lay_rows(step, plan, seconds=()):
         result.update({**found, "status": status, "endedAtLimit": at_limit,
                        "listsUnnoticed": None if found["unnoticed"] is None else found["unnoticed"] >= 1})
         lists += result["listsUnnoticed"] is True
+        started(row, replay.PART_CHECKS, f"{at}:00:00Z", number == 2, result["outcome"])
         if number in seconds:
             other = {"a flake": {**failing, "tests": replay.tests_of(["b"])}, "a disagreement": {**failing, "tests": replay.tests_of(["a"], unreported=1)},
                      "the same": failing, "unknown": None}[seconds[number]]
             (folder / "second").mkdir()
             if other:
-                (folder / "second/fail-before.json").write_text(dump(other))
+                (folder / "second/fail-before.json").write_text(dump({**other, "seconds": 9} if number == 13 else other))
             verdict, why = replay.compare_runs(fail_before, other, False)
             result["second"] = {"state": "made", "started": f"{at}:30:00Z", "machine": step.machine_now, "programs": step.programs_now, "status": 0,
-                                "endedAtLimit": False, "seconds": 9.0, "verdict": verdict, "why": why, "ended": f"{at}:40:00Z"}
+                                "endedAtLimit": False, "seconds": 9.0, "verdict": verdict, "why": why, "ended": f"{at}:40:00Z",
+                                **replay.beyond_the_verdict(folder / "out/fail-before.json", folder / "second/fail-before.json")}
+            started(row, replay.PART_SECOND, f"{at}:30:00Z", number == 4, verdict)
         (folder / "result.json").write_text(dump(result))
-    starts = [{"row": number, "part": part, "started": "2027-01-01T00:00:00Z", "outcome": None, "cause": step3.CAUSE_CLONE}
-              for number, part in ((2, replay.PART_CHECKS), (4, replay.PART_SECOND))] if seconds else []
-    for name, data in (("starts.json", starts), ("c5.json", [{"row": 3, "told": "2027-01-01T03:41:00Z"}] if seconds else []), ("stop.json", {
+    for name, data in (("starts.json", starts), ("c5.json", [{"row": 3, "seen": "2027-01-01T03:40:00Z", "saidByTheHarness":
+                                                              "2027-01-01T03:41:00Z"}] if seconds else []), ("stop.json", {
             "stopped": "2027-01-03T00:00:00Z", "rows": len(plan), "receiptsThatListAChange": lists, "why": "x", "frozenAtTheEnd": True})):
         (step.work / name).write_text(dump(data))
+    replay.adopt(step)
 
 
 def commit_at(step, message):
@@ -1715,12 +1867,15 @@ def make_sorted_world(base):
     replay.note_versions(step)
     candidates, record, done = replay.read_candidates(step), replay.read_setup(step), []
     while (row := replay.next_pilot_row(step, candidates, done)) is not None:
-        done.append({"pilot": len(done) + 1, **row, "toolStartedABuild": True, **({"compared": {"verdict": "the same"}} if row["repeat"] else {
+        one = candidates[row["package"]][row["rank"] - 1]
+        done.append({"pilot": len(done) + 1, **row, **{key: one[key] for key in ("pullRequest", "mergeCommit", "firstParent")},
+                     "toolStartedABuild": True, **({"compared": {"verdict": "the same"}} if row["repeat"] else {
             gate: {"verdict": PASS, "why": []} for gate in ("P1", "P2", "P3")})})
     replay.write_durably(replay.pilot_folder(step, 1) / "pilot.json", dump({
         "pilot": 1, "began": "2026-12-27T00:00:00Z", "ended": "2026-12-27T09:00:00Z", "state": replay.MADE, "harness": step.harness_now, "head": step.head_now,
         "setup": record, "environment": [], "P4": {"verdict": PASS}, "rows": done, "packages": replay.package_verdicts(step, candidates, done),
         "startsWithNoOutcome": []}))
+    replay.adopt(step)
     with contextlib.redirect_stdout(io.StringIO()):
         replay.sample(step)
     commit_at(step, "The sample")
@@ -1767,6 +1922,9 @@ GO = {**{number: ("act", "no", "clear", "line 3: I would ask for a test") for nu
       13: ("nothing", *CLEAR), 18: ("unreadable", *CLEAR), **{number: ("nothing", *CLEAR) for number in (6, 14, 15, 16, 17)}}
 
 
+PRIVACY = {"date": "2027-01-21", "keptFilesReadThrough": True, "personFound": False, "otherPrivateFound": False, "statedBy": "the session"}
+
+
 def rows_given(answers_given, mark="[x]"):
     return {str(number): (mark, *one) for number, one in answers_given.items()}
 
@@ -1784,13 +1942,15 @@ def sort_out(step, answers_given, unfinished=False, forms_words="clear"):
     do(answers, step, unfinished)
     (step.step / "statement.json").write_text(dump({"date": "2027-01-20", "modelReadReceiptOrOutputBeforeTheAnswers": False, "statedBy": "the session"}))
     commit_at(step, "The answers")
-    do(replay.keep_second, step)
+    do(replay.keep_rest, step)
     do(forms, step)
-    commit_at(step, "The second runs and the forms")
+    commit_at(step, "The rest and the forms")
     path = step.step / "sheet-forms.md"
     path.write_text(fill(path.read_text(), {form: ("[x]", forms_words, "") for form in FORMS if f"| {form} | no |" in path.read_text()}))
     do(forms_answers, step)
     commit_at(step, "The forms are read")
+    (step.step / "privacy.json").write_text(dump(PRIVACY))
+    commit_at(step, "The kept files are read through")
     do(tally, step)
     do(check, step)
     commit_at(step, "The counts")
@@ -1866,7 +2026,7 @@ def sheet_cases(step, said):
 def before_cases(base, step):
     """What is refused and what is said before the answers are committed."""
     here = copied(base, step, "before")
-    refused = [said_by(function, here) for function in (forms, forms_answers, tally, check, replay.keep_second)]
+    refused = [said_by(function, here) for function in (forms, forms_answers, tally, check, replay.keep_rest)]
     here_sheet = here.step / "sheet.md"
     whole = here_sheet.read_text()
     here_sheet.write_text(fill(whole, rows_given({**GO, 2: ("act", "", "clear", ""), 3: ("lean", *CLEAR)})))
@@ -1940,13 +2100,13 @@ def flow_cases(base, step, few):
 
     def end_where(name, verdict):
         """The end of the good case with one expectation judged otherwise."""
-        kept, last = replay.kept_rows(steps[6]), steps[6].step
+        kept, last = replay.full_rows(steps[6]), steps[6].step
         return decision_of(steps[6], facts(kept, read_json(last / "sort.json"), replay.kept_second_runs(steps[6])),
                            replay.kept_second_runs(steps[6]), [], read_json(last / "forms.json"),
                            {**decision["expectations"], name: {"verdict": verdict, "seen": ""}})["end"]
     lines, made = tallies.split("\n"), made_up_rows([GO[1]] * 10, [("nothing", *CLEAR)] * 38)
     none = [{**row, "receipt": False, "lists": False, "answer": None, "second": None, "form": None} for row in
-            facts(replay.kept_rows(steps[6]), read_json(steps[6].step / "sort.json"), {})]
+            facts(replay.full_rows(steps[6]), read_json(steps[6].step / "sort.json"), {})]
     no_receipt = decision_of(steps[6], none, {}, [], None, decision["expectations"])
     unlike = base / "unlike-words"
     shutil.copytree(steps[6].step / "rows/14", unlike)
@@ -1982,10 +2142,17 @@ def flow_cases(base, step, few):
         case("the outcomes, the reasons, the seconds over 446, the starts, what was left out",
              ({name: one["n"] for name, one in decision["outcomes"].items()}, [one["row"] for one in decision["reasonsOfO2ToO5"]],
               decision["over446Seconds"], [(one["row"], one["part"]) for one in decision["startsWithNoOutcome"]], len(decision["leftOutByHeadAndBase"])),
-             ({"O1": 14, "O2": 1, "O3": 1, "O4": 1, "O5": 1}, [6, 8, 11, 12], of(1, 17), [(2, replay.PART_CHECKS), (4, replay.PART_SECOND)], 4)),
-        case("C5 beside the end, with when the owner was told, and Z5", (decision["C5"]["seen"], decision["C5"]["ownerTold"], decision["C5"]["toldForEachFlake"],
-                                                                        decision["Z5"]["verdict"], results[3][2]["Z5"]["verdict"], results[1][2]["Z5"]["verdict"]),
-             ("a flake seen in 1 row, a disagreement in 1", ["2027-01-01T03:41:00Z"], True, PASS, FAIL, PASS)),
+             ({"O1": 14, "O2": 1, "O3": 1, "O4": 1, "O5": 1}, [6, 8, 11, 12], of(1, 17), [(2, replay.PART_CHECKS), (4, replay.PART_SECOND), *[(12, replay.PART_CHECKS)] * 3], 4)),
+        case("C5 beside the end, with when the harness said it and that this is not when the owner was told, and Z5", (
+            decision["C5"]["seen"], decision["C5"]["saidByTheHarness"], decision["C5"]["saidForEachFlake"], "The harness said it at: 2027-01-01T03:41:00Z. "
+            "When the owner was told is not known to the harness" in tallies, [key for key in decision["C5"] if "old" in key],
+            decision["Z5"]["verdict"], results[3][2]["Z5"]["verdict"], results[1][2]["Z5"]["verdict"]),
+             ("a flake seen in 1 row, a disagreement in 1", ["2027-01-01T03:41:00Z"], True, True, [], PASS, FAIL, PASS)),
+        case("a second run that is the same: whether its bytes are too, and which other field differs", (
+            decision["C5"]["theSameWithTheSameBytes"], decision["C5"]["theSameWithOtherBytes"], [(row["secondHasTheSameBytes"], row["secondsOtherFieldsThatDiffer"])
+                                                                                              for row in rows if row["row"] in (4, 13)],
+            "the same too in 1 of 2 of them." in tallies, "- row 13, other bytes; fields that differ beside `result` and `tests`: seconds" in tallies),
+             (of(1, 2), [{"row": 13, "otherFieldsThatDiffer": ["seconds"]}], [(True, []), (False, ["seconds"])], True, True)),
         case("the forms that the sort read, by the receipts themselves", ([row["form"] for row in rows if row["receipt"]][-5:],
                                                                          "6 of 8 forms are read above; to read: none could be determined, not run." in said),
              ([NONE_UNNOTICED, COMMENTS, NO_LINE, NONE_LISTED, SOME_UNNOTICED], True)),
@@ -2016,13 +2183,28 @@ def expectation_cases(base, good, blank):
             return dump(data)
         return edited(name, do)
 
-    def seen(name, *faults, commit=False, **other):
+    def judged(name, *faults, commit=False, frozen=None, **other):
+        """What one expectation comes to where the good case has faults. frozen: whether what is held back is as the SHA-256 of
+        before the answers says, as if the fault had been there then: otherwise that is all that would be seen of it."""
         here = copied(base, good, f"fault-{next(count)}", **other)
         for fault in faults:
             fault(here)
             if commit:
                 commit_at(here, "A fault")
-        return judge(here, (name,))[name]["verdict"]
+        if frozen if frozen is not None else name in ("T2", "T3", "T4", "T5", "T10"):
+            manifest = dump({"random": "", "files": [{"path": one, "sha256": replay.sha256_of(here.step / one)} for one in replay.held_back_names(here)]})
+            (here.step / replay.MANIFEST).write_text(manifest)
+            (here.step / replay.DIGEST).write_text(dump({"sha256": hashlib.sha256(manifest.encode()).hexdigest()}))
+            quiet_git(here.root, "commit", "-q", "--allow-empty", "-m", "Frozen again", "--", str(here.step / replay.DIGEST))
+        return judge(here, (name,))[name]
+
+    def seen(name, *faults, **other):
+        return judged(name, *faults, **other)["verdict"]
+
+    def told_why(name, faults):
+        """[(the verdict, whether the text says why)] of faults {words of the text: fault}."""
+        found = [(words, judged(name, *(fault if isinstance(fault, tuple) else (fault,)))) for words, fault in faults]
+        return [(one["verdict"], words if words in one["seen"] else one["seen"]) for words, one in found]
 
     def in_one(step):
         first = changed_by(step, "sample.json")[0]
@@ -2042,7 +2224,7 @@ def expectation_cases(base, good, blank):
     def no_test(row):
         def do(step):
             field(f"rows/{row:02d}/receipt.json", lambda data: data["withEachLineChanged"]["mutants"].update(survived=0))(step)
-            field(f"rows/{row:02d}/row.json", lambda data: data.update(listsUnnoticed=False, countedForTheStop=0))(step)
+            field(f"rows/{row:02d}/record.json", lambda data: data.update(listsUnnoticed=False, countedForTheStop=0))(step)
         return do
 
     first_sheet = copied(base, blank, "filled-first")
@@ -2056,6 +2238,8 @@ def expectation_cases(base, good, blank):
         shutil.copyfile(good.step / name, together.step / name)
     commit_at(together, "The answers and the forms")
 
+    stated = json.loads((good.step / "statement.json").read_text())
+
     def answers_again(statement):
         """The commit of the answers with another statement, on the blank sheet."""
         here = copied(base, blank, f"stated-{next(count)}")
@@ -2068,14 +2252,53 @@ def expectation_cases(base, good, blank):
 
     def t8(here):
         return judge(here, ("T8",))["T8"]["verdict"]
+    def early(name, text):
+        """What T7 comes to, and whether it names the file, where a commit between the rows and the sheet had this in it and the
+        next one took it away."""
+        here = copied(base, blank, f"early-{next(count)}")
+        path = here.step / name
+        whole = path.read_text() if path.is_file() else None
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text if isinstance(text, str) else text(whole))
+        commit_at(here, "Too much")
+        path.unlink() if whole is None else path.write_text(whole)
+        commit_at(here, "Taken away")
+        for one in ("sheet.md", "sort.json", "statement.json"):
+            shutil.copyfile(good.step / one, here.step / one)
+        commit_at(here, "The answers")
+        found = judge(here, ("T7",))["T7"]
+        return found["verdict"], f"says more than may be known then: {name}" in found["seen"]
+    too_early = answers_again(dump(stated))
+    (too_early.step / "privacy.json").write_text(dump(PRIVACY))
+    commit_at(too_early, "The kept files are read through, too early")
+    with contextlib.redirect_stdout(io.StringIO()):
+        replay.keep_rest(too_early)
+    commit_at(too_early, "The rest")
     late = answers_again(None)
     shutil.copyfile(good.step / "statement.json", late.step / "statement.json")
     commit_at(late, "The statement")
-    stated = json.loads((good.step / "statement.json").read_text())
     unlike = copied(base, good, "unlike")
     (unlike.step / "sheet.md").write_text((unlike.step / "sheet.md").read_text().replace("| lean |", "| act |"))
     commit_at(unlike, "Another answer")
-    row = "rows/02/row.json"
+    row, starts = "rows/02/record.json", "runs/starts.json"
+
+    def at_start(number, change, part=replay.PART_CHECKS):
+        """Changes the last start of a part of a row in runs/starts.json."""
+        def do(data):
+            change(data, [index for index, one in enumerate(data) if (one["row"], one["part"]) == (number, part)][-1])
+        return field(starts, do)
+
+    def strange_row(step):
+        (step.step / "rows/49").mkdir()
+        shutil.copyfile(step.step / "rows/17/row.json", step.step / "rows/49/row.json")
+
+    def no_second(number):
+        """A row whose record says that the rule calls for no second run, and which has none."""
+        def do(step):
+            field(f"rows/{number:02d}/record.json", lambda data: data["secondFailBeforeRule"].update(runsAgain=False))(step)
+            shutil.rmtree(step.step / f"second-runs/{number:02d}")
+            field(starts, lambda data: data.__setitem__(slice(None), [one for one in data if (one["row"], one["part"]) != (number, replay.PART_SECOND)]))(step)
+        return do
     program = {"sha256": "0" * 64}
     review = {"date": "2026-12-26", "commit": quiet_git(good.root, "rev-parse", "HEAD").strip(), "findings": 1, "answered": 1, "beforeThePilot": True}
     a_path = "// /Users/" + "dev/App/a.swift"
@@ -2090,22 +2313,63 @@ def expectation_cases(base, good, blank):
               seen("T1", in_one), seen("T1", field("sample.json", lambda data: data["rows"][0].update(pullRequest=1))),
               seen("T1", work=empty), seen("T1", merged)], [FAIL, FAIL, FAIL, FAIL, UNKNOWN, PASS]),
         case("T2: a row that is not there; one behind the stop; a receipt that lists none where one was counted; both changed, so that the rule stops "
-             "elsewhere; no record of the stop; an outcome that is not its receipt's; a script that started before the row above it; a receipt that cannot be read",
+             "elsewhere; no record of the stop; an outcome that is not its receipt's; a receipt that cannot be read; a clock that was set back is no fault, and is said",
              [seen("T2", lambda step: shutil.rmtree(step.step / "rows/05")), seen("T2", lambda step: shutil.rmtree(step.step / "rows/18")),
               seen("T2", field("rows/01/receipt.json", lambda data: data["withEachLineChanged"]["mutants"].update(survived=0))), seen("T2", no_test(1)),
-              seen("T2", lambda step: (step.step / "runs/stop.json").unlink()), seen("T2", field("rows/06/row.json", lambda data: data.update(outcome="O1"))),
-              seen("T2", field(row, lambda data: data.update(scriptStarted="2026-01-01T00:00:00Z"))),
-              seen("T2", edited("rows/02/receipt.json", lambda _: "{}\n"))], [FAIL] * 7 + [UNKNOWN]),
+              seen("T2", lambda step: (step.step / "runs/stop.json").unlink()), seen("T2", field("rows/06/record.json", lambda data: data.update(outcome="O1"))),
+              seen("T2", edited("rows/02/receipt.json", lambda _: "{}\n")),
+              "1 of the rows began before the one above" in judged("T2", field(row, lambda data: data.update(scriptStarted="2026-01-01T00:00:00Z")))["seen"],
+              seen("T2", field(row, lambda data: data.update(scriptStarted="2026-01-01T00:00:00Z")))], [FAIL] * 6 + [UNKNOWN, True, PASS]),
+        case("T2: what was held back is not what the SHA-256 is of; it is not kept yet",
+             [seen("T2", field(row, lambda data: data.update(reason="x")), frozen=False), seen("T2", lambda step: (step.step / replay.MANIFEST).unlink(), frozen=False)],
+             [FAIL, UNKNOWN]),
+        case("T2: O4 with no status, O4 and O3 with no time of starting, O5 with two causes, O5 with a script; each says why", told_why("T2", [
+            ("row 11: its outcome is not what how its script ended gives", field("rows/11/record.json", lambda data: data.update(scriptStatus=None))),
+            ("row 11: it does not say when its script started", field("rows/11/record.json", lambda data: data.update(scriptStarted=None))),
+            ("row 8: it does not say when its script started", field("rows/08/record.json", lambda data: data.update(scriptStarted="soon"))),
+            ("row 12: its outcome is not what how its script ended gives", field("rows/12/record.json", lambda data: data["causes"].pop())),
+            ("row 12: a script started", field("rows/12/record.json", lambda data: data.update(scriptStarted="2027-01-01T12:00:00Z")))]),
+             [(FAIL, words) for words in (
+                 "row 11: its outcome is not what how its script ended gives", "row 11: it does not say when its script started",
+                 "row 8: it does not say when its script started", "row 12: its outcome is not what how its script ended gives", "row 12: a script started")]),
+        case("T2: a folder under rows/ or second-runs/ that is of no row up to the stop, or of one with no second run", told_why("T2", [
+            ("rows/ holds what is no row of the sample: 49", strange_row),
+            ("second-runs/ does not hold the rows the rule called for one of: 06", lambda step: shutil.copytree(step.step / "second-runs/04", step.step / "second-runs/06"))]),
+             [(FAIL, "rows/ holds what is no row of the sample: 49"), (FAIL, "second-runs/ does not hold the rows the rule called for one of: 06")]),
+        case("T2: the record of starts: one that gave an outcome is gone, one is there twice, a fourth, another outcome, a start of a row behind the stop, two "
+             "out of order, one that failed left out of the row's record", told_why("T2", [
+                 ("the starts that are recorded are not those", at_start(6, lambda data, at: data.pop(at))),
+                 ("row 6, the checks: what its starts", at_start(6, lambda data, at: data.insert(at, data[at]))),
+                 ("row 2, the checks: what its starts", at_start(2, lambda data, at: data.__setitem__(slice(at, at), [data[at - 1]] * 2))),
+                 ("row 8, the checks: what its starts", at_start(8, lambda data, at: data[at].update(outcome="O4"))),
+                 ("the starts that are recorded are not those", at_start(18, lambda data, at: data.append({**data[at], "row": 19}))),
+                 ("the starts that are recorded are not those", at_start(9, lambda data, at: data.insert(0, data.pop(at)))),
+                 ("row 2: the starts with no outcome that it names", field(row, lambda data: data.update(startsWithNoOutcome=[])))]),
+             [(FAIL, words) for words in (
+                 "the starts that are recorded are not those", "row 6, the checks: what its starts", "row 2, the checks: what its starts",
+                 "row 8, the checks: what its starts", *["the starts that are recorded are not those"] * 2, "row 2: the starts with no outcome that it names")]),
+        case("T2: a second run the rule calls for is not there, or its row says it calls for none; another verdict; another record of what else differs; "
+             "another number of receipts at the stop", told_why("T2", [
+                 ("second-runs/ does not hold", lambda step: shutil.rmtree(step.step / "second-runs/03")),
+                 ("row 3: whether fail-before runs a second time is not", no_second(3)),
+                 ("second-runs/03: its verdict is not", field("second-runs/03/second.json", lambda data: data.update(verdict="the same"))),
+                 ("second-runs/13: what differs beside", field("second-runs/13/second.json", lambda data: data.update(sameBytes=True))),
+                 ("the record of the stop does not say", field("runs/how-it-stopped.json", lambda data: data.update(receiptsThatListAChange=9)))]),
+             [(FAIL, words) for words in ("second-runs/ does not hold", "row 3: whether fail-before runs a second time is not", "second-runs/03: its verdict is not",
+                                          "second-runs/13: what differs beside", "the record of the stop does not say")]),
         case("T3: a frozen file changed in the working tree, and at HEAD; another checksum in one row; a row run at a commit that is not in this history; "
-             "a row with no record; nothing said of the end",
+             "a row with no record; nothing said of the end; another checksum in a second run alone, and a second run with no record",
              [seen("T3", lambda step: (step.root / "Sources/T/t.swift").write_text("x\n")), seen("T3", lambda step: (step.root / "action/more.sh").write_text("x\n"), commit=True),
               seen("T3", field(row, lambda data: data["programs"]["telltale"].update(program))), seen("T3", field(row, lambda data: data.update(head="1" * 40))),
-              seen("T3", field(row, lambda data: data.update(programs=None))), seen("T3", field("runs/stop.json", lambda data: data.pop("frozenAtTheEnd")))],
-             [FAIL, FAIL, FAIL, UNKNOWN, UNKNOWN, UNKNOWN]),
-        case("T4: another commit in one row, another checksum, a tracked file that differed; Package.resolved may",
-             [seen("T4", field(row, lambda data: data["programs"]["swiftMutator"].update(change))) for change in (
-                 {"commit": "1" * 40}, program, {"trackedFilesThatDiffer": ["Sources/a.swift"]}, {"trackedFilesThatDiffer": ["Package.resolved"]})],
-             [FAIL, FAIL, FAIL, PASS]),
+              seen("T3", field(row, lambda data: data.update(programs=None))), seen("T3", field("runs/how-it-stopped.json", lambda data: data.pop("frozenAtTheEnd"))),
+              seen("T3", field("second-runs/04/second.json", lambda data: data["programs"]["telltale"].update(program))),
+              seen("T3", field("second-runs/04/second.json", lambda data: data.pop("programs")))],
+             [FAIL, FAIL, FAIL, UNKNOWN, UNKNOWN, UNKNOWN, FAIL, UNKNOWN]),
+        case("T4: another commit in one row, another checksum, a tracked file that differed; Package.resolved may; another commit in a second run alone",
+             [seen("T4", field(name, lambda data: data["programs"]["swiftMutator"].update(change))) for name, change in (
+                 (row, {"commit": "1" * 40}), (row, program), (row, {"trackedFilesThatDiffer": ["Sources/a.swift"]}),
+                 (row, {"trackedFilesThatDiffer": ["Package.resolved"]}), ("second-runs/04/second.json", {"commit": "1" * 40}))],
+             [FAIL, FAIL, FAIL, PASS, FAIL]),
         case("T5: another machine, another Swift, no record of it, another macOS, a second run elsewhere",
              [seen("T5", field(name, change)) for name, change in (
                  (row, lambda data: data["machine"].update(token="1" * 16)), (row, lambda data: data["machine"].update(swift="Apple Swift version 6.4.4 (x)")),
@@ -2121,8 +2385,26 @@ def expectation_cases(base, good, blank):
         case("a path that stands in the public files of the row's pull request is let through, in that row and in a file of no row",
              (scanned("rows/01/receipt.md", a_path, step3.PRIVATE, letting)[0], len(scanned("rows/02/receipt.md", a_path, step3.PRIVATE, letting)[0]),
               public_row["row"]), ([], 1, 1)),
-        case("T7: a sheet that was filled when it was first committed; the forms with the answers; the forms, the counts or the second runs before them",
+        case("T6: privacy.json is not there, or not whole, or not committed, or was committed before the rest was kept: unknown; a person or something else that "
+             "is private was found: a fail; what is seen says that it is as stated",
+             [seen("T6", lambda step: (step.step / "privacy.json").unlink()), seen("T6", field("privacy.json", lambda data: data.pop("personFound")), commit=True),
+              seen("T6", field("privacy.json", lambda data: data.update(keptFilesReadThrough=False)), commit=True),
+              seen("T6", field("privacy.json", lambda data: data.update(statedBy="another"))), judge(too_early, ("T6",))["T6"]["verdict"],
+              seen("T6", field("privacy.json", lambda data: data.update(personFound=True)), commit=True),
+              seen("T6", field("privacy.json", lambda data: data.update(otherPrivateFound=True)), commit=True),
+              "as stated by the session on 2027-01-21" in judged("T6")["seen"]], [UNKNOWN] * 5 + [FAIL] * 2 + [True]),
+        case("T7: a sheet that was filled when it was first committed; the forms with the answers; the sheet alone",
              [judge(here, ("T7",))["T7"]["verdict"] for here in (first_sheet, together, blank)], [FAIL, FAIL, UNKNOWN]),
+        case("T7: before the answers a commit has a full record, another key in a row.json, more of the stop, a second run, a time of C5, a list of what is held "
+             "back: each is a fail that names it, also where a later commit takes it away again",
+             [early(*one) for one in (
+                 ("rows/02/record.json", "{}\n"), ("rows/02/row.json", lambda text: dump({**json.loads(text), "outcome": "O1"})),
+                 ("runs/stop.json", lambda text: dump({**json.loads(text), "receiptsThatListAChange": 10})), ("second-runs/04/second.json", "{}\n"),
+                 ("runs/c5.json", "{}\n"), ("runs/held-back.json", lambda text: dump({**json.loads(text), "files": 3})), ("runs/more.txt", "x\n"))],
+             [(FAIL, True)] * 7),
+        case("T7: a receipt the owner was given, a row.json, or the number of rows is changed later: a fail",
+             [seen("T7", edited(name, lambda text: text + "\n"), commit=commit) for name in ("rows/02/receipt.md", "rows/02/row.json", "runs/stop.json")
+              for commit in (True, False)], [FAIL] * 6),
         case("T8: as stated; true; no statement; one that came later; one without a date; sort.json changed later; a sheet that says otherwise",
              [t8(answers_again(dump(one) if one else None)) for one in (stated, {**stated, "modelReadReceiptOrOutputBeforeTheAnswers": True}, None)]
              + [t8(late), t8(answers_again(dump({**stated, "date": None}))), seen("T8", edited("sort.json", lambda text: text + "\n"), commit=True), t8(unlike)],
@@ -2193,7 +2475,7 @@ def carried_out(step, command):
     except (Refused, replay.CannotGoOn, step3.LeftRunning, step3.GitFailed) as why:
         print(f"Not done: {why}.")
     except Exception as why:
-        replay.note_error(step, "".join(traceback.format_exception(why)))
+        replay.note_error(step, traceback.format_exc())
         print(f"Not done: an error of the harness, {type(why).__name__}, which .work/phase4-step5/errors.log has in full.")
     return 1
 

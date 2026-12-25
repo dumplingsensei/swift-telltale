@@ -9,10 +9,12 @@ and keeps what they left.
     python3 experiments/phase4-step5/replay.py self-test
     python3 experiments/phase4-step5/replay.py pilot [--new] [--other-machine]
     python3 experiments/phase4-step5/replay.py sample [--check]
-    python3 experiments/phase4-step5/replay.py run
+    python3 experiments/phase4-step5/replay.py run                  # in the background, and `watch` beside it
+    python3 experiments/phase4-step5/replay.py watch [--minutes <n>] [--pilot]
     python3 experiments/phase4-step5/replay.py status
+    python3 experiments/phase4-step5/replay.py machine              # whether this is still the machine of the setup
     python3 experiments/phase4-step5/replay.py keep [--unfinished]
-    python3 experiments/phase4-step5/replay.py keep --second-runs   # once the owner's answers are committed
+    python3 experiments/phase4-step5/replay.py keep --rest          # once the owner's answers are committed
     python3 experiments/phase4-step5/replay.py pack
     python3 experiments/phase4-step5/replay.py unpack <archive>
 
@@ -21,42 +23,172 @@ and lock.json itself, to their SHA-256, and stops where one differs. What is kep
 raw outputs and logs go to .work/phase4-step5/, which is not committed. The sheet, the answers and the tallies are not
 here: they are the second part's, sort.py. `self-test` runs the cases of both parts.
 
+The order, with what is committed when. "Here" is the owner's machine, "there" the one the rows are run on. Every line is
+typed in the top folder of the checkout. <branch> is this step's branch.
+
+  1. Here: reviews.json, by hand, with each outside review of the harness. Commit it.
+  2. Here, with `gh` logged in:
+
+         python3 experiments/phase4-step5/replay.py ask
+
+     Commit github/, left-out.json and candidates.json, and push.
+  3. There. First installed: Swift 6.4.2, by Xcode or otherwise, so that `swift --version` says 6.4.2; jq, by `brew install
+     jq` or otherwise; git; and Python 3.9 or later, such as the python3 that comes with Xcode. No `gh` and no login is
+     needed, and none should be there (see "What is not prevented"). At least 15 GB of the disk are free, at the start and
+     before every row: with less nothing is started. The clone is a full one, with no --depth; `setup` refuses a shallow
+     one, and `git fetch --unshallow` makes one full.
+
+         git clone --branch <branch> <address of this repository> swift-telltale
+         cd swift-telltale
+         python3 experiments/phase4-step5/replay.py clones
+         python3 experiments/phase4-step5/replay.py candidates --check
+         python3 experiments/phase4-step5/replay.py setup
+         python3 experiments/phase4-step5/replay.py self-test
+         python3 experiments/phase4-step5/replay.py machine
+
+     Where the machine is one that is put to sleep, it is let sleep and wake once now, and `machine` is typed again: every
+     line is to end with "the same". Where the machine's own does not, it has another id after each sleep, and neither pilot
+     nor rows can be made there. Then:
+
+         nohup python3 experiments/phase4-step5/replay.py pilot >> .work/phase4-step5/pilot.txt 2>&1 < /dev/null &
+         python3 experiments/phase4-step5/replay.py watch --pilot --minutes 10
+
+     `watch` is typed again as long as it ends with 3 (see "watch"). When it has ended with 0:
+
+         python3 experiments/phase4-step5/replay.py sample
+         python3 experiments/phase4-step5/replay.py pack
+
+     `pack` prints the paths of two archives. step5.tar.gz is copied to the other machine.
+  4. Here:
+
+         python3 experiments/phase4-step5/replay.py unpack <path of step5.tar.gz>
+
+     Commit pilot.json and sample.json, and push.
+  5. There. The files that `sample` made there are not known to git, so `git pull` refuses; `git reset` puts the same bytes
+     in their place and leaves .work/ alone:
+
+         git fetch origin
+         git reset --hard origin/<branch>
+         nohup python3 experiments/phase4-step5/replay.py run >> .work/phase4-step5/run.txt 2>&1 < /dev/null &
+         python3 experiments/phase4-step5/replay.py watch --minutes 10
+
+     `watch` is typed again as long as it ends with 3 or 4. Whoever sees "C5 was seen", with which it ends with 4, tells the
+     owner then, and notes when, for the report. Where it ends with 1, what it says is dealt with, and the last two lines are
+     typed again. When it has ended with 0:
+
+         python3 experiments/phase4-step5/replay.py keep
+         python3 experiments/phase4-step5/replay.py pack
+
+     The new step5.tar.gz is copied to the other machine. step5-logs.tar.gz is opened by nobody before the answers are
+     committed, but where the harness failed.
+  6. Here: `unpack` with the new archive. Commit rows/ and runs/. From here on it is sort.py's order, in which `replay.py
+     keep --rest` is one of the commands.
+
+How long it takes is not known before the pilot. The self-test takes some ten minutes, and the pilot begins with it. The
+limits alone come to 65 minutes for a row of the pilot, which has 10 rows and at most 34, and to 52 hours for the 48 of the
+run. `pilot` prints the seconds of each of its rows.
+
+If the machine slept or the harness is gone. Nothing that was finished is lost, and nothing half done is taken for whole.
+Two things are typed, in the same checkout on the same machine, and then `watch` as before:
+
+         python3 experiments/phase4-step5/replay.py status
+         <the same command as before, with its nohup>
+
+This holds of every command: typed again, it goes on where it was, or says that it is done. The part that was under way is
+begun anew: a row's script, or its second run of fail-before alone, or one part of a pilot's row. It is recorded as a start
+with no outcome, since the harness ended without a word. The third of them is the last: then a row is O5, a second run is
+unknown, and, counted over both parts of one of its rows, a pilot is stopped. Where `status` or the command says that this is not the machine of the setup, or that
+something is not as it was, nothing more is typed, and that is told. Nothing else is to be deleted or opened. Whoever types
+never does any of these:
+
+- opens .work/phase4-step5/rows/, held-back/ or progress.log there, or a receipt;
+- starts a second harness while one runs;
+- deletes .work/ or anything in it;
+- updates macOS, Xcode or Swift, or anything else the rows are run with;
+- begins again on another machine, or in another checkout.
+
+If P4 fails, the harness is put right and committed, and `pilot --new` begins the next pilot. If the pilot is to be made
+again on the owner's machine, by "The machine" of the rules, it is steps 3 to 5 here, with `pilot --other-machine` for
+`pilot`, once pilot.json is unpacked and other-machine.json is committed. It says that the owner agreed, and for which
+packages P1 failed because a test bundle or a program did not load or start. A person reads that from P1's logs, whose
+paths `pilot` prints:
+
+    {"date": "2026-12-28", "ownerAgreed": true, "packagesThatDidNotLoadOrStart": ["owner/one", "owner/two"],
+     "statedBy": "the session"}
+
+Without it no pilot is made on another machine, for whatever reason. The other files that are written by hand are in the
+docstring of sort.py: reviews.json, statement.json, privacy.json and ADDENDA.md.
+
 It uses the harness of step 3 (experiments/phase4-step3/replay.py) as a module, held to its SHA-256, for what is still
-right: following a script's processes and ending all of them, writing so that a crash leaves nothing half done, the
-scan for what may not be kept, the rule for a second run of fail-before, the record of starts, the lock on the work
-folder. What the rules of this step changed is written here.
+right: following a script's processes and ending all of them, the scan for what may not be kept, the rule for a second run
+of fail-before, and the lock on the work folder. What the rules of this step changed is written here.
 
 ask. For each of the four packages: the default branch and its commit, and every merged pull request into it, all pages,
 held to GitHub's own totalCount, with number, time of merging, base branch, merge commit, and the numbers of files and
 of lines added and removed. No title, text, author, label, comment or name of a head branch is asked for. The REST list
 of a pull request's files (name, status, previous name) is asked only for those the rule comes to. Then the clones, by
-https, and the rule. It writes github/<name>.json, left-out.json and candidates.json, prints counts and no number of a
-pull request, and refuses if one of its files is there.
+https, and the rule. It writes github/<name>.json, left-out.json and candidates.json, and prints counts and no number of
+a pull request. Each answer is on the disk before the next is asked for, so that what was cut off goes on where it was and
+nothing is asked twice. Where the pages of one package do not come to its totalCount, as where one is merged while it is
+asked, that package alone is asked again, and github/<name>.json says how often ("askedAgain"). It refuses if
+candidates.json is there.
 
 setup. telltale and checks.sh are of a clone of this checkout at the frozen commit, the mutation tool of a clone at its
-pinned commit; both are built with `swift build -c release -j 4`. `--rehearsal` allows another Swift, and takes a built
+pinned commit; both are built with `swift build -c release -j 4`. Where that was done and nothing is otherwise since, it says
+so and builds nothing. `--rehearsal` allows another Swift, and takes a built
 mutation tool with `--mutator`; it writes a record of another name, which `pilot` and `run` do not read.
 
 pilot. P4 first: the self-test, in a process of its own. Then the rows, by "The pilot". Status 0 if three packages
-passed. `run` starts only when everything it rests on is committed and as it was in the pilot; see run_problem(). Where
-this file is not the one the sample's pilot was made with, `run` first runs the self-test as P4 does, and starts no row
-unless it passes; .work/ and then runs/harness-tests.json have when, with which SHA-256 and what it came to. `run` may be
-ended and started again at any time, and goes on where it was. In a terminal that may close:
+passed. `sample` and `run` ask the schedule again and take only a pilot that has every row of it. `run` starts only when
+everything it rests on is committed and as it was in the pilot; see run_problem(). Where this file is not the one the
+sample's pilot was made with, `run` first runs the self-test as P4 does, and starts no row unless it passes; .work/ and
+then runs/harness-tests.json have when, with which SHA-256 and what it came to.
 
-    nohup python3 experiments/phase4-step5/replay.py run > /dev/null 2>&1 &
+run. The first start of anything is noted before it is made. The outcome and its files are flushed to the disk itself, and
+only then recorded; where that fails the start has failed, with that cause. What a start that failed left is moved to
+.work/phase4-step5/failed/, and no command takes it for an output. Where the harness was killed, the next command that
+starts something first ends what that start left, and records it; the run stops as failed only where that cannot be done.
+Where the machine itself was started since, nothing of it can be left, and nothing is ended.
+C5 is said as soon as the verdict of a second run is on the disk, and once more by the next `run` where it was not
+recorded as said.
 
-keep. A row's folder says of the second run of fail-before that the rule called for one or not, and why, and nothing
-else: no output, no verdict, no start of it. The owner opens that folder to read the receipt. `keep --second-runs` puts
-its record and its output into second-runs/<NN>/, and when the owner was told of C5 into runs/c5.json. It refuses until
-sort.json is committed and as it is at HEAD, and changes no file of a row.
+watch. It prints what the run says, each line once: how far it is is in a file, and the next `watch` goes on behind it.
+With --minutes it ends after so many, and at each notice of C5; without, it goes on to the end. Its status: 0, the run has
+stopped; 1, it failed or does not run; 3, it is still under way, which the last line says; 4, C5 was seen. With --pilot it is
+the same of the pilot and of what it prints into .work/phase4-step5/pilot.txt, where 1 is also a pilot in which fewer than
+three packages pass. `status` says all that holds at once, each notice of C5 too.
+
+keep. Before the owner's answers are committed this folder has of the run, for each row, receipt.md if it has one and
+row.json, which says which row it is, whether it has a receipt, and for one without its outcome and reason; the number of
+rows, in runs/stop.json; and in runs/held-back.json one SHA-256. All the rest, with each row's full record, the second
+runs, the starts and the counts, is scanned and frozen at the same moment under .work/phase4-step5/held-back/. The SHA-256
+is of its manifest, which has a random line, so that nothing can be guessed from it. `keep --rest` puts the rest in place.
+It refuses until sort.json is committed and as it is at HEAD, and unless every file is as the manifest and the manifest as
+the committed SHA-256 say. No command prints how many files are held back, or anything of them.
 
 `keep` lets through one kind of absolute path: one that stands in a file the row's pull request changed, before or after,
 since that is public text a receipt may quote; runs/scan.json has how often. The end of an image's name, such as
 Icon@2x.png, is not taken for an address. `pack` writes two archives, for machines of the one who runs this and for
-nobody else: they hold the names of the machines that `keep` looks for, and the raw logs.
+nobody else. The first has what both the next steps need: the kept files, what is held back, and the names of the machines
+that `keep` looks for. The second has the harness's own records and the raw logs, which no command reads elsewhere.
 
 What a program started here gets of the environment is an allow-list (PASSED_ON), and git a configuration of its own
 with a made-up name. Only `gh`, in `ask`, gets the real environment.
+
+What is not prevented. The tests of the packages are other people's programs, and run under the same account as the harness.
+
+- A test can read whatever the account can read, and can use the network. So the machine the rows are run on should hold no
+  login, key or token that is not needed there, and `gh` need not be logged in.
+- A test can write wherever the account can. What it changes of an earlier row, of the pilots, the starts or the committed
+  files is found before the next start, and by `keep`: each is held to its SHA-256 in .work/phase4-step5/ledger.json and in
+  the memory of the run. The run then stops as failed, and no row is started or run again for it. So it is found and not
+  prevented, and it is not found where a program changes the harness's own process, or both a record and the ledger while no
+  `run` is under way. What a test does to the outputs of its own row, while that is run, is not seen either.
+- The processes of a script are looked at every half second. One that begins, leaves the script's session and loses its
+  parent between two looks is not known to be the script's; it is found only if its command names the row's folders. After
+  the harness was killed the same holds of all that began since its last look, but for what is still in the session.
+- A person at the machine can open .work/ and read there what is held back, or how far the run is. The SHA-256 shows that
+  it was not changed, and not that nobody looked.
 
 What the harness reads where the rules leave a choice. Each is the reading closest to the words, and is said in the
 report:
@@ -86,9 +218,16 @@ report:
     receipt, and also where the first output says that its time ran out, where the comparison can only be unknown.
 10. A receipt whose count for the stop cannot be read has no outcome, and the run stops there as failed until that is
     looked at. The harness does not guess, and does not start the row again: it has a receipt.
+11. "GitHub is asked once": no answer that was whole is asked for again. Those of a package whose pages do not come to its
+    own count are no answer, and it is asked again, and that is recorded.
+12. "The owner is told at once": the harness says it at once where it runs, and records when. That the owner was told, and
+    when, is for whoever watches to say.
 """
 import argparse
 import contextlib
+import errno
+import fcntl
+import functools
 import hashlib
 import importlib.util
 import io
@@ -102,8 +241,10 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import threading
 import time
 import traceback
+import types
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -122,7 +263,8 @@ NOT_THE_SAME = "not the same change"
 NOT_COMPARED = "could not be compared"
 
 SOURCE_FILES = ("RULES.md", "SCREENING.md", "SORT_SHEET_TEMPLATE.md", "screen.py", "screening.json", "lock.json")
-COMMITTED = ("candidates.json", "pilot.json", "sample.json", "lock.json", "replay.py")
+NEVER_CHANGED = ("candidates.json", "pilot.json", "sample.json", "lock.json")
+COMMITTED = (*NEVER_CHANGED, "replay.py")
 RECEIPT_FILES = ("receipt.md", "receipt.json", "receipt.sarif")
 TOOL_OUTPUTS = ("fail-before.json", "mutants.json", *(f"receipt/{name}" for name in RECEIPT_FILES))
 OUTPUT_FILES = (("mutants.json", "out/mutants.json"), ("fail-before.json", "out/fail-before.json"),
@@ -155,10 +297,12 @@ def load_step3():
 
 step3 = load_step3()
 dump, now, now_precise = step3.dump, step3.now, step3.now_precise
-read_json, write_durably, whole_number = step3.read_json, step3.write_durably, step3.whole_number
+read_json, whole_number = step3.read_json, step3.whole_number
 HarnessFailed = step3.HarnessFailed
 
 CAUSE_ASLEEP = "the machine slept or was suspended, or its clock was set, while the script ran"
+CAUSE_NOT_DURABLE = "what the script left could not be flushed to the disk"
+CHANGED = "a record of an earlier start was changed from outside the harness"
 
 
 class Refused(Exception):
@@ -167,6 +311,181 @@ class Refused(Exception):
 
 class CannotGoOn(Exception):
     """The run stops as failed, and the next `run` goes on. The text names no row and no package."""
+
+
+# ------------------------------------------------------------------------------------------------- to the disk
+
+UNSUPPORTED = {errno.EINVAL, errno.ENOTSUP, errno.EOPNOTSUPP, errno.ENOTTY}
+
+
+def flush(path, folder=False):
+    """Flushes a file, or the names in a folder, to the disk itself: with F_FULLFSYNC where there is one, since fsync alone
+    leaves it in the disk's own memory on a Mac. Raises OSError, but for a folder where the file system has no such thing."""
+    handle = os.open(path, os.O_RDONLY)
+    try:
+        if hasattr(fcntl, "F_FULLFSYNC"):
+            try:
+                fcntl.fcntl(handle, fcntl.F_FULLFSYNC)
+                return
+            except OSError as why:
+                if why.errno not in UNSUPPORTED:
+                    raise
+        try:
+            os.fsync(handle)
+        except OSError as why:
+            if not (folder and why.errno in UNSUPPORTED):
+                raise
+    finally:
+        os.close(handle)
+
+
+def write_durably(path, text):
+    """Writes a file by a replace that a crash cannot leave half done. Raises OSError where it could not be flushed."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    partial = path.with_name(path.name + ".partial")
+    partial.write_bytes(text.encode())
+    flush(partial)
+    os.replace(partial, path)
+    flush(path.parent, folder=True)
+
+
+def make_durable(folder):
+    """Flushes every file under a folder, the folders and its own name. Raises OSError where one cannot be."""
+    folder = Path(folder)
+    for path in sorted(folder.rglob("*")):
+        if not path.is_symlink() and (path.is_file() or path.is_dir()):
+            flush(path, folder=path.is_dir())
+    flush(folder, folder=True)
+    flush(folder.parent, folder=True)
+
+
+RAW_LOGS = ("script.out", "script.err", "log.txt", "errors.txt")
+
+
+def recorded_files(folder):
+    """The files of a start that something reads later: all but the raw logs, and what a crash left of a write."""
+    return [path for path in sorted(Path(folder).rglob("*"))
+            if (path.is_file() or path.is_symlink()) and not {"logs", "p1"} & set(path.relative_to(folder).parts[:-1])
+            and path.name not in RAW_LOGS and not path.name.endswith(".partial")]
+
+
+class Ledger:
+    """The SHA-256 of every record that is read again: of the rows, the pilots, the starts, the committed files the run
+    rests on. It is in ledger.json under .work/ and in this process's memory, and hold() holds the files to both.
+
+    A record is written in three steps: what it will be goes into the ledger as `next`, then the record is written, then
+    `next` becomes what holds. So what a crash left is told from what somebody changed: settle() goes on from there."""
+
+    def __init__(self, step):
+        self.step, self.path = step, step.work / "ledger.json"
+        data = self.on_disk()
+        if not isinstance(data, dict) or set(data) != {"files", "next"}:
+            self.changed(["ledger.json"])
+        self.files, self.next, self.saved = data["files"], data["next"], True
+        self.fixed = {}         # held in memory alone: what may be another in the next `run`
+
+    def on_disk(self):
+        return read_json(self.path) if self.path.exists() else {"files": {}, "next": None}
+
+    def at(self, name):
+        return (self.step.root if name.startswith("experiments/") else self.step.work) / name
+
+    def digest(self, name):
+        path = self.at(name)
+        return sha256_of(path) if path.is_file() and not path.is_symlink() else None
+
+    def changed(self, names):
+        note_error(self.step, f"changed from outside the harness: {', '.join(sorted(names)[:20])}")
+        raise CannotGoOn(CHANGED)
+
+    def save(self):
+        write_durably(self.path, dump({"files": self.files, "next": self.next}))
+        self.saved = True
+
+    def settle(self):
+        """Goes on from a record whose writing was cut off: it is there and holds, or it is as it was before."""
+        if self.next:
+            record = self.next["record"]
+            there = self.digest(record)
+            if there == self.next["files"][record]:
+                self.files.update(self.next["files"])
+            elif there != self.files.get(record):
+                self.changed([record])
+            self.next, self.saved = None, False
+        if not self.saved:
+            self.save()
+
+    def put(self, name, text, beside=()):
+        """Writes a record, and takes in the files beside it, which are on the disk. Where that fails nothing is recorded,
+        and OSError goes up."""
+        self.settle()
+        path, former = self.at(name), dict(self.files)
+        before = path.read_bytes() if path.is_file() else None
+        files = {**{str(one.relative_to(self.step.work)): sha256_of(one) for one in beside},
+                 name: hashlib.sha256(text.encode()).hexdigest()}
+        try:
+            self.next, self.saved = {"record": name, "files": files}, False
+            self.save()
+            write_durably(path, text)
+            self.files.update(files)
+            self.next, self.saved = None, False
+            self.save()
+        except OSError:
+            self.files, self.next, self.saved = former, None, False
+            with contextlib.suppress(OSError):
+                if self.digest(name) != former.get(name):
+                    path.unlink() if before is None else path.write_bytes(before)
+            raise
+
+    def read(self, name, empty=None):
+        """What a record holds, held to its SHA-256 first; `empty` where there is none."""
+        self.settle()
+        if self.digest(name) != self.files.get(name) or os.path.lexists(self.at(name)) and name not in self.files:
+            self.changed([name])
+        return read_json(self.at(name)) if name in self.files else empty
+
+    def adopt(self, names):
+        """Takes in files that are not there yet, as they are."""
+        self.settle()
+        self.files.update({name: self.digest(name) for name in names if name not in self.files})
+        self.save()
+
+    def hold(self):
+        """Raises CannotGoOn where a file is not what the ledger says, the ledger is not what this process wrote, or a
+        start that is recorded has a file that is not."""
+        self.settle()
+        differ = [] if self.on_disk() == {"files": self.files, "next": None} else ["ledger.json"]
+        differ += [name for name, wanted in {**self.files, **self.fixed}.items() if self.digest(name) != wanted]
+        work = self.step.work
+        for folder, record in [*((one, "result.json") for one in (work / "rows").glob("*")),
+                               *((one, "p1.json") for one in (work / "pilot").glob("*/rows/*/gates")),
+                               *((one, "result.json") for one in (work / "pilot").glob("*/rows/*/run"))]:
+            if (folder / record).exists():      # without it there is a start that was cut off, which nothing reads
+                cut_off = folder / "second" if step3.second_pending(read_json(folder / record)) else None
+                differ += [name for one in recorded_files(folder) if cut_off not in one.parents
+                           and (name := str(one.relative_to(work))) not in self.files]
+        if differ:
+            self.changed(differ)
+
+
+def finish_part(step, folder, record, name="result.json", files=None):
+    """The end of a part of a row: its files are flushed, and then its record is written. Raises HarnessFailed, with
+    nothing recorded, where that cannot be done. files: the folder whose files are new, where it is not the whole one."""
+    try:
+        make_durable(folder)
+        step.ledger.put(str((folder / name).relative_to(step.work)), dump(record), recorded_files(files or folder))
+    except OSError as why:
+        note_error(step, f"not durable: {why}")
+        raise HarnessFailed(CAUSE_NOT_DURABLE)
+
+
+def set_aside(step, path):
+    """Moves what is left of a start that failed to .work/phase4-step5/failed/, for looking at: no command reads it there."""
+    if os.path.lexists(path):
+        target = step.work / "failed" / f"{time.time_ns()}-{'-'.join(path.relative_to(step.work).parts)}"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        os.rename(path, target)
 
 
 class Step:
@@ -191,10 +510,12 @@ class Step:
         self.clocks = clocks
         self.free = lambda: shutil.disk_usage(self.work).free
         self.read_uuid = read_uuid
+        self.read_boot = read_boot
         self.gh = "gh"
         self.remote = lambda repo: f"https://github.com/{repo}.git"
         self.self_test_command = [sys.executable, str(Path(__file__).resolve()), "self-test"]
         self.keep_awake = True
+        self.watch_wait = 60        # seconds `watch` gives a run to begin
         self.mutator = None
         # As step 3's functions name them.
         self.kill, self.end_wait, self.read_table, self.interval = os.kill, 60, step3.process_table, \
@@ -212,6 +533,14 @@ class Step:
         self.telltale = self.tool / "telltale/.build/release/telltale"
         self.checks = self.tool / "telltale/action/checks.sh"
         self.locked = read_json(self.step / "lock.json") or {}
+        self.opened = None
+
+    @property
+    def ledger(self):
+        """Read once, and again by each command that takes the lock."""
+        if self.opened is None:
+            self.opened = Ledger(self)
+        return self.opened
 
     # From lock.json.
     @property
@@ -309,6 +638,12 @@ def swift_version(step):
     return {"version": found.group(1), "said": found.group(0)} if found else None
 
 
+def read_boot():
+    """What the system calls the time since it was last started, an id that is another after each start; or None."""
+    asked = subprocess.run(["/usr/sbin/sysctl", "-n", "kern.bootsessionuuid"], capture_output=True, text=True)
+    return asked.stdout.strip() or None
+
+
 def macos_version(step):
     return {"version": ask_machine(step, "sw_vers", "-productVersion"),
             "build": ask_machine(step, "sw_vers", "-buildVersion")}
@@ -379,7 +714,7 @@ def scan_patterns(step, hosts=None):
 # e-mail and is not one: "2x.png" is no domain.
 IMAGE_SCALE = re.compile(r"@[23]x(?=(~[a-z]+)?\.(png|jpe?g|gif|pdf|heic|webp)(?![A-Za-z0-9_@.-]))", re.I)
 # A path from its first "/", where step 3's scan would take one to start.
-PATH_RUN = re.compile(r"(?<![A-Za-z0-9_.%+\-])/[^\s\"'<>|()\[\]{}`,;\u2026]+")
+PATH_RUN = re.compile(r"(?<![A-Za-z0-9_.%+\-])/[^\s\"'<>|()\[\]{}`,;\\\u2026]+")
 
 
 def public_paths(step, project, row):
@@ -398,8 +733,9 @@ def public_paths(step, project, row):
 
 
 def private_hits(text, name, patterns, public=(), passed=None):
-    """step 3's scan of a file's text and name, without the names of images, and without a path, or the beginning of
-    one, that is in the public files (public_paths); `passed` is a list that takes those."""
+    """step 3's scan of a file's text and name. The names of images are taken out where an address is looked for, and a path,
+    or the beginning of one, that is in the public files (public_paths) where a path is: every other pattern reads the text
+    as it is. `passed` is a list that takes the paths let through."""
     def let_through(found):
         path = found.group(0)
         if not step3.ABSOLUTE_PATH.search(path) or not any(one.startswith(path) for one in public):
@@ -407,10 +743,13 @@ def private_hits(text, name, patterns, public=(), passed=None):
         if passed is not None:
             passed.append(path)
         return " "
-    if public:
-        text = PATH_RUN.sub(let_through, text)
-    return sorted(step3.private_hits_in_text(IMAGE_SCALE.sub("", text), IMAGE_SCALE.sub("", name), patterns,
-                                             as_json=name.endswith((".json", ".sarif"))))
+    texts = {step3.ADDRESS: (IMAGE_SCALE.sub("", text), IMAGE_SCALE.sub("", name)),
+             step3.PATH: (PATH_RUN.sub(let_through, text) if public else text, name)}
+    hits = set()
+    for what in (step3.ADDRESS, step3.PATH, None):
+        mine = [one for one in patterns if (one[0] if one[0] in texts else None) == what]
+        hits |= step3.private_hits_in_text(*texts.get(what, (text, name)), mine, as_json=name.endswith((".json", ".sarif")))
+    return sorted(hits)
 
 
 def write_scanned(step, texts):
@@ -452,7 +791,7 @@ def gh(step, *arguments):
     if done.returncode != 0:
         status = re.search(r"HTTP \d{3}", done.stderr)
         raise Refused(f"gh {arguments[0]} {arguments[1]} ended with status {done.returncode}"
-                      + (f" ({status.group(0)})" if status else "") + ": nothing is written")
+                      + (f" ({status.group(0)})" if status else "") + ": nothing is published, and `ask` goes on from here")
     return done.stdout
 
 
@@ -465,12 +804,40 @@ def ask_graphql(step, query, repo, **more):
 
 def ask_merged(step, repo):
     """What GitHub says of a package, trimmed to what the rule reads: every merged pull request of the default branch,
-    held to GitHub's own count."""
-    asked = now()
-    branch = ask_graphql(step, BRANCH_QUERY, repo)["defaultBranchRef"]
+    held to GitHub's own count. It is written under .work/ as it comes, and is not asked for again once it is whole. An
+    asking that was cut off, or whose count did not match since something was merged between two pages, is made again, and
+    `askedAgain` has when and why; `asked` stays the moment of the first answer."""
+    path = step.work / "asked/lists" / f"{repo.split('/')[1]}.json"
+    kept = read_json(path) or {"asked": None, "askedAgain": []}
+    for _ in range(3):
+        if "answer" in kept:
+            break
+        moment = now()
+        branch = ask_graphql(step, BRANCH_QUERY, repo)["defaultBranchRef"]
+        if kept["asked"] is None:
+            kept["asked"] = moment
+        else:
+            kept["askedAgain"].append({"asked": moment, "why": kept["unfinished"]})
+        kept["unfinished"] = "it was cut off"
+        write_durably(path, dump(kept))
+        found, counted = ask_pages(step, repo, branch["name"])
+        if len(found) == counted:
+            del kept["unfinished"]
+            kept["answer"] = {"defaultBranch": branch["name"], "defaultBranchCommit": branch["target"]["oid"],
+                              "totalCount": counted, "pullRequests": in_order(found.values())}
+        else:
+            kept["unfinished"] = f"{len(found)} merged pull requests were received where GitHub counted {counted}"
+        write_durably(path, dump(kept))
+    if "answer" not in kept:
+        raise Refused(f"{repo}: {kept['unfinished']}: nothing is published, and `ask` goes on from here")
+    return {"package": repo, "asked": kept["asked"], "askedAgain": kept["askedAgain"], **kept["answer"]}
+
+
+def ask_pages(step, repo, branch):
+    """({number: a merged pull request}, how many GitHub counts), page by page."""
     found, after = {}, None
     while True:
-        page = ask_graphql(step, MERGED_QUERY, repo, base=branch["name"], **({"after": after} if after else {}))
+        page = ask_graphql(step, MERGED_QUERY, repo, base=branch, **({"after": after} if after else {}))
         page = page["pullRequests"]
         for one in page["nodes"]:
             found[one["number"]] = {"number": one["number"], "mergedAt": one["mergedAt"],
@@ -479,21 +846,21 @@ def ask_merged(step, repo):
                                     "changedFiles": one["changedFiles"], "additions": one["additions"],
                                     "deletions": one["deletions"]}
         if not page["pageInfo"]["hasNextPage"]:
-            break
+            return found, page["totalCount"]
         after = page["pageInfo"]["endCursor"]
-    if len(found) != page["totalCount"]:
-        raise Refused(f"{repo}: {len(found)} merged pull requests were received where GitHub counts "
-                      f"{page['totalCount']}: nothing is written, ask again")
-    return {"package": repo, "asked": asked, "defaultBranch": branch["name"],
-            "defaultBranchCommit": branch["target"]["oid"], "totalCount": page["totalCount"],
-            "pullRequests": in_order(found.values())}
 
 
 def ask_files(step, repo, number):
+    """The files of a pull request, as GitHub lists them; written under .work/ as they come, and asked for once."""
+    path = step.work / "asked/files" / repo.split("/")[1] / f"{int(number)}.json"
+    kept = read_json(path)
+    if isinstance(kept, list):
+        return kept
     said = gh(step, "api", "--method", "GET", "--paginate", f"repos/{repo}/pulls/{int(number)}/files?per_page=100",
               "--jq", ".[] | {filename, status, previous_filename}")
-    return [{key: one[key] for key in FILE_FIELDS if one.get(key) is not None}
-            for one in map(json.loads, said.splitlines())]
+    files = [{key: one[key] for key in FILE_FIELDS if one.get(key) is not None} for one in map(json.loads, said.splitlines())]
+    write_durably(path, dump(files))
+    return files
 
 
 def in_order(pulls):
@@ -610,7 +977,8 @@ def render_rule(step, answers, candidates, left_out, looked):
                  | ({"files": [{key: file[key] for key in FILE_FIELDS if key in file} for file in pull["files"]]}
                     if pull.get("files") is not None else {}) for pull in in_order(answer["pullRequests"])]
         texts[f"github/{one['name']}.json"] = dump({
-            **{key: answer[key] for key in ("package", "asked", "defaultBranch", "defaultBranchCommit", "totalCount")},
+            **{key: answer[key] for key in ("package", "asked", "askedAgain", "defaultBranch", "defaultBranchCommit",
+                                            "totalCount")},
             "pullRequests": pulls})
     texts["left-out.json"] = dump({"made": made, "rule": f"{RELATIVE}/RULES.md, Head and base", "leftOut": left_out})
     packages = []
@@ -639,25 +1007,32 @@ def clone_public(step, repo):
     remove(partial)
     partial.parent.mkdir(parents=True, exist_ok=True)
     git(step, partial.parent, "clone", "--quiet", "--no-checkout", step.remote(repo), str(partial))
+    make_durable(partial)
     remove(final)
     os.rename(partial, final)
 
 
 def ask(step):
-    names = [f"github/{one['name']}.json" for one in step.packages] + ["left-out.json", "candidates.json"]
-    there = [name for name in names if step.kept(name).exists()]
-    if there:
-        raise Refused(f"GitHub is asked once, and its answers are there: {', '.join(there)}")
-    answers = {}
-    for one in step.packages:
-        answers[one["repo"]] = ask_merged(step, one["repo"])
-    for one in step.packages:
-        clone_public(step, one["repo"])
-    found = apply_rule(step, answers, lambda repo, number: ask_files(step, repo, number))
-    texts = render_rule(step, answers, *found)
-    for name in names:              # what was answered is not lost where the scan then refuses it
-        write_durably(step.work / "asked" / name, texts[name])
-    write_scanned(step, {name: texts[name] for name in names})      # candidates.json last: with it, all are there
+    """Asks GitHub, applies the rule and publishes both. What was cut off goes on where it was: each answer is on the disk
+    once it is there, a clone that has the commit the default branch was at is not made again, and files that are published
+    and are the same are fine."""
+    if step.kept("candidates.json").exists():
+        raise Refused("GitHub is asked once, and candidates.json is there")
+    lock = take_lock(step)
+    try:
+        answers = {one["repo"]: ask_merged(step, one["repo"]) for one in step.packages}
+        for repo, answer in answers.items():
+            clone = step.clone_of(repo)
+            if not clone.is_dir() or git(step, clone, "cat-file", "-e", f"{answer['defaultBranchCommit']}^{{commit}}",
+                                         check=False).returncode != 0:
+                clone_public(step, repo)
+        texts = render_rule(step, answers, *apply_rule(step, answers, lambda repo, number: ask_files(step, repo, number)))
+        differ = [name for name, text in texts.items() if step.kept(name).exists() and step.kept(name).read_bytes() != text.encode()]
+        if differ:
+            raise Refused(f"files that are there are not what GitHub answered: {', '.join(differ)}")
+        write_scanned(step, texts)      # candidates.json last: with it, all are there
+    finally:
+        lock.close()
     print("\n".join(describe_candidates(step, texts["candidates.json"])))
     return 0
 
@@ -702,9 +1077,15 @@ def missing_commits(step, candidates):
     return {repo: count for repo, count in missing.items() if count or not step.clone_of(repo).is_dir()}
 
 
+def is_whole(step, repo):
+    """Whether a clone has all that its commits name."""
+    return git(step, step.clone_of(repo), "fsck", "--connectivity-only", "--no-dangling", "--no-progress", check=False).returncode == 0
+
+
 def clones(step):
     candidates = read_candidates(step)
-    for repo in missing_commits(step, candidates):
+    missing = missing_commits(step, candidates)
+    for repo in (repo for repo in candidates if repo in missing or not is_whole(step, repo)):
         clone_public(step, repo)
         print(f"{repo}: cloned", flush=True)
     missing = missing_commits(step, candidates)
@@ -785,6 +1166,13 @@ def setup(step, rehearsal=False, mutator=None):
             "lock_sha256", "environ", "read_uuid", "remote", "end_wait", "interval")}, rehearsal=rehearsal, mutator=mutator)
     lock = take_lock(step)
     try:
+        end_what_was_left(step)
+        if git(step, step.root, "rev-parse", "--is-shallow-repository").stdout.strip() != "false":
+            raise Refused("this is a shallow clone, and the frozen commit and the order of the commits are needed: make a full one, "
+                          "or type `git fetch --unshallow`")
+        if setup_holds(step):
+            print("The setup is made, and this machine and the two programs are as it says: nothing is built again.")
+            return 0
         if any((step.work / "rows").glob("*")) and not rehearsal:
             raise Refused("rows were started with the programs that are there, and they are not built again")
         swift = swift_version(step)
@@ -817,7 +1205,10 @@ def setup(step, rehearsal=False, mutator=None):
                   "xcode": xcode.splitlines() if xcode else None, "sdk": ask_machine(step, "xcrun", "--show-sdk-version"),
                   "machine": machine_kind(step), "machineToken": machine_token(step), "programs": records}
         note_hosts(step)
-        write_durably(step.setup_file, dump(record))
+        os.sync()
+        for program in (step.telltale, step.mutator):
+            flush(program)
+        step.ledger.put(step.setup_file.name, dump(record))
     finally:
         lock.close()
     print(f"Swift {swift['version']}, macOS {record['macOS']['version']} ({record['macOS']['build']}), "
@@ -828,6 +1219,31 @@ def setup(step, rehearsal=False, mutator=None):
     if rehearsal:
         print("This is for a rehearsal alone: `pilot` and `run` do not use it.")
     return 0
+
+
+def setup_holds(step):
+    """Whether `setup` was made here to its end and nothing it says is otherwise."""
+    record = read_json(step.setup_file)
+    try:
+        return isinstance(record, dict) and machine_problem(step, record) is None
+    except Refused:             # a program is not there
+        return False
+
+
+def machine(step):
+    """Whether this is the machine of the setup: a line for each thing it holds."""
+    record = read_setup(step)
+    try:
+        programs = program_records(step)
+    except Refused:
+        programs = {}
+    same = {"the machine": machine_token(step) == record["machineToken"], "Swift": swift_version(step) == record["swift"],
+            "macOS": macos_version(step) == record["macOS"], **{
+                name: programs.get(key) == record["programs"][key] for name, key in (("telltale", "telltale"),
+                                                                                     ("the mutation tool", "swiftMutator"))}}
+    for name, one in same.items():
+        print(f"{name}: {'the same' if one else 'NOT the same'}")
+    return 0 if all(same.values()) else 1
 
 
 def read_setup(step):
@@ -856,14 +1272,95 @@ def machine_problem(step, setup_record):
 
 # ------------------------------------------------------------------------------------------------- one script
 
+class RecordingTracker(step3.Tracker):
+    """step 3's, which also writes down what of the script's is there, for a harness that comes after this one has died: its
+    session, before anything else, and then each process as it is seen, by pid and start; and since which start of the machine.
+    These are written without a flush: a machine that goes down takes the processes with it."""
+
+    def __init__(self, file, boot, *arguments):
+        super().__init__(*arguments)
+        self.file, self.boot, self.written = file, boot, None
+
+    def start(self, root):
+        write_durably(self.file, dump({"boot": self.boot, "session": root, "seen": []}))
+        super().start(root)
+
+    def sample(self):
+        table = super().sample()
+        if table is not None:
+            with self.guard:
+                there = sorted([pid, start] for pid, start in self.seen.items() if step3.start_of(table, pid) == start)
+            if there != self.written:
+                partial = self.file.with_name(self.file.name + ".partial")
+                try:
+                    partial.write_text(dump({"boot": self.boot, "session": self.root, "seen": there}))
+                    os.replace(partial, self.file)
+                    self.written = there
+                except OSError:         # what cannot be written down is as if it had not been seen
+                    with self.guard:
+                        self.unreadable += 1
+        return table
+
+
+def session_of(pid):
+    try:
+        return os.getsid(pid)
+    except OSError:
+        return None
+
+
+def end_what_was_left(step):
+    """Ends what a script left whose harness died, by the record of RecordingTracker: each process that was seen and has the
+    same start, those of its session, and what they started. The session is the script's only while a process of it that was
+    seen is still there: its number could be another's since. What is left of a session that cannot be told is not ended.
+    Raises CannotGoOn where something is left."""
+    file = step.work / "running.json"
+    if not file.is_file():
+        return
+    left = read_json(file)
+    if isinstance(left, dict) and None not in (left.get("boot"), boot := step.read_boot()) and left["boot"] != boot:
+        file.unlink()           # the machine was started since: none of them is there, and their numbers are others' now
+        return
+    try:
+        table = step.read_table()
+        tracker = step3.Tracker(step.read_table, step.interval)
+        tracker.seen, tracker.root_seen = {pid: start for pid, start in left["seen"]}, True
+        if any(session_of(pid) == left["session"] for pid in alive(left["seen"], table)):
+            tracker.root = left["session"]
+    except step3.TableUnreadable:
+        raise CannotGoOn("the processes could not be seen, so whether one of an earlier start is left is not known")
+    except (KeyError, TypeError, ValueError):
+        raise CannotGoOn("the record of an earlier start's processes cannot be read")
+    # No process has this number, so that nothing is ended by a number alone where the table cannot be read.
+    nobody = types.SimpleNamespace(pid=step3.PID_MAX + 1, poll=lambda: 0, wait=lambda timeout=None: 0)
+    ended, others = step3.end_all(nobody, tracker, (), step.end_wait, step.kill), []
+    with contextlib.suppress(step3.TableUnreadable):
+        others = [pid for pid in step.read_table() if session_of(pid) == left["session"]]
+    if ended["left"] or not ended["seen"] or others:
+        note_error(step, f"left of an earlier start: {ended['left']}, of its session: {others}")
+        raise CannotGoOn("a process of an earlier start could not be ended, or could not be told for certain; its number is in "
+                         ".work/phase4-step5/errors.log")
+    if ended["ended"]:
+        step.ledger.put("ended-later.json", dump([*step.ledger.read("ended-later.json", []), {
+            "when": now(), "processesEnded": ended["ended"]}]))
+    file.unlink()
+
+
 def run_watched(step, command, cwd, limit, stdout_log, stderr_log, marks=(), started=None, **more):
-    """step 3's run_limited, with the environment of child_environment and nothing else, and with how far the two clocks
-    parted while it ran. The command is started through `env -i`, which becomes it, so that its process is the same."""
-    given = child_environment(step, **more)
-    before = step.clocks()
-    ran = step3.run_limited(["/usr/bin/env", "-i", *(f"{name}={value}" for name, value in given.items()), *command],
-                            cwd, limit, stdout_log, stderr_log, started, marks, step.kill, step.end_wait,
-                            step.read_table, step.interval)
+    """step 3's run_limited, with the environment of child_environment and nothing else, with what it starts written down
+    (RecordingTracker), and with how far the two clocks parted while it ran. The command is started through `env -i`, which
+    becomes it, so that its process is the same."""
+    given, file = child_environment(step, **more), step.work / "running.json"
+    before, whole = step.clocks(), step3.Tracker
+    step3.Tracker = functools.partial(RecordingTracker, file, step.read_boot())
+    try:
+        ran = step3.run_limited(["/usr/bin/env", "-i", *(f"{name}={value}" for name, value in given.items()), *command],
+                                cwd, limit, stdout_log, stderr_log, started, marks, step.kill, step.end_wait,
+                                step.read_table, step.interval)
+    finally:
+        step3.Tracker = whole
+    if ran["seen"] and not ran["processesLeft"]:
+        file.unlink(missing_ok=True)
     after = step.clocks()
     ran["asleep"] = round((after[0] - before[0]) - (after[1] - before[1]), 3)
     ran["environment"] = sorted(given)
@@ -993,7 +1490,6 @@ def run_checks(step, row, folder, holder, counted):
     """checks.sh of the frozen commit on one pull request, from nothing: a row's script, and the pilot's P2 and P3. The
     outcome and its files are on the disk before it returns. counted: whether what the receipt lists is recorded, which
     it is not for a pilot row."""
-    remove(folder)
     (folder / "out").mkdir(parents=True)
     begin = time.monotonic()
     project = step.scratch / "project"
@@ -1025,8 +1521,7 @@ def run_checks(step, row, folder, holder, counted):
         result.update({key: value for key, value in found.items() if key != "unnoticed"})
     result["ended"] = now_precise()
     result["harnessSeconds"] = round(time.monotonic() - begin, 3)
-    step3.make_durable(folder)
-    write_durably(folder / "result.json", dump(result))
+    finish_part(step, folder, result)
     holder["strangers"] = ran["strangers"]
     remove(step.scratch)
     return result["outcome"] or "unread"
@@ -1068,10 +1563,19 @@ def compare_runs(first, second, second_at_limit):
     return "the same", "neither result nor tests differ"
 
 
+def beyond_the_verdict(one, other):
+    """What of two outputs of fail-before differs beside `result` and `tests`: whether the bytes are the same, and the other
+    fields that are not, each None where it cannot be told."""
+    first, second = read_json(one), read_json(other)
+    return {"sameBytes": one.read_bytes() == other.read_bytes() if one.is_file() and other.is_file() else None,
+            "otherFieldsThatDiffer": sorted(key for key in {*first, *second} - {"result", "tests"}
+                                            if first.get(key) != second.get(key))
+            if isinstance(first, dict) and isinstance(second, dict) else None}
+
+
 def run_second(step, row, folder, result, holder):
     """Fail-before a second time, alone, in a new clone and a new work folder, ended at its limit."""
     second_folder = folder / "second"
-    remove(second_folder)
     second_folder.mkdir()
     started = now_precise()
     project = step.scratch / "project"
@@ -1084,19 +1588,12 @@ def run_second(step, row, folder, result, holder):
                       (folder, step.scratch))
     stand_by(step, ran, row, "fail-before a second time")
     first_file = folder / "out" / "fail-before.json"
-    first, second = read_json(first_file), read_json(output)
-    verdict, why = compare_runs(first, second, ran["endedAtLimit"])
-    both = first_file.is_file() and output.is_file()
+    verdict, why = compare_runs(step.ledger.read(str(first_file.relative_to(step.work))), read_json(output), ran["endedAtLimit"])
     result["second"] = {
         "state": "made", "started": started, "machine": step.machine_now, "programs": step.programs_now,
-        "status": ran["status"], "endedAtLimit": ran["endedAtLimit"], "seconds": ran["seconds"], "asleep": ran["asleep"], "verdict": verdict, "why": why,
-        "sameBytes": first_file.read_bytes() == output.read_bytes() if both else None,
-        "otherFieldsThatDiffer": sorted(key for key in {*first, *second} - {"result", "tests"}
-                                        if first.get(key) != second.get(key))
-        if isinstance(first, dict) and isinstance(second, dict) else None,
-        "ended": now_precise()}
-    step3.make_durable(second_folder)
-    write_durably(folder / "result.json", dump(result))
+        "status": ran["status"], "endedAtLimit": ran["endedAtLimit"], "seconds": ran["seconds"], "asleep": ran["asleep"],
+        "verdict": verdict, "why": why, **beyond_the_verdict(first_file, output), "ended": now_precise()}
+    finish_part(step, folder, result, files=second_folder)
     holder["strangers"] = ran["strangers"]
     remove(step.scratch)
     return verdict
@@ -1107,29 +1604,65 @@ def run_second(step, row, folder, result, holder):
 PART_CHECKS, PART_SECOND, PART_P1 = "the checks", "fail-before a second time", "P1"
 
 
-def failed_starts(starts, key, number, parts):
-    """The starts of a row, in the parts named, that gave no outcome."""
-    return [one for one in step3.read_list(starts, "the record of starts")
-            if one.get(key) == number and one["part"] in parts and one["outcome"] is None]
+def failed_starts(step, starts, key, number, parts):
+    """The starts of a row, in the parts named, that gave no outcome. starts: the name of the record under .work/."""
+    return [one for one in step.ledger.read(starts, []) if one.get(key) == number and one["part"] in parts
+            and one["outcome"] is None]
 
 
-def settle_starts(starts, key, number, part, begun, outcome):
-    """A start whose outcome was written, where the machine went down before the record of starts said so."""
-    entries = step3.read_list(starts, "the record of starts")
+def note_start(step, starts, row, part):
+    """Adds a start with no outcome, and with the cause that stands if the harness ends before it records another."""
+    step.ledger.put(starts, dump([*step.ledger.read(starts, []), {
+        **{key: row[key] for key in ("row", "pilot") if key in row}, "package": row["package"], "pullRequest": row["pullRequest"],
+        "part": part, "started": now_precise(), "outcome": None, "cause": step3.CAUSE_UNKNOWN}]))
+
+
+def end_start(step, starts, outcome=None, cause=None):
+    """What the last start came to."""
+    entries = step.ledger.read(starts, [])
+    entries[-1].update({"outcome": outcome, "cause": cause, "ended": now_precise()})
+    step.ledger.put(starts, dump(entries))
+
+
+def settle_starts(step, starts, key, number, part, begun, outcome):
+    """A start whose outcome was written, where the machine went down before the record of starts said so. begun: what the
+    outcome says of when it began, None where no start gave it. The two times are not compared: the clock may have been set."""
+    entries = step.ledger.read(starts, [])
     if entries and begun and outcome:
         last = entries[-1]
-        if last.get(key) == number and last["part"] == part and last["outcome"] is None and last["started"] <= begun:
-            step3.end_start(starts, len(entries) - 1, outcome=outcome)
+        if last.get(key) == number and last["part"] == part and last["outcome"] is None:
+            end_start(step, starts, outcome=outcome)
+
+
+def run_part(step, starts, row, part, body):
+    """Runs one part of a row with its start recorded: its outcome where it has one, or the cause where the harness failed."""
+    note_start(step, starts, row, part)
+    try:
+        outcome = body()
+    except HarnessFailed as why:
+        end_start(step, starts, cause=why.cause)
+        raise
+    except KeyboardInterrupt:
+        end_start(step, starts, cause=step3.CAUSE_STOPPED)
+        raise
+    except CannotGoOn:
+        raise
+    except Exception:
+        end_start(step, starts, cause=step3.CAUSE_ERROR)
+        raise
+    end_start(step, starts, outcome=outcome)
 
 
 def alive(records, table):
     return [pid for pid, start in records if step3.start_of(table, pid) == start]
 
 
-def before_a_start(step, setup_record, folder):
-    """Raises CannotGoOn where nothing may be started: too little disk, other programs than the setup's, another
-    machine, Swift or macOS, or a process of an earlier start, which is given some seconds to end. No start is spent on
-    it."""
+def before_a_start(step, setup_record, folder, part_folder):
+    """Raises CannotGoOn where nothing may be started: what an earlier start left cannot be ended, too little disk, other
+    programs than the setup's, another machine, Swift or macOS, a process that names the folders, which is given some
+    seconds to end, or a record that is not as the harness wrote it. No start is spent on it. What is in the folder of the
+    part that is to be made is of a start that was cut off, and is moved aside."""
+    end_what_was_left(step)
     if step.free() < step.disk_needed:
         raise CannotGoOn(f"less than {step.disk_needed // 10 ** 9} GB of the disk are free")
     step.programs_now = program_records(step)
@@ -1149,11 +1682,13 @@ def before_a_start(step, setup_record, folder):
             raise CannotGoOn(str(why))
         naming = {pid for pid, one in table.items() if step3.names_a_folder(one[3], (step.scratch, folder))}
         if not (alive(recorded, table) or naming - step3.own_line(table)):
-            return
+            break
         if time.monotonic() > until:
             note_error(step, f"left: {sorted(naming)} {alive(recorded, table)}")
             raise CannotGoOn("a process of an earlier start is still there; its number is in .work/phase4-step5/errors.log")
         time.sleep(min(1, step.interval))
+    set_aside(step, part_folder)
+    step.ledger.hold()
 
 
 def heed_strangers(step, holder, of):
@@ -1205,6 +1740,7 @@ def take_lock(step):
     lock = step3.take_lock(step)
     if lock is None:
         raise Refused("another command holds .work/phase4-step5/lock")
+    step.opened = None
     return lock
 
 
@@ -1417,7 +1953,7 @@ def gate_p2(result, limit):
     return ("pass", []) if result["outcome"] == "O1" else ("unknown", ["the receipt cannot be read"])
 
 
-def gate_p1(p1):
+def gate_p1(p1, limit):
     """(pass, fail or unknown; why). p1: {"build", "test"}, each {"status", "endedAtLimit", "seconds"} or None."""
     for name in ("build", "test"):
         one = p1.get(name)
@@ -1427,13 +1963,14 @@ def gate_p1(p1):
             return "fail", [f"swift {name} was ended at its limit"]
         if one["status"] != 0:
             return "fail", [f"swift {name} ended with status {one['status']}"]
+        if not isinstance(one["seconds"], (int, float)) or one["seconds"] > limit:
+            return "fail", [f"swift {name} took more than {limit // 60} minutes"]
     return "pass", []
 
 
 def run_p1(step, row, folder, holder):
     """P1: the build of the project and its tests, then its tests, in a new clone at the head."""
     logs = folder / "p1"
-    remove(folder)
     logs.mkdir(parents=True)
     project = step.scratch / "project"
     make_clone(step, row, project)
@@ -1447,8 +1984,7 @@ def run_p1(step, row, folder, holder):
         if ran["status"] != 0:
             break
     p1["ended"] = now_precise()
-    step3.make_durable(folder)
-    write_durably(folder / "p1.json", dump(p1))
+    finish_part(step, folder, p1, "p1.json")
     remove(step.scratch)
     return "taken"
 
@@ -1530,25 +2066,25 @@ def same_outputs(one, other):
 def run_pilot_row(step, row, folder, starts, setup_record):
     """One pilot row to its end: P1, where it is not a repeat, then checks.sh. Raises CannotGoOn after three starts, of
     either part, that gave no outcome."""
-    parts = [(PART_P1, folder / "gates" / "p1.json", lambda holder: run_p1(step, row, folder / "gates", holder)),
-             (PART_CHECKS, folder / "run" / "result.json",
+    parts = [(PART_P1, folder / "gates", "p1.json", lambda holder: run_p1(step, row, folder / "gates", holder)),
+             (PART_CHECKS, folder / "run", "result.json",
               lambda holder: run_checks(step, row, folder / "run", holder, counted=False))]
-    for part, file, body in parts[1 if row["repeat"] else 0:]:
-        while not isinstance(read_json(file), dict):
-            if len(failed_starts(starts, "pilot", row["pilot"], (PART_P1, PART_CHECKS))) >= STARTS:
+    for part, part_folder, name, body in parts[1 if row["repeat"] else 0:]:
+        while (begun := step.ledger.read(str((part_folder / name).relative_to(step.work)))) is None:
+            if len(failed_starts(step, starts, "pilot", row["pilot"], (PART_P1, PART_CHECKS))) >= STARTS:
                 raise CannotGoOn(f"a pilot row was started {STARTS} times and the harness failed in each")
-            before_a_start(step, setup_record, folder)
+            before_a_start(step, setup_record, folder, part_folder)
             holder = {}
             try:
-                step3.run_part(starts, row, part, lambda: body(holder))
+                run_part(step, starts, row, part, lambda: body(holder))
             except HarnessFailed as why:
                 note_error(step, f"pilot row {row['pilot']}, {part}: {why.cause}")
+                set_aside(step, part_folder)
                 continue
             finally:
                 remove(step.scratch)
             heed_strangers(step, holder, f"pilot row {row['pilot']}")
-        begun = read_json(file)
-        settle_starts(starts, "pilot", row["pilot"], part, begun.get("scriptStarted") or begun.get("started"), "taken")
+        settle_starts(step, starts, "pilot", row["pilot"], part, begun.get("scriptStarted") or begun.get("started"), "taken")
 
 
 def judge_pilot_row(step, row, folder):
@@ -1559,7 +2095,7 @@ def judge_pilot_row(step, row, folder):
     record["toolStartedABuild"] = result["toolStartedABuild"]
     if not row["repeat"]:
         p1 = read_json(folder / "gates" / "p1.json")
-        verdict, why = gate_p1(p1)
+        verdict, why = gate_p1(p1, step.p1_limit)
         record["P1"] = {"verdict": verdict, "why": why, "build": p1["build"], "test": p1["test"]}
         verdict, why = gate_p2(result, step.p2_limit)
         record["P2"] = {"verdict": verdict, "why": why, "status": result["status"], "seconds": result["seconds"]}
@@ -1588,48 +2124,75 @@ def describe_pilot_row(step, one, folder):
     lines = [f"{where}: P1 {one['P1']['verdict']} (build {took(one['P1']['build'])}, tests {took(one['P1']['test'])}), "
              f"P2 {one['P2']['verdict']} ({one['P2']['seconds']:.0f} s), P3 {one['P3']['verdict']}"]
     lines += [f"  {gate}: {why}" for gate in ("P1", "P2", "P3") for why in one[gate]["why"]]
-    if one["P1"]["verdict"] != "pass":
-        lines.append(f"  P1's logs: {shown_path(step, folder / 'gates' / 'p1')}")
+    if one["P1"]["verdict"] != "pass":      # which part it was, and no text of it: a person reads whether something did not load
+        part = "build" if one["P1"]["test"] is None else "test"
+        lines += [f"  P1's log: {shown_path(step, folder / 'gates' / 'p1' / f'{part}.{kind}')}" for kind in ("log", "err")]
     if (folder / "reasons-not-in-the-table.txt").is_file():
         lines.append(f"  the reason, which is an output's own text: "
                      f"{shown_path(step, folder / 'reasons-not-in-the-table.txt')}")
     return lines
 
 
+OTHER_MACHINE = "other-machine.json"
+
+
+def owners_word(step, records, here):
+    """What other-machine.json says, where it allows a pilot on this machine; else Refused, with what is to be done."""
+    def refused(why):
+        return Refused(f"{why}. The last pilot was on another machine, and the next is made there too, whatever ended the last; "
+                       f"or {OTHER_MACHINE} is committed: where P1 failed there for two or more packages because a test bundle or "
+                       f"a program does not load or start, which a person reads from P1's logs, and the owner agrees")
+    if committed_problem(step, (OTHER_MACHINE,)):
+        raise refused(f"{OTHER_MACHINE} is not committed as it is")
+    said, made = read_json(step.kept(OTHER_MACHINE)), [one for one in records if one["state"] == MADE]
+    names = said.get("packagesThatDidNotLoadOrStart") if isinstance(said, dict) else None
+    if (not isinstance(names, list) or said.get("ownerAgreed") is not True or not said.get("statedBy")
+            or not re.fullmatch(r"\d{4}-\d\d-\d\d", str(said.get("date")))):
+        raise refused(f"{OTHER_MACHINE} does not say, in its form, that the owner agreed and for which packages")
+    if not made or made[-1]["setup"]["machineToken"] == here:
+        raise refused("no pilot was made to its end on another machine last")
+    failed = {row["package"] for row in made[-1]["rows"] if not row["repeat"] and row["P1"]["verdict"] == "fail"}
+    if len(set(map(str, names))) < 2 or not set(map(str, names)) <= failed & {one["repo"] for one in step.packages}:
+        raise refused(f"{OTHER_MACHINE} does not name two packages or more for which P1 failed in the last pilot that was made")
+    return said
+
+
 def choose_pilot(step, records, setup_record, new, other_machine):
     """The record of the pilot to go on with, or of a new one; or Refused. A new one is made only where P4 failed or
     a failure of the harness stopped the last; with --new, which gives the unfinished last one up, since the harness
-    was put right; or with --other-machine, by "The machine"."""
+    was put right; or on another machine with --other-machine, by "The machine" and other-machine.json."""
     last = records[-1] if records else None
-    here = setup_record["machineToken"]
+    here, word = setup_record["machineToken"], None
     if last is not None:
         same_machine = last["setup"]["machineToken"] == here
-        if last["state"] == UNDER_WAY and same_machine and not new:
+        if last["state"] == UNDER_WAY and not same_machine:
+            raise Refused(f"pilot {last['pilot']} is under way on another machine")
+        if last["state"] == UNDER_WAY and not new:
             if last["harness"] != step.harness_now:
                 raise Refused(f"the harness is not the one pilot {last['pilot']} was begun with: `--new` gives that pilot "
                               f"up and begins the next, or put the harness back")
             return last
-        if last["state"] == UNDER_WAY and not same_machine:
-            raise Refused(f"pilot {last['pilot']} is under way on another machine")
-        if last["state"] == MADE:
-            failed = sum(any(row["package"] == one["repo"] and not row["repeat"] and row["P1"]["verdict"] == "fail"
-                             for row in last["rows"]) for one in step.packages)
-            if not (other_machine and not same_machine and failed >= 2):
-                raise Refused(f"pilot {last['pilot']} was made and stands: `sample` is next. A pilot on another machine is "
-                              f"made only where P1 failed for two or more packages, the owner was asked, and "
-                              f"--other-machine is given there")
+        if last["state"] == MADE and same_machine:
+            raise Refused(f"pilot {last['pilot']} was made and stands: `sample` is next. A pilot on another machine is made there, "
+                          f"with --other-machine")
         if len(records) >= step.pilots:
             raise Refused(f"{len(records)} pilots were made, and no more are: the step ends here")
+        if not same_machine:
+            word = owners_word(step, records, here)
+            if not other_machine:
+                raise Refused(f"{OTHER_MACHINE} allows a pilot here: give --other-machine")
         if last["state"] == UNDER_WAY:
             last.update({"state": GIVEN_UP, "ended": now()})
-            write_durably(pilot_folder(step, last["pilot"]) / "pilot.json", dump(last))
+            step.ledger.put(f"pilot/{last['pilot']}/pilot.json", dump(last))
     return {"pilot": len(records) + 1, "began": now(), "ended": None, "state": UNDER_WAY, "harness": step.harness_now,
-            "head": step.head_now, "setup": setup_record,
-            "environment": sorted(child_environment(step, TELLTALE_DEADLINE="")), "P4": None, "rows": [], "packages": [], "startsWithNoOutcome": []}
+            "head": step.head_now, "setup": setup_record, "otherMachine": word,
+            "environment": sorted(child_environment(step, TELLTALE_DEADLINE="")), "P4": None, "rows": [], "packages": [],
+            "startsWithNoOutcome": []}
 
 
 def run_p4(step, folder):
     """P4: this file's own test, on this machine, in a process of its own."""
+    end_what_was_left(step)
     folder.mkdir(parents=True, exist_ok=True)
     ran = run_watched(step, step.self_test_command, step.work, step.self_test_limit, folder / "self-test.txt",
                       folder / "self-test.err")
@@ -1643,39 +2206,58 @@ def run_p4(step, folder):
 
 
 def pilot(step, new=False, other_machine=False):
+    """The pilot, with its state in pilot-state.json for `status` and `watch --pilot`."""
     lock = take_lock(step)
+    cause = "it was ended with an error"
     try:
-        with heeding_signals():
-            setup_record = read_setup(step)
-            note_versions(step)
-            problem = machine_problem(step, setup_record)
-            if problem:
-                raise Refused(problem)
-            candidates = read_candidates(step)
-            if missing_commits(step, candidates):
-                raise Refused("commits that candidates.json names are not in the clones: run `clones` first")
-            if step.kept("sample.json").exists():
-                raise Refused("sample.json is there, and no pilot is made after it")
-            record = choose_pilot(step, pilot_records(step), setup_record, new, other_machine)
-            stay_awake(step)
-            try:
-                return carry_out_pilot(step, record, candidates, setup_record)
-            except KeyboardInterrupt:
-                print("Stopped from outside: `pilot` goes on where it was.", flush=True)
-                return 130
+        write_state(step, PILOT, state="running", when=now(), pid=os.getpid(), start=own_start(step))
+        code = whole_pilot(step, new, other_machine)
+        cause = None if code == 0 else "what it printed last says why"
+        return code
+    except (Refused, CannotGoOn) as why:
+        cause = str(why)
+        raise
     finally:
+        write_state(step, PILOT, **({"state": "failed", "when": now(), "cause": cause} if cause else {"state": "stopped", "when": now()}))
         lock.close()
 
 
+def whole_pilot(step, new, other_machine):
+    with heeding_signals():
+        end_what_was_left(step)
+        setup_record = read_setup(step)
+        step.ledger.hold()
+        note_versions(step)
+        problem = machine_problem(step, setup_record)
+        if problem:
+            raise Refused(problem)
+        candidates = read_candidates(step)
+        if missing_commits(step, candidates):
+            raise Refused("commits that candidates.json names are not in the clones: run `clones` first")
+        if step.kept("sample.json").exists():
+            raise Refused("sample.json is there, and no pilot is made after it")
+        records = pilot_records(step)
+        if records and records[-1]["state"] == MADE and records[-1]["setup"]["machineToken"] == setup_record["machineToken"]:
+            print("\n".join(["The pilot is made, and it stands: `sample` is next.", *describe_packages(step, records[-1])]))
+            return 0 if sum(one["passed"] for one in records[-1]["packages"]) >= step.packages_needed else 1
+        record = choose_pilot(step, records, setup_record, new, other_machine)
+        stay_awake(step)
+        try:
+            return carry_out_pilot(step, record, candidates, setup_record)
+        except KeyboardInterrupt:
+            print("Stopped from outside: `pilot` goes on where it was.", flush=True)
+            return 130
+
+
 def carry_out_pilot(step, record, candidates, setup_record):
-    folder = pilot_folder(step, record["pilot"])
-    starts = folder / "starts.json"
+    folder, name = pilot_folder(step, record["pilot"]), f"pilot/{record['pilot']}"
+    starts = f"{name}/starts.json"
 
     def save(**more):
         record.update(more)
         record["startsWithNoOutcome"] = [{key: one.get(key) for key in ("pilot", "part", "started", "cause")} for one in
-                                         step3.read_list(starts, "the record of starts") if one["outcome"] is None]
-        write_durably(folder / "pilot.json", dump(record))
+                                         step.ledger.read(starts, []) if one["outcome"] is None]
+        step.ledger.put(f"{name}/pilot.json", dump(record))
 
     def stopped(why):
         save(state=STOPPED, ended=now(), why=str(why))
@@ -1686,8 +2268,9 @@ def carry_out_pilot(step, record, candidates, setup_record):
         print(f"Pilot {record['pilot']}: P4, the harness's own test", flush=True)
         try:
             p4 = run_p4(step, folder)
-        except CannotGoOn as why:
-            return stopped(why)
+        except CannotGoOn as why:       # it came to nothing, which is no answer of P4
+            print(f"Failed: {why}. `pilot` goes on where it was.", flush=True)
+            return 1
         save(P4=p4)
         print(f"P4 {p4['verdict']} ({p4['seconds']:.0f} s)", flush=True)
     if record["P4"]["verdict"] != "pass":
@@ -1706,7 +2289,7 @@ def carry_out_pilot(step, record, candidates, setup_record):
         try:
             run_pilot_row(step, row, row_folder, starts, setup_record)
         except CannotGoOn as why:
-            if len(failed_starts(starts, "pilot", row["pilot"], (PART_P1, PART_CHECKS))) >= STARTS:
+            if len(failed_starts(step, starts, "pilot", row["pilot"], (PART_P1, PART_CHECKS))) >= STARTS:
                 return stopped(why)
             save()
             print(f"Failed: {why}. `pilot` goes on where it was.", flush=True)
@@ -1739,15 +2322,33 @@ def describe_packages(step, record):
 
 # ------------------------------------------------------------------------------------------------- the sample
 
+def unlike_the_schedule(step, candidates, rows):
+    """Why the recorded rows of a pilot are not a whole one, or None: next_pilot_row, asked again from the first on, asks for
+    exactly these, in this order, to its end, and each is the pull request of its rank."""
+    done = []
+    for number, one in enumerate(rows, 1):
+        wanted = next_pilot_row(step, candidates, done)
+        if wanted is None or any(one.get(key) != value for key, value in {"pilot": number, **wanted}.items()):
+            return f"its row {number} is not the one the schedule asks for there"
+        ranked = candidates[one["package"]][one["rank"] - 1]
+        if any(one.get(key) != ranked[key] for key in ("pullRequest", "mergeCommit", "firstParent")):
+            return f"its row {number} is not the pull request of its rank in candidates.json"
+        done.append(one)
+    return None if next_pilot_row(step, candidates, done) is None else f"it ends after {len(done)} rows, and the schedule goes on"
+
+
 def make_sample(step, candidates, pilots):
-    """sample.json from the candidates and the last pilot, or None where fewer than three packages pass. What passed is
-    worked out again from the gates of the rows."""
+    """(sample.json from the candidates and the last pilot, None), or (None, why there is none). What passed is worked out
+    again from the gates of the rows."""
     last = pilots[-1]
     if last["state"] != MADE or last["P4"]["verdict"] != "pass":
-        return None
+        return None, "the last pilot was not made to its end"
+    why = unlike_the_schedule(step, candidates, last["rows"])
+    if why:
+        return None, f"the last pilot is not a whole one: {why}"
     passed = [one["package"] for one in package_verdicts(step, candidates, last["rows"]) if one["passed"]]
     if len(passed) < step.packages_needed:
-        return None
+        return None, "fewer than three packages pass"
     rows = []
     for rank in step.sample_ranks:
         for repo in passed[:step.packages_needed]:
@@ -1755,26 +2356,30 @@ def make_sample(step, candidates, pilots):
             rows.append({"row": len(rows) + 1, "package": repo, "rank": rank, "pullRequest": one["pullRequest"],
                          "merged": one["merged"], "mergeCommit": one["mergeCommit"], "firstParent": one["firstParent"]})
     return {"made": last["ended"], "rule": f"{RELATIVE}/RULES.md, The sample and The pilot", "pilot": last["pilot"],
-            "packages": passed[:step.packages_needed], "rows": rows}
+            "packages": passed[:step.packages_needed], "rows": rows}, None
 
 
 def sample(step):
     if step.kept("sample.json").exists():
         raise Refused("sample.json is there, and is not changed once made: `sample --check` makes it again and compares")
-    pilots = pilot_records(step)
-    if not pilots or pilots[-1]["state"] == UNDER_WAY:
-        raise Refused("no pilot was made to its end")
-    candidates = read_candidates(step)
-    made = make_sample(step, candidates, pilots)
-    texts = {"pilot.json": dump({"rule": f"{RELATIVE}/RULES.md, The pilot", "pilots": pilots})}
-    if made:
-        texts["sample.json"] = dump(made)
-    write_scanned(step, texts)
+    lock = take_lock(step)
+    try:
+        step.ledger.hold()
+        pilots = pilot_records(step)
+        if not pilots or pilots[-1]["state"] == UNDER_WAY:
+            raise Refused("no pilot was made to its end")
+        made, why = make_sample(step, read_candidates(step), pilots)
+        texts = {"pilot.json": dump({"rule": f"{RELATIVE}/RULES.md, The pilot", "pilots": pilots})}
+        if made:
+            texts["sample.json"] = dump(made)
+        write_scanned(step, texts)
+    finally:
+        lock.close()
     print(f"pilot.json has {len(pilots)} pilot{'' if len(pilots) == 1 else 's'}, the last: {pilots[-1]['state']}.")
     if pilots[-1]["packages"]:
         print("\n".join(describe_packages(step, pilots[-1])))
     if not made:
-        print("Fewer than three packages pass, or the last pilot was not made to its end: no sample is made.")
+        print(f"No sample is made: {why}.")
         return 1
     print(f"sample.json has {len(made['rows'])} rows, of {', '.join(made['packages'])} in turn.")
     return 0
@@ -1785,13 +2390,16 @@ def sample_as_made(step):
     kept = read_json(step.kept("pilot.json"))
     if not isinstance(kept, dict) or not kept.get("pilots") or not step.kept("sample.json").is_file():
         return False
-    made = make_sample(step, read_candidates(step), kept["pilots"])
+    made, _ = make_sample(step, read_candidates(step), kept["pilots"])
     return made is not None and step.kept("sample.json").read_bytes() == dump(made).encode()
 
 
 def sample_check(step):
     same = sample_as_made(step)
     print(f"sample.json: {'the same, byte for byte' if same else 'NOT what candidates.json and pilot.json give'}")
+    if not same:
+        pilots = (read_json(step.kept("pilot.json")) or {}).get("pilots")
+        print(f"{make_sample(step, read_candidates(step), pilots)[1] or 'they give another'}." if pilots else "There is no pilot.json.")
     return 0 if same else 1
 
 
@@ -1806,6 +2414,8 @@ def say(step, text):
     step.work.mkdir(parents=True, exist_ok=True)
     with open(step.say_file(), "a") as written:
         written.write(text + "\n")
+    with contextlib.suppress(OSError):
+        flush(step.say_file())
     with contextlib.suppress(OSError, ValueError):
         print(text, flush=True)
 
@@ -1864,6 +2474,8 @@ def run_problem(step):
     problem = machine_problem(step, setup_record)
     if problem is None and missing_commits(step, read_candidates(step)):
         problem = "commits that candidates.json names are not in the clones"
+    if problem is None and not all(is_whole(step, repo) for repo in made["packages"]):
+        problem = "a clone the rows come from is not whole, by `git fsck`: `clones` makes it again"
     if problem is None and step.free() < step.disk_needed:
         problem = f"less than {step.disk_needed // 10 ** 9} GB of the disk are free"
     return problem, setup_record, made["rows"]
@@ -1876,8 +2488,7 @@ def heed_changed_harness(step):
     of = next(one for one in read_json(step.kept("pilot.json"))["pilots"] if one["pilot"] == number)
     if of["harness"] == step.harness_now:
         return
-    path = step.work / "harness-tests.json"
-    tests = step3.read_list(path, "the record of the harness's own tests")
+    tests = step.ledger.read("harness-tests.json", [])
     if any(one["harness"] == step.harness_now and one["machineToken"] == step.machine_now["token"]
            and one["verdict"] == "pass" for one in tests):
         return
@@ -1886,7 +2497,7 @@ def heed_changed_harness(step):
     try:
         record.update(run_p4(step, step.work / "harness" / step.harness_now[:12]))
     finally:
-        write_durably(path, dump([*tests, record]))
+        step.ledger.put("harness-tests.json", dump([*tests, record]))
     if record["verdict"] != "pass":
         raise CannotGoOn("the harness is not the one the pilot was made with, and its own test did not pass")
 
@@ -1895,64 +2506,67 @@ def row_folder(step, row):
     return step.work / "rows" / f"{row['row']:02d}"
 
 
-def read_result(folder):
-    path = folder / "result.json"
-    if not path.is_file():
-        return None
-    result = read_json(path)
-    if not isinstance(result, dict):
-        raise CannotGoOn("the record of an earlier outcome cannot be read, and that row is not run again until it is "
-                         "looked at")
+def read_result(step, row):
+    """What is recorded of a row, or None where it has no outcome yet."""
+    result = step.ledger.read(f"rows/{row['row']:02d}/result.json")
+    if result is not None and not isinstance(result, dict):
+        raise CannotGoOn("the record of an earlier outcome cannot be read, and that row is not run again until it is looked at")
     return result
 
 
 def finish_row(step, row, setup_record):
     """One row to its outcome, and its second run of fail-before to its verdict where the rule calls for one. What the
     harness fails in it starts again by itself, three starts in all of each part. Raises CannotGoOn, or
-    KeyboardInterrupt, where the run stops; the next `run` goes on."""
-    folder, starts = row_folder(step, row), step.work / "starts.json"
+    KeyboardInterrupt, where the run stops; the next `run` goes on. C5 is said as soon as the verdict of a second run is
+    on the disk."""
+    folder, starts = row_folder(step, row), "starts.json"
     while True:
-        result = read_result(folder)
+        result = read_result(step, row)
         if result is None:
-            part, body = PART_CHECKS, lambda holder: run_checks(step, row, folder, holder, counted=True)
+            part, part_folder, body = PART_CHECKS, folder, lambda holder: run_checks(step, row, folder, holder, counted=True)
         else:
-            settle_starts(starts, "row", row["row"], PART_CHECKS, result.get("scriptStarted"), result["outcome"])
+            settle_starts(step, starts, "row", row["row"], PART_CHECKS, result.get("scriptStarted"), result["outcome"])
             if result.get("unread"):
                 raise CannotGoOn("a receipt is there and what the stop counts cannot be read from it; the row is not "
                                  "started again until that is looked at")
             if not step3.second_pending(result):
                 second = result["second"] or {}
-                settle_starts(starts, "row", row["row"], PART_SECOND, second.get("started"), second.get("verdict"))
+                tell_c5(step, row, result)
+                settle_starts(step, starts, "row", row["row"], PART_SECOND, second.get("started"), second.get("verdict"))
                 return result
-            part, body = PART_SECOND, lambda holder: run_second(step, row, folder, result, holder)
-        failed = failed_starts(starts, "row", row["row"], (part,))
+            part, part_folder = PART_SECOND, folder / "second"
+            body = lambda holder: run_second(step, row, folder, result, holder)
+        failed = failed_starts(step, starts, "row", row["row"], (part,))
         if len(failed) >= STARTS:
             causes = [one["cause"] for one in failed]
+            set_aside(step, part_folder)
             if part == PART_CHECKS:
                 record_o5(step, row, folder, causes)
                 continue
             result["second"] = {"state": "failed", "verdict": "unknown", "causes": causes, "ended": now_precise(),
                                 "why": f"the harness failed in {STARTS} starts of the second run"}
-            write_durably(folder / "result.json", dump(result))
+            finish_part(step, folder, result)
             continue
-        before_a_start(step, setup_record, folder)
+        before_a_start(step, setup_record, folder, part_folder)
         holder = {}
         try:
-            step3.run_part(starts, row, part, lambda: body(holder))
+            run_part(step, starts, row, part, lambda: body(holder))
         except HarnessFailed as why:
             progress(step, f"row {row['row']}, {part}: start {len(failed) + 1} gave no outcome: {why.cause}")
+            set_aside(step, part_folder)
             continue
         finally:
             remove(step.scratch)
+        made = read_result(step, row)
         if part == PART_CHECKS:
-            made = read_result(folder)
             progress(step, f"row {row['row']}: {made['outcome'] or 'unread'}, {made['seconds']} s")
+        else:
+            tell_c5(step, row, made)
         heed_strangers(step, holder, "a row")
 
 
 def record_o5(step, row, folder, causes):
     """O5: the harness failed in three starts."""
-    remove(folder)
     folder.mkdir(parents=True)
     result = {**{key: row[key] for key in ("row", "rank", *step3.IDENTITY)}, "head": step.head_now,
               "harness": step.harness_now, "programs": step.programs_now, "machine": step.machine_now, "outcome": "O5",
@@ -1960,21 +2574,29 @@ def record_o5(step, row, folder, causes):
               "unnoticed": None, "listsUnnoticed": False, "status": None, "endedAtLimit": None, "seconds": None,
               "lastLine": None, "lineBeforeTheNote": None, "scriptStarted": None, "secondRule": None, "second": None,
               "toolStartedABuild": None, "ended": now_precise()}
-    write_durably(folder / "result.json", dump(result))
+    finish_part(step, folder, result)
     progress(step, f"row {row['row']}: O5, no script ended")
 
 
 def tell_c5(step, row, result):
-    """Says that C5 was seen, once for each row with a flake, and records when."""
+    """Notes that C5 is to be said, once for each row with a flake, and says it."""
     if (result.get("second") or {}).get("verdict") != "a flake":
         return
-    path = step.work / "c5.json"
-    told = step3.read_list(path, "the record of the C5 notices")
-    if any(one["row"] == row["row"] for one in told):
-        return
-    when = now()
-    write_durably(path, dump([*told, {"row": row["row"], "told": when}]))
-    say(step, SAY_C5.format(when=when))
+    noted = step.ledger.read("c5.json", [])
+    if not any(one["row"] == row["row"] for one in noted):
+        step.ledger.put("c5.json", dump([*noted, {"row": row["row"], "seen": now(), "saidByTheHarness": None}]))
+    say_c5(step)
+
+
+def say_c5(step):
+    """Says each notice of C5 that is noted and not yet recorded as said, and then records it. Where the harness died between
+    the two it is said twice, with the same time: that is better than never."""
+    noted = step.ledger.read("c5.json", [])
+    for one in noted:
+        if one["saidByTheHarness"] is None:
+            say(step, SAY_C5.format(when=one["seen"]))
+            one["saidByTheHarness"] = now()
+            step.ledger.put("c5.json", dump(noted))
 
 
 def run_rows(step, rows, setup_record):
@@ -1982,16 +2604,14 @@ def run_rows(step, rows, setup_record):
     Returns (how many rows, how many such receipts, why it stopped)."""
     lists = 0
     for index, row in enumerate(rows, 1):
-        result = finish_row(step, row, setup_record)
-        tell_c5(step, row, result)
-        lists += result["listsUnnoticed"] is True
+        lists += finish_row(step, row, setup_record)["listsUnnoticed"] is True
         if lists == step.stop_at:
             return index, lists, "at the receipt that made them enough"
     return len(rows), lists, "every row has an outcome"
 
 
-def write_state(step, **state):
-    write_durably(step.work / "state.json", dump(state))
+def write_state(step, name="state.json", **state):
+    write_durably(step.work / name, dump(state))
 
 
 def own_start(step):
@@ -2002,26 +2622,24 @@ def own_start(step):
 
 
 def is_running(step, state):
-    try:
-        return isinstance(state, dict) and step3.start_of(step.read_table(), state.get("pid")) == state.get("start") \
-            and state.get("start") is not None
-    except step3.TableUnreadable:
+    """Whether the process of a state is there, by its number and start; None where that cannot be told."""
+    if not isinstance(state, dict) or state["state"] != "running":
         return False
+    try:
+        return None if state["start"] is None else step3.start_of(step.read_table(), state["pid"]) == state["start"]
+    except step3.TableUnreadable:
+        return None
 
 
 def fail_run(step, cause):
     when = now()
-    write_state(step, state="failed", when=when, cause=cause)
     say(step, SAY_FAILED.format(when=when, cause=cause))
+    write_state(step, state="failed", when=when, cause=cause)      # behind what is said, for `watch`
     return 1
 
 
 def run(step):
     """The run. It says only what the four forms above say."""
-    stop = read_json(step.work / "stop.json")
-    if stop:
-        say(step, SAY_STOPPED.format(when=stop["stopped"], rows=stop["rows"]))
-        return 0
     lock = step3.take_lock(step)
     if lock is None:
         state = read_json(step.work / "state.json")
@@ -2032,22 +2650,33 @@ def run(step):
         return 1
     try:
         with heeding_signals():
+            step.opened = None
+            stop = step.ledger.read("stop.json")
+            if stop:
+                say(step, SAY_STOPPED.format(when=stop["stopped"], rows=stop["rows"]))
+                return 0
+            when = now()
+            write_state(step, state="running", when=when, pid=os.getpid(), start=own_start(step))
+            end_what_was_left(step)
+            say_c5(step)
             verify_lock(step)
+            step.ledger.hold()
             problem, setup_record, rows = run_problem(step)
             if problem:
                 return fail_run(step, f"no row was started: {problem}")
             note_versions(step)
-            when = now()
-            write_state(step, state="running", when=when, pid=os.getpid(), start=own_start(step))
+            step.ledger.adopt(["setup.json", *(f"{RELATIVE}/{name}" for name in NEVER_CHANGED)])
+            step.ledger.fixed = {f"{RELATIVE}/replay.py": step.harness_now}
             say(step, SAY_RUNS.format(when=when))
             stay_awake(step)
             heed_changed_harness(step)
             count, lists, why = run_rows(step, rows, setup_record)
+            step.ledger.hold()
             stop = {"stopped": now(), "rows": count, "receiptsThatListAChange": lists, "why": why,
                     "frozenAtTheEnd": frozen_problem(step) is None}
-            write_durably(step.work / "stop.json", dump(stop))
-            write_state(step, state="stopped", when=stop["stopped"], rows=count)
+            step.ledger.put("stop.json", dump(stop))
             say(step, SAY_STOPPED.format(when=stop["stopped"], rows=count))
+            write_state(step, state="stopped", when=stop["stopped"], rows=count)
             return 0
     except KeyboardInterrupt:
         fail_run(step, "it was stopped from outside")
@@ -2061,26 +2690,69 @@ def run(step):
         lock.close()
 
 
-def status(step):
-    """What of the four things holds now."""
-    state = read_json(step.work / "state.json")
-    stop = read_json(step.work / "stop.json")
-    for one in step3.read_list(step.work / "c5.json", "the record of the C5 notices"):
-        print(SAY_C5.format(when=one["told"]))
+GONE = "it is not running and did not say why; the machine may have gone down"
+STOPPED_ALL, NOT_RUNNING, STILL_RUNS, C5_SEEN = 0, 1, 3, 4         # what `watch` ends with
+RUN, PILOT = "state.json", "pilot-state.json"
+
+
+def what_holds(step, file, state):
+    """(whether it has stopped, does not run or still runs; the line that says so) of the run or the pilot, by its state."""
+    def words(text):
+        return text if file == RUN else text.replace("The run", "The pilot", 1)
+    if is_running(step, state) is not False:
+        return STILL_RUNS, words(SAY_RUNS.format(when=state["when"]))
+    stop = read_json(step.work / "stop.json") if file == RUN else None
     if stop:
-        print(SAY_STOPPED.format(when=stop["stopped"], rows=stop["rows"]))
-    elif not isinstance(state, dict):
-        print("The run has not been started.")
-    elif state["state"] == "failed":
-        print(SAY_FAILED.format(when=state["when"], cause=state["cause"]))
-    elif is_running(step, state):
-        print(SAY_RUNS.format(when=state["when"]))
-    else:
-        print(SAY_FAILED.format(when=now(), cause="it is not running and did not say why; the machine may have gone down"))
+        return STOPPED_ALL, SAY_STOPPED.format(when=stop["stopped"], rows=stop["rows"])
+    if state and state["state"] == "stopped" and file == PILOT:
+        return STOPPED_ALL, f"The pilot has ended, at {state['when']}: three packages pass."
+    if not isinstance(state, dict):
+        return NOT_RUNNING, words("The run has not been started.")
+    return NOT_RUNNING, words(SAY_FAILED.format(when=state.get("when"), cause=state["cause"]) if state["state"] == "failed" else
+                              SAY_FAILED.format(when=now(), cause=GONE))
+
+
+def status(step):
+    """What of the four things holds now; and of the pilot, as long as no run was started."""
+    for one in step3.read_list(step.work / "c5.json", "the record of the C5 notices"):
+        print(SAY_C5.format(when=one["seen"]))
+    state, of_the_pilot = read_json(step.work / RUN), read_json(step.work / PILOT)
+    print(what_holds(step, PILOT, of_the_pilot)[1] if of_the_pilot and not state else what_holds(step, RUN, state)[1])
     return 0
 
 
-# ------------------------------------------------------------------------------------------------- what is kept
+def watch(step, file=RUN, minutes=None):
+    """Prints each line that the run says, or the pilot prints into pilot.txt, behind those that an earlier `watch` has printed,
+    until it has stopped or does not run. With minutes no longer than that, and no further than a notice of C5. How far it
+    is is in a file, so that `watch` can be typed again and again. A run may only be about to begin, so what the state said
+    before is believed only after watch_wait seconds."""
+    log, place = (step.say_file(), step.work / "watched.json") if file == RUN else (step.work / "pilot.txt", step.work / "pilot-watched.json")
+    first, last, begun = read_json(step.work / file), None, time.monotonic()
+    shown = read_json(place) or 0
+    if shown > (log.stat().st_size if log.is_file() else 0):
+        shown = 0
+    while True:
+        state = read_json(step.work / file)     # before the lines, so that its last is among them
+        code, line = what_holds(step, file, state)
+        for one in (log.read_bytes()[shown:] if log.is_file() else b"").splitlines(keepends=True):
+            if not one.endswith(b"\n"):
+                break
+            last = one.decode(errors="replace").rstrip("\n")
+            print(last, flush=True)
+            shown += len(one)
+            step.work.joinpath("watched.partial").write_text(dump(shown))
+            os.replace(step.work / "watched.partial", place)
+            if minutes is not None and file == RUN and re.fullmatch(re.escape(SAY_C5).replace(r"\{when\}", r"\S+"), last):
+                return C5_SEEN
+        waited = time.monotonic() - begun
+        over = minutes is not None and waited >= 60 * minutes
+        if (code == STOPPED_ALL or code == NOT_RUNNING and (state != first or waited > step.watch_wait) or over) \
+                and read_json(step.work / file) == state:
+            if line != last:
+                print(line, flush=True)
+            return code
+        time.sleep(step.interval)
+
 
 def built_or_not(folder, result):
     """What was built, each true, false or None where it cannot be told: by fail-before, by its times; by mutants, the
@@ -2102,9 +2774,18 @@ def failed_of(starts, row, part):
             if one.get("row") == row["row"] and one["part"] == part and one["outcome"] is None]
 
 
+IDENTITY = ("row", "package", "rank", "pullRequest", "mergeCommit", "firstParent")
+
+
+def shown_record(row, result):
+    """row.json: all that the committed folder says of a row before the owner's answers, beside its receipt.md."""
+    receipt = result["outcome"] in ("O1", "O2")
+    return {**{key: row[key] for key in IDENTITY}, "receipt": receipt,
+            **({} if receipt else {"outcome": result["outcome"], "reason": result["reason"]})}
+
+
 def row_record(row, result, folder, outputs, starts):
-    """row.json: what the report and the tallies need of a row, from its files alone. Of the second run of fail-before it
-    has only what the rule that calls for one said."""
+    """record.json: what the report and the tallies need of a row, from its files alone. It is held back."""
     receipt = result["outcome"] in ("O1", "O2")
     each = step3.each_line_counts(read_json(folder / "out/receipt/receipt.json")) if receipt else None
     if each and each["judged"] is not True:
@@ -2112,7 +2793,7 @@ def row_record(row, result, folder, outputs, starts):
     seconds = {"script": result["seconds"], **(result.get("checkSeconds") or
                                               {"failBefore": None, "mutants": None, "receipt": None})}
     return {
-        **{key: row[key] for key in ("row", "package", "rank", "pullRequest", "mergeCommit", "firstParent")},
+        **{key: row[key] for key in IDENTITY},
         "outcome": result["outcome"], "receipt": receipt, "reason": result["reason"], "causes": result.get("causes"),
         "outOfTime": result["outOfTime"], "listsUnnoticed": result["listsUnnoticed"],
         "countedForTheStop": result["unnoticed"], "scriptStatus": result["status"], "endedAtLimit": result["endedAtLimit"],
@@ -2127,66 +2808,104 @@ def row_record(row, result, folder, outputs, starts):
 
 
 OUTCOMES = ("O1", "O2", "O3", "O4", "O5")
+SHOWN = ("receipt.md", "row.json")
+HELD_BACK = ("record.json", "receipt.json", "receipt.sarif", *(name for name, _ in OUTPUT_FILES))
+SECOND_FILES = ("second.json", "fail-before.json")
+DIGEST, MANIFEST, STOP, STOPPED_HOW = ("runs/held-back.json", "runs/held-back-manifest.json", "runs/stop.json",
+                                       "runs/how-it-stopped.json")
 
 
-def kept_row_problems(row, record, folder):
-    """What is wrong with a kept row, or with one about to be kept: its row.json and the files beside it."""
+def says_no_more(shown):
+    """Whether a row.json has the keys it is to have before the answers and no other: an outcome only with no receipt."""
+    if not isinstance(shown, dict) or not isinstance(shown.get("receipt"), bool):
+        return False
+    receipt = shown["receipt"]
+    return set(shown) == {*IDENTITY, "receipt", *(() if receipt else ("outcome", "reason"))} and (
+        receipt or shown["outcome"] in OUTCOMES[2:] and isinstance(shown["reason"], str))
+
+
+def shown_row_problems(row, shown, folder):
+    """What is wrong with what is shown of a row before the answers: its row.json, and the files beside it."""
+    if not says_no_more(shown):
+        return ["its row.json does not say what it is to say, and no more"]
+    problems = [f"its {key} is not the sample's" for key in IDENTITY if not step3.same_value(shown[key], row[key])]
+    receipt = shown["receipt"]
+    if (Path(folder) / "receipt.md").is_file() is not receipt:
+        problems.append(f"receipt.md is {'not there' if receipt else 'there with no receipt'}")
+    problems += [f"it holds {path.name}, which is not kept" for path in Path(folder).iterdir()
+                 if path.name not in (*SHOWN, *HELD_BACK)]
+    return problems
+
+
+def full_row_problems(row, record, shown, folder):
+    """What is wrong with the full record of a row, held to what was shown of it."""
     if not isinstance(record, dict):
-        return ["its row.json cannot be read"]
-    problems = [f"its {key} is not the sample's" for key in ("row", "package", "rank", "pullRequest", "mergeCommit",
-                                                            "firstParent") if not step3.same_value(record.get(key), row[key])]
+        return ["its record.json cannot be read"]
+    problems = [f"its {key} is not the sample's" for key in IDENTITY if not step3.same_value(record.get(key), row[key])]
     receipt = record.get("outcome") in ("O1", "O2")
     if record.get("outcome") not in OUTCOMES or record.get("receipt") is not receipt:
         problems.append("it does not have exactly one of the five outcomes")
     if not isinstance(record.get("listsUnnoticed"), bool) and receipt:
         problems.append("it does not say whether its receipt lists a change no test noticed")
-    for name in RECEIPT_FILES:
-        if (Path(folder) / name).is_file() is not receipt:
-            problems.append(f"{name} is {'not there' if receipt else 'there with no receipt'}")
-    if "secondFailBefore" in record or any(one.get("part") != PART_CHECKS for one in record.get("startsWithNoOutcome") or ()):
-        problems.append("its row.json says more of a second run than that the rule called for one or not")
-    allowed = {*RECEIPT_FILES, *(name for name, _ in OUTPUT_FILES), "row.json"}
-    problems += [f"it holds {path.name}, which is not kept" for path in Path(folder).iterdir() if path.name not in allowed]
-    return problems
+    if any(record.get(key) != shown[key] for key in ("receipt", "outcome", "reason") if key in shown):
+        problems.append("its record.json is not of what its row.json says")
+    return problems + [f"{name} is {'not there' if receipt else 'there with no receipt'}" for name in ("receipt.json", "receipt.sarif")
+                       if (Path(folder) / name).is_file() is not receipt]
 
 
-def stage_row(step, row, folder, target, starts):
-    """Copies what is kept of a row into a new folder. Returns what is wrong with it."""
+def stage_row(step, row, folder, shown, rest, starts):
+    """Copies what is kept of a row into two new folders: what is shown before the answers, and the rest, with its second
+    run of fail-before in second-runs/<NN>/. Returns what is wrong with it."""
     result = read_json(folder / "result.json")
     if not isinstance(result, dict) or result.get("unread") or step3.second_pending(result):
         return ["it has no outcome, or its second run of fail-before is still to be made"]
-    target.mkdir(parents=True)
+    here, held = shown / "rows" / folder.name, rest / "rows" / folder.name
+    here.mkdir(parents=True)
+    held.mkdir(parents=True)
     problems, outputs = [], {}
     if result["outcome"] in ("O1", "O2"):
         for path in sorted((folder / "out/receipt").iterdir()):
             if path.name in RECEIPT_FILES and path.is_file() and not path.is_symlink():
-                shutil.copyfile(path, target / path.name)
+                shutil.copyfile(path, (here if path.name in SHOWN else held) / path.name)
             else:
                 problems.append(f"out/receipt/{path.name} is not a file the tool writes there")
+
+    def taken(source, target):
+        seen = ("not there" if not source.is_file() or source.is_symlink() else "unreadable" if read_json(source) is None
+                else "kept")
+        if seen == "kept":
+            shutil.copyfile(source, target)
+        return seen
     for name, source in OUTPUT_FILES:
-        path = folder / source
-        outputs[name] = ("not there" if not path.is_file() or path.is_symlink()
-                         else "unreadable" if read_json(path) is None else "kept")
-        if outputs[name] == "kept":
-            shutil.copyfile(path, target / name)
-    record = row_record(row, result, folder, outputs, starts)
-    (target / "row.json").write_text(dump(record))
-    return problems + kept_row_problems(row, record, target)
+        outputs[name] = taken(folder / source, held / name)
+    record, said = row_record(row, result, folder, outputs, starts), shown_record(row, result)
+    (here / "row.json").write_text(dump(said))
+    (held / "record.json").write_text(dump(record))
+    if result["second"]:
+        target = rest / "second-runs" / folder.name
+        target.mkdir(parents=True)
+        seen = "not there"          # what a second run left that was given up is no output
+        if result["second"]["state"] == "made":
+            seen = taken(folder / "second/fail-before.json", target / "fail-before.json")
+        (target / "second.json").write_text(dump({
+            **{key: row[key] for key in ("row", "package", "pullRequest", "mergeCommit", "firstParent")}, **result["second"],
+            "output": seen, "startsWithNoOutcome": failed_of(starts, row, PART_SECOND)}))
+    return problems + shown_row_problems(row, said, here) + full_row_problems(row, record, said, held)
 
 
-def scan_staged(step, staging, public_of):
-    """Raises Refused where a staged file holds what may not be kept; the runs/ file named `scan` gets how the scan went.
-    public_of: the number of a row's folder -> the paths of its public files."""
+def scan_staged(step, top, public_of):
+    """Raises Refused where a staged file holds what may not be kept; returns how the scan went. public_of: the number of a
+    row's folder -> the paths of its public files."""
     patterns, dropped, used = scan_patterns(step)
     hits, passed = [], []
-    for path in sorted(staging.rglob("*")):
-        if path.is_file():
-            name = path.relative_to(staging)
-            public = public_of.get(name.parts[1]) or () if name.parts[0] != "runs" else ()
+    for part in sorted(top.iterdir()):
+        for name in files_under(part):
+            parts = Path(name).parts
+            public = public_of.get(parts[1]) or () if parts[0] != "runs" else ()
             try:
-                hits += private_hits(path.read_bytes().decode(), str(name), patterns, public, passed)
+                hits += private_hits((part / name).read_bytes().decode(), name, patterns, public, passed)
             except UnicodeDecodeError:
-                hits.append((str(name), "the file", "text that is not UTF-8"))
+                hits.append((name, "the file", "text that is not UTF-8"))
     if hits:
         raise Refused("nothing is kept, since it would hold what may not be: "
                       + "; ".join(f"{hit[0]}, {hit[1]}: {hit[2]}" for hit in hits[:20]))
@@ -2194,155 +2913,206 @@ def scan_staged(step, staging, public_of):
             "pathsOfPublicFilesLetThrough": len(passed)}
 
 
-def place_staged(step, staging, top, names, runs):
-    """Puts the staged folders of rows into <top>/, those that are not there yet, and the files of `runs`, {name: data},
-    into runs/. Raises Refused, and changes nothing, where a folder that is kept would change or has no result."""
-    target = step.step / top
-    kept = {path.name for path in target.iterdir()} if target.is_dir() else set()
-    lost = kept - set(names)
-    if lost:
-        raise Refused(f"kept rows have no result under .work/: {', '.join(sorted(lost))}")
-    for name in sorted(kept):
-        difference = step3.folder_difference(staging / top / name, target / name)
-        if difference:
-            raise Refused(f"a kept row is not changed, and {difference} of row {name} would be")
-    if names:
-        target.mkdir(exist_ok=True)
+def files_under(folder):
+    """The names of all that is no folder under a folder, in order."""
+    return sorted(str(path.relative_to(folder)) for path in Path(folder).rglob("*") if path.is_symlink() or not path.is_dir())
+
+
+def manifest_of(folder):
+    return [{"path": name, "sha256": sha256_of(folder / name)} for name in files_under(folder)]
+
+
+def put_in_place(source, target, names):
+    """Copies files of one folder into another. It can be done again: one that is there and is the same is fine. Raises
+    Refused, and changes nothing, where one that is there would change."""
+    differ = [name for name in names if os.path.lexists(target / name) and (
+        (target / name).is_symlink() or not (target / name).is_file() or (target / name).read_bytes() != (source / name).read_bytes())]
+    if differ:
+        raise Refused(f"what is kept is not changed, and {', '.join(differ[:10])} would be")
     for name in names:
-        if name not in kept:
-            step3.make_durable(staging / top / name)
-            step3.place(staging / top / name, target / name)
+        if not (target / name).exists():
+            write_durably(target / name, (source / name).read_bytes().decode())
+
+
+def freeze(step, stop, rows):
+    """Stages what is kept of the rows and of the run, scans all of it, and moves it to .work/phase4-step5/held-back/ as one
+    folder: shown/, what is committed before the answers; rest/, what is held back until they are; and the manifest of the
+    rest, whose SHA-256 is all that shown/ says of it. A random line in the manifest keeps that from being guessed at."""
+    staging = step.work / "keep-staging"
+    remove(staging)
+    shown, rest = staging / "shown", staging / "rest"
+    for part in (shown, rest):
+        (part / "runs").mkdir(parents=True)
+    starts, problems, results = step.ledger.read("starts.json", []), [], {}
+    for row in rows:
+        folder = row_folder(step, row)
+        results[folder.name] = read_json(folder / "result.json")
+        problems += [f"row {folder.name}: {one}" for one in stage_row(step, row, folder, shown, rest, starts)]
+    if problems:
+        raise Refused("nothing is kept: " + "; ".join(problems[:20]))
+    environments = {tuple(one.get("environment") or ()) for one in results.values()}
+    runs = {"starts.json": starts, "setup.json": read_setup(step), "harness-tests.json": step.ledger.read("harness-tests.json", []),
+            "ended-later.json": step.ledger.read("ended-later.json", []),
+            "environment.json": sorted(list(one) for one in environments if one),
+            "c5.json": {"saidByTheHarness": [one["saidByTheHarness"] for one in step.ledger.read("c5.json", [])]}}
     for name, data in runs.items():
-        write_durably(step.step / "runs" / name, dump(data))
+        (rest / "runs" / name).write_text(dump(data))
+    if stop:
+        (rest / STOPPED_HOW).write_text(dump(stop))
+        (shown / STOP).write_text(dump({"rows": stop["rows"]}))
+    (rest / "runs/scan.json").write_text(dump(scan_staged(step, staging, {name: one.get("publicPaths") for name, one in results.items()})))
+    manifest = dump({"random": secrets.token_hex(32), "files": manifest_of(rest)})
+    (staging / "manifest.json").write_text(manifest)
+    (shown / DIGEST).write_text(dump({"sha256": hashlib.sha256(manifest.encode()).hexdigest()}))
+    make_durable(staging)
+    os.rename(staging, step.work / "held-back")
+    flush(step.work, folder=True)
+
+
+def unlike_the_manifest(text, digest, folder, names):
+    """Why the files of a folder, by name, are not those of a manifest with this SHA-256, or None."""
+    if hashlib.sha256(text).hexdigest() != digest:
+        return "the manifest of what was held back does not have the SHA-256 that was given before the answers"
+    wanted = {one["path"]: one["sha256"] for one in json.loads(text)["files"]}
+    differ = sorted({*wanted} ^ {*names} | {name for name in {*wanted} & {*names} if (folder / name).is_symlink()
+                                            or sha256_of(folder / name) != wanted[name]})
+    return f"what was held back is not as it was before the answers: {', '.join(differ[:10])}" if differ else None
 
 
 def keep(step, unfinished=False):
-    """Copies what is kept of the rows, and the records of the run, into this folder: all of it, or nothing where a file
-    holds what may not be kept or a kept row would change. It says how many rows were kept, and no other count, and
-    writes nothing of a second run of fail-before."""
+    """Puts into this folder what is shown before the owner's answers, and freezes the rest under .work/, both at one moment:
+    all of it, or nothing where a file holds what may not be kept. Done again it places the same. It says how many rows
+    there are, and nothing else."""
     lock = take_lock(step)
-    staging = step.work / "keep-staging"
     try:
-        stop = read_json(step.work / "stop.json")
-        if not stop and not unfinished:
+        step.ledger.hold()
+        stop, frozen = step.ledger.read("stop.json"), step.work / "held-back"
+        if not stop and not unfinished and not frozen.is_dir():
             raise Refused("the run has not stopped, and how far it is is not to be known. For a run that was given up, "
                           "give --unfinished")
         rows = [row for row in read_json(step.kept("sample.json"))["rows"] if (row_folder(step, row) / "result.json").is_file()]
         if stop and len(rows) != stop["rows"]:
             raise Refused("the rows that have an outcome are not those up to the stop")
-        remove(staging)
-        (staging / "runs").mkdir(parents=True)
-        starts, problems = step3.read_list(step.work / "starts.json", "the record of starts"), []
-        names = [f"{row['row']:02d}" for row in rows]
-        for name, row in zip(names, rows):
-            problems += [f"row {name}: {one}" for one in stage_row(step, row, row_folder(step, row), staging / "rows" / name,
-                                                                  starts)]
-        results = {name: read_json(row_folder(step, row) / "result.json") for name, row in zip(names, rows)}
-        environments = {tuple(one.get("environment") or ()) for one in results.values()}
-        # What a second run came to is the outcome of its start, so a start of one is not among them.
-        runs = {"starts.json": [one for one in starts if one["part"] == PART_CHECKS], "setup.json": read_setup(step),
-                "harness-tests.json": step3.read_list(step.work / "harness-tests.json", "the record of the harness's own tests"),
-                "environment.json": sorted(list(one) for one in environments if one), **({"stop.json": stop} if stop else {})}
-        for name, data in runs.items():
-            (staging / "runs" / name).write_text(dump(data))
-        if problems:
-            raise Refused("nothing is kept: " + "; ".join(problems[:20]))
-        scan = scan_staged(step, staging, {name: one.get("publicPaths") for name, one in results.items()})
-        place_staged(step, staging, "rows", names, {**runs, "scan.json": scan})
-        print(f"{len(rows)} rows are kept.")
+        if not frozen.is_dir():
+            freeze(step, stop, rows)
+        names = files_under(frozen / "shown")
+        count = sum(name.endswith("/row.json") for name in names)
+        if rows and len(rows) != count:
+            raise Refused("rows were run after the others were kept, and what is kept is not changed")
+        put_in_place(frozen / "shown", step.step, [*(name for name in names if name != DIGEST), DIGEST])
+        print(f"{count} rows are kept.")
         return 0
     finally:
-        remove(staging)
+        remove(step.work / "keep-staging")
         lock.close()
 
 
-# ------------------------------------------------------------------------------------------------- the second runs, kept
+def committed_digest(step):
+    """The SHA-256 of runs/held-back.json as it is committed; or Refused."""
+    if committed_problem(step, (DIGEST,)):
+        raise Refused(f"{DIGEST} is not committed as it is")
+    return (read_json(step.step / DIGEST) or {}).get("sha256")
 
-SECOND_FILES = ("second.json", "fail-before.json")
 
-
-def keep_second(step):
-    """Copies what each second run of fail-before came to into second-runs/, once the owner's answers are committed. It
-    says how many there are, and not what they came to: `tally` of sort.py does."""
+def keep_rest(step):
+    """Puts what was held back beside the rows, once the owner's answers are committed, held to the SHA-256 that was committed
+    before them."""
     if committed_problem(step, ("sort.json",)):
-        raise Refused("sort.json is not committed as it is, and what a second run came to is held back until the owner's "
-                      "answers are")
+        raise Refused("sort.json is not committed as it is, and the rest is held back until the owner's answers are")
+    digest = committed_digest(step)
     lock = take_lock(step)
-    staging = step.work / "keep-staging"
     try:
-        rows = [(row, record) for row, record, _ in kept_rows(step) if (record["secondFailBeforeRule"] or {}).get("runsAgain")]
-        remove(staging)
-        (staging / "runs").mkdir(parents=True)
-        starts, names, public = step3.read_list(step.work / "starts.json", "the record of starts"), [], {}
-        for row, _ in rows:
-            name, folder = f"{row['row']:02d}", row_folder(step, row)
-            result = read_json(folder / "result.json")
-            if not isinstance(result, dict) or not (result.get("second") or {}).get("verdict"):
-                raise Refused(f"row {name}: its record of a second run is not there, or has no verdict")
-            names.append(name)
-            public[name] = result.get("publicPaths")
-            target, output = staging / "second-runs" / name, folder / "second/fail-before.json"
-            target.mkdir(parents=True)
-            seen = ("not there" if not output.is_file() or output.is_symlink() else "unreadable" if read_json(output) is None
-                    else "kept")
-            if seen == "kept":
-                shutil.copyfile(output, target / "fail-before.json")
-            (target / "second.json").write_text(dump({
-                **{key: row[key] for key in ("row", "package", "pullRequest", "mergeCommit", "firstParent")},
-                **result["second"], "output": seen, "startsWithNoOutcome": failed_of(starts, row, PART_SECOND)}))
-        told = [one["told"] for one in step3.read_list(step.work / "c5.json", "the record of the C5 notices")]
-        (staging / "runs" / "c5.json").write_text(dump(told))
-        scan = scan_staged(step, staging, public)
-        place_staged(step, staging, "second-runs", names, {"second-scan.json": scan, "c5.json": told})
-        print(f"{len(names)} second runs are kept.")
+        frozen = step.work / "held-back"
+        if not (frozen / "manifest.json").is_file():
+            raise Refused("what was held back is not on this machine: it is under .work/ where `keep` was run, and `pack` carries it")
+        manifest = (frozen / "manifest.json").read_bytes()
+        problem = unlike_the_manifest(manifest, digest, frozen / "rest", files_under(frozen / "rest"))
+        if problem:
+            raise Refused(problem)
+        if (step.step / MANIFEST).exists() and (step.step / MANIFEST).read_bytes() != manifest:
+            raise Refused(f"{MANIFEST} is there and is another")
+        put_in_place(frozen / "rest", step.step, files_under(frozen / "rest"))
+        write_durably(step.step / MANIFEST, manifest.decode())
+        print("What was held back is kept, and is what it was before the answers.")
         return 0
     finally:
-        remove(staging)
         lock.close()
+
+
+def held_back_names(step):
+    """The kept files of the run that were held back: all but what is shown before the answers, and what `check` writes."""
+    aside = {DIGEST, MANIFEST, STOP, "runs/check.json"}
+    there = [f"{top}/{name}" for top in ("rows", "runs", "second-runs") for name in files_under(step.step / top)]
+    return [name for name in there if name not in aside and not (name.startswith("rows/") and Path(name).name in SHOWN)]
+
+
+def held_back_problem(step):
+    """Why what is kept beside the receipts is not, or not yet, what was held back before the answers; or None."""
+    try:
+        digest = committed_digest(step)
+    except Refused as why:
+        return str(why)
+    if not (step.step / MANIFEST).is_file():
+        return "what was held back is not kept: `replay.py keep --rest` does that"
+    return unlike_the_manifest((step.step / MANIFEST).read_bytes(), digest, step.step, held_back_names(step))
 
 
 def kept_second_runs(step):
     """For the second part: {the number of a row: its second.json} of every row the rule called for a second run of.
-    Raises Refused where they are not kept, or one does not hold; its verdict is worked out again from the two kept
-    outputs."""
-    if not (step.step / "runs/c5.json").is_file():
-        raise Refused("the second runs are not kept: `replay.py keep --second-runs` does that")
+    Raises Refused where one does not hold; what it came to is worked out again from the two kept outputs."""
     found, top = {}, step.step / "second-runs"
-    called = {folder.name: (row, folder) for row, record, folder in kept_rows(step)
+    called = {folder.name: (row, folder) for row, record, folder in full_rows(step)
               if (record["secondFailBeforeRule"] or {}).get("runsAgain")}
     there = {path.name for path in top.iterdir()} if top.is_dir() else set()
     if there != set(called):
         raise Refused(f"second-runs/ does not hold the rows the rule called for one of: {', '.join(sorted(there ^ set(called)))}")
     for name, (row, folder) in called.items():
-        record = read_json(top / name / "second.json")
+        record, output, first = read_json(top / name / "second.json"), top / name / "fail-before.json", folder / "fail-before.json"
         if not isinstance(record, dict) or any(record.get(key) != row[key] for key in ("row", "package", "pullRequest")) \
                 or {path.name for path in (top / name).iterdir()} - set(SECOND_FILES):
             raise Refused(f"second-runs/{name} does not hold what is kept of a second run")
-        again = ("unknown" if record.get("state") != "made" else compare_runs(
-            read_json(folder / "fail-before.json"), read_json(top / name / "fail-before.json"), record.get("endedAtLimit"))[0])
-        if record.get("verdict") != again:
+        made = record.get("state") == "made"
+        again = compare_runs(read_json(first), read_json(output), record.get("endedAtLimit"))[0] if made else "unknown"
+        if record.get("verdict") != again or output.exists() and not made:
             raise Refused(f"second-runs/{name}: its verdict is not what the two kept outputs give")
+        if again == "the same" and any(record.get(key) != value for key, value in beyond_the_verdict(first, output).items()):
+            raise Refused(f"second-runs/{name}: what differs beside the verdict is not what the two kept outputs give")
         found[row["row"]] = record
     return found
 
 
 def kept_rows(step):
-    """For the second part: [(the sample's row, its row.json, its folder)] of every kept row, in order. Raises Refused
-    where one does not hold, or where they are not the first rows of the sample without a gap."""
+    """For the second part: [(the sample's row, its row.json, its folder)] of every kept row, in order, with what is shown
+    before the answers. Raises Refused where one does not hold, or where they are not the first rows of the sample without
+    a gap."""
     found, made = [], read_json(step.kept("sample.json"))
     if not isinstance(made, dict):
         raise Refused("sample.json is not there or cannot be read, and no row is kept without it")
-    rows = made["rows"]
-    for row in rows:
+    for row in made["rows"]:
         folder = step.step / "rows" / f"{row['row']:02d}"
         if folder.is_dir():
-            record = read_json(folder / "row.json")
-            problems = kept_row_problems(row, record, folder)
+            shown = read_json(folder / "row.json")
+            problems = shown_row_problems(row, shown, folder)
             if problems:
                 raise Refused(f"rows/{folder.name}: {'; '.join(problems)}")
-            found.append((row, record, folder))
+            found.append((row, shown, folder))
     if [row["row"] for row, _, _ in found] != list(range(1, len(found) + 1)):
         raise Refused("the kept rows are not the first of the sample, without a gap")
+    return found
+
+
+def full_rows(step):
+    """The same with the full record of each, which is held back until the answers are committed; held to the digest."""
+    problem = held_back_problem(step)
+    if problem:
+        raise Refused(problem)
+    found = []
+    for row, shown, folder in kept_rows(step):
+        record = read_json(folder / "record.json")
+        problems = full_row_problems(row, record, shown, folder)
+        if problems:
+            raise Refused(f"rows/{folder.name}: {'; '.join(problems)}")
+        found.append((row, record, folder))
     return found
 
 
@@ -2350,16 +3120,9 @@ def kept_rows(step):
 
 KEPT_BY_THE_HARNESS = ("github", "candidates.json", "left-out.json", "pilot.json", "sample.json", "rows", "second-runs", "runs")
 WORK_RELATIVE = ".work/phase4-step5"
-WORK_RECORDS = ("setup.json", "setup-rehearsal.json", "salt", "hosts.json", "starts.json", "state.json", "stop.json",
-                "c5.json", "left.json", "harness-tests.json", "say.log", "progress.log", "errors.log")
-
-
-def is_log(relative):
-    """Whether a file under .work/ is a raw log, or a pilot row's output: what no later command reads."""
-    parts = Path(relative).parts
-    if parts[0] == "rows":
-        return "logs" in parts or parts[-1] in ("script.out", "script.err", "log.txt", "errors.txt")
-    return parts[0] in ("setup", "harness") or (parts[0] == "pilot" and parts[-1] not in ("pilot.json", "starts.json"))
+WORK_CARRIED = ("hosts.json", "held-back")
+WORK_FOR_LOOKING = ("setup.json", "ledger.json", "starts.json", "state.json", "pilot-state.json", "pilot.txt", "run.txt", "stop.json", "c5.json", "left.json", "ended-later.json",
+                    "harness-tests.json", "say.log", "progress.log", "errors.log", "rows", "pilot", "setup", "harness", "failed")
 
 
 def add_member(archive, path, name):
@@ -2371,27 +3134,27 @@ def add_member(archive, path, name):
 
 
 def pack(step):
+    """Two archives. step5.tar.gz has what another machine needs: what is kept in this folder, what is held back, and the
+    names of machines to look for. step5-logs.tar.gz has the harness's own records and the raw logs, which no command reads
+    elsewhere. It prints no number of files, which would tell of the rows."""
     lock = take_lock(step)
     try:
-        kept, logs = [], []
-        for name in KEPT_BY_THE_HARNESS:
-            path = step.step / name
-            for file in ([path] if path.is_file() else sorted(path.rglob("*")) if path.is_dir() else []):
-                if file.is_file() and not file.is_symlink():
-                    kept.append((file, f"{RELATIVE}/{file.relative_to(step.step)}"))
-        kept += [(step.work / name, f"{WORK_RELATIVE}/{name}") for name in WORK_RECORDS if (step.work / name).is_file()]
-        for top in ("rows", "pilot", "setup", "harness"):
-            for file in sorted((step.work / top).rglob("*")):
-                if file.is_file() and not file.is_symlink():
-                    relative = file.relative_to(step.work)
-                    (logs if is_log(relative) else kept).append((file, f"{WORK_RELATIVE}/{relative}"))
-        folder = step.work / "packs" / time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+        folder, final = step.work / "packs/not-whole", step.work / "packs" / time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+        remove(folder)
         folder.mkdir(parents=True)
-        for name, files in (("step5.tar.gz", kept), ("step5-logs.tar.gz", logs)):
+        for name, tops in (("step5.tar.gz", [*((step.step, RELATIVE, one) for one in KEPT_BY_THE_HARNESS),
+                                             *((step.work, WORK_RELATIVE, one) for one in WORK_CARRIED)]),
+                           ("step5-logs.tar.gz", [(step.work, WORK_RELATIVE, one) for one in WORK_FOR_LOOKING])):
             with tarfile.open(folder / name, "w:gz") as archive:
-                for file, as_name in files:
-                    add_member(archive, file, as_name)
-            print(f"{folder / name}\n  SHA-256 {sha256_of(folder / name)}, {len(files)} files")
+                for whole, as_name, top in tops:
+                    path = whole / top
+                    for file in ([path] if path.is_file() else sorted(path.rglob("*")) if path.is_dir() else []):
+                        if file.is_file() and not file.is_symlink() and os.access(file, os.R_OK):
+                            add_member(archive, file, f"{as_name}/{file.relative_to(whole)}")
+        make_durable(folder)
+        os.rename(folder, final)            # once both are whole
+        for path in sorted(final.iterdir(), key=lambda one: len(one.name)):
+            print(f"{path}\n  SHA-256 {sha256_of(path)}")
         return 0
     finally:
         lock.close()
@@ -2399,10 +3162,10 @@ def pack(step):
 
 def unpack(step, archive_path):
     """Puts the first archive of `pack` into this checkout: every file, or none where a member is not a plain file in
-    one of the two folders, or a file that is there would change."""
+    one of the two folders, or a file that is there would change. The names of machines are added to those that are there."""
     lock = take_lock(step)
     try:
-        members, seen = [], set()
+        members, seen, known = [], set(), None
         with tarfile.open(archive_path, "r:*") as archive:
             for info in archive:
                 parts = info.name.split("/")
@@ -2425,6 +3188,12 @@ def unpack(step, archive_path):
                 if any(os.path.lexists(one) and (one.is_symlink() or not one.is_dir()) for one in above):
                     raise Refused(f"a member would go through what is no folder: {info.name!r}")
                 data = archive.extractfile(info).read()
+                if info.name == f"{WORK_RELATIVE}/hosts.json":
+                    names = json.loads(data)
+                    if not isinstance(names, list) or not all(isinstance(one, str) for one in names):
+                        raise Refused("the names of machines in the archive cannot be read")
+                    known = {*names, *(read_json(step.work / "hosts.json") or [])}
+                    continue
                 if os.path.lexists(target) and (target.is_symlink() or not target.is_file() or target.read_bytes() != data):
                     raise Refused(f"a file that is there would change: {info.name}")
                 members.append((target, data))
@@ -2434,7 +3203,9 @@ def unpack(step, archive_path):
                 partial = target.with_name(target.name + ".partial")
                 partial.write_bytes(data)
                 os.replace(partial, target)
-        print(f"{len(members)} files are in place.")
+        if known is not None:
+            write_durably(step.work / "hosts.json", dump(sorted(known)))
+        print("What the archive holds is in place.")
         return 0
     finally:
         lock.close()
@@ -2485,6 +3256,12 @@ def hang_once(name):
 if command == "fail-before":
     work = Path(given["--work"])
     work.mkdir(parents=True)
+    for path, text in do.get("writes", {}).items(): Path(path).write_text(text)
+    closed = "secondCannotBeFlushed" if second else "cannotBeFlushed"
+    times = world / f"{which}.{closed}"
+    if (times.stat().st_size if times.exists() else 0) < do.get(closed, 0):
+        with open(times, "a") as written: written.write("x")
+        (Path(given["--out"]).parent / "closed").touch(mode=0)
     if second:
         hang_once("secondHangsOnce")
         if do.get("secondHangs"): hang("secondHangs")
@@ -2559,6 +3336,7 @@ from pathlib import Path
 world, arguments = Path("@WORLD@"), sys.argv[1:]
 data = json.loads((world / "github.json").read_text())
 with open(world / "gh.jsonl", "a") as written: written.write(json.dumps(arguments) + "\n")
+if data.get("failAt") == len((world / "gh.jsonl").read_text().splitlines()): sys.exit(1)
 if arguments[:2] == ["api", "graphql"]:
     given = dict(one.split("=", 1) for one in arguments[3::2])
     pulls = data[given["owner"] + "/" + given["name"]]
@@ -2567,12 +3345,17 @@ if arguments[:2] == ["api", "graphql"]:
     else:
         assert given["base"] == "main" and "states: MERGED" in given["query"]
         size, start = data["pageSize"], int(given.get("after", "0"))
-        nodes = pulls["pulls"][start:start + size]
-        answer = {"pullRequests": {"totalCount": pulls.get("totalCount", len(pulls["pulls"])), "nodes": nodes,
+        nodes, once = pulls["pulls"][start:start + size], world / "wrong.once"
+        counted = pulls.get("totalCount", len(pulls["pulls"]))
+        if pulls.get("wrongOnce") and not once.exists():
+            counted = pulls["wrongOnce"]
+            if start + size >= len(pulls["pulls"]): once.write_text("")
+        answer = {"pullRequests": {"totalCount": counted, "nodes": nodes,
                   "pageInfo": {"hasNextPage": start + size < len(pulls["pulls"]), "endCursor": str(start + size)}}}
     print(json.dumps({"data": {"repository": answer}}))
 else:
     parts = arguments[4].split("?")[0].split("/")
+    if data.get("failFiles") == "/".join([*parts[1:3], parts[4]]): sys.exit(1)
     for one in data["/".join(parts[1:3])]["files"][parts[4]]: print(json.dumps(one))
 '''
 
@@ -2659,6 +3442,7 @@ def make_world(base, counts=(26, 26, 26, 26), frozen_files=None, locked=None, te
         put(base / "bin" / name, text)
     (base / "swift-version").write_text(SWIFT)
     (base / "uuid").write_text("MADE-UP-UUID")
+    (base / "boot").write_text("the first start")
     github = {"pageSize": 10}
     for repo, count in zip(WORLD_PACKAGES, counts):
         name = repo.split("/")[1]
@@ -2711,7 +3495,7 @@ def world_step(base, **other):
     return Step(base / "root", **{
         "lock_sha256": sha256_of(base / "root" / RELATIVE / "lock.json"), "environ": environ,
         "read_uuid": lambda: (base / "uuid").read_text(), "remote": lambda repo: str(base / "remotes" / repo.split("/")[1]),
-        "gh": str(base / "bin/gh"), "keep_awake": False, "interval": FAST, "end_wait": 5, "disk_needed": 0, "limit": 60,
+        "read_boot": lambda: (base / "boot").read_text(), "gh": str(base / "bin/gh"), "keep_awake": False, "interval": FAST, "end_wait": 5, "disk_needed": 0, "limit": 60,
         "second_limit": 60, "p1_limit": 60,
         "self_test_command": ["/bin/echo", "3 of 3 cases as they should be."], **named, **other})
 
@@ -2728,9 +3512,51 @@ def beside(base, name, **other):
     return step
 
 
+def adopt(step):
+    """For the self-test: the ledger of a work folder whose files were laid by hand."""
+    names = ("starts.json", "c5.json", "stop.json", "harness-tests.json", "ended-later.json")
+    files = [*(step.work / name for name in names if (step.work / name).is_file()), *(
+        path for folder in (step.work / "rows", step.work / "pilot") if folder.exists() for path in recorded_files(folder))]
+    remove(step.work / "ledger.json")
+    step.opened = None
+    step.ledger.adopt([str(path.relative_to(step.work)) for path in files])
+
+
 def world_command(base, command):
-    """For the self-test: a command of a made-up world, in this process, which another started to be ended."""
-    return {"run": run, "pilot": pilot}[command](world_step(base))
+    """For the self-test: a command of a made-up world, in this process, which another started to be ended. Where dies.json
+    names a function of this file and a number, this process is killed with SIGKILL at that call of it, before or behind it."""
+    file = Path(base) / "dies.json"
+    if file.is_file():
+        name, at, behind = read_json(file)
+        file.unlink()
+        whole, count = globals()[name], iter(range(1, 10 ** 9))
+
+        def dies(*arguments, **named):
+            here = next(count) == at
+            if here and not behind:
+                os.kill(os.getpid(), signal.SIGKILL)
+            found = whole(*arguments, **named)
+            if here:
+                os.kill(os.getpid(), signal.SIGKILL)
+            return found
+        globals()[name] = dies
+    return {"run": run, "pilot": pilot, "watch": watch, "keep": keep, "keep --rest": keep_rest, "pack": pack, "setup": setup,
+            "clones": clones}[command](world_step(base))
+
+
+def finish_row_of(step, row):
+    """A row to its end, as `run` does it."""
+    note_versions(step)
+    return finish_row(step, row, read_setup(step))
+
+
+def killed_at(base, command, name, at=1, behind=False):
+    """Whether a command in a process of its own was killed at a call of a function. It says nothing and heeds no signal."""
+    (base / "dies.json").write_text(json.dumps([name, at, behind]))
+    process = started_elsewhere(base, command)
+    process.communicate(timeout=120)
+    remove(base / "dies.json")
+    return process.returncode == -signal.SIGKILL
 
 
 def started_elsewhere(base, command):
@@ -2923,17 +3749,21 @@ def reason_cases():
 
 
 def gate_cases():
-    def part(status=0, at_limit=False):
-        return {"status": status, "endedAtLimit": at_limit, "seconds": 1.0}
+    def part(status=0, at_limit=False, seconds=600.0):
+        return {"status": status, "endedAtLimit": at_limit, "seconds": seconds}
 
     def result(outcome="O1", seconds=1200.0, **more):
         return {"outcome": outcome, "seconds": seconds, "status": 0, "outOfTime": ["mutants"], **more}
     return [
         case("P1: both good; the build fails; the tests fail; each ended at its limit; none left a status",
-             [gate_p1({"build": one, "test": other})[0] for one, other in (
+             [gate_p1({"build": one, "test": other}, 600)[0] for one, other in (
                  (part(), part()), (part(1), None), (part(), part(1)), (part(None, True), None), (part(), part(None, True)),
                  (part(), None), (None, None))],
              ["pass", "fail", "fail", "fail", "fail", "unknown", "unknown"]),
+        case("P1: status 0 and more seconds than the limit, of the build and of the tests",
+             [gate_p1({"build": one, "test": other}, 600) for one, other in (
+                 (part(seconds=600.001), part()), (part(), part(seconds=600.001)))],
+             [("fail", ["swift build took more than 10 minutes"]), ("fail", ["swift test took more than 10 minutes"])]),
         case("P2: 20 minutes; a thousandth more; a check out of time; ended at the limit; no receipt; a receipt that cannot "
              "be read; that and too long",
              [gate_p2(one, 1200)[0] for one in (result(), result(seconds=1200.001), result("O2"), result("O3"),
@@ -3036,8 +3866,13 @@ def pilot_choice_cases(base):
         done = []
         while (chosen := next_pilot_row(step, candidates, done)) is not None:
             verdicts = dict(zip(("P1", "P2", "P3"), ({"verdict": one} for one in gates(chosen["package"], chosen["rank"]))))
-            done.append({**chosen, "toolStartedABuild": starts(chosen["package"], chosen["rank"]), **verdicts})
+            one = candidates[chosen["package"]][chosen["rank"] - 1]
+            done.append({"pilot": len(done) + 1, **chosen, **{key: one[key] for key in ("pullRequest", "mergeCommit", "firstParent")},
+                         "toolStartedABuild": starts(chosen["package"], chosen["rank"]), **verdicts})
         return done
+
+    def sampled(candidates, rows, state=MADE, verdict="pass"):
+        return make_sample(step, candidates, [{"state": state, "P4": {"verdict": verdict}, "rows": rows, "ended": "t", "pilot": 1}])
 
     def order(done):
         return [(one["package"][5:], one["rank"], *(["again"] if one["repeat"] else [])) for one in done]
@@ -3046,12 +3881,12 @@ def pilot_choice_cases(base):
         def gates(repo, at):
             return tuple(verdict if (repo[5:] in failing and at == rank and name == gate) else "pass"
                          for name in ("P1", "P2", "P3"))
-        done = made(candidates, gates=gates)
-        found = make_sample(step, candidates, [{"state": MADE, "P4": {"verdict": "pass"}, "rows": done, "ended": "t", "pilot": 1}])
+        found = sampled(candidates, made(candidates, gates=gates))[0]
         return [one[5:] for one in found["packages"]] if found else None
     full, twice = ranked(24, 24, 24, 24), [("one", 1, "again"), ("two", 1, "again")]
     both = [(name, rank) for name in ("one", "two", "three", "four") for rank in (1, 18)]
-    sample_rows = make_sample(step, full, [{"state": MADE, "P4": {"verdict": "pass"}, "rows": made(full), "ended": "t", "pilot": 1}])["rows"]
+    sample_rows, whole = sampled(full, made(full))[0]["rows"], made(full)
+    longer = made(full, lambda repo, rank: repo != "made/two" or rank == 20)
     return [
         case("ranks 1 and 18 of each package, and then rank 1 of the first two again", order(made(full)), both + twice),
         case("more ranks one at a time until a row starts a build by the mutation tool",
@@ -3074,23 +3909,59 @@ def pilot_choice_cases(base):
              (len(sample_rows), [(one["row"], one["package"][5:], one["rank"]) for one in (*sample_rows[:4], sample_rows[-1])]),
              (48, [(1, "one", 2), (2, "two", 2), (3, "three", 2), (4, "one", 3), (48, "three", 17)])),
         case("a pilot whose P4 failed makes no sample",
-             make_sample(step, full, [{"state": P4_FAILED, "P4": {"verdict": "fail"}, "rows": made(full), "ended": "t", "pilot": 1}]), None),
+             sampled(full, whole, P4_FAILED, "fail"), (None, "the last pilot was not made to its end")),
+        case("a pilot that is not a whole one makes no sample: without its last row, without the second time at all, without a rank that was "
+             "asked for since nothing had started a build, with a row more, in another order, with another pull request or another commit",
+             [sampled(full, rows)[1] for rows in (
+                 whole[:-1], whole[:-2], [*longer[:4], *longer[5:]], [*whole, whole[-1]], [whole[1], whole[0], *whole[2:]],
+                 [{**whole[0], "pullRequest": 7}, *whole[1:]], [*whole[:3], {**whole[3], "mergeCommit": "x"}, *whole[4:]])],
+             [f"the last pilot is not a whole one: {why}" for why in (
+                 "it ends after 9 rows, and the schedule goes on", "it ends after 8 rows, and the schedule goes on",
+                 "its row 5 is not the one the schedule asks for there", "its row 11 is not the one the schedule asks for there",
+                 "its row 1 is not the one the schedule asks for there", "its row 1 is not the pull request of its rank in candidates.json",
+                 "its row 4 is not the pull request of its rank in candidates.json")]),
     ]
 
 
 def ask_cases(base):
-    step = world_step(base)
-    data = json.loads((base / "github.json").read_text())
-    data["made/one"]["totalCount"] = 27
-    whole = (base / "github.json").read_text()
-    (base / "github.json").write_text(dump(data))
-    refused = said_by(ask, step)[0]
+    step, whole = world_step(base), (base / "github.json").read_text()
+    data = json.loads(whole)
+
+    def asked():
+        return [json.loads(line) for line in (base / "gh.jsonl").read_text().splitlines()]
+
+    def published():
+        return [step.kept(name).exists() for name in ("github", "candidates.json", "left-out.json")]
+
+    def lists_of(name):
+        return [call for call in asked() if call[1] == "graphql" and f"name={name}" in call]
+
+    def github(**more):
+        (base / "github.json").write_text(dump({**data, **more}))
+    # The second page of the first package cannot be had; then its count does not match, three times and once; then the list
+    # of files of one pull request cannot be had.
+    github(failAt=3)
+    cut = said_by(ask, step)[0], published(), len(asked())
+    github(**{"made/one": {**data["made/one"], "totalCount": 27}})
+    counted = said_by(ask, step)[0], published()
+    github(**{"made/one": {**data["made/one"], "wrongOnce": 28}, "failFiles": "made/two/20"})
+    files_cut = said_by(ask, step)[0], published()
+    first_list = read_json(step.work / "asked/lists/one.json")
+    before = len(lists_of("one")), len(lists_of("two"))
     (base / "github.json").write_text(whole)
-    nothing = [step.kept(name).exists() for name in ("github", "candidates.json", "left-out.json")]
+    lock = take_lock(step)
+    locked = said_by(ask, step)[0]
+    lock.close()
+    write_durably(step.kept("left-out.json"), "{}\n")
+    unlike = said_by(ask, step)[0]
+    step.kept("left-out.json").unlink()
     first = said_by(ask, step)
-    asked = [json.loads(line) for line in (base / "gh.jsonl").read_text().splitlines()]
-    texts = [step.kept(name).read_bytes() for name in ("candidates.json", "left-out.json", "github/one.json")]
-    again = said_by(ask, step)
+    of_files = [part for call in asked() for part in call if "/files?" in part]
+    again = said_by(ask, step)[0]
+    texts = {name: step.kept(name).read_bytes() for name in ("candidates.json", "left-out.json", "github/one.json")}
+    step.kept("candidates.json").unlink()       # as after a crash before the last of the files was written
+    count = len(asked())
+    published_again = said_by(ask, step)[0], {name: step.kept(name).read_bytes() for name in texts} == texts, len(asked()) - count
     fields = set(re.findall(r"[A-Za-z]+", MERGED_QUERY.split("nodes")[1])) | set(re.findall(r"[A-Za-z]+", BRANCH_QUERY.split("{", 2)[2]))
     checked = said_by(candidates_check, step)
     kept = (step.step / "candidates.json").read_text()
@@ -3099,27 +3970,34 @@ def ask_cases(base):
     write_durably(step.step / "candidates.json", kept)
     shutil.rmtree(step.repos)
     elsewhere = said_by(clones, step)
-    one = read_json(step.kept("github/one.json"))
+    one, two = (read_json(step.kept(f"github/{name}.json")) for name in ("one", "two"))
     return [
-        case("a number of pull requests that is not GitHub's count: nothing is written",
-             ("27" in refused, "nothing is written" in refused, nothing), (True, True, [False] * 3)),
+        case("an answer that cannot be had stops it, and nothing is published", ("ended with status 1" in str(cut[0]), *cut[1:]), (True, [False] * 3, 3)),
+        case("a count that is not GitHub's is asked for again, for that package alone and three times at most",
+             ("26 merged pull requests were received where GitHub counted 27" in str(counted[0]), counted[1], "ended with status 1" in str(files_cut[0]),
+              files_cut[1]), (True, [False] * 3, True, [False] * 3)),
+        case("what was asked again is kept with when and why, and the moment asked is that of the first answer",
+             (one["asked"] == first_list["asked"], [again["why"] for again in one["askedAgain"]], two["askedAgain"], one["asked"] <= two["asked"]),
+             (True, ["it was cut off", *["26 merged pull requests were received where GitHub counted 27"] * 3,
+                     "26 merged pull requests were received where GitHub counted 28"], [], True)),
+        case("what was answered is not asked for again: no list, and the files of each pull request once",
+             ((len(lists_of("one")), len(lists_of("two"))) == before, len(of_files), len(set(of_files))), (True, 4 * 24 + 1, 4 * 24)),
+        case("the lock on the work folder is taken", "another command holds" in str(locked), True),
+        case("a file that is there and is not what was answered is refused; with all but the last there and the same it goes on, and asks nothing",
+             ("are not what GitHub answered: left-out.json" in str(unlike), published_again), (True, (0, True, 0))),
         case("GitHub is asked, all pages, and the counts are printed and no number of a pull request",
              (first[0], first[1].splitlines()[0], len(first[1].splitlines())),
              (0, "made/one: 26 merged, 24 eligible looked at, left out: 0 not the same change, 0 could not be compared; "
                  "24 remain (18 needed)", 4)),
-        case("it asks page by page, and for the files of those alone the rule comes to",
-             (sum("after=" in part for call in asked for part in call), sum("/files?" in part for call in asked for part in call)),
-             (2 * 5, 4 * 24)),
         case("no title, text, author, label, comment or head's name is asked for",
              fields - {"nodes", "number", "mergedAt", "baseRefName", "mergeCommit", "oid", "changedFiles", "additions", "deletions",
                        "repository", "owner", "name", "defaultBranchRef", "target", "query", "String"}, set()),
         case("what is kept has only the fields the rule reads",
              (set(one), {key for pull in one["pullRequests"] for key in pull}, {key for pull in one["pullRequests"]
                                                                                for file in pull.get("files", []) for key in file}),
-             ({"package", "asked", "defaultBranch", "defaultBranchCommit", "totalCount", "pullRequests"},
+             ({"package", "asked", "askedAgain", "defaultBranch", "defaultBranchCommit", "totalCount", "pullRequests"},
               {*MERGED_FIELDS, "files"}, {"filename", "status"})),
-        case("it is asked once", ("asked once" in str(again[0]), texts), (True, [step.kept(name).read_bytes() for name in (
-            "candidates.json", "left-out.json", "github/one.json")])),
+        case("it is asked once", "asked once" in str(again), True),
         case("the rule again with no network is byte for byte the same, and a changed file is found", (checked[0], changed), (0, 1)),
         case("the clones on another machine", (elsewhere[0], missing_commits(step, read_candidates(step))), (0, {})),
     ]
@@ -3135,15 +4013,25 @@ def setup_cases(base):
     (base / "swift-version").write_text("6.4.2-dev")
     near = said_by(setup, step)[0]
     (base / "swift-version").write_text(SWIFT)
+    killed = killed_at(base, "setup", "run_watched", 1, True), read_json(step.setup_file)
     good = said_by(setup, step)
     record = read_json(step.setup_file)
     program = step.telltale
+    made = program.stat().st_mtime_ns
+    once_more = said_by(setup, step), program.stat().st_mtime_ns == made, read_json(step.setup_file) == record
+    here = said_by(machine, step)
+    clone = step.clone_of("made/one")
+    remove(clone)
+    cut = killed_at(base, "clones", "remove", 2), clone.exists()
+    remove(next((step.clone_of("made/two") / ".git/objects").glob("pack/*.pack")))
+    cloned = said_by(clones, step)[0], is_whole(step, "made/one"), is_whole(step, "made/two"), sorted(path.name for path in step.repos.iterdir())
     whole = program.read_bytes()
     program.write_bytes(whole + b"\n")
     changed = machine_problem(step, record)
     program.write_bytes(whole)
     (base / "uuid").write_text("ANOTHER")
     moved = machine_problem(step, record)
+    elsewhere = said_by(machine, step)
     (base / "uuid").write_text("MADE-UP-UUID")
     text = step.setup_file.read_text()
     return [
@@ -3154,6 +4042,13 @@ def setup_cases(base):
              (good[0], record["programs"]["telltale"]["commit"] == step.frozen, record["programs"]["swiftMutator"]["commit"] == step.pinned,
               len(record["machineToken"]), "MADE-UP-UUID" in text, any(name in text for name in step3.host_names() if len(name) > 5)),
              (0, True, True, 16, False, False)),
+        case("`setup` that was killed between the two builds is made again whole; one that is made is not built again", (killed, once_more[0][0], once_more[1:]),
+             ((True, None), 0, (True, True))),
+        case("`clones` that was killed, and a clone that lacks a file: both are made again", (cut, cloned),
+             ((True, False), (0, True, True, ["four", "one", "three", "two"]))),
+        case("`machine`: a line for each, and with another id it is not the machine", (here, elsewhere[0], elsewhere[1].splitlines()[:2]),
+             ((0, "the machine: the same\nSwift: the same\nmacOS: the same\ntelltale: the same\nthe mutation tool: the same\n"), 1,
+              ["the machine: NOT the same", "Swift: the same"])),
         case("the same machine holds; another checksum and another machine do not", (machine_problem(step, record), changed, moved),
              (None, "the two programs are not those of the setup, by their checksums and checkouts", "this is not the machine of the setup")),
     ]
@@ -3171,6 +4066,8 @@ def pilot_cases(base):
         do(base, which("two", rank), started=False, unnoticed=[1, 0])
     (base / "do" / f"{which('three', 18)}.test").write_text("1")
     do(base, which("one", 18), hangsOnce=True)
+    # Killed in P4, and between P1 and the checks of the first row; and then stopped by a signal in the second row.
+    died = [killed_at(base, "pilot", "run_p4", 1, True), killed_at(base, "pilot", "run_checks")]
     process = started_elsewhere(base, "pilot")
     there = wait_for(lambda: pids_there(base, "hangsOnce"))
     pids = pids_of(base, "hangsOnce")
@@ -3179,30 +4076,40 @@ def pilot_cases(base):
     gone = [step3.gone(pid) for pid in pids]
     step = world_step(base)
     done = said_by(pilot, step)
-    third = said_by(pilot, step)[0]
+    stands = said_by(pilot, step)
+    state = said_by(status, step)[1]
     records = pilot_records(step)
+    begun = [(one["pilot"], one["part"], one["outcome"]) for one in step.ledger.read("pilot/2/starts.json")]
     rows = [(one["package"][5:], one["rank"], one["repeat"]) for one in records[-1]["rows"]]
     sampled = said_by(sample, step)
     checked = said_by(sample_check, step)[0]
     again = said_by(sample, step)[0]
+    third = said_by(pilot, step)[0]
     limited = said_by(choose_pilot, step, [{**records[0], "pilot": number} for number in (1, 2, 3)], read_setup(step), False, False)[0]
     words = done[1] + cut + sampled[1] + dump(records)
     return [
         case("P4 failing ends that pilot before any row", (failing[0], records[0]["state"], records[0]["rows"]), (1, P4_FAILED, [])),
         case("a pilot stopped in a script ends all of it, and goes on where it was",
              (there, process.returncode, gone, [one["cause"] for one in records[-1]["startsWithNoOutcome"]], len(records)),
-             (True, 130, [True] * 3, [step3.CAUSE_STOPPED], 2)),
+             (True, 130, [True] * 3, [step3.CAUSE_UNKNOWN, step3.CAUSE_STOPPED], 2)),
+        case("a pilot that is killed in P4 or in a row goes on where it was: a P1 that was finished is made once", (
+            died, begun[:3], max(sum(one == (number, PART_P1, "taken") for one in begun) for number in range(1, 13))),
+             ([True] * 2, [(1, PART_P1, "taken"), (1, PART_CHECKS, None), (1, PART_CHECKS, "O1")], 1)),
+        case("a pilot that is made is not made again, and says the same; and `status` says that it has ended",
+             (stands[0], done[1].endswith(stands[1].split("\n", 1)[1]), re.sub(r"\d\S+Z", "T", state)), (0, True, "The pilot has ended, at T: three packages pass.\n")),
         case("the rows of the pilot, with ranks 19 and 20 of the package whose rows started no build", rows,
              [("one", 1, False), ("one", 18, False), ("two", 1, False), ("two", 18, False), ("two", 19, False), ("two", 20, False),
               ("three", 1, False), ("three", 18, False), ("four", 1, False), ("four", 18, False), ("one", 1, True), ("two", 1, True)]),
         case("P1 of one failing row fails its package, and the backup takes its place",
              (done[0], "made/three, rank 18: P1 fail" in done[1], sampled[0], read_json(step.kept("sample.json"))["packages"]),
              (0, True, 0, ["made/one", "made/two", "made/four"])),
+        case("where P1 failed the paths of its log are printed, and nothing of it", re.findall(r"P1's log: \S+/(rows/\S+)", done[1]),
+             ["rows/08/gates/p1/test.log", "rows/08/gates/p1/test.err"]),
         case("rows run twice are compared", [one["compared"]["verdict"] for one in records[-1]["rows"] if one["repeat"]], ["the same"] * 2),
         case("nothing is said of what a receipt lists", [word for word in ("unnoticed", "no test noticed", "listsUnnoticed", "One line")
                                                           if word in words], []),
         case("a pilot that was made stands, three are the most, and a sample is made once",
-             ("sample.json is there" in str(third) or "stands" in str(third), "no more are" in limited, "is not changed once made" in str(again), checked),
+             ("sample.json is there" in str(third), "no more are" in limited, "is not changed once made" in str(again), checked),
              (True, True, True, 0)),
     ]
 
@@ -3223,7 +4130,24 @@ def second_machine_cases(base):
             return choose_pilot(step, list(records), here, new, other)["pilot"]
         except Refused:
             return "refused"
+    said = {"date": "2026-12-28", "ownerAgreed": True, "packagesThatDidNotLoadOrStart": ["made/one", "made/two"], "statedBy": "the session"}
+    two_failed = record(machine=there, failing=("one", "two"))
+
+    def with_word(*records, commit=True, **more):
+        """The same with other-machine.json, with or without --other-machine."""
+        other = more.pop("other", True)
+        write_durably(step.kept(OTHER_MACHINE), dump({**said, **more}))
+        if commit:
+            commit_world(base, "What the owner said")
+        found = chosen(*records, other=other)
+        quiet_git(base / "root", "reset", "-q", "--hard", before)
+        step.kept(OTHER_MACHINE).unlink(missing_ok=True)
+        return found
+    commit_world(base, "The pilots")
+    before = quiet_git(base / "root", "rev-parse", "HEAD").strip()
+    refused = said_by(choose_pilot, step, [record(state=P4_FAILED, machine=there)], here, False, True)[0]
     (pilot_folder(step, 7)).mkdir(parents=True)
+    ledger = (step.work / "ledger.json").read_bytes()
     results = [
         case("a new pilot after P4 failed or the harness failed; not after one that was made; the third is the last",
              (chosen(record(state=P4_FAILED)), chosen(record(state=STOPPED)), chosen(record()), chosen(
@@ -3232,11 +4156,20 @@ def second_machine_cases(base):
         case("an unfinished one goes on, with the harness it was begun with alone; --new gives it up",
              (chosen(record(7, UNDER_WAY)), chosen(record(7, UNDER_WAY, harness="other")), chosen(record(7, UNDER_WAY, harness="other"), new=True)),
              (7, "refused", 2)),
-        case("on another machine: only where P1 failed for two packages, and with the flag",
-             (chosen(record(machine=there, failing=("one", "two")), other=True), chosen(record(machine=there, failing=("one",)), other=True),
-              chosen(record(machine=there, failing=("one", "two"))), chosen(record(failing=("one", "two")), other=True),
-              chosen(record(state=UNDER_WAY, machine=there))), (2, "refused", "refused", "refused", "refused"))]
+        case("on another machine: never without other-machine.json, however the last pilot there ended, and what is to be done is said",
+             ([chosen(one, other=True) for one in (two_failed, *(record(state=state, machine=there) for state in (P4_FAILED, STOPPED, GIVEN_UP, UNDER_WAY)))],
+              "the next is made there too" in str(refused)), (["refused"] * 5, True)),
+        case("with it: where P1 failed for the two it names in the last pilot that was made, also where a later one failed; not without the flag, "
+             "not where it is not committed, nor for a package whose P1 passed, one package, no agreement, no date, or from this machine itself",
+             [with_word(two_failed), with_word(two_failed, record(2, P4_FAILED, there)), with_word(two_failed, other=False),
+              with_word(two_failed, commit=False), with_word(record(machine=there, failing=("one",))),
+              with_word(two_failed, packagesThatDidNotLoadOrStart=["made/one", "made/one"]), with_word(two_failed, ownerAgreed="yes"),
+              with_word(two_failed, date="soon"), with_word(record(state=P4_FAILED, machine=there)),
+              with_word(record(failing=("one", "two")), record(2, P4_FAILED, there)), with_word(record(state=UNDER_WAY, machine=there))],
+             [2, 3, *["refused"] * 9])]
     remove(pilot_folder(step, 7))
+    (step.work / "ledger.json").write_bytes(ledger)
+    quiet_git(base / "root", "reset", "-q", "HEAD~1")
     return results
 
 
@@ -3279,19 +4212,34 @@ def refusal_cases(base):
     found.append(problem())
     quiet_git(root, "reset", "-q", "--hard", "HEAD~1")
     found.append(run_problem(world_step(base, disk_needed=10 ** 18))[0])
+    # The clones: a file of a commit that no row's comparison asks for is gone.
+    objects = step.clone_of("made/one") / ".git/objects"
+    packs = [*(objects / "pack").glob("*.pack")]
+    whole = [(path, path.read_bytes()) for one in packs for path in (one, one.with_suffix(".idx"))]
+    blob = quiet_git(step.clone_of("made/one"), "rev-parse", "HEAD:which").strip()
+    for path, _ in whole:
+        path.unlink()
+    for path, data in whole:
+        if path.suffix == ".pack":
+            quiet_git(step.clone_of("made/one"), "unpack-objects", "-q", stdin=data)
+    (objects / blob[:2] / blob[2:]).chmod(0o600)
+    (objects / blob[:2] / blob[2:]).unlink()
+    found.append(problem())
+    for path, data in whole:
+        path.write_bytes(data)
     found.append(problem())
     changed = "the two programs are not those of the setup, by their checksums and checkouts"
     return [case(name, seen, wanted) for name, seen, wanted in zip(
         ("a sample.json that is not committed", "all as it is to be", "a sample.json that differs from HEAD's", "a locked file that differs",
          "a lock.json that differs", "a frozen file that differs", "a file under a frozen path that is not tracked",
          "a program with another checksum", "another checks.sh", "another machine", "another Swift", "a frozen file that differs at HEAD",
-         "too little disk", "all put back"), found,
+         "too little disk", "a clone in which a file is not there", "all put back"), found,
         ("candidates.json is not committed as it is", None, "sample.json is not committed as it is",
          "what was locked is not as it was at the lock: RULES.md", "lock.json is not what it was at the lock",
          "the tool is frozen, and differs from its commit in Sources/T/t.swift",
          "the tool is frozen, and differs from its commit in Tests/T/new.swift", changed, changed, "this is not the machine of the setup",
          "the Swift on PATH is not the one of the setup", "the tool is frozen, and differs from its commit in Package.swift",
-         "less than 1000000000 GB of the disk are free", None))]
+         "less than 1000000000 GB of the disk are free", "a clone the rows come from is not whole, by `git fsck`: `clones` makes it again", None))]
 
 
 SAID = (r"The run is under way since \S+Z\.", r"C5 was seen, at \S+Z\.", r"The run failed, at \S+Z: [^\n]+\.",
@@ -3351,7 +4299,9 @@ def run_cases(base):
         gone += [step3.gone(pid) for pid in pids]
         codes.append((process.returncode, re.sub(r"\S+Z", "T", during.splitlines()[-1])))
     after = said_by(status, step)[1]
+    watching = started_elsewhere(base, "watch")
     code, last = said_by(run, world_step(base))
+    watched = watching.communicate(timeout=60)[0], watching.returncode
     said += last
     hung = [step3.gone(pid) for name in ("hangs", "secondHangs") for pid in pids_of(base, name)]
     results = {row["row"]: read_json(row_folder(step, row) / "result.json") for row in rows
@@ -3394,8 +4344,14 @@ def run_cases(base):
              ([(130, "The run is under way since T.")] * 2, [True] * 6, [step3.CAUSE_STOPPED], [], [step3.CAUSE_STOPPED], 1)),
         case("`status` says that it failed, once it was stopped from outside", "The run failed, at" in after, True),
         case("all that was said has one of the four forms", (not_allowed(said), not_allowed(text), said == text), ([], [], True)),
-        case("C5 was said once, and when", (text.count("C5 was seen"), [set(one) for one in read_json(step.work / "c5.json")]),
-             (1, [{"row", "told"}])),
+        case("C5 was said once, and when the harness said it is recorded",
+             (text.count("C5 was seen"), [(one["row"], one["seen"] <= one["saidByTheHarness"]) for one in read_json(step.work / "c5.json")]),
+             (1, [(5, True)])),
+        case("`watch`, begun beside it, printed all that was said from the first line on, and ended with the run", watched, (text, 0)),
+        case("a start that failed leaves nothing in the folder of its row, and it is there for looking at", (
+            sorted(path.name for path in row_folder(step, rows[6]).iterdir()), {path.name.split("-", 1)[1] for path in (step.work / "failed").iterdir()}),
+             (["out", "result.json", "script.err", "script.out", "second"],
+              {"pilot-2-rows-02-run", "rows-01", "rows-07-second", "rows-08", "rows-09", "rows-12"})),
         case("the log of the rows says first who may open it, and has a line for each outcome",
              (log[0].startswith("Each row's number"), sum(bool(re.search(r"Z row \d+: O[1-5]", line)) for line in log)), (True, 21)),
         case("what was planted in the shell does not reach a script: a deadline, a git folder, tokens, a socket",
@@ -3426,6 +4382,7 @@ def stop_cases(base):
             folder = row_folder(step, row)
             folder.mkdir(parents=True)
             (folder / "result.json").write_text(dump({"outcome": "O1", "listsUnnoticed": row["row"] in lists, "second": None}))
+        adopt(step)
         return run_rows(step, rows, None)[:2]
     results = [
         case("the tenth at row 10; at row 31, with more behind it; at row 48; only nine", (
@@ -3491,13 +4448,14 @@ def left_running_cases(base):
         folder = row_folder(step, one)
         folder.mkdir(parents=True)
         for _ in range(times):
-            step3.note_start(starts, one, part)
+            note_start(step, "starts.json", one, part)
         (folder / "result.json").write_text(dump({"outcome": "O1", "scriptStarted": now_precise(), "second": {
             "state": "to be made"} if one is thrice else None}))
+        adopt(step)
     settled = tried(cut), [one["outcome"] for one in read_json(starts) if one["row"] == cut["row"]]
     second_failed = tried(thrice), read_json(row_folder(step, thrice) / "result.json")["second"]
     for _ in range(3):
-        step3.note_start(starts, no_script, PART_CHECKS)
+        note_start(step, "starts.json", no_script, PART_CHECKS)
     never = tried(no_script), read_json(row_folder(step, no_script) / "result.json")
     found = [
         case("a process of an earlier start that is left: nothing is started, and no start is spent; once it is gone the row runs",
@@ -3511,6 +4469,469 @@ def left_running_cases(base):
              (never[0], never[1]["programs"] == setup_record["programs"], never[1]["machine"] == machine_of(setup_record)),
              ("O5", True, True))]
     remove(work)
+    return found
+
+
+@contextlib.contextmanager
+def in_place_of(name, function):
+    """A function of this file replaced by another for a while."""
+    whole = globals()[name]
+    globals()[name] = function
+    try:
+        yield whole
+    finally:
+        globals()[name] = whole
+
+
+def came_to(function, *arguments):
+    try:
+        return function(*arguments)
+    except KeyboardInterrupt:
+        return "cut off"
+    except CannotGoOn as why:
+        return str(why)
+
+
+def ledger_cases(base):
+    """Records that are changed from outside the harness, by a test that runs in a script and between two starts, and
+    records whose writing was cut off."""
+    step, setup_record = beside(base, "ledger-work"), read_setup(world_step(base))
+    rows = read_json(step.kept("sample.json"))["rows"]
+    one, two, three = rows[33:36]
+    folder = row_folder(step, one)
+    record = folder / "result.json"
+
+    def tried(row, at=step):
+        found = came_to(finish_row, at, row, setup_record)
+        return found["outcome"] if isinstance(found, dict) else found
+
+    def again():
+        return world_step(base, work=step.work)
+    first = tried(one)
+    whole, ledger = {path: path.read_bytes() for path in recorded_files(folder)}, (step.work / "ledger.json").read_bytes()
+    taken_in = sorted(str(path.relative_to(folder)) for path in whole)
+    # The test of the second row changes what the first left, and the ledger with it.
+    receipt = folder / "out/receipt/receipt.json"
+    do(base, which(two["package"][5:], two["rank"]), writes={str(receipt): "{}"})
+    second = tried(two)
+    starts = len(read_json(step.work / "starts.json"))
+    changed = tried(three), tried(three, again()), len(read_json(step.work / "starts.json")) - starts
+    with_it = json.loads((step.work / "ledger.json").read_text())
+    with_it["files"][str(receipt.relative_to(step.work))] = sha256_of(receipt)
+    kept_ledger = (step.work / "ledger.json").read_bytes()
+    (step.work / "ledger.json").write_text(dump(with_it))
+    in_memory = [tried(three)]
+    receipt.write_bytes(whole[receipt])
+    in_memory.append(tried(three))
+    (step.work / "ledger.json").write_bytes(kept_ledger)
+
+    def held(path, text):
+        """What a start comes to where a file is another, or one is there that was not."""
+        before = path.read_bytes() if path.is_file() else None
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+        step.opened = None
+        found = tried(three)
+        path.unlink() if before is None else path.write_bytes(before)
+        return found
+    step.ledger.adopt([f"{RELATIVE}/{name}" for name in NEVER_CHANGED])
+    pilots = world_step(base).work / "pilot"
+    shutil.copytree(pilots, step.work / "pilot")
+    step.ledger.adopt([str(path.relative_to(step.work)) for path in recorded_files(step.work / "pilot")])
+    others = [held(path, text) for path, text in (
+        (record, "{}"), (step.work / "starts.json", "[]"), (step.kept("sample.json"), "{}"), (next((step.work / "pilot").glob("*/pilot.json")), "{}"),
+        (next((step.work / "pilot").glob("*/rows/01/run/out/mutants.json")), "{}"), (folder / "second/fail-before.json", "{}"),
+        (row_folder(step, three) / "result.json", '{"outcome": "O1", "second": null}'))]
+    remove(row_folder(step, three))
+    remove(folder / "second")
+    step.opened = None
+    good = tried(three)
+    # A process that dies between the parts of a write: before the record is in place, and behind it.
+    text = dump({"outcome": "O1", "listsUnnoticed": False, "second": None, "made": "up"})
+
+    def dies(path, text):
+        if Path(path).name == "result.json":
+            raise KeyboardInterrupt
+        return write_whole(path, text)
+    cut = []
+    for behind in (False, True):
+        step.opened = None
+        with in_place_of("write_durably", dies) as write_whole:
+            came_to(step.ledger.put, str(record.relative_to(step.work)), text)
+        if behind:
+            record.write_text(text)
+        later = again()
+        came = came_to(later.ledger.hold), later.ledger.next, later.ledger.files[str(record.relative_to(step.work))] == sha256_of(record)
+        cut.append((came, record.read_text() == text))
+    remove(step.work)
+    return [
+        case("the ledger has each file of a row that is read later, and no raw log", (first, taken_in),
+             ("O1", ["out/fail-before-times.json", "out/fail-before.json", "out/mutants.json", *(f"out/receipt/{name}" for name in (
+                 "receipt.json", "receipt.md", "receipt.sarif")), "result.json"])),
+        case("a test that changes what an earlier row left: the next start is not made, in this process and in the next, and no start is spent",
+             (second, changed), ("O1", (CHANGED, CHANGED, 0))),
+        case("nor where the ledger is changed with it, or alone, while the process lives", in_memory, [CHANGED] * 2),
+        case("the same for a row's record, the starts, the sample, the record and an output of the pilot, an output where none was, and a row the "
+             "harness never recorded; and once they are as they were the row runs", (others, good), ([CHANGED] * 7, "O1")),
+        case("a write that was cut off is no change from outside: before the record was in place it is as before, and behind it it holds",
+             cut, [((None, None, True), False), ((None, None, True), True)]),
+    ]
+
+
+def c5_cases(base):
+    """A crash about the notice of C5. Row 5 is the one whose second run differs."""
+    row, setup_record = read_json(world_step(base).kept("sample.json"))["rows"][4], read_setup(world_step(base))
+    times = r"C5 was seen, at (\S+Z)\."
+
+    def stop_now(*_):
+        raise KeyboardInterrupt
+
+    def seen(step):
+        return re.findall(times, step.say_file().read_text()) if step.say_file().is_file() else []
+
+    def noted(step):
+        return [one["saidByTheHarness"] is not None for one in read_json(step.work / "c5.json")]
+    step = beside(base, "c5-work")
+    with in_place_of("say", stop_now):
+        before = said_by(came_to, finish_row, step, row, setup_record)[0], seen(step), noted(step)
+    step = world_step(base, work=step.work)
+    with in_place_of("run_problem", lambda step: ("made up", None, None)):
+        restarted = said_by(run, step), len(seen(step)), noted(step)
+    # Said, and the machine went down before that was written.
+    step.ledger.put("c5.json", dump([{**one, "saidByTheHarness": None} for one in read_json(step.work / "c5.json")]))
+    said_by(finish_row, step, row, setup_record)
+    twice = len(seen(step)), len(set(seen(step))), noted(step)
+    remove(step.work)
+    # Something else goes wrong right behind the second run.
+    step, calls_made = beside(base, "c5-work"), []
+
+    def fails_at_the_second(*_):
+        calls_made.append(1)
+        if len(calls_made) == 2:
+            raise CannotGoOn("something else")
+    with in_place_of("heed_strangers", fails_at_the_second):
+        first_of_all = said_by(came_to, finish_row, step, row, setup_record)[0], len(seen(step)), noted(step)
+    remove(step.work)
+    return [
+        case("a harness that dies as it is to say C5 has noted that it is to be said, and the next `run` says it before all else, whatever that run "
+             "comes to", (before, restarted[1:], [line.split(",")[0] for line in restarted[0][1].splitlines()]),
+             (("cut off", [], [False]), (1, [True]), ["C5 was seen", "The run failed"])),
+        case("one that dies once it was said says it again, with the same time, and it stays one row", twice, (2, 1, [True])),
+        case("C5 is said as soon as the verdict is on the disk, before anything else can go wrong", first_of_all, ("something else", 1, [True])),
+    ]
+
+
+def watch_cases(base):
+    """`watch` on made-up records of a run and of a pilot."""
+    step = world_step(base, work=base / "watch-work", watch_wait=0.5)
+    c5 = SAY_C5.format(when="T")
+
+    def written(one, file=RUN, log="say.log"):
+        if isinstance(one, dict):
+            if one["state"] == "stopped" and file == RUN:
+                write_durably(step.work / "stop.json", dump({"stopped": "T", "rows": 1}))
+            write_state(step, file, **one)
+        else:
+            with open(step.work / log, "a") as text:
+                text.write(one + "\n")
+
+    def watched(state, *lines, then=(), wait=0.5, minutes=None, on=False):
+        if not on:
+            remove(step.work)
+            step.work.mkdir()
+        step.watch_wait = wait
+        for one in (*lines, *([state] if state else [])):
+            written(one)
+
+        def goes_on():
+            for one in then:
+                time.sleep(3 * FAST)
+                written(one)
+        thread = threading.Thread(target=goes_on)
+        thread.start()
+        code, said = said_by(watch, step, RUN, minutes)
+        thread.join()
+        return code, [re.sub(r"\d\S+Z", "T", line) for line in said.splitlines()]
+    here = {"state": "running", "when": "T", "pid": os.getpid(), "start": own_start(step)}
+    failed, stopped = {"state": "failed", "when": "T", "cause": "x"}, {"state": "stopped", "when": "T", "rows": 1}
+    ran, over, broke = SAY_RUNS.format(when="T"), SAY_STOPPED.format(when="T", rows=1), SAY_FAILED.format(when="T", cause="x")
+    gone = SAY_FAILED.format(when="T", cause=GONE)
+    found = [watched(stopped, "a", over), watched(failed, "a", broke), watched({**here, "start": "another"}, "a"), watched(None),
+             watched(failed, "old", then=(here, "new", c5, over, stopped), wait=20), watched(here, "a", then=(broke, failed), wait=0)]
+    some = [watched(here, ran, minutes=0), watched(here, c5, "b", c5, minutes=0, on=True), watched(here, minutes=0, on=True), watched(here, minutes=0, on=True),
+            watched(here, minutes=0.01, on=True), watched(stopped, over, on=True), watched(stopped, on=True), watched(failed, minutes=0)]
+    remove(step.work)
+    step.work.mkdir()
+    pilots = []
+    for state, line in ((None, None), (here, "P4 pass"), (here, None), ({**here, "start": "another"}, "a line"), ({"state": "stopped", "when": "T"}, None),
+                        ({"state": "failed", "when": "T", "cause": "x"}, None)):
+        if line:
+            written(line, log="pilot.txt")
+        if state:
+            written(state, PILOT)
+        code, said = said_by(watch, step, PILOT, 0)
+        pilots.append((code, re.sub(r"\d\S+Z", "T", said).splitlines()))
+    of_the_pilot = said_by(status, step)[1]
+    remove(step.work)
+    return [case("`watch`: a run that has stopped; one that failed; one whose process is gone without a word; none; one that begins again behind a "
+                 "failure, line by line to its stop, a notice of C5 among them; one that fails under it", found,
+                 [(0, ["a", over]), (1, ["a", broke]), (1, ["a", gone]), (1, ["The run has not been started."]), (0, ["old", "new", c5, over]), (1, ["a", broke])]),
+            case("`watch --minutes`: ends with 3 while the run goes on, and says so; with 4 at each notice of C5, and goes on behind it the next time, also "
+                 "without minutes; and with 0 and 1 as `watch`", some,
+                 [(3, [ran]), (4, [c5]), (4, ["b", c5]), (3, [ran]), (3, [ran]), (0, [over]), (0, [over]), (1, [broke])]),
+            case("`watch --pilot`: none, one under way with a line, the same later, one that is gone, one that has ended, one that failed; and `status`", (
+                pilots, of_the_pilot), (
+                [(1, ["The pilot has not been started."]), (3, ["P4 pass", "The pilot is under way since T."]), (3, ["The pilot is under way since T."]),
+                 (1, ["a line", gone.replace("The run", "The pilot")]), (0, ["The pilot has ended, at T: three packages pass."]),
+                 (1, ["The pilot failed, at T: x."])], "The pilot failed, at T: x.\n"))]
+
+
+def killed_cases(base):
+    """The harness itself is killed with SIGKILL, where it can end nothing, while a script runs whose children are in sessions
+    of their own."""
+    step = beside(base, "killed-work", stop_at=1)
+    row = read_json(step.kept("sample.json"))["rows"][0]
+    do(base, which(row["package"][5:], row["rank"]), hangsOnce=True, unnoticed=[1, 0])
+    for path in base.glob("hangsOnce*"):
+        path.unlink()
+    whole = (base / "step.json").read_text()
+    (base / "step.json").write_text(json.dumps({"work": str(step.work), "stop_at": 1, "watch_wait": 0.5}))
+    harness = started_elsewhere(base, "run")
+    there = wait_for(lambda: pids_there(base, "hangsOnce"))
+    time.sleep(2.5)         # by then the child that left the tree has lost the parent it had
+    pids = [read_json(step.work / "running.json")["session"], *pids_of(base, "hangsOnce")]
+    harness.kill()
+    harness.wait()
+    harness.stdout.close()
+    alone = [step3.gone(pid, within=0.3) for pid in pids]
+    watched = said_by(watch, world_step(base))
+    # A process of somebody else's that has the number of one that was seen, by its start.
+    other = subprocess.Popen(["sleep", "1000"], start_new_session=True)
+    running = read_json(step.work / "running.json")
+    (step.work / "running.json").write_text(dump({**running, "seen": [*running["seen"], [other.pid, "another start"]]}))
+    code, said = said_by(run, world_step(base))
+    ended = [step3.gone(pid) for pid in pids]
+    starts = [(one["outcome"], one["cause"]) for one in read_json(step.work / "starts.json")]
+    later = read_json(step.work / "ended-later.json")
+    # And a session of which nothing that was seen is left: whose it is cannot be told.
+    (step.work / "running.json").write_text(dump({"session": other.pid, "seen": []}))
+    not_told = came_to(end_what_was_left, world_step(base)), other.poll()
+    other.kill()
+    other.wait()
+    then = came_to(end_what_was_left, world_step(base)), (step.work / "running.json").exists()
+    # The machine was started since, and a process of somebody else's has the number of the session that was there.
+    other = subprocess.Popen(["sleep", "1000"], start_new_session=True)
+    (step.work / "running.json").write_text(dump({"boot": "an earlier start", "session": other.pid, "seen": [[other.pid, "another start"]]}))
+    woken = came_to(end_what_was_left, world_step(base)), other.poll(), (step.work / "running.json").exists()
+    other.kill()
+    other.wait()
+    (base / "step.json").write_text(whole)
+    remove(step.work)
+    return [
+        case("a harness that is killed leaves its script and the three it started; `watch` says that it is gone",
+             (there, alone, watched[0], watched[1].splitlines()[-1].endswith(f"{GONE}.")), (True, [False] * 4, 1, True)),
+        case("the next `run` ends all of them first, and that is recorded; then the row is started again, and runs to its end",
+             (code, not_allowed(said), ended, starts, len(later), later[0]["processesEnded"] >= 4),
+             (0, [], [True] * 4, [(None, step3.CAUSE_UNKNOWN), ("O1", None)], 1, True)),
+        case("a process that has only the number of one of them is not ended, nor what is left of a session that cannot be told: then the run "
+             "stops, until it is gone", ("could not be told for certain" in str(not_told[0]), not_told[1], then), (True, None, (None, False))),
+        case("where the machine was started since, nothing is left and nothing is ended, whoever has the numbers now", woken, (None, None, False)),
+    ]
+
+
+def restart_cases(base):
+    """The harness is really killed at many points, as where the machine goes down, the same command is typed again, and the
+    end is held to that of one that was not disturbed. The run is of one row, with a second run that is a flake."""
+    row, named = read_json(world_step(base).kept("sample.json"))["rows"][0], {"result": "testsNotice", "tests": tests_of(["a"])}
+    mine, whole = which(row["package"][5:], row["rank"]), (base / "step.json").read_text()
+    step = beside(base, "restart-work", stop_at=1)
+    (base / "step.json").write_text(json.dumps({"work": str(step.work), "stop_at": 1}))
+    fresh = {path.name: path.read_bytes() for path in step.work.iterdir() if path.is_file()}
+
+    def begun_anew(**hangs):
+        do(base, mine, failBefore=named, second={**named, "tests": tests_of(["b"])}, unnoticed=[1, 0], **hangs)
+        for path in [*base.glob("hangsOnce*"), *base.glob("secondHangsOnce*"), base / "calls.jsonl"]:
+            remove(path)
+        for path in step.work.iterdir():
+            if path.name not in ("repos", "tool"):
+                remove(path)
+        for name, data in fresh.items():
+            (step.work / name).write_bytes(data)
+
+    def to_the_end():
+        """(how often `run` was typed, what it came to: all that does not say when)."""
+        typed = 1
+        while said_by(run, world_step(base))[0] != 0 and typed < 5:
+            typed += 1
+        later = world_step(base)
+        starts, result = later.ledger.read("starts.json"), read_result(later, row)
+        notices = later.ledger.read("c5.json")
+        came_to(later.ledger.hold)
+        return typed, {
+            "outcome": result["outcome"], "second": [result["second"].get(key) for key in ("state", "verdict", "why", "sameBytes")],
+            "lists": result["listsUnnoticed"], "starts": [(one["part"], one["outcome"]) for one in starts if one["outcome"]],
+            "stop": {key: later.ledger.read("stop.json")[key] for key in ("rows", "receiptsThatListAChange", "why")},
+            "C5": [(one["row"], one["saidByTheHarness"] is not None) for one in notices], "said": step.say_file().read_text().count("C5 was seen") >= 1,
+            "files": recorded_names(step), "held": came_to(later.ledger.hold)}, [
+                (one["part"], one["cause"]) for one in starts if not one["outcome"]], len(calls(base, command="receipt"))
+
+    def recorded_names(step):
+        return sorted(str(path.relative_to(step.work)) for path in recorded_files(step.work / "rows"))
+    begun_anew()
+    calm = to_the_end()
+    checks, second = (PART_CHECKS, step3.CAUSE_UNKNOWN), (PART_SECOND, step3.CAUSE_UNKNOWN)
+    points = {  # where: (the starts with no outcome it leaves, how often the script is made)
+        ("note_start", 1, True): ([checks], 1), ("public_paths", 1, False): ([checks], 2), ("finish_part", 1, True): ([], 1),
+        ("run_second", 1, False): ([second], 1), ("compare_runs", 1, True): ([second], 1), ("finish_part", 2, True): ([], 1),
+        ("tell_c5", 1, False): ([], 1), ("say", 2, False): ([], 1), ("say", 2, True): ([], 1), ("write_state", 2, False): ([], 1)}
+    seen = {}
+    for point in points:
+        begun_anew()
+        died = killed_at(base, "run", *point)
+        typed, end, failed, made = to_the_end()
+        seen[point] = (died, typed, end == calm[1], failed, made)
+    # In the middle of a write, whichever file it is of: the first flush is of the file and the second of its folder.
+    writes = []
+    for at in (2, 9, 17, 24, 31, 38, 45, 52):
+        begun_anew()
+        died = killed_at(base, "run", "flush", at)
+        typed, end, failed, made = to_the_end()
+        writes.append((died, typed, end == calm[1], len(failed) <= 1 and all(one in (checks, second) for one in failed), made <= 1 + failed.count(checks)))
+    # While a script runs, the first and the second.
+    hung = []
+    for name in ("hangsOnce", "secondHangsOnce"):
+        begun_anew(**{name: True})
+        process = started_elsewhere(base, "run")
+        there = wait_for(lambda: pids_there(base, name))
+        pids = pids_of(base, name)
+        process.kill()
+        process.communicate()
+        typed, end, failed, made = to_the_end()
+        hung.append((there, typed, end == calm[1], failed, made, [step3.gone(pid) for pid in pids]))
+    # Three of them are three starts, whatever was typed: no outcome, with that cause for each.
+    begun_anew()
+    three = [killed_at(base, "run", "make_clone") for _ in range(3)]
+    came_to(finish_row_of, world_step(base), row)
+    given_up = read_json(row_folder(step, row) / "result.json")
+    # `keep`, `keep --rest` and `pack`.
+    begun_anew()
+    to_the_end()
+    tip = quiet_git(base / "root", "rev-parse", "HEAD").strip()
+
+    def committed_answers():
+        commit_world(base, "The rows")
+        (step.step / "sort.json").write_text("{}\n")
+        commit_world(base, "The answers")
+
+    def the_folder():
+        return {name: (step.step / name).read_bytes() for name in files_under(step.step) if name.split("/")[0] in ("rows", "runs", "second-runs")}
+
+    def back():
+        quiet_git(base / "root", "reset", "-q", "--hard", tip)
+        for name in ("rows", "runs", "second-runs", "sort.json"):
+            remove(step.step / name)
+    kept = []
+    for name, at, behind in (("scan_staged", 1, True), ("make_durable", 1, True), ("put_in_place", 1, False), ("flush", 40, False), ("write_durably", 1, True),
+                             ("write_durably", 3, False)):
+        remove(step.work / "held-back")
+        died = killed_at(base, "keep", name, at, behind)
+        code = said_by(keep, world_step(base))[0]
+        frozen = {path: data for path, data in the_folder().items()}
+        shown = {name: (step.work / "held-back/shown" / name).read_bytes() for name in files_under(step.work / "held-back/shown")}
+        kept.append((died, code, frozen == shown, unlike_the_manifest((step.work / "held-back/manifest.json").read_bytes(), read_json(step.step / DIGEST)["sha256"],
+                                                                      step.work / "held-back/rest", files_under(step.work / "held-back/rest"))))
+        committed_answers()
+        died = killed_at(base, "keep --rest", "write_durably", min(at, 5) + 1, behind)
+        code = said_by(keep_rest, world_step(base))[0]
+        kept.append((died, code, held_back_problem(world_step(base)), [one for one in files_under(step.step) if one.endswith(".partial")]))
+        back()
+    packs = step.work / "packs"
+    died = killed_at(base, "pack", "add_member", 5)
+    half = sorted(path.name for path in packs.iterdir())
+    packed = said_by(pack, world_step(base))
+    archives = died, half, packed[0], len(list(packs.iterdir())), [Path(line).is_file() for line in packed[1].splitlines() if line.startswith("/")]
+    (base / "step.json").write_text(whole)
+    remove(step.work)
+    return [
+        case("one that is not disturbed: typed once, a flake that is said, a start of each part", (calm[0], calm[1]["outcome"], calm[1]["second"][1], calm[1]["C5"], calm[1]["held"],
+                                                                                                   calm[2:]), (1, "O1", "a flake", [(1, True)], None, ([], 1))),
+        case("killed once a start is noted, behind the script, behind its outcome, before the second run, behind it, behind its verdict, before C5 is noted, before and "
+             "behind its being said, and before the state at the end: typed once more it comes to the same; a finished script is not made again, and a stop is a "
+             "start with no outcome and that cause, or none", seen, {point: (True, 1, True, *wanted) for point, wanted in points.items()}),
+        case("killed while a file is put in place, at eight places: the same", writes, [(True, 1, True, True, True)] * len(writes)),
+        case("killed while a script runs, the first or the second: it is ended by the next, and only that part is made again", hung,
+             [(True, 1, True, [checks], 1, [True] * 3), (True, 1, True, [second], 1, [True] * 3)]),
+        case("killed three times in one part: O5, with that cause for each", (three, given_up["outcome"], given_up["causes"]),
+             ([True] * 3, "O5", [step3.CAUSE_UNKNOWN] * 3)),
+        case("`keep` and `keep --rest`, killed at six places each: typed again all of it is there and is what was frozen, and nothing half made", kept,
+             [(True, 0, True, None), (True, 0, None, [])] * 6),
+        case("`pack`, killed in an archive, leaves none that looks whole", archives, (True, ["not-whole"], 0, 1, [True] * 2)),
+    ]
+
+
+def durable_cases(base):
+    """What a script left cannot be flushed: here a file that cannot be opened."""
+    step, setup_record = beside(base, "durable-work"), read_setup(world_step(base))
+    first, second, never, not_at_all = read_json(step.kept("sample.json"))["rows"][37:41]
+    named = {"result": "testsNotice", "tests": tests_of(["a"])}
+    do(base, which(first["package"][5:], first["rank"]), cannotBeFlushed=1)
+    do(base, which(second["package"][5:], second["rank"]), failBefore=named, secondCannotBeFlushed=1)
+    do(base, which(never["package"][5:], never["rank"]), failBefore=named, secondCannotBeFlushed=3)
+    do(base, which(not_at_all["package"][5:], not_at_all["rank"]), failBefore=named, cannotBeFlushed=3)
+    results = [came_to(finish_row, step, row, setup_record) for row in (first, second, never, not_at_all)]
+    starts = [(one["row"], one["part"], one["outcome"], one["cause"]) for one in read_json(step.work / "starts.json")]
+    left = {path.name.split("-", 1)[1] for path in (step.work / "failed").iterdir()}
+    folder, staged = row_folder(step, never), base / "durable-staged"
+    aside = (folder / "second").exists()
+    write_durably(folder / "second/fail-before.json", (folder / "out/fail-before.json").read_text())      # and if one were left there
+    problems = stage_row(step, never, folder, staged / "shown", staged / "rest", read_json(step.work / "starts.json"))
+    given_up = staged / "rest/second-runs" / folder.name
+    a_file, a_folder = base / "github.json", base
+
+    def full(_):
+        raise OSError(errno.ENOSPC, "made up")
+    with in_place_of("make_durable", full):
+        try:
+            finish_part(step, row_folder(step, first), {"outcome": "O4"})
+            not_flushed = "recorded"
+        except HarnessFailed as why:
+            not_flushed = why.cause
+    not_flushed = not_flushed, read_result(step, first)["outcome"]
+
+    def refuses(number):
+        def fails(*_):
+            raise OSError(number, "made up")
+        found = []
+        whole = fcntl.fcntl, os.fsync
+        fcntl.fcntl, os.fsync = fails, fails
+        try:
+            for path, is_folder in ((a_file, False), (a_folder, True)):
+                try:
+                    flush(path, folder=is_folder)
+                    found.append("let through")
+                except OSError:
+                    found.append("raised")
+        finally:
+            fcntl.fcntl, os.fsync = whole
+        return found
+    found = [
+        case("a start whose files cannot be flushed has no outcome, with a cause of its own, and no second run follows it; it is started again",
+             ([one["outcome"] for one in results], starts),
+             (["O1", "O1", "O1", "O5"], [
+                 (first["row"], PART_CHECKS, None, CAUSE_NOT_DURABLE), (first["row"], PART_CHECKS, "O1", None), (second["row"], PART_CHECKS, "O1", None),
+                 (second["row"], PART_SECOND, None, CAUSE_NOT_DURABLE), (second["row"], PART_SECOND, "the same", None),
+                 (never["row"], PART_CHECKS, "O1", None), *[(never["row"], PART_SECOND, None, CAUSE_NOT_DURABLE)] * 3,
+                 *[(not_at_all["row"], PART_CHECKS, None, CAUSE_NOT_DURABLE)] * 3])),
+        case("a second run that was given up is unknown and leaves no output where one is looked for, nor does a script behind an O5: what they left is "
+             "aside, and `keep` takes none of it",
+             (results[2]["second"]["verdict"], aside, [path.name for path in row_folder(step, not_at_all).iterdir()], left,
+              problems, [path.name for path in given_up.iterdir()], read_json(given_up / "second.json")["output"]),
+             ("unknown", False, ["result.json"], {f"rows-{row['row']:02d}{more}" for row, more in (
+                 (first, ""), (second, "-second"), (never, "-second"), (not_at_all, ""))}, [], ["second.json"], "not there")),
+        case("nothing is recorded where the flush fails, though every file can be read", not_flushed, (CAUSE_NOT_DURABLE, "O1")),
+        case("a file system without the call: a file's flush still raises, a folder's is let through; any other error raises for both",
+             (refuses(errno.ENOTSUP), refuses(errno.EIO)), (["raised", "let through"], ["raised", "raised"]))]
+    remove(step.work)
     return found
 
 
@@ -3530,9 +4951,10 @@ def changed_harness_cases(base):
         return code, not_allowed(said), said.splitlines()[-1].split("Z", 1)[1], (step.work / "rows").exists()
     failed, passed = ran("2 of 3 cases as they should be."), ran("3 of 3 cases as they should be.")
     (step.work / "stop.json").unlink()
+    adopt(step)
     again, count = ran("2 of 3 cases as they should be."), len((base / "self-tests").read_text().splitlines())
     said_by(keep, step)
-    tests = read_json(step.step / "runs/harness-tests.json")
+    tests = read_json(step.work / "held-back/rest/runs/harness-tests.json")
     for name in ("rows", "runs"):
         shutil.rmtree(step.step / name)
     remove(step.work)
@@ -3548,86 +4970,117 @@ def changed_harness_cases(base):
 
 
 def keep_cases(base):
-    """`keep`, the scan, `pack` and `unpack`, on the run that was made."""
+    """`keep`, the scan, what is held back, `pack` and `unpack`, on the run that was made."""
     step = world_step(base)
+    rows = read_json(step.kept("sample.json"))["rows"]
     stop = step.work / "stop.json"
     text = stop.read_text()
     stop.unlink()
+    adopt(step)
     early = said_by(keep, step)[0]
     write_durably(stop, text)
     host = "made-up-host-7"
     write_durably(step.work / "hosts.json", dump(["mac", host]))
-    log = row_folder(step, {"row": 7}) / "out" / "mutants.json"
-    whole = log.read_text()
-    log.write_text(whole.replace('"judged"', '"judged", "detail": "on MADE-UP-HOST-7.local"'))
-    private = said_by(keep, step)[0]
-    nothing = (step.step / "rows").exists()
-    log.write_text(whole)
-    judged = row_folder(step, {"row": 7}) / "result.json"
-    result = judged.read_text()
-    log.write_text(whole.replace('"judged"', '"judged", "detail": "// /Users/dev/App/a.swift:3"'))
-    a_path = said_by(keep, step)[0]
+
+    def altered(path, change, then=lambda: None):
+        """What `keep` says where a file of a row is as `change` makes it, and what `then` sees of it."""
+        whole = path.read_text()
+        path.write_text(change(whole))
+        adopt(step)
+        found = said_by(keep, step)[0], then()
+        path.write_text(whole)
+        for folder in (step.step / "rows", step.step / "runs", step.work / "held-back"):
+            remove(folder)
+        adopt(step)
+        return found
+    output = row_folder(step, rows[6]) / "out/mutants.json"
+    judged = row_folder(step, rows[6]) / "result.json"
+    private, nothing = altered(output, lambda text: text.replace('"judged"', '"judged", "detail": "on MADE-UP-HOST-7.local"'),
+                               lambda: (step.step / "rows").exists() or (step.work / "held-back").exists())
+    a_path = '"judged", "detail": "// \\"/Users/dev/App/a.swift\\":3"'
+    not_public = altered(output, lambda text: text.replace('"judged"', a_path))[0]
     history = base / "paths"
     ids = made_up_history(history, [{"Sources/a.swift": b"let a = 1 // /opt/of/before\n", "b.txt": b"/Users/not/changed\n"},
-                                    {"Sources/a.swift": b"let a = 2 // /Users/dev/App/a.swift:3\n// /Users/made-up-home/x and /a/b\n"}])
+                                    {"Sources/a.swift": b"let a = 2 // \"/Users/dev/App/a.swift\":3\n// /Users/made-up-home/x and /a/b\n"}])
     at_home = Step(base / "root", lock_sha256=step.lock_sha256, environ={**step.environ, "HOME": "/Users/made-up-home"})
     public = public_paths(at_home, history, {"firstParent": ids[0], "mergeCommit": ids[1]})
-    judged.write_text(dump({**json.loads(result), "publicPaths": public}))
-    let_through = said_by(keep, step)[0], read_json(step.step / "runs/scan.json")["pathsOfPublicFilesLetThrough"]
-    for name in ("rows", "runs"):
-        shutil.rmtree(step.step / name)
-    log.write_text(whole)
-    judged.write_text(result)
+    whole = output.read_text()
+    output.write_text(whole.replace('"judged"', a_path))
+    let_through = altered(judged, lambda text: dump({**json.loads(text), "publicPaths": public}),
+                          lambda: read_json(step.work / "held-back/rest/runs/scan.json")["pathsOfPublicFilesLetThrough"])
+    output.write_text(whole)
+    adopt(step)
     first = said_by(keep, step)
     again = said_by(keep, step)[0]
-    kept = {number: read_json(step.step / "rows" / f"{number:02d}" / "row.json") for number in (2, 4, 5, 8, 11)}
-    scan = read_json(step.step / "runs/scan.json")
-    read_back = [(one["row"], record["outcome"]) for one, record, _ in kept_rows(step)][:3]
-    log.write_text(whole + "\n")
+    rest = step.work / "held-back/rest"
+    scan = read_json(rest / "runs/scan.json")
+    there = {name: (step.step / name).read_bytes() for top in ("rows", "runs", "second-runs") for name in (
+        f"{top}/{one}" for one in files_under(step.step / top))}
+    shown = {number: json.loads(there[f"rows/{number:02d}/row.json"]) for number in (1, 2, 3, 5, 8)}
+    held = files_under(rest)
+    words = [word for word in ("O1", "O2", "flake", "second", "noticed", "seconds", "time") if any(
+        word.encode() in data for name, data in there.items() if not name.endswith("receipt.md"))]
+    read_back = [(one["row"], record["receipt"]) for one, record, _ in kept_rows(step)][:3]
+    receipt = step.step / "rows/01/receipt.md"
+    text = receipt.read_text()
+    receipt.write_text(text + "\n")
     changed = said_by(keep, step)[0]
-    log.write_text(whole)
-
-    def of_the_second():
-        """What is kept that a second run left, but that the rule called for one."""
-        found = [str(path.relative_to(step.step)) for top in ("rows", "runs", "second-runs") for path in (step.step / top).rglob("*")
-                 if path.is_file() and ("second" in str(path.relative_to(step.step)) or path.name == "c5.json")]
-        text = "".join(path.read_text() for path in [*(step.step / "rows").rglob("row.json"), *(step.step / "runs").glob("*")])
-        return sorted(found), [word for word in ("a flake", "a disagreement", '"the same"', "a second time", "verdict") if word in text]
-    held, rules = of_the_second(), [read_json(step.step / f"rows/{number:02d}/row.json")["secondFailBeforeRule"] for number in (1, 5)]
-    unkept = said_by(kept_second_runs, step)[0]
-    not_there = said_by(keep_second, step)[0]
+    receipt.write_text(text)
+    output.write_text(whole + "\n")
+    from_outside = said_by(keep, step)[0]
+    output.write_text(whole)
+    unkept = said_by(full_rows, step)[0], said_by(kept_second_runs, step)[0]
+    commit_world(base, "The rows")
+    not_there = said_by(keep_rest, step)[0]
     (step.step / "sort.json").write_text("{}\n")
     quiet_git(base / "root", "add", "-A")
-    staged = said_by(keep_second, step)[0]
+    staged = said_by(keep_rest, step)[0]
     quiet_git(base / "root", "commit", "-q", "-m", "The answers")
     (step.step / "sort.json").write_text("{ }\n")
-    altered = said_by(keep_second, step)[0]
+    edited = said_by(keep_rest, step)[0]
     (step.step / "sort.json").write_text("{}\n")
-    rows_before = {path: path.read_bytes() for path in (step.step / "rows").rglob("*") if path.is_file()}
-    second = said_by(keep_second, step), said_by(keep_second, step)[0]
-    seconds = kept_second_runs(step)
-    c5 = read_json(step.step / "runs/c5.json")
-    one = step.step / "second-runs/05/second.json"
-    text = one.read_text()
-    one.write_text(text.replace('"a flake"', '"the same"'))
-    not_so = said_by(kept_second_runs, step)[0]
-    one.write_text(text)
-    rows_after = {path: path.read_bytes() for path in (step.step / "rows").rglob("*") if path.is_file()}
-    second_there = sorted(path.name for path in (step.step / "second-runs/05").iterdir())
     packed = said_by(pack, step)
+
+    def with_other(path, text, commit=False):
+        """What `keep --rest` says where a file it rests on is another."""
+        whole = path.read_text()
+        path.write_text(text)
+        if commit:
+            commit_world(base, "x")
+        found = said_by(keep_rest, step)[0]
+        path.write_text(whole)
+        if commit:
+            quiet_git(base / "root", "reset", "-q", "--hard", "HEAD~1")
+        return found, (step.step / "second-runs").exists()
+    manifest = step.work / "held-back/manifest.json"
+    refrozen = json.loads(manifest.read_text())
+    refrozen["files"][0]["sha256"] = "0" * 64
+    unlike = [with_other(rest / "rows/01/record.json", "{}\n"), with_other(manifest, dump(refrozen)),
+              with_other(step.step / DIGEST, dump({"sha256": hashlib.sha256(dump(refrozen).encode()).hexdigest()})),
+              with_other(step.step / DIGEST, dump({"sha256": "0" * 64}), commit=True)]
+    second = said_by(keep_rest, step), said_by(keep_rest, step)[0]
+    seconds, full = kept_second_runs(step), {row["row"]: record for row, record, _ in full_rows(step)}
+    after = {name: (step.step / name).read_bytes() for name in there}
+    not_so = []
+    for name, change in (("rows/03/record.json", lambda text: text + "\n"), ("second-runs/05/fail-before.json", None), ("runs/more.json", lambda _: "{}\n")):
+        path = step.step / name
+        text = path.read_text() if path.is_file() else None
+        path.unlink() if change is None else path.write_text(change(text))
+        not_so.append(said_by(full_rows, step)[0])
+        path.unlink(missing_ok=True) if text is None else path.write_text(text)
     archives = [Path(line) for line in packed[1].splitlines() if line.startswith("/")]
     other = base / "other"
     shutil.copytree(base / "root", other / "root", ignore=shutil.ignore_patterns(".work"))
     for name in KEPT_BY_THE_HARNESS:
         remove(other / "root" / RELATIVE / name)
     elsewhere = Step(other / "root", lock_sha256=step.lock_sha256, environ=step.environ, read_uuid=step.read_uuid)
-    placed = said_by(unpack, elsewhere, archives[0])[0]
+    write_durably(elsewhere.work / "hosts.json", dump(["another-host"]))
+    placed = said_by(unpack, elsewhere, archives[0])
     twice = said_by(unpack, elsewhere, archives[0])[0]
-    for name in ("rows", "second-runs", "runs"):
-        shutil.rmtree(elsewhere.step / name)
-    kept_there = said_by(keep, elsewhere)[0], said_by(keep_second, elsewhere)[0]
-    same = all((elsewhere.step / path.relative_to(step.step)).read_bytes() == path.read_bytes()
-               for top in ("rows", "second-runs") for path in (step.step / top).rglob("*") if path.is_file())
+    hosts = read_json(elsewhere.work / "hosts.json")
+    kept_there = said_by(keep, elsewhere)[0], said_by(keep_rest, elsewhere)[0]
+    same = all((elsewhere.step / name).read_bytes() == (step.step / name).read_bytes() for top in ("rows", "second-runs", "runs") for name in (
+        f"{top}/{one}" for one in files_under(step.step / top)))
     names = [set(tarfile.open(path).getnames()) for path in archives]
     owners = {(one.uname, one.uid) for path in archives for one in tarfile.open(path)}
 
@@ -3649,37 +5102,58 @@ def keep_cases(base):
                hostile(f"{RELATIVE}/pipe", kind=tarfile.FIFOTYPE), hostile(f"{RELATIVE}/a", more=(f"{RELATIVE}/A",))]
     return [
         case("a run that has not stopped is not kept, so that how far it is is not told", "has not stopped" in str(early), True),
-        case("a machine's name in one output: nothing is kept", ("the name of a machine" in str(private), host in str(private).lower(), nothing),
-             (True, False, False)),
-        case("a path in an output is not kept, and one that stands in a file the pull request changed is",
-             (step3.PATH in str(a_path), let_through), (True, (0, 1))),
+        case("a machine's name in one output that is held back: nothing is kept", ("the name of a machine" in str(private), host in str(private).lower(),
+                                                                                  nothing), (True, False, False)),
+        case("a path in an output is not kept, and one that stands in a file the pull request changed is, behind an escaped quote too",
+             (step3.PATH in str(not_public), let_through), (True, (0, 1))),
         case("the public paths are those of the changed files before and after, without this machine's", public,
-             ["/Users/dev/App/a.swift:3", "/a/b", "/opt/of/before"]),
+             ["/Users/dev/App/a.swift", "/a/b", "/opt/of/before"]),
         case("a machine named \"mac\" does not make every file fail: the name is left out, and that is recorded, not which",
              (first[0], first[1], scan["namesLeftOutAsPlainWords"] >= 1, "mac" in dump(scan["namesOfMachinesLookedFor"])), (0, "21 rows are kept.\n", True, False)),
-        case("kept again it is the same, and a kept row is never changed", (again, "a kept row is not changed" in str(changed)), (0, True)),
-        case("row.json has the outcome, K or not, the tests, what was built, and the machine",
+        case("kept again it is the same; a file that is kept is never changed, and a record that was changed under .work/ stops it",
+             (again, "what is kept is not changed, and rows/01/receipt.md would be" in str(changed), str(from_outside)), (0, True, CHANGED)),
+        case("before the answers there is a receipt.md and a row.json for each row, the number of rows, and one SHA-256: no other file",
+             (sorted(name for name in there if name[:5] != "rows/"), {Path(name).name for name in there if name[:5] == "rows/"},
+              sum(name.endswith("row.json") for name in there), json.loads(there[STOP]), [(key, len(value)) for key, value in json.loads(there[DIGEST]).items()]),
+             ([DIGEST, STOP], {"receipt.md", "row.json"}, 21, {"rows": 21}, [("sha256", 64)])),
+        case("row.json says which row it is and whether there is a receipt, and the outcome and the reason only where there is none",
+             [(sorted(set(one) - set(IDENTITY)), one["receipt"], one.get("outcome")) for one in shown.values()],
+             [(["receipt"], True, None), (["receipt"], True, None), (["outcome", "reason", "receipt"], False, "O3"), (["receipt"], True, None),
+              (["outcome", "reason", "receipt"], False, "O5")]),
+        case("no word there tells an O1 from an O2, or of a second run, a count or a time", words, []),
+        case("all the rest is held back under .work/, second runs, starts, counts and the times of C5 too",
+             (sorted({name for name in held if not name.startswith(("rows/", "second-runs/"))}), {Path(name).name for name in held if name.startswith("rows/")},
+              sorted(name for name in held if name.startswith("second-runs/05"))),
+             (["runs/c5.json", "runs/ended-later.json", "runs/environment.json", "runs/harness-tests.json", STOPPED_HOW, "runs/scan.json", "runs/setup.json",
+               "runs/starts.json"], set(HELD_BACK), ["second-runs/05/fail-before.json", "second-runs/05/second.json"])),
+        case("what reads the rest refuses until it is kept", [f"{DIGEST} is not committed" in str(one) for one in unkept], [True] * 2),
+        case("the rest is not kept with no sort.json, with one that is staged alone, or with one that is not as at HEAD",
+             ["held back until" in str(one) for one in (not_there, staged, edited)], [True] * 3),
+        case("nor where a file or the manifest is not what was held back, or the SHA-256 is not the committed one or another was committed; nothing is placed then",
+             [("is not as it was" in one or "does not have the SHA-256" in one or "is not committed" in one, placed_some) for one, placed_some in unlike],
+             [(True, False)] * 4),
+        case("then it is, beside the rows, whose files stay as they were; and once more it is the same",
+             (second, after == there, (step.step / MANIFEST).read_bytes() == manifest.read_bytes()), (((0, "What was held back is kept, and is what it was before "
+                                                                                                      "the answers.\n"), 0), True, True)),
+        case("a file of it that is changed, gone or added is found by the SHA-256", ["is not as it was before the answers" in str(one) for one in not_so], [True] * 3),
+        case("record.json has the outcome, K or not, the tests, what was built, and the machine",
              [(one["outcome"], one["listsUnnoticed"], (one["failBefore"] or {}).get("withTheChange"),
-               (one["built"] or {}).get("nothing"), one["machine"] == machine_of(read_setup(step))) for one in kept.values()],
+               (one["built"] or {}).get("nothing"), one["machine"] == machine_of(read_setup(step))) for one in (full[number] for number in (2, 4, 5, 8, 11))],
              [("O2", False, 7, False, True), ("O4", None, 7, False, True), ("O1", True, 7, False, True),
               ("O5", False, None, None, True), ("O2", False, 7, True, True)]),
-        case("until the answers are committed nothing kept says what a second run came to: only that the rule called for one, and why",
-             (held, rules, "are not kept" in str(unkept)),
-             (([], []), [{"runsAgain": False, "why": "it names no test as failing without the change; 7 of 7 tests passed with the change"},
-                         {"runsAgain": True, "why": "it names 1 test as failing without the change"}], True)),
-        case("the second runs are not kept with no sort.json, with one that is staged alone, or with one that is not as at HEAD",
-             ["held back" in str(one) for one in (not_there, staged, altered)], [True] * 3),
-        case("then they are, beside the rows, whose files stay as they were; and once more it is the same",
-             (second, second_there, rows_before == rows_after), (((0, "5 second runs are kept.\n"), 0), ["fail-before.json", "second.json"], True)),
-        case("each has its verdict, worked out again from the two outputs, and the starts that failed",
-             ({number: one["verdict"] for number, one in seconds.items()}, len(seconds[7]["startsWithNoOutcome"]), "is not what the two" in str(not_so)),
-             ({2: "unknown", 5: "a flake", 6: "a disagreement", 7: "the same", 10: "unknown"}, 1, True)),
+        case("each second run has its verdict, worked out again from the two outputs, and the starts that failed",
+             ({number: one["verdict"] for number, one in seconds.items()}, len(seconds[7]["startsWithNoOutcome"])),
+             ({2: "unknown", 5: "a flake", 6: "a disagreement", 7: "the same", 10: "unknown"}, 1)),
         case("a check that judged nothing has no count of what was not noticed, and what the stop counted stands beside it",
-             (kept[11]["withEachLineChanged"]["unnoticed"], kept[11]["countedForTheStop"]), (None, 0)),
-        case("the C5 notices that are kept are times alone", (len(c5), all(isinstance(one, str) for one in c5)), (1, True)),
-        case("the second part can read the kept rows in order", read_back, [(1, "O1"), (2, "O2"), (3, "O3")]),
-        case("packed and unpacked elsewhere, `keep` there gives the same bytes, of the second runs too",
-             (packed[0], placed, twice, kept_there, same), (0, 0, 0, (0, 0), True)),
+             (full[11]["withEachLineChanged"]["unnoticed"], full[11]["countedForTheStop"]), (None, 0)),
+        case("the C5 notices that are kept are the times at which the harness said it, and name no row",
+             [(key, len(value), all(isinstance(one, str) for one in value)) for key, value in read_json(step.step / "runs/c5.json").items()],
+             [("saidByTheHarness", 1, True)]),
+        case("the second part can read the kept rows in order", read_back, [(1, True), (2, True), (3, False)]),
+        case("packed and unpacked elsewhere, `keep` and `keep --rest` there give the same bytes, and the names of machines are those of both",
+             (packed[0], placed, twice, kept_there, same, hosts), (0, (0, "What the archive holds is in place.\n"), 0, (0, 0), True,
+                                                                  sorted({"another-host", *read_json(step.work / "hosts.json")}))),
+        case("no command says how many files or second runs there are", re.findall(r"\d+ (?:files|second)", packed[1] + placed[1] + second[0][1]), []),
         case("raw logs are in the second archive alone, clones and builds in neither, and no owner's name in either",
              ([any("/logs/" in name for name in one) for one in names], [any("/tool/" in name or "/repos/" in name for name in one) for one in names],
               owners), ([False, True], [False, False], {("", 0)})),
@@ -3711,6 +5185,10 @@ def machine_cases(base):
              [len(private_hits(text, "x.md", step3.PRIVATE, ["/path/to/File.swift:10", "/Users/dev/App/a.swift"])) for text in (
                  "`// /path/to/File.swift:10`", "`/Users/dev/A\u2026`", "/Users/some/App/a.swift", "/path/to/File.swift:10/more")],
              [0, 0, 1, 1]),
+        case("letting a public path through is for the pattern of a path alone: an address, a token or a machine's name in one is found",
+             [[hit[2] for hit in private_hits(text, "x.md", [*step3.PRIVATE, ("the name of a machine", re.compile("some-host"))], [text])] for text in (
+                 "/Users/dev/App/a.swift", "/Users/dev/me@" + "example.org/a", "/Users/some-host/a.swift")],
+             [[], [step3.ADDRESS], ["the name of a machine"]]),
         case("the two clocks go on together while the machine is awake", abs((later[0] - wall) - (later[1] - awake)) < 0.1, True),
         case("a table of the processes that cannot be read, a process that is left and a signal from elsewhere are the harness's failures",
              [failure_of(step, **one) for one in ({"seen": False}, {"processesLeft": [1], "leftRecords": [[1, "x"]]}, {"status": -9}, {"asleep": 11.0}, {})],
@@ -3774,6 +5252,9 @@ def self_test():
             lambda: setup_cases(world), lambda: machine_cases(world), lambda: pilot_cases(world),
             lambda: second_machine_cases(world), lambda: refusal_cases(world), lambda: run_cases(world),
             lambda: stop_cases(world), lambda: asleep_cases(world), lambda: left_running_cases(world),
+            lambda: ledger_cases(world), lambda: c5_cases(world), lambda: watch_cases(world), lambda: killed_cases(world),
+            lambda: restart_cases(world),
+            lambda: durable_cases(world),
             lambda: changed_harness_cases(world), lambda: keep_cases(world)])
         if os.environ.get("STEP5_KEEP_WORLD"):
             shutil.copytree(base, os.environ["STEP5_KEEP_WORLD"], symlinks=True)
@@ -3799,9 +5280,13 @@ def main():
     commands.add_parser("sample").add_argument("--check", action="store_true")
     commands.add_parser("run")
     commands.add_parser("status")
+    commands.add_parser("machine")
+    one = commands.add_parser("watch")
+    one.add_argument("--minutes", type=float)
+    one.add_argument("--pilot", action="store_true")
     one = commands.add_parser("keep").add_mutually_exclusive_group()
     one.add_argument("--unfinished", action="store_true")
-    one.add_argument("--second-runs", action="store_true")
+    one.add_argument("--rest", action="store_true")
     commands.add_parser("pack")
     commands.add_parser("unpack").add_argument("archive")
     given = parser.parse_args()
@@ -3810,6 +5295,11 @@ def main():
     step = Step()
     if given.command == "run":
         return run(step)
+    if given.command == "watch":
+        try:
+            return watch(step, PILOT if given.pilot else RUN, given.minutes)
+        except KeyboardInterrupt:
+            return 130
     try:
         verify_lock(step)
         return {
@@ -3817,7 +5307,8 @@ def main():
             "setup": lambda: setup(step, given.rehearsal, given.mutator), "self-test": self_test,
             "pilot": lambda: pilot(step, given.new, given.other_machine),
             "sample": lambda: sample_check(step) if given.check else sample(step), "status": lambda: status(step),
-            "keep": lambda: keep_second(step) if given.second_runs else keep(step, given.unfinished), "pack": lambda: pack(step),
+            "machine": lambda: machine(step),
+            "keep": lambda: keep_rest(step) if given.rest else keep(step, given.unfinished), "pack": lambda: pack(step),
             "unpack": lambda: unpack(step, given.archive)}[given.command]()
     except (Refused, CannotGoOn, step3.LeftRunning, step3.GitFailed) as why:
         print(f"Not done: {why}.")
