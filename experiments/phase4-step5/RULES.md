@@ -1,7 +1,5 @@
 # Phase 4, step 5: a second sort, of packages the tool has not seen
 
-**DRAFT. Not in force until the owner approves it and the commit named under "The lock" is made.**
-
 Written on 2026-12-25, before any pull request was chosen, any candidate
 cloned, or any harness written. A rule that turns out wrong is said in
 the report. Until the lock it may be changed here, and after it nothing

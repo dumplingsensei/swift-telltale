@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-25",
+  "files": {
+    "RULES.md": "35c5bfe6711b7b4191b19a8f5e5e2dc9362f7ac418843b364c649015aac1fbc0",
+    "SCREENING.md": "80604da93b5d9eda720533ce99665183f633304f3574436b886fdce4f4a3b4fd",
+    "SORT_SHEET_TEMPLATE.md": "b6fb5a4751c057336cd522448bab435dd429a944a02280585e73a4d64273369b",
+    "screen.py": "fcce3b80b44f1dbb97521b48ae66e235ae8cbecec9de16f978b1cbd9005e3297",
+    "screening.json": "d508204a8ea1c1097a0a2161321aa059eab70240739c8ef34d0d6c4e8dcd6c5a"
+  },
+  "tools": {
+    "telltale": "2426005eea1c86e87934f548d95c57b2de2a7332",
+    "SwiftMutator": "29ed9407732b99e739a5e5e159fa0c9afa624075"
+  },
+  "packages": {
+    "primary": [
+      "ldomaradzki/xcsift",
+      "apple/swift-log",
+      "nmdias/FeedKit"
+    ],
+    "backup": [
+      "jamesrochabrun/SwiftOpenAI"
+    ]
+  }
+}
