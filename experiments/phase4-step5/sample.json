@@ -1,0 +1,444 @@
+{
+ "made": "2026-12-25T18:39:35Z",
+ "rule": "experiments/phase4-step5/RULES.md, The sample and The pilot",
+ "pilot": 1,
+ "packages": [
+  "ldomaradzki/xcsift",
+  "nmdias/FeedKit",
+  "jamesrochabrun/SwiftOpenAI"
+ ],
+ "rows": [
+  {
+   "row": 1,
+   "package": "ldomaradzki/xcsift",
+   "rank": 2,
+   "pullRequest": 116,
+   "merged": "2026-12-13T17:53:34Z",
+   "mergeCommit": "503ed1f201ab345c77b714901a272f93e5345977",
+   "firstParent": "b69d41b0a3541c547e13f8368a73f49eff0c658f"
+  },
+  {
+   "row": 2,
+   "package": "nmdias/FeedKit",
+   "rank": 2,
+   "pullRequest": 267,
+   "merged": "2026-12-03T11:44:15Z",
+   "mergeCommit": "02a67fe6cba6aade0d430bb4d9956ed9104988ec",
+   "firstParent": "c398889155638a4048e2aa25a99b8d1463d485a2"
+  },
+  {
+   "row": 3,
+   "package": "jamesrochabrun/SwiftOpenAI",
+   "rank": 2,
+   "pullRequest": 200,
+   "merged": "2026-09-09T21:58:52Z",
+   "mergeCommit": "c757e0b3b00aa775f0ce41aa3d18e343990a145a",
+   "firstParent": "03360ef74e2eb093de6fdb38240a63c371390782"
+  },
+  {
+   "row": 4,
+   "package": "ldomaradzki/xcsift",
+   "rank": 3,
+   "pullRequest": 114,
+   "merged": "2026-12-13T17:53:25Z",
+   "mergeCommit": "2805e229cb00aa1ae12066a8672fcfc07e48bae0",
+   "firstParent": "a145f6bf0a13a0d55fc90585de8893e8c4e2257b"
+  },
+  {
+   "row": 5,
+   "package": "nmdias/FeedKit",
+   "rank": 3,
+   "pullRequest": 265,
+   "merged": "2026-11-22T09:29:47Z",
+   "mergeCommit": "d6cf896c0eb44480160b471040dd044443fee484",
+   "firstParent": "fdca5cc4c689a83e6435a95d1adc5a475c597985"
+  },
+  {
+   "row": 6,
+   "package": "jamesrochabrun/SwiftOpenAI",
+   "rank": 3,
+   "pullRequest": 199,
+   "merged": "2026-09-08T05:15:34Z",
+   "mergeCommit": "03360ef74e2eb093de6fdb38240a63c371390782",
+   "firstParent": "b61ac3cce8018595412e5aa84275d1253645aab1"
+  },
+  {
+   "row": 7,
+   "package": "ldomaradzki/xcsift",
+   "rank": 4,
+   "pullRequest": 113,
+   "merged": "2026-12-13T17:53:20Z",
+   "mergeCommit": "a145f6bf0a13a0d55fc90585de8893e8c4e2257b",
+   "firstParent": "7ba732d340a5baec2d9ad2e2cb1dabbe21e69566"
+  },
+  {
+   "row": 8,
+   "package": "nmdias/FeedKit",
+   "rank": 4,
+   "pullRequest": 262,
+   "merged": "2026-10-29T09:34:14Z",
+   "mergeCommit": "bb677fc1af44356b63911e48903fc0c7b022b578",
+   "firstParent": "2e23ccd4d2455e8139e5f4b3d0273d889eb59604"
+  },
+  {
+   "row": 9,
+   "package": "jamesrochabrun/SwiftOpenAI",
+   "rank": 4,
+   "pullRequest": 198,
+   "merged": "2026-08-23T05:56:27Z",
+   "mergeCommit": "b61ac3cce8018595412e5aa84275d1253645aab1",
+   "firstParent": "66020388f83e3c04572db350c8a9be3ca1905ba5"
+  },
+  {
+   "row": 10,
+   "package": "ldomaradzki/xcsift",
+   "rank": 5,
+   "pullRequest": 112,
+   "merged": "2026-12-13T17:53:13Z",
+   "mergeCommit": "7ba732d340a5baec2d9ad2e2cb1dabbe21e69566",
+   "firstParent": "2bcee2953a096cd656362c6b805165146b6a6ae7"
+  },
+  {
+   "row": 11,
+   "package": "nmdias/FeedKit",
+   "rank": 5,
+   "pullRequest": 256,
+   "merged": "2026-10-24T11:18:16Z",
+   "mergeCommit": "0ff5dd209b850934063715ab4475ebbe60d2f3ab",
+   "firstParent": "977c98bff0a41050a229c8dc10d08bbd86b126ae"
+  },
+  {
+   "row": 12,
+   "package": "jamesrochabrun/SwiftOpenAI",
+   "rank": 5,
+   "pullRequest": 197,
+   "merged": "2026-08-23T04:35:32Z",
+   "mergeCommit": "66020388f83e3c04572db350c8a9be3ca1905ba5",
+   "firstParent": "15250281d2b072d27e54405fb40275c83ac354a4"
+  },
+  {
+   "row": 13,
+   "package": "ldomaradzki/xcsift",
+   "rank": 6,
+   "pullRequest": 111,
+   "merged": "2026-12-13T17:53:09Z",
+   "mergeCommit": "2bcee2953a096cd656362c6b805165146b6a6ae7",
+   "firstParent": "a4c38538a9d83c889b893db9e1b12ba780e14904"
+  },
+  {
+   "row": 14,
+   "package": "nmdias/FeedKit",
+   "rank": 6,
+   "pullRequest": 255,
+   "merged": "2026-10-24T10:06:32Z",
+   "mergeCommit": "977c98bff0a41050a229c8dc10d08bbd86b126ae",
+   "firstParent": "545aba8b9357fb00ffe51483b659519d96a9d635"
+  },
+  {
+   "row": 15,
+   "package": "jamesrochabrun/SwiftOpenAI",
+   "rank": 6,
+   "pullRequest": 196,
+   "merged": "2026-08-11T07:01:33Z",
+   "mergeCommit": "15250281d2b072d27e54405fb40275c83ac354a4",
+   "firstParent": "4edec2bba872d149abdb1091a8873b4c70d3b991"
+  },
+  {
+   "row": 16,
+   "package": "ldomaradzki/xcsift",
+   "rank": 7,
+   "pullRequest": 107,
+   "merged": "2026-11-11T17:17:56Z",
+   "mergeCommit": "a4c38538a9d83c889b893db9e1b12ba780e14904",
+   "firstParent": "a905c959ca59ca3ea0c47b9f585421455931a4e9"
+  },
+  {
+   "row": 17,
+   "package": "nmdias/FeedKit",
+   "rank": 7,
+   "pullRequest": 245,
+   "merged": "2026-09-25T17:10:01Z",
+   "mergeCommit": "bcea27124953dc38336ed532570351da4ffa3a33",
+   "firstParent": "b564bb03ee58c1d31250e6c0cc58af0f33cc5b1c"
+  },
+  {
+   "row": 18,
+   "package": "jamesrochabrun/SwiftOpenAI",
+   "rank": 7,
+   "pullRequest": 193,
+   "merged": "2026-04-02T07:20:53Z",
+   "mergeCommit": "bc6b84767c3a4eb9d48942b86e2417a229ef096c",
+   "firstParent": "b138a46aff9808dcd0bca423a53fa680e9ec4179"
+  },
+  {
+   "row": 19,
+   "package": "ldomaradzki/xcsift",
+   "rank": 8,
+   "pullRequest": 106,
+   "merged": "2026-10-29T05:16:54Z",
+   "mergeCommit": "a905c959ca59ca3ea0c47b9f585421455931a4e9",
+   "firstParent": "a2c7430e3dea24420195dd0ba0db20deffdf635d"
+  },
+  {
+   "row": 20,
+   "package": "nmdias/FeedKit",
+   "rank": 8,
+   "pullRequest": 244,
+   "merged": "2026-09-25T17:01:15Z",
+   "mergeCommit": "b564bb03ee58c1d31250e6c0cc58af0f33cc5b1c",
+   "firstParent": "00fa269ba4dd226f922b7d10a2fb307d6354d297"
+  },
+  {
+   "row": 21,
+   "package": "jamesrochabrun/SwiftOpenAI",
+   "rank": 8,
+   "pullRequest": 190,
+   "merged": "2025-12-27T05:57:00Z",
+   "mergeCommit": "b138a46aff9808dcd0bca423a53fa680e9ec4179",
+   "firstParent": "7e43ce065a03a73f1b2ad66a10997cb745f8fa9c"
+  },
+  {
+   "row": 22,
+   "package": "ldomaradzki/xcsift",
+   "rank": 9,
+   "pullRequest": 105,
+   "merged": "2026-10-29T03:59:01Z",
+   "mergeCommit": "a2c7430e3dea24420195dd0ba0db20deffdf635d",
+   "firstParent": "a70e781b4ea96a53d1eba1498e512c957a40a2c8"
+  },
+  {
+   "row": 23,
+   "package": "nmdias/FeedKit",
+   "rank": 9,
+   "pullRequest": 242,
+   "merged": "2026-09-25T13:52:05Z",
+   "mergeCommit": "d2d61b5986b816cb10664003f1b08d9c2d74d3c6",
+   "firstParent": "a5532f28427cbba80966ace8a040cd361ab025e6"
+  },
+  {
+   "row": 24,
+   "package": "jamesrochabrun/SwiftOpenAI",
+   "rank": 9,
+   "pullRequest": 189,
+   "merged": "2025-12-27T05:37:29Z",
+   "mergeCommit": "7e43ce065a03a73f1b2ad66a10997cb745f8fa9c",
+   "firstParent": "9bfe41fbf90bebea2e7be1c0f5c9b5177c49a489"
+  },
+  {
+   "row": 25,
+   "package": "ldomaradzki/xcsift",
+   "rank": 10,
+   "pullRequest": 104,
+   "merged": "2026-10-29T03:52:56Z",
+   "mergeCommit": "a70e781b4ea96a53d1eba1498e512c957a40a2c8",
+   "firstParent": "5e8da86c1471f6b95fcd1932e3586a1b509f7edc"
+  },
+  {
+   "row": 26,
+   "package": "nmdias/FeedKit",
+   "rank": 10,
+   "pullRequest": 240,
+   "merged": "2026-09-25T11:47:03Z",
+   "mergeCommit": "2cff91f8cc3edaf692cbf6b678fb568686b83daf",
+   "firstParent": "d8773a6767d443d77a67786c1e7723dfda792a44"
+  },
+  {
+   "row": 27,
+   "package": "jamesrochabrun/SwiftOpenAI",
+   "rank": 10,
+   "pullRequest": 186,
+   "merged": "2025-12-09T20:48:11Z",
+   "mergeCommit": "9bfe41fbf90bebea2e7be1c0f5c9b5177c49a489",
+   "firstParent": "0ae931f56db38049b00872071195374e6e21afc0"
+  },
+  {
+   "row": 28,
+   "package": "ldomaradzki/xcsift",
+   "rank": 11,
+   "pullRequest": 100,
+   "merged": "2026-10-26T04:38:16Z",
+   "mergeCommit": "5e8da86c1471f6b95fcd1932e3586a1b509f7edc",
+   "firstParent": "e917d441b4b18ce758e14b03808585e7365462fd"
+  },
+  {
+   "row": 29,
+   "package": "nmdias/FeedKit",
+   "rank": 11,
+   "pullRequest": 238,
+   "merged": "2026-09-25T11:41:11Z",
+   "mergeCommit": "d8773a6767d443d77a67786c1e7723dfda792a44",
+   "firstParent": "c63e3721f7b44dfae81a2f2d5b4468c76390eb42"
+  },
+  {
+   "row": 30,
+   "package": "jamesrochabrun/SwiftOpenAI",
+   "rank": 11,
+   "pullRequest": 185,
+   "merged": "2025-12-07T08:51:03Z",
+   "mergeCommit": "0ae931f56db38049b00872071195374e6e21afc0",
+   "firstParent": "77cdcb53508bfff061a2162dfa1f2afa50a2a77f"
+  },
+  {
+   "row": 31,
+   "package": "ldomaradzki/xcsift",
+   "rank": 12,
+   "pullRequest": 99,
+   "merged": "2026-10-26T04:13:55Z",
+   "mergeCommit": "e917d441b4b18ce758e14b03808585e7365462fd",
+   "firstParent": "10edf169854920f18e43bb7e09718d220053eb01"
+  },
+  {
+   "row": 32,
+   "package": "nmdias/FeedKit",
+   "rank": 12,
+   "pullRequest": 236,
+   "merged": "2026-09-25T11:00:41Z",
+   "mergeCommit": "6c42231852fec253ed0a9a4704438edcf5cf9e8c",
+   "firstParent": "88178e4ba99a7c4fabbc37bb1e71af24ec3db325"
+  },
+  {
+   "row": 33,
+   "package": "jamesrochabrun/SwiftOpenAI",
+   "rank": 12,
+   "pullRequest": 183,
+   "merged": "2025-11-26T07:53:12Z",
+   "mergeCommit": "77cdcb53508bfff061a2162dfa1f2afa50a2a77f",
+   "firstParent": "fe1bc41c9ae798b4f7bf2deaeaf29d8719adcc0c"
+  },
+  {
+   "row": 34,
+   "package": "ldomaradzki/xcsift",
+   "rank": 13,
+   "pullRequest": 93,
+   "merged": "2026-10-13T06:36:28Z",
+   "mergeCommit": "56bc7dfbd09c282c2763c57cdbca72d7701fa532",
+   "firstParent": "c219e1227f8f256d0a63d2a4acafdb27b4aa507b"
+  },
+  {
+   "row": 35,
+   "package": "nmdias/FeedKit",
+   "rank": 13,
+   "pullRequest": 234,
+   "merged": "2026-09-25T09:30:14Z",
+   "mergeCommit": "88178e4ba99a7c4fabbc37bb1e71af24ec3db325",
+   "firstParent": "a853eff8da78472c74bce55b64354df2a1c556e0"
+  },
+  {
+   "row": 36,
+   "package": "jamesrochabrun/SwiftOpenAI",
+   "rank": 13,
+   "pullRequest": 181,
+   "merged": "2025-11-17T07:16:38Z",
+   "mergeCommit": "fe1bc41c9ae798b4f7bf2deaeaf29d8719adcc0c",
+   "firstParent": "50bedb196db87dbc7260547120a7e66f61b356f7"
+  },
+  {
+   "row": 37,
+   "package": "ldomaradzki/xcsift",
+   "rank": 14,
+   "pullRequest": 92,
+   "merged": "2026-10-04T17:19:52Z",
+   "mergeCommit": "c219e1227f8f256d0a63d2a4acafdb27b4aa507b",
+   "firstParent": "61c08d2aff08522d7a17901b3c2472c9b1cbd7e0"
+  },
+  {
+   "row": 38,
+   "package": "nmdias/FeedKit",
+   "rank": 14,
+   "pullRequest": 233,
+   "merged": "2026-09-24T16:04:28Z",
+   "mergeCommit": "03e8ac25253189307b2a3b6eb53df5a42a13c0be",
+   "firstParent": "039fecf8a7e9db8e861bc5c6cc78cd4c6087a694"
+  },
+  {
+   "row": 39,
+   "package": "jamesrochabrun/SwiftOpenAI",
+   "rank": 14,
+   "pullRequest": 180,
+   "merged": "2025-11-15T00:37:00Z",
+   "mergeCommit": "50bedb196db87dbc7260547120a7e66f61b356f7",
+   "firstParent": "b56cb264958dede4dfaeb5810aa251e2a6b0b892"
+  },
+  {
+   "row": 40,
+   "package": "ldomaradzki/xcsift",
+   "rank": 15,
+   "pullRequest": 91,
+   "merged": "2026-10-04T17:15:34Z",
+   "mergeCommit": "61c08d2aff08522d7a17901b3c2472c9b1cbd7e0",
+   "firstParent": "9243c70e78fb9d797e03a7b9d73926dee1022857"
+  },
+  {
+   "row": 41,
+   "package": "nmdias/FeedKit",
+   "rank": 15,
+   "pullRequest": 231,
+   "merged": "2026-09-24T13:50:33Z",
+   "mergeCommit": "ffbc1580cb949619b374f3eef3a8a3689dd82f05",
+   "firstParent": "b4bd40935c5afdec656038fe9ee923e555c4f139"
+  },
+  {
+   "row": 42,
+   "package": "jamesrochabrun/SwiftOpenAI",
+   "rank": 15,
+   "pullRequest": 179,
+   "merged": "2025-11-14T06:25:55Z",
+   "mergeCommit": "b56cb264958dede4dfaeb5810aa251e2a6b0b892",
+   "firstParent": "77411b0aca79863a5a7717a6a6d6ef102ee9b742"
+  },
+  {
+   "row": 43,
+   "package": "ldomaradzki/xcsift",
+   "rank": 16,
+   "pullRequest": 90,
+   "merged": "2026-09-29T11:00:03Z",
+   "mergeCommit": "9243c70e78fb9d797e03a7b9d73926dee1022857",
+   "firstParent": "f9f1228bab78c99c16b1800e12208e7e57c875cb"
+  },
+  {
+   "row": 44,
+   "package": "nmdias/FeedKit",
+   "rank": 16,
+   "pullRequest": 230,
+   "merged": "2026-09-24T13:03:09Z",
+   "mergeCommit": "b4bd40935c5afdec656038fe9ee923e555c4f139",
+   "firstParent": "c19c3598e71efd54d2a9058374c65fe258225410"
+  },
+  {
+   "row": 45,
+   "package": "jamesrochabrun/SwiftOpenAI",
+   "rank": 16,
+   "pullRequest": 178,
+   "merged": "2025-11-14T06:02:13Z",
+   "mergeCommit": "77411b0aca79863a5a7717a6a6d6ef102ee9b742",
+   "firstParent": "eacb8924052350c97080539e0c05e43ea6f41817"
+  },
+  {
+   "row": 46,
+   "package": "ldomaradzki/xcsift",
+   "rank": 17,
+   "pullRequest": 87,
+   "merged": "2026-08-28T07:50:02Z",
+   "mergeCommit": "903f1ed7c2c2c85c5e084aa1c216017bef7941d9",
+   "firstParent": "821f5b81d42e2a7862fc80e64f7daa2e5c125d1b"
+  },
+  {
+   "row": 47,
+   "package": "nmdias/FeedKit",
+   "rank": 17,
+   "pullRequest": 229,
+   "merged": "2026-09-24T12:34:03Z",
+   "mergeCommit": "c19c3598e71efd54d2a9058374c65fe258225410",
+   "firstParent": "4c179f469007b0bc44ec1b0f51f409313a630e19"
+  },
+  {
+   "row": 48,
+   "package": "jamesrochabrun/SwiftOpenAI",
+   "rank": 17,
+   "pullRequest": 176,
+   "merged": "2025-10-19T05:35:38Z",
+   "mergeCommit": "b4d47451a84976c8e709b44531dfeaaf9c979bd6",
+   "firstParent": "311b49266541601ac82dd55683f16ecc890a3347"
+  }
+ ]
+}

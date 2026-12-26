@@ -1,0 +1,808 @@
+{
+ "rule": "experiments/phase4-step5/RULES.md, The pilot",
+ "pilots": [
+  {
+   "pilot": 1,
+   "began": "2026-12-25T15:55:20Z",
+   "ended": "2026-12-25T18:39:35Z",
+   "state": "made",
+   "harness": "af98b97eb720235f1114b3c3423e1e18fef2ae134072e4455d49a0e3dc10fb73",
+   "head": "f70bdf7daa62536f1e24b125e7ddc0398272b13c",
+   "setup": {
+    "made": "2026-12-25T13:35:12Z",
+    "rehearsal": false,
+    "swift": {
+     "version": "6.4.2",
+     "said": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)"
+    },
+    "macOS": {
+     "version": "26.6.2",
+     "build": "25G83"
+    },
+    "xcode": [
+     "Xcode 27.2",
+     "Build version 27B52"
+    ],
+    "sdk": "27.2",
+    "machine": {
+     "model": "VirtualMac2,1",
+     "processor": "Apple M5 Pro (Virtual)",
+     "processors": 6,
+     "memoryBytes": 10737418240
+    },
+    "machineToken": "d2bb5c119b0f1fa5",
+    "programs": {
+     "telltale": {
+      "sha256": "080638606dee961802d8eef7d0cb9b35d17863ee87aba5d112bed3e13c3a0007",
+      "commit": "2426005eea1c86e87934f548d95c57b2de2a7332",
+      "trackedFilesThatDiffer": []
+     },
+     "swiftMutator": {
+      "sha256": "97096e70be6c71ee6e7e4241c939b2eb20cf192c801d7c4556feca83be939729",
+      "commit": "29ed9407732b99e739a5e5e159fa0c9afa624075",
+      "trackedFilesThatDiffer": [
+       "Package.resolved"
+      ]
+     }
+    }
+   },
+   "otherMachine": null,
+   "environment": [
+    "GIT_CONFIG_GLOBAL",
+    "GIT_CONFIG_NOSYSTEM",
+    "HOME",
+    "LANG",
+    "LC_ALL",
+    "LOGNAME",
+    "PATH",
+    "SHELL",
+    "TELLTALE_DEADLINE",
+    "TELLTALE_JOBS",
+    "TMPDIR",
+    "USER"
+   ],
+   "P4": {
+    "verdict": "pass",
+    "status": 0,
+    "seconds": 340.879,
+    "cases": [
+     287,
+     287
+    ]
+   },
+   "rows": [
+    {
+     "pilot": 1,
+     "package": "ldomaradzki/xcsift",
+     "rank": 1,
+     "repeat": false,
+     "pullRequest": 117,
+     "mergeCommit": "577f1eaa8ae1da9f7442581a417a888a9d07a78d",
+     "firstParent": "503ed1f201ab345c77b714901a272f93e5345977",
+     "toolStartedABuild": true,
+     "P1": {
+      "verdict": "pass",
+      "why": [],
+      "build": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 30.626
+      },
+      "test": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 20.145
+      }
+     },
+     "P2": {
+      "verdict": "pass",
+      "why": [],
+      "status": 0,
+      "seconds": 283.97
+     },
+     "P3": {
+      "verdict": "pass",
+      "why": []
+     }
+    },
+    {
+     "pilot": 2,
+     "package": "ldomaradzki/xcsift",
+     "rank": 18,
+     "repeat": false,
+     "pullRequest": 86,
+     "mergeCommit": "821f5b81d42e2a7862fc80e64f7daa2e5c125d1b",
+     "firstParent": "542a6e96fa84b3b863cceb63e0ed62033a206917",
+     "toolStartedABuild": true,
+     "P1": {
+      "verdict": "pass",
+      "why": [],
+      "build": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 16.663
+      },
+      "test": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 15.712
+      }
+     },
+     "P2": {
+      "verdict": "pass",
+      "why": [],
+      "status": 0,
+      "seconds": 203.461
+     },
+     "P3": {
+      "verdict": "pass",
+      "why": []
+     }
+    },
+    {
+     "pilot": 3,
+     "package": "apple/swift-log",
+     "rank": 1,
+     "repeat": false,
+     "pullRequest": 548,
+     "mergeCommit": "486d438867227ad1e41c28aa26bbf3fffa2f3fd4",
+     "firstParent": "ca6d9029edea12d360014d6afa0a7390f0f509cd",
+     "toolStartedABuild": false,
+     "P1": {
+      "verdict": "pass",
+      "why": [],
+      "build": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 6.254
+      },
+      "test": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 1.715
+      }
+     },
+     "P2": {
+      "verdict": "pass",
+      "why": [],
+      "status": 0,
+      "seconds": 30.497
+     },
+     "P3": {
+      "verdict": "fail",
+      "why": [
+       "mutants judged nothing because of the project with nothing changed"
+      ]
+     }
+    },
+    {
+     "pilot": 4,
+     "package": "apple/swift-log",
+     "rank": 18,
+     "repeat": false,
+     "pullRequest": 444,
+     "mergeCommit": "25598b609a1ab6ca3a99869196d8aa9af5024429",
+     "firstParent": "8ba97a9cf5614fbbe0bfd7756f68a0851a8a9403",
+     "toolStartedABuild": false,
+     "P1": {
+      "verdict": "pass",
+      "why": [],
+      "build": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 5.012
+      },
+      "test": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 1.751
+      }
+     },
+     "P2": {
+      "verdict": "pass",
+      "why": [],
+      "status": 0,
+      "seconds": 35.383
+     },
+     "P3": {
+      "verdict": "fail",
+      "why": [
+       "mutants judged nothing because of the project with nothing changed"
+      ]
+     }
+    },
+    {
+     "pilot": 5,
+     "package": "apple/swift-log",
+     "rank": 19,
+     "repeat": false,
+     "pullRequest": 445,
+     "mergeCommit": "8ba97a9cf5614fbbe0bfd7756f68a0851a8a9403",
+     "firstParent": "5073617dac96330a486245e4c0179cb0a6fd2256",
+     "toolStartedABuild": false,
+     "P1": {
+      "verdict": "pass",
+      "why": [],
+      "build": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 4.976
+      },
+      "test": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 1.974
+      }
+     },
+     "P2": {
+      "verdict": "pass",
+      "why": [],
+      "status": 0,
+      "seconds": 24.107
+     },
+     "P3": {
+      "verdict": "pass",
+      "why": []
+     }
+    },
+    {
+     "pilot": 6,
+     "package": "apple/swift-log",
+     "rank": 20,
+     "repeat": false,
+     "pullRequest": 433,
+     "mergeCommit": "f4f84c9f264fc585d2988e1c9fa8c70e80da1662",
+     "firstParent": "1f38a59922ca4279899142dce5bc489105322c37",
+     "toolStartedABuild": false,
+     "P1": {
+      "verdict": "pass",
+      "why": [],
+      "build": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 4.861
+      },
+      "test": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 1.66
+      }
+     },
+     "P2": {
+      "verdict": "pass",
+      "why": [],
+      "status": 0,
+      "seconds": 27.623
+     },
+     "P3": {
+      "verdict": "fail",
+      "why": [
+       "mutants judged nothing because of the project with nothing changed"
+      ]
+     }
+    },
+    {
+     "pilot": 7,
+     "package": "apple/swift-log",
+     "rank": 21,
+     "repeat": false,
+     "pullRequest": 408,
+     "mergeCommit": "8fb4e7147d24498c94ef5b8a55b26f709ccd981f",
+     "firstParent": "d5dbc04d530c510eb4e9072c4958c511e612b2b1",
+     "toolStartedABuild": false,
+     "P1": {
+      "verdict": "pass",
+      "why": [],
+      "build": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 5.872
+      },
+      "test": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 1.783
+      }
+     },
+     "P2": {
+      "verdict": "pass",
+      "why": [],
+      "status": 0,
+      "seconds": 20.365
+     },
+     "P3": {
+      "verdict": "pass",
+      "why": []
+     }
+    },
+    {
+     "pilot": 8,
+     "package": "apple/swift-log",
+     "rank": 22,
+     "repeat": false,
+     "pullRequest": 401,
+     "mergeCommit": "47ef0ec6a4355b57201a3f0e0bc83c63b1d288cb",
+     "firstParent": "7d6d55f9ed7c68c26887005d0a02a9296f0f217d",
+     "toolStartedABuild": false,
+     "P1": {
+      "verdict": "pass",
+      "why": [],
+      "build": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 4.674
+      },
+      "test": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 1.741
+      }
+     },
+     "P2": {
+      "verdict": "pass",
+      "why": [],
+      "status": 0,
+      "seconds": 20.674
+     },
+     "P3": {
+      "verdict": "pass",
+      "why": []
+     }
+    },
+    {
+     "pilot": 9,
+     "package": "apple/swift-log",
+     "rank": 23,
+     "repeat": false,
+     "pullRequest": 387,
+     "mergeCommit": "8f634e4e682819a9aa857fca8c88ef899fb64d75",
+     "firstParent": "2778fd4e5a12a8aaa30a3ee8285f4ce54c5f3181",
+     "toolStartedABuild": false,
+     "P1": {
+      "verdict": "pass",
+      "why": [],
+      "build": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 5.424
+      },
+      "test": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 1.799
+      }
+     },
+     "P2": {
+      "verdict": "pass",
+      "why": [],
+      "status": 0,
+      "seconds": 23.26
+     },
+     "P3": {
+      "verdict": "pass",
+      "why": []
+     }
+    },
+    {
+     "pilot": 10,
+     "package": "apple/swift-log",
+     "rank": 24,
+     "repeat": false,
+     "pullRequest": 398,
+     "mergeCommit": "a92ccc626c5082a5c9bdbe1f3fbfdda45657ab04",
+     "firstParent": "7ee16e465622412764b0ff0c1301801dc71b8f61",
+     "toolStartedABuild": true,
+     "P1": {
+      "verdict": "pass",
+      "why": [],
+      "build": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 5.245
+      },
+      "test": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 1.71
+      }
+     },
+     "P2": {
+      "verdict": "pass",
+      "why": [],
+      "status": 0,
+      "seconds": 38.57
+     },
+     "P3": {
+      "verdict": "pass",
+      "why": []
+     }
+    },
+    {
+     "pilot": 11,
+     "package": "nmdias/FeedKit",
+     "rank": 1,
+     "repeat": false,
+     "pullRequest": 269,
+     "mergeCommit": "165cd41e2eea644479b31d928660af56acd1e282",
+     "firstParent": "02a67fe6cba6aade0d430bb4d9956ed9104988ec",
+     "toolStartedABuild": true,
+     "P1": {
+      "verdict": "pass",
+      "why": [],
+      "build": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 10.729
+      },
+      "test": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 2.118
+      }
+     },
+     "P2": {
+      "verdict": "pass",
+      "why": [],
+      "status": 0,
+      "seconds": 62.324
+     },
+     "P3": {
+      "verdict": "pass",
+      "why": []
+     }
+    },
+    {
+     "pilot": 12,
+     "package": "nmdias/FeedKit",
+     "rank": 18,
+     "repeat": false,
+     "pullRequest": 227,
+     "mergeCommit": "0054c20882075a85b0328ab115a4f03fc29015ef",
+     "firstParent": "38db9131e4b8913559c73f0e608858281bd48575",
+     "toolStartedABuild": true,
+     "P1": {
+      "verdict": "pass",
+      "why": [],
+      "build": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 7.498
+      },
+      "test": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 1.609
+      }
+     },
+     "P2": {
+      "verdict": "pass",
+      "why": [],
+      "status": 0,
+      "seconds": 47.72
+     },
+     "P3": {
+      "verdict": "pass",
+      "why": []
+     }
+    },
+    {
+     "pilot": 13,
+     "package": "jamesrochabrun/SwiftOpenAI",
+     "rank": 1,
+     "repeat": false,
+     "pullRequest": 203,
+     "mergeCommit": "0ed913ff226d6e257dc12f863818fcae260b7c1a",
+     "firstParent": "c757e0b3b00aa775f0ce41aa3d18e343990a145a",
+     "toolStartedABuild": false,
+     "P1": {
+      "verdict": "pass",
+      "why": [],
+      "build": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 30.533
+      },
+      "test": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 2.053
+      }
+     },
+     "P2": {
+      "verdict": "pass",
+      "why": [],
+      "status": 0,
+      "seconds": 56.245
+     },
+     "P3": {
+      "verdict": "pass",
+      "why": []
+     }
+    },
+    {
+     "pilot": 14,
+     "package": "jamesrochabrun/SwiftOpenAI",
+     "rank": 18,
+     "repeat": false,
+     "pullRequest": 165,
+     "mergeCommit": "0a5c9ccc02a826f2d247101680e94274476f0f3c",
+     "firstParent": "d026e54bc62dcd12ecead0c1277694ee09d024a5",
+     "toolStartedABuild": false,
+     "P1": {
+      "verdict": "pass",
+      "why": [],
+      "build": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 20.813
+      },
+      "test": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 1.575
+      }
+     },
+     "P2": {
+      "verdict": "pass",
+      "why": [],
+      "status": 0,
+      "seconds": 60.484
+     },
+     "P3": {
+      "verdict": "pass",
+      "why": []
+     }
+    },
+    {
+     "pilot": 15,
+     "package": "jamesrochabrun/SwiftOpenAI",
+     "rank": 19,
+     "repeat": false,
+     "pullRequest": 161,
+     "mergeCommit": "d026e54bc62dcd12ecead0c1277694ee09d024a5",
+     "firstParent": "c71f40cbfa52aa8ba402bc637b153409112607dc",
+     "toolStartedABuild": false,
+     "P1": {
+      "verdict": "pass",
+      "why": [],
+      "build": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 13.344
+      },
+      "test": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 1.757
+      }
+     },
+     "P2": {
+      "verdict": "pass",
+      "why": [],
+      "status": 0,
+      "seconds": 66.791
+     },
+     "P3": {
+      "verdict": "pass",
+      "why": []
+     }
+    },
+    {
+     "pilot": 16,
+     "package": "jamesrochabrun/SwiftOpenAI",
+     "rank": 20,
+     "repeat": false,
+     "pullRequest": 162,
+     "mergeCommit": "c71f40cbfa52aa8ba402bc637b153409112607dc",
+     "firstParent": "e303587d00d926a7af4f349412e91fc5ec547484",
+     "toolStartedABuild": false,
+     "P1": {
+      "verdict": "pass",
+      "why": [],
+      "build": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 13.119
+      },
+      "test": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 1.641
+      }
+     },
+     "P2": {
+      "verdict": "pass",
+      "why": [],
+      "status": 0,
+      "seconds": 46.748
+     },
+     "P3": {
+      "verdict": "pass",
+      "why": []
+     }
+    },
+    {
+     "pilot": 17,
+     "package": "jamesrochabrun/SwiftOpenAI",
+     "rank": 21,
+     "repeat": false,
+     "pullRequest": 164,
+     "mergeCommit": "e303587d00d926a7af4f349412e91fc5ec547484",
+     "firstParent": "1a32c53248c11b7ed7379ce16d035c7df02eecd0",
+     "toolStartedABuild": false,
+     "P1": {
+      "verdict": "pass",
+      "why": [],
+      "build": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 12.288
+      },
+      "test": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 1.441
+      }
+     },
+     "P2": {
+      "verdict": "pass",
+      "why": [],
+      "status": 0,
+      "seconds": 65.679
+     },
+     "P3": {
+      "verdict": "pass",
+      "why": []
+     }
+    },
+    {
+     "pilot": 18,
+     "package": "jamesrochabrun/SwiftOpenAI",
+     "rank": 22,
+     "repeat": false,
+     "pullRequest": 159,
+     "mergeCommit": "1761c708094850dd28f2f3fc953338e1b0557b40",
+     "firstParent": "b4956dbe6a2ae98085630b33a9ee5a7564af3694",
+     "toolStartedABuild": false,
+     "P1": {
+      "verdict": "pass",
+      "why": [],
+      "build": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 13.839
+      },
+      "test": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 1.64
+      }
+     },
+     "P2": {
+      "verdict": "pass",
+      "why": [],
+      "status": 0,
+      "seconds": 50.373
+     },
+     "P3": {
+      "verdict": "pass",
+      "why": []
+     }
+    },
+    {
+     "pilot": 19,
+     "package": "jamesrochabrun/SwiftOpenAI",
+     "rank": 23,
+     "repeat": false,
+     "pullRequest": 160,
+     "mergeCommit": "b4956dbe6a2ae98085630b33a9ee5a7564af3694",
+     "firstParent": "08c41c11ae6880dd8bb286f5934d1071cf1ccb78",
+     "toolStartedABuild": true,
+     "P1": {
+      "verdict": "pass",
+      "why": [],
+      "build": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 13.106
+      },
+      "test": {
+       "status": 0,
+       "endedAtLimit": false,
+       "seconds": 1.671
+      }
+     },
+     "P2": {
+      "verdict": "pass",
+      "why": [],
+      "status": 0,
+      "seconds": 87.139
+     },
+     "P3": {
+      "verdict": "pass",
+      "why": []
+     }
+    },
+    {
+     "pilot": 20,
+     "package": "ldomaradzki/xcsift",
+     "rank": 1,
+     "repeat": true,
+     "pullRequest": 117,
+     "mergeCommit": "577f1eaa8ae1da9f7442581a417a888a9d07a78d",
+     "firstParent": "503ed1f201ab345c77b714901a272f93e5345977",
+     "toolStartedABuild": true,
+     "seconds": 291.294,
+     "compared": {
+      "outcome": "the same",
+      "outputs": {
+       "fail-before.json": "the same",
+       "mutants.json": "the same",
+       "receipt/receipt.md": "the same",
+       "receipt/receipt.json": "the same",
+       "receipt/receipt.sarif": "the same"
+      },
+      "verdict": "the same"
+     }
+    },
+    {
+     "pilot": 21,
+     "package": "apple/swift-log",
+     "rank": 1,
+     "repeat": true,
+     "pullRequest": 548,
+     "mergeCommit": "486d438867227ad1e41c28aa26bbf3fffa2f3fd4",
+     "firstParent": "ca6d9029edea12d360014d6afa0a7390f0f509cd",
+     "toolStartedABuild": false,
+     "seconds": 31.442,
+     "compared": {
+      "outcome": "the same",
+      "outputs": {
+       "fail-before.json": "the same",
+       "mutants.json": "the same",
+       "receipt/receipt.md": "the same",
+       "receipt/receipt.json": "the same",
+       "receipt/receipt.sarif": "the same"
+      },
+      "verdict": "the same"
+     }
+    }
+   ],
+   "packages": [
+    {
+     "package": "ldomaradzki/xcsift",
+     "candidates": 24,
+     "enoughCandidates": true,
+     "rows": 2,
+     "passed": true,
+     "toolStartedABuild": true
+    },
+    {
+     "package": "apple/swift-log",
+     "candidates": 24,
+     "enoughCandidates": true,
+     "rows": 8,
+     "passed": false,
+     "toolStartedABuild": true
+    },
+    {
+     "package": "nmdias/FeedKit",
+     "candidates": 24,
+     "enoughCandidates": true,
+     "rows": 2,
+     "passed": true,
+     "toolStartedABuild": true
+    },
+    {
+     "package": "jamesrochabrun/SwiftOpenAI",
+     "candidates": 24,
+     "enoughCandidates": true,
+     "rows": 7,
+     "passed": true,
+     "toolStartedABuild": true
+    }
+   ],
+   "startsWithNoOutcome": []
+  }
+ ]
+}
